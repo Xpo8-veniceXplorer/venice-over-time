@@ -14,6 +14,9 @@ ZOOM = 13
 WORLD = 2 ** ZOOM
 LAGOON = box(12.24, 45.33, 12.52, 45.56)
 CITY = box(12.306, 45.421, 12.374, 45.4512)
+# The haze just inside the city rectangle.
+FADE_DEPTH = 320
+FADE_STEPS = 16
 
 
 def geographic(x, y):
@@ -49,6 +52,25 @@ def water_polygons():
                     yield make_valid(polygon).intersection(clip)
 
 
+def inset(metres):
+    west, south, east, north = CITY.bounds
+    dy = metres / 111320
+    dx = metres / (111320 * math.cos(math.radians((south + north) / 2)))
+    return box(west + dx, south + dy, east - dx, north - dy)
+
+
+def fade(water):
+    """Disjoint frames, each more transparent than the one outside it, split into the
+    modern water and land so each fades towards the context across the edge."""
+    for kind, region in (('water', water), ('land', CITY.difference(water))):
+        for step in range(FADE_STEPS):
+            frame = inset(step * FADE_DEPTH / FADE_STEPS).difference(inset((step + 1) * FADE_DEPTH / FADE_STEPS))
+            t = (step + 0.5) / FADE_STEPS
+            item = feature(kind, region.intersection(frame))
+            item['properties']['opacity'] = round(1 - t * t * (3 - 2 * t), 4)
+            yield item
+
+
 def feature(kind, geometry):
     snapped = set_precision(geometry, 0.000001)
     rounded = transform(orient_polygons(snapped), lambda coordinates: coordinates.round(6))
@@ -66,3 +88,6 @@ if __name__ == '__main__':
         feature('city-water', water.intersection(CITY)),
     ]}
     (ROOT / 'lagoon-context.geojson').write_text(json.dumps(collection, separators=(',', ':')) + '\n')
+    # The dated scene fades into the muted context, so the two do not meet on a hard line.
+    haze = {'type': 'FeatureCollection', 'features': list(fade(water.intersection(CITY)))}
+    (ROOT / 'lagoon-context-fade.geojson').write_text(json.dumps(haze, separators=(',', ':')) + '\n')

@@ -145,7 +145,7 @@ export function earlyStyle(eraId, {
    * @returns {import('maplibre-gl').FillLayerSpecification[]} */
   const textureLayer = (name, filter, opacity, source = 'early-landscape') => {
     if (!textured) return []
-    const id = (source === 'early-sites' ? 'early-site-texture-' : 'early-texture-') + name
+    const id = ({ 'early-sites': 'early-site-texture-', 'early-blocks': 'early-block-texture-' }[source] ?? 'early-texture-') + name
     const paint = (/** @type {string} */ image) => /** @type {import('maplibre-gl').FillLayerSpecification['paint']} */ ({
       // No feature has a texture property. Reading one makes MapLibre collect the pattern
       // per drawn feature, so a tile packs only the textures its features use.
@@ -348,6 +348,16 @@ export function earlyStyle(eraId, {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteKind = ['all', ['!', hasVolume], ['!', siteMarker], ['!', ['boolean', ['get', 'terrainOverlay'], false]],
     ['!', ['in', ['get', 'id'], ['literal', giudeccaTerrainOverlays]]]]
+  // The dated canals' banks are schematic, so the water feathers into the ground beside
+  // them rather than ending on a hard line across the tidal flats.
+  if (painterly) style.layers.splice(style.layers.findIndex(layer => layer.id === 'early-site'), 0, {
+    id: 'early-site-water-fade', type: 'line', source: 'early-sites', filter: ['all', siteKind, ['==', ['get', 'kind'], 'water']],
+    layout: { 'line-join': 'round' },
+    // Solid on the bank line, then clear 14 m out. MapLibre adds a pixel to the blur and
+    // scales it by the foreshortening, up to about 3 at the 60° maximum pitch, but leaves the
+    // width alone, so the blur stays under a third of the half-width less that pixel.
+    paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(2.5, 0.5) },
+  })
   if (painterly) style.layers.push(
     ...textureLayer('settled', ['all', siteKind, ['==', ['get', 'kind'], 'land']], 0.9, 'early-sites'),
     ...textureLayer('marsh', ['all', siteKind, ['==', ['get', 'kind'], 'marsh']], 1, 'early-sites'),
@@ -406,7 +416,10 @@ export function earlyStyle(eraId, {
   if (earlyBlockEditions.includes(eraId)) {
     // The block groups arrive after the style loads. See attachEarlyBlocks.
     style.sources['early-blocks'] = { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
-    style.layers.push(...earlyBlockLayers({ flat, grade, water: channelColor }))
+    const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor })
+    // The canals carry the same ripples as the lagoon.
+    blockLayers.splice(1, 0, ...textureLayer('water', ['==', ['get', 'kind'], 'canal'], 0.75, 'early-blocks'))
+    style.layers.push(...blockLayers)
   }
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',

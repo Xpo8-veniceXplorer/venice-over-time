@@ -8,11 +8,12 @@ import { cadastreLayer, cadastreSource } from './cadastre-1808.js'
 import { modernStyle } from './modern.js'
 import { applyReviewStyle, gradeColors } from './review-style.js'
 import { releasePath } from './release-path.js'
-import { cityModelBounds, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
+import { cityModelBounds, contextFadeSource, contextLand, contextWater, lagoonContextSource } from './lagoon-coverage.js'
 import { railwayOpeningIds } from './railway-1846-evidence.js'
 import { dorsoduro1846Plan } from './dorsoduro-1846-ordinary.js'
 import { santaLucia1913Locator, santaLucia1913LocatorLayer, santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { hasPalette, roofToneExpression, wallToneExpression } from './city-tones.js'
+import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The normal render's palette, with the trachyte paving of the campi and calli.
@@ -30,6 +31,23 @@ const kerb = '#efe9dc'
 const road = '#b1a99c'
 const garden = '#829264'
 const reclamation = '#d8c89a'
+
+/** Blend two hex colours. */
+function mix(from, to, share) {
+  const channel = (colour, i) => Number.parseInt(colour.slice(1 + i * 2, 3 + i * 2), 16)
+  return '#' + [0, 1, 2].map(i => Math.round(channel(from, i) + (channel(to, i) - channel(from, i)) * share)
+    .toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * A length of `value` metres on the ground at every zoom, never under `minimum` pixels.
+ * @returns {import('maplibre-gl').ExpressionSpecification}
+ */
+function metres(value, minimum) {
+  // At this latitude one pixel at zoom 0 covers about 54.9 km.
+  const at = zoom => Math.max(minimum, value * 2 ** zoom / 54900)
+  return ['interpolate', ['exponential', 2], ['zoom'], 13, at(13), 18, at(18)]
+}
 
 /**
  * @param {string | { id: string }} era
@@ -71,6 +89,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   const modernPonds = ['!', ['in', ['get', 'id'], ['literal', omittedWaterIds(id)]]]
   /** @type {import('maplibre-gl').LayerSpecification[]} */
   const waterEdges = [
+    // Opaque bands of pre-mixed colour, a few metres wide: translucent or blurred
+    // offset lines leave dark wedges at every corner of the quays.
     {
       id: 'city-water-depth',
       type: 'line',
@@ -78,11 +98,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 13,
       paint: {
-        'line-color': waterShade,
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0.16, 16, 0.32],
-        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
-        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 1.5, 15, 4, 18, 17],
-        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 13, 3, 15, 8, 18, 34],
+        'line-color': mix(water, waterShade, 0.22),
+        'line-width': metres(3.5, 1),
+        'line-offset': metres(1.75, 0.5),
       },
     },
     {
@@ -92,11 +110,9 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 14,
       paint: {
-        'line-color': waterShade,
-        'line-opacity': ['interpolate', ['linear'], ['zoom'], 14, 0.2, 17, 0.5],
-        'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 5],
-        'line-offset': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 0.5, 18, 2.5],
-        'line-blur': ['interpolate', ['exponential', 1.6], ['zoom'], 14, 1, 18, 3],
+        'line-color': mix(water, waterShade, 0.5),
+        'line-width': metres(1, 0.5),
+        'line-offset': metres(0.5, 0.25),
       },
     },
     {
@@ -542,6 +558,42 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       },
     })
   }
+  if (plain && texturesSupported()) {
+    // Ripples and swell over each water fill, drawn by the early editions' texture
+    // sprite. As there, each zoom range packs one version of the texture per tile.
+    style.sprite = earlyTextureSprite
+    // A faint mottle and grain of worn stone and brick dust over the open ground.
+    style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-paving') + 1, 0, {
+      id: 'city-ground-texture',
+      type: 'background',
+      paint: { 'background-pattern': texture('settled-far'), 'background-opacity': 0.9 },
+    })
+    /** @type {[string, import('maplibre-gl').FilterSpecification | undefined][]} */
+    const waters = [['city-water', undefined], ['city-historic-ground', undefined], ['city-giudecca-water', undefined],
+      ['city-giudecca-c1863-ground', ['all', surfaces, ['==', ['get', 'kind'], 'giudecca-c1863-water']]]]
+    for (const [id, filter] of waters) {
+      const layer = style.layers.find(item => item.id === id)
+      if (layer?.type !== 'fill') continue
+      style.layers.splice(style.layers.indexOf(layer) + 1, 0, ...['-far', ''].map(version => (
+        /** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+          id: id + '-texture' + version,
+          type: 'fill',
+          source: layer.source,
+          ...(layer['source-layer'] ? { 'source-layer': layer['source-layer'] } : {}),
+          ...(filter ?? layer.filter ? { filter: filter ?? layer.filter } : {}),
+          // Never below the zoom where the water itself appears.
+          ...(version ? { maxzoom: 15, ...(layer.minzoom ? { minzoom: layer.minzoom } : {}) }
+            : { minzoom: Math.max(15, layer.minzoom ?? 0) }),
+          paint: {
+            // No feature has a texture property. Reading one makes MapLibre pack the
+            // pattern per drawn feature, so only tiles with water carry it.
+            'fill-pattern': ['image', ['coalesce', ['get', 'texture'], texture('water' + version)]],
+            'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12, 0.35, 15, 0.7, 17, 0.8],
+            'fill-antialias': false,
+          },
+        }))))
+    }
+  }
   if (plain) {
     // The shore follows the dated ground, so it draws above every ground fill.
     // Timber decks, canopies and the present bridges stand over it, and the
@@ -565,8 +617,22 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       },
     })] : []
     const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)
+    // A haze just inside the edge of the city model, towards the colour of the present-day
+    // context across the edge, so the two do not meet on a hard line.
+    style.sources['lagoon-context-fade'] = contextFadeSource()
+    /** @type {import('maplibre-gl').LayerSpecification} */
+    const fade = {
+      id: 'lagoon-context-fade',
+      type: 'fill',
+      source: 'lagoon-context-fade',
+      paint: {
+        'fill-color': ['match', ['get', 'kind'], 'land', contextLand, contextWater],
+        'fill-opacity': ['get', 'opacity'],
+        'fill-antialias': false,
+      },
+    }
     style.layers.splice(style.layers.findIndex(layer => layer.id === 'city-buildings'), 0,
-      ...waterEdges, ...overhangs, ...bridges, ...context)
+      ...waterEdges, ...overhangs, ...bridges, ...context, fade)
   }
   return style
 }

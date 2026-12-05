@@ -19,6 +19,15 @@ export function lagoonContextSource() {
   return { type: 'geojson', data: releasePath('/modern/lagoon-context.geojson') }
 }
 
+/**
+ * Frames just inside the city model's edge, each with an `opacity` below the one
+ * outside it and the `kind` of the modern ground under it (scripts/lagoon-context.py).
+ * @returns {import('maplibre-gl').GeoJSONSourceSpecification}
+ */
+export function contextFadeSource() {
+  return { type: 'geojson', data: releasePath('/modern/lagoon-context-fade.geojson') }
+}
+
 /** @returns {import('maplibre-gl').StyleSpecification} */
 export function lagoonReferenceStyle() {
   return {

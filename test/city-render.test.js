@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
+import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
+import { earlyTextureSprite } from '../src/early-textures.js'
+import { readFileSync } from 'node:fs'
+import { cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
+import { insideFootprint } from '../src/state.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -52,7 +56,7 @@ test('the shore draws above the dated ground it was baked from', () => {
   const today = cityStyle('today').layers.map(layer => layer.id)
   // Decks, canopies and bridges stand over the shore; the context mask covers it outside the city.
   assert.deepEqual(today.slice(today.indexOf('city-kerbs') + 1, today.indexOf('city-buildings')),
-    ['city-overhangs', 'city-present-bridges', 'lagoon-context'])
+    ['city-overhangs', 'city-present-bridges', 'lagoon-context', 'lagoon-context-fade'])
   for (const era of editions) {
     const ids = cityStyle(era).layers.map(layer => layer.id)
     assert.ok(ids.indexOf('city-kerbs') < ids.indexOf('lagoon-context'), era)
@@ -73,5 +77,108 @@ test('the inspection views keep the original water, land and shoreline', () => {
       assert.notEqual(layer('city-quays').layout?.visibility, 'none')
     }
     assert.equal(/** @type {any} */ (cityStyle(era).layers.find(item => item.id === 'city-water')).paint['fill-color'], '#5d918d')
+  }
+})
+
+test('the water bands along the quays are opaque, unblurred and a few metres wide', () => {
+  // Translucent or blurred offset lines draw dark wedges at every corner of the quays.
+  for (const era of editions) {
+    for (const id of ['city-water-depth', 'city-water-line']) {
+      const layer = /** @type {any} */ (cityStyle(era).layers.find(item => item.id === id))
+      assert.equal(layer.paint['line-opacity'], undefined, `${era} ${id}`)
+      assert.equal(layer.paint['line-blur'], undefined, `${era} ${id}`)
+      const [, , , , , maxZoom, width] = layer.paint['line-width']
+      assert.equal(maxZoom, 18)
+      // At zoom 18 one metre is about 4.8 pixels.
+      assert.ok(width <= 5 * 4.8, `${era} ${id} ${width}`)
+    }
+  }
+})
+
+/** Build styles as a browser with the canvas APIs the textures need would. */
+function withTextures(run) {
+  const saved = [globalThis.OffscreenCanvas, globalThis.createImageBitmap]
+  globalThis.OffscreenCanvas = /** @type {any} */ (class {})
+  globalThis.createImageBitmap = async () => /** @type {any} */ ({})
+  try {
+    return run()
+  } finally {
+    [globalThis.OffscreenCanvas, globalThis.createImageBitmap] = saved
+  }
+}
+
+test('the water and open ground carry the lagoon textures in the normal render only', () => {
+  const textured = (/** @type {any} */ layer) => JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('lagoon:water')
+  const ground = (/** @type {any} */ layer) => String(layer.paint?.['background-pattern'] ?? '').startsWith('lagoon:')
+  for (const era of editions) {
+    const style = withTextures(() => cityStyle(era))
+    assert.deepEqual(validateStyleMin(style), [], era)
+    assert.deepEqual(style.sprite, earlyTextureSprite)
+    const ids = style.layers.map(layer => layer.id)
+    for (const water of ['city-water', 'city-historic-ground', 'city-giudecca-water', 'city-giudecca-c1863-ground']) {
+      if (!ids.includes(water)) continue
+      // Each water fill is followed by its wide and close versions of the texture.
+      assert.deepEqual(ids.slice(ids.indexOf(water) + 1, ids.indexOf(water) + 3), [water + '-texture-far', water + '-texture'], era)
+    }
+    // The ground grain lies over the bare ground and the paved areas, under all water.
+    assert.deepEqual(style.layers.filter(ground).map(layer => layer.id), ['city-ground-texture'], era)
+    assert.equal(ids.indexOf('city-ground-texture'), ids.indexOf('city-paving') + 1, era)
+    assert.ok(ids.indexOf('city-ground-texture') < ids.indexOf('city-water'), era)
+    const patterned = style.layers.filter(textured)
+    assert.ok(patterned.length >= 4, era)
+    for (const layer of /** @type {any[]} */ (patterned)) {
+      const pattern = createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+      assert.equal(pattern.result, 'success', layer.id)
+      // Read per feature, so a tile packs the texture only where it draws water.
+      assert.equal(/** @type {any} */ (pattern).value.kind, 'source', layer.id)
+      const image = /** @type {any} */ (pattern).value.evaluate({ zoom: 14 }, { type: 3, properties: {} }).name
+      assert.equal(image.endsWith('-far'), layer.maxzoom === 15, layer.id)
+      assert.ok(ids.indexOf(layer.id) < ids.indexOf('lagoon-context'), layer.id)
+      // A texture never draws at a zoom where its water is hidden.
+      const water = /** @type {any} */ (style.layers.find(item => item.id === layer.id.replace(/-texture(-far)?$/, '')))
+      assert.ok((layer.minzoom ?? 0) >= (water.minzoom ?? 0), layer.id)
+    }
+    for (const options of modes.slice(1)) {
+      const inspection = withTextures(() => cityStyle(era, options))
+      assert.equal(inspection.sprite, undefined, `${era} ${JSON.stringify(options)}`)
+      assert.ok(!inspection.layers.some(layer => textured(layer) || ground(layer)), `${era} ${JSON.stringify(options)}`)
+    }
+    assert.ok(!cityStyle(era).layers.some(layer => textured(layer) || ground(layer)), era)
+  }
+})
+
+test('the city model fades into the present-day context through frames over the water inside its edge', () => {
+  const [west, south, east, north] = cityModelBounds
+  const { data } = /** @type {any} */ (cityStyle('1500').sources['lagoon-context-fade'])
+  const { features } = JSON.parse(readFileSync(new URL('../public' + data, import.meta.url), 'utf8'))
+  assert.equal(features.length, 32)
+  const covers = (/** @type {any} */ feature, /** @type {number[]} */ point) => feature.geometry.coordinates.some(
+    (/** @type {number[][][]} */ [shell, ...holes]) => insideFootprint(point, shell) && !holes.some(hole => insideFootprint(point, hole)))
+  for (const kind of ['water', 'land']) {
+    const frames = features.filter((/** @type {any} */ feature) => feature.properties.kind === kind)
+    assert.equal(frames.length, 16, kind)
+    for (const [index, { geometry, properties }] of frames.entries()) {
+      for (const [lng, lat] of geometry.coordinates.flat(2)) assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
+      if (index + 1 < frames.length) assert.ok(properties.opacity > frames[index + 1].properties.opacity)
+    }
+    assert.ok(frames[0].properties.opacity > 0.95)
+    assert.ok(frames.at(-1).properties.opacity < 0.05)
+  }
+  // Each point at the edge fades towards the context across it: open water at the
+  // west edge to the muted water, the island the east edge crosses to the muted land.
+  const under = (/** @type {number[]} */ point) => features.filter((/** @type {any} */ feature) => covers(feature, point))
+    .map((/** @type {any} */ feature) => feature.properties.kind)
+  assert.deepEqual(under([west + 0.00002, 45.425]), ['water'])
+  assert.deepEqual(under([12.37397, 45.440419]), ['land'])
+  const fade = /** @type {any} */ (cityStyle('1500').layers.find(layer => layer.id === 'lagoon-context-fade'))
+  assert.deepEqual(fade.paint['fill-color'], ['match', ['get', 'kind'], 'land', contextLand, contextWater])
+  for (const era of editions) {
+    const ids = cityStyle(era).layers.map(layer => layer.id)
+    assert.equal(ids.indexOf('lagoon-context-fade'), ids.indexOf('lagoon-context') + 1, era)
+    for (const options of modes.slice(1)) {
+      const style = cityStyle(era, options)
+      assert.equal(style.sources['lagoon-context-fade'], undefined, `${era} ${JSON.stringify(options)}`)
+      assert.ok(!style.layers.some(layer => layer.id === 'lagoon-context-fade'), `${era} ${JSON.stringify(options)}`)
+    }
   }
 })
