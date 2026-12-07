@@ -149,8 +149,9 @@ export function earlyStyle(eraId, {
       'mudflat', '#86765f', 'channel', bankColor, '#6b8880'],
     // Water and the shallow water over the flats meet without a seam; the soft shore layers carry the waterline.
     // Zoomed out over the whole lagoon the ink would trace the schematic outlines' long straight edges, so it fades in.
+    // MapLibre samples a data-driven value at whole zooms, so the fade starts on one.
     'line-opacity': painterly
-      ? ['interpolate', ['linear'], ['zoom'], 12.5, 0, 14, ['match', ['get', 'kind'], ['channel', 'mudflat'], 0, 0.22]]
+      ? ['interpolate', ['linear'], ['zoom'], 12, 0, 14, ['match', ['get', 'kind'], ['channel', 'mudflat'], 0, 0.22]]
       : 0.5,
     'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1],
   }
