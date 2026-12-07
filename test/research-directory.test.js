@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { editions } from '../src/catalog.js'
-import { checkCompleteness, checkEntries, cleanLink, editionIds, extractLinks } from '../scripts/research-directory.mjs'
+import { allPlaces, editions } from '../src/catalog.js'
+import {
+  areaEditions, checkCompleteness, checkEntries, citations, cleanLink, editionIds, extractLinks, readDirectory, researchFiles,
+} from '../scripts/research-directory.mjs'
 
 const note = {
   path: 'research/notes/districts/giudecca.md',
@@ -79,4 +81,13 @@ test('completeness names missing and stale entries in both directions', () => {
     'source has no entry: https://new.org/',
     'source entry matches nothing: https://gone.org/',
   ])
+})
+
+test('the directory lists every research note, data file and cited link, and each entry is complete', () => {
+  const directory = readDirectory()
+  const problems = [
+    ...checkEntries(directory, { areaEditionKeys: areaEditions(), placeIds: allPlaces.map(place => place.id) }),
+    ...checkCompleteness(directory, { files: researchFiles(), cited: citations() }),
+  ]
+  assert.deepEqual(problems, [], 'Add or correct the entries in research/directory/ (see AGENTS.md):\n' + problems.slice(0, 20).join('\n'))
 })

@@ -23,7 +23,15 @@ The eight city editions from 1500 through Today use local map data for the city 
 
 Open **Inspect the reconstruction** to see evidence grades for six attributes and read the sources. The city reviews link to period tracings, the 1808 parcel reference and shareable building audit samples. Today also includes ARPAV surveyed footprints and eaves where they overlap the modern mapped city. The built atlas provides JSON downloads for all 86 area–edition records (`/reviews/coverage.json`), the 30 early records (`/reviews/early-coverage.json`) and the 56 city records (`/district-tracings/coverage.json`). For 421 through c. 840, the review panel also links to a polygon-by-polygon audit (`/reviews/early-polygon-audit.json`). The records identify work awaiting historical verification. [Evidence and audit](research/notes/city/city-evidence.md) · [Cadastral sources](research/notes/city/cadastre.md) · [Regional building survey](research/notes/city/city-survey-evidence.md) · [Release and rollback](docs/city-release-handoff.md)
 
+## Research
+
+The research behind the atlas is in [`research/`](research/). The research notes are in `research/notes/` and the data files in `research/data/`. The [research directory](research/directory/) has a bilingual entry for every note and data file, every link the research cites, and every open question. The built atlas publishes it at `/research/` and `/it/research/`. There, readers can search and filter the sources, read each note, follow a place across time and see each area at each date with its review, sources and open questions. The map links each evidence source, place and area review to its entry. `npm test` fails when a research file or cited link has no entry.
+
 Historic comparisons are appropriate at district scale. The five plan registrations have 90th-percentile held-out errors of 37–92 m. The Landsat scene has 30 m pixels. Each edition provides its own coverage, credit, rights, and accuracy notes. Place markers locate the modern site. When an observation comes from a different year, the card gives its date. The stories and translations have not received independent specialist signoff.
+
+## Licences
+
+The code is under the [MIT licence](LICENSE). The research notes, reader text and the project's own data are under CC BY 4.0, with ODbL 1.0 for data derived from OpenStreetMap ([research and data licences](LICENSE-RESEARCH.md)). Each research file's licence is in the research directory.
 
 ## Verify and publish
 

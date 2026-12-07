@@ -16,6 +16,15 @@ When working through a plan or backlog, such as [the citywide plan](docs/citywid
 - Agent commands must not contain `rm -rf` or `rm -f`. Codex stops for an approval nobody answers, and reviewers have sat idle for up to 18 hours. Delete with `rm -r`, or leave scratch folders in the system temp folder. Put this rule in every agent brief.
 - Archive permissions and physical device runs still need people. Record them as open and keep the agents on everything else.
 
+## Research directory
+
+`research/` holds the research notes (`notes/`), the data files (`data/`) and the [research directory](research/directory/) (`directory/`). The directory has one bilingual entry for every note and data file, every link cited in `research/` or `src/`, and every open question. [`scripts/research-directory.mjs`](scripts/research-directory.mjs) defines the fields.
+
+- A PR that adds, moves or removes a research file, or cites a new link, adds or updates its entries in the same PR. `npm test` names each missing or stale entry.
+- Record each open question as an entry in `research/directory/gaps/`: what is missing, what would settle it and the notes that discuss it. Remove the entry when a PR settles it.
+- Mark anything read on the Austrian cadastre sheets `restricted` with `"public": false` until the archive's clearance is filed.
+- Each agent writes its own files in `research/directory/`, so no two agents edit the same file.
+
 ## Publishing
 
 The repository has no GitHub CI. The local checks below take about 10 seconds and are the merge gate.
