@@ -574,11 +574,11 @@ def source_catalogue(blocks, edges):
     return dict(sorted({
         **research, **period,
         'medieval-edges': dict(title='Atlas research layer: edges of built ground, parish cores and material mix, c. 1200 and c. 1346',
-                               url=f'{SOURCE_PAGE}/data/period-city/medieval-edges.json'),
+                               url=f'{SOURCE_PAGE}/research/data/period-city/medieval-edges.json'),
         'blocks-1500': dict(title='Atlas block groups and roof units for 1500',
-                            url=f'{SOURCE_PAGE}/data/period-city/blocks-1500.geojson.gz'),
+                            url=f'{SOURCE_PAGE}/research/data/period-city/blocks-1500.geojson.gz'),
         'citywide-dated-events': dict(title='Atlas register of dated changes',
-                                      url=f'{SOURCE_PAGE}/data/period-city/events.json'),
+                                      url=f'{SOURCE_PAGE}/research/data/period-city/events.json'),
         'osm-maddalena': dict(title='OpenStreetMap contributors, Rio Terà de la Maddalena, way 172200633 v12 (ODbL 1.0)',
                               url='https://www.openstreetmap.org/way/172200633/history/12'),
     }.items()))

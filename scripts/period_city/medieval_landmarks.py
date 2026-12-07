@@ -409,7 +409,7 @@ def landmark_sources(data, edges, records):
     catalogue.update({key: value for key, value in data['sources'].items() if key in cited})
     if 'period-appearance' in cited:
         catalogue['period-appearance'] = dict(title='Atlas period material library',
-                                              url=f'{SOURCE_PAGE}/data/period-appearance.json')
+                                              url=f'{SOURCE_PAGE}/research/data/period-appearance.json')
     return catalogue
 
 
