@@ -15,8 +15,10 @@ const revisions = JSON.parse(readFileSync(new URL('../public/city/revisions.geoj
 const points = {
   'san-marco-giardinetti-reali': [[12.3383, 45.4330]],
   // The surviving garden, the filled line of the 1933 cut and a patch beyond it.
-  'santa-croce-giardino-papadopoli': [[12.3207, 45.4385], [12.31995, 45.4380], [12.31955, 45.4380]],
+  'santa-croce-giardino-papadopoli': [[12.3207, 45.4385], [12.32005, 45.43765], [12.31955, 45.4380]],
 }
+// Inside the 1808 houses that 1846–1913 draw standing on and beside the line of the cut.
+const houses = [[12.321308, 45.438209], [12.319477, 45.437832], [12.31947, 45.438345], [12.319742, 45.438292], [12.31985, 45.438283]]
 
 function insideRing([x, y], ring) {
   let inside = false
@@ -44,6 +46,7 @@ test('the dated gardens draw from 1846 to 1913 in the modern map’s garden tone
     const ids = style.layers.map(item => item.id)
     assert.ok(ids.indexOf(cityGardenLayerId) < ids.indexOf('lagoon-context'))
     assert.ok(ids.indexOf('city-raised-ground') < ids.indexOf(cityGardenLayerId))
+    assert.ok(ids.indexOf(cityGardenLayerId) < ids.indexOf('city-streets'))
   }
   for (const options of [{ cadastre: true }, { tracings: true }]) {
     assert.equal(cityStyle('1846', options).sources[cityGardenLayerId], undefined)
@@ -57,6 +60,7 @@ test('each garden covers its site and keeps off water dated to its editions', ()
     const [ring] = geometry.coordinates
     assert.deepEqual(ring[0], ring.at(-1))
     for (const point of points[properties.id]) assert.ok(insideRing(point, ring), `${properties.id} ${point}`)
+    for (const point of houses) assert.ok(!insideRing(point, ring), `${properties.id} ${point}`)
   }
   // The 1933 cut is land in every garden edition, and the garden takes its line.
   const cut = revisions.features.find(feature => feature.properties.id === 'rio-novo-cut-before')
@@ -90,6 +94,7 @@ test('the inspector grades each garden in both languages, with no D, and only in
   assert.match(reali('1846'), /1857/)
   assert.match(reali('1846'), /leaves the avenue out/)
   assert.doesNotMatch(reali('1913'), /leaves the avenue out/)
+  assert.match(featureEvidence('1846', 'san-marco-giardinetti-reali').attributes.position.note.en, /Palazzo e Giardin Regio in 1846/)
 })
 
 test('the inspection views colour the gardens by grade', () => {
