@@ -36,7 +36,7 @@ export function cleanLink(link) {
   let url = link.replace(/&amp;/g, '&')
   for (;;) {
     const last = url.at(-1)
-    if ('.,;:!?*_'.includes(last)) url = url.slice(0, -1)
+    if (".,;:!?*_'".includes(last)) url = url.slice(0, -1)
     else if (last === ')' && (url.match(/\(/g) ?? []).length < (url.match(/\)/g) ?? []).length) url = url.slice(0, -1)
     else return url
   }
@@ -44,11 +44,12 @@ export function cleanLink(link) {
 
 /**
  * Every distinct link in a text. A link that code finishes at run time, by a template literal or by joining
- * strings, is skipped. In CSV a comma ends the field, so it ends the link.
+ * strings, is skipped. In CSV a comma ends the field, so it ends the link. Only in code does an apostrophe
+ * end a link: elsewhere it belongs to it, as in `Pietra_d'Istria`.
  */
-export function extractLinks(text, { csv = false } = {}) {
+export function extractLinks(text, { csv = false, code = false } = {}) {
   const links = new Set()
-  const pattern = csv ? /https?:\/\/[^\s"'<>`\]\\{}|^,]+/g : /https?:\/\/[^\s"'<>`\]\\{}|^]+/g
+  const pattern = new RegExp('https?://[^\\s"<>`\\]\\\\{}|^' + (code ? "'" : '') + (csv ? ',' : '') + ']+', 'g')
   for (const match of text.matchAll(pattern)) {
     const rest = text.slice(match.index + match[0].length, match.index + match[0].length + 8)
     if (/^[${]|^['"`]\s*\+/.test(rest)) continue
@@ -61,7 +62,8 @@ export function extractLinks(text, { csv = false } = {}) {
 /** Map of each cited link to the sorted files that cite it. */
 export function citations(root = repoRoot, files = researchFiles(root).cited) {
   const cited = new Map()
-  for (const path of files) for (const url of extractLinks(readFileSync(join(root, path), 'utf8'), { csv: path.endsWith('.csv') })) {
+  const options = path => ({ csv: path.endsWith('.csv'), code: /\.(m?js|py)$/.test(path) })
+  for (const path of files) for (const url of extractLinks(readFileSync(join(root, path), 'utf8'), options(path))) {
     if (!cited.has(url)) cited.set(url, [])
     cited.get(url).push(path)
   }

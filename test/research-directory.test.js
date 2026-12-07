@@ -36,7 +36,13 @@ test('links lose trailing prose punctuation and unmatched brackets but keep thei
 test('links that are not citations are not catalogued', () => {
   assert.deepEqual(extractLinks('`https://iiif.example.org/${id}/full` http://www.w3.org/2000/svg http://127.0.0.1:4188 https://ok.org'), ['https://ok.org'])
   assert.deepEqual(extractLinks('"https://a.org/x" "https://a.org/x"'), ['https://a.org/x'])
-  assert.deepEqual(extractLinks("const href = 'https://www.openstreetmap.org/way/' + id, other = \"https://b.org/\""), ['https://b.org/'])
+  assert.deepEqual(extractLinks("const href = 'https://www.openstreetmap.org/way/' + id, other = \"https://b.org/\"", { code: true }), ['https://b.org/'])
+})
+
+test('an apostrophe belongs to the link except where code quotes it', () => {
+  assert.deepEqual(extractLinks("[Pietra](https://it.wikipedia.org/wiki/Pietra_d'Istria) and 'https://q.org/'"),
+    ["https://it.wikipedia.org/wiki/Pietra_d'Istria", 'https://q.org/'])
+  assert.deepEqual(extractLinks("source: 'https://it.wikipedia.org/wiki/Pietra_d', note", { code: true }), ['https://it.wikipedia.org/wiki/Pietra_d'])
 })
 
 test('a CSV field ends its link but a comma inside prose or a query does not', () => {
