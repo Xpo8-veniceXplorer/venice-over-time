@@ -14,7 +14,7 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 | c. 540 | 15 / 44 | 1 | 13 | 39 | 11 / 8 / 12 / 8 | 18 / 124.93 km² |
 | c. 700 | 11 / 11 | 0 | 11 | 38 | 11 / 6 / 9 / 12 | 13 / 123.07 km² |
 | c. 840 | 20 / 22 | 5 | 20 | 40 | 12 / 6 / 6 / 16 | 14 / 126.08 km² |
-| c. 1200 | — | — | — | 121 | 19 / 44 / 8 / 50 | 80 / 133.37 km² |
+| c. 1200 | — | — | — | 121 | 19 / 44 / 8 / 50 | 80 / 133.36 km² |
 | c. 1346 | — | — | — | 138 | 23 / 43 / 7 / 65 | 91 / 134.71 km² |
 
 Before 900 each terrain zone is one record, a multipolygon whose parts the 2002 channels and the Rivoalto rii separate. The four editions hold 879, 908, 931 and 917 parts. From c. 1200 each part is its own record. All six editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)

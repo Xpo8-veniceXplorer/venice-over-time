@@ -61,7 +61,9 @@ test('the later dry-dock sector is water-sensitive while the episcopal locality 
 
 test('the medieval San Marco basin reaches the 1500 waterfront while the Molo, Dogana and Zattere stay dry', () => {
   // Ground and flats seaward of the dated edges, which follow the 1500 shore.
-  const basin = [[12.3370, 45.4320], [12.3390, 45.4312], [12.3385, 45.4300], [12.3345, 45.4282], [12.3445, 45.4334]]
+  const basin = [[12.3370, 45.4320], [12.3390, 45.4312], [12.3385, 45.4300], [12.3345, 45.4282], [12.3445, 45.4334],
+    // Off the Dogana and along the Zattere, where the ring follows the shore.
+    [12.33526, 45.4297], [12.3280, 45.4290], [12.32299, 45.42961]]
   const shore = [[12.3402, 45.4337], [12.3360, 45.4307], [12.3300, 45.4290]]
   for (const era of ['c1200', 'c1346']) {
     for (const water of scenarios) {
