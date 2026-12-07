@@ -184,7 +184,7 @@
   </symbol>
   <path id="b-arch" d="M14 27Q50 4 86 27M6 27H94M20 22Q50 -1 80 22"/>
   <symbol id="mini-1500" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid slice"><rect width="100" height="34" fill="#F1E5C9"/><rect y="24" width="100" height="10" fill="url(#p-pw)"/><path d="M4 22H40L50 14 60 22H96M12 22v8M24 22v8M36 22v8M64 22v8M76 22v8M88 22v8M46 17v13M54 17v13" fill="none" stroke="#4E3519" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="mini-1729" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid slice"><rect width="100" height="34" fill="#F1E5C9"/><rect y="27" width="100" height="7" fill="url(#p-pw)"/><use href="#b-arch" fill="none" stroke="#4E3519" stroke-width="2.2" stroke-linecap="round"/><path d="M28 19Q50 5 72 19" fill="none" stroke="#5E4221" stroke-width="3" stroke-dasharray="2 3"/></symbol>
+  <symbol id="vx-mark" viewBox="0 0 28 32"><path d="M14 30.5S3.5 19.4 3.5 11.8a10.5 10.5 0 0 1 21 0C24.5 19.4 14 30.5 14 30.5Z" fill="#fff" stroke="#14314F" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.6 7.6 14 20.2l5.4-12.6" fill="none" stroke="#970610" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="mini-today" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid slice"><rect width="100" height="34" fill="#DDF0F0"/><rect y="27" width="100" height="7" fill="#BFE2E4"/><use href="#b-arch" fill="none" stroke="#0E7A7E" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="mini-none" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid slice"><rect width="100" height="34" fill="#F4F0E9"/><path d="M8 27H92" stroke="#CDBFA8" stroke-width="2" stroke-dasharray="4 4"/></symbol>
 

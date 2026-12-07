@@ -22,11 +22,11 @@ test('the notices give the installed packages and, at their compiled versions, t
   const packages = bundledPackages([
     '\0' + maplibre + '?commonjs-es-import',
     '\0' + join(modules, 'openseadragon/build/openseadragon/openseadragon.js') + '?commonjs-module',
-    join(modules, '@fontsource-variable/plus-jakarta-sans/index.css'),
+    join(modules, '@fontsource-variable/roboto/index.css'),
     join(root, 'src/app.js'),
   ], root)
   const listed = new Set(packages.map(({ name, version }) => name + '@' + version))
-  for (const name of ['maplibre-gl', 'openseadragon', '@fontsource-variable/plus-jakarta-sans'])
+  for (const name of ['maplibre-gl', 'openseadragon', '@fontsource-variable/roboto'])
     assert.ok(packages.some(entry => entry.name === name && !entry.via), name)
   for (const { name, version } of record.packages) assert.ok(listed.has(name + '@' + version), name + '@' + version)
   assert.ok(listed.has('tslib@' + record.packages.find(({ name }) => name === 'tslib').version), 'TypeScript helpers')
@@ -35,7 +35,7 @@ test('the notices give the installed packages and, at their compiled versions, t
   assert.deepEqual([...listed], [...listed].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })))
 
   const notices = noticesText(packages)
-  assert.match(notices, /Copyright 2020 The Plus Jakarta Sans Project Authors/)
+  assert.match(notices, /Copyright 2011 The Roboto Project Authors/)
   assert.match(notices, /SIL OPEN FONT LICENSE Version 1\.1/)
   assert.match(notices, /Copyright \(c\) 2023, MapLibre contributors/)
   assert.match(notices, new RegExp(`^kdbush ${record.packages.find(({ name }) => name === 'kdbush').version} \\(ISC\\), compiled into maplibre-gl ${record.version}$`, 'm'))

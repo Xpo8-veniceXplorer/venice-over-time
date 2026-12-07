@@ -34,7 +34,7 @@ for (const [path, name] of [['/', 'Third-party notices'], ['/it/', 'Licenze di t
     const response = await request.get(new URL(href, page.url()).href)
     expect(response.ok()).toBe(true)
     const notices = await response.text()
-    for (const entry of [/^maplibre-gl \d/m, /^three \d/m, /^openseadragon \d/m, /^@fontsource-variable\/plus-jakarta-sans \d/m])
+    for (const entry of [/^maplibre-gl \d/m, /^three \d/m, /^openseadragon \d/m, /^@fontsource-variable\/roboto \d/m])
       expect(notices).toMatch(entry)
     expect(notices).toContain('SIL OPEN FONT LICENSE Version 1.1')
   })

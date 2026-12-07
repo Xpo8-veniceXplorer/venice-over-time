@@ -194,7 +194,7 @@ export function installSceneDoubles() {
   const hooks = registerHooks({
     resolve(specifier, context, next) {
       let url
-      if (specifier.endsWith('.css') || specifier === '@fontsource-variable/plus-jakarta-sans') url = 'scene:css'
+      if (specifier.endsWith('.css') || specifier === '@fontsource-variable/roboto') url = 'scene:css'
       if (specifier === 'maplibre-gl') url = 'scene:map'
       if (specifier === 'openseadragon') url = 'scene:print'
       if (specifier === 'three' && context.parentURL?.endsWith('/src/engraving.js')) url = 'scene:three'

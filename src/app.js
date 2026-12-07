@@ -1,4 +1,4 @@
-import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/roboto'
 import './style.css'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
