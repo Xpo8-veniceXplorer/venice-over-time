@@ -760,25 +760,37 @@ body:has(#reader:target) #app {
   font-size: 0.72rem;
   font-weight: 700;
 }
+/* Each source is a card: what it is, and a way to open the original. */
 .citation {
   display: flex;
-  gap: 7px;
-  align-items: flex-start;
+  gap: 10px;
+  align-items: center;
   line-height: 1.4;
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 1px solid #e1d9c9;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dark);
   text-decoration: none;
-  font-size: 0.71rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
+.citation:hover {
+  border-color: var(--brick);
+}
 .citation .icon {
-  width: 15px;
-  height: 16px;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--rose);
+  color: var(--brick);
 }
 .citation span:last-child {
   margin-left: auto;
+  color: var(--brick);
 }
 .across {
   margin: 17px 2px 11px;
@@ -1872,4 +1884,53 @@ dialog input {
   .mast-actions .contribute {
     display: none;
   }
+}
+
+/* The evidence grades in plain words, and the inspector as the place card's main action. */
+.how-sure {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--pale);
+}
+.how-sure h4 {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.how-sure p {
+  color: var(--muted);
+}
+.how-sure .grade-legend {
+  margin-top: 8px;
+  gap: 6px;
+}
+.how-sure .grade-key {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.notes[data-review] {
+  background: var(--brick);
+  color: #fff;
+  font-weight: 700;
+}
+/* The reconstruction's own source reads as a card too. */
+.model-note > a {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.model-note > a:hover {
+  border-color: var(--brick);
 }
