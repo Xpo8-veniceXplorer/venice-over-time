@@ -1,6 +1,7 @@
 import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
+import { addCityGardens } from './city-gardens.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -450,6 +451,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     ],
   }
   if (!cadastre && !tracings) addCityPaving(style, id, grade)
+  if (!cadastre && !tracings) addCityGardens(style, id, grade, garden)
   if (id === '1500' && !cadastre && !tracings) {
     style.layers.push({
       id: 'city-redentore-locator',

@@ -8,6 +8,7 @@ import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-ev
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
 import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
+import { cityGardenEvidence } from './city-gardens.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -237,6 +238,8 @@ export function featureEvidence(eraId, id) {
     record.attributes.date.sourceIds = zeccaCourt.conversion
     return record
   }
+  const garden = cityGardenEvidence(eraId, id)
+  if (garden) return garden
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
