@@ -221,6 +221,13 @@ export function earlyStyle(eraId, {
       layout: { 'line-join': 'round' },
       paint: { 'line-color': groundColor, 'line-width': metresAtLeast(26, 10), 'line-blur': metresAtLeast(26, 10), 'line-opacity': 0.75 },
     },
+    // A soft, darker fringe of reeds along each marsh edge.
+    {
+      id: 'early-marsh-fringe', type: 'line', source: 'early-landscape',
+      filter: ['==', ['get', 'classification'], 'marsh'],
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': mix(colors.marsh, '#24331d', 0.55), 'line-width': metres(9, 1), 'line-blur': metres(6, 1), 'line-opacity': 0.45 },
+    },
   ] : []
   /** @type {import('maplibre-gl').StyleSpecification} */
   const style = {
