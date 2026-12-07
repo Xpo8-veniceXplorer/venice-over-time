@@ -19,7 +19,7 @@ Each modelled attribute (position, footprint, height, roof, appearance and date)
 | C · Inferred | Reasoned from later or comparable evidence, with the reasoning written down |
 | D · Placeholder | A stand-in value where no evidence fixes the attribute yet. In a detailed site, only the height and roof of a feature dated before 900 may be graded D. |
 
-A change that raises a grade needs the source that justifies it. [Evidence and audit](docs/city-evidence.md) and [Historical sources](docs/city-sources.md) describe the rules, and [Rights](docs/rights.md) lists the terms of every source the build ships.
+A change that raises a grade needs the source that justifies it. [Evidence and audit](research/notes/city/city-evidence.md) and [Historical sources](research/notes/city/city-sources.md) describe the rules, and [Rights](docs/rights.md) lists the terms of every source the build ships.
 
 ## Working on the code
 

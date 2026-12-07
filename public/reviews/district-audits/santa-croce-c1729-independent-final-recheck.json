@@ -85,14 +85,14 @@
       ],
       "finding": "The modern Santa Chiara outline stood in place of 1808 parcel 2706, whose roof unit was cut around it into seven parts.",
       "fix": "PR #281 (cause register-coverage): an outline outside the six sestieri that lies mostly on register land is classed against the register.",
-      "evidence": "osm-18047380-c5d68a8680935ea5 draws nothing in 1500, c. 1729 or 1846. The roof unit draws whole at 12.4 m, period-city-blocks, grades CCCCCC (evidence b64): its two tile fragments, clipped to their tile bounds, join into one polygon of 4,849 m² against the 4,955 m² of its outline in data/period-city/blocks-c1729.geojson.gz, intersection over union 0.976.",
+      "evidence": "osm-18047380-c5d68a8680935ea5 draws nothing in 1500, c. 1729 or 1846. The roof unit draws whole at 12.4 m, period-city-blocks, grades CCCCCC (evidence b64): its two tile fragments, clipped to their tile bounds, join into one polygon of 4,849 m² against the 4,955 m² of its outline in research/data/period-city/blocks-c1729.geojson.gz, intersection over union 0.976.",
       "outcome": "holds"
     },
     {
       "id": "period-city-rio-de-l-isola-san-giacomo-fill",
       "attribute": "date",
       "finding": "Date C (1968) rested only on two lists from Zucchetta, and the card cited only the 1808 cadastre.",
-      "fix": "EV2 (PR #282): 1966–1968, grade C, with Caniato’s account added to data/period-city/events.json and to the card (src/evidence-revisions.js).",
+      "fix": "EV2 (PR #282): 1966–1968, grade C, with Caniato’s account added to research/data/period-city/events.json and to the card (src/evidence-revisions.js).",
       "evidence": "Caniato, “Passato e presente dei rii veneziani”, Insula Quaderni 2 (2000), pp. 41–44, opened: the author, of the Archivio di Stato di Venezia, went to see the “rio terà de l’isola” at San Giacomo da l’Orio a few months after the flood of 4 November 1966, “interrato fra il 1966 e il 1967”, and notes that the 1963 town plan did not provide for it. That account is independent of Zucchetta’s 1968. The card of rio-de-l-isola-san-giacomo-fill-before in 1500 and c. 1729 cites the 1808 cadastre, the event list and Caniato, gives 1966–1968 with date grade C in English and Italian, and keeps the canal open.",
       "outcome": "holds",
       "decision": "Two independent accounts that differ by a year, and no primary record, support the range at C. The exact year needs archive work."

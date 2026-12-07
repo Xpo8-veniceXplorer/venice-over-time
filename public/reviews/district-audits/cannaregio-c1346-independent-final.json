@@ -19,7 +19,7 @@
  "bakeCommit": "0beff464057755c8d47dc1839b961dcab16b05ca",
  "sample": {
   "run": "cannaregio-c1346-final-0beff464",
-  "method": "The ordinary population is the row’s houses and open plots in the block export and the 1808 canal reaches of the canal export whose largest overlap is Cannaregio in `data/production-areas.geojson`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only the late rows. Mandatory IDs are the row’s site features from `earlyInventory()`, the churches and palaces whose parts lie in Cannaregio, and the canal reaches of fills dated after the edition.",
+  "method": "The ordinary population is the row’s houses and open plots in the block export and the 1808 canal reaches of the canal export whose largest overlap is Cannaregio in `research/data/production-areas.geojson`. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only the late rows. Mandatory IDs are the row’s site features from `earlyInventory()`, the churches and palaces whose parts lie in Cannaregio, and the canal reaches of fills dated after the edition.",
   "population": 2980,
   "ordinary": [
    "c1346-epfl1808-11415-block-0f3c76960dd27e16",
@@ -289,7 +289,7 @@
     "roof": "D"
    },
    "finding": "Open water, marsh and ground have no roof, so the roof is N. The same three features already carry N in c. 1200, and PR #266 gave the northern and Lido terrain N for the same reason.",
-   "resolution": "Fixed in data/early-medieval.json and re-checked."
+   "resolution": "Fixed in research/data/early-medieval.json and re-checked."
   },
   {
    "ids": [
@@ -402,7 +402,7 @@
   "https://doi.org/10.15184/aqy.2017.164",
   "https://doi.org/10.1017/S0003598X00088268"
  ],
- "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
+ "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot research/data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
  "registryEntry": {
   "status": "passed",
   "reviewer": "Independent final review · cannaregio (Claude)",

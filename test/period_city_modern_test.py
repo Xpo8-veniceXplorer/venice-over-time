@@ -122,7 +122,7 @@ class ModernPeriodCityTest(unittest.TestCase):
         self.assertEqual(rows['small']['type'], 'casa')
 
     def test_parts_that_tag_their_own_roof_stand_at_their_eaves(self):
-        # data/period-city/tagged-roofs.json: a part takes its own CTRN record, else its tag less roof:height. A raised
+        # research/data/period-city/tagged-roofs.json: a part takes its own CTRN record, else its tag less roof:height. A raised
         # top, a part without a roof shape and a tower above the record covering it keep the tag.
         buildings = {'nave': box(0, 0, 20, 10), 'body': box(30, 0, 50, 10), 'top': box(60, 0, 70, 10),
                      'tower': box(80, 0, 86, 6), 'flat': box(100, 0, 110, 10), 'small': box(120, 0, 140, 10)}

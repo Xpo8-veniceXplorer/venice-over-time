@@ -55,7 +55,7 @@ test('every mandatory Santa Croce 1997 and Today feature cites a source for each
 
 test('a Today pipeline wall explains its outline apart from its height method in both languages', () => {
   // Evidence keys are numbered by the bake, so find them by their notes.
-  const { records } = JSON.parse(readFileSync(new URL('../data/period-city/tile-evidence.json', import.meta.url), 'utf8'))
+  const { records } = JSON.parse(readFileSync(new URL('../research/data/period-city/tile-evidence.json', import.meta.url), 'utf8'))
   const keyFor = (kind, phrase) => Object.keys(records).find(key => records[key].kind === kind && records[key].note.en.startsWith(phrase))
   const blockMedian = keyFor('city-today', 'The height is the median surveyed eaves of the matched neighbours')
   const carriedBack = keyFor('city-1997', 'The 1997 pipeline has no entry for this component')

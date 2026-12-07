@@ -63,13 +63,13 @@
       ],
       "finding": "The held wall drew a 5 m placeholder with all six grades D.",
       "fix": "PR #281: heldWallEditions in src/domestic-facades.js limits the Calle Gambara hold to 1500–1913.",
-      "evidence": "In 1997 the wall draws 19.33 m, height_source period-city-1997, height_method arpav-ctrn-edifici, height_source_id 2833869, grades CCCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The 39 CTRN records that data/period-city/today-heights.json.gz locates in the outline have eaves of 5.38–27.68 m in data/ctrn-venice.json.gz, and their lower median is 19.33 m, record 2833869, as the card says. Slots 0–5 still draw the 5 m hold, so the 1846 court record is unaffected. The card, titled “Ordinary building, September 1997”, grades all six attributes C with the pipeline note in both languages and no longer mentions a hold, and the download marks the wall retiredInBake with height grade C. In the close view the courtyard block, about 40 m west of the Accademia bridge foot, rises above its neighbours with its courts open.",
+      "evidence": "In 1997 the wall draws 19.33 m, height_source period-city-1997, height_method arpav-ctrn-edifici, height_source_id 2833869, grades CCCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The 39 CTRN records that research/data/period-city/today-heights.json.gz locates in the outline have eaves of 5.38–27.68 m in research/data/ctrn-venice.json.gz, and their lower median is 19.33 m, record 2833869, as the card says. Slots 0–5 still draw the 5 m hold, so the 1846 court record is unaffected. The card, titled “Ordinary building, September 1997”, grades all six attributes C with the pipeline note in both languages and no longer mentions a hold, and the download marks the wall retiredInBake with height grade C. In the close view the courtyard block, about 40 m west of the Accademia bridge foot, rises above its neighbours with its courts open.",
       "outcome": "holds"
     }
   ],
   "sameCause": {
-    "en": "The causes dorsoduro-packet and gambara changed only these 19 walls in 1997, and all 19 were checked on the tiles and in both reader languages, with no draw. The download is the one place where the same cause still shows; the Gambara wall’s own download record is marked retiredInBake and holds. docs/period-city.md and docs/period-city-modern.md still said the Dorsoduro packet keeps its other grades, and this PR corrects them.",
-    "it": "Le cause dorsoduro-packet e gambara hanno modificato nel 1997 solo questi 19 muri, e tutti e 19 sono stati verificati sulle tessere e nel lettore in entrambe le lingue, senza estrazione. Il file scaricabile è l’unico punto in cui la stessa causa resta visibile; la voce del muro di calle Gambara nel file è segnata retiredInBake e regge. docs/period-city.md e docs/period-city-modern.md dicevano ancora che la scheda di Dorsoduro mantiene gli altri gradi, e questa PR li corregge."
+    "en": "The causes dorsoduro-packet and gambara changed only these 19 walls in 1997, and all 19 were checked on the tiles and in both reader languages, with no draw. The download is the one place where the same cause still shows; the Gambara wall’s own download record is marked retiredInBake and holds. research/notes/city/period-city.md and research/notes/city/period-city-modern.md still said the Dorsoduro packet keeps its other grades, and this PR corrects them.",
+    "it": "Le cause dorsoduro-packet e gambara hanno modificato nel 1997 solo questi 19 muri, e tutti e 19 sono stati verificati sulle tessere e nel lettore in entrambe le lingue, senza estrazione. Il file scaricabile è l’unico punto in cui la stessa causa resta visibile; la voce del muro di calle Gambara nel file è segnata retiredInBake e regge. research/notes/city/period-city.md e research/notes/city/period-city-modern.md dicevano ancora che la scheda di Dorsoduro mantiene gli altri gradi, e questa PR li corregge."
   },
   "visibleErrors": 0,
   "verdict": "corrections-required",
@@ -79,11 +79,11 @@
     "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties; event surfaces through `featureEvidence`.",
     "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the five rows of this re-check and their detailed sites (Accademia, Salute, San Stae, Guglie), plus close views of each fix, on a local release build of cd803964 in Chrome at 1280×800. Images not committed.",
     "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area dorsoduro --era 1997 --run rcwest`, 666 walls, tallied by grades and review profile.",
-    "CTRN lower median recomputed from the 39 surveyIds of today-heights in data/ctrn-venice.json.gz: 19.33 m, record 2833869.",
+    "CTRN lower median recomputed from the 39 surveyIds of today-heights in research/data/ctrn-venice.json.gz: 19.33 m, record 2833869.",
     "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
   ],
   "sourcesOpened": [],
-  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot data/ctrn-venice.json.gz and the packet from data/district-work/dorsoduro-1997-ordinary-review.json.",
+  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot research/data/ctrn-venice.json.gz and the packet from research/data/district-work/dorsoduro-1997-ordinary-review.json.",
   "bakeCorrections": [
     {
       "id": "dorsoduro-1997-download-pipeline-grades",
@@ -102,8 +102,8 @@
         "it": "public/reviews/ordinary/dorsoduro-1997.json elenca le 15 disposizioni del profilo unlocated sotto un profilo con grado D per ogni attributo e i tre muri Formenti sotto profili con grado D per copertura e aspetto, e in ogni modello del muro riporta solo il grado dell’altezza della pipeline. Dalla rielaborazione I2 le tessere e il lettore assegnano C a tutti e sei gli attributi di questi muri, perciò il file scaricabile, che il lettore collega dalle loro schede, li contraddice su 81 valori."
       },
       "fix": {
-        "en": "In scripts/ordinary_review.py, record in the wall model of each signed wall of a retired packet the pipeline grade of every attribute its profile grades D, as height_grade is recorded now, or list those walls under a key that says the pipeline grade replaced the packet’s D. Re-bake so the download carries it, and update the Dorsoduro 1997 paragraph of docs/period-city.md.",
-        "it": "In scripts/ordinary_review.py registrare nel modello di ogni muro firmato di una scheda ritirata il grado della pipeline per ogni attributo che il profilo classifica D, come oggi si registra height_grade, oppure elencare quei muri sotto una chiave che dica che il grado della pipeline ha sostituito la D della scheda. Rielaborare perché il file scaricabile lo riporti, e aggiornare il paragrafo su Dorsoduro 1997 di docs/period-city.md."
+        "en": "In scripts/ordinary_review.py, record in the wall model of each signed wall of a retired packet the pipeline grade of every attribute its profile grades D, as height_grade is recorded now, or list those walls under a key that says the pipeline grade replaced the packet’s D. Re-bake so the download carries it, and update the Dorsoduro 1997 paragraph of research/notes/city/period-city.md.",
+        "it": "In scripts/ordinary_review.py registrare nel modello di ogni muro firmato di una scheda ritirata il grado della pipeline per ogni attributo che il profilo classifica D, come oggi si registra height_grade, oppure elencare quei muri sotto una chiave che dica che il grado della pipeline ha sostituito la D della scheda. Rielaborare perché il file scaricabile lo riporti, e aggiornare il paragrafo su Dorsoduro 1997 di research/notes/city/period-city.md."
       },
       "featureIds": [
         "osm-1388413090-117cfbc18c9d254c",

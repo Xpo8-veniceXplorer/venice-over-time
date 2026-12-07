@@ -16,7 +16,7 @@
     "revision": "317cd94a7b7f",
     "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
-  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
+  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (research/data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
     "run": "giudecca-1997-final-0beff46",
@@ -1891,7 +1891,7 @@
           "height",
           "roof"
         ],
-        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826073) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. research/notes/districts/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826073) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826081-1997",
@@ -1908,7 +1908,7 @@
           "height",
           "roof"
         ],
-        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826081) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. research/notes/districts/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826081) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826083-1997",
@@ -1925,7 +1925,7 @@
           "height",
           "roof"
         ],
-        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826083) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. research/notes/districts/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826083) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-ex-fregnan-lot-1-ctrn-2826089-1997",
@@ -1942,7 +1942,7 @@
           "height",
           "roof"
         ],
-        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. docs/district-work/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826089) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
+        "record": "Ex-Fregnan Lot 1 range drawn flat with height and roof D. research/notes/districts/giudecca.md dates Lot 1 to 1989 and identifies its principal ranges on the August 1996 and 1999 aerials; only Lot 2 has an unresolved state in September 1997. The range’s own CTRN record (2826089) gives a later base-to-eaves height, so more than the presence of built ground is known and the owner’s rule requires C. Position, footprint, appearance and date hold. Corrected in review round 1."
       },
       {
         "id": "giudecca-land-main-island-01",
@@ -2470,7 +2470,7 @@
         "height",
         "roof"
       ],
-      "change": "Extrude the four Ex-Fregnan Lot 1 ranges in 1997 from their own CTRN records (2826073, 2826081, 2826083: 11.07 m eaves; 2826089: 11.07 m eaves on a 3.41 m base), as the Today edition already does, with persistence from the 1996 and 1999 aerials, and grade height and roof C (data/district-work/giudecca-modern.json and public/city/giudecca-1997.geojson)."
+      "change": "Extrude the four Ex-Fregnan Lot 1 ranges in 1997 from their own CTRN records (2826073, 2826081, 2826083: 11.07 m eaves; 2826089: 11.07 m eaves on a 3.41 m base), as the Today edition already does, with persistence from the 1996 and 1999 aerials, and grade height and roof C (research/data/district-work/giudecca-modern.json and public/city/giudecca-1997.geojson)."
     },
     {
       "ids": [

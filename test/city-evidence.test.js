@@ -318,9 +318,9 @@ test('Accademia platform decks are scoped and sourced as an approximate Today su
 })
 
 test('each modeled fish-market feature keeps its dated trace grades and mandatory review', () => {
-  const packet = JSON.parse(readFileSync(new URL('../data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
+  const packet = JSON.parse(readFileSync(new URL('../research/data/district-work/san-polo-market-1886-1913.json', import.meta.url), 'utf8'))
   // The final reviews' corrections to the published records apply on top of the packet grades.
-  const regrades = JSON.parse(readFileSync(new URL('../data/district-work/final-review-regrades.json', import.meta.url), 'utf8')).regrades
+  const regrades = JSON.parse(readFileSync(new URL('../research/data/district-work/final-review-regrades.json', import.meta.url), 'utf8')).regrades
   for (const { properties: { id, first, grades: packetGrades, sourceIds, kind } } of packet.features) {
     const grades = Object.fromEntries(Object.entries(packetGrades).map(([attribute, grade]) =>
       [attribute, regrades.find(row => row.id === id && row.attribute === attribute)?.grade ?? grade]))

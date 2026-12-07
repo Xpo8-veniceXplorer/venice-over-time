@@ -1,4 +1,4 @@
-import facadeTypes from '../data/facade-types.json' with { type: 'json' }
+import facadeTypes from '../research/data/facade-types.json' with { type: 'json' }
 import { periodAppearanceSources } from './period-materials.js'
 import { escape as h } from './markup.js'
 

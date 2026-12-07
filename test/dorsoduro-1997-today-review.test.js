@@ -10,8 +10,8 @@ import { evidenceAttributes } from '../src/evidence-editions.js'
 import { escape as html } from '../src/template.js'
 import { gunzipSync } from 'node:zlib'
 
-const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
-const city1997 = Object.fromEntries(JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/city-1997.geojson.gz', import.meta.url))))
+const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/today-heights.json.gz', import.meta.url))))
+const city1997 = Object.fromEntries(JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/city-1997.geojson.gz', import.meta.url))))
   .features.map(({ id, properties }) => [id, properties]))
 // The pipeline value each edition's re-bake applies. A 1997 wall without a 1997 row carries the Today estimate back.
 const pipelineHeight = { 6: id => city1997[id]?.height ?? todayHeights[id]?.height, 7: id => todayHeights[id]?.height }
@@ -134,7 +134,7 @@ test('The Dorsoduro 1997 and Today stage records draw the 5% sample from active 
         const finding = row.attributes[attribute]
         const tileGrade = walls[0][attribute + '_grade'] ?? 'C'
         // The re-bake applied the pending bake corrections: pipeline grades replace reviewed D grades, and Today
-        // publishes the mapped outline at B (docs/period-city-modern.md). A grade may only improve.
+        // publishes the mapped outline at B (research/notes/city/period-city-modern.md). A grade may only improve.
         if (finding.grade !== tileGrade) {
           const pipeline = slot === 7 && attribute === 'footprint' ? 'B' : 'C'
           assert.ok(tileGrade === pipeline && 'ABCD'.indexOf(pipeline) < 'ABCD'.indexOf(finding.grade) &&

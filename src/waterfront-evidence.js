@@ -1,4 +1,4 @@
-import waterfront from '../data/waterfront-landings.json' with { type: 'json' }
+import waterfront from '../research/data/waterfront-landings.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const imageryRights = bi('Citation only. Redistribution and tracing permissions remain unconfirmed.',
@@ -35,7 +35,7 @@ const formLimits = bi(
   'The 5 m shelter height, flat roof and display colours are schematic. The exact 1997 outlines, gangway layout, levels and finishes remain unverified.',
   'L’altezza di 5 m, la copertura piana e i colori dell’approdo sono schematici. Restano da verificare le sagome precise, la disposizione delle passerelle, le quote e le finiture nel 1997.')
 const ledger = addReference('ferry-platform-ledger', 'Ferry platform evidence ledger', 'Venice Over Time',
-  'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2f6717e94cf77e49fc8e73f8c75d625d674a1bd1/docs/district-work/ferry-platforms.csv', {
+  'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2f6717e94cf77e49fc8e73f8c75d625d674a1bd1/research/notes/districts/ferry-platforms.csv', {
     title: bi('Ferry platform evidence ledger', 'Registro dei riscontri sugli approdi'),
     acquisition: 'inspected',
     limits: bi('Records the visual comparison and frame-index association.',

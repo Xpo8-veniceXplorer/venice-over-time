@@ -145,7 +145,7 @@
     "id": "osm-20223010-acec60adca61cc28",
     "grades": "CCCCCC",
     "decision": "holds",
-    "check": "Component carried back at C with its Today height 20.69 m (arpav-ctrn-edifici), as docs/period-city.md describes for church, tower and tall components inside one 1808 parcel. OSM way/449268089 (4 levels) with CTRN eaves 20.69 m inside 1808 parcel epfl1808-7832 near Ca’ da Mosto. A component of at least 20 m inside one parcel is carried back at C under the documented rule."
+    "check": "Component carried back at C with its Today height 20.69 m (arpav-ctrn-edifici), as research/notes/city/period-city.md describes for church, tower and tall components inside one 1808 parcel. OSM way/449268089 (4 levels) with CTRN eaves 20.69 m inside 1808 parcel epfl1808-7832 near Ca’ da Mosto. A component of at least 20 m inside one parcel is carried back at C under the documented rule."
    }
   ],
   "mandatory": [
@@ -365,7 +365,7 @@
     "rio-morto-farsetti-fill-before",
     "period-city-rio-morto-farsetti-fill"
    ],
-   "finding": "The registered Wagner & Debes (c. 1886) and Baedeker (1913) plans both colour the reach along today’s Rio Terà Farsetti as water. The Rio Morto was therefore still open in 1913, as the bake draws it, which supports Conoscere Venezia’s 1915 against the 1851 of the Wikipedia list. docs/period-city.md now says so. The event’s `effectNote` in events.json, a bake input, can say so at the next bake."
+   "finding": "The registered Wagner & Debes (c. 1886) and Baedeker (1913) plans both colour the reach along today’s Rio Terà Farsetti as water. The Rio Morto was therefore still open in 1913, as the bake draws it, which supports Conoscere Venezia’s 1915 against the 1851 of the Wikipedia list. research/notes/city/period-city.md now says so. The event’s `effectNote` in events.json, a bake input, can say so at the next bake."
   }
  ],
  "bakeCorrections": [],
@@ -439,7 +439,7 @@
   "https://doi.org/10.15184/aqy.2017.164",
   "https://doi.org/10.1017/S0003598X00088268"
  ],
- "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
+ "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot research/data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
  "registryEntry": {
   "status": "passed",
   "reviewer": "Independent final review · cannaregio (Claude)",

@@ -1,4 +1,4 @@
-import packet from '../data/district-work/cannaregio-today-capuzzine.json' with { type: 'json' }
+import packet from '../research/data/district-work/cannaregio-today-capuzzine.json' with { type: 'json' }
 
 const records = new Map(packet.features.map(({ properties }) => [properties.id, properties]))
 export const cannaregioTodayFeatureIds = [...records.keys()]

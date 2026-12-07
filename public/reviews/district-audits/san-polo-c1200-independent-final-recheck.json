@@ -24,7 +24,7 @@
       "id": "medieval-rialto-west-bank",
       "attribute": "roof",
       "failed": "D on open ground.",
-      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "fix": "the final review’s own PR (research/data/early-medieval.json)",
       "now": "Roof N.",
       "evidence": "earlySiteRecord gives kind land and roof N; test/san-polo-final-review.test.js asserts it and passes.",
       "decision": "holds"
@@ -33,7 +33,7 @@
       "id": "medieval-rialto-market-open",
       "attribute": "roof",
       "failed": "D on open ground.",
-      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "fix": "the final review’s own PR (research/data/early-medieval.json)",
       "now": "Roof N.",
       "evidence": "earlySiteRecord gives kind land and roof N; test/san-polo-final-review.test.js asserts it and passes.",
       "decision": "holds"
@@ -42,7 +42,7 @@
       "id": "medieval-badoer-low-ground",
       "attribute": "roof",
       "failed": "D on marsh.",
-      "fix": "the final review’s own PR (data/early-medieval.json)",
+      "fix": "the final review’s own PR (research/data/early-medieval.json)",
       "now": "Roof N.",
       "evidence": "earlySiteRecord gives kind marsh and roof N; test/san-polo-final-review.test.js asserts it and passes.",
       "decision": "holds"
@@ -62,7 +62,7 @@
       "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
       "fix": "PR #281 (I2, cause c1200-palaces)",
       "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-barzizza.",
-      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "evidence": "research/data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and research/data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
       "decision": "holds"
     },
     {
@@ -71,7 +71,7 @@
       "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
       "fix": "PR #281 (I2, cause c1200-palaces)",
       "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-businello.",
-      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "evidence": "research/data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and research/data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
       "decision": "holds"
     },
     {
@@ -80,7 +80,7 @@
       "failed": "C, dated by Dorigo to the early thirteenth century, after the edition.",
       "fix": "PR #281 (I2, cause c1200-palaces)",
       "now": "Not drawn in c. 1200; drawn in c. 1346 as c1346-palace-ca-dona-dolcetti.",
-      "evidence": "data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
+      "evidence": "research/data/period-city/medieval-edges.json gives the palace the edition c1346 only. The c. 1200 export holds 19 landmark records, all churches, and no palace feature; the c. 1346 export holds the four palace records and bodies, and research/data/period-city/medieval-blocks-summary.json marks the palace modeled in c. 1346 only. The date reasoning in c. 1346 cites Dorigo’s early thirteenth century, which the edition follows.",
       "decision": "holds"
     }
   ],
@@ -137,11 +137,11 @@
         "form": "house, altinella brick, 2 storeys, 8.88 m, clay tile"
       }
     ],
-    "result": "All 8 hold. None lies on the c. 1200 canals. Three touch neighbouring units by slivers under 0.2 m² that do not show: 559 meets 560 and 561 by 0.17 and 0.09 m², 166 meets 15592 and 167 by 0.03 and 0.006 m², and 15225 meets 15227 by 0.005 m². The masonry houses take the domus a statio height of the core setting at two storeys, under the 1500 cap, and the timber houses one 3.1 m storey, as docs/period-city-medieval-blocks.md prescribes. The houses removed under palaces fall from 2 to 0 in c. 1200, recomputed from the c. 1346 export (4 units, as documented) and the pre-I2 c. 1200 export (2 houses and 1 plot)."
+    "result": "All 8 hold. None lies on the c. 1200 canals. Three touch neighbouring units by slivers under 0.2 m² that do not show: 559 meets 560 and 561 by 0.17 and 0.09 m², 166 meets 15592 and 167 by 0.03 and 0.006 m², and 15225 meets 15227 by 0.005 m². The masonry houses take the domus a statio height of the core setting at two storeys, under the 1500 cap, and the timber houses one 3.1 m storey, as research/notes/city/period-city-medieval-blocks.md prescribes. The houses removed under palaces fall from 2 to 0 in c. 1200, recomputed from the c. 1346 export (4 units, as documented) and the pre-I2 c. 1200 export (2 houses and 1 plot)."
   },
-  "docsCorrected": "docs/period-city-medieval-blocks.md still counted 3 palaces and 2 houses removed in c. 1200 and did not say the palaces stand in c. 1346 only. This PR corrects the landmark table row to 0 and 0 and adds the sentence; it changes no data.",
+  "docsCorrected": "research/notes/city/period-city-medieval-blocks.md still counted 3 palaces and 2 houses removed in c. 1200 and did not say the palaces stand in c. 1346 only. This PR corrects the landmark table row to 0 and 0 and adds the sentence; it changes no data.",
   "followUps": [
-    "docs/period-city-medieval-blocks.md: the Coverage table and the gzip sizes still give the pre-I2 counts for both editions (for example 952 c. 1200 groups and 2,330 open plots, now 960 and 2,335; San Polo 120, 1,249 and 187, now 121, 1,255 and 188). They span every area and several I2 causes, so they are left to the coordinator; no reader text or grade depends on them."
+    "research/notes/city/period-city-medieval-blocks.md: the Coverage table and the gzip sizes still give the pre-I2 counts for both editions (for example 952 c. 1200 groups and 2,330 open plots, now 960 and 2,335; San Polo 120, 1,249 and 187, now 121, 1,255 and 188). They span every area and several I2 causes, so they are left to the coordinator; no reader text or grade depends on them."
   ],
   "visual": {
     "method": "scripts/review-cameras.mjs and src/review-cameras.js cameras (San Polo overview and boundary) on a local release build of cd803964 in Chrome at 1280 × 800, and a close view of the three palace sites from the Grand Canal (12.3322, 45.4362, zoom 17.9, pitch 55, bearing 330) in c. 1200 and c. 1346. The screenshots are not committed.",
@@ -157,12 +157,12 @@
   "verdict": "passed",
   "checksRun": [
     "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
-    "data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz read at cd803964 and at cd803964^1, with Shapely 2.2 for overlap and canal checks, and the landmark records and summary read for both editions.",
+    "research/data/period-city/blocks-c1200.geojson.gz and blocks-c1346.geojson.gz read at cd803964 and at cd803964^1, with Shapely 2.2 for overlap and canal checks, and the landmark records and summary read for both editions.",
     "earlySiteRecord read for the four open ground, marsh and crossing features.",
     "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on the PR head, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e -- e2e/san-rocco-dome.spec.js e2e/san-polo-market-1997.spec.js e2e/rialto-comparison-views.spec.js e2e/early-editions.spec.js e2e/viewer.spec.js`; results in the PR body."
   ],
   "sourcesOpened": [],
-  "sourcesNote": "No outside source was needed: the palace dates follow Dorigo as data/period-city/medieval-edges.json records them, which the final review read, and the checks are of the shipped exports.",
+  "sourcesNote": "No outside source was needed: the palace dates follow Dorigo as research/data/period-city/medieval-edges.json records them, which the final review read, and the checks are of the shipped exports.",
   "bakeCorrections": [],
   "registryEntry": {
     "status": "passed",

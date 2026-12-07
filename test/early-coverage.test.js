@@ -9,7 +9,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import { build, createServer } from 'vite'
 import { fileURLToPath } from 'node:url'
-import market from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
+import market from '../research/data/district-work/san-polo-market-1997.json' with { type: 'json' }
 import { areaReview } from '../src/area-review.js'
 import { editions, places } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
@@ -603,10 +603,10 @@ test('the early inventory exhausts delivered geometry and separates church readi
 
 test('every early row names its extent, owner and geometry and derives its events and grades', () => {
   const { rows } = earlyInventory()
-  const readExport = file => JSON.parse(gunzipSync(readFileSync('data/period-city/' + file)).toString('utf8'))
+  const readExport = file => JSON.parse(gunzipSync(readFileSync('research/data/period-city/' + file)).toString('utf8'))
   const exports = Object.fromEntries(['c1200', 'c1346'].map(eraId =>
     [eraId, { blocks: readExport(`blocks-${eraId}.geojson.gz`), canals: readExport(`canals-${eraId}.geojson.gz`) }]))
-  const eventAreas = new Map(JSON.parse(readFileSync('data/period-city/events.json', 'utf8')).events
+  const eventAreas = new Map(JSON.parse(readFileSync('research/data/period-city/events.json', 'utf8')).events
     .map(event => [event.id, event.area]))
   // The abbreviation in "c. 1200" ends no sentence. Each English sentence has its Italian counterpart.
   const sentences = text => text.split(/(?<!\bc)\.(?:\s|$)/).filter(Boolean).length

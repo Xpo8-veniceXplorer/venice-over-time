@@ -467,8 +467,8 @@
         "period-city-rio-de-sant-andrea-piazzale-roma-fill"
       ],
       "note": {
-        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in data/period-city/events.json, which the card does not link; the c. 1200 and c. 1346 canal cards already cite those lists. Combatti’s 1846 plan corroborates the Pensieri fill; the Isola and Sant’Andrea years are counted as date failures.",
-        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in data/period-city/events.json, che la scheda non collega; le schede dei rii del 1200 e del 1346 citano già quegli elenchi. La pianta di Combatti del 1846 conferma l’interramento dei Pensieri; gli anni dell’Isola e di Sant’Andrea sono conteggiati come date non sostenute."
+        "en": "The reader cards of these fills cite only the 1808 cadastre, which shows the canal open in 1808 but gives no fill year. The year comes from the Conoscere Venezia and Wikipedia lists (both from Zucchetta) in research/data/period-city/events.json, which the card does not link; the c. 1200 and c. 1346 canal cards already cite those lists. Combatti’s 1846 plan corroborates the Pensieri fill; the Isola and Sant’Andrea years are counted as date failures.",
+        "it": "Le schede di questi interramenti citano solo il catasto del 1808, che mostra il rio aperto nel 1808 ma non indica l’anno dell’interramento. L’anno proviene dagli elenchi di Conoscere Venezia e di Wikipedia (entrambi da Zucchetta) in research/data/period-city/events.json, che la scheda non collega; le schede dei rii del 1200 e del 1346 citano già quegli elenchi. La pianta di Combatti del 1846 conferma l’interramento dei Pensieri; gli anni dell’Isola e di Sant’Andrea sono conteggiati come date non sostenute."
       }
     },
     {
@@ -509,7 +509,7 @@
         "period-city-rio-de-sant-andrea-piazzale-roma-fill"
       ],
       "attribute": "date",
-      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre."
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to research/data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre."
     }
   ],
   "cameras": {

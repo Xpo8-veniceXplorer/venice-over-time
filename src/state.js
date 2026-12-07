@@ -1,5 +1,5 @@
-import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
-import torcelloInscription from '../data/early-torcello-readings.json' with { type: 'json' }
+import ponteScuole from '../research/data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
+import torcelloInscription from '../research/data/early-torcello-readings.json' with { type: 'json' }
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'

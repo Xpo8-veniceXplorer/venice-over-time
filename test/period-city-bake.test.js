@@ -2,14 +2,14 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
-import tileEvidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import events from '../data/period-city/events.json' with { type: 'json' }
-import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
-import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
-import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
-import giudeccaMask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
-import churchRebuilds from '../data/period-city/church-rebuilds.json' with { type: 'json' }
-import bellTowers from '../data/period-city/bell-towers.json' with { type: 'json' }
+import tileEvidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
+import eventWays from '../research/data/period-city/event-ways.json' with { type: 'json' }
+import eventSurfaces from '../research/data/period-city/event-surfaces.json' with { type: 'json' }
+import post1997 from '../research/data/period-city/post-1997.json' with { type: 'json' }
+import giudeccaMask from '../research/data/period-city/giudecca-period-mask.json' with { type: 'json' }
+import churchRebuilds from '../research/data/period-city/church-rebuilds.json' with { type: 'json' }
+import bellTowers from '../research/data/period-city/bell-towers.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
@@ -20,7 +20,7 @@ import { insideRing, tileFeatures, wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.org')
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
-const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/parcels-1846.geojson.gz', import.meta.url))))
+const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/parcels-1846.geojson.gz', import.meta.url))))
 const parcel = id => parcels.features.find(({ properties }) => properties.id === id).properties
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
 // The church-rebuilds entry a wall stands under in an edition: the event's, with the part's own entry and the edition's
@@ -53,7 +53,7 @@ const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url
     tileFeatures(14, Number(x), Number(file.slice(0, -4))))).flat().map(({ properties }) => properties)
 
 test('a parcel wall appears in 1846–1913 with the grades, height, type and note of its 1808 record', () => {
-  // San Marco II concordance: footprint A and position B (docs/period-city.md).
+  // San Marco II concordance: footprint A and position B (research/notes/city/period-city.md).
   const record = parcel('epfl1808-6639')
   const walls = overview.filter(p => p.building_id === 'epfl1808-6639' && p.tier === 'wall')
   assert.ok(walls.length)
@@ -78,12 +78,12 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     // A Giudecca grade record of the period mask can grade an attribute D on its own evidence, as for the Zitelle roof.
     const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes ?? {}
     // A present tower standing in for the same or an earlier tower before its dated completion has height D, and D
-    // for whatever else no source gives (data/period-city/church-rebuilds.json).
+    // for whatever else no source gives (research/data/period-city/church-rebuilds.json).
     const standin = /stands in for it at its present height/.test(note) ? churchEntry(wall, eras[wall.first]) : null
     // The earlier church grades D what its source says the present outline does not describe, such as San Lorenzo's
     // footprint and roof; a church parcel standing with it takes the same grades.
     const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, eras[wall.first]) : null
-    // A bell tower on a parcel of its own follows the citywide tower rule (data/period-city/bell-towers.json).
+    // A bell tower on a parcel of its own follows the citywide tower rule (research/data/period-city/bell-towers.json).
     const tower = isTower(wall) ? towerRule(registerEntry(wall.building_id), eras[Math.min(wall.first, 2)]) : null
     // A bell-tower outline ends flat at its height with the roof D, takes its own edition grades, and a tower without a
     // measured or tagged height is a placeholder (D).
@@ -253,7 +253,7 @@ test('a building raised by a dated construction cites the event for its date', (
     const card = featureCard('1846', 'ordinary-building', locale, wall)
     const start = card.indexOf(`<dt>${label}</dt>`)
     const row = card.slice(start, card.indexOf('</dd>', start))
-    // The slaughterhouse is dated C since the source audit of PR #310 (data/period-city/events.json).
+    // The slaughterhouse is dated C since the source audit of PR #310 (research/data/period-city/events.json).
     assert.match(row, /<summary>C · /, locale)
     assert.ok(row.includes(tileEvidence.events['macello-san-giobbe'].source.url), locale)
     assert.ok(!row.includes('zenodo'), locale)
@@ -366,7 +366,7 @@ test('churches, towers and other non-houses carry the no-façade type and draw n
 })
 
 const blockRecords = Object.fromEntries(['1500', 'c1729'].map(era => [era, new Map(JSON.parse(gunzipSync(readFileSync(
-  new URL(`../data/period-city/blocks-${era}.geojson.gz`, import.meta.url)))).features.map(({ properties }) => [properties.id, properties]))]))
+  new URL(`../research/data/period-city/blocks-${era}.geojson.gz`, import.meta.url)))).features.map(({ properties }) => [properties.id, properties]))]))
 
 test('block roof units stand in 1500 and c. 1729 with the grades, height, type and events of their export record', () => {
   for (const [edition, era] of [[0, '1500'], [1, 'c1729']]) {
@@ -397,7 +397,7 @@ test('block roof units stand in 1500 and c. 1729 with the grades, height, type a
         assert.match(tileEvidence.records[wall.evidence_id].note.en, /keeps its 1808 eaves estimate/, wall.building_id)
         continue
       }
-      // A bell tower on a parcel of its own follows the citywide tower rule (data/period-city/bell-towers.json).
+      // A bell tower on a parcel of its own follows the citywide tower rule (research/data/period-city/bell-towers.json).
       const note = tileEvidence.records[wall.evidence_id].note.en
       const tower = isTower(wall) ? towerRule(registerEntry(wall.building_id), era) : null
       assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => tower?.[attribute] ?? record.grades[attribute]))
@@ -488,7 +488,7 @@ test('later reclamations and unfilled canals stay open water in 1500 and c. 1729
 })
 
 test('the 1579–85 Corderie leave their 1808 ropewalk open in 1500 and stand from c. 1729', () => {
-  const { features } = JSON.parse(readFileSync(new URL('../data/district-work/castello-c1886-arsenale.json', import.meta.url), 'utf8'))
+  const { features } = JSON.parse(readFileSync(new URL('../research/data/district-work/castello-c1886-arsenale.json', import.meta.url), 'utf8'))
   const [outline] = features.find(({ properties }) => properties.id === 'castello-arsenale-corderie-c1886').geometry.coordinates
   const ropewalk = 'roof-epfl1808-15821-block-78919b54f795e260'
   assert.equal(overview.some(p => p.building_id === ropewalk && p.first <= 0), false)

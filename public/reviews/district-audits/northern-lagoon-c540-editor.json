@@ -17,12 +17,12 @@
   },
   "branch": "t3/northern-lagoon-stage-reviews",
   "reviewedFiles": {
-    "data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
-    "data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
-    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
-    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
-    "data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
-    "data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
+    "research/data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
+    "research/data/early-torcello-readings.json": "2e6fca4c58c2026f303f77c9af5ee196b19f4bbd324b4bbb1f127804a366e6c7",
+    "research/data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "research/data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "research/data/period-appearance.json": "17ce1fdf90973099503607ef65c45321d0bd9fc479f83cc7fca85b908f158bf3",
+    "research/data/early-work/altinum-controls.json": "e642dfc8f95830b6bfd34effecfc792faac7b33598a03e2f31026698a06b72fa",
     "src/early-sites.js": "fb3f91e381fd9caadae9550f5315a5716380502c9fed505ceb0a4f709b5b4d56",
     "src/early-landscape.js": "fead385f8ef757be5a2ba557e8fadaf4182c95b7e851fd721195568b509eb587",
     "src/early-landscape-sources.js": "c056a4125f25d6be94d0a4b63c8f2c6961c170932baf16a559810fb32bd02808",
@@ -300,7 +300,7 @@
         "position": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (data/early-work/altinum-controls.json)."
+          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (research/data/early-work/altinum-controls.json)."
         },
         "footprint": {
           "grade": "A",
@@ -401,7 +401,7 @@
         "position": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (data/early-work/altinum-controls.json)."
+          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (research/data/early-work/altinum-controls.json)."
         },
         "footprint": {
           "grade": "A",
@@ -453,7 +453,7 @@
         "position": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (data/early-work/altinum-controls.json)."
+          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (research/data/early-work/altinum-controls.json)."
         },
         "footprint": {
           "grade": "A",
@@ -504,7 +504,7 @@
         "position": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (data/early-work/altinum-controls.json)."
+          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (research/data/early-work/altinum-controls.json)."
         },
         "footprint": {
           "grade": "A",
@@ -556,7 +556,7 @@
         "position": {
           "grade": "A",
           "outcome": "supported",
-          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (data/early-work/altinum-controls.json)."
+          "basis": "Crop marks on the 2007 aerial survey plan (Prima dello scavo, p. 19, fig. 3), registered with held-out RMS 10.4 m and P90 19.2 m (research/data/early-work/altinum-controls.json)."
         },
         "footprint": {
           "grade": "A",
@@ -3056,7 +3056,7 @@
     },
     {
       "id": "sfd-terrain-note",
-      "resolution": "The San Francesco del Deserto terrain cards now carry the same correction through an override in src/early-landscape-sources.js, because data/early-lagoon/sources.json belongs to task W1."
+      "resolution": "The San Francesco del Deserto terrain cards now carry the same correction through an override in src/early-landscape-sources.js, because research/data/early-lagoon/sources.json belongs to task W1."
     }
   ],
   "bilingual": "English and Italian site notes, the northern row text and the corrected San Francesco del Deserto wording compared for sense.",

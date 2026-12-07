@@ -16,7 +16,7 @@
     "revision": "317cd94a7b7f",
     "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
-  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
+  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (research/data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
     "run": "giudecca-today-final-0beff46",
@@ -339,7 +339,7 @@
         "roof",
         "appearance"
       ],
-      "change": "Grade the generated roof and the type-based palette C in data/district-work/giudecca-today-ponte-scuole.json and in the wall’s baked roof_grade, with the pipeline’s reasoning."
+      "change": "Grade the generated roof and the type-based palette C in research/data/district-work/giudecca-today-ponte-scuole.json and in the wall’s baked roof_grade, with the pipeline’s reasoning."
     },
     {
       "ids": [
@@ -352,7 +352,7 @@
       "attributes": [
         "roof"
       ],
-      "change": "Grade the flat cap C as an inference from the roof range observed on 30 March 2025, or draw that roof, in data/district-work/giudecca-today-junghans.json and the baked roof_grade."
+      "change": "Grade the flat cap C as an inference from the roof range observed on 30 March 2025, or draw that roof, in research/data/district-work/giudecca-today-junghans.json and the baked roof_grade."
     }
   ]
 }

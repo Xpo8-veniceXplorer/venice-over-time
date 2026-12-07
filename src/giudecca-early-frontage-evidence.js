@@ -1,4 +1,4 @@
-import data from '../data/giudecca-early-frontages.json' with { type: 'json' }
+import data from '../research/data/giudecca-early-frontages.json' with { type: 'json' }
 
 /** @typedef {import('./period-materials.js').Appearance} Appearance */
 /** @typedef {{ edition: string, title: { en: string, it: string }, scope: { en: string, it: string },

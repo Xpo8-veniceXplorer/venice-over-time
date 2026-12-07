@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import surveys from '../data/surveys.json' with { type: 'json' }
+import surveys from '../research/data/surveys.json' with { type: 'json' }
 
 const originalPlaceIds = [
   'ponte-di-rialto',

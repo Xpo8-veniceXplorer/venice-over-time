@@ -1,0 +1,99 @@
+{
+  "area": "cannaregio",
+  "sources": {
+    "cannaregio-epfl-1808": {
+      "title": "Isabella di Lenardo, Cédric Viaccoz, Paul Guhennec, Carlo Musso and Frédéric Kaplan, Venice 1808 land register geometries",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0",
+      "rightsIt": "CC BY 4.0. Sagome ricavate dal vettore georeferenziato del catasto del 1808."
+    },
+    "cannaregio-production-area": {
+      "title": "Atlas production-area index at 1504b32",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/1504b32/research/data/production-areas.geojson",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0",
+      "rightsIt": "© OpenStreetMap contributors, ODbL 1.0. Indice territoriale per l’assegnazione delle geometrie storiche."
+    },
+    "cannaregio-viii": {
+      "title": "ASVe Cannaregio VIII, ASVE_MA_003253",
+      "url": "https://asve.arianna4.cloud/patrimonio/89d0412e-ed23-4d37-b936-6512ae747e1b",
+      "rights": "Comparison only, coordinate and image reuse unresolved",
+      "rightsIt": "Scheda di catalogo per il confronto. Il riuso delle riproduzioni e delle coordinate derivate resta da autorizzare."
+    },
+    "combatti-1846": {
+      "title": "Bernardo and Gaetano Combatti, Nuova planimetria della R. Città di Venezia, Bibliothèque nationale de France, btv1b53075148q",
+      "url": "https://gallica.bnf.fr/ark:/12148/btv1b53075148q",
+      "rights": "Public domain map, BnF digitization via Wikimedia Commons Public Domain Mark. Credit both authors and the BnF.",
+      "rightsIt": "Pianta in pubblico dominio. Digitalizzazione della Bibliothèque nationale de France. Citare Bernardo e Gaetano Combatti e la BnF."
+    },
+    "ghetto-opening-history": {
+      "title": "Ghetto di Venezia, historical introduction",
+      "url": "https://www.ghetto.it/",
+      "rights": "Fact citation",
+      "rightsIt": "Riscontro storico per l’apertura del Ghetto."
+    },
+    "s-leonardo-history": {
+      "title": "Conoscere Venezia, Rio Terà San Leonardo, sul Rio de San Leonardo",
+      "url": "https://www.conoscerevenezia.it/?p=37830",
+      "rights": "Fact citation",
+      "rightsIt": "Riscontro storico per la data attribuita all’interramento."
+    },
+    "cannaregio-ughi-1729": {
+      "title": "Lodovico Ughi, Venice plan, Library of Congress 2006629148, World Digital Library",
+      "url": "https://www.loc.gov/item/2006629148/",
+      "rights": "No known restrictions on use or reuse",
+      "rightsIt": "Scheda della Library of Congress per il confronto con la pianta di Ughi."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type":"Polygon","coordinates":[[[12.3273463,45.4454931],[12.3273816,45.4455408],[12.3273487,45.4455502],[12.3273343,45.4455253],[12.3273181,45.4454945],[12.3273,45.4454992],[12.3272532,45.4455112],[12.3272305,45.445478],[12.3271672,45.445497],[12.3271121,45.4455112],[12.3270739,45.4455201],[12.3270248,45.44553519999999],[12.3270442,45.4455663],[12.3270092,45.4455738],[12.326989,45.4455797],[12.3269581,45.4455871],[12.3269043,45.4456032],[12.3268694,45.4456111],[12.3268491,45.4456174],[12.3268019,45.4456309],[12.3267696,45.4456402],[12.3267467,45.445645099999986],[12.3266491,45.4456723],[12.3266291,45.445677],[12.3265824,45.4456865],[12.3265635,45.4456913],[12.3265434,45.44569689999999],[12.3265257,45.4456713],[12.3265171,45.4456583],[12.3265811,45.44562459999999],[12.3266316,45.4456043],[12.3265568,45.44553349999999],[12.3265108,45.4455557],[12.3264818,45.4455246],[12.3264489,45.4454977],[12.3264391,45.4454892],[12.3264264,45.445476099999986],[12.3264054,45.4454572],[12.3263677,45.4454207],[12.3264096,45.4453959],[12.3264565,45.4453695],[12.3265079,45.445385399999985],[12.3265502,45.445402],[12.3266438,45.4452978],[12.3266768,45.44526529999999],[12.3267139,45.4452242],[12.3266657,45.4452028],[12.3266794,45.44517949999999],[12.3267015,45.44515339999999],[12.3267451,45.4451672],[12.3267597,45.4451355],[12.3267792,45.4451075],[12.3267486,45.445093],[12.3267192,45.445081299999984],[12.3266617,45.4450561],[12.3266703,45.445041],[12.3266803,45.4450436],[12.3266903,45.4450251],[12.3267075,45.4450251],[12.3267449,45.4450351],[12.3267642,45.4450402],[12.3268285,45.445058199999984],[12.3269249,45.4450861],[12.3269325,45.4450918],[12.32691,45.4451203],[12.3269499,45.4451363],[12.3269708,45.4451092],[12.3270027,45.4451228],[12.327028,45.445139],[12.3270318,45.44514179999999],[12.3270072,45.4451651],[12.3270466,45.4451871],[12.3270736,45.4451676],[12.32708,45.4451696],[12.327104,45.4451848],[12.3271168,45.4451915],[12.3271446,45.4452087],[12.3271611,45.4452192],[12.3271759,45.445236],[12.3271202,45.4452567],[12.3271383,45.4452883],[12.3271798,45.4453576],[12.3272304,45.4454375],[12.3272449,45.445433],[12.3272744,45.4454703],[12.3273153,45.445458399999985],[12.3273166,45.4454594],[12.3273463,45.4454931]]]},
+      "properties": {
+        "id": "cannaregio-1846-epfl-way-23199",
+        "kind": "land",
+        "height": 0,
+        "sourceFeatureIds": ["way/23199"],
+        "geometrySourceIds": ["cannaregio-epfl-1808", "cannaregio-production-area"],
+        "label": {"en": "Campo del Ghetto Nuovo and approaches", "it": "Campo del Ghetto Nuovo e accessi"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "B", "date": "B"},
+        "sourceIds": ["cannaregio-epfl-1808", "cannaregio-production-area", "cannaregio-viii", "combatti-1846", "ghetto-opening-history"],
+        "note": {"en": "Approximate flat tracing of the campo and its short approaches from EPFL way/23199. The Austrian revision and Combatti sheet 1 depict the open square and its connections by 1846. The local Combatti comparison gives a 7.74 m P90 from three checks and 3.86 m at the sole check inside the control hull. Parcel-scale accuracy of the EPFL outline remains unverified. The positions and forms of façades, bridge decks, covered passages and roofs need separate evidence. In the ordinary scene, model walls overlap the campo outline at the frontages and covered approaches.", "it": "Nella scena ordinaria le sagome degli edifici si sovrappongono al tracciato del campo lungo i fronti e gli accessi coperti. Tracciato piano approssimativo del campo e dei brevi accessi da EPFL way/23199. La rettifica austriaca e il foglio 1 di Combatti raffigurano il campo aperto e i suoi collegamenti entro il 1846. Nel confronto locale con Combatti, il 90º percentile degli scarti su tre verifiche è di 7,74 m. L’unico punto di verifica interno all’inviluppo dei punti di controllo ha uno scarto di 3,86 m. La precisione catastale del perimetro EPFL resta da verificare. Posizione e forma di facciate, impalcati dei ponti, sottoportici e tetti richiedono riscontri separati."},
+        "first": 2,
+        "last": 2,
+        "attributes": {
+          "position": {"grade": "C", "sourceIds": ["cannaregio-epfl-1808", "cannaregio-production-area"], "note": {"en": "Approximate position from the georeferenced 1808 vector. Local cadastral accuracy for 1846 is unverified.", "it": "Posizione approssimativa dal vettore georeferenziato del 1808. La precisione catastale locale per il 1846 resta da verificare."}},
+          "footprint": {"grade": "C", "sourceIds": ["cannaregio-epfl-1808", "cannaregio-viii", "combatti-1846"], "note": {"en": "Inferred extent from the 1808 open-space ring. Covers the campo and the short approaches inside that ring. Cross-canal decks and covered passages have separate extents.", "it": "Estensione dedotta dal perimetro dello spazio aperto del 1808. Comprende il campo e i brevi accessi entro quel perimetro. I ponti e i sottoportici hanno estensioni distinte."}},
+          "height": {"grade": "D", "sourceIds": ["cannaregio-epfl-1808"], "note": {"en": "Shown flat. The source gives no vertical measurement.", "it": "Rappresentato in piano. La fonte non fornisce misure verticali."}},
+          "roof": {"grade": "D", "sourceIds": ["cannaregio-epfl-1808"], "note": {"en": "The source gives no roof information.", "it": "La fonte non fornisce informazioni sulla copertura."}},
+          "appearance": {"grade": "B", "sourceIds": ["cannaregio-viii", "combatti-1846"], "note": {"en": "The plans depict an open square and its frontages. The surface finish and frontage details remain uncertain.", "it": "Le piante mostrano un campo aperto e i suoi fronti. La pavimentazione e i dettagli dei fronti restano incerti."}},
+          "date": {"grade": "B", "sourceIds": ["cannaregio-viii", "combatti-1846", "ghetto-opening-history"], "note": {"en": "The Austrian sheet and Combatti’s 1846 survey depict an open campo. The Jewish Ghetto’s history reports the removal of the gates in 1797.", "it": "Il foglio austriaco e il rilievo dei Combatti del 1846 mostrano il campo aperto. La storia del Ghetto riferisce che i cancelli furono rimossi nel 1797."}}
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type":"Polygon","coordinates":[[[12.3257536,45.4436318],[12.3260242,45.4436802],[12.3264604,45.4436968],[12.327079,45.44373179999999],[12.3278181,45.4438081],[12.3279818,45.4438753],[12.328449,45.443947],[12.3285489,45.443986],[12.3284075,45.444027599999984],[12.3282431,45.4439733],[12.3277765,45.4438613],[12.3273433,45.4437904],[12.3264904,45.4437517],[12.3262489,45.44373689999998],[12.3257295,45.4436983],[12.3257536,45.4436318]]]},
+      "properties": {
+        "id": "cannaregio-1846-san-leonardo-fill",
+        "kind": "land",
+        "height": 0,
+        "sourceFeatureIds": ["relation/1098"],
+        "geometrySourceIds": ["cannaregio-epfl-1808"],
+        "label": {"en": "Fill core of Rio Terà San Leonardo", "it": "Area dell’interramento di Rio Terà San Leonardo"},
+        "grades": {"position": "C", "footprint": "C", "height": "D", "roof": "D", "appearance": "B", "date": "B"},
+        "sourceIds": ["cannaregio-epfl-1808", "cannaregio-viii", "combatti-1846", "s-leonardo-history", "cannaregio-ughi-1729"],
+        "note": {"en": "Ten model walls overlap about 203 m² of the tracing along the street frontage in the ordinary scene. Approximate flat tracing of the former channel core from EPFL relation/1098. Ughi and the Napoleonic cadastre depict open water. The Austrian revision and Combatti sheet 1 depict a street by 1846. Conoscere Venezia reports the infill in 1818. The local Combatti comparison gives a 7.74 m P90 from three checks and 3.86 m at the sole check inside the control hull. These figures describe the plan comparison. Exact frontage and bank lines, mouth widths and paving levels remain uncertain.", "it": "Nella scena ordinaria le sagome di dieci edifici si sovrappongono a circa 203 m² del tracciato lungo il fronte stradale. Tracciato piano approssimativo dell’alveo interrato da EPFL relation/1098. Ughi e il catasto napoleonico raffigurano il rio aperto. La rettifica austriaca e il foglio 1 di Combatti raffigurano una strada entro il 1846. Conoscere Venezia riferisce che l’interramento avvenne nel 1818. Nel confronto locale con Combatti, il 90º percentile degli scarti su tre verifiche è di 7,74 m. L’unico punto di verifica interno all’inviluppo dei punti di controllo ha uno scarto di 3,86 m. Le misure riguardano il confronto con la pianta. Restano incerti gli allineamenti esatti di facciate e rive, la larghezza degli imbocchi e le quote della pavimentazione."},
+        "first": 2,
+        "last": 2,
+        "attributes": {
+          "position": {"grade": "C", "sourceIds": ["cannaregio-epfl-1808"], "note": {"en": "Approximate position from the georeferenced 1808 vector. Local cadastral accuracy for 1846 is unverified.", "it": "Posizione approssimativa dal vettore georeferenziato del 1808. La precisione catastale locale per il 1846 resta da verificare."}},
+          "footprint": {"grade": "C", "sourceIds": ["cannaregio-epfl-1808", "cannaregio-viii", "combatti-1846", "s-leonardo-history", "cannaregio-ughi-1729"], "note": {"en": "The former channel is cut at its mouth from the EPFL water ring. The Austrian and Combatti plans show the through-street. The two former banks are represented by adjacent EPFL streets.", "it": "L’alveo è separato allo sbocco dall’anello d’acqua EPFL. Le piante austriaca e Combatti mostrano la strada continua. Le ex rive sono rappresentate dalle strade EPFL adiacenti."}},
+          "height": {"grade": "D", "sourceIds": ["cannaregio-epfl-1808"], "note": {"en": "Shown flat. The source gives no vertical measurement.", "it": "Rappresentato in piano. La fonte non fornisce misure verticali."}},
+          "roof": {"grade": "D", "sourceIds": ["cannaregio-epfl-1808"], "note": {"en": "The source gives no roof information.", "it": "La fonte non fornisce informazioni sulla copertura."}},
+          "appearance": {"grade": "B", "sourceIds": ["cannaregio-viii", "combatti-1846", "s-leonardo-history", "cannaregio-ughi-1729"], "note": {"en": "The later plans depict an open land route. The paving material is uncertain.", "it": "Le piante successive raffigurano un percorso a terra. Il materiale della pavimentazione è incerto."}},
+          "date": {"grade": "B", "sourceIds": ["cannaregio-viii", "combatti-1846", "s-leonardo-history", "cannaregio-ughi-1729"], "note": {"en": "Combatti’s survey depicts a filled route by 1846. Conoscere Venezia reports the infill in 1818.", "it": "Il rilievo dei Combatti mostra il percorso interrato nel 1846. Conoscere Venezia riferisce che l’interramento avvenne nel 1818."}}
+        }
+      }
+    }
+  ]
+}

@@ -52,7 +52,7 @@
         "card"
       ],
       "finding": "The c. 1729 card should say what is inferred about an edition that falls inside the dated works.",
-      "source": "recheck-i6-note.md: does the card say what is inferred; data/period-city/events.json, san-bartolomeo-rebuilt effectNote",
+      "source": "recheck-i6-note.md: does the card say what is inferred; research/data/period-city/events.json, san-bartolomeo-rebuilt effectNote",
       "fix": "None.",
       "evidence": "In English and Italian, record e7 (shared by 1500 and c. 1729) says: “In this edition the earlier church stood, before the radical enlargement of 1723–55.” The card’s dated changes add that the atlas applies the change to the editions after that date. For c. 1729 the enlargement had begun six years earlier. That the earlier church still stood is the bake’s assumption, which the event’s effect note states (“no source says how far the enlargement begun in 1723 had gone by 1729”). The card presents it as fact and places 1729 before 1723. A click at z18 on the nave in c. 1729 opens c1729 / osm-1388006700-23c82af9fe860342 with this text.",
       "outcome": "fails"
@@ -144,7 +144,7 @@
     "Walls, roof and ridge tiers of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every wall that bake-i6-corrections.json lists for San Marco and for every stock part inside the 14 event outlines, and compared with the same tiles at 4b93ebd8; the values match the before and after values in entries[0] and entries[2], and z12–z16 agree.",
     "Every wall, roof and ridge feature at z16 whose geometry intersects 12.326–12.342 E, 45.429–45.440 N compared between efe10217 and 4b93ebd8 for each edition from 1500 to c. 1886, selecting the features active in an edition by first and last and comparing geometry and every property except first, last and the evidence key: 70 IDs differ across 105 ID–edition pairs, all listed under perRow.",
     "Roof meshes read from public/roofscape (quantization 16, chunk-relative vertices) by matching each triangle to the wall’s footprint, before and after I6.",
-    "Footprints, coverage of each event outline (data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "Footprints, coverage of each event outline (research/data/period-city/event-ways.json) and 1808 parcel overlaps measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
     "Reader cards rendered with `featureCard` in English and Italian for every San Marco wall I6 changed, in every edition where it changed (96 cards); the six grades on each card match the tile.",
     "Pinned revisions read through the MediaWiki API on 30 November 2026: Italian Wikipedia oldid 150720917 (San Moisè), 142550991 (San Fantin), 152659218 (San Bartolomeo), 144587567 (San Beneto), 148957971 (San Gallo), 144587608 (San Luca), 148059138 (San Maurizio), 148264495 (San Salvador), 144587554 (San Vidal), 152061750 (San Zulian), 148023366 (Santo Stefano), 141188051 (San Samuele) and 149823321 (Santa Maria del Giglio); each resolves to its church’s article. OSM ways 450089307, 164684905 and the parts named here read from the OSM API.",
     "Clicks at z18 in the app on San Bartolomeo’s nave and San Maurizio’s main part (c. 1729) open their own records, e7 and e44.",

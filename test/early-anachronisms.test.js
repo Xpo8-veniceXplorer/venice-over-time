@@ -14,7 +14,7 @@ const waterLevels = ['low', 'working', 'high']
 
 test('Venetian well-heads stay out of c. 840 Rialto and editions before the fourteenth century', () => {
   // The 1038 mention is of a well. Gelichi, Ferri and Moine date the Venetian
-  // filter cistern to the fourteenth century or later. See docs/early-700-840.md.
+  // filter cistern to the fourteenth century or later. See research/notes/early/early-700-840.md.
   const wellHead = /well[-_ ]?heads?|ver[ae][- ]d[ae][- ]pozz[oi]|(?:venetian|filter)[- ]cistern/i
   for (const { id: era } of timeline.filter(({ year }) => year < 1300)) {
     for (const reading of era === 'c840' ? churchReadings : [undefined]) {

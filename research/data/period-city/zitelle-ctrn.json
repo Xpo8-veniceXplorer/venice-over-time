@@ -1,0 +1,253 @@
+{
+ "note": {
+  "en": "The Zitelle church body and the drum of its dome as ARPAV’s CTRN buildings layer (v_edifici) maps them: records 2813552 and 2813380, returned by the request below on 30 November 2026. scripts/city-geography.py (zitelle_volumes) draws each from c. 1729 to Today at its eaves above the outline of the church and its hospice wings, with a flat cap (research/notes/city/period-city.md#giudecca-period-mask). Grades and reasoning are in the bake’s record; the dome and lantern above the drum are not drawn.",
+  "it": "Il corpo della chiesa delle Zitelle e il tamburo della cupola come li disegna lo strato degli edifici CTRN di ARPAV (v_edifici): record 2813552 e 2813380, restituiti dalla richiesta sotto il 30 novembre 2026. scripts/city-geography.py (zitelle_volumes) disegna ciascuno dal 1729 circa a oggi alla sua gronda sopra la sagoma della chiesa e delle ali dell’ospizio, con una copertura piana (research/notes/city/period-city.md#giudecca-period-mask). Gradi e motivazioni sono nella scheda dell’elaborazione; la cupola e la lanterna sopra il tamburo non sono disegnate."
+ },
+ "source": {
+  "title": "ARPAV, CTRN buildings layer (geonode:v_edifici)",
+  "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+  "request": "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60&format=image%2Fpng&info_format=application%2Fjson&feature_count=60",
+  "retrieved": "2026-11-30"
+ },
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "giudecca-zitelle-church-body-ctrn-2813552",
+    "idedi": "2813552",
+    "part": {
+     "en": "church body",
+     "it": "corpo della chiesa"
+    },
+    "first": 1,
+    "last": 7,
+    "survey": {
+     "grondaM": 19.52,
+     "altezzaM": 18.1,
+     "piedeM": 1.42,
+     "dataIni": "2020-05-16"
+    }
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        12.33917867,
+        45.42701323
+       ],
+       [
+        12.33925834,
+        45.42689028
+       ],
+       [
+        12.33906688,
+        45.42683017
+       ],
+       [
+        12.33898572,
+        45.42694956
+       ],
+       [
+        12.33903517,
+        45.42696432
+       ],
+       [
+        12.33900831,
+        45.42700741
+       ],
+       [
+        12.33910593,
+        45.42703696
+       ],
+       [
+        12.3391305,
+        45.42699843
+       ],
+       [
+        12.33917867,
+        45.42701323
+       ],
+       [
+        12.33917867,
+        45.42701323
+       ]
+      ],
+      [
+       [
+        12.33903517,
+        45.42696432
+       ],
+       [
+        12.33902124,
+        45.42694492
+       ],
+       [
+        12.33901821,
+        45.42691531
+       ],
+       [
+        12.33903204,
+        45.4268897
+       ],
+       [
+        12.33906278,
+        45.426869
+       ],
+       [
+        12.33910303,
+        45.42685792
+       ],
+       [
+        12.33914658,
+        45.42685934
+       ],
+       [
+        12.3391779,
+        45.42687013
+       ],
+       [
+        12.33920602,
+        45.42689181
+       ],
+       [
+        12.3392192,
+        45.42692023
+       ],
+       [
+        12.33921782,
+        45.42694007
+       ],
+       [
+        12.33920027,
+        45.42696759
+       ],
+       [
+        12.33916815,
+        45.42698653
+       ],
+       [
+        12.33913034,
+        45.42699574
+       ],
+       [
+        12.33910088,
+        45.4269948
+       ],
+       [
+        12.33906186,
+        45.42698334
+       ],
+       [
+        12.33903517,
+        45.42696432
+       ],
+       [
+        12.33903517,
+        45.42696432
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "idedi": "2813380",
+    "part": {
+     "en": "drum of the dome",
+     "it": "tamburo della cupola"
+    },
+    "first": 1,
+    "last": 7,
+    "survey": {
+     "grondaM": 22.36,
+     "altezzaM": 20.91,
+     "piedeM": 1.45,
+     "dataIni": "2020-05-16"
+    }
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        12.33910303,
+        45.42685792
+       ],
+       [
+        12.33907522,
+        45.42686323
+       ],
+       [
+        12.33904055,
+        45.42688225
+       ],
+       [
+        12.3390204,
+        45.42690894
+       ],
+       [
+        12.33901811,
+        45.42693511
+       ],
+       [
+        12.33903517,
+        45.42696432
+       ],
+       [
+        12.33906186,
+        45.42698334
+       ],
+       [
+        12.33908669,
+        45.42699251
+       ],
+       [
+        12.33913034,
+        45.42699574
+       ],
+       [
+        12.33916815,
+        45.42698653
+       ],
+       [
+        12.33920027,
+        45.42696759
+       ],
+       [
+        12.33921782,
+        45.42694007
+       ],
+       [
+        12.3392192,
+        45.42692023
+       ],
+       [
+        12.33920602,
+        45.42689181
+       ],
+       [
+        12.3391779,
+        45.42687013
+       ],
+       [
+        12.33914658,
+        45.42685934
+       ],
+       [
+        12.33910303,
+        45.42685792
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

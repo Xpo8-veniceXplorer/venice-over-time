@@ -1,6 +1,6 @@
 // The bake cites one source per event: its primary record, else its first linked secondary source
 // (scripts/period_city/bake.py, cited). The source audit raised these events to B on a second, independent account
-// (docs/event-sources-audit.md), so their cards cite that account too (data/period-city/events.json, secondarySources).
+// (research/notes/city/event-sources-audit.md), so their cards cite that account too (research/data/period-city/events.json, secondarySources).
 import { addReference } from './evidence-sources.js'
 
 export const eventCorroboration = {

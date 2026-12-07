@@ -1,5 +1,5 @@
-import packet from '../data/district-work/san-polo-market-1997.json' with { type: 'json' }
-import history from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
+import packet from '../research/data/district-work/san-polo-market-1997.json' with { type: 'json' }
+import history from '../research/data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
 
 export const sanPoloMarket1997 = packet
 

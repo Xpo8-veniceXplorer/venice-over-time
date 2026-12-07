@@ -3,7 +3,7 @@ import {
   BufferGeometry, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Group,
   Mesh, MeshStandardMaterial, Path, Shape, Vector3,
 } from 'three'
-import market from '../data/san-polo-market-c1729.json' with { type: 'json' }
+import market from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
 
 const { MercatorCoordinate } = maplibregl
 const [ring] = market.feature.geometry.coordinates

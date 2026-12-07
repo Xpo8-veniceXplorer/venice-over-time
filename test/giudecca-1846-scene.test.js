@@ -13,7 +13,7 @@ import { featureCard } from '../src/review-reader.js'
 globalThis.location ??= new URL('https://example.org')
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url))
-const packet = JSON.parse(read('data/district-work/giudecca-1846-scene.json'))
+const packet = JSON.parse(read('research/data/district-work/giudecca-1846-scene.json'))
 const revisions = JSON.parse(read('public/city/revisions.geojson'))
 const layerId = 'city-giudecca-1846-ground'
 const probes = new Map([
@@ -114,7 +114,7 @@ test('the 1846 omission removes entire walls and vector roof tiers while retaini
   for (const id of packet.omitStock) {
     const found = tiles.filter(properties => properties.building_id === id)
     // The two Palada garden proxies are withheld through c. 1863. The period mask retires one of them in c. 1863 and
-    // c. 1886 as well, so it stands again only from 1913 (data/period-city/giudecca-period-mask.json).
+    // c. 1886 as well, so it stands again only from 1913 (research/data/period-city/giudecca-period-mask.json).
     const nextEdition = id === 'osm-19269850-a206ae60ff3cfe4c' ? 5 : 4
     assert.ok(found.some(properties => properties.tier === 'wall' && active(properties, nextEdition)), id)
     assert.ok(found.some(properties => properties.tier === 'roof' && active(properties, nextEdition)), id)

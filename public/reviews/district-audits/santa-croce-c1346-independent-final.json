@@ -16,7 +16,7 @@
   "sample": {
     "run": "santa-croce-c1346-final-0beff464",
     "population": 1213,
-    "method": "Seeded draw equivalent to auditPlan: SHA-256 of [area, edition, run, id] over the Santa Croce roof units of data/period-city/blocks-c1346.geojson.gz, first 12 in hash order.",
+    "method": "Seeded draw equivalent to auditPlan: SHA-256 of [area, edition, run, id] over the Santa Croce roof units of research/data/period-city/blocks-c1346.geojson.gz, first 12 in hash order.",
     "ordinary": [
       "c1346-epfl1808-1759-block-9e641de7d9b814c2",
       "c1346-epfl1808-1690-block-9e641de7d9b814c2",
@@ -372,7 +372,7 @@
       "attributes": [
         "roof"
       ],
-      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in data/early-medieval.json; the card now shows N.",
+      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in research/data/early-medieval.json; the card now shows N.",
       "supportsGrade": false,
       "fixedInThisPR": true,
       "recheck": "supported"
@@ -385,7 +385,7 @@
         "roof",
         "appearance"
       ],
-      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-medieval.json with the reason in the note; the card now shows N.",
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in research/data/early-medieval.json with the reason in the note; the card now shows N.",
       "supportsGrade": false,
       "fixedInThisPR": true,
       "recheck": "supported"
@@ -398,7 +398,7 @@
         "roof",
         "appearance"
       ],
-      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-santa-croce.json with the reason in the note; the card now shows N.",
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in research/data/early-santa-croce.json with the reason in the note; the card now shows N.",
       "supportsGrade": false,
       "fixedInThisPR": true,
       "recheck": "supported"
@@ -411,7 +411,7 @@
         "roof",
         "appearance"
       ],
-      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in data/early-santa-croce.json with the reason in the note; the card now shows N.",
+      "record": "A locator draws no form, so footprint, height, roof and appearance D should be N, as for the San Stae locator. Fixed in research/data/early-santa-croce.json with the reason in the note; the card now shows N.",
       "supportsGrade": false,
       "fixedInThisPR": true,
       "recheck": "supported"

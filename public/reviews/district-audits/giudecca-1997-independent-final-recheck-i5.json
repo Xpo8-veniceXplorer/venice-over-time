@@ -33,7 +33,7 @@
       ],
       "finding": "The I4 grade record raised the Zitelle’s date from C, which the I2 re-check accepted, to B, although the construction chronology rests on secondary sources whose event the atlas grades C.",
       "source": "giudecca-1997-independent-final-recheck-i4.json bakeCorrections[0]",
-      "fix": "I5 (PR #325), bake-i5-corrections.json entries[17], cause giudecca-mask, applied: the date grade of gradeRecords in data/period-city/giudecca-period-mask.json.",
+      "fix": "I5 (PR #325), bake-i5-corrections.json entries[17], cause giudecca-mask, applied: the date grade of gradeRecords in research/data/period-city/giudecca-period-mask.json.",
       "evidence": "Date C in the tile (16.01 m, period-city-1997, grades CCCDCC, record gz3), as entries[17] lists. The card’s date note says, in English and Italian, that the Palladio Museum dates the first stone to 1581 and the consecration to 1588 and FAI records the inauguration in 1586 (event zitelle-church-built), that these are secondary accounts and that the event grades the date C, so the date is C. The other grades and the height and roof notes are those the I4 re-check accepted as a recorded limit: the church body and dome are not drawn, and the cards say so.",
       "outcome": "holds"
     },
@@ -55,8 +55,8 @@
     }
   ],
   "sameCause": {
-    "en": "bake-i5-corrections.json lists the Giudecca mask changes as entries[12]–[23] (72 wall–edition changes) and the pools as entries[24]. Every change was compared with the tiles rather than sampled, and all match: each wall absent or at its listed height, source, grades and record, and all 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions. This row’s entries are [17], [24].",
-    "it": "bake-i5-corrections.json elenca le modifiche della maschera della Giudecca come entries[12]–[23] (72 modifiche muro–edizione) e le piscine come entries[24]. Ogni modifica è stata confrontata con le tessere invece di estrarne un campione, e tutte corrispondono: ciascun muro assente o con altezza, fonte, gradi e record indicati, e tutti i 606 ritiri di data/period-city/giudecca-period-mask.json assenti dalle loro edizioni. Le voci di questa sezione sono [17], [24]."
+    "en": "bake-i5-corrections.json lists the Giudecca mask changes as entries[12]–[23] (72 wall–edition changes) and the pools as entries[24]. Every change was compared with the tiles rather than sampled, and all match: each wall absent or at its listed height, source, grades and record, and all 606 retirements of research/data/period-city/giudecca-period-mask.json absent from their editions. This row’s entries are [17], [24].",
+    "it": "bake-i5-corrections.json elenca le modifiche della maschera della Giudecca come entries[12]–[23] (72 modifiche muro–edizione) e le piscine come entries[24]. Ogni modifica è stata confrontata con le tessere invece di estrarne un campione, e tutte corrispondono: ciascun muro assente o con altezza, fonte, gradi e record indicati, e tutti i 606 ritiri di research/data/period-city/giudecca-period-mask.json assenti dalle loro edizioni. Le voci di questa sezione sono [17], [24]."
   },
   "visual": {
     "cameras": [
@@ -74,7 +74,7 @@
   "checksRun": [
     "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 7a16e7ac before the re-check: lint and typecheck clean, 802 tests, 802 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 204, 202, 255, 242, 225, 271, 377 and 465 walls from 1500 to Today.",
-    "Every Giudecca change of bake-i5-corrections.json (entries[12]–[23], 72 wall–editions) compared with the tiles: no mismatch. All 606 retirements of data/period-city/giudecca-period-mask.json absent from their editions.",
+    "Every Giudecca change of bake-i5-corrections.json (entries[12]–[23], 72 wall–editions) compared with the tiles: no mismatch. All 606 retirements of research/data/period-city/giudecca-period-mask.json absent from their editions.",
     "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for the Zitelle and the wall over the pool.",
     "Shore tiles of public/city/shore decoded at z14 and searched for vertices within about 20 m of either pool.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus eight close views per edition (104 images) and views straight down on both pools in 1500, 1913, 1997 and Today (8 images), on a local release build of 7a16e7ac in Chrome at 1280×800.",

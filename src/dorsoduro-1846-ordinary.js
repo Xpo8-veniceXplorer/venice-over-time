@@ -1,4 +1,4 @@
-import plan from '../data/district-work/dorsoduro-1846-dispositions.json' with { type: 'json' }
+import plan from '../research/data/district-work/dorsoduro-1846-dispositions.json' with { type: 'json' }
 import { bilingual as bi } from './evidence-sources.js'
 import { appearanceFor } from './period-materials.js'
 

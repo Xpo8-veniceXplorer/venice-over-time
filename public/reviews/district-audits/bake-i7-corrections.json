@@ -23,7 +23,7 @@
   "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
  },
  "causes": {
-  "church-parts": "A tower, apse or chancel inside a rebuilt church that the source does not date to the rebuilding keeps its own carry-back (keep), or stands in at its present height with height D where an earlier form stood but no source gives it (parts) (data/period-city/church-rebuilds.json; scripts/period_city/bake.py, church_entry).",
+  "church-parts": "A tower, apse or chancel inside a rebuilt church that the source does not date to the rebuilding keeps its own carry-back (keep), or stands in at its present height with height D where an earlier form stood but no source gives it (parts) (research/data/period-city/church-rebuilds.json; scripts/period_city/bake.py, church_entry).",
   "church-parcels": "A church parcel of the 1808 register, or a kept wall, that stands taller than the earlier church beside it takes the church’s before-state (Carryback.parcel_church, kept_pipeline).",
   "bell-towers": "A bell tower drawn at a housing height: an older tower recorded by Levi (1890) is drawn as a stand-in, and a bell-tower parcel of its own takes Levi’s height or is a placeholder graded D (church-rebuilds.json, towers; tower_record).",
   "before-state-grades": "A before-state that overstates its source: the earlier church takes the grades its source supports (entry grades), the church in use stands, or the present outline is left out.",
@@ -31,7 +31,7 @@
   "card-span": "A card in an edition inside the event’s dated range says so (church-rebuilds.json, editions).",
   "coverage-gap": "An empty site with no source for what stood there.",
   "lost-buildings-untraced": "A lost building with no traced footprint.",
-  "giudecca-mask": "F-GIU2’s Giudecca period mask (docs/period-city.md#giudecca-period-mask).",
+  "giudecca-mask": "F-GIU2’s Giudecca period mask (research/notes/city/period-city.md#giudecca-period-mask).",
   "giudecca-zitelle": "The Zitelle church body and dome drum, from their CTRN records.",
   "scuola-dalmata-site": "A construction event that named the wrong outline."
  },
@@ -689,7 +689,7 @@
    "entry": "retirements, gradeSources, gradeRecords",
    "cause": "giudecca-mask",
    "outcome": "applied",
-   "detail": "The bake steps of docs/period-city.md (Giudecca period mask) run on F-GIU2’s mask. Every listed ID is absent from its edition. Newly absent: 37 in 1500, 36 in c. 1729, 1 in c. 1863 and 2 in c. 1886; the other listed IDs were already absent on main, among them the swimming-pool wall that I6 retired and osm-23828290-23a27da61126f8fd in c. 1729, which now retires on the rule instead of a reading. osm-23828290-4add6fd73e1cf4b4 (c. 1886 and 1913), osm-19269850-4d14962c3b073fa0 and osm-23828290-23a27da61126f8fd (1913) take position and footprint D with their cards, and bpl-1846 is registered.",
+   "detail": "The bake steps of research/notes/city/period-city.md (Giudecca period mask) run on F-GIU2’s mask. Every listed ID is absent from its edition. Newly absent: 37 in 1500, 36 in c. 1729, 1 in c. 1863 and 2 in c. 1886; the other listed IDs were already absent on main, among them the swimming-pool wall that I6 retired and osm-23828290-23a27da61126f8fd in c. 1729, which now retires on the rule instead of a reading. osm-23828290-4add6fd73e1cf4b4 (c. 1886 and 1913), osm-19269850-4d14962c3b073fa0 and osm-23828290-23a27da61126f8fd (1913) take position and footprint D with their cards, and bpl-1846 is registered.",
    "changes": [
     [
      "osm-1388412270-f77fbb0066849a18",
@@ -1160,7 +1160,7 @@
    "entry": "Zitelle",
    "cause": "giudecca-zitelle",
    "outcome": "applied",
-   "detail": "ARPAV’s CTRN service returned records 2813552 (the church body, 19.52 m eaves) and 2813380 (the drum of the dome, 22.36 m eaves) with their footprints. Both stand from c. 1729 to Today at their eaves with flat caps (gable_across_rise 0 since review round 1, so the roof bake adds no pitch) above the outline of the church and its hospice wings (data/period-city/zitelle-ctrn.json); the dome and lantern are not drawn, so their roof is D. The outline’s height and roof notes name these records in place of 2813366, a 20 m² corner block.",
+   "detail": "ARPAV’s CTRN service returned records 2813552 (the church body, 19.52 m eaves) and 2813380 (the drum of the dome, 22.36 m eaves) with their footprints. Both stand from c. 1729 to Today at their eaves with flat caps (gable_across_rise 0 since review round 1, so the roof bake adds no pitch) above the outline of the church and its hospice wings (research/data/period-city/zitelle-ctrn.json); the dome and lantern are not drawn, so their roof is D. The outline’s height and roof notes name these records in place of 2813366, a 20 m² corner block.",
    "changes": [
     [
      "giudecca-zitelle-church-body-ctrn-2813552",

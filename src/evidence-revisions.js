@@ -1,8 +1,8 @@
-import accademiaConnections from '../data/accademia-platform-connections.json' with { type: 'json' }
-import ferryPiers from '../data/ferry-pier-evidence.json' with { type: 'json' }
-import fishMarket from '../data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
-import arsenale from '../data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
-import eventSurfaces from '../data/period-city/event-surfaces.json' with { type: 'json' }
+import accademiaConnections from '../research/data/accademia-platform-connections.json' with { type: 'json' }
+import ferryPiers from '../research/data/ferry-pier-evidence.json' with { type: 'json' }
+import fishMarket from '../research/data/district-work/san-polo-market-1886-1913.json' with { type: 'json' }
+import arsenale from '../research/data/district-work/castello-c1886-arsenale.json' with { type: 'json' }
+import eventSurfaces from '../research/data/period-city/event-surfaces.json' with { type: 'json' }
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
@@ -245,7 +245,7 @@ const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
 }))
 
 // San Polo and Santa Croce final reviews: these fill years rested on one author's lists. The cards cite the
-// independent dated sources that data/period-city/events.json uses for them beside the 1808 cadastre.
+// independent dated sources that research/data/period-city/events.json uses for them beside the 1808 cadastre.
 const combattiSanPolo = addReference('combatti-1846-san-polo', 'Combatti · Nuova planimetria della R. Città di Venezia, foglio 2',
   'Bibliothèque nationale de France', 'https://commons.wikimedia.org/wiki/Special:Redirect/page/121225963', {
     record: 'btv1b53075148q, sheet 2 of 6', depiction: bi('Surveyed and drawn in 1846', 'Rilevata e disegnata nel 1846'),

@@ -61,7 +61,7 @@
       ],
       "failedAttributesAfterFix": 0,
       "failureRateAfterFix": 0,
-      "recheck": "data/early-medieval.json now grades the roof of every flat Giudecca ground, marsh and channel patch N in c. 1200 and c. 1346; test/early-medieval.test.js failed before the change and passes after it. No other attribute changed."
+      "recheck": "research/data/early-medieval.json now grades the roof of every flat Giudecca ground, marsh and channel patch N in c. 1200 and c. 1346; test/early-medieval.test.js failed before the change and passes after it. No other attribute changed."
     },
     "features": [
       {
@@ -142,7 +142,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+        "record": "Dry ground from the dated research edge of built ground (research/data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
       },
       {
         "id": "c1346-giudecca-back-fill-1",
@@ -170,7 +170,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+        "record": "Dry ground from the dated research edge of built ground (research/data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
       },
       {
         "id": "c1346-built-ground-giudecca-2",
@@ -184,7 +184,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+        "record": "Dry ground from the dated research edge of built ground (research/data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
       },
       {
         "id": "c1346-built-ground-giudecca-5",
@@ -198,7 +198,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+        "record": "Dry ground from the dated research edge of built ground (research/data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
       },
       {
         "id": "c1346-giudecca-shoals-2",
@@ -240,7 +240,7 @@
           "date": "C"
         },
         "failed": [],
-        "record": "Dry ground from the dated research edge of built ground (data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
+        "record": "Dry ground from the dated research edge of built ground (research/data/period-city/medieval-edges.json). Position and date C, footprint, height and appearance D (only built ground is known) and roof N hold."
       },
       {
         "id": "medieval-giudecca-late",
@@ -312,7 +312,7 @@
     "events": [],
     "visible": [],
     "observations": [
-      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error."
+      "The medieval church rule draws a parish church only on an 1808 parcel, so Sant’Eufemia is listed as left-to-site in research/data/period-city/medieval-blocks-summary.json and the medieval Giudecca site only labels its ground. The plan requires early detailed sites, not parish churches, before 1500, so this is recorded as a limit rather than an error."
     ]
   },
   "bakeCorrections": []

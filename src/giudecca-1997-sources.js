@@ -1,6 +1,6 @@
 // The 1997 Giudecca sources the startup registry needs (src/evidence-sources.js), without the 1997 features, which load
-// only with the reader. scripts/giudecca_1997.py writes data/giudecca-1997-sources.json from data/giudecca-1997.json.
-import listed from '../data/giudecca-1997-sources.json' with { type: 'json' }
+// only with the reader. scripts/giudecca_1997.py writes research/data/giudecca-1997-sources.json from research/data/giudecca-1997.json.
+import listed from '../research/data/giudecca-1997-sources.json' with { type: 'json' }
 
 const bi = (/** @type {string} */ en, /** @type {string} */ it) => ({ en, it })
 const privateRights = bi('Reference citation. Image reuse pending.', 'Citazione della fonte. Riutilizzo dell’immagine da verificare.')

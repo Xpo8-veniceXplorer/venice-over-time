@@ -31,7 +31,7 @@
       "finding": "Held at Campo San Gallo at 19 m modern massing with no evidence key, so its card showed the district record’s D height, appearance and date.",
       "source": "san-marco-1913-independent-final-recheck.json bakeCorrections[0]",
       "fix": "I3 (PR #295), bake-i3-corrections.json entries[14], cause kept-walls, applied.",
-      "evidence": "19 m, atlas-modern-massing, CCDCCC, record m15 in slots 2–5, parcel epfl1808-6437. The card calls the 19 m a placeholder fitted to the hold, graded D, with the estimate, 15.5 m, which is the parcel in data/period-city/parcels-1846.geojson.gz (five storeys, CCCCCC). The hold still applies: heldWalls in src/domestic-facades.js keeps the wall free of any façade in every edition, and a click on the wall in a top-down view at z18 opens this card with the hold note and the estimate in 1500, c. 1729, 1846, c. 1863, c. 1886 and 1913. The 1846 audit (docs/district-work/ordinary-audit-findings.md) matched this wall to parcel 1649, geometry 6437, the parcel the record names, and left its 19 m at D.",
+      "evidence": "19 m, atlas-modern-massing, CCDCCC, record m15 in slots 2–5, parcel epfl1808-6437. The card calls the 19 m a placeholder fitted to the hold, graded D, with the estimate, 15.5 m, which is the parcel in research/data/period-city/parcels-1846.geojson.gz (five storeys, CCCCCC). The hold still applies: heldWalls in src/domestic-facades.js keeps the wall free of any façade in every edition, and a click on the wall in a top-down view at z18 opens this card with the hold note and the estimate in 1500, c. 1729, 1846, c. 1863, c. 1886 and 1913. The 1846 audit (research/notes/districts/ordinary-audit-findings.md) matched this wall to parcel 1649, geometry 6437, the parcel the record names, and left its 19 m at D.",
       "outcome": "holds"
     },
     {
@@ -166,7 +166,7 @@
   "checksRun": [
     "`npm test` on origin/main at c7c26099 before the re-check: 764 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile, with all properties and evidence keys; reader cards rendered with `featureCard` in Node in English and Italian, and the six grades parsed from the card compared with the tile grades.",
-    "Each pipeline estimate compared with its host record in data/period-city/blocks-1500.geojson.gz, blocks-c1729.geojson.gz and parcels-1846.geojson.gz.",
+    "Each pipeline estimate compared with its host record in research/data/period-city/blocks-1500.geojson.gz, blocks-c1729.geojson.gz and parcels-1846.geojson.gz.",
     "Seeded draw of 12 of the 37 rows of sameCause.kept-walls in bake-i3-corrections.json, SHA-256 order of [\"citywide\", editions, run, id] as in auditPlan of scripts/evidence-audit.mjs, run `san-marco-recheck-i3-kept-walls-c7c26099`; the host share of the split roof unit measured in UTM 33N with Shapely 2.2.",
     "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to San Marco and the Campanile di San Marco in 1500, c. 1729, 1846 and 1913 (22 images), on a local release build of c7c26099 in Chrome at 1280×800, plus the closer views listed under visual.",
     "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/bovolo-reader.spec.js e2e/san-luca-frontage.spec.js e2e/roof-fittings.spec.js e2e/reconstruction.spec.js`: 32 passed.",

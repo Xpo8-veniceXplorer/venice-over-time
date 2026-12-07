@@ -114,7 +114,7 @@ def main():
     args = parser.parse_args()
 
     epfl = json.loads((ROOT / "public/cadastre/source.json").read_text())
-    data = json.loads((ROOT / "data/parcel-reconciliation/rialto-accademia.json").read_text())
+    data = json.loads((ROOT / "research/data/parcel-reconciliation/rialto-accademia.json").read_text())
     sheet = data["sheets"][SHEET_ID]
     features = {feature["properties"]["id"]: feature for feature in json.loads(
         verified_bytes(args.epfl_file, epfl["source"], epfl["sha256"]))["features"]}

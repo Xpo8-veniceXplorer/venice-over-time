@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Box3, Raycaster, Vector3 } from 'three'
-import appearanceData from '../data/period-appearance.json' with { type: 'json' }
+import appearanceData from '../research/data/period-appearance.json' with { type: 'json' }
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
 import { rooflessEarlyVolume } from '../src/early-roof-forms.js'
 import { allPlaces, editions } from '../src/catalog.js'
@@ -13,7 +13,7 @@ import { finishLandmarkMesh } from '../src/engraving.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'
 import { readState } from '../src/state.js'
 
-const { features, sources } = JSON.parse(readFileSync(new URL('../data/early-ducal.json', import.meta.url)))
+const { features, sources } = JSON.parse(readFileSync(new URL('../research/data/early-ducal.json', import.meta.url)))
 const readings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
 const active = (era, reading) => features.filter(({ properties: p }) =>
   p.eras.includes(era) && (!p.reading || p.reading === reading))

@@ -1,5 +1,5 @@
 import maplibregl from 'maplibre-gl'
-import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
+import rules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
 import { domesticFacadeFor } from './domestic-facades.js'
 import { appearanceFor } from './period-materials.js'
 import { isRialtoNonHouse } from './rialto-ordinary-finishes.js'

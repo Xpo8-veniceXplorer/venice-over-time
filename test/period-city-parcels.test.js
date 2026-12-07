@@ -4,7 +4,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 
 const attributes = ['appearance', 'date', 'footprint', 'height', 'position', 'roof']
-const data = new URL('../data/period-city/', import.meta.url)
+const data = new URL('../research/data/period-city/', import.meta.url)
 
 /** @param {Record<string, number>} counts @param {string} key */
 function increment(counts, key) {
@@ -15,7 +15,7 @@ test('the 1846 parcel export is traceable and reconciles to its summary', () => 
   const compressed = readFileSync(new URL('parcels-1846.geojson.gz', data))
   const summary = JSON.parse(readFileSync(new URL('parcels-1846-summary.json', data), 'utf8'))
   const { type, features, sources } = JSON.parse(gunzipSync(compressed).toString())
-  const areas = JSON.parse(readFileSync(new URL('../data/production-areas.geojson', import.meta.url), 'utf8'))
+  const areas = JSON.parse(readFileSync(new URL('../research/data/production-areas.geojson', import.meta.url), 'utf8'))
   const cadastre = JSON.parse(readFileSync(new URL('../public/cadastre/source.json', import.meta.url), 'utf8'))
   /** @type {Record<string, number>} */
   const byArea = Object.fromEntries(areas.features.map(({ properties }) => [properties.areaId, 0]))

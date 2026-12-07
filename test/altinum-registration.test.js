@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import north from '../data/early-north.json' with { type: 'json' }
+import north from '../research/data/early-north.json' with { type: 'json' }
 import { earlySiteRecord } from '../src/early-sites.js'
 import { fitSheet, nearestRank, readControls, registrationResults, traceGeometry } from '../scripts/altinum-registration.mjs'
 

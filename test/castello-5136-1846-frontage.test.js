@@ -21,7 +21,7 @@ const editions = Array.from({ length: buildings.length }, (_, i) => ({
 }))
 const features = editions.filter(({ properties: p }) => p.first <= 2 && p.last >= 2)
 // The stock walls kept only for listed edges that are retired in 1846 give way to the 1808 parcel at their anchor
-// (data/domestic-facade-retirements.json).
+// (research/data/domestic-facade-retirements.json).
 const drawnAt = stockId => {
   const { properties } = editions.find(({ properties: p }) => p.building_id === stockId && p.tier === 'wall')
   const parcel = wallAt([properties.building_lon, properties.building_lat], 2).properties.building_id

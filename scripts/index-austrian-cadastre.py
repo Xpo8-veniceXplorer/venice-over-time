@@ -9,7 +9,7 @@ from urllib.request import urlopen
 
 ARCHIVE = "https://asve.arianna4.cloud"
 SERIES = "9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac"
-OUTPUT = Path(__file__).resolve().parents[1] / "docs/austrian-cadastre-sheets.csv"
+OUTPUT = Path(__file__).resolve().parents[1] / "research/notes/city/austrian-cadastre-sheets.csv"
 
 
 def query(body):

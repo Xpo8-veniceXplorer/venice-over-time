@@ -274,7 +274,7 @@
     "roof",
     "appearance"
    ],
-   "change": "Give the three walls the roof bake’s inferred roof, with the ridge parallel to the canal on 2829703 and along the courtyard sides on 2829704 and 2829705 as the aerial shows, and a type façade (`facade_type`) from the modern pipeline. Grade roof and appearance C and update the records in data/district-work/cannaregio-today-capuzzine.json.",
+   "change": "Give the three walls the roof bake’s inferred roof, with the ridge parallel to the canal on 2829703 and along the courtyard sides on 2829704 and 2829705 as the aerial shows, and a type façade (`facade_type`) from the modern pipeline. Grade roof and appearance C and update the records in research/data/district-work/cannaregio-today-capuzzine.json.",
    "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer (WorldView-3, 30 March 2025, object 2460883)",
    "blocking": true
   }
@@ -348,7 +348,7 @@
   "https://doi.org/10.15184/aqy.2017.164",
   "https://doi.org/10.1017/S0003598X00088268"
  ],
- "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
+ "sourcesNotReachedNote": "These hosts refused scripted access (HTTP 403) or timed out. The EPFL record resolved at https://zenodo.org/records/16761169, the Ughi and Wagner & Debes plans were read from their registered tiles in public/maps, and the CTRN values from the pinned snapshot research/data/ctrn-venice.json.gz. Links to the atlas repository answer 404 without a login because it is private; the files exist on main.",
  "registryEntry": {
   "status": "corrections-required",
   "reviewer": "Independent final review · cannaregio (Claude)",

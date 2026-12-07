@@ -11,7 +11,7 @@
     "en": "The dated sources for September 1997 are registered: Landsat of 17 September 1997, the AIMA flight of August 1996, the MASE colour flight of 9 July 1998, the IUAV frames of 1994 and 1999, the CTRN survey and the 2026 map extract. They place built land and roofs, not wall lines. The post-1997 inventory misses Cruise Terminal 103 and a government building at Piazzale Roma, which the 1996 and 1998 frames show as open ground. The Santa Lucia demolition and station competition each rest on one source, and the Rio Novo date grade B rests on a photograph that has not been inspected.",
     "it": "Le fonti datate per il settembre 1997 sono registrate: Landsat del 17 settembre 1997, il volo AIMA dell’agosto 1996, il volo a colori MASE del 9 luglio 1998, i fotogrammi IUAV del 1994 e del 1999, il rilievo CTRN e l’estrazione cartografica del 2026. Localizzano il costruito e le coperture, non i fili dei muri. L’inventario delle trasformazioni successive al 1997 non comprende il Terminal Crociere 103 né un edificio pubblico a Piazzale Roma, che i fotogrammi del 1996 e del 1998 mostrano come aree libere. La demolizione di Santa Lucia e il concorso per la stazione poggiano ciascuno su una sola fonte, e il grado B della data del Rio Novo poggia su una fotografia non ancora esaminata."
   },
-  "scope": "Source register, dated event list (data/period-city/events.json and the place events) and post-1997 inventory (data/period-city/post-1997.json) for the Santa Croce production area in the 17 September 1997 edition.",
+  "scope": "Source register, dated event list (research/data/period-city/events.json and the place events) and post-1997 inventory (research/data/period-city/post-1997.json) for the Santa Croce production area in the 17 September 1997 edition.",
   "sources": [
     {
       "id": "today",
@@ -23,7 +23,7 @@
     },
     {
       "id": "osm-2026-11-15-tags",
-      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "title": "OSM tag snapshot research/data/period-city/osm-tags.json.gz",
       "date": "2026-11-15",
       "role": "Explicit heights and storey counts",
       "url": "https://wiki.openstreetmap.org/wiki/Key:height",
@@ -237,8 +237,8 @@
   },
   "corrections": [
     {
-      "en": "Add the two missing omissions to data/period-city/post-1997.json and re-bake (see the editor record, bakeCorrections).",
-      "it": "Aggiungere le due omissioni mancanti a data/period-city/post-1997.json e ricalcolare (vedi il rapporto redazionale, bakeCorrections)."
+      "en": "Add the two missing omissions to research/data/period-city/post-1997.json and re-bake (see the editor record, bakeCorrections).",
+      "it": "Aggiungere le due omissioni mancanti a research/data/period-city/post-1997.json e ricalcolare (vedi il rapporto redazionale, bakeCorrections)."
     },
     {
       "en": "Give santa-lucia-1861 and santa-lucia-1934 a primary record or a second independent source (Cannaregio place events).",

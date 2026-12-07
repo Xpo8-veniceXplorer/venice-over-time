@@ -18,16 +18,16 @@
   },
   "branch": "t3/audit-san-polo-1997-today",
   "reviewedFiles": {
-    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
-    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
-    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
-    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
-    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
-    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
-    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
-    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
-    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
-    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "research/data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "research/data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "research/data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "research/data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "research/data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "research/data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "research/data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "research/data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "research/data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "research/data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
     "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
     "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
     "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
@@ -59,7 +59,7 @@
       "id": "ctrn-2848314-8a4fb30043a6019d",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2848314-8a4fb30043a6019d",
@@ -71,7 +71,7 @@
       "id": "ctrn-2849948-539fb20b168241ee",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2849948-539fb20b168241ee",
@@ -83,7 +83,7 @@
       "id": "ctrn-2838281-178c9ad37370957b",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838281-178c9ad37370957b",
@@ -95,7 +95,7 @@
       "id": "ctrn-2833660-980d6924537db34e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2833660-980d6924537db34e",
@@ -107,7 +107,7 @@
       "id": "ctrn-2843430-10783b10f3017a21",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2843430-10783b10f3017a21",
@@ -119,7 +119,7 @@
       "id": "ctrn-2841319-561f8721f30c68c1",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841319-561f8721f30c68c1",
@@ -131,7 +131,7 @@
       "id": "ctrn-2838482-df578bc0335f1f2d",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838482-df578bc0335f1f2d",
@@ -143,7 +143,7 @@
       "id": "ctrn-2833940-7d7eab5d28368bcd",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2833940-7d7eab5d28368bcd",
@@ -155,7 +155,7 @@
       "id": "ctrn-2846321-3ffa604bd41995fc",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846321-3ffa604bd41995fc",
@@ -167,7 +167,7 @@
       "id": "ctrn-2842270-416d6d79b58ff1fa",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842270-416d6d79b58ff1fa",
@@ -179,7 +179,7 @@
       "id": "ctrn-2840566-6a36f08f5a263b83",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2840566-6a36f08f5a263b83",
@@ -191,7 +191,7 @@
       "id": "ctrn-2847505-420cf8c8d2d7378a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847505-420cf8c8d2d7378a",
@@ -203,7 +203,7 @@
       "id": "ctrn-2834509-22e2fe43788fc18a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2834509-22e2fe43788fc18a",
@@ -215,7 +215,7 @@
       "id": "ctrn-2843813-f8b5fe5341cf23ff",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2843813-f8b5fe5341cf23ff",
@@ -227,7 +227,7 @@
       "id": "ctrn-2847033-66d9fec9d4ef330a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847033-66d9fec9d4ef330a",
@@ -239,7 +239,7 @@
       "id": "ctrn-2841445-a62d525d43236258",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841445-a62d525d43236258",
@@ -251,7 +251,7 @@
       "id": "ctrn-2844109-d50eefecdc583373",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2844109-d50eefecdc583373",
@@ -263,7 +263,7 @@
       "id": "ctrn-2841133-6ad54b188eb769ed",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841133-6ad54b188eb769ed",
@@ -275,7 +275,7 @@
       "id": "ctrn-2846305-05a528b2343ed559",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846305-05a528b2343ed559",
@@ -287,7 +287,7 @@
       "id": "ctrn-2841435-1de14e54171b8b40",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841435-1de14e54171b8b40",
@@ -299,7 +299,7 @@
       "id": "ctrn-2838481-a85cf6c86ea4a509",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838481-a85cf6c86ea4a509",
@@ -311,7 +311,7 @@
       "id": "ctrn-2842032-f584e2b0f6e345e3",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842032-f584e2b0f6e345e3",
@@ -323,7 +323,7 @@
       "id": "ctrn-2834520-148714155051d8c8",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2834520-148714155051d8c8",
@@ -341,7 +341,7 @@
       "id": "ctrn-2846303-ea0346073236c3a3",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846303-ea0346073236c3a3",
@@ -353,7 +353,7 @@
       "id": "ctrn-2841221-e20c7ecec62bee5e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841221-e20c7ecec62bee5e",
@@ -365,7 +365,7 @@
       "id": "ctrn-2846142-de82ab990645c60f",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846142-de82ab990645c60f",
@@ -377,7 +377,7 @@
       "id": "ctrn-2838472-0f1c060064aa6f2a",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2838472-0f1c060064aa6f2a",
@@ -389,7 +389,7 @@
       "id": "ctrn-2842035-3b58608b34d45aa9",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2842035-3b58608b34d45aa9",
@@ -401,7 +401,7 @@
       "id": "ctrn-2841256-50d28a4d8cf808c0",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841256-50d28a4d8cf808c0",
@@ -413,7 +413,7 @@
       "id": "ctrn-2841087-bb11d8bc2ece93ef",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841087-bb11d8bc2ece93ef",
@@ -425,7 +425,7 @@
       "id": "ctrn-2840498-3e44d33cd98f49a0",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2840498-3e44d33cd98f49a0",
@@ -437,7 +437,7 @@
       "id": "ctrn-2847090-25e46aa8f22c090f",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2847090-25e46aa8f22c090f",
@@ -449,7 +449,7 @@
       "id": "ctrn-2846998-60543348715ed2e9",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2846998-60543348715ed2e9",
@@ -461,7 +461,7 @@
       "id": "ctrn-2839331-f56b11722a784f9e",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2839331-f56b11722a784f9e",
@@ -473,7 +473,7 @@
       "id": "ctrn-2841835-229de35b19841859",
       "attribute": "footprint",
       "grade": "C",
-      "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+      "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
     },
     {
       "id": "ctrn-2841835-229de35b19841859",
@@ -503,7 +503,7 @@
       "id": "osm-20223010-54bfc881731a438c",
       "attribute": "height",
       "grade": "D",
-      "record": "Fails the grade D rule. The wall keeps the 15 m atlas-modern-massing height at D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C (data/period-city/today-heights.json.gz)."
+      "record": "Fails the grade D rule. The wall keeps the 15 m atlas-modern-massing height at D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C (research/data/period-city/today-heights.json.gz)."
     },
     {
       "id": "osm-20223010-54bfc881731a438c",

@@ -1,5 +1,5 @@
 // Two garden ponds on the Giudecca (OSM 1232459025 and 1232459031) are modern. The period editions leave them out of
-// the water and its shores (data/period-city/giudecca-period-mask.json, docs/period-city.md#giudecca-period-mask).
+// the water and its shores (research/data/period-city/giudecca-period-mask.json, research/notes/city/period-city.md#giudecca-period-mask).
 export const modernPondIds = [1232459025, 1232459031]
 // Two swimming pools, OSM 138995740 east of the Zitelle and 138988145 by San Biagio, show in the AIMA orthophoto of
 // August 1996 and the MASE orthophoto of 9 July 1998, so they stand in 1997 and only the earlier editions leave them out

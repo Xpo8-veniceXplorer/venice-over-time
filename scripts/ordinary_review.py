@@ -6,7 +6,7 @@ PACKETS = ((5, 'castello-1913'), (6, 'dorsoduro-1997'), (6, 'santa-croce-1997'))
 # District-wide profiles of placeholder massing. Named profiles describe individual walls.
 BULK_PROFILES = {'unlocated', 'block', 'group', 'unverified'}
 # The 1997 height pipeline supersedes the signed placeholder height grade. The packets keep
-# their other attribute grades (docs/period-city.md).
+# their other attribute grades (research/notes/city/period-city.md).
 PIPELINE_HEIGHTS = {'period-city-1997', 'period-city-today'}
 # Bulk profiles that give way to the pipeline on its walls, which keep the pipeline's six grades and type façades
 # (public/reviews/district-audits/dorsoduro-1997-editor.json). The download lists each wall with its pipeline model.
@@ -18,7 +18,7 @@ def named_reviews(root):
     """(edition, wall ID) pairs reviewed individually rather than as district massing."""
     named = set()
     for edition, key in PACKETS:
-        packet = json.loads((root / 'data' / 'district-work' / f'{key}-ordinary-review.json').read_text())
+        packet = json.loads((root / 'research' / 'data' / 'district-work' / f'{key}-ordinary-review.json').read_text())
         named.update((edition, identifier) for profile, group in packet['profiles'].items()
                      if profile not in BULK_PROFILES for identifier in group['ids'])
         # Walls with a signed disposition, such as a later photograph, are individual too.
@@ -30,7 +30,7 @@ def apply_ordinary_reviews(root, buildings):
     packets = []
     actions = defaultdict(dict)
     for edition, key in PACKETS:
-        path = root / 'data' / 'district-work' / f'{key}-ordinary-review.json'
+        path = root / 'research' / 'data' / 'district-work' / f'{key}-ordinary-review.json'
         packet = json.loads(path.read_text())
         records = {}
         for profile, group in packet['profiles'].items():
@@ -123,7 +123,7 @@ def apply_ordinary_reviews(root, buildings):
 
 def mark_superseded(root, restyled, omitted_1997):
     """Record in each review download the walls whose reviewed placeholder the pipelines replaced or removed.
-    The removals of the post-1997 inventory, which retire 1500–1997, name their entry in data/period-city/post-1997.json."""
+    The removals of the post-1997 inventory, which retire 1500–1997, name their entry in research/data/period-city/post-1997.json."""
     directory = root / 'public' / 'reviews' / 'ordinary'
     for edition, key in PACKETS:
         path = directory / f'{key}.json'

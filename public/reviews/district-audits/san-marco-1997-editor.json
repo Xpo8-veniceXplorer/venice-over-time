@@ -22,14 +22,14 @@
   "basis": "No audited input changed between 182eec9f and this revision. No tile, pipeline output or CTRN record changed after the audited revision. PR #246 changed the Today pipeline card notes (non-height attributes now cite the mapped outline) and added the 1986 Accademia event. Every card was re-rendered on this revision with identical grades."
  },
  "reviewedFiles": {
-  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
-  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
-  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
-  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
-  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
-  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
-  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
-  "data/places.json": "717e1c6f007424369a63eec1262f3ecba7b204be3869fe3fcb8960ff6fee313a",
+  "research/data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "research/data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "research/data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "research/data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "research/data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "research/data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "research/data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "research/data/places.json": "717e1c6f007424369a63eec1262f3ecba7b204be3869fe3fcb8960ff6fee313a",
   "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
   "src/evidence-revisions.js": "48d108f43f9f44f3832a16b5628f6886e2ff397374201bcda90c9abc0e845ed8",
   "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
@@ -291,7 +291,7 @@
   {
    "id": "accademia-1986-structure",
    "dates": "1984–1986",
-   "missingFrom": "data/period-city/events.json",
+   "missingFrom": "research/data/period-city/events.json",
    "lead": "The reader records the rebuild as accademia-1986-structure (1986, Revellini; added by PR #246). Italian Wikipedia, Ponte dell’Accademia (oldid 151428944), dates it 1984–86, to a design by Ballio, Creazza, Jogna and Turrini, with a steel structure clad in timber. The citywide inventory still lacks it, and the works record remains to be found.",
    "effect": "The form follows the 1933 arch, so no slot changes, but the 1997 and Today crossing is the rebuilt structure."
   }
@@ -1168,12 +1168,12 @@
    "fix": "Add 1997 and Today forms whose grades follow the drawn walls (height and roof C, appearance B or C from Bon’s August 1997 photograph and current photographs), with a note for those editions. Do this after the Today tower is re-baked."
   },
   {
-   "file": "data/places.json and src/evidence-landmarks.js",
+   "file": "research/data/places.json and src/evidence-landmarks.js",
    "id": "reader events",
    "fix": "Let observations hold more than one source, cite Donghi 1913 p. 362 on the 1902 and 1912 Campanile events, and add the primary records named in eventFindings."
   },
   {
-   "file": "data/period-city/events.json",
+   "file": "research/data/period-city/events.json",
    "id": "fenice-reconstruction, teatro-verde, campanile-collapse, campanile-rebuilt",
    "fix": "Cite the theatre’s own chronology and end the reconstruction at 8 May 2004; add Donghi 1913 to the Campanile events; replace the tourism page for Teatro Verde. Add the 1984–86 Accademia reconstruction."
   }

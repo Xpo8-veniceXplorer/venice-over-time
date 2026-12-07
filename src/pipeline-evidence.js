@@ -1,7 +1,7 @@
 // Evidence for walls baked from the citywide pipelines (scripts/period_city/bake.py).
-// Each wall carries its six attribute grades and an evidence key into data/period-city/tile-evidence.json.
-import table from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
+// Each wall carries its six attribute grades and an evidence key into research/data/period-city/tile-evidence.json.
+import table from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import { evidenceAttributes } from './evidence-editions.js'
 import { corroborationIds, eventCorroboration } from './event-corroboration.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
@@ -65,7 +65,7 @@ const forms = {
   vessel: bi('Vessel drawn as a plain hull', 'Imbarcazione disegnata come scafo semplice'),
   // The Zitelle church body and dome drum, drawn from their CTRN records (giudecca-*-independent-final-recheck-i7.json).
   survey: bi('Church volume from a survey record', 'Volume di chiesa da un record del rilievo'),
-  // The 1808 bell-tower parcels and the standing towers drawn on them (data/period-city/bell-towers.json).
+  // The 1808 bell-tower parcels and the standing towers drawn on them (research/data/period-city/bell-towers.json).
   tower: bi('Bell tower', 'Campanile'),
 }
 

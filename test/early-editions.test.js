@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
-import places from '../data/places.json' with { type: 'json' }
+import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
+import places from '../research/data/places.json' with { type: 'json' }
 import { earlyCoverageRows, earlyEditionIds, earlyEditions, earlyPlaces } from '../src/early-editions.js'
 
 test('the six early editions have localized reader metadata and source links', () => {

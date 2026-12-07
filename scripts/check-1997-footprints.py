@@ -25,7 +25,7 @@ def main():
     # Frozen rows name walls that no longer stand in 1997 (public/reviews/building-draws.json).
     areas = {wall_id: packet['area'] for packet in draw['packets'] if packet['eraId'] == '1997'
              for wall_id, _, _ in packet['ordinary'] if wall_id not in packet.get('frozen', {}).get('successors', {})}
-    market = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    market = json.loads((ROOT / 'research/data/district-work/san-polo-market-1997.json').read_text())
     stock_market = market['stockId']
     split_market = market['markets'] if areas.get(stock_market) == market['area'] else {}
     walls = defaultdict(list)
@@ -75,7 +75,7 @@ def main():
                 matches.append((iou, source['height_source_id'], source['survey_eaves_m']))
         row = {'id': wall_id, 'area': areas[wall_id], 'wallHeightM': heights[wall_id]}
         # A pipeline wall names the CTRN record that supplied its eaves. Most snapshot outlines are degenerate,
-        # so the footprint score below is a weak check (docs/period-city-modern.md).
+        # so the footprint score below is a weak check (research/notes/city/period-city-modern.md).
         if wall_id in named:
             row.update(namedSurveyId=named[wall_id], namedEavesM=record_eaves[named[wall_id]],
                        namedDifferenceM=round(heights[wall_id] - record_eaves[named[wall_id]], 2))

@@ -1,17 +1,17 @@
 import { caDaMosto, mostoSources } from './ca-da-mosto.js'
 import { hasPalette, paletteFor, roofTone, trimTone, wallTone } from './city-tones.js'
 import { giudeccaRoofColour } from './giudecca-roof-colour.js'
-import giudeccaEarlyFrontages from '../data/giudecca-early-frontages.json' with { type: 'json' }
+import giudeccaEarlyFrontages from '../research/data/giudecca-early-frontages.json' with { type: 'json' }
 import { earlyDomesticSources } from './early-domestic-facades.js'
-import domesticSources from '../data/domestic-facade-sources.json' with { type: 'json' }
+import domesticSources from '../research/data/domestic-facade-sources.json' with { type: 'json' }
 import { cannaregioAppearanceSources } from './cannaregio-c1863-facade.js'
 import { ordinaryEarlyAppearance } from './early-appearance.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
 import { sanNicoloAppearance, sanNicoloEras, sanNicoloId, sanNicoloSurvey } from './early-san-nicolo.js'
 import { donatoBlocksId, donatoBrickColour, donatoId, donatoPacket } from './murano-donato.js'
 import { arcadeRecord, timberHouse } from './grand-canal-arcades.js'
-import data from '../data/period-appearance.json' with { type: 'json' }
-import facadeTypes from '../data/facade-types.json' with { type: 'json' }
+import data from '../research/data/period-appearance.json' with { type: 'json' }
+import facadeTypes from '../research/data/facade-types.json' with { type: 'json' }
 import { rialtoFacadeEditions, rialtoWallFinish, rialtoWallPaint } from './rialto-ordinary-finishes.js'
 
 export const periodMaterials = data.materials

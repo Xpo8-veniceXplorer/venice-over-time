@@ -10,7 +10,7 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 import { appearanceFor } from './period-materials.js'
 
 // The aisle eaves stand at 0.75 of the nave eaves, the 6.75 m to 9 m of the atlas model of San Nicolò
-// al Lido that the c. 1200 and c. 1346 church type also uses (data/period-city/medieval-landmarks.json).
+// al Lido that the c. 1200 and c. 1346 church type also uses (research/data/period-city/medieval-landmarks.json).
 export const aisleShare = 0.75
 // A drum over a centrally planned church, as on the surviving Santa Fosca: a gable covers the plan and
 // the drum rises through it to carry a conical roof. The proportions are schematic.

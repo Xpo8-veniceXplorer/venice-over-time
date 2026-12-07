@@ -16,7 +16,7 @@
   "sample": {
     "run": "santa-croce-c1200-final-0beff464",
     "population": 1014,
-    "method": "Seeded draw equivalent to auditPlan: SHA-256 of [area, edition, run, id] over the Santa Croce roof units of data/period-city/blocks-c1200.geojson.gz, first 12 in hash order.",
+    "method": "Seeded draw equivalent to auditPlan: SHA-256 of [area, edition, run, id] over the Santa Croce roof units of research/data/period-city/blocks-c1200.geojson.gz, first 12 in hash order.",
     "ordinary": [
       "c1200-epfl1808-1137-block-24a09047457a0416",
       "c1200-epfl1808-1422-block-abc3d3b02217a04b",
@@ -294,7 +294,7 @@
       "attributes": [
         "roof"
       ],
-      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in data/early-medieval.json; the card now shows N.",
+      "record": "Open ground has no roof, so roof D should be N (as for the Castello parish ground). Fixed in research/data/early-medieval.json; the card now shows N.",
       "supportsGrade": false,
       "fixedInThisPR": true,
       "recheck": "supported"

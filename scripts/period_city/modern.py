@@ -19,7 +19,7 @@ from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import polygonize
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data'
+DATA = ROOT / 'research' / 'data'
 OUTPUT = DATA / 'period-city'
 sys.path.insert(0, str(ROOT / 'scripts'))
 

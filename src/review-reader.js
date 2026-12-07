@@ -1,9 +1,9 @@
 import { roofFittingCard } from './roof-fitting-evidence.js'
 import dorsoduroTodayAudit from '../public/reviews/district-audits/dorsoduro-today.json' with { type: 'json' }
-import castello1500Inspector from '../data/district-work/castello-1500-inspector.json' with { type: 'json' }
-import castello1913Inspector from '../data/district-work/castello-1913-inspector.json' with { type: 'json' }
+import castello1500Inspector from '../research/data/district-work/castello-1500-inspector.json' with { type: 'json' }
+import castello1913Inspector from '../research/data/district-work/castello-1913-inspector.json' with { type: 'json' }
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
-import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import tracingRightsIt from '../research/data/tracing-rights-it.json' with { type: 'json' }
 import { calleOrbiWallId, domesticFacadeFor, parcelFrontageRequiresHit } from './domestic-facades.js'
 import { typeAppearanceAttribute, typeFacadeFor } from './facade-types.js'
 import { pipelineEvidence, pipelineKind } from './pipeline-evidence.js'

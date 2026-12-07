@@ -1,4 +1,4 @@
-import places from '../data/places.json' with { type: 'json' }
+import places from '../research/data/places.json' with { type: 'json' }
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import './landmark-references.js'
 

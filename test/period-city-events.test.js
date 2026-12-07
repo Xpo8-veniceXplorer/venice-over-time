@@ -4,8 +4,8 @@ import test from 'node:test'
 
 const root = new URL('../', import.meta.url)
 const read = path => readFileSync(new URL(path, root), 'utf8')
-const { editionYears, events } = JSON.parse(read('data/period-city/events.json'))
-const areas = new Set(JSON.parse(read('data/production-areas.geojson')).features.map(({ properties }) => properties.areaId))
+const { editionYears, events } = JSON.parse(read('research/data/period-city/events.json'))
+const areas = new Set(JSON.parse(read('research/data/production-areas.geojson')).features.map(({ properties }) => properties.areaId))
 const kinds = new Set(['reclamation', 'canal-fill', 'canal-cut', 'street-cut', 'demolition', 'construction', 'bridge', 'quay'])
 const slots = editionYears.map((_, slot) => slot)
 const https = /^https:\/\/\S+$/

@@ -4,11 +4,11 @@ import test from 'node:test'
 
 const root = new URL('../', import.meta.url)
 const read = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
-const FILE = 'data/period-city/san-marco-lost-buildings.json'
+const FILE = 'research/data/period-city/san-marco-lost-buildings.json'
 const lost = read(FILE)
-const { editionYears, events } = read('data/period-city/events.json')
+const { editionYears, events } = read('research/data/period-city/events.json')
 const byEvent = new Map(events.map(event => [event.id, event]))
-const sanMarco = read('data/production-areas.geojson').features.find(({ properties }) => properties.areaId === 'san-marco')
+const sanMarco = read('research/data/production-areas.geojson').features.find(({ properties }) => properties.areaId === 'san-marco')
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
 const roofForms = new Set(['gable', 'hip', 'lean-to', 'pyramid'])
 // The Piazza, the Piazzetta, the Molo and the Terranova island, with a margin of about 20 m.

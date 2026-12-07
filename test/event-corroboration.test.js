@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import events from '../data/period-city/events.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { revisions } from '../src/evidence-revisions.js'
 import { evidenceSources } from '../src/evidence-sources.js'

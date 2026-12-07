@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 import { gunzipSync } from 'node:zlib'
-import santaCroce from '../data/district-work/santa-croce.json' with { type: 'json' }
-import edges from '../data/period-city/medieval-edges.json' with { type: 'json' }
-import events from '../data/period-city/events.json' with { type: 'json' }
-import eventWays from '../data/period-city/event-ways.json' with { type: 'json' }
-import summary from '../data/period-city/medieval-blocks-summary.json' with { type: 'json' }
+import santaCroce from '../research/data/district-work/santa-croce.json' with { type: 'json' }
+import edges from '../research/data/period-city/medieval-edges.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
+import eventWays from '../research/data/period-city/event-ways.json' with { type: 'json' }
+import summary from '../research/data/period-city/medieval-blocks-summary.json' with { type: 'json' }
 import { editions } from '../src/catalog.js'
 import { prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyLandscape } from '../src/early-landscape.js'
@@ -19,7 +19,7 @@ const years = { c1200: 1200, c1346: 1346 }
 const eras = Object.keys(years)
 const waters = /** @type {const} */ (['low', 'working', 'high'])
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']
-const gzip = name => readFileSync(new URL(`../data/period-city/${name}.geojson.gz`, import.meta.url))
+const gzip = name => readFileSync(new URL(`../research/data/period-city/${name}.geojson.gz`, import.meta.url))
 const canals = Object.fromEntries(eras.map(era => [era, JSON.parse(gunzipSync(gzip('canals-' + era)))]))
 const blocks = Object.fromEntries(eras.map(era => [era, JSON.parse(gunzipSync(gzip('blocks-' + era)))]))
 const byEvent = Object.fromEntries(events.events.map(event => [event.id, event]))
@@ -345,7 +345,7 @@ test('no house or open plot of the block groups reaches into wet terrain at low 
 })
 
 test('the houses in the old Olivolo channel are restored on built ground', () => {
-  // The regional Olivolo tidal channel of data/early-lagoon/landforms.py, 215 m wide.
+  // The regional Olivolo tidal channel of research/data/early-lagoon/landforms.py, 215 m wide.
   const channel = [[12.347, 45.450], [12.346, 45.443], [12.350, 45.436], [12.359, 45.43], [12.376, 45.44]].map(metric)
   const inChannel = point => channel.slice(1).some((end, index) => segmentDistance(point, channel[index], end) < 107.5)
   for (const [era, restored] of [['c1200', 150], ['c1346', 350]]) {

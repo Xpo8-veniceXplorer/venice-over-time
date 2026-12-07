@@ -53,7 +53,7 @@ function featuresAt(directory, name, zoom, coordinate) {
 }
 
 test('the revision bakes the joined Pensieri extent from the 1846 source without rounding or a separate seam', () => {
-  const source = JSON.parse(read('data/district-work/santa-croce-pensieri-1846.geojson'))
+  const source = JSON.parse(read('research/data/district-work/santa-croce-pensieri-1846.geojson'))
   // The 1808 water of the rio, filled in 1845–46, is a separate surface in 1500 and c. 1729.
   assert.deepEqual(revisions.features.filter(feature => feature.properties.id.includes('pensieri') &&
     feature.properties.kind !== 'water'), [source])

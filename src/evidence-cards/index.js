@@ -1,5 +1,5 @@
 // Per-building evidence cards, one data module per production area.
-// See "Evidence cards" in docs/city-evidence.md for the schema.
+// See "Evidence cards" in research/notes/city/city-evidence.md for the schema.
 // Area modules hold data only and must not import mesh modules (three or maplibre-gl).
 import { evidenceEditionIds } from '../evidence-editions.js'
 import cannaregio from './cannaregio.js'

@@ -8,8 +8,8 @@ import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { editions } from '../src/catalog.js'
 import { cityStyle } from '../src/city-style.js'
-import approach from '../data/railway-1846-approach.json' with { type: 'json' }
-import palace from '../data/period-city/doges-palace.json' with { type: 'json' }
+import approach from '../research/data/railway-1846-approach.json' with { type: 'json' }
+import palace from '../research/data/period-city/doges-palace.json' with { type: 'json' }
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -153,13 +153,13 @@ test('Today stock walls carry the CTRN eaves record that supplied their height',
   const y = Math.floor(point.y * 2 ** zoom)
   const path = new URL(`../public/city/tiles/${zoom}/${x}/${y}.pbf`, import.meta.url)
   const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
-  const today = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+  const today = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/today-heights.json.gz', import.meta.url))))
   const surveyIds = new Set()
   for (let i = 0; i < layer.length; i++) {
     const properties = layer.feature(i).properties
     assert.equal(typeof properties.building_id, 'string')
     assert.ok(['B', 'C', 'D'].includes(properties.height_grade))
-    // The degenerate CTRN outlines no longer draw walls here (docs/period-city-modern.md).
+    // The degenerate CTRN outlines no longer draw walls here (research/notes/city/period-city-modern.md).
     assert.ok(!properties.building_id.startsWith('ctrn-'), properties.building_id)
     if (properties.tier !== 'wall' || properties.height_method !== 'arpav-ctrn-edifici' ||
         !['period-city-1997', 'period-city-today'].includes(properties.height_source)) continue
@@ -169,7 +169,7 @@ test('Today stock walls carry the CTRN eaves record that supplied their height',
     if (properties.first === 7) {
       assert.equal(properties.height_source, 'period-city-today')
       assert.equal(properties.footprint_grade, 'B')
-      // The Doge's Palace pieces name the CTRN record of their own reviewed eaves (data/period-city/doges-palace.json).
+      // The Doge's Palace pieces name the CTRN record of their own reviewed eaves (research/data/period-city/doges-palace.json).
       const piece = palace.pieces[properties.building_id]
       assert.equal(properties.height_source_id, piece?.ctrn ?? today[properties.building_id].sourceId, properties.building_id)
       // The survey field reports the record's own eaves, also where a kept wall's model height differs.
@@ -234,7 +234,7 @@ test('Today retains the five San Marco dome masses and adjacent surveyed eaves',
     assert.ok(tiers.some(({ tier, building_id }) => tier === 'roof' && building_id === wall.building_id), String(point))
   }
   // CTRN 2848191 attaches to no stock component, so the lower west front takes its tagged OSM height. The adjoining
-  // Piazzetta wing of the Doge’s Palace takes the 26.29 m eaves of CTRN 2848386 (data/period-city/doges-palace.json).
+  // Piazzetta wing of the Doge’s Palace takes the 26.29 m eaves of CTRN 2848386 (research/data/period-city/doges-palace.json).
   for (const [id, height, method] of [['osm-4310036192-c08fc67cd3272692', 26, 'osm-height'],
     ['osm-4310037262-9a9c323a96cad073', 26.29, 'arpav-ctrn-edifici']]) {
     const wall = today.map(({ properties }) => properties).find(({ tier, building_id }) => tier === 'wall' && building_id === id)
@@ -249,7 +249,7 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
   const landmarks = [
     ['osm-3978244582-ff984173b2dd1d17', 40, [12.343204, 45.429437], 'osm-render-height', 20, [12.3432514, 45.4295475]],
     ['osm-8158546642-a39f496389bde33d', 35, [12.325403, 45.442645], 'ctrn-type-median', 11.46, [12.325162, 45.4426521]],
-    // The neighbour tags a 3 m gabled roof on its 21 m, so it stands at 18 m (data/period-city/tagged-roofs.json).
+    // The neighbour tags a 3 m gabled roof on its 21 m, so it stands at 18 m (research/data/period-city/tagged-roofs.json).
     ['osm-8146217882-06325432c85e1012', 28, [12.344782, 45.435428], 'osm-roof-height', 18, [12.3446606, 45.4354556]],
     ['osm-8149364012-4a716921fac5b7ba', 35, [12.359965, 45.434547], 'arpav-ctrn-edifici', 14.91, [12.360099, 45.434568]],
     ['osm-8201732402-19e65abfd80be860', 34, [12.357677, 45.430615], 'arpav-ctrn-edifici', 17.36, [12.3576114, 45.4306493]],
@@ -339,7 +339,7 @@ test('Today preserves mapped landmark silhouettes with adjacent survey eaves', (
     assert.ok(Math.abs(shoulder.roofs[1] - 30.52) < 0.09, String(slope))
   }
   // The adjoining west stage range stands at its tagged 31.4 m less its tagged 3.4 m single-pitch roof in Today, and
-  // without a roof after the January 1996 fire in 1997 (data/period-city/tagged-roofs.json).
+  // without a roof after the January 1996 fire in 1997 (research/data/period-city/tagged-roofs.json).
   const feniceControl = sample([12.3330470, 45.4333819])
   const feniceRange = feniceControl.walls.find(({ last }) => last === 7)
   assert.equal(feniceRange?.building_id, 'osm-4500894290-2f718d4352430e7a')

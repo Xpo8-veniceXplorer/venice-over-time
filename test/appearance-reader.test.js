@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import giudeccaModern from '../data/district-work/giudecca-modern.json' with { type: 'json' }
+import giudeccaModern from '../research/data/district-work/giudecca-modern.json' with { type: 'json' }
 import { appearanceSection } from '../src/appearance-reader.js'
 import { editions, places } from '../src/catalog.js'
 import { wallTone } from '../src/city-tones.js'

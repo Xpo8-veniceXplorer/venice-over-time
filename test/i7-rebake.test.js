@@ -5,10 +5,10 @@ import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import events from '../data/period-city/events.json' with { type: 'json' }
-import rebuilds from '../data/period-city/church-rebuilds.json' with { type: 'json' }
-import zitelle from '../data/period-city/zitelle-ctrn.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
+import rebuilds from '../research/data/period-city/church-rebuilds.json' with { type: 'json' }
+import zitelle from '../research/data/period-city/zitelle-ctrn.json' with { type: 'json' }
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const byId = Object.fromEntries(events.events.map(event => [event.id, event]))

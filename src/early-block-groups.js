@@ -6,12 +6,12 @@ import { gradeColors } from './grade-colors.js'
 import { periodMaterials } from './period-materials.js'
 
 const urls = {
-  c1200: new URL('../data/period-city/blocks-c1200.geojson.gz', import.meta.url),
-  c1346: new URL('../data/period-city/blocks-c1346.geojson.gz', import.meta.url),
+  c1200: new URL('../research/data/period-city/blocks-c1200.geojson.gz', import.meta.url),
+  c1346: new URL('../research/data/period-city/blocks-c1346.geojson.gz', import.meta.url),
 }
 const canalUrls = {
-  c1200: new URL('../data/period-city/canals-c1200.geojson.gz', import.meta.url),
-  c1346: new URL('../data/period-city/canals-c1346.geojson.gz', import.meta.url),
+  c1200: new URL('../research/data/period-city/canals-c1200.geojson.gz', import.meta.url),
+  c1346: new URL('../research/data/period-city/canals-c1346.geojson.gz', import.meta.url),
 }
 export const earlyBlockEditions = Object.keys(urls)
 const attributes = ['position', 'footprint', 'height', 'roof', 'appearance', 'date']

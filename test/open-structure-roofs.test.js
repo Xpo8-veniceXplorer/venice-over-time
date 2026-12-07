@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import places from '../data/places.json' with { type: 'json' }
+import places from '../research/data/places.json' with { type: 'json' }
 import { evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 
 // The accuracy standard grades N the roof of open ground, water, paving and roofless

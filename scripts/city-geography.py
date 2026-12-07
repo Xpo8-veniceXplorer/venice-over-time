@@ -154,7 +154,7 @@ surface('santelena-modern-reclamation', 'water', 0, 5, polygon([
 # The monastery islet of Sant’Elena. No registered edition plan reaches it: the five sheets end west of
 # 12.3622° E and the 1808 cadastre does not cover the island. The 1500 woodcut fit locates the monastery at
 # the church, OSM way 138800732 (ODbL), so the islet is a schematic 70 m disc around the church centre, as in
-# data/period-city/medieval-edges.json. Its shoreline is unknown. The earlier trace lay 312 m to the WSW.
+# research/data/period-city/medieval-edges.json. Its shoreline is unknown. The earlier trace lay 312 m to the WSW.
 surface('historic-santelena-islet', 'land', 0, 5, project(Point(12.3656505, 45.4271246)).buffer(70, quad_segs=8))
 surface('santelena-parade-ground', 'reclaimed', 4, 5, polygon([
     (59.09, 30.48), (61.5, 30.66), (63.51, 30.56), (64.16, 29.59),
@@ -169,10 +169,10 @@ surface('eastern-castello-before-gardens', 'water', 0, 1, polygon([
 # San Giuseppe di Castello and its convent stood throughout 1846–1913. The plan revised through 1846 and the c. 1863
 # plan draw the convent's ranges around their courts, and the Salesian Visitation nuns gave the convent to the city
 # as a school only in 1912 (castello-1846-independent-final-recheck.json). The garden leaves the church outline,
-# OSM way 138803936 (pinned in data/period-city/event-ways.json), and the 1808 convent parcel open.
-san_giuseppe_church = project(shape(json.loads((ROOT / 'data/period-city/event-ways.json').read_text())
+# OSM way 138803936 (pinned in research/data/period-city/event-ways.json), and the 1808 convent parcel open.
+san_giuseppe_church = project(shape(json.loads((ROOT / 'research/data/period-city/event-ways.json').read_text())
                                     ['ways']['138803936']['geometry']))
-with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as parcel_source:
+with gzip.open(ROOT / 'research/data/period-city/parcels-1846.geojson.gz', 'rt') as parcel_source:
     san_giuseppe_convent, = (project(shape(item['geometry'])) for item in json.load(parcel_source)['features']
                              if item['properties']['id'] == 'epfl1808-15794')
 surface('giardini', 'garden', 2, 5, polygon([
@@ -404,12 +404,12 @@ ferry_platform_first_editions = {
     'osm-19269850-7718ffdf64bc9440': 7,  # Zitelle "A", way 138802647
     'osm-19269850-377b481b294f77da': 6,  # Zitelle "B", way 138802480
     **{key: record['first'] for key, record in
-       json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()).items()},
+       json.loads((ROOT / 'research/data/ferry-pier-evidence.json').read_text()).items()},
 }
 
 
 # Grades and forms that the final reviews corrected for records in published tracing packets (src/final-review-regrades.js).
-REGRADES = json.loads((ROOT / 'data/district-work/final-review-regrades.json').read_text())
+REGRADES = json.loads((ROOT / 'research/data/district-work/final-review-regrades.json').read_text())
 
 
 def regraded(identifier, grades):
@@ -417,7 +417,7 @@ def regraded(identifier, grades):
     return {**grades, **{row['attribute']: row['grade'] for row in REGRADES['regrades'] if row['id'] == identifier}}
 
 
-waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
+waterfront = json.loads((ROOT / 'research/data/waterfront-landings.json').read_text())
 waterfront_shelters = {row['buildingId']: row for row in waterfront['landings'].values()}
 
 
@@ -556,7 +556,7 @@ def attach_san_giorgio_campanile(changes):
 
 
 def junghans_volumes():
-    packet = ROOT / 'data' / 'district-work' / 'giudecca-today-junghans.json'
+    packet = ROOT / 'research' / 'data' / 'district-work' / 'giudecca-today-junghans.json'
     data = json.loads(packet.read_text())
     mask = data['cityMask']
     build_masks.append((7, 7, project(shape(mask['geometry']))))
@@ -575,14 +575,14 @@ def junghans_volumes():
 
 
 # The Zitelle outline, whose record gives the volumes their appearance and date rows
-# (data/period-city/giudecca-period-mask.json, gradeRecords).
+# (research/data/period-city/giudecca-period-mask.json, gradeRecords).
 ZITELLE_OUTLINE = 'osm-19269850-175f98d4d669b13d'
 
 
 def zitelle_volumes(evidence, pipelines, mask):
     """The Zitelle church body and the drum of its dome, from their CTRN records, above the outline of the church and
-    its hospice wings from c. 1729 to Today (data/period-city/zitelle-ctrn.json; docs/period-city.md#giudecca-period-mask)."""
-    packet = json.loads((ROOT / 'data/period-city/zitelle-ctrn.json').read_text())
+    its hospice wings from c. 1729 to Today (research/data/period-city/zitelle-ctrn.json; research/notes/city/period-city.md#giudecca-period-mask)."""
+    packet = json.loads((ROOT / 'research/data/period-city/zitelle-ctrn.json').read_text())
     outline, = (row['attributes'] for row in mask['gradeRecords'] if row['id'] == ZITELLE_OUTLINE)
     for identifier, source in mask['gradeSources'].items():
         evidence.cite(identifier, source['title']['en'], source['url'])
@@ -616,7 +616,7 @@ def zitelle_volumes(evidence, pipelines, mask):
 
 def tower_volumes(evidence, pipelines, carryback):
     """The standing bell towers that no modern outline draws, on their 1808 parcels at the eaves of their CTRN records,
-    in the editions the citywide tower rule lists (data/period-city/bell-towers.json, volumes): San Bartolomeo's in every
+    in the editions the citywide tower rule lists (research/data/period-city/bell-towers.json, volumes): San Bartolomeo's in every
     edition, standing in for the earlier tower before 1846, and the others in 1997 and Today."""
     shapes = {props['id']: geometry for props, geometry in carryback.parcels}
     for gid, eras in sorted(bake.BELL_TOWERS['volumes'].items(), key=lambda item: int(item[0])):
@@ -658,7 +658,7 @@ SPIRE_TAGS = ('first', 'last', 'tone', 'building_id', 'building_lon', 'building_
 
 
 def tower_spires(evidence):
-    """Overview tiers for the bell towers whose cap the citywide tower rule draws (data/period-city/bell-towers.json)."""
+    """Overview tiers for the bell towers whose cap the citywide tower rule draws (research/data/period-city/bell-towers.json)."""
     towers = set(bake.TOWER_OUTLINES)
     spires = []
     for item in buildings:
@@ -681,7 +681,7 @@ def tower_spires(evidence):
 
 
 def cannaregio_today_volumes():
-    packet = ROOT / 'data' / 'district-work' / 'cannaregio-today-capuzzine.json'
+    packet = ROOT / 'research' / 'data' / 'district-work' / 'cannaregio-today-capuzzine.json'
     evidence = json.loads(packet.read_text())['features']
     accepted = [(item['properties'], project(shape(item['geometry']))) for item in evidence]
     survey_ids = {p['idedi'] for p, _ in accepted}
@@ -718,7 +718,7 @@ def cannaregio_today_volumes():
 
 
 def pescheria_volumes():
-    packet = ROOT / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
+    packet = ROOT / 'research' / 'data' / 'district-work' / 'san-polo-market-1886-1913.json'
     volumes = []
     canopies = []
     for item in json.loads(packet.read_text())['features']:
@@ -743,13 +743,13 @@ def pescheria_volumes():
 
 
 def pescheria_1997():
-    district = ROOT / 'data' / 'district-work'
+    district = ROOT / 'research' / 'data' / 'district-work'
     packet = json.loads((district / 'san-polo-market-1997.json').read_text())
     outlines = {item['properties']['id']: item['geometry'] for item in
                 json.loads((district / 'san-polo-market-1886-1913.json').read_text())['features']}
     edition = packet['editionIndex']
     # The 1907 buildings stand in 1997. The volumes carry the 1913 records' height and grades forward
-    # and keep the 1997 roof envelopes (data/district-work/san-polo-market-1997.json).
+    # and keep the 1997 roof envelopes (research/data/district-work/san-polo-market-1997.json).
     records = {item['properties']['id']: item['properties'] for item in
                json.loads((district / 'san-polo-market-1886-1913.json').read_text())['features']}
     revised = []
@@ -811,7 +811,7 @@ def santa_marta_cubo_1997():
     """The Santa Marta Cubo had a continuous flat roof with small light wells in 1997. The inner court belongs
     to the 2017–2019 conversion (public/reviews/district-audits/dorsoduro-1997-editor.json)."""
     identifier, edition = 'osm-23758150-0fbc4444c2cdf5fc', 6
-    events = {row['id'] for row in json.loads((ROOT / 'data/period-city/events.json').read_text())['events']}
+    events = {row['id'] for row in json.loads((ROOT / 'research/data/period-city/events.json').read_text())['events']}
     event = 'santa-marta-cubo-court-opened'
     revised = []
     for item in buildings:
@@ -859,12 +859,12 @@ def overlapping_geometry(tree, geometries, geometry, before=None):
 
 
 # The pinned CTRN snapshot keeps the survey attributes but reduces most outlines to triangles, segments or
-# points (docs/period-city-modern.md). Its records supply the eaves of the Today stock outlines through the
+# points (research/notes/city/period-city-modern.md). Its records supply the eaves of the Today stock outlines through the
 # height lookup instead of walls of their own. Only these outlines are drawn as their own Today volumes: the
 # four reviewed close-scale units and the four-vertex unit that the Rialto bridge-facing frontage is fitted to.
 SURVEY_VOLUMES = {
-    *(row['newBuildingId'] for row in json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())['changes']),
-    json.loads((ROOT / 'data/district-work/giudecca-today-ponte-scuole.json').read_text())['buildingId'],
+    *(row['newBuildingId'] for row in json.loads((ROOT / 'research/data/castello-today-ctrn.json').read_text())['changes']),
+    json.loads((ROOT / 'research/data/district-work/giudecca-today-ponte-scuole.json').read_text())['buildingId'],
     'ctrn-2847779-7af0516f14ca3c0f',  # src/rialto-today-frontage.js
 }
 # This survey footprint covers the strip of the separately modeled Fondaco dei Tedeschi. It stays clear in Today.
@@ -988,7 +988,7 @@ FENICE_THEATRE = {
 
 def open_shells():
     """A part drawn without a roof after a fire stands as an open perimeter of schematic walls, so the extrusion has no
-    solid top: La Fenice's west stage range in 1997 (data/period-city/tagged-roofs.json, roofless)."""
+    solid top: La Fenice's west stage range in 1997 (research/data/period-city/tagged-roofs.json, roofless)."""
     shells = {identifier: part['roofless']['wallThicknessM'] for identifier, part in bake.TAGGED_ROOFS['sanMarco'].items()
               if 'roofless' in part}
     for item in buildings:
@@ -1024,7 +1024,7 @@ def fenice_pre_theatre():
 def san_polo_market_stock():
     # The custom c. 1729 mesh replaces the stock Fabbriche Nuove and its roof.
     # The separate stock fish-market complex represents the 1907–08 buildings.
-    packet = ROOT / 'data' / 'san-polo-market-c1729.json'
+    packet = ROOT / 'research' / 'data' / 'san-polo-market-c1729.json'
     stock = set(json.loads(packet.read_text())['stockIds'])
     revised = []
     for item in buildings:
@@ -1043,7 +1043,7 @@ def san_polo_market_stock():
     buildings[:] = revised
 
 
-RIALTO_CUTOUT = ROOT / 'data/period-city/rialto-cutout.json'
+RIALTO_CUTOUT = ROOT / 'research/data/period-city/rialto-cutout.json'
 
 
 def extract_buildings(extract):
@@ -1108,7 +1108,7 @@ def extract_buildings(extract):
     modern = [part for geometry in geometries for part in features(geometry, 'Polygon')]
     volumes, fondaco = survey_volumes(modern, bounds)
     drawn = []
-    ponte_scuole = json.loads((ROOT / 'data/district-work/giudecca-today-ponte-scuole.json').read_text())
+    ponte_scuole = json.loads((ROOT / 'research/data/district-work/giudecca-today-ponte-scuole.json').read_text())
     for identifier, footprint, evidence, cover in volumes:
         # The reviewed Ponte de le Scuole unit takes the generated roof at its record's grade.
         if identifier == ponte_scuole['buildingId']:
@@ -1191,7 +1191,7 @@ def extract_buildings(extract):
 
 
 def pensieri_street():
-    packet = ROOT / 'data' / 'district-work' / 'santa-croce-pensieri-1846.geojson'
+    packet = ROOT / 'research' / 'data' / 'district-work' / 'santa-croce-pensieri-1846.geojson'
     street = json.loads(packet.read_text())
     periods.append(street)
     outline = shape(street['geometry'])
@@ -1263,7 +1263,7 @@ def omit_stock(ids, edition, *, wall_variant=None):
 # The submarine S 513 Enrico Dandolo on its slipway at the Arsenale, OSM way 1549403561 (historic=ship since v2). The
 # extract still yields a building wall. A boat is not a building, so Today draws a plain hull massing to the published
 # beam, with no roof or façade (castello-today-independent-final-recheck-2.json). Before 1997 it stood elsewhere
-# (data/period-city/post-1997.json).
+# (research/data/period-city/post-1997.json).
 SUBMARINE = 'osm-20716090-5741f082a3b88fbe'
 SUBMARINE_SOURCES = {
     'osm-way-1549403561-v2': ('OpenStreetMap · way 1549403561 v2', 'https://www.openstreetmap.org/way/1549403561/history/2'),
@@ -1305,7 +1305,7 @@ def submarine_today(evidence):
 
 
 def castello_c1886():
-    packet = json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())
+    packet = json.loads((ROOT / 'research/data/district-work/castello-c1886-arsenale.json').read_text())
     ropewalk, = (item for item in packet['features'] if item['properties']['disposition'] == 'normal')
     evidence = ropewalk['properties']
     edition = evidence['first']
@@ -1390,7 +1390,7 @@ def mocenigo_1500(footprint, evidence, pipelines):
     evidence.event(pipelines.events[event_id])
     for key, (title, url) in MOCENIGO_SOURCES.items():
         evidence.cite(key, title, url)
-    with gzip.open(ROOT / 'data/period-city/blocks-1500.geojson.gz', 'rt') as source:
+    with gzip.open(ROOT / 'research/data/period-city/blocks-1500.geojson.gz', 'rt') as source:
         unit, = (item['properties'] for item in json.load(source)['features']
                  if item['properties']['id'].startswith(f'roof-{parcel}-'))
     stock, = {item['properties']['tone'] for item in buildings if item['properties']['building_id'] == identifier
@@ -1431,7 +1431,7 @@ def mocenigo_1500(footprint, evidence, pipelines):
                  evidence_id=key, event_ids=event_id, parcel_id=parcel, **bake.grades({attribute: 'C' for attribute in bake.ATTRIBUTES}))
 
 
-DOGES_PALACE = ROOT / 'data/period-city/doges-palace.json'
+DOGES_PALACE = ROOT / 'research/data/period-city/doges-palace.json'
 
 
 def doges_palace(evidence):
@@ -1529,7 +1529,7 @@ def bi(en, it):
 
 def giudecca_grades(evidence, mask):
     """The Giudecca grade records of the period mask: each listed edition of a wall keeps its record and takes the
-    record's grade, sources and note for the attributes it lists (docs/period-city.md#giudecca-period-mask)."""
+    record's grade, sources and note for the attributes it lists (research/notes/city/period-city.md#giudecca-period-mask)."""
     for identifier, source in mask['gradeSources'].items():
         evidence.cite(identifier, source['title']['en'], source['url'])
     eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -1568,8 +1568,8 @@ def giudecca_grades(evidence, mask):
 
 def lost_buildings(evidence, pipelines):
     """The lost buildings of Piazza San Marco traced for 1500 and c. 1729. Each stands as a wall with its traced height,
-    roof form and grades, and cuts the roof units it meets (docs/period-city.md#lost-buildings-of-piazza-san-marco)."""
-    packet = json.loads((ROOT / 'data/period-city/san-marco-lost-buildings.json').read_text())
+    roof form and grades, and cuts the roof units it meets (research/notes/city/period-city.md#lost-buildings-of-piazza-san-marco)."""
+    packet = json.loads((ROOT / 'research/data/period-city/san-marco-lost-buildings.json').read_text())
     for identifier, source in sorted(packet['sources'].items()):
         if identifier not in bake.REGISTRY:
             evidence.cite(identifier, source['title'], source['url'])
@@ -1612,7 +1612,7 @@ def lost_buildings(evidence, pipelines):
 
 
 def railway_approach_1846(causeway):
-    approach = json.loads((ROOT / 'data' / 'railway-1846-approach.json').read_text())
+    approach = json.loads((ROOT / 'research' / 'data' / 'railway-1846-approach.json').read_text())
     angle = radians(approach['bearing'])
     east, north = metric(*approach['colombola'])
 
@@ -1635,7 +1635,7 @@ def railway_approach_1846(causeway):
 
 
 def transport():
-    connections = json.loads((ROOT / 'data' / 'accademia-platform-connections.json').read_text())
+    connections = json.loads((ROOT / 'research' / 'data' / 'accademia-platform-connections.json').read_text())
     # OSM supplies the alignments. Buffer the centrelines for a schematic
     # deck 1.8 m wide and overlap the ends where ways meet.
     deck = unary_union([
@@ -1683,7 +1683,7 @@ if __name__ == '__main__':
     pipelines = bake.Context(project, geographic)
     event_water = bake.event_surfaces(pipelines, surface)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
-    # traces overlap land that the 1808 register maps (docs/period-city.md), so the register wins there.
+    # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.
     trimmed_traces = {name: trim_to_register(name, pipelines.register_land)
                       for name in ('pedestrian-terminal-before-road', 'western-lagoon-before-port')}
     extract_buildings(extract)
@@ -1712,7 +1712,7 @@ if __name__ == '__main__':
     pensieri_street()
     castello_c1886()
     giudecca_scenes = {
-        index: json.loads((ROOT / f'data/district-work/giudecca-{edition}-scene.json').read_text())
+        index: json.loads((ROOT / f'research/data/district-work/giudecca-{edition}-scene.json').read_text())
         for index, edition in [(2, '1846'), (3, 'c1863')]
     }
     for scene in giudecca_scenes.values():
@@ -1745,7 +1745,7 @@ if __name__ == '__main__':
     # The c. 1886 and 1913 Ala Napoleonica reliefs are scaled to the front wall’s height (src/ala-napoleonica-1913.js).
     for edition in (4, 5):
         special_stock[edition]['osm-1388006700-77e889127e35a22c'] = 'ala-napoleonica-relief'
-    market_1997 = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    market_1997 = json.loads((ROOT / 'research/data/district-work/san-polo-market-1997.json').read_text())
     # The market walls carry the stock display height beside the separate 1997 roofs and the Today survey.
     for edition in (6, 7):
         special_stock[edition][market_1997['stockId']] = 'san-polo-market'
@@ -1770,7 +1770,7 @@ if __name__ == '__main__':
     if cubo_event := santa_marta_cubo_1997():
         evidence.event(pipelines.events[cubo_event])
     # Ordinary-review omissions in 1913 mask the parcels like omit_stock.
-    castello_review = json.loads((ROOT / 'data/district-work/castello-1913-ordinary-review.json').read_text())
+    castello_review = json.loads((ROOT / 'research/data/district-work/castello-1913-ordinary-review.json').read_text())
     omitted_footprints[5].extend(project(make_valid(shape(item['geometry']))) for item in buildings
                                  if item['properties']['building_id'] in castello_review['omissions']
                                  and item['properties']['tier'] == 'wall'
@@ -1784,17 +1784,17 @@ if __name__ == '__main__':
     # Giudecca stock that the final reviews found on open ground in an edition's registered plan.
     eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
     plan_retired = defaultdict(set)
-    for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
+    for row in json.loads((ROOT / 'research/data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
         for identifier in row['ids']:
             plan_retired[identifier].add(eras.index(row['edition']))
     # The Giudecca period mask: outlines on open ground in each edition's registered plan, and the bunker, boat store,
-    # greenhouse and held-wall decisions (docs/period-city.md#giudecca-period-mask).
-    giudecca_mask = json.loads((ROOT / 'data/period-city/giudecca-period-mask.json').read_text())
+    # greenhouse and held-wall decisions (research/notes/city/period-city.md#giudecca-period-mask).
+    giudecca_mask = json.loads((ROOT / 'research/data/period-city/giudecca-period-mask.json').read_text())
     for row in giudecca_mask['retirements']:
         for identifier in row['ids']:
             plan_retired[identifier].add(eras.index(row['edition']))
     bake.retire(buildings, plan_retired)
-    dorsoduro = json.loads((ROOT / 'data/district-work/dorsoduro-1846-dispositions.json').read_text())
+    dorsoduro = json.loads((ROOT / 'research/data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
     giudecca_audit = json.loads((ROOT / 'public/reviews/district-audits/giudecca-1913.json').read_text())
     eastern_shore = giudecca_audit['easternShore']
@@ -1840,7 +1840,7 @@ if __name__ == '__main__':
                 omitted_footprints[edition].append(project(make_valid(shape(item['geometry']))))
     # The Corderie were rebuilt in 1579–85. The 1808 outline of the ropewalk leaves the 1500 roof units open there.
     corderie_1808, = (project(shape(item['geometry'])) for item in
-                      json.loads((ROOT / 'data/district-work/castello-c1886-arsenale.json').read_text())['features']
+                      json.loads((ROOT / 'research/data/district-work/castello-c1886-arsenale.json').read_text())['features']
                       if item['properties']['id'] == 'castello-arsenale-corderie-c1886')
     omitted_footprints[0].append(corderie_1808.buffer(0.5, join_style='mitre'))
     # Palazzo Mocenigo's 1500 plan leaves the roof units open. The wall is drawn after the integration, which retires
@@ -1852,7 +1852,7 @@ if __name__ == '__main__':
     parcels = bake.integrate_parcels(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                      held_variants, special_stock, building, evidence)
     mocenigo_1500(mocenigo, evidence, pipelines)
-    with gzip.open(ROOT / 'data/period-city/parcels-1846.geojson.gz', 'rt') as source:
+    with gzip.open(ROOT / 'research/data/period-city/parcels-1846.geojson.gz', 'rt') as source:
         parcel_sources = json.load(source)['sources']
     palace = doges_palace(evidence)
     catalogue = {**modern_sources, **blocks.pop('sources'), **parcel_sources}
@@ -1879,7 +1879,7 @@ if __name__ == '__main__':
             props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
-    # The parts that tag their own roof (data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
+    # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])

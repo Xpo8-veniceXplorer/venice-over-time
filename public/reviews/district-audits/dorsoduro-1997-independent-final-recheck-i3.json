@@ -52,7 +52,7 @@
       "fix": "PR #295 (cause dorsoduro-download): scripts/ordinary_review.py writes into the wall model of each signed wall of the retired Dorsoduro packet the pipeline grade of every attribute its profile grades D; the bake rewrote the download.",
       "download": "Against `git show 3b3e5a3a:…`, 18 of the 666 records changed, exactly the 18 named walls. In each, the one wall model kept every earlier key and value and gained position_grade, footprint_grade, roof_grade, appearance_grade and date_grade where the profile grades them D: all five for the 15 unlocated dispositions (profile DDDDDD) and roof and appearance for the three Formenti walls (formenti-riosa, formenti-south and boldine-formenti, CCDDDC), 81 values, all C. With the height_grade C already given, every D in these profiles (99 values) now has a C beside it in the wall model, and each equals the grade on the 1997 wall tile. The profiles themselves still record the packet’s D, and the wall model gives the pipeline grade, as height_grade did before, which is the form the correction asked for. Nothing else in the file changed, so the 648 records marked retiredInBake are as before.",
       "tiles": "All 18 walls still draw in 1997 with grades CCCCCC and their pipeline heights of 6.92–17.75 m; I3 did not change them.",
-      "reader": "The 1997 card of each of the 18 grades all six attributes C in English and Italian (36 cards rendered) and links /reviews/ordinary/dorsoduro-1997.json as its ordinary building evidence. docs/period-city.md (the Dorsoduro 1997 paragraph and the I3 list) now says that the wall model of each of the 18 signed walls gives the pipeline grade of every attribute its profile grades D.",
+      "reader": "The 1997 card of each of the 18 grades all six attributes C in English and Italian (36 cards rendered) and links /reviews/ordinary/dorsoduro-1997.json as its ordinary building evidence. research/notes/city/period-city.md (the Dorsoduro 1997 paragraph and the I3 list) now says that the wall model of each of the 18 signed walls gives the pipeline grade of every attribute its profile grades D.",
       "outcome": "holds"
     }
   ],
@@ -80,7 +80,7 @@
     "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 764 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js e2e/reconstruction.spec.js` passes 23 of 23."
   ],
   "sourcesOpened": [],
-  "sourcesNote": "No external source was needed: the item concerns a bake output, checked against the shipped tiles and the packet in data/district-work/dorsoduro-1997-ordinary-review.json.",
+  "sourcesNote": "No external source was needed: the item concerns a bake output, checked against the shipped tiles and the packet in research/data/district-work/dorsoduro-1997-ordinary-review.json.",
   "registryEntry": {
     "status": "passed",
     "reviewer": "Independent final re-check after I3 · dorsoduro (Claude)",

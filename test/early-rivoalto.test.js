@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createExpression, featureFilter } from '@maplibre/maplibre-gl-style-spec'
-import pact from '../data/early-pact.json' with { type: 'json' }
-import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
+import pact from '../research/data/early-pact.json' with { type: 'json' }
+import rivoalto from '../research/data/early-rivoalto.json' with { type: 'json' }
 import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { nearestObservation, placeForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds, earlyEditions } from '../src/early-editions.js'

@@ -1,9 +1,9 @@
-import north from '../data/early-north.json' with { type: 'json' }
-import rivoalto from '../data/early-rivoalto.json' with { type: 'json' }
-import ducal from '../data/early-ducal.json' with { type: 'json' }
-import medieval from '../data/early-medieval.json' with { type: 'json' }
-import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
-import castello from '../data/early-castello-c1346.json' with { type: 'json' }
+import north from '../research/data/early-north.json' with { type: 'json' }
+import rivoalto from '../research/data/early-rivoalto.json' with { type: 'json' }
+import ducal from '../research/data/early-ducal.json' with { type: 'json' }
+import medieval from '../research/data/early-medieval.json' with { type: 'json' }
+import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
+import castello from '../research/data/early-castello-c1346.json' with { type: 'json' }
 import { absorbedBlock } from './early-block-ids.js'
 import { earlyPiazzaPacket } from './early-piazza.js'
 import { palmieriNotes } from './early-palmieri-evidence.js'

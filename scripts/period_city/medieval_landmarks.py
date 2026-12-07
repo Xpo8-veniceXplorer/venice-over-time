@@ -5,7 +5,7 @@ its parish point lies on an 1808 parcel and no detailed site already draws or lo
 Dorigo's three-aisled type fitted to that parcel. A campanile is drawn where a source dates the surviving
 tower to the edition and OpenStreetMap records its footprint and height. Palaces stand on the 1808 parcel
 of the surviving building. medieval_blocks.py calls build_landmarks for each edition and cuts the houses
-around the footprints. See docs/period-city-medieval-blocks.md#churches-campanili-and-palaces.
+around the footprints. See research/notes/city/period-city-medieval-blocks.md#churches-campanili-and-palaces.
 """
 
 from math import atan2, cos, degrees, hypot, pi, radians, sin, tan

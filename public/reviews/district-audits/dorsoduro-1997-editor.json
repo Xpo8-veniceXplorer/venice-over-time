@@ -18,16 +18,16 @@
  "branch": "t3/reaudit-dorsoduro-1997-today",
  "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
  "reviewedFiles": {
-  "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
-  "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
-  "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
-  "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
-  "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
-  "data/district-work/dorsoduro-1997-ordinary-review.json": "6b982db44e7bfe00f3921eaadc59101354b256caa11aaa5d6da048e1629d941f",
+  "research/data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+  "research/data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+  "research/data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+  "research/data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+  "research/data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+  "research/data/district-work/dorsoduro-1997-ordinary-review.json": "6b982db44e7bfe00f3921eaadc59101354b256caa11aaa5d6da048e1629d941f",
   "public/reviews/ordinary/dorsoduro-1997.json": "6c0fdf5b90d620294d3ee03e50e40d03f3dcd1b403b28278b047136e8b0b0b1e",
-  "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
-  "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
-  "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+  "research/data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+  "research/data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+  "research/data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
   "public/reviews/building-draws.json": "3fc01e7e57ed6e04a895acd83aa6bca540ee3e4f19bd06d3a32967230a9934ca",
   "public/reviews/district-audits/dorsoduro-today.json": "01d26217b21fc8bf67abaa03f157f8f968e2d501f72b875fb572267501e14325",
   "public/city/tiles (path + content digest)": "68cc22742dd9c19e4c1b4c931a1bde3c28dc662d1728a10ba2f3721ae0191ded"
@@ -147,8 +147,8 @@
   },
   "arpav-ctrn-snapshot": {
    "title": {
-    "en": "ARPAV Edifici / CTRN, pinned snapshot data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)",
-    "it": "ARPAV Edifici / CTRN, copia fissata data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)"
+    "en": "ARPAV Edifici / CTRN, pinned snapshot research/data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)",
+    "it": "ARPAV Edifici / CTRN, copia fissata research/data/ctrn-venice.json.gz (WMS GetFeatureInfo, CC BY 3.0)"
    },
    "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
    "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
@@ -159,18 +159,18 @@
   },
   "period-city-1997": {
    "title": {
-    "en": "1997 height pipeline rows, data/period-city/city-1997.geojson.gz",
-    "it": "Righe della pipeline delle altezze 1997, data/period-city/city-1997.geojson.gz"
+    "en": "1997 height pipeline rows, research/data/period-city/city-1997.geojson.gz",
+    "it": "Righe della pipeline delle altezze 1997, research/data/period-city/city-1997.geojson.gz"
    },
-   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/research/notes/city/period-city-modern.md",
    "sha256": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654"
   },
   "period-city-today": {
    "title": {
-    "en": "Today height pipeline rows, data/period-city/today-heights.json.gz",
-    "it": "Righe della pipeline delle altezze di Oggi, data/period-city/today-heights.json.gz"
+    "en": "Today height pipeline rows, research/data/period-city/today-heights.json.gz",
+    "it": "Righe della pipeline delle altezze di Oggi, research/data/period-city/today-heights.json.gz"
    },
-   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/docs/period-city-modern.md",
+   "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/aac86f4f8c83de37b573544e50619a20d1ef0ac3/research/notes/city/period-city-modern.md",
    "sha256": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7"
   },
   "trincanato-housing": {
@@ -271,7 +271,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -354,7 +354,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 13.68 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (13.68 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 13.68 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (13.68 m in the pinned snapshot). Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -434,7 +434,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 12.69 m equals the 1997 pipeline row (osm-height): OSM height tag 12.69 m on way/138841914. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 12.69 m equals the 1997 pipeline row (osm-height): OSM height tag 12.69 m on way/138841914. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -517,7 +517,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -600,7 +600,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -684,7 +684,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -767,7 +767,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -851,7 +851,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -934,7 +934,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.29 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (14.29 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.29 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (14.29 m in the pinned snapshot). Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -1018,7 +1018,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -1101,7 +1101,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on way/343543801 × 3.7692 m. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on way/343543801 × 3.7692 m. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -1184,7 +1184,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -1268,7 +1268,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 11.28 m equals the 1997 pipeline row (osm-height): OSM height tag 11.28 m on way/138841732. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 11.28 m equals the 1997 pipeline row (osm-height): OSM height tag 11.28 m on way/138841732. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -1436,7 +1436,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 6.8 m equals the 1997 pipeline row (osm-height): OSM height tag 6.8 m on way/306852759. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 6.8 m equals the 1997 pipeline row (osm-height): OSM height tag 6.8 m on way/306852759. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -1517,7 +1517,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on relation/1926999 × 3.7692 m. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 11.31 m equals the 1997 pipeline row (osm-levels): 3 OSM storeys on relation/1926999 × 3.7692 m. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -1600,7 +1600,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 9.01 m equals the 1997 pipeline row (osm-height): OSM height tag 9.01 m on way/138842187. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 9.01 m equals the 1997 pipeline row (osm-height): OSM height tag 9.01 m on way/138842187. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -1763,7 +1763,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 10 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (10 m in the pinned snapshot). Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -1846,7 +1846,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -1929,7 +1929,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2012,7 +2012,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2095,7 +2095,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2178,7 +2178,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 13 m equals the 1997 pipeline row (osm-height): OSM height tag 13 m on way/818383967. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 13 m equals the 1997 pipeline row (osm-height): OSM height tag 13 m on way/818383967. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -2259,7 +2259,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2342,7 +2342,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.36 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the palazzo cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2592,7 +2592,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2675,7 +2675,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2758,7 +2758,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 4.22 m equals the 1997 pipeline row (osm-height): OSM height tag 4.22 m on way/138842233. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 4.22 m equals the 1997 pipeline row (osm-height): OSM height tag 4.22 m on way/138842233. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "osm-overpass-2026-11-15"
@@ -2839,7 +2839,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -2922,7 +2922,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 15.07 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (15.07 m in the pinned snapshot). Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 15.07 m equals the 1997 pipeline row (ctrn-block-median): median CTRN eaves of the matched block neighbour (15.07 m in the pinned snapshot). Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"
@@ -3005,7 +3005,7 @@
     "height": {
      "grade": "C",
      "outcome": "supported",
-     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as docs/period-city.md sets for persistence from a later survey.",
+     "basis": "Tile height 14.7 m equals the 1997 pipeline row (ctrn-type-median): CTRN median eaves for the casa cohort. Published at C, as research/notes/city/period-city.md sets for persistence from a later survey.",
      "sourceIds": [
       "period-city-1997",
       "arpav-ctrn-snapshot"

@@ -108,13 +108,13 @@
       "id": "ponte-della-costituzione",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "ponte-della-costituzione, height: Height C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+      "record": "ponte-della-costituzione, height: Height C, but research/notes/city/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
     },
     {
       "id": "ponte-della-costituzione",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "ponte-della-costituzione, roof: Roof C, but docs/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
+      "record": "ponte-della-costituzione, roof: Roof C, but research/notes/city/city-evidence.md says height and roof are inapplicable to an absent structure, so the open channel takes N."
     },
     {
       "id": "rome-causeway",
@@ -160,7 +160,7 @@
         "osm-23758150-4bb5aa9c45d8a3db"
       ],
       "attribute": "all six (presence)",
-      "fix": "Add an omit entry terminal-103 to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2012-05-30} and the frame URLs below, then re-bake so these walls draw nothing in 1997 and stay in Today.",
+      "fix": "Add an omit entry terminal-103 to research/data/period-city/post-1997.json with date {after: 1998-07-09, by: 2012-05-30} and the frame URLs below, then re-bake so these walls draw nothing in 1997 and stay in Today.",
       "evidence": {
         "en": "The AIMA 1996 and MASE 1998 frames show open quay over the Cruise Terminal 103 outline (OSM relation 11223235, outline way 496166049); the AGEA frame of 30 May 2012 shows the building. The operator’s Terminal 103 page returned 404 on 28 November 2026, so no opening year is cited.",
         "it": "I fotogrammi AIMA del 1996 e MASE del 1998 mostrano la banchina libera sulla sagoma del Terminal Crociere 103 (relazione OSM 11223235, elemento 496166049); il fotogramma AGEA del 30 maggio 2012 mostra l’edificio. La pagina del gestore sul Terminal 103 ha restituito 404 il 28 novembre 2026, perciò non si cita un anno di apertura."
@@ -177,7 +177,7 @@
         "osm-1388417330-4464d93bd89ddd4f"
       ],
       "attribute": "all six (presence)",
-      "fix": "Add an omit entry piazzale-roma-government-building to data/period-city/post-1997.json with date {after: 1998-07-09, by: 2026-11-15}, then re-bake.",
+      "fix": "Add an omit entry piazzale-roma-government-building to research/data/period-city/post-1997.json with date {after: 1998-07-09, by: 2026-11-15}, then re-bake.",
       "evidence": {
         "en": "Between the municipal garage and the former tobacco factory, both frames show lit paving in the shadow of the buildings to its south, so no 16.5 m building stood on this 911 m² outline. OSM way 138842832 first maps a building here on 29 November 2011.",
         "it": "Tra l’autorimessa comunale e l’ex Manifattura Tabacchi entrambi i fotogrammi mostrano una pavimentazione chiara nell’ombra degli edifici a sud, perciò su questa sagoma di 911 m² non sorgeva un edificio alto 16,5 m. L’elemento OSM 138842832 vi registra per la prima volta un edificio il 29 novembre 2011."
@@ -193,7 +193,7 @@
       "buildingIds": [],
       "eventId": "rio-novo-cut",
       "attribute": "date",
-      "fix": "Set dateGrade C in data/period-city/events.json unless the Giacomelli photograph is inspected, then re-bake."
+      "fix": "Set dateGrade C in research/data/period-city/events.json unless the Giacomelli photograph is inspected, then re-bake."
     }
   ],
   "otherCorrections": [
@@ -203,7 +203,7 @@
         "santa-lucia-1934"
       ],
       "attribute": "date",
-      "fix": "Add a primary record or a second independent source to the Santa Lucia place events (src/evidence-landmarks.js, data/places.json; Cannaregio)."
+      "fix": "Add a primary record or a second independent source to the Santa Lucia place events (src/evidence-landmarks.js, research/data/places.json; Cannaregio)."
     },
     {
       "ids": [

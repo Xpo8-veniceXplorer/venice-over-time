@@ -13,7 +13,7 @@ import { domesticFacadeFor } from '../src/domestic-facades.js'
 import { featureCard } from '../src/review-reader.js'
 import { gradeColors } from '../src/review-style.js'
 import { keptClass } from './support/bake-overrides.js'
-import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
+import retirements from '../research/data/domestic-facade-retirements.json' with { type: 'json' }
 
 globalThis.location ??= new URL('https://example.org')
 const edition = '1846'
@@ -124,7 +124,7 @@ test('matched wall edges keep the grade-C domestic comparison and roof cards sho
 test('a wall kept only for retired parcel edges gives way to its 1808 parcel, and its draw is frozen', () => {
   for (const [drawNumber, parcel] of [[10, '14822'], [19, '12813']]) {
     const [id] = draw.ordinary[drawNumber - 1]
-    // The 1808 parcels cover the wall's only listed edge, so the bake retires the wall (docs/period-city.md).
+    // The 1808 parcels cover the wall's only listed edge, so the bake retires the wall (research/notes/city/period-city.md).
     assert.ok(retirements.retired.some(row => row.wall === id && row.parcel === parcel && row.editions.includes(edition)))
     assert.deepEqual(tileParts(drawNumber), [])
     assert.equal(keptClass(editionIndex, id), undefined)
@@ -155,7 +155,7 @@ test('all six modern proxies clear the 1846 wall, roof and ridge tiles at every 
     for (const zoom of [12, 13, 14, 15, 16]) {
       assert.deepEqual(tileParts(drawNumber, zoom), [], `draw ${drawNumber} at z${zoom}`)
       // In c. 1729 and from c. 1863 the proxies return unless the block roof units or the 1808 parcels
-      // replace them (data/period-city/bake-overrides.json).
+      // replace them (research/data/period-city/bake-overrides.json).
       const [id] = draw.ordinary[drawNumber - 1]
       for (const edition of [editionIndex - 1, editionIndex + 1]) {
         const tiers = tileParts(drawNumber, zoom, edition).map(({ tier }) => tier)

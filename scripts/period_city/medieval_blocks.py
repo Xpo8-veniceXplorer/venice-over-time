@@ -6,7 +6,7 @@ channels of the early landscape, the canals filled between the edition and 1500,
 network of medieval_canals.py. Every surviving unit is placed in a parish core, on reclaimed
 ground or in the outskirts. Its walls,
 covering, storeys and any open plot are drawn deterministically from the research shares for
-that setting. See docs/period-city-medieval-blocks.md.
+that setting. See research/notes/city/period-city-medieval-blocks.md.
 """
 
 import argparse
@@ -26,7 +26,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon, mapping, 
 from .medieval_landmarks import build_landmarks, landmark_sources, palace_status
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data' / 'period-city'
+DATA = ROOT / 'research' / 'data' / 'period-city'
 BLOCKS_1500 = DATA / 'blocks-1500.geojson.gz'
 EDGES = DATA / 'medieval-edges.json'
 EVENTS = DATA / 'events.json'
@@ -551,7 +551,7 @@ def build(blocks, edges, events, exported, landmark_data, canals):
                      if geometry.intersects(land)}
         all_features = sorted(group_features + features, key=lambda f: f['properties']['id'])
         collections[edition] = dict(
-            type='FeatureCollection', edition=edition, method='docs/period-city-medieval-blocks.md',
+            type='FeatureCollection', edition=edition, method='research/notes/city/period-city-medieval-blocks.md',
             sources=dict(sorted({**source_catalogue(blocks, edges),
                                  **landmark_sources(landmark_data, edges, landmarks['records'])}.items())),
             profiles=profiles, landmarks=landmarks,

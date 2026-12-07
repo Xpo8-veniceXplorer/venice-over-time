@@ -82,7 +82,7 @@
     "scope": "the 93 failed checks (footprint and roof of the 34 CTRN draws and 11 OSM walls, and the three roof grades) plus footprint and roof of the five provisional OSM walls (entries 2, 3, 8, 16 and 38); heights were checked on the same walls"
   },
   "checks": {
-    "method": "Decoded z16 walls and roofs, unioned per ID and edition. Each CTRN draw was located by its pinned snapshot polygon (data/ctrn-venice.json.gz) and matched to the Today wall containing its representative point, except draw 33, whose point falls 1.2 m outside its wall and which was matched by polygon overlap (76.5%); each OSM wall was compared with its own 1997 outline, which CTRN never cut. Reader cards were rendered in English and Italian.",
+    "method": "Decoded z16 walls and roofs, unioned per ID and edition. Each CTRN draw was located by its pinned snapshot polygon (research/data/ctrn-venice.json.gz) and matched to the Today wall containing its representative point, except draw 33, whose point falls 1.2 m outside its wall and which was matched by polygon overlap (76.5%); each OSM wall was compared with its own 1997 outline, which CTRN never cut. Reader cards were rendered in English and Italian.",
     "draws": [
       {
         "entry": 5,

@@ -23,7 +23,7 @@
   "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
  },
  "causes": {
-  "church-rebuilds": "A church, tower, scuola or monument part that the bake would carry back in its present form, or that the storey rule keeps at its Today height, to an edition before its dated construction, rebuilding or restructuring (data/period-city/events.json) stands as the earlier church at 9 m, the nave eaves of the atlas church type, graded C; stands in at its present height with height D; or is left out. A left-out church or tower keeps the edition’s 1808 roof units off its whole present outline, and a church, bell-tower or chapel parcel lying mostly inside it does not stand. A kept wall at its Today height takes the earlier church’s height and record and keeps its own treatment (data/period-city/church-rebuilds.json; scripts/period_city/bake.py, Carryback.kind, Carryback.earlier, kept_pipeline and integrate_blocks). Bell towers listed under keep, and the editions after each event, are unchanged.",
+  "church-rebuilds": "A church, tower, scuola or monument part that the bake would carry back in its present form, or that the storey rule keeps at its Today height, to an edition before its dated construction, rebuilding or restructuring (research/data/period-city/events.json) stands as the earlier church at 9 m, the nave eaves of the atlas church type, graded C; stands in at its present height with height D; or is left out. A left-out church or tower keeps the edition’s 1808 roof units off its whole present outline, and a church, bell-tower or chapel parcel lying mostly inside it does not stand. A kept wall at its Today height takes the earlier church’s height and record and keeps its own treatment (research/data/period-city/church-rebuilds.json; scripts/period_city/bake.py, Carryback.kind, Carryback.earlier, kept_pipeline and integrate_blocks). Bell towers listed under keep, and the editions after each event, are unchanged.",
   "giudecca-pool-wall": "A wall whose outline is an OpenStreetMap swimming pool is not drawn as a building (scripts/city-geography.py, SWIMMING_POOLS).",
   "lost-buildings-untraced": "A lost building with no traced footprint."
  },
@@ -2698,7 +2698,7 @@
    "name": "Churches demolished after 1808",
    "osm": "events.json",
    "editions": "1846–1913",
-   "reason": "Removed by their demolition events (docs/period-city-events.md, Churches demolished after 1808); not present-form carry-backs."
+   "reason": "Removed by their demolition events (research/notes/city/period-city-events.md, Churches demolished after 1808); not present-form carry-backs."
   },
   {
    "name": "Scuole",

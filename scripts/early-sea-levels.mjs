@@ -1,12 +1,12 @@
 // Derive each early edition's low, working and high mean sea level (m ZMPS)
 // from the index-point ledger. Run with `node scripts/early-sea-levels.mjs`
-// to rewrite data/early-lagoon/sea-levels.json, then rebuild the terrain.
+// to rewrite research/data/early-lagoon/sea-levels.json, then rebuild the terrain.
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import process from 'node:process'
 import { URL, fileURLToPath } from 'node:url'
 
-const ledgerFile = new URL('../data/early-lagoon/sea-level-index-points.json', import.meta.url)
-const outputFile = new URL('../data/early-lagoon/sea-levels.json', import.meta.url)
+const ledgerFile = new URL('../research/data/early-lagoon/sea-level-index-points.json', import.meta.url)
+const outputFile = new URL('../research/data/early-lagoon/sea-levels.json', import.meta.url)
 
 export const editionYears = { '421': 421, c540: 540, c700: 700, c840: 840, c1200: 1200, c1346: 1346 }
 // Index points from the last 3,000 years bracket the editions by about

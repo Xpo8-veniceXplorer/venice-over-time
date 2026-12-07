@@ -131,8 +131,8 @@
   "checksRun": [
     "`npm test` on origin/main at efe10217 before the re-check: 813 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile at efe10217 and at I6’s base 4b93ebd8, for 1500 and c. 1729 between 12.300° and 12.352° E (33,913 and 33,847 wall features), each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2 and pyproj 3.8.",
-    "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in data/period-city/tile-evidence.json.",
-    "Trims and removals of the omitted sites measured against data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
+    "The 154 wall–editions of the six rows compared with bake-i6-corrections.json entries[2], before at 4b93ebd8 and after at efe10217: 0 mismatches. All 361 wall–editions that changed in that area are in I6’s list; the 86 whose evidence key alone changed point to identical records in research/data/period-city/tile-evidence.json.",
+    "Trims and removals of the omitted sites measured against research/data/period-city/event-ways.json (ways 138843459, 118714648, 416601131, 162951037); overlaps of every changed wall with all other walls of its edition measured with an STRtree.",
     "348 cards rendered with featureCard in English and Italian for every drawn wall of the rows’ changed IDs in 1500 and c. 1729; the six grades on each match the tile. Of the 154 changed wall–editions in the six rows, 28 are not drawn, 117 render event cards that link their pinned Italian Wikipedia revision, and 9 trimmed 1808 roof units render their unchanged parcel cards.",
     "The 22 pinned Italian Wikipedia revisions cited by the rows’ events read in full (action=raw) on 30 November 2026. OpenStreetMap ways 815455017, 815854664, 817945568, 817945572, 818014661, 818383967 and 819204524 read from the API; an Overpass query for bell towers within 80 m of seven churches; English Wikipedia, Angelo San Raffaele, Venice, and Chorus Venezia, Chiesa di San Trovaso, read online.",
     "`scripts/review-cameras.mjs` generateReviewGallery on a local release build of efe10217 in Chrome at 1280×800: the six rows’ 12 fixed district views, 59 closer views of the 24 changed churches in their treated editions and the next, and 10 further views of the Angelo Raffaele, the Carmini, Santa Sofia and San Rocco.",
@@ -148,7 +148,7 @@
       ],
       "attribute": "height",
       "finding": "The three parts that ring San Rocco’s dome, consistent with the apses that the cited revision (oldid 145878685) says Scalfarotto’s restructuring of 1726–32 kept, stand at 9 m with the nave, graded C, with a card that gives the parish-church type and calls their outline an approximation of the earlier church.",
-      "change": "List the three parts under keep for san-rocco-rebuilt in data/period-city/church-rebuilds.json, so they keep their own carry-back as parts of the church of 1489–94, with a card that says the restructuring kept them.",
+      "change": "List the three parts under keep for san-rocco-rebuilt in research/data/period-city/church-rebuilds.json, so they keep their own carry-back as parts of the church of 1489–94, with a card that says the restructuring kept them.",
       "blocking": true,
       "editions": [
         "c1729"
@@ -163,7 +163,7 @@
         "c1729"
       ],
       "attribute": "date (reader text)",
-      "finding": "San Rocco’s c. 1729 card says that the earlier church stood in this edition and names 1726–1732 as the change that followed, though the range spans 1729. The effectNote in data/period-city/events.json (san-rocco-rebuilt) says why the bake draws the earlier church, but no card shows it. The date grade C matches the one account.",
+      "finding": "San Rocco’s c. 1729 card says that the earlier church stood in this edition and names 1726–1732 as the change that followed, though the range spans 1729. The effectNote in research/data/period-city/events.json (san-rocco-rebuilt) says why the bake draws the earlier church, but no card shows it. The date grade C matches the one account.",
       "change": "Show the effectNote, or equivalent wording, on the c. 1729 card: the dated works span this edition, and the bake draws the earlier church because no source says how far they had gone.",
       "blocking": false
     }

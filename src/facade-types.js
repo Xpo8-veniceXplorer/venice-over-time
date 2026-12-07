@@ -1,5 +1,5 @@
-import data from '../data/facade-types.json' with { type: 'json' }
-import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
+import data from '../research/data/facade-types.json' with { type: 'json' }
+import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import sanPolo1913Audit from '../public/reviews/district-audits/san-polo-1913.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { bovolo } from './bovolo.js'
@@ -86,7 +86,7 @@ export function inferFacadeType(properties) {
 // The 1997 and Today pipeline gives untagged Arsenale workshops and sheds a house type
 // (castello-1997-independent-final.json, bakeCorrections[1]), and in 1846–1913 the parcel pipeline types the 1808
 // Arsenale parcels from their area and shape (castello-1846-independent-final-recheck-i3.json). A wall inside the 1808
-// register's Arsenale precinct, or a named Arsenale shed, takes the industrial type (data/district-work/castello-arsenale-precinct.json).
+// register's Arsenale precinct, or a named Arsenale shed, takes the industrial type (research/data/district-work/castello-arsenale-precinct.json).
 const houseTypes = new Set(['casa', 'casa-a-schiera', 'palazzetto', 'palazzo'])
 const arsenalePolygons = arsenale.precinct.geometry.coordinates
 const arsenaleSheds = new Set(arsenale.sheds.map(({ id }) => id))

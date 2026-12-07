@@ -1,11 +1,11 @@
-// The pending district-audit and CTRN corrections applied by the November 2026 re-bake (docs/period-city.md).
+// The pending district-audit and CTRN corrections applied by the November 2026 re-bake (research/notes/city/period-city.md).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import post1997 from '../data/period-city/post-1997.json' with { type: 'json' }
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import post1997 from '../research/data/period-city/post-1997.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
 
 const root = new URL('../public/city/tiles/16/', import.meta.url)
 /** Every z16 tile feature, with its tile, so a wall can be followed across tile seams. */
@@ -70,7 +70,7 @@ test('towers keep their full tagged heights and San Giorgio carries the 1970 mod
     assert.equal(Math.max(...spire.map(({ feature: { properties: p } }) => p.height)), 68.8)
     if (edition <= 5) {
       assert.ok(spire.every(({ feature: { properties: p } }) => p.event_ids === 'san-giorgio-campanile-rebuilt' &&
-        // The rebuilding is dated C since the source audit of PR #310 (data/period-city/events.json).
+        // The rebuilding is dated C since the source audit of PR #310 (research/data/period-city/events.json).
         p.date_grade === 'C' && p.appearance_grade === 'D' && p.height_grade === 'C'), String(edition))
     }
   }

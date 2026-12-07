@@ -2078,7 +2078,7 @@
           "edge": [[143419920, 96094692], [143419988, 96094560]]
         }
       ],
-      "sources": ["https://doi.org/10.5281/zenodo.16761169","https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/domestic-period-edges.json"],
+      "sources": ["https://doi.org/10.5281/zenodo.16761169","https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/domestic-period-edges.json"],
       "note": {
         "en": "The released global z16/4096 grid edges carry illustrative windows based on cadastral continuity. Material, trim, storey count and actual opening positions in 1913 remain D.",
         "it": "I bordi pubblicati nella griglia globale z16/4096 portano finestre illustrative basate sulla continuità catastale. Materiali, modanature, piani e posizioni effettive delle aperture nel 1913 restano di grado D."
@@ -2172,7 +2172,7 @@
     {
       "id": "ponte-degli-scalzi-1858",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Event at Neville's site, same iron centre.",
         "it": "Evento presso il ponte di Neville, al centro della fase in ferro."
@@ -2186,7 +2186,7 @@
     {
       "id": "ponte-degli-scalzi-1934",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Future event at the stone centre (12.322730,45.441146).",
         "it": "Evento successivo, al centro del ponte in pietra (12.322730,45.441146)."
@@ -2214,7 +2214,7 @@
     {
       "id": "ponte-delle-guglie-1823",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Event at the active Guglie centre.",
         "it": "Evento al centro del ponte delle Guglie attivo nel 1913."
@@ -2228,7 +2228,7 @@
     {
       "id": "ponte-delle-guglie-1987",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Future event at the same crossing.",
         "it": "Evento successivo sullo stesso ponte."
@@ -2333,7 +2333,7 @@
     {
       "id": "santa-lucia-1861",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Event at the railway station site (12.321030,45.441080), T11 projection (1606,1744). The earlier church locator is a separate dated parcel candidate.",
         "it": "Evento presso la stazione (12.321030,45.441080), proiezione T11 (1606,1744). Il riferimento della chiesa più antica corrisponde a una distinta ipotesi particellare datata."
@@ -2347,7 +2347,7 @@
     {
       "id": "santa-lucia-1934",
       "recordType": "event",
-      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/data/places.json",
+      "releasedRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/9a7bbb29faa1124201f411c41f58fcf1e72e5876/research/data/places.json",
       "releasedLocator": {
         "en": "Future design event linked to the station site, same event locator.",
         "it": "Evento progettuale successivo collegato allo stesso sito della stazione."

@@ -14,9 +14,9 @@ import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
 import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
-import ducal from '../data/early-ducal.json' with { type: 'json' }
-import north from '../data/early-north.json' with { type: 'json' }
-import pact from '../data/early-pact.json' with { type: 'json' }
+import ducal from '../research/data/early-ducal.json' with { type: 'json' }
+import north from '../research/data/early-north.json' with { type: 'json' }
+import pact from '../research/data/early-pact.json' with { type: 'json' }
 import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-common.js'
 import { escape as h, icon } from './markup.js'
 import { releasePath } from './release-path.js'

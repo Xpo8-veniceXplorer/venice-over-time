@@ -102,7 +102,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
-      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
+      "resolution": "fixed in this PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
     },
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
@@ -110,7 +110,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
-      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
+      "resolution": "fixed in this PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
     },
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
@@ -118,7 +118,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Grade D on a surviving, depicted range; the 11 m eaves were about 5 m below the CTRN records.",
-      "resolution": "fixed in this PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
+      "resolution": "fixed in this PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js); re-checked"
     },
     {
       "id": "period-city-rio-de-le-carampane-fill",
@@ -237,7 +237,7 @@
       "id": "san-polo-c1729-fabbriche-bank-range",
       "result": "fails",
       "fixed": true,
-      "record": "Position C (Ughi fit, local translation), footprint C (Ughi’s outline) and date B (Ughi; Canaletto’s view of about 1725) hold. Height, roof and appearance D failed the grade D rule on the audited revision: the Fabbriche Nuove (1554–56) survive, four CTRN records centred inside the surviving range’s mapped outline (2844724 and 2850051–2850053; 2850053 lies about 0.3 m outside the shifted c. 1729 trace) all give 15.95 m at the eaves against the model’s 11 m, and Canaletto’s view of about 1725 (WGA03853) shows a ground arcade and two storeys under a pitched roof. Fixed in this PR: data/san-polo-market-c1729.json raises the frontage to 15.95 m and grades height C (CTRN, on persistence), roof C and appearance C (Canaletto, colours illustrative), and src/san-polo-market-c1729.js scales the arcade and both window rows with the eaves. The bake reads only stockIds from that packet, so no re-bake is needed. Re-checked from a close canal view before and after: the frontage now stands level with its neighbours, with its arcade and two window rows. Holds."
+      "record": "Position C (Ughi fit, local translation), footprint C (Ughi’s outline) and date B (Ughi; Canaletto’s view of about 1725) hold. Height, roof and appearance D failed the grade D rule on the audited revision: the Fabbriche Nuove (1554–56) survive, four CTRN records centred inside the surviving range’s mapped outline (2844724 and 2850051–2850053; 2850053 lies about 0.3 m outside the shifted c. 1729 trace) all give 15.95 m at the eaves against the model’s 11 m, and Canaletto’s view of about 1725 (WGA03853) shows a ground arcade and two storeys under a pitched roof. Fixed in this PR: research/data/san-polo-market-c1729.json raises the frontage to 15.95 m and grades height C (CTRN, on persistence), roof C and appearance C (Canaletto, colours illustrative), and src/san-polo-market-c1729.js scales the arcade and both window rows with the eaves. The bake reads only stockIds from that packet, so no re-bake is needed. Re-checked from a close canal view before and after: the frontage now stands level with its neighbours, with its arcade and two window rows. Holds."
     },
     {
       "id": "period-city-rio-de-le-carampane-fill",
