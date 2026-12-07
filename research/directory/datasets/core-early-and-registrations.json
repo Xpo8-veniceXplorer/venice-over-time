@@ -417,5 +417,89 @@
     "places": [],
     "licence": "restricted",
     "public": false
+  },
+  {
+    "path": "research/data/early-lagoon/archipelago.py",
+    "title": {
+      "en": "Rivoalto archipelago script",
+      "it": "Script dell’arcipelago di Rivoalto"
+    },
+    "summary": {
+      "en": "Derives the Rivoalto islands and channels before 900 from the c. 1200 edges of built ground, the c. 1200 canals and the Grand Canal. The islands reach a little beyond the built edges as marsh, and each channel is drawn wider than its c. 1200 reach. It writes rivoalto-archipelago.json.",
+      "it": "Ricava le isole e i canali di Rivoalto prima del 900 dai margini del costruito, dai canali del 1200 circa e dal Canal Grande. Le isole si estendono un poco oltre i margini costruiti come barena, e ogni canale è più largo del suo tratto del 1200 circa. Scrive rivoalto-archipelago.json."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/bathymetry.py",
+    "title": {
+      "en": "Lagoon bathymetry script",
+      "it": "Script della batimetria lagunare"
+    },
+    "summary": {
+      "en": "Derives the natural channel network and the salt marshes from the 10 m lagoon bathymetry of 2002, which the editions before 900 use as proxies for the lagoon’s channels and marshes. It checks the downloaded raster against its SHA-256 and writes bathymetry-2002.json.",
+      "it": "Ricava la rete naturale dei canali e le barene dalla batimetria lagunare a 10 m del 2002, che le edizioni anteriori al 900 usano come indicazione dei canali e delle barene. Verifica il raster scaricato con il suo SHA-256 e scrive bathymetry-2002.json."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/bathymetry-2002.json",
+    "title": {
+      "en": "Channels and marshes from the 2002 bathymetry",
+      "it": "Canali e barene dalla batimetria del 2002"
+    },
+    "summary": {
+      "en": "The channel network and salt marshes that bathymetry.py derives from the 2002 lagoon bathymetry, with the raster’s SHA-256 and the parameters of the derivation. The editions before 900 draw their channels and marshes from it.",
+      "it": "La rete dei canali e le barene che bathymetry.py ricava dalla batimetria lagunare del 2002, con lo SHA-256 del raster e i parametri della derivazione. Le edizioni anteriori al 900 ne traggono canali e barene."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/rivoalto-archipelago.json",
+    "title": {
+      "en": "Rivoalto archipelago before 900",
+      "it": "Arcipelago di Rivoalto prima del 900"
+    },
+    "summary": {
+      "en": "The marsh islands and channels of Rivoalto before 900, derived by archipelago.py from the c. 1200 edges of built ground, the c. 1200 canals and the Grand Canal. It inherits ODbL because the c. 1200 canals follow OpenStreetMap ways.",
+      "it": "Le isole di barena e i canali di Rivoalto prima del 900, ricavati da archipelago.py dai margini del costruito, dai canali del 1200 circa e dal Canal Grande. È sotto ODbL perché i canali del 1200 circa seguono vie di OpenStreetMap."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
   }
 ]

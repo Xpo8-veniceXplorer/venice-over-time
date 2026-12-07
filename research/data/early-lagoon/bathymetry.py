@@ -22,7 +22,7 @@ from shapely.ops import transform, unary_union
 
 from landforms import BOUNDS
 
-RASTER = Path(__file__).resolve().parents[2] / ".cache" / "bathymetry-2002" / "lagoonVe_2002_GBe.tif"
+RASTER = Path(__file__).resolve().parents[3] / ".cache" / "bathymetry-2002" / "lagoonVe_2002_GBe.tif"
 SHA256 = "1299f1325990a349c752acf37d46e7a87de431590d4530e69a7598e4b63e3535"
 OUTPUT = Path(__file__).with_name("bathymetry-2002.json")
 
