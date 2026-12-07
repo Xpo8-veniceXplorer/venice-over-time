@@ -5,6 +5,7 @@ import { allPlaces, editions, placesForEra } from './catalog.js'
 import { mapDatasets, noticesFile, noticesLabel } from './map-credits.js'
 import { escape, icon, illustration } from './markup.js'
 import { releasePath } from './release-path.js'
+import { researchLink } from './research-links.js'
 
 export { escape, icon, illustration, placeIcon } from './markup.js'
 
@@ -54,7 +55,7 @@ export function reader(locale, prefix = '') {
         : place.observations
       const link = era ? atlasPath + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
       return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
-    ${link ? `<p><a href="${link}">${escape(t.map)} · ${escape(era.label)}</a></p>` : ''}
+    <p>${link ? `<a href="${link}">${escape(t.map)} · ${escape(era.label)}</a> · ` : ''}${researchLink('place', { place: place.id }, locale)}</p>
     ${observations.map((o) => `<section><h3>${escape(o.dateLabel?.[locale] ?? o.year)} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a>${(o.citations ?? []).map(source => ` <a href="${escape(source.url)}">${escape(source.title[locale])}</a>`).join('')}</section>`).join('')}${datedForms(place, locale, prefix)}</article>`
     }).join('')}</div>
     <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`

@@ -199,7 +199,7 @@
         "id": "osm-8175457290-6868483d7476dda9",
         "attribute": "height",
         "supportsGrade": true,
-        "record": "Draw 3, height C. The pipeline has only a block median (11.63 m) for this component, and the extract renders it at 24 m from its tags. The bake keeps the tagged height for components of 20 m or more (record t1, docs/period-city.md). C holds."
+        "record": "Draw 3, height C. The pipeline has only a block median (11.63 m) for this component, and the extract renders it at 24 m from its tags. The bake keeps the tagged height for components of 20 m or more (record t1, research/notes/city/period-city.md). C holds."
       },
       {
         "id": "osm-8175457290-6868483d7476dda9",
@@ -4230,8 +4230,8 @@
       "osm-918676790-f9b3d53e9a7b9ee2"
     ],
     "inventoryCheck": {
-      "en": "The 1,343 IDs are distinct stable IDs from the highest-zoom tiles, clipped at tile seams and assigned to Santa Croce by largest overlap; 24 also touch another area and 5 owned elsewhere touch Santa Croce. The count matches docs/city-production-inventory.md. In Today the rendered stock is the edition inventory.",
-      "it": "I 1.343 identificativi sono codici stabili distinti dalle tessere di massimo dettaglio, ritagliati ai bordi delle tessere e assegnati a Santa Croce per sovrapposizione prevalente; 24 toccano anche un’altra area e 5 assegnati altrove toccano Santa Croce. Il conteggio coincide con docs/city-production-inventory.md. Nell’edizione attuale i volumi resi costituiscono l’inventario."
+      "en": "The 1,343 IDs are distinct stable IDs from the highest-zoom tiles, clipped at tile seams and assigned to Santa Croce by largest overlap; 24 also touch another area and 5 owned elsewhere touch Santa Croce. The count matches research/notes/city/city-production-inventory.md. In Today the rendered stock is the edition inventory.",
+      "it": "I 1.343 identificativi sono codici stabili distinti dalle tessere di massimo dettaglio, ritagliati ai bordi delle tessere e assegnati a Santa Croce per sovrapposizione prevalente; 24 toccano anche un’altra area e 5 assegnati altrove toccano Santa Croce. Il conteggio coincide con research/notes/city/city-production-inventory.md. Nell’edizione attuale i volumi resi costituiscono l’inventario."
     }
   }
 }

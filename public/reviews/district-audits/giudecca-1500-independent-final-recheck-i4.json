@@ -33,7 +33,7 @@
       ],
       "finding": "Over 320 outlines were kept by the storey or kept-tall rule without a check against the edition’s plan.",
       "source": "giudecca-1500-independent-final-recheck.json, the period-mask item of checked and bakeCorrections",
-      "fix": "I4, bake-i4-corrections.json entries[28] and entries[29], applied: the plan retirements of data/period-city/giudecca-period-mask.json, with the open items F-GIU records in docs/period-city.md.",
+      "fix": "I4, bake-i4-corrections.json entries[28] and entries[29], applied: the plan retirements of research/data/period-city/giudecca-period-mask.json, with the open items F-GIU records in research/notes/city/period-city.md.",
       "evidence": "All 91 IDs that the mask retires in 1500 are absent from its tiles and all 243 kept outlines are drawn. In the seeded draw (sample) all 12 retirements lie on Ughi’s gardens, courts or water outside the Auster band, and de’ Barbari’s view (Cleveland Museum of Art 1949.565) shows walled gardens and marsh behind the north frontage in both stretches it shows. Nine of the 12 kept outlines stand on Ughi’s built ground or within its 20 m tolerance; three do not: osm-23827960-32ea7c4e179a6845 lies mostly on a garden, osm-1388413220-7d7108d672826519 straddles the west shore into Ughi’s water and osm-20804210-adb0b681dc0b386f stands on the pale quay band of the north shore, where Ughi draws no building. Cause: on the Ughi engraving the built ground is the hand-traced land less the hand-traced open ground, so every strip between the land line and the garden polygons counts as built, including quays, the strip where the land trace runs past the south-west shore and the corridors between gardens. Removing built strips narrower than 8 m or 12 m (a 4 m or 6 m opening of builtGround) would retire 15 or 25 of the 219 kept 1500 outlines.",
       "outcome": "fails"
     },
@@ -107,7 +107,7 @@
         "footprint"
       ],
       "finding": "Recorded open by F-GIU: 25 outlines that Ughi shows on open ground stand in 1500 because the woodcut hides their stretch.",
-      "source": "docs/period-city.md#giudecca-period-mask (Open: 1500 under the clouds); bake-i4-corrections.json entries[29]",
+      "source": "research/notes/city/period-city.md#giudecca-period-mask (Open: 1500 under the clouds); bake-i4-corrections.json entries[29]",
       "fix": "Not applied; recorded open.",
       "evidence": "All 25 stand with height_source period-city-typology, grades C, C, C, C, D, D and the generic storey-rule card (“The 1808 cadastre does not map this ground, so the modern outline is kept…”), which says neither that Ughi shows open ground under them nor that the woodcut hides their stretch. Position and footprint C rest on persistence of the modern outline, which the nearest dated plan contradicts, and de’ Barbari shows walled gardens behind the frontage on both sides of the Auster clouds. All 25 are retired in c. 1729 and 20 stand again in 1846, so the date slider shows them in 1500, gone by c. 1729 and back in 1846.",
       "outcome": "fails (the grade and the card are not honest about the limit)"
@@ -119,7 +119,7 @@
   },
   "sample": {
     "run": "RC4-GIU-I4-2026-11-29",
-    "method": "Python random.Random('RC4-GIU-I4-2026-11-29'): for each edition in the order 1500, c1729, 1846, c1863, c1886, 1913, 12 IDs sampled from the sorted IDs of that edition’s plan and plan-baedeker retirement rows of data/period-city/giudecca-period-mask.json, then 12 from the sorted IDs its checks keep (keep, keep-photoplan), and the 24 shuffled. Each outline was drawn over the registered plan tiles of public/maps/v1 at z16 (Ughi (with de’ Barbari’s view)) through the mask’s own registration, with the modern rios of data/giudecca-1997.json as a local registration check, and read before the mask’s decision was looked up; readings that differed were redrawn with the mask’s builtGround and tolerance band.",
+    "method": "Python random.Random('RC4-GIU-I4-2026-11-29'): for each edition in the order 1500, c1729, 1846, c1863, c1886, 1913, 12 IDs sampled from the sorted IDs of that edition’s plan and plan-baedeker retirement rows of research/data/period-city/giudecca-period-mask.json, then 12 from the sorted IDs its checks keep (keep, keep-photoplan), and the 24 shuffled. Each outline was drawn over the registered plan tiles of public/maps/v1 at z16 (Ughi (with de’ Barbari’s view)) through the mask’s own registration, with the modern rios of research/data/giudecca-1997.json as a local registration check, and read before the mask’s decision was looked up; readings that differed were redrawn with the mask’s builtGround and tolerance band.",
     "population": {
       "retired": 90,
       "kept": 219
@@ -322,10 +322,10 @@
   "checksRun": [
     "`npm run lint`, `npm run typecheck` and `npm test` on origin/main at 3318b8e7 before the re-check: lint and typecheck clean, 792 tests, 792 pass, 0 fail.",
     "Walls of public/city/tiles decoded at z16 with all their properties (@mapbox/vector-tile) and assigned to the Giudecca as scripts/giudecca-period-mask.py assigns them: 243, 216, 255, 244, 225, 272, 377 and 465 walls from 1500 to Today.",
-    "Every Giudecca change of bake-i4-corrections.json compared with the tiles: entries[28] (305 changes, 555 wall–editions) and entries[29]–[44], no mismatch; every retirement of data/period-city/giudecca-period-mask.json absent from its edition and every kept outline drawn.",
-    "Seeded draw RC4-GIU-I4-2026-11-29 (sample): outlines drawn over public/maps/v1 at z16 through the mask’s registration with Shapely 2.2 and Pillow 12; disagreements redrawn with the mask’s builtGround and tolerance band. Sensitivity tests: builtGround opened by 4 m and 6 m on the hand-traced Ughi and 1846 sheets, and the modern rios of data/giudecca-1997.json removed from the built ground of c. 1729, 1846 and c. 1863.",
+    "Every Giudecca change of bake-i4-corrections.json compared with the tiles: entries[28] (305 changes, 555 wall–editions) and entries[29]–[44], no mismatch; every retirement of research/data/period-city/giudecca-period-mask.json absent from its edition and every kept outline drawn.",
+    "Seeded draw RC4-GIU-I4-2026-11-29 (sample): outlines drawn over public/maps/v1 at z16 through the mask’s registration with Shapely 2.2 and Pillow 12; disagreements redrawn with the mask’s builtGround and tolerance band. Sensitivity tests: builtGround opened by 4 m and 6 m on the hand-traced Ughi and 1846 sheets, and the modern rios of research/data/giudecca-1997.json removed from the built ground of c. 1729, 1846 and c. 1863.",
     "De’ Barbari’s view, Cleveland Museum of Art 1949.565 print (CC0), cropped along the Giudecca strip.",
-    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties for the Zitelle, the Junghans held wall, an outline under the Auster clouds and an off-sheet c. 1863 outline; CTRN eaves read from data/ctrn-venice.json.gz; public/city/giudecca-1997.geojson and src/giudecca-evidence.js read for the 1997 layer.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties for the Zitelle, the Junghans held wall, an outline under the Auster clouds and an off-sheet c. 1863 outline; CTRN eaves read from research/data/ctrn-venice.json.gz; public/city/giudecca-1997.geojson and src/giudecca-evidence.js read for the 1997 layer.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the Giudecca and Il Redentore in the eight city editions, plus five close views (80 images), on a local release build of 3318b8e7 in Chrome at 1280×800; the water patch east of the Zitelle identified with queryRenderedFeatures.",
     "Rebased on origin/main at 6bc63fd1 before writing: the commits since 3318b8e7 change no Giudecca tile, mask, reader or style file.",
     "On the re-check branch, which adds only these records: lint and typecheck clean, `npm test` 792 pass, 0 fail, `npm run build` passes, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/giudecca-1913-audit.spec.js` 8 passed."
@@ -346,7 +346,7 @@
       ],
       "attribute": "position, footprint, date",
       "finding": "Three of the 12 kept outlines of the seeded draw stand on Ughi’s water, shore or gardens, kept only by strips of the hand trace (land less open ground) that the plan shows open; a 4 m or 6 m opening of builtGround would retire 15 or 25 of the 219 kept outlines.",
-      "change": "In scripts/giudecca-period-mask.py, stop the Ughi land trace (LAND c1729) at the engraved shore and drop built strips narrower than about 10 m from builtGround (or trace Ughi’s shaded blocks as built ground). Rerun the script on the wall export of a bake without the mask (docs/period-city.md, Giudecca period mask, bake step 4), not on the I4 tiles, from which the retired outlines are already gone; check that every current retirement survives unless the corrected trace changes its reading, then re-bake and re-check only the c. 1729 and 1500 outlines that change.",
+      "change": "In scripts/giudecca-period-mask.py, stop the Ughi land trace (LAND c1729) at the engraved shore and drop built strips narrower than about 10 m from builtGround (or trace Ughi’s shaded blocks as built ground). Rerun the script on the wall export of a bake without the mask (research/notes/city/period-city.md, Giudecca period mask, bake step 4), not on the I4 tiles, from which the retired outlines are already gone; check that every current retirement survives unless the corrected trace changes its reading, then re-bake and re-check only the c. 1729 and 1500 outlines that change.",
       "blocking": true,
       "owner": "F-GIU"
     },

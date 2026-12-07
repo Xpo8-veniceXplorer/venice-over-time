@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giudecca · 1846 · Research</title>
+<link rel="stylesheet" href="research.css">
+<style>
+  html { scroll-padding-top: 84px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Heading */
+  .ae-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .ae-title-row .status { font-size: .8rem; padding: 3px 10px; }
+  .ae-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+  /* Date and district switcher */
+  .ae-switch { margin-top: 28px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .ae-switch .dates { margin-top: 0; }
+  .ae-switch .dates__row { gap: 6px; padding-bottom: 12px; }
+  .ae-st { position: relative; }
+  .ae-st::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--st); }
+  .ae-st--passed { --st: var(--cleared); }
+  .ae-st--open { --st: var(--unverified); }
+  .ae-st--hold { --st: var(--restricted); }
+  .ae-st--building { --st: var(--holder); }
+  .ae-legend { margin: 4px 0 16px; font-size: .78rem; color: var(--ink-3); }
+  .ae-legend i { width: 7px; height: 7px; border-radius: 50%; }
+  .ae-switch .pills { margin-top: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  /* Stats */
+  .ae-stats { margin-top: 28px; gap: 36px; }
+  .ae-stats .stat { color: inherit; }
+  .ae-stats .stat:hover { text-decoration: none; }
+  .ae-stats .stat:hover b { color: var(--accent); }
+
+  /* Two-column body */
+  .ae-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .ae-main .section { margin-top: 48px; }
+  .ae-main .section:first-child { margin-top: 0; }
+  .section__head { margin-bottom: 14px; }
+  .section__head h2 { display: flex; align-items: center; gap: 8px; }
+  .section__head > a, .section__head > span { font-size: .85rem; white-space: nowrap; }
+  .section__head > span { color: var(--ink-3); }
+  .ae-count { font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--ink-3); background: var(--surface-2); padding: 1px 8px; border-radius: 999px; }
+  .ae-stack { display: flex; flex-direction: column; gap: 8px; }
+  .ae-hold-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  /* Row lists (data, sources) */
+  .ae-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .ae-rows { list-style: none; margin: 0; padding: 0; }
+  .ae-rows > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px; border-top: 1px solid var(--line); }
+  .ae-rows > li:first-child { border-top: 0; }
+  .ae-row__main { flex: 1 1 260px; min-width: 0; }
+  .ae-row__title { font-weight: 600; }
+  .ae-row__meta { margin-top: 3px; font-size: .85rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .ae-row__tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ae-path { font-size: .85rem; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .ae-path span { color: var(--ink-3); font-weight: 400; }
+  .ae-dl { padding: 6px 12px; font-size: .82rem; }
+  .ae-dl[aria-disabled="true"] { color: var(--ink-3); background: var(--surface-2); border-color: var(--line); cursor: not-allowed; }
+  .ae-rows > li.ae-more { padding-top: 10px; padding-bottom: 10px; font-size: .84rem; background: color-mix(in srgb, var(--surface-2) 45%, transparent); border-radius: 0 0 var(--radius) var(--radius); }
+  .ae-note b { font-weight: 600; color: var(--ink); }
+
+  .ae-group + .ae-group { margin-top: 20px; }
+  .ae-group__head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .ae-group__head h3 { font-size: .95rem; }
+  .ae-all { display: inline-block; margin-top: 18px; font-weight: 600; font-size: .9rem; }
+
+  /* Side rail */
+  .ae-muted { color: var(--ink-3); }
+  .ae-cite { margin: 0; padding: 12px 14px; font: .8rem/1.6 var(--mono); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+  .ae-cite-actions { display: flex; gap: 8px; margin-top: 12px; }
+  .rail .links li { align-items: center; }
+
+  @media (max-width: 860px) {
+    .ae-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  }
+  @media (max-width: 640px) {
+    .ae-switch { padding: 14px; }
+    .ae-stats { gap: 24px; }
+    .ae-layout { margin-top: 32px; padding-top: 28px; }
+    .ae-rows > li { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"></span>Venice Over Time</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#">Map</a>
+      <a href="#">Places</a>
+      <a href="01-browse.html" aria-current="page">Research</a>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">IT</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="01-browse.html">Research</a><span aria-hidden="true">›</span>
+    <a href="#">Districts by date</a><span aria-hidden="true">›</span>
+    <a href="#">Giudecca</a><span aria-hidden="true">›</span>
+    <span aria-current="page">1846</span>
+  </nav>
+
+  <p class="eyebrow">District at one date</p>
+  <div class="ae-title-row">
+    <h1 class="title">Giudecca · 1846</h1>
+    <span class="status status--hold">On hold</span>
+  </div>
+  <p class="lede">The 1846 building state comes from the 1808 parcels, compared sheet by sheet with the Austrian cadastral maps of 1838–1846. Giudecca’s Austrian material is on hold until the Archivio di Stato di Venezia clears its reuse.</p>
+
+  <div class="ae-actions">
+    <a class="btn btn--primary" href="#">Open Giudecca in 1846 on the map</a>
+    <a class="btn" href="#">Compare with c. 1729</a>
+    <button class="btn btn--ghost" type="button">Copy link</button>
+  </div>
+
+  <nav class="ae-switch" aria-label="Switch date or district">
+    <div class="dates">
+      <div class="dates__group">
+        <span class="dates__label">Giudecca at each city date</span>
+        <div class="dates__row">
+          <button class="date-chip ae-st ae-st--passed" type="button" title="Passed review">1500<span class="sr"> · Passed review</span></button>
+          <button class="date-chip ae-st ae-st--passed" type="button" title="Passed review">c. 1729<span class="sr"> · Passed review</span></button>
+          <button class="date-chip ae-st ae-st--hold" type="button" aria-pressed="true" title="On hold">1846<span class="sr"> · On hold</span></button>
+          <button class="date-chip ae-st ae-st--open" type="button" title="Open">c. 1863<span class="sr"> · Open</span></button>
+          <button class="date-chip ae-st ae-st--building" type="button" title="In production">c. 1886<span class="sr"> · In production</span></button>
+          <button class="date-chip ae-st ae-st--building" type="button" title="In production">1913<span class="sr"> · In production</span></button>
+          <button class="date-chip ae-st ae-st--passed" type="button" title="Passed review">1997<span class="sr"> · Passed review</span></button>
+          <button class="date-chip ae-st ae-st--passed" type="button" title="Passed review">Today<span class="sr"> · Passed review</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="legend ae-legend" aria-hidden="true">
+      <span><i style="background: var(--cleared)"></i>Passed review</span>
+      <span><i style="background: var(--unverified)"></i>Open</span>
+      <span><i style="background: var(--restricted)"></i>On hold</span>
+      <span><i style="background: var(--holder)"></i>In production</span>
+    </div>
+    <div class="pills">
+      <span class="pills__label">District</span>
+      <button class="pill" type="button">Cannaregio</button>
+      <button class="pill" type="button">Castello</button>
+      <button class="pill" type="button">Dorsoduro</button>
+      <button class="pill" type="button" aria-pressed="true">Giudecca</button>
+      <button class="pill" type="button">San Marco</button>
+      <button class="pill" type="button">San Polo</button>
+      <button class="pill" type="button">Santa Croce</button>
+    </div>
+  </nav>
+
+  <div class="stat-row ae-stats">
+    <a class="stat" href="#notes"><b>5</b><span>notes</span></a>
+    <a class="stat" href="#data"><b>9</b><span>datasets</span></a>
+    <a class="stat" href="#sources"><b>38</b><span>sources</span></a>
+    <a class="stat" href="#questions"><b>6</b><span>open questions</span></a>
+  </div>
+
+  <div class="ae-layout">
+    <div class="ae-main">
+
+      <!-- 1. Hold -->
+      <section class="section" id="hold">
+        <div class="section__head"><h2>Why it’s on hold</h2></div>
+        <article class="gap gap--hold">
+          <div class="gap__head">
+            <span class="status status--hold">On hold</span>
+            <span class="tag">Archivio di Stato di Venezia</span>
+          </div>
+          <p class="gap__text">The 1846 rows that clip outlines to Austrian sheets need the archive’s written clearance (<i>nulla osta</i>) for sheet crops, control-point coordinates and geometry derived from the sheets. The enquiry has been drafted; the request is open.</p>
+          <div class="gap__foot">
+            <span>Owner action · Archive permission</span>
+            <span>Opened 2026</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Notes -->
+      <section class="section" id="notes">
+        <div class="section__head">
+          <h2>Notes <span class="ae-count">5</span></h2>
+        </div>
+        <div class="ae-stack">
+          <a class="result" href="02-note.html">
+            <div class="result__kind">District note</div>
+            <div class="result__title">Giudecca period GIS candidates</div>
+            <p class="result__snippet">The district note on candidate period GIS sources for Giudecca.</p>
+            <div class="result__meta"><code>research/notes/districts/giudecca.md</code></div>
+          </a>
+          <a class="result" href="#">
+            <div class="result__kind">City note</div>
+            <div class="result__title">Building parcels for 1846–1913</div>
+            <p class="result__snippet">How the building parcels are set for the city dates from 1846 to 1913.</p>
+            <div class="result__meta"><code>research/notes/city/period-city.md</code></div>
+          </a>
+          <a class="result" href="#">
+            <div class="result__kind">City note</div>
+            <div class="result__title">Cadastral references for Venice</div>
+            <p class="result__snippet">Reference list for the cadastral maps of Venice, from the 1808 parcels to the Austrian sheets.</p>
+            <div class="result__meta"><code>research/notes/city/cadastre.md</code></div>
+          </a>
+          <a class="result" href="#">
+            <div class="result__kind">City note</div>
+            <div class="result__title">Sources for the reconstructed city</div>
+            <p class="result__snippet">The citywide list of sources behind the reconstructed city.</p>
+            <div class="result__meta"><code>research/notes/city/city-sources.md</code></div>
+          </a>
+          <a class="result" href="#">
+            <div class="result__kind">City note</div>
+            <div class="result__title">Rebuilding the dated geography</div>
+            <p class="result__snippet">The method for rebuilding the city’s geography at each date.</p>
+            <div class="result__meta"><code>research/notes/city/city-geography.md</code></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Data -->
+      <section class="section" id="data">
+        <div class="section__head">
+          <h2>Data <span class="ae-count">9</span></h2>
+          <a href="01-browse.html">All 9 datasets ›</a>
+        </div>
+        <div class="ae-box">
+          <ul class="ae-rows">
+            <li>
+              <div class="ae-row__main">
+                <code class="ae-path"><span>research/data/district-work/</span>giudecca-1846-scene.json</code>
+                <div class="ae-row__tags">
+                  <span class="tag tag--kind">JSON</span>
+                  <span class="rights rights--own">Our work · CC BY 4.0</span>
+                </div>
+              </div>
+              <a class="btn ae-dl" href="#">Download</a>
+            </li>
+            <li>
+              <div class="ae-row__main">
+                <code class="ae-path"><span>research/data/district-work/</span>giudecca-1846-lot221-tracing.json</code>
+                <p class="ae-row__meta">Traced on an Austrian sheet. Download opens once the archive clears reuse.</p>
+                <div class="ae-row__tags">
+                  <span class="tag tag--kind">JSON</span>
+                  <span class="rights rights--restricted">Restricted · awaiting clearance</span>
+                </div>
+              </div>
+              <span class="btn ae-dl" aria-disabled="true">Download</span>
+            </li>
+            <li>
+              <div class="ae-row__main">
+                <code class="ae-path"><span>research/data/district-work/</span>giudecca.json</code>
+                <div class="ae-row__tags">
+                  <span class="tag tag--kind">JSON</span>
+                  <span class="rights rights--own">Our work</span>
+                </div>
+              </div>
+              <a class="btn ae-dl" href="#">Download</a>
+            </li>
+            <li>
+              <div class="ae-row__main">
+                <code class="ae-path"><span>research/data/period-city/</span>parcels-1846.geojson.gz</code>
+                <p class="ae-row__meta">Derived from the EPFL 1808 parcels and OpenStreetMap.</p>
+                <div class="ae-row__tags">
+                  <span class="tag tag--kind">GeoJSON · gzip</span>
+                  <span class="rights rights--cleared">Cleared · CC BY 4.0 + ODbL</span>
+                </div>
+              </div>
+              <a class="btn ae-dl" href="#">Download</a>
+            </li>
+            <li>
+              <div class="ae-row__main">
+                <code class="ae-path"><span>research/data/period-city/</span>events.json</code>
+                <div class="ae-row__tags">
+                  <span class="tag tag--kind">JSON</span>
+                  <span class="rights rights--own">Our work</span>
+                </div>
+              </div>
+              <a class="btn ae-dl" href="#">Download</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. Sources -->
+      <section class="section" id="sources">
+        <div class="section__head">
+          <h2>Sources <span class="ae-count">38</span></h2>
+          <span>Grouped by holder</span>
+        </div>
+
+        <div class="ae-group">
+          <div class="ae-group__head"><h3>Archivio di Stato di Venezia</h3><span class="ae-count">12</span></div>
+          <div class="ae-box">
+            <ul class="ae-rows">
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">Austrian cadastre, corrected sheet 1, 1841</div>
+                  <div class="ae-row__meta"><code>ASVE_MA_001971</code></div>
+                </div>
+                <span class="rights rights--restricted">Restricted · awaiting clearance</span>
+              </li>
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">Austrian cadastre maps, series 006</div>
+                </div>
+                <span class="rights rights--restricted">Restricted · awaiting clearance</span>
+              </li>
+              <li class="ae-more"><a href="#">10 more from this holder ›</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ae-group">
+          <div class="ae-group__head"><h3>Boston Public Library, Leventhal Map &amp; Education Center</h3><span class="ae-count">2</span></div>
+          <div class="ae-box">
+            <ul class="ae-rows">
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">Plan of Venice revised through 1846</div>
+                  <div class="ae-row__meta"><a class="link-out" href="#"><code>ark:/50959/ht2509636</code></a></div>
+                  <p class="ae-row__meta ae-note"><b>Note</b> · Omits the railway bridge and terminal.</p>
+                </div>
+                <span class="rights rights--holder">Holder: no known restrictions</span>
+              </li>
+              <li class="ae-more"><a href="#">1 more from this holder ›</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ae-group">
+          <div class="ae-group__head"><h3>EPFL</h3><span class="ae-count">1</span></div>
+          <div class="ae-box">
+            <ul class="ae-rows">
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">1808 Napoleonic cadastre parcel database</div>
+                  <div class="ae-row__meta"><a class="link-out" href="#">Zenodo 16761169</a></div>
+                </div>
+                <span class="rights rights--cleared">Cleared · CC BY 4.0</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ae-group">
+          <div class="ae-group__head"><h3>Conoscere Venezia</h3><span class="ae-count">4</span></div>
+          <div class="ae-box">
+            <ul class="ae-rows">
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">Sacca Fisola housing and reclamation history</div>
+                </div>
+                <span class="rights rights--unverified">Unverified</span>
+              </li>
+              <li class="ae-more"><a href="#">3 more from this holder ›</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ae-group">
+          <div class="ae-group__head"><h3>OpenStreetMap</h3><span class="ae-count">19 features</span></div>
+          <div class="ae-box">
+            <ul class="ae-rows">
+              <li>
+                <div class="ae-row__main">
+                  <div class="ae-row__title">Sacca Fisola</div>
+                  <div class="ae-row__meta"><a class="link-out" href="#"><code>way 216882427</code></a></div>
+                </div>
+                <span class="rights rights--cleared">Cleared · ODbL</span>
+              </li>
+              <li class="ae-more"><a href="#">18 more features ›</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <a class="ae-all" href="01-browse.html">All 38 sources in the catalogue ›</a>
+      </section>
+
+      <!-- 5. Open questions -->
+      <section class="section" id="questions">
+        <div class="section__head">
+          <h2>Open questions <span class="ae-count">6</span></h2>
+          <a href="01-browse.html">All 6 open questions ›</a>
+        </div>
+        <div class="ae-stack">
+          <article class="gap">
+            <div class="gap__head">
+              <span class="status status--open">Open</span>
+              <span class="tag">Reclamation plans</span>
+            </div>
+            <p class="gap__text">The 1839 and 1840 reclamation plans cited by the local history need to be identified and inspected.</p>
+            <div class="gap__foot"><span>Research task</span></div>
+          </article>
+          <article class="gap">
+            <div class="gap__head">
+              <span class="status status--open">Open</span>
+              <span class="tag">Land state</span>
+            </div>
+            <p class="gap__text">Whether the mapped 1839–1840 deposits were dry land remains open.</p>
+            <div class="gap__foot"><span>Research task</span></div>
+          </article>
+          <article class="gap">
+            <div class="gap__head">
+              <span class="status status--open">Open</span>
+              <span class="tag">Austrian cadastre</span>
+            </div>
+            <p class="gap__text">Each Austrian sheet’s survey and correction dates are still to be requested from the archive. A sheet surveyed in 1838 can miss changes made before 1846.</p>
+            <div class="gap__foot"><span>Owner action · Archive request</span></div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="rail" aria-label="About this page">
+      <section class="panel">
+        <div class="panel__section">
+          <h4>Review</h4>
+          <dl class="meta">
+            <dt>Status</dt><dd><span class="status status--hold">On hold</span></dd>
+            <dt>Stage</dt><dd>Independent review not started</dd>
+            <dt>Last bake</dt><dd>I7</dd>
+            <dt>Reviewer</dt><dd><span class="ae-muted">— not assigned</span></dd>
+            <dt>Record</dt><dd><a href="#"><code>research/data/city-reviews.json</code></a></dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <h4>Neighbours at 1846</h4>
+          <ul class="links">
+            <li><a href="#">Dorsoduro · 1846</a><span class="status status--open">Open</span></li>
+            <li><a href="#">San Marco · 1846</a><span class="status status--passed">Passed review</span></li>
+            <li><a href="#">Castello · 1846</a><span class="status status--passed">Passed review</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <h4>Cite this page</h4>
+          <p class="ae-cite">Venice Over Time, “Giudecca · 1846”, research directory, accessed 7 December 2026.</p>
+          <div class="ae-cite-actions">
+            <button class="btn" type="button">Copy</button>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="mockup-note">Static mockup with sample data. Counts and review statuses are illustrative.</footer>
+
+</body>
+</html>

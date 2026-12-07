@@ -24,11 +24,11 @@
   "giudeccaMask": "scripts/giudecca-period-mask.py on node scripts/city-audit-tiles.mjs of a city-geography run with an empty retirements list"
  },
  "causes": {
-  "tagged-roofs": "A building part whose OpenStreetMap way tags roof:height and a roof:shape, and no min_height, stands at its own CTRN eaves (a record centred in the part, more than half inside it, covering more than half of it and setting no other wall), else at its tagged height less roof:height graded C, with the tagged roof drawn above and the overview tiers fitted to its top: the ridge reaches the top, and a roof lower than the cap’s 0.95 m lowers the cap and leaves no ridge (data/period-city/tagged-roofs.json; scripts/period_city/modern.py, tagged_roofs; scripts/period_city/bake.py, Carryback.tagged). Before I5 these parts stood at the total, with a generic roof on top.",
+  "tagged-roofs": "A building part whose OpenStreetMap way tags roof:height and a roof:shape, and no min_height, stands at its own CTRN eaves (a record centred in the part, more than half inside it, covering more than half of it and setting no other wall), else at its tagged height less roof:height graded C, with the tagged roof drawn above and the overview tiers fitted to its top: the ridge reaches the top, and a roof lower than the cap’s 0.95 m lowers the cap and leaves no ridge (research/data/period-city/tagged-roofs.json; scripts/period_city/modern.py, tagged_roofs; scripts/period_city/bake.py, Carryback.tagged). Before I5 these parts stood at the total, with a generic roof on top.",
   "kept-dated-site": "A wall kept for its own treatment inside a dated construction site keeps the site’s event in the editions after it (Carryback.site_walls, dated_stock).",
   "rialto-cutout": "The landmark cutout of the stone Rialto is F-RIALTO2’s footprint polygon.",
-  "event-sources": "The source audit’s field changes to data/period-city/events.json flow into the date grades of the walls the events date.",
-  "giudecca-mask": "The Giudecca period mask after the re-checks of PR #322 (scripts/giudecca-period-mask.py, data/period-city/giudecca-period-mask.json).",
+  "event-sources": "The source audit’s field changes to research/data/period-city/events.json flow into the date grades of the walls the events date.",
+  "giudecca-mask": "The Giudecca period mask after the re-checks of PR #322 (scripts/giudecca-period-mask.py, research/data/period-city/giudecca-period-mask.json).",
   "giudecca-pools": "Modern Giudecca water features left out of the earlier editions (src/giudecca-water.js).",
   "lost-buildings-untraced": "A lost building with no traced footprint."
  },
@@ -313,7 +313,7 @@
    "entry": "Rialto cutout polygon",
    "cause": "rialto-cutout",
    "outcome": "applied",
-   "detail": "The cutout is the stone bridge’s footprint polygon (data/period-city/rialto-cutout.json), unbuffered, in place of the 50 × 23 m rectangle at bearing 42 and the 0.6 m buffer of the OSM outline, which lies inside it. No wall of any edition intersects the polygon; the nearest is ctrn-2847779-7af0516f14ca3c0f in Today at 0.05 m. The polygon covers 279.5 m² the rectangle left open, along the end flights, and leaves open 15.1 m² of the rectangle’s corners, which two 1808 parcels regain in 1846–1913.",
+   "detail": "The cutout is the stone bridge’s footprint polygon (research/data/period-city/rialto-cutout.json), unbuffered, in place of the 50 × 23 m rectangle at bearing 42 and the 0.6 m buffer of the OSM outline, which lies inside it. No wall of any edition intersects the polygon; the nearest is ctrn-2847779-7af0516f14ca3c0f in Today at 0.05 m. The polygon covers 279.5 m² the rectangle left open, along the end flights, and leaves open 15.1 m² of the rectangle’s corners, which two 1808 parcels regain in 1846–1913.",
    "changes": [
     [
      "epfl1808-6700",
@@ -330,11 +330,11 @@
    ]
   },
   {
-   "source": "docs/event-sources-audit.md (PR #310) and the coordinator’s ruling on it",
+   "source": "research/notes/city/event-sources-audit.md (PR #310) and the coordinator’s ruling on it",
    "entry": "126 field changes over 49 events",
    "cause": "event-sources",
    "outcome": "applied",
-   "detail": "Every from value was checked against data/period-city/events.json before writing; all 126 matched (the second ex-Fregnan lot’s effectNote was absent, which the list records as null). Date grades go from A 10, B 49, C 112 to A 12, B 38, C 121. Ten ranges move: the Dogana from 1682 to 1676, the campanile rebuilding from 1902 to 1903, the Teatro Verde from 1954 to 1952, the Junghans conversion to 2003, the second ex-Fregnan lot from 1998 to 1995, the Ponte della Costituzione from 2007 to 2003, the Zitelle to 1581–1588, the Accademia iron bridge from 1854 to 1852, the Cox pavilion from 1987 to 1988 and the Biennale palace from 1895 to 1894. Only the second ex-Fregnan lot now spans an edition year: its works run from November 1995 to January 1998, across 1997. Its effect still keeps 1997 before the works, as the new effectNote records, so no effect changes and no wall appears or disappears. The walls these events date take the new date grades.",
+   "detail": "Every from value was checked against research/data/period-city/events.json before writing; all 126 matched (the second ex-Fregnan lot’s effectNote was absent, which the list records as null). Date grades go from A 10, B 49, C 112 to A 12, B 38, C 121. Ten ranges move: the Dogana from 1682 to 1676, the campanile rebuilding from 1902 to 1903, the Teatro Verde from 1954 to 1952, the Junghans conversion to 2003, the second ex-Fregnan lot from 1998 to 1995, the Ponte della Costituzione from 2007 to 2003, the Zitelle to 1581–1588, the Accademia iron bridge from 1854 to 1852, the Cox pavilion from 1987 to 1988 and the Biennale palace from 1895 to 1894. Only the second ex-Fregnan lot now spans an edition year: its works run from November 1995 to January 1998, across 1997. Its effect still keeps 1997 before the works, as the new effectNote records, so no effect changes and no wall appears or disappears. The walls these events date take the new date grades.",
    "events": [
     "accademia-bridge-rebuilt",
     "accademia-iron-bridge",
@@ -1288,7 +1288,7 @@
    "entry": "swimming pools OSM 138995740 and 138988145",
    "cause": "giudecca-pools",
    "outcome": "applied",
-   "detail": "The two swimming pools leave the water and shore tiles of 1500–1913 (modernPoolIds in src/giudecca-water.js). Both stand in 1997, departing from the request to add them to modernPondIds: the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998, which bracket 17 September 1997, show both. The Zitelle pool keeps the modern water of the dated 1997 tile. The San Biagio pool lies on the reviewed 1997 land (giudecca-land-main-island-03), which left it dry on main, so the 1997 packet draws it as dated water (giudecca-pool-san-biagio in data/giudecca-1997.json, OSM way 138988145 v1, date C). No wall changes.",
+   "detail": "The two swimming pools leave the water and shore tiles of 1500–1913 (modernPoolIds in src/giudecca-water.js). Both stand in 1997, departing from the request to add them to modernPondIds: the AIMA orthophoto of August 1996 and the MASE orthophoto of 9 July 1998, which bracket 17 September 1997, show both. The Zitelle pool keeps the modern water of the dated 1997 tile. The San Biagio pool lies on the reviewed 1997 land (giudecca-land-main-island-03), which left it dry on main, so the 1997 packet draws it as dated water (giudecca-pool-san-biagio in research/data/giudecca-1997.json, OSM way 138988145 v1, date C). No wall changes.",
    "changes": []
   }
  ],

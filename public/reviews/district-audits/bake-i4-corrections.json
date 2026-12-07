@@ -29,7 +29,7 @@
   "arsenale-grades": "The 1997 and Today tiles carry the D grades that the reader gives the walls and the roof the Arsenale precinct record leaves open.",
   "arsenale-blocks": "Reader change: the 1500 and c. 1729 roof units on the 1808 Arsenale parcels take the industrial type.",
   "wording": "Text corrections that the re-checks listed as follow-ups.",
-  "doges-palace": "The Doge’s Palace review (PR #304): the palace pieces stand in every edition with their CTRN eaves, tagged roof heights, lead roofs on the three wings, plain pale-stone wings and their own evidence (data/period-city/doges-palace.json).",
+  "doges-palace": "The Doge’s Palace review (PR #304): the palace pieces stand in every edition with their CTRN eaves, tagged roof heights, lead roofs on the three wings, plain pale-stone wings and their own evidence (research/data/period-city/doges-palace.json).",
   "roofed-heights": "A wall whose height is an OpenStreetMap total height including the roof takes the eaves of the CTRN record that covers it (scripts/period_city/modern.py).",
   "giudecca": "F-GIU’s Giudecca period mask (PR #296): retirements, held walls and grade records, and the garden ponds."
  },
@@ -2927,7 +2927,7 @@
    "entry": "followUps[0]",
    "cause": "wording",
    "outcome": "applied",
-   "detail": "The palazzo-soranzo-cappello-built source note in data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
+   "detail": "The palazzo-soranzo-cappello-built source note in research/data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
    "changes": []
   },
   {
@@ -2935,7 +2935,7 @@
    "entry": "followUps[0]",
    "cause": "wording",
    "outcome": "applied",
-   "detail": "The palazzo-soranzo-cappello-built source note in data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
+   "detail": "The palazzo-soranzo-cappello-built source note in research/data/period-city/events.json says that the it.wikipedia page lists Brusegan and Favaro in its bibliography, without inline notes. Rößler’s page (jc-r.net) was not added as a second source, because it was not verified here.",
    "changes": []
   },
   {
@@ -2947,7 +2947,7 @@
    "changes": []
   },
   {
-   "source": "docs/period-city.md#giudecca-period-mask (PR #296)",
+   "source": "research/notes/city/period-city.md#giudecca-period-mask (PR #296)",
    "entry": "Bake steps 1–3",
    "cause": "giudecca",
    "outcome": "applied",
@@ -4823,7 +4823,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -4889,7 +4889,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5012,7 +5012,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5039,7 +5039,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "already-applied",
-   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
+   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in research/data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
    "changes": []
   },
   {
@@ -5047,7 +5047,7 @@
    "entry": "bakeCorrections[2]",
    "cause": "giudecca",
    "outcome": "already-applied",
-   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
+   "detail": "PR #296, without a bake: all 93 of the 1997 Giudecca buildings in research/data/giudecca-1997.json stand to their eaves under a flat roof cap, with height and roof C (scripts/giudecca_1997.py, building_heights).",
    "changes": []
   },
   {
@@ -5055,7 +5055,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5121,7 +5121,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5181,7 +5181,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5247,7 +5247,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "applied",
-   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, docs/period-city.md#giudecca-period-mask, Open).",
+   "detail": "In part. The Zitelle outline stands at the 16.01 m CTRN eaves of its hospice wings (records 2813309, 2812329, 2813310), height C, with the mask’s grade record. Not applied: splitting out the church body and dome. OpenStreetMap and the provincial layer map the complex as one polygon, the Palladio Museum catalogue holds no survey, and ARPAV’s CTRN service, which holds the body’s polygon (record 2813366), refused connections on 29 November 2026, so the roof stays D (F-GIU, research/notes/city/period-city.md#giudecca-period-mask, Open).",
    "changes": [
     [
      "osm-19269850-175f98d4d669b13d",
@@ -5270,7 +5270,7 @@
    ]
   },
   {
-   "source": "Coordinator, 29 November 2026 (docs/period-city.md#giudecca-period-mask, Open: Ponds)",
+   "source": "Coordinator, 29 November 2026 (research/notes/city/period-city.md#giudecca-period-mask, Open: Ponds)",
    "entry": "garden ponds",
    "cause": "giudecca",
    "outcome": "applied",
@@ -5450,7 +5450,7 @@
    "entry": "bakeCorrections.items[doge-3] (roof covering and colour)",
    "cause": "doges-palace",
    "outcome": "applied",
-   "detail": "The roof picks of the wings keep their own roof record in 1846 and c. 1863 too (src/review-reader.js), and the overview ridge tiers reach the tagged roof heights. The three wings take lead in their appearance records (data/period-appearance.json, roof C, with the colour graded in the note: grey in c. 1729 from Canaletto, B; #D8D5D8 today from OpenStreetMap, C; the material’s colour elsewhere, C) and draw lead-coloured roofs in the tiles and the roof meshes (src/doges-palace.js; their roof batches are keyed in scripts/roofscape-build.py). The north pieces keep clay tiles, and the courtyard pieces the pipeline covering.",
+   "detail": "The roof picks of the wings keep their own roof record in 1846 and c. 1863 too (src/review-reader.js), and the overview ridge tiers reach the tagged roof heights. The three wings take lead in their appearance records (research/data/period-appearance.json, roof C, with the colour graded in the note: grey in c. 1729 from Canaletto, B; #D8D5D8 today from OpenStreetMap, C; the material’s colour elsewhere, C) and draw lead-coloured roofs in the tiles and the roof meshes (src/doges-palace.js; their roof batches are keyed in scripts/roofscape-build.py). The north pieces keep clay tiles, and the courtyard pieces the pipeline covering.",
    "changes": []
   },
   {

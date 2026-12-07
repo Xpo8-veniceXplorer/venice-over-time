@@ -1,0 +1,2667 @@
+[
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=12.331,45.435,12.340,45.441",
+    "title": "OpenStreetMap API extract over Rialto (bounding box 12.331,45.435,12.340,45.441)",
+    "holder": "OpenStreetMap",
+    "type": "dataset",
+    "rights": "cleared",
+    "note": {
+      "en": "OpenStreetMap API request for the held Rialto extract (bounding box 12.331, 45.435 to 12.340, 45.441). The San Polo market research draws its control nodes from it.",
+      "it": "Richiesta all’API di OpenStreetMap per l’estratto di Rialto conservato (riquadro 12,331 45,435 – 12,340 45,441). La ricerca sul mercato di San Polo ne ricava i nodi di controllo."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138800517/7",
+    "title": "OpenStreetMap way 138800517 v7",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138800546/8",
+    "title": "OpenStreetMap way 138800546 v8",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138801976/9",
+    "title": "OpenStreetMap way 138801976 v9",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138802136/11",
+    "title": "OpenStreetMap way 138802136 v11",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138803403/8",
+    "title": "OpenStreetMap way 138803403 v8",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138803647/10",
+    "title": "OpenStreetMap way 138803647 v10",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138842229/3",
+    "title": "OpenStreetMap way 138842229 v3",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Dorsoduro 1997 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Dorsoduro nel 1997."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138842565/3",
+    "title": "OpenStreetMap way 138842565 v3",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a wall in Dorsoduro, cited as a pinned version in the 1997 ordinary-building review. The research finds no dated elevation for this wall.",
+      "it": "Contorno mappato di un muro a Dorsoduro, citato come versione fissata nella revisione degli edifici ordinari del 1997. La ricerca non trova una quota datata per questo muro."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/138843404/4",
+    "title": "OpenStreetMap way 138843404 v4",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Dorsoduro 1997 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Dorsoduro nel 1997."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/142378758/2",
+    "title": "OpenStreetMap way 142378758 v2 · San Polo roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "The mapped roof shape of a San Polo building. It informs the roof model in the Today edition.",
+      "it": "La forma del tetto mappata di un edificio di San Polo. Orienta il modello del tetto nell’edizione Oggi."
+    }
+  },
+  {
+    "url": "https://api.openstreetmap.org/api/0.6/way/813451654/1",
+    "title": "OpenStreetMap way 813451654 v1 · La Fenice",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the footprint and gable tags for the Teatro La Fenice evidence. The mapped heights give schematic dimensions, and the height datum is unverified.",
+      "it": "Fornisce la sagoma e i tag del tetto a due falde per le prove del Teatro La Fenice. Le altezze cartografate danno dimensioni schematiche e il riferimento altimetrico è da verificare."
+    },
+    "date": "6 June 2020"
+  },
+  {
+    "url": "https://nominatim.openstreetmap.org/lookup?osm_ids=W216882411%2CW216882423%2CW216882424%2CW216882429%2CW216882430%2CW216882432%2CR2683672%2CR5311604%2CW216882427&format=jsonv2&polygon_geojson=1",
+    "title": "Nominatim lookup of nine OpenStreetMap ways and relations",
+    "holder": "OpenStreetMap",
+    "type": "dataset",
+    "rights": "cleared",
+    "note": {
+      "en": "Nominatim lookup of nine OpenStreetMap ways and relations, including relations 2683672 and 5311604. Cited as the source records for the production inventory geometries.",
+      "it": "Interrogazione Nominatim di nove elementi e relazioni di OpenStreetMap, comprese le relazioni 2683672 e 5311604. Citata come fonte dei record delle geometrie dell’inventario di produzione."
+    }
+  },
+  {
+    "url": "https://wiki.openstreetmap.org/wiki/Key:building:levels",
+    "title": "OpenStreetMap Wiki · Key:building:levels",
+    "holder": "OpenStreetMap",
+    "type": "web",
+    "rights": "cleared",
+    "note": {
+      "en": "The OpenStreetMap wiki page for the building:levels tag. Cited for the mapped storey counts that the modern height estimates use.",
+      "it": "La pagina del wiki di OpenStreetMap sul tag building:levels. Citata per i piani mappati che servono alle stime delle altezze moderne."
+    }
+  },
+  {
+    "url": "https://wiki.openstreetmap.org/wiki/Key:height",
+    "title": "OpenStreetMap Wiki · Key:height",
+    "holder": "OpenStreetMap",
+    "type": "web",
+    "rights": "cleared",
+    "note": {
+      "en": "The OpenStreetMap wiki page for the height tag. Cited to state which height conventions OSM values follow and how they differ from survey eaves.",
+      "it": "La pagina del wiki di OpenStreetMap sul tag height. Citata per indicare le convenzioni di altezza dei valori OSM e le differenze rispetto alla gronda del rilievo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/#map=15/45.5464/12.3989",
+    "title": "OpenStreetMap map view at Altino",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Map view at Altino. Modern roads, canals, drains and buildings are used as control and check points for the Altino plan.",
+      "it": "Vista della mappa ad Altino. Strade, canali, scoli ed edifici moderni servono da punti di controllo e di verifica per la pianta di Altino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/changeset/125101711",
+    "title": "OpenStreetMap changeset 125101711 · StreetComplete field observation",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Cited for the field observation of 19 August 2022, made with StreetComplete, that records storeys in the Dorsoduro 1997 Santa Marta work.",
+      "it": "Citata per l’osservazione sul posto del 19 agosto 2022, fatta con StreetComplete, che registra i piani nel lavoro su Santa Marta (Dorsoduro, 1997)."
+    },
+    "date": "19 August 2022"
+  },
+  {
+    "url": "https://www.openstreetmap.org/changeset/152080675",
+    "title": "OpenStreetMap changeset 152080675 · 31 May 2024",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Enlarged the inner ring of relation 2375847 (way 138842417) from about 32 m² to about 421 m² and deleted the second light well (way 138842660). Cited for the present court of the Cubo at Santa Marta.",
+      "it": "Ha ampliato l’anello interno della relazione 2375847 (way 138842417) da circa 32 m² a circa 421 m² e ha cancellato il secondo pozzo di luce (way 138842660). Citata per la corte attuale del Cubo a Santa Marta."
+    },
+    "date": "31 May 2024"
+  },
+  {
+    "url": "https://www.openstreetmap.org/copyright",
+    "title": "OpenStreetMap copyright and licence",
+    "holder": "OpenStreetMap",
+    "type": "web",
+    "rights": "cleared",
+    "note": {
+      "en": "OpenStreetMap’s copyright and licence page. Cited for the ODbL 1.0 terms that apply to OSM data and to anything derived from it.",
+      "it": "La pagina su copyright e licenza di OpenStreetMap. Citata per i termini ODbL 1.0 che valgono per i dati OSM e per i loro derivati."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/13195470201",
+    "title": "OpenStreetMap node 13195470201 · Campo del Ghetto Novo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Campo del Ghetto Novo” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Campo del Ghetto Novo» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/13674832148/history",
+    "title": "OpenStreetMap node 13674832148 · Calle Bainsizza 1",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Address node for Calle Bainsizza 1. The research projects it onto the building edge to place the relief in the Today edition.",
+      "it": "Nodo dell’indirizzo di Calle Bainsizza 1. La ricerca lo proietta sul bordo dell’edificio per collocare il rilievo nell’edizione Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/13745886631/history/1",
+    "title": "OpenStreetMap node 13745886631 v1 · civic 533, Giudecca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped civic number 533 on the Giudecca. Cited in the Giudecca district notes beside the Corte Grande row.",
+      "it": "Numero civico 533 mappato alla Giudecca. Citato nelle note sul distretto della Giudecca accanto alla riga di Corte Grande."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/13745886979",
+    "title": "OpenStreetMap node 13745886979 · civic 318, Giudecca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped civic number 318 on the Giudecca. Listed on a Giudecca evidence card as modern position evidence.",
+      "it": "Numero civico 318 mappato alla Giudecca. Elencato in una scheda di prova della Giudecca come riscontro di posizione moderna."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/13745886987",
+    "title": "OpenStreetMap node 13745886987 · civic 317, Giudecca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped civic number 317 on the Giudecca. Listed on a Giudecca evidence card as modern position evidence.",
+      "it": "Numero civico 317 mappato alla Giudecca. Elencato in una scheda di prova della Giudecca come riscontro di posizione moderna."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/1627037963",
+    "title": "OpenStreetMap node 1627037963 · Teatro Goldoni",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Teatro Goldoni” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Teatro Goldoni» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/2189681860",
+    "title": "OpenStreetMap node 2189681860 · Giardini della Biennale",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Giardini della Biennale” (Castello).",
+      "it": "Fornisce la coordinata del luogo «Giardini della Biennale» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/2189685759",
+    "title": "OpenStreetMap node 2189685759 · Arsenale",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Arsenale” (Castello).",
+      "it": "Fornisce la coordinata del luogo «Arsenale» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/251501878",
+    "title": "OpenStreetMap node 251501878 · Teatro La Fenice",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Teatro La Fenice” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Teatro La Fenice» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/4479285990",
+    "title": "OpenStreetMap node 4479285990 · Palazzo Mocenigo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Palazzo Mocenigo” (Santa Croce).",
+      "it": "Fornisce la coordinata del luogo «Palazzo Mocenigo» (Santa Croce) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/497227451",
+    "title": "OpenStreetMap node 497227451 · Brondolo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Gives the modern locality of Brondolo, south of Chioggia, used as the anchor of its label on the Pactum Lotharii of 840 map.",
+      "it": "Indica la località moderna di Brondolo, a sud di Chioggia, usata come ancora della sua etichetta nella mappa del Pactum Lotharii dell’840."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/5042776658",
+    "title": "OpenStreetMap node 5042776658 · Grado",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Gives the modern town of Grado, beyond the eastern edge of the lagoon, used as the anchor of its label on the Pactum Lotharii of 840 map.",
+      "it": "Indica la città moderna di Grado, oltre il margine orientale della laguna, usata come ancora della sua etichetta nella mappa del Pactum Lotharii dell’840."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/5217708637",
+    "title": "OpenStreetMap node 5217708637 · Marittima people-mover station",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped node cited with the Marittima people-mover station in the post-1997 changes. Both orthophotos show open railway ground there, so the station is left out of 1997.",
+      "it": "Nodo mappato citato con la stazione del people mover di Marittima tra i cambiamenti successivi al 1997. Entrambe le ortofoto mostrano lì terreno ferroviario libero, quindi la stazione resta fuori dal 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/562720322",
+    "title": "OpenStreetMap node 562720322 · Piazzale Roma people-mover station",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped node cited with the Piazzale Roma people-mover station in the post-1997 changes. The new station adjoins earlier cover, and its 1997 state is unresolved.",
+      "it": "Nodo mappato citato con la stazione del people mover di Piazzale Roma tra i cambiamenti successivi al 1997. La nuova stazione confina con una copertura precedente e il suo stato nel 1997 resta irrisolto."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/562720335",
+    "title": "OpenStreetMap node 562720335 · Tronchetto people-mover station",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped node cited with the Tronchetto people-mover station in the post-1997 changes. A long roof already spans part of the footprint in July 1998, and the September 1997 state is unresolved.",
+      "it": "Nodo mappato citato con la stazione del people mover del Tronchetto tra i cambiamenti successivi al 1997. Una lunga copertura occupa già parte dell’impronta nel luglio 1998 e lo stato del settembre 1997 resta irrisolto."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/6063641885",
+    "title": "OpenStreetMap node 6063641885 · Stazione di Venezia Santa Lucia",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Stazione di Venezia Santa Lucia” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Stazione di Venezia Santa Lucia» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/7578687313",
+    "title": "OpenStreetMap node 7578687313 · Campanile di San Marco",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Campanile di San Marco” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Campanile di San Marco» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/node/762194307/history/5",
+    "title": "OpenStreetMap node 762194307 v5 · entrance at Santa Croce 1501",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Entrance node at Santa Croce 1501, cited with the building outline for the 1997 ordinary frontage there. The released 1997 appearance grade stays D.",
+      "it": "Nodo dell’ingresso al civico 1501 di Santa Croce, citato con il contorno dell’edificio per il fronte ordinario del 1997. Il grado di aspetto rilasciato per il 1997 resta D."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/11223235",
+    "title": "OpenStreetMap relation 11223235 · Cruise Terminal 103",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Cruise Terminal 103 (outline way 496166049). The August 1996 and July 1998 frames show open quay there, so the terminal is omitted from 1997.",
+      "it": "Contorno mappato del Terminal Crociere 103 (way di contorno 496166049). I fotogrammi dell’agosto 1996 e del luglio 1998 mostrano lì banchina libera, quindi il terminal è escluso dal 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2289364",
+    "title": "OpenStreetMap relation 2289364 · Ponte di Rialto",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Ponte di Rialto” (San Polo / San Marco).",
+      "it": "Fornisce la coordinata del luogo «Ponte di Rialto» (San Polo / San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2291108/history/6",
+    "title": "OpenStreetMap relation 2291108 v6 · Caserma Aristide Cornoldi",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the Caserma Aristide Cornoldi (version 6). Cited among the sources of the medieval landmark register.",
+      "it": "Contorno mappato della Caserma Aristide Cornoldi (versione 6). Citato tra le fonti del registro dei luoghi notevoli medievali."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2317795",
+    "title": "OpenStreetMap relation 2317795 · Punta della Dogana",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Punta della Dogana” (Dorsoduro).",
+      "it": "Fornisce la coordinata del luogo «Punta della Dogana» (Dorsoduro) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2373322",
+    "title": "OpenStreetMap relation 2373322 · Palazzo Fortuny",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Palazzo Fortuny” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Palazzo Fortuny» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2375803",
+    "title": "OpenStreetMap relation 2375803 · Fondaco dei Turchi",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Fondaco dei Turchi” (Santa Croce).",
+      "it": "Fornisce la coordinata del luogo «Fondaco dei Turchi» (Santa Croce) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2375803/history/4",
+    "title": "OpenStreetMap relation 2375803 v4 · Fondaco dei Turchi",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern outline of the Fondaco dei Turchi (version 4), with outer way 138841379 and inner way 138842617. Simplified at 1 m and used as a proxy for the 1997 footprint and the courtyard.",
+      "it": "Contorno moderno del Fondaco dei Turchi (versione 4), con la way esterna 138841379 e quella interna 138842617. Semplificato a 1 m e usato come sostituto dell’impronta del 1997 e della corte."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2382773",
+    "title": "OpenStreetMap relation 2382773 · Le Zitelle",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Le Zitelle” (Giudecca).",
+      "it": "Fornisce la coordinata del luogo «Le Zitelle» (Giudecca) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2382783",
+    "title": "OpenStreetMap relation 2382783 · Ca’ Pesaro",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Ca’ Pesaro” (Santa Croce).",
+      "it": "Fornisce la coordinata del luogo «Ca’ Pesaro» (Santa Croce) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/2683672",
+    "title": "OpenStreetMap relation 2683672 · Giudecca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the island of the Giudecca. Used as the boundary of the Giudecca production area.",
+      "it": "Contorno dell’isola della Giudecca. Usato come confine dell’area di produzione della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/5311604",
+    "title": "OpenStreetMap relation 5311604 · Isola di San Giorgio Maggiore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Coastline of the island of San Giorgio Maggiore. Used as the boundary of its production area and as the island shoreline in the San Marco district work.",
+      "it": "Linea di costa dell’isola di San Giorgio Maggiore. Usata come confine della sua area di produzione e come riva dell’isola nel lavoro sul distretto di San Marco."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/relation/7932554",
+    "title": "OpenStreetMap relation 7932554 · Piazzetta San Marco",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the Piazzetta San Marco (version 25). Cited in the San Marco district work.",
+      "it": "Contorno della Piazzetta San Marco (versione 25). Citato nel lavoro sul distretto di San Marco."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1041600655",
+    "title": "OpenStreetMap way 1041600655 · San Stae bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped bell tower of San Stae. Cited with the church footprint for the landmark’s modern position.",
+      "it": "Campanile di San Stae mappato. Citato con la sagoma della chiesa per la posizione moderna del monumento."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/105225735",
+    "title": "OpenStreetMap way 105225735 · road at Altino",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Road centre line at Altino. Used with way 47858748 as a modern control point where the road crosses the river band.",
+      "it": "Linea centrale di una strada ad Altino. Usata con la way 47858748 come punto di controllo moderno dove la strada attraversa la fascia del fiume."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/106599522",
+    "title": "OpenStreetMap way 106599522 · Canale Siloncello, Altino",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Centre line of the canal band where the Canale Siloncello leaves the road beside Via Sant’Eliodoro. Used as a control point for the Altino plan.",
+      "it": "Linea centrale della fascia del canale dove il Canale Siloncello lascia la strada accanto a Via Sant’Eliodoro. Usata come punto di controllo per la pianta di Altino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/118714648/history/21",
+    "title": "OpenStreetMap way 118714648 v21 · Gesuati",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of the Gesuati (version 21). Listed with its centre coordinate as a control for the Giudecca plan fits.",
+      "it": "Contorno mappato della chiesa dei Gesuati (versione 21). Elencato con la coordinata del centro come controllo per gli adattamenti delle piante della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1206935775",
+    "title": "OpenStreetMap way 1206935775 · road at Altino",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Road centre line across the Collettore principale di Altino. The control point is the mean of three crossing nodes of this way and way 245199805.",
+      "it": "Linea centrale di una strada che attraversa il Collettore principale di Altino. Il punto di controllo è la media di tre nodi di incrocio di questa way e della way 245199805."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1232060429",
+    "title": "OpenStreetMap way 1232060429 · Rio Marin",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Closed way for the Rio Marin, read from the OpenStreetMap API. One of the water outlines in the Santa Croce production area.",
+      "it": "Way chiusa del Rio Marin, letta dall’API di OpenStreetMap. Uno dei contorni d’acqua dell’area di produzione di Santa Croce."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1232484228",
+    "title": "OpenStreetMap way 1232484228 · modern shoreline",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Cited on a Dorsoduro evidence card as the modern shoreline registration.",
+      "it": "Citata in una scheda di prova di Dorsoduro come riferimento della riva attuale."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1278448411",
+    "title": "OpenStreetMap way 1278448411 · bunker",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline tagged building=bunker, a modern structure. Excluded from the Giudecca historical editions.",
+      "it": "Contorno con tag building=bunker, una struttura moderna. Escluso dalle edizioni storiche della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1287828384/history/1",
+    "title": "OpenStreetMap way 1287828384 v1 · building height and roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for a building in the city tiles. The wall height is the mapped total minus the roof, 12.5 m, graded C.",
+      "it": "Fornisce i tag di altezza e tetto di un edificio nelle tessere della città. L’altezza del muro è il totale mappato meno il tetto, 12,5 m, di grado C."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/129298088/history/9",
+    "title": "OpenStreetMap way 129298088 v9 · Fabbriche Nuove",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Named surviving range that identifies the atlas stock polygon used for local translation in the c. 1729 San Polo market work.",
+      "it": "Fabbrica superstite con nome che identifica il poligono di riferimento dell’atlante usato per la traslazione locale nel lavoro sul mercato di San Polo del 1729 circa."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/130205042/history/7",
+    "title": "OpenStreetMap way 130205042 v7 · Campo della Chiesa",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the modern Campo della Chiesa. Cited on an early-period reader card.",
+      "it": "Perimetro attuale di Campo della Chiesa. Citato in una scheda del lettore per il periodo antico."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/132937433",
+    "title": "OpenStreetMap way 132937433 · Torcello cathedral",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern cathedral anchor at Torcello. Used with the baptistery (way 1563057420) for the Torcello placement.",
+      "it": "Ancora moderna della cattedrale di Torcello. Usata con il battistero (way 1563057420) per la collocazione a Torcello."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1349065502",
+    "title": "OpenStreetMap way 1349065502 · Tronchetto hotel",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped Tronchetto hotel. It lies west of the bake bounds, so no stock component is affected.",
+      "it": "Albergo del Tronchetto mappato. Si trova a ovest dei limiti di calcolo, quindi nessun componente è toccato."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800215/history/14",
+    "title": "OpenStreetMap way 138800215 v14 · ferry platform Orto",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Orto” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Orto» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800352",
+    "title": "OpenStreetMap way 138800352 · Teatro Malibran",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Teatro Malibran” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Teatro Malibran» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800410",
+    "title": "OpenStreetMap way 138800410 · San Gregorio",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church of San Gregorio, used as the control for “gre.” on the Dorsoduro side of the Grand Canal mouth in the Paolino plan fit.",
+      "it": "Chiesa moderna di San Gregorio, usata come controllo per «gre.» sul lato di Dorsoduro della bocca del Canal Grande nell’adattamento della pianta di Paolino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800450/history/6",
+    "title": "OpenStreetMap way 138800450 v6 · Villa Hériot",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Villa Hériot (version 6). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Villa Hériot (versione 6). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800554",
+    "title": "OpenStreetMap way 138800554 · San Luca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church of San Luca, used as the control for “luc.” beside the inner canal bend in the Paolino plan fit.",
+      "it": "Chiesa moderna di San Luca, usata come controllo per «luc.» accanto alla curva interna del canale nell’adattamento della pianta di Paolino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800730",
+    "title": "OpenStreetMap way 138800730 · San Pietro di Castello",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Pietro di Castello” (Castello).",
+      "it": "Fornisce la coordinata del luogo «San Pietro di Castello» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800732",
+    "title": "OpenStreetMap way 138800732 · Sant’Elena church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Footprint of the church of Sant’Elena. Cited in the 1500 woodcut alignment work.",
+      "it": "Sagoma della chiesa di Sant’Elena. Citata nel lavoro di allineamento della veduta del 1500."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800739/history/10",
+    "title": "OpenStreetMap way 138800739 v10 · ferry platform Ospedale",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ospedale” (version 10), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ospedale» (versione 10), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800792/history/7",
+    "title": "OpenStreetMap way 138800792 v7 · ferry platform San Zaccaria - (Jolanda) \"C\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Zaccaria - (Jolanda) \"C\"” (version 7), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Zaccaria - (Jolanda) \"C\"» (versione 7), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800846/history/4",
+    "title": "OpenStreetMap way 138800846 v4 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800860/history/2",
+    "title": "OpenStreetMap way 138800860 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138800932",
+    "title": "OpenStreetMap way 138800932 · Basilica di San Marco",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Basilica di San Marco” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Basilica di San Marco» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801009",
+    "title": "OpenStreetMap way 138801009 · Arsenale building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Building outline of 182 m² (version 1, 28 November 2011). Its whole footprint lies inside the mapped military harbour Darsena Arsenale Vecchio.",
+      "it": "Contorno di edificio di 182 m² (versione 1, 28 novembre 2011). L’intera impronta ricade nel porto militare mappato Darsena Arsenale Vecchio."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801059",
+    "title": "OpenStreetMap way 138801059 · Arsenale building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Building outline of 73 m² (version 1, 28 November 2011). 98% of its footprint lies inside the mapped harbour Darsena Arsenale Vecchio.",
+      "it": "Contorno di edificio di 73 m² (versione 1, 28 novembre 2011). Il 98% della sua impronta ricade nel porto mappato Darsena Arsenale Vecchio."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801085/history/9",
+    "title": "OpenStreetMap way 138801085 v9 · Mercato del Pesce al Minuto",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the Mercato del Pesce al Minuto (version 9). Cited as a control for the Pescheria in the San Polo market work, 1886 to 1913.",
+      "it": "Contorno del Mercato del Pesce al Minuto (versione 9). Citato come controllo per la Pescheria nel lavoro sul mercato di San Polo, dal 1886 al 1913."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801142/history/2",
+    "title": "OpenStreetMap way 138801142 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801172/history/9",
+    "title": "OpenStreetMap way 138801172 v9 · ferry platform San Marco Vallaresso \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Marco Vallaresso \"B\"” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Marco Vallaresso \"B\"» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801183/history/17",
+    "title": "OpenStreetMap way 138801183 v17 · ferry platform San Zaccaria (Danieli) \"E\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Zaccaria (Danieli) \"E\"” (version 17), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Zaccaria (Danieli) \"E\"» (versione 17), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801197",
+    "title": "OpenStreetMap way 138801197 · Lamierini",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "The Lamierini shed (version 5) on ground that the 1808 register maps as water. Cited with an account of the sheds as brick workshops with metal trusses.",
+      "it": "Il capannone dei Lamierini (versione 5) su un terreno che il registro del 1808 mappa come acqua. Citato con un resoconto dei capannoni come officine in mattoni con capriate metalliche."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801355/history/14",
+    "title": "OpenStreetMap way 138801355 v14 · ferry platform San Giorgio",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Giorgio” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Giorgio» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801509",
+    "title": "OpenStreetMap way 138801509 · Santa Maria della Salute",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Santa Maria della Salute” (Dorsoduro).",
+      "it": "Fornisce la coordinata del luogo «Santa Maria della Salute» (Dorsoduro) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801674",
+    "title": "OpenStreetMap way 138801674 · Santi Apostoli",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Santi Apostoli” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Santi Apostoli» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138801988/history/3",
+    "title": "OpenStreetMap way 138801988 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802202",
+    "title": "OpenStreetMap way 138802202 · Scuola Grande di San Marco",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Scuola Grande di San Marco” (Castello).",
+      "it": "Fornisce la coordinata del luogo «Scuola Grande di San Marco» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802249/history/10",
+    "title": "OpenStreetMap way 138802249 v10 · ferry platform Fondamente Nove \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Fondamente Nove \"B\"” (version 10), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Fondamente Nove \"B\"» (versione 10), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802314/history/18",
+    "title": "OpenStreetMap way 138802314 v18 · ferry platform Rialto \"C\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Rialto \"C\"” (version 18), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Rialto \"C\"» (versione 18), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802331/history/14",
+    "title": "OpenStreetMap way 138802331 v14 · ferry platform Rialto \"D\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Rialto \"D\"” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Rialto \"D\"» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802381/history/10",
+    "title": "OpenStreetMap way 138802381 v10 · ferry platform San Marco Giardinetti",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Marco Giardinetti” (version 10), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: Today.",
+      "it": "Contorno della piattaforma dei battelli «San Marco Giardinetti» (versione 10), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802451/history/4",
+    "title": "OpenStreetMap way 138802451 v4",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline (version 4). Cited with node coordinates from the pinned map response in the Castello 1997 ordinary-building work.",
+      "it": "Contorno di edificio mappato (versione 4). Citato con le coordinate dei nodi della risposta di mappa fissata nel lavoro sugli edifici ordinari di Castello nel 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802455/history/14",
+    "title": "OpenStreetMap way 138802455 v14 · ferry platform Ca' D' Oro",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ca' D' Oro” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ca' D' Oro» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802480/history/9",
+    "title": "OpenStreetMap way 138802480 v9 · ferry platform Zitelle \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Zitelle \"B\"” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Zitelle \"B\"» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802555/history/2",
+    "title": "OpenStreetMap way 138802555 v2 · bell tower height and roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for a bell tower in the city tiles evidence. The tower’s pyramid roof is graded C.",
+      "it": "Fornisce i tag di altezza e tetto di un campanile nelle prove delle tessere della città. Il tetto a piramide del campanile ha grado C."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802582/history/14",
+    "title": "OpenStreetMap way 138802582 v14 · ferry platform Fondamente Nove \"C\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Fondamente Nove \"C\"” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Fondamente Nove \"C\"» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802634/history/13",
+    "title": "OpenStreetMap way 138802634 v13 · ferry platform San Silvestro",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Silvestro” (version 13), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Silvestro» (versione 13), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802643/history/14",
+    "title": "OpenStreetMap way 138802643 v14 · ferry platform Arsenale \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Arsenale \"B\"” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: Today.",
+      "it": "Contorno della piattaforma dei battelli «Arsenale \"B\"» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802647/history/8",
+    "title": "OpenStreetMap way 138802647 v8 · ferry platform Zitelle \"A\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Zitelle \"A\"” (version 8), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: Today.",
+      "it": "Contorno della piattaforma dei battelli «Zitelle \"A\"» (versione 8), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802674/history/2",
+    "title": "OpenStreetMap way 138802674 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802696/history/12",
+    "title": "OpenStreetMap way 138802696 v12 · ferry platform Giardini della Biennale \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Giardini della Biennale \"B\"” (version 12), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Giardini della Biennale \"B\"» (versione 12), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802723/history/2",
+    "title": "OpenStreetMap way 138802723 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802804/history/4",
+    "title": "OpenStreetMap way 138802804 v4",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline (version 4). Cited with node coordinates from the pinned map response in the Castello 1997 ordinary-building work.",
+      "it": "Contorno di edificio mappato (versione 4). Citato con le coordinate dei nodi della risposta di mappa fissata nel lavoro sugli edifici ordinari di Castello nel 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802880/history/14",
+    "title": "OpenStreetMap way 138802880 v14 · ferry platform Fondamente Nove \"D\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Fondamente Nove \"D\"” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Fondamente Nove \"D\"» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138802996/history/7",
+    "title": "OpenStreetMap way 138802996 v7 · ferry platform Rialto ticket point",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry ticket pier at Rialto ticket point (version 7), checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno del pontile della biglietteria dei battelli a Rialto ticket point (versione 7), verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803027/history/9",
+    "title": "OpenStreetMap way 138803027 v9 · ferry platform San Zaccaria (Jolanda) \"D\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Zaccaria (Jolanda) \"D\"” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Zaccaria (Jolanda) \"D\"» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803055/history/2",
+    "title": "OpenStreetMap way 138803055 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803063/history/2",
+    "title": "OpenStreetMap way 138803063 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803094/history/9",
+    "title": "OpenStreetMap way 138803094 v9 · ferry platform Giglio",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Giglio” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Giglio» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803116/history/12",
+    "title": "OpenStreetMap way 138803116 v12 · ferry platform Celestia",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Celestia” (version 12), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Celestia» (versione 12), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803124/history/9",
+    "title": "OpenStreetMap way 138803124 v9 · ferry platform Rialto \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Rialto \"B\"” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Rialto \"B\"» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803198/history/8",
+    "title": "OpenStreetMap way 138803198 v8",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped building outline cited as a pinned version in the Castello 1913 ordinary-building review.",
+      "it": "Contorno di edificio mappato, citato come versione fissata nella revisione degli edifici ordinari di Castello nel 1913."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803200",
+    "title": "OpenStreetMap way 138803200 · San Fantin",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church of San Fantin, kept as a held-out check on the Paolino plan fit.",
+      "it": "Chiesa moderna di San Fantin, tenuta come verifica indipendente dell’adattamento della pianta di Paolino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803212",
+    "title": "OpenStreetMap way 138803212 · San Biagio",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church of San Biagio, used as a fit control for “s. bia.” near the Arsenale in the Paolino plan.",
+      "it": "Chiesa moderna di San Biagio, usata come controllo dell’adattamento per «s. bia.» vicino all’Arsenale nella pianta di Paolino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803429/history/2",
+    "title": "OpenStreetMap way 138803429 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803475",
+    "title": "OpenStreetMap way 138803475 · Fondaco dei Tedeschi",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the Fondaco at Rialto. Its water façade follows the surveyed west edge of the modern footprint.",
+      "it": "Contorno del Fondaco a Rialto. La facciata sull’acqua segue il bordo ovest rilevato dell’impronta moderna."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803915",
+    "title": "OpenStreetMap way 138803915 · Palazzo Ducale",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Palazzo Ducale” (San Marco).",
+      "it": "Fornisce la coordinata del luogo «Palazzo Ducale» (San Marco) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138803935",
+    "title": "OpenStreetMap way 138803935 · east-bank block",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern block on the east bank in the Castello Pietà 1913 frontage study. The frontage is placed by fractions along its edge.",
+      "it": "Isolato moderno sulla riva est nello studio del fronte della Pietà a Castello nel 1913. Il fronte è collocato per frazioni lungo il suo bordo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804072",
+    "title": "OpenStreetMap way 138804072 · Former Cinema San Marco locator",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way cited with the hand-placed locator of the former Cinema San Marco northeast of San Moisè.",
+      "it": "Way mappata citata con il localizzatore, collocato a mano, dell’ex Cinema San Marco a nordest di San Moisè."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804156/history/4",
+    "title": "OpenStreetMap way 138804156 v4 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804160/history/2",
+    "title": "OpenStreetMap way 138804160 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804169/history/7",
+    "title": "OpenStreetMap way 138804169 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804209/history/4",
+    "title": "OpenStreetMap way 138804209 v4 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804232/history/2",
+    "title": "OpenStreetMap way 138804232 v2 · bell tower height and roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for a bell tower in the city tiles evidence. The tower’s pyramid roof is graded C.",
+      "it": "Fornisce i tag di altezza e tetto di un campanile nelle prove delle tessere della città. Il tetto a piramide del campanile ha grado C."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804234/history/7",
+    "title": "OpenStreetMap way 138804234 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804237/history/7",
+    "title": "OpenStreetMap way 138804237 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804274/history/7",
+    "title": "OpenStreetMap way 138804274 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804279/history/6",
+    "title": "OpenStreetMap way 138804279 v6 · Santa Croce, Giudecca",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of Santa Croce on the Giudecca (version 6). Listed with its centre coordinate as a control for the plan fits.",
+      "it": "Contorno mappato della chiesa di Santa Croce alla Giudecca (versione 6). Elencato con la coordinata del centro come controllo per gli adattamenti delle piante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804331/history/7",
+    "title": "OpenStreetMap way 138804331 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804526/history/6",
+    "title": "OpenStreetMap way 138804526 v6 · Campo San Zaccaria bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped bell tower in Campo San Zaccaria (version 6), tagged with height 24 and roof height 2. Cited in the medieval landmark register.",
+      "it": "Campanile mappato in Campo San Zaccaria (versione 6), con tag altezza 24 e altezza del tetto 2. Citato nel registro dei luoghi notevoli medievali."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804531",
+    "title": "OpenStreetMap way 138804531 · San Francesco della Vigna",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Francesco della Vigna” (Castello).",
+      "it": "Fornisce la coordinata del luogo «San Francesco della Vigna» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804537",
+    "title": "OpenStreetMap way 138804537 · San Giorgio Maggiore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Giorgio Maggiore” (San Marco · San Giorgio Maggiore).",
+      "it": "Fornisce la coordinata del luogo «San Giorgio Maggiore» (San Marco · San Giorgio Maggiore) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138804537/history/45",
+    "title": "OpenStreetMap way 138804537 v45 · Basilica di San Giorgio Maggiore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the basilica (version 45). A positional cross-check in the San Marco district work for 1500 and 1997.",
+      "it": "Contorno della basilica (versione 45). Un controllo di posizione nel lavoro sul distretto di San Marco per il 1500 e il 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841106/history/3",
+    "title": "OpenStreetMap way 138841106 v3 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841111/history/4",
+    "title": "OpenStreetMap way 138841111 v4 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841240/history/3",
+    "title": "OpenStreetMap way 138841240 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841293/history/10",
+    "title": "OpenStreetMap way 138841293 v10 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 10). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 10). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841295/history/2",
+    "title": "OpenStreetMap way 138841295 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841401/history/1",
+    "title": "OpenStreetMap way 138841401 v1 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 1). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 1). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841411/history/8",
+    "title": "OpenStreetMap way 138841411 v8 · Palazzo Balbi",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern outline of Palazzo Balbi (version 8), cited as the modern footprint on its evidence card.",
+      "it": "Contorno moderno di Palazzo Balbi (versione 8), citato come sagoma attuale nella sua scheda di prova."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841433/history/4",
+    "title": "OpenStreetMap way 138841433 v4 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841474",
+    "title": "OpenStreetMap way 138841474 · Ghetto Nuovo building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Footprint of a building at the Ghetto Nuovo. Cited on the Cannaregio evidence card.",
+      "it": "Sagoma di un edificio al Ghetto Nuovo. Citata nella scheda di prova di Cannaregio."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841671",
+    "title": "OpenStreetMap way 138841671 · San Giovanni church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of San Giovanni (version 10). Listed with its survey record in the San Polo height comparison.",
+      "it": "Contorno mappato della chiesa di San Giovanni (versione 10). Elencato con il suo record del rilievo nel confronto delle altezze di San Polo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841754",
+    "title": "OpenStreetMap way 138841754 · compound",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a compound. The ordinary audit compares it with a generalized snapshot and the finer ARPAV polygon.",
+      "it": "Contorno mappato di un complesso. La verifica degli edifici ordinari lo confronta con un’istantanea generalizzata e con il poligono ARPAV più fine."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841795/history/3",
+    "title": "OpenStreetMap way 138841795 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841819",
+    "title": "OpenStreetMap way 138841819 · Frari",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the Frari (version 22). Listed with its survey record in the San Polo height comparison.",
+      "it": "Contorno mappato dei Frari (versione 22). Elencato con il suo record del rilievo nel confronto delle altezze di San Polo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841862",
+    "title": "OpenStreetMap way 138841862 · San Nicolò dei Mendicoli",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church point at San Nicolò dei Mendicoli, used as a site reference for a control point on the 1500 woodcut at the western edge of Dorsoduro.",
+      "it": "Punto della chiesa moderna di San Nicolò dei Mendicoli, usato come riferimento del sito per un punto di controllo sulla veduta del 1500 al margine occidentale di Dorsoduro."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841875/history/3",
+    "title": "OpenStreetMap way 138841875 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841880/history/3",
+    "title": "OpenStreetMap way 138841880 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841882/history/4",
+    "title": "OpenStreetMap way 138841882 v4 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841918/history/8",
+    "title": "OpenStreetMap way 138841918 v8 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 8). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 8). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841925/history/4",
+    "title": "OpenStreetMap way 138841925 v4 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138841932/history/1",
+    "title": "OpenStreetMap way 138841932 v1 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 1). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 1). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842007",
+    "title": "OpenStreetMap way 138842007 · San Giovanni Decollato",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Giovanni Decollato” (Santa Croce).",
+      "it": "Fornisce la coordinata del luogo «San Giovanni Decollato» (Santa Croce) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842007/history/5",
+    "title": "OpenStreetMap way 138842007 v5 · San Zan Degolà",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern footprint of San Zan Degolà (version 5), used for a comparison of outline in the Santa Croce periods work.",
+      "it": "Sagoma moderna di San Zan Degolà (versione 5), usata per un confronto del contorno nel lavoro sui periodi di Santa Croce."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842011",
+    "title": "OpenStreetMap way 138842011 · San Polo church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of San Polo (version 10). Listed with its survey record in the San Polo height comparison.",
+      "it": "Contorno mappato della chiesa di San Polo (versione 10). Elencato con il suo record del rilievo nel confronto delle altezze di San Polo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842047",
+    "title": "OpenStreetMap way 138842047 · Palazzo Giustinian",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline used in the San Marco 1997 ordinary-building work for an identity comparison.",
+      "it": "Contorno mappato usato nel lavoro sugli edifici ordinari di San Marco nel 1997 per un confronto di identità."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842143/history/5",
+    "title": "OpenStreetMap way 138842143 v5 · ferry platform Sacca Fisola \"A\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Sacca Fisola \"A\"” (version 5), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Sacca Fisola \"A\"» (versione 5), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842206/history/13",
+    "title": "OpenStreetMap way 138842206 v13 · ferry platform Ferrovia \"A\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ferrovia \"A\"” (version 13), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ferrovia \"A\"» (versione 13), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842224/history/10",
+    "title": "OpenStreetMap way 138842224 v10 · ferry platform San Tomà \"A\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Tomà \"A\"” (version 10), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Tomà \"A\"» (versione 10), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842239/history/4",
+    "title": "OpenStreetMap way 138842239 v4 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842279/history/13",
+    "title": "OpenStreetMap way 138842279 v13 · ferry platform Piazzale Roma Parisi \"D\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Piazzale Roma Parisi \"D\"” (version 13), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Piazzale Roma Parisi \"D\"» (versione 13), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842339/history/14",
+    "title": "OpenStreetMap way 138842339 v14 · ferry platform San Alvise",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Alvise” (version 14), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Alvise» (versione 14), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842379/history/12",
+    "title": "OpenStreetMap way 138842379 v12 · ferry platform Ferrovia \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ferrovia \"B\"” (version 12), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ferrovia \"B\"» (versione 12), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842417/history/2",
+    "title": "OpenStreetMap way 138842417 v2 · Cubo court, Santa Marta",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Inner way (version 2) of the present court of the Cubo at Santa Marta. Changeset 152080675 enlarged it.",
+      "it": "Way interna (versione 2) della corte attuale del Cubo a Santa Marta. Il changeset 152080675 l’ha ampliata."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842420",
+    "title": "OpenStreetMap way 138842420 · eastern platform",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Eastern of two ACTV boarding platforms west of the Accademia crossing. The bake excludes it from historical masonry and keeps a schematic volume in Today.",
+      "it": "La più orientale di due piattaforme ACTV a ovest del ponte dell’Accademia. Il calcolo la esclude dalle murature storiche e mantiene un volume schematico in Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842426/history/2",
+    "title": "OpenStreetMap way 138842426 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842446/history/2",
+    "title": "OpenStreetMap way 138842446 v2 · Ramo Secondo Gallion",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern mapped outline of the building at Ramo Secondo Gallion (version 2) in the Santa Croce 1997 review.",
+      "it": "Contorno moderno mappato dell’edificio di Ramo Secondo Gallion (versione 2) nella revisione di Santa Croce del 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842533/history/9",
+    "title": "OpenStreetMap way 138842533 v9 · ferry platform San Basilio",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Basilio” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Basilio» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842534",
+    "title": "OpenStreetMap way 138842534 · western platform",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Western of two ACTV boarding platforms west of the Accademia crossing. The bake excludes it from historical masonry and keeps a schematic volume in Today.",
+      "it": "La più occidentale di due piattaforme ACTV a ovest del ponte dell’Accademia. Il calcolo la esclude dalle murature storiche e mantiene un volume schematico in Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842565/history/3",
+    "title": "OpenStreetMap way 138842565 v3 · Dorsoduro wall",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Dorsoduro wall (version 3). The research finds no dated elevation for it.",
+      "it": "Contorno mappato di un muro di Dorsoduro (versione 3). La ricerca non trova una quota datata per questo muro."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842627",
+    "title": "OpenStreetMap way 138842627 · ferry platform Zattere \"A\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Zattere \"A\"” (version undefined), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Zattere \"A\"» (versione undefined), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842657/history/13",
+    "title": "OpenStreetMap way 138842657 v13 · ferry platform Piazzale Roma Santa Chiara \"F\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Piazzale Roma Santa Chiara \"F\"” (version 13), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Piazzale Roma Santa Chiara \"F\"» (versione 13), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842732/history/12",
+    "title": "OpenStreetMap way 138842732 v12 · ferry platform Piazzale Roma Parisi \"E\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Piazzale Roma Parisi \"E\"” (version 12), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Piazzale Roma Parisi \"E\"» (versione 12), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842832/history",
+    "title": "OpenStreetMap way 138842832 · Piazzale Roma government building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the government building at Piazzale Roma. The 1996 and 1998 frames show lit paving there, so the building is omitted from 1997.",
+      "it": "Contorno mappato dell’edificio governativo a Piazzale Roma. I fotogrammi del 1996 e del 1998 mostrano lì pavimentazione illuminata, quindi l’edificio è escluso dal 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842847/history/11",
+    "title": "OpenStreetMap way 138842847 v11 · ferry platform San Samuele",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Samuele” (version 11), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Samuele» (versione 11), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842871",
+    "title": "OpenStreetMap way 138842871 · Palazzo Falier",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline used in the San Marco 1997 ordinary-building work for an identity comparison.",
+      "it": "Contorno mappato usato nel lavoro sugli edifici ordinari di San Marco nel 1997 per un confronto di identità."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842903/history/1",
+    "title": "OpenStreetMap way 138842903 v1 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 1). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 1). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842911",
+    "title": "OpenStreetMap way 138842911 · compound",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline. The ordinary audit finds that it covers 90.53% of the finer ARPAV polygon, with an IoU of 0.6118.",
+      "it": "Contorno mappato. La verifica degli edifici ordinari rileva che copre il 90,53% del poligono ARPAV più fine, con un IoU di 0,6118."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842933",
+    "title": "OpenStreetMap way 138842933 · Sant’Alvise",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Sant’Alvise” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Sant’Alvise» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138842956",
+    "title": "OpenStreetMap way 138842956 · Santa Maria della Carità",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern church of Santa Maria della Carità, kept as a held-out check on the Paolino plan fit.",
+      "it": "Chiesa moderna di Santa Maria della Carità, tenuta come verifica indipendente dell’adattamento della pianta di Paolino."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843073",
+    "title": "OpenStreetMap way 138843073 · boat storage",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline tagged amenity=boat_storage, a modern boat shed rather than a house. Excluded from the Giudecca historical editions.",
+      "it": "Contorno con tag amenity=boat_storage, un deposito di barche moderno e non una casa. Escluso dalle edizioni storiche della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843118",
+    "title": "OpenStreetMap way 138843118 · San Sebastiano",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Sebastiano” (Dorsoduro).",
+      "it": "Fornisce la coordinata del luogo «San Sebastiano» (Dorsoduro) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843137",
+    "title": "OpenStreetMap way 138843137 · San Giobbe",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Giobbe” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «San Giobbe» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843143",
+    "title": "OpenStreetMap way 138843143 · Scuola, San Polo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the scuola (version 33). Listed with its survey record in the San Polo height comparison.",
+      "it": "Contorno mappato della scuola (versione 33). Elencato con il suo record del rilievo nel confronto delle altezze di San Polo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843150/history/3",
+    "title": "OpenStreetMap way 138843150 v3 · Sacca Fisola housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Sacca Fisola housing (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Sacca Fisola housing (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843252/history/4",
+    "title": "OpenStreetMap way 138843252 v4 · Dorsoduro wall",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Dorsoduro wall (version 4). The matching September 1997 wall still grades D for period appearance.",
+      "it": "Contorno mappato di un muro di Dorsoduro (versione 4). Il muro corrispondente del settembre 1997 ha ancora grado D per l’aspetto d’epoca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843293",
+    "title": "OpenStreetMap way 138843293 · Ca’ Rezzonico",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Ca’ Rezzonico” (Dorsoduro).",
+      "it": "Fornisce la coordinata del luogo «Ca’ Rezzonico» (Dorsoduro) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843293/history/13",
+    "title": "OpenStreetMap way 138843293 v13 · ferry platform Ca' Rezzonico",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ca' Rezzonico” (version 13), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ca' Rezzonico» (versione 13), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843345/history/2",
+    "title": "OpenStreetMap way 138843345 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843357/history/10",
+    "title": "OpenStreetMap way 138843357 v10 · ferry platform San Tomà \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “San Tomà \"B\"” (version 10), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «San Tomà \"B\"» (versione 10), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843459",
+    "title": "OpenStreetMap way 138843459 · Santa Maria di Nazareth",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Santa Maria di Nazareth” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Santa Maria di Nazareth» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843481/history/10",
+    "title": "OpenStreetMap way 138843481 v10 · Santa Croce arcs",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Three arcs of the way (version 10 of 16 May 2026) used by the Santa Croce Giacomo candidate. Closed by straight chords they give 10.93, 13.61 and 13.30 m².",
+      "it": "Tre archi della way (versione 10 del 16 maggio 2026) usati dal candidato di Santa Croce Giacomo. Chiusi da corde rette danno 10,93, 13,61 e 13,30 m²."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843483/history/3",
+    "title": "OpenStreetMap way 138843483 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843571/history/8",
+    "title": "OpenStreetMap way 138843571 v8 · ferry platform Ferrovia \"D\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Ferrovia \"D\"” (version 8), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Ferrovia \"D\"» (versione 8), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843633",
+    "title": "OpenStreetMap way 138843633 · San Geremia",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern rebuilt church of San Geremia, used as an approximate site reference for a control point on the 1500 woodcut.",
+      "it": "Chiesa moderna ricostruita di San Geremia, usata come riferimento approssimato del sito per un punto di controllo sulla veduta del 1500."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843642",
+    "title": "OpenStreetMap way 138843642 · San Rocco church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of San Rocco (version 15). Listed with its survey record in the San Polo height comparison.",
+      "it": "Contorno mappato della chiesa di San Rocco (versione 15). Elencato con il suo record del rilievo nel confronto delle altezze di San Polo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843741",
+    "title": "OpenStreetMap way 138843741 · Ca’ Foscari",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way cited with the hand-placed locator for Ca’ Foscari, around the courtyard at the west side of the palace.",
+      "it": "Way mappata citata con il localizzatore, collocato a mano, di Ca’ Foscari, attorno alla corte sul lato ovest del palazzo."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843743/history/4",
+    "title": "OpenStreetMap way 138843743 v4 · Rio Marin housing",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern mapped outline of the housing at the Rio Marin (version 4), cited in the Santa Croce 1997 review.",
+      "it": "Contorno moderno mappato delle case al Rio Marin (versione 4), citato nella revisione di Santa Croce del 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843762",
+    "title": "OpenStreetMap way 138843762 · San Stae",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “San Stae” (Santa Croce).",
+      "it": "Fornisce la coordinata del luogo «San Stae» (Santa Croce) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843762/history/12",
+    "title": "OpenStreetMap way 138843762 v12 · San Stae church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern footprint of the church of San Stae (version 12), simplified at 1 m for the Santa Croce periods work.",
+      "it": "Sagoma moderna della chiesa di San Stae (versione 12), semplificata a 1 m per il lavoro sui periodi di Santa Croce."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138843914",
+    "title": "OpenStreetMap way 138843914 · Santa Maria dei Carmini",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Santa Maria dei Carmini” (Dorsoduro).",
+      "it": "Fornisce la coordinata del luogo «Santa Maria dei Carmini» (Dorsoduro) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138988145/history/1",
+    "title": "OpenStreetMap way 138988145 v1",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way in the Giudecca 1997 set (version 1), listed among the OpenStreetMap sources of that edition.",
+      "it": "Way mappata nell’insieme della Giudecca del 1997 (versione 1), elencata tra le fonti OpenStreetMap di quell’edizione."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138989522/history/10",
+    "title": "OpenStreetMap way 138989522 v10",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way in the Giudecca 1997 set (version 10), listed among the OpenStreetMap sources of that edition.",
+      "it": "Way mappata nell’insieme della Giudecca del 1997 (versione 10), elencata tra le fonti OpenStreetMap di quell’edizione."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/138995571/history/12",
+    "title": "OpenStreetMap way 138995571 v12 · ferry platform S.Elena-Stadio Penzo \"B\"",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “S.Elena-Stadio Penzo \"B\"” (version 12), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «S.Elena-Stadio Penzo \"B\"» (versione 12), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/140950703",
+    "title": "OpenStreetMap way 140950703 · San Nicolò, present church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the present church of San Nicolò. Used with the wall outline to place the basilica in the San Nicolò study.",
+      "it": "Contorno della chiesa attuale di San Nicolò. Usato con il contorno del muro per collocare la basilica nello studio su San Nicolò."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/140950720",
+    "title": "OpenStreetMap way 140950720 · San Nicolò, wall outline",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern wall outline at San Nicolò. The position and bearing are treated as a map fit at metre scale.",
+      "it": "Contorno del muro moderno a San Nicolò. Posizione e orientamento sono trattati come un adattamento cartografico alla scala del metro."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141982581/history/7",
+    "title": "OpenStreetMap way 141982581 v7 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141986583/history/2",
+    "title": "OpenStreetMap way 141986583 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141987828/history/3",
+    "title": "OpenStreetMap way 141987828 v3 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 3). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 3). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141988146/history/2",
+    "title": "OpenStreetMap way 141988146 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141988229/history/2",
+    "title": "OpenStreetMap way 141988229 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141988654/history/2",
+    "title": "OpenStreetMap way 141988654 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141988730/history/2",
+    "title": "OpenStreetMap way 141988730 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/141989567/history/2",
+    "title": "OpenStreetMap way 141989567 v2 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 2). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 2). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/142022579/history/9",
+    "title": "OpenStreetMap way 142022579 v9 · ferry platform Murano Colonna",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Murano Colonna” (version 9), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: 1997.",
+      "it": "Contorno della piattaforma dei battelli «Murano Colonna» (versione 9), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/142023249",
+    "title": "OpenStreetMap way 142023249 · Murano, present church",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the present church at Murano. Used as the locator on the Murano Donato card.",
+      "it": "Contorno della chiesa attuale a Murano. Usato come localizzatore nella scheda del Donato di Murano."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/142378731",
+    "title": "OpenStreetMap way 142378731 · Madonna dell’Orto",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Madonna dell’Orto” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Madonna dell’Orto» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1490237956/history/1",
+    "title": "OpenStreetMap way 1490237956 v1 · Campo dei Lavraneri",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Campo dei Lavraneri (version 1). Used as the limits of a flat public space in the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Campo dei Lavraneri (versione 1). Usato come limite di uno spazio pubblico piano nell’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1494200819/history/3",
+    "title": "OpenStreetMap way 1494200819 v3 · Campo del Santissimo Redentore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Campo del Santissimo Redentore (version 3). Used as the limits of a flat public space in the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Campo del Santissimo Redentore (versione 3). Usato come limite di uno spazio pubblico piano nell’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1518645680",
+    "title": "OpenStreetMap way 1518645680 · road at Altino",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Road centre line at Altino. Used with way 777762920 for a check point at the intersection of the two roads.",
+      "it": "Linea centrale di una strada ad Altino. Usata con la way 777762920 per un punto di verifica all’incrocio delle due strade."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1518645681",
+    "title": "OpenStreetMap way 1518645681 · Torcello",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way cited in the Torcello notes beside the Minato 2018 reference.",
+      "it": "Way mappata citata nelle note su Torcello accanto al riferimento a Minato 2018."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1527450632",
+    "title": "OpenStreetMap way 1527450632 · Canale Rigà",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped line of the Canale Rigà, cited in the northern lagoon notes.",
+      "it": "Linea mappata del Canale Rigà, citata nelle note sulla laguna settentrionale."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/153483298",
+    "title": "OpenStreetMap way 153483298 · Santi Giovanni e Paolo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Santi Giovanni e Paolo” (Castello).",
+      "it": "Fornisce la coordinata del luogo «Santi Giovanni e Paolo» (Castello) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/154856677",
+    "title": "OpenStreetMap way 154856677 · Il Redentore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Il Redentore” (Giudecca).",
+      "it": "Fornisce la coordinata del luogo «Il Redentore» (Giudecca) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/154856677/history/12",
+    "title": "OpenStreetMap way 154856677 v12 · Redentore",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of the church of the Redentore (version 12). Listed with its centre coordinate as a control for the Giudecca plan fits.",
+      "it": "Contorno mappato della chiesa del Redentore (versione 12). Elencato con la coordinata del centro come controllo per gli adattamenti delle piante della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1549403561/history/2",
+    "title": "OpenStreetMap way 1549403561 v2 · submarine Enrico Dandolo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped museum ship at the Arsenale (version 2). The submarine S 513 stood there only from 2001 or 2002, so it is omitted from 1997.",
+      "it": "Nave museo mappata all’Arsenale (versione 2). Il sommergibile S 513 vi sta solo dal 2001 o 2002, quindi è escluso dal 1997."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1561045445/history/1",
+    "title": "OpenStreetMap way 1561045445 v1 · ferry platform Riva ferry approach west of Danieli",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Riva ferry approach west of Danieli” (version 1), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: Today.",
+      "it": "Contorno della piattaforma dei battelli «Riva ferry approach west of Danieli» (versione 1), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1561045446/history/1",
+    "title": "OpenStreetMap way 1561045446 v1 · ferry platform Riva outer ferry landing west of Danieli",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the ferry platform “Riva outer ferry landing west of Danieli” (version 1), matched to a footprint in the building data and checked against the 1996 aerial; first eligible edition: Today.",
+      "it": "Contorno della piattaforma dei battelli «Riva outer ferry landing west of Danieli» (versione 1), associato a un’impronta nei dati degli edifici e verificato sull’aerea del 1996; prima edizione ammessa: Oggi."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/1563057420",
+    "title": "OpenStreetMap way 1563057420 · Torcello baptistery",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Modern baptistery anchor at Torcello. Used with the cathedral (way 132937433) for the Torcello placement.",
+      "it": "Ancora moderna del battistero di Torcello. Usata con la cattedrale (way 132937433) per la collocazione a Torcello."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/157571079",
+    "title": "OpenStreetMap way 157571079 · Frari bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped bell tower of the Frari (version 3). Listed in the San Polo height comparison with a basilica height of 70.",
+      "it": "Campanile mappato dei Frari (versione 3). Elencato nel confronto delle altezze di San Polo con un’altezza della basilica di 70."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/157571079/history/3",
+    "title": "OpenStreetMap way 157571079 v3 · Frari bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped bell tower of the Frari (version 3). Cited as the source of the shaft and crown heights in the Frari 1913 evidence.",
+      "it": "Campanile mappato dei Frari (versione 3). Citato come fonte delle altezze del fusto e del coronamento nelle prove dei Frari del 1913."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162035005",
+    "title": "OpenStreetMap way 162035005 · San Zaccaria locator",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped way cited with the hand-placed locator for San Zaccaria, on the west side of the modern church.",
+      "it": "Way mappata citata con il localizzatore, collocato a mano, di San Zaccaria, sul lato ovest della chiesa moderna."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162227289",
+    "title": "OpenStreetMap way 162227289 · Ca’ d’Oro",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the coordinate for the atlas place “Ca’ d’Oro” (Cannaregio).",
+      "it": "Fornisce la coordinata del luogo «Ca’ d’Oro» (Cannaregio) dell’atlante."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162227289/history/37",
+    "title": "OpenStreetMap way 162227289 v37 · Ca’ d’Oro",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of the Ca’ d’Oro (version 37). Cited in the city evidence for the 1500 view of the palace.",
+      "it": "Contorno della Ca’ d’Oro (versione 37). Citato nelle prove della città per la veduta del palazzo nel 1500."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162227292/history/3",
+    "title": "OpenStreetMap way 162227292 v3 · bell tower height and roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for a bell tower in the city tiles evidence. Where the spire is not drawn the roof is graded D.",
+      "it": "Fornisce i tag di altezza e tetto di un campanile nelle prove delle tessere della città. Dove la cuspide non è disegnata il tetto ha grado D."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162951036/history/5",
+    "title": "OpenStreetMap way 162951036 v5 · San Giovanni Grisostomo bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for the bell tower in the city tiles evidence. The pyramid roof is graded C.",
+      "it": "Fornisce i tag di altezza e tetto del campanile nelle prove delle tessere della città. Il tetto a piramide ha grado C."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/162951037/history/4",
+    "title": "OpenStreetMap way 162951037 v4 · bell tower height and roof",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for a bell tower in the city tiles evidence. The pyramid roof is graded C.",
+      "it": "Fornisce i tag di altezza e tetto di un campanile nelle prove delle tessere della città. Il tetto a piramide ha grado C."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/166138926/history/4",
+    "title": "OpenStreetMap way 166138926 v4 · San Salvador bell tower",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Supplies the height and roof tags for the bell tower in the city tiles evidence. Where the spire is not drawn the roof is graded D.",
+      "it": "Fornisce i tag di altezza e tetto del campanile nelle prove delle tessere della città. Dove la cuspide non è disegnata il tetto ha grado D."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/166644561/history/9",
+    "title": "OpenStreetMap way 166644561 v9 · ferry platform Certosa",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Outline of a roofed transport pier at Certosa with a named ferry point (version 9). Its attribution as a platform is unresolved; handled by the existing masks.",
+      "it": "Contorno di un pontile coperto per i trasporti a Certosa, con una fermata dei battelli con nome (versione 9). La sua attribuzione come piattaforma resta irrisolta; gestita dalle maschere esistenti."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/166648900/history/7",
+    "title": "OpenStreetMap way 166648900 v7 · Casa dei Tre Oci",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Casa dei Tre Oci (version 7). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Casa dei Tre Oci (versione 7). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/166648902/history/4",
+    "title": "OpenStreetMap way 166648902 v4 · Giudecca building",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of a Giudecca building (version 4). Retained as a flat-roofed persistence estimate for the Giudecca 1997 edition.",
+      "it": "Contorno mappato di un edificio della Giudecca (versione 4). Mantenuto come stima di persistenza a tetto piano per l’edizione 1997 della Giudecca."
+    }
+  },
+  {
+    "url": "https://www.openstreetmap.org/way/166866626/history/7",
+    "title": "OpenStreetMap way 166866626 v7 · Campo San Gerardo",
+    "holder": "OpenStreetMap",
+    "type": "map-feature",
+    "rights": "cleared",
+    "note": {
+      "en": "Mapped outline of Campo San Gerardo (version 7). Used as the limits of a flat public space in the Giudecca 1997 edition.",
+      "it": "Contorno mappato di Campo San Gerardo (versione 7). Usato come limite di uno spazio pubblico piano nell’edizione 1997 della Giudecca."
+    }
+  }
+]

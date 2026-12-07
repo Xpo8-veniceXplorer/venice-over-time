@@ -1,0 +1,335 @@
+"""Authoring inputs. Coordinates are schematic WGS84 polygon vertices."""
+
+import json
+from pathlib import Path
+
+BOUNDS = (12.24, 45.33, 12.52, 45.56)
+# scripts/early-sea-levels.mjs derives the six early editions from the
+# index-point ledger. The 1500 reference keeps its back-calculated range.
+DERIVED_LEVELS = json.loads(Path(__file__).with_name("sea-levels.json").read_text(encoding="utf-8"))["editions"]
+LEVELS = {
+    **{era: (level["low"], level["working"], level["high"]) for era, level in DERIVED_LEVELS.items()},
+    "1500": (-0.8, -0.65, -0.45),
+}
+
+# The natural channels and salt marshes of the 2002 bathymetry (bathymetry.py), used before 900.
+BATHYMETRY = json.loads(Path(__file__).with_name("bathymetry-2002.json").read_text(encoding="utf-8"))
+
+# The Rivoalto islands and channels before 900, derived from the c. 1200 waterways (archipelago.py).
+ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").read_text(encoding="utf-8"))
+
+MEDIEVAL_PACKET = json.loads(
+    (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
+)
+MEDIEVAL_SURFACES = {
+    feature["properties"]["id"]: feature["geometry"]["coordinates"]
+    for feature in MEDIEVAL_PACKET["features"]
+    if feature["properties"]["kind"] in {"land", "marsh", "water"}
+}
+
+TORCELLO_EXCAVATION_VICINITY = [
+    (12.4189,45.49842),(12.41922,45.49834),(12.41961,45.49842),
+    (12.41969,45.49862),(12.4193,45.49876),(12.41891,45.49865),
+]
+
+# Lower-priority zones are clipped where later entries overlap.
+# Elevations are proxies above each edition's working water level.
+# A tuple gives one elevation per edition, in chronological order.
+# None omits the local landform in that edition.
+LAND_FORMS = [
+    # Before 900 the open basin between the channels is shallow tidal flat. The lagoon has deepened
+    # since the 1920s (Sarretta et al. 2010), so the 2002 depths there are not used.
+    ("lagoon", "Lagoon basin", "Bacino lagunare", "basins", (-.25,-.25,-.25,-.25,-1.6,-1.6,-1.6), [
+        (12.24,45.33),(12.52,45.33),(12.52,45.56),(12.24,45.56),
+    ]),
+    ("adriatic", "Adriatic water", "Mare Adriatico", "basins works", -3, [
+        (12.318,45.33),(12.339,45.354),(12.355,45.38),(12.371,45.4),(12.390,45.419),
+        (12.416,45.437),(12.439,45.449),(12.461,45.465),(12.478,45.472),(12.498,45.476),
+        (12.52,45.486),(12.52,45.33),
+    ]),
+    ("western-flats", "Western tidal flats", "Piane di marea occidentali", "basins rivers", (-.22,-.35,-.43,-.39,-.24,-.26), [
+        (12.24,45.36),(12.266,45.372),(12.296,45.404),(12.32,45.42),(12.34,45.416),
+        (12.36,45.445),(12.375,45.47),(12.411,45.481),(12.454,45.472),(12.475,45.47),
+        (12.506,45.475),(12.52,45.51),(12.52,45.56),(12.24,45.56),
+    ]),
+    ("landward-marsh", "Landward wetland margin", "Margine umido di gronda", "north2017 north1983 rivers",
+     (.42,.04,-.16,-.04,.13,.20), [
+        (12.24,45.40),(12.265,45.416),(12.281,45.435),(12.301,45.456),(12.329,45.471),
+        (12.354,45.475),(12.375,45.492),(12.399,45.502),(12.424,45.505),(12.457,45.514),
+        (12.487,45.51),(12.52,45.516),(12.52,45.56),(12.24,45.56),
+    ]),
+    ("mainland", "Mainland rise", "Rialzo di terraferma", "rivers altinum", 1.8, [
+        (12.24,45.437),(12.255,45.449),(12.272,45.466),(12.296,45.47),(12.329,45.485),
+        (12.353,45.487),(12.38,45.507),(12.407,45.516),(12.403,45.528),(12.422,45.537),
+        (12.461,45.535),(12.483,45.542),(12.52,45.544),(12.52,45.56),(12.24,45.56),
+    ]),
+    ("altinum", "Altinum rise", "Rialzo di Altino", "altinum north2017", 2.45, [
+        (12.3862,45.5469),(12.3918,45.5457),(12.3978,45.5453),(12.4013,45.5457),
+        (12.4024,45.5484),(12.3994,45.5511),(12.3926,45.5523),(12.3865,45.5509),
+    ]),
+    # The Sile turned the medieval delta into fresh marsh (research/notes/early/early-lagoon.md, Rivers), so c. 1200
+    # and c. 1346 sit in the marsh band at working water. 1500 keeps its earlier dry value.
+    ("torcello-delta", "Torcello and Sile delta", "Delta del Sile e di Torcello", "north2017 north1983 rivers", (-.19,-.13,.02,.19,.15,.20,.38), [
+        (12.381,45.52),(12.397,45.512),(12.409,45.499),(12.431,45.491),(12.445,45.493),
+        (12.445,45.507),(12.438,45.516),(12.416,45.528),(12.403,45.527),
+    ]),
+    ("ammiana", "Ammiana low islands", "Isole basse di Ammiana", "ammiana north2017", (-.25,-.14,.09,.24,.64,.42), [
+        (12.426,45.513),(12.434,45.506),(12.443,45.507),(12.452,45.512),(12.447,45.518),(12.436,45.519),
+    ]),
+    ("costanziaco", "Sant’Ariano at Costanziaco", "Sant’Ariano a Costanziaco", "costanziaco north1983",
+     (.33,.18,.34,.49,.75,.51), [
+        (12.4359,45.5024),(12.4372,45.5022),(12.4393,45.5025),(12.4394,45.5034),
+        (12.4384,45.5038),(12.4362,45.5036),
+    ]),
+    ("costanziaco-la-cura", "La Cura at Costanziaco", "La Cura a Costanziaco", "costanziaco north1983",
+     (.28,.11,.27,.43,.66,.44), [
+        (12.4396,45.5044),(12.4409,45.5043),(12.4428,45.5062),(12.4432,45.5082),
+        (12.4416,45.5084),(12.4400,45.5067),
+    ]),
+    ("northern-margin", "Lio Piccolo and Lio Maggiore margin", "Margine di Lio Piccolo e Lio Maggiore", "north2025 north2017 north1983", (.37,.04,-.09,.03,.22,.36), [
+        (12.457,45.498),(12.463,45.489),(12.485,45.494),(12.499,45.506),(12.52,45.511),
+        (12.52,45.535),(12.505,45.533),(12.491,45.522),(12.473,45.522),
+    ]),
+    ("sant-erasmo", "Sant’Erasmo barrier", "Cordone di Sant’Erasmo", "basins north2025 works", (.67,.62,.61,.72,.94,.90), [
+        (12.395,45.448),(12.410,45.453),(12.422,45.462),(12.441,45.475),(12.460,45.484),
+        (12.466,45.477),(12.446,45.466),(12.424,45.454),(12.409,45.445),
+    ]),
+    ("east-barrier", "Eastern barrier", "Cordone litoraneo orientale", "basins north2017", 1.25, [
+        (12.469,45.473),(12.480,45.481),(12.501,45.490),(12.52,45.497),(12.52,45.482),
+        (12.498,45.474),(12.479,45.468),
+    ]),
+    ("treporti-flats", "Treporti shoals", "Bassifondi di Treporti", "north2025 north2017", -.30, [
+        (12.462,45.485),(12.478,45.478),(12.495,45.482),(12.503,45.490),(12.490,45.500),(12.475,45.502),
+    ]),
+    # The barrier's lagoon front at the San Nicolò monastery, founded in 1053–1063. It carries the
+    # schematic inner shore out to the precinct and basilica ground with a nominal 15 m margin
+    # (about 14 m after rounding), between two points on the barrier edge 300 m south-west and
+    # 450 m north-east of its bend. The barrier below wins where they overlap, and the cell takes
+    # the barrier's height.
+    ("san-nicolo-shore", "Lido shore at San Nicolò", "Riva del Lido a San Nicolò",
+     "basins san-nicolo-lazzaretto san-nicolo-merlo villehardouin", (None,None,None,None,1.45,1.45,None), [
+        (12.37779,45.42379),(12.37967,45.42813),(12.37977,45.42821),(12.38131,45.42867),
+        (12.38414,45.42882),(12.3815,45.4255),
+    ]),
+    ("lido-barrier", "Lido barrier", "Cordone litoraneo del Lido", "basins works", 1.45, [
+        (12.30,45.33),(12.327,45.358),(12.345,45.386),(12.360,45.406),(12.380,45.426),
+        (12.405,45.443),(12.418,45.436),(12.391,45.419),(12.372,45.4),(12.356,45.38),
+        (12.341,45.354),(12.319,45.33),
+    ]),
+    ("malamocco-inlet", "Conjectural Malamocco opening", "Bocca ipotetica di Malamocco", "basins works", -1.25, [
+        (12.318,45.367),(12.332,45.372),(12.352,45.365),(12.355,45.359),(12.335,45.364),(12.322,45.361),
+    ]),
+    ("san-nicolo-inlet", "San Nicolò tidal opening", "Bocca di marea di San Nicolò", "basins works", -1.3, [
+        (12.374,45.441),(12.379,45.450),(12.399,45.444),(12.426,45.442),(12.43,45.434),
+        (12.405,45.435),(12.389,45.438),
+    ]),
+    ("sant-erasmo-inlet", "Sant’Erasmo tidal opening", "Bocca di marea di Sant’Erasmo", "basins works", -1.2, [
+        (12.421,45.482),(12.437,45.484),(12.462,45.478),(12.482,45.468),(12.475,45.461),
+        (12.453,45.471),(12.435,45.477),(12.423,45.476),
+    ]),
+    ("murano-flats", "Murano low islands", "Isole basse di Murano", "central2017 basins", (-.29,-.14,.16,.33,.67,.81), [
+        (12.342,45.452),(12.349,45.447),(12.358,45.449),(12.363,45.456),(12.359,45.462),
+        (12.348,45.464),(12.343,45.46),
+    ]),
+    # Keep the shoals between the c. 840 islands below the low water plane. In c. 1200 and c. 1346
+    # the flats stay below working water too: the dated built ground below carries the town.
+    # 1500 keeps its earlier dry value.
+    ("rivoalto-flats", "Rivoalto tidal flats", "Piane di marea di Rivoalto", "central1999 central2017 cassiodorus", (-.21,-.12,.04,-.26,-.20,-.15,.45), [
+        (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
+        (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
+    ]),
+    # Before 900 the islands of the archipelago outside the drawn northern and southern islands are
+    # marsh. build.py cuts the drawn islands to the archipelago too.
+    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 medieval-edges canals1200",
+     (.12,.12,.12,.12,None,None,None), ARCHIPELAGO["islands"]),
+    ("rivoalto-north", "Northern Rivoalto islands", "Isole settentrionali di Rivoalto", "central2017 central1999", (.14,.27,.58,.81,1.05,1.2), [
+        (12.314,45.441),(12.325,45.440),(12.3305,45.4384),(12.336,45.439),(12.342,45.441),
+        (12.342,45.446),(12.329,45.448),(12.320,45.446),
+    ]),
+    ("rivoalto-south", "Southern Rivoalto islands", "Isole meridionali di Rivoalto", "central2017 central1999", (.13,.18,.51,.76,1.02,1.15), [
+        (12.329,45.435),(12.331,45.431),(12.341,45.431),(12.349,45.434),(12.345,45.438),
+        (12.337,45.436),(12.334,45.437),
+    ]),
+    ("rivoalto-creeks", "Tidal channels between the Rivoalto islands", "Canali di marea tra le isole di Rivoalto",
+     "central2017 canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
+    ("dorsoduro-flats", "Dorsoduro shore", "Riva di Dorsoduro", "central2017 central1999", (-.34,-.28,-.22,-.16,.39,.64), [
+        (12.308,45.434),(12.315,45.425),(12.328,45.425),(12.34,45.428),(12.34,45.431),
+        (12.322,45.434),
+    ]),
+    ("olivolo", "Olivolo low island", "Isola bassa di Olivolo", "central2017 central1999", (.19,.28,.75,.87,1.13,1.25), [
+        (12.350,45.438),(12.353,45.433),(12.359,45.434),(12.364,45.437),(12.361,45.441),(12.355,45.442),
+    ]),
+    ("torcello-shore", "Torcello low island", "Isola bassa di Torcello", "north1983 torcello-excavations",
+     (.03,.12,.27,.44,.52,.59), [
+        (12.4161,45.4958),(12.4177,45.4954),(12.4195,45.4966),(12.4202,45.4983),
+        (12.4198,45.4991),(12.4187,45.499),(12.4172,45.4977),
+    ]),
+    ("torcello-occupation", "Torcello occupation vicinity", "Area della frequentazione a Torcello",
+     "torcello-occupation torcello-excavations north1983", (.33,None,None,None,None,None),
+     TORCELLO_EXCAVATION_VICINITY),
+    ("torcello-port", "Torcello settlement and port shore", "Abitato e riva portuale di Torcello",
+     "torcello-excavations north1983", (None,.53,.83,.88,None,None), TORCELLO_EXCAVATION_VICINITY),
+    ("torcello-cathedral-ground", "Torcello cathedral ground", "Suolo della cattedrale di Torcello",
+     "north1983 torcello-excavations", (None,None,.74,.89,.98,1.05), [
+        (12.41850,45.49812),(12.4189,45.49792),(12.4196,45.49798),(12.41983,45.49813),
+        (12.41972,45.49841),(12.41952,45.49849),(12.41885,45.49855),(12.41855,45.49837),
+    ]),
+    ("san-francesco-marsh", "San Francesco del Deserto marsh island", "Isola di barena di San Francesco del Deserto",
+     "north2025 sfd-banks", (.16,.17,.10,.14,.34,.48), [
+        (12.4164,45.47303),(12.41682,45.47272),(12.41735,45.47307),(12.41765,45.47358),
+        (12.41737,45.47399),(12.41691,45.47386),(12.41659,45.47347),
+    ]),
+    ("san-francesco-bank", "San Francesco del Deserto palisaded bank", "Riva con palificate di San Francesco del Deserto",
+     "sfd-banks north2025", (.32,.40,None,None,None,None), [
+        (12.4169,45.47373),(12.41722,45.47367),(12.41746,45.47385),(12.41732,45.47395),
+        (12.41698,45.47391),
+    ]),
+    ("san-francesco-monastery-ground", "San Francesco del Deserto monastery ground", "Suolo del convento di San Francesco del Deserto",
+     "sfd-medieval sfd-banks", (None,None,None,None,None,.82), [
+        (12.41696,45.47352),(12.4172,45.47345),(12.41744,45.47357),(12.41734,45.47374),
+        (12.41710,45.47374),
+    ]),
+    ("ammiana-motta", "San Lorenzo di Ammiana", "San Lorenzo di Ammiana", "ammiana north1983",
+     (.65,.29,.72,.78,.92,.87), [
+        (12.46105,45.50327),(12.46143,45.50298),(12.46193,45.50311),(12.46213,45.50336),
+        (12.4619,45.50366),(12.46135,45.50363),
+    ]),
+    # The 421 Sparesera marker sits over the regional model. The excavated
+    # raised ground lacks a registered shoreline and site elevation for 421.
+    ("lio-piccolo-bank", "Lio Piccolo site vicinity", "Dintorni del sito di Lio Piccolo",
+     "lio-villa north2025", (None,.51,None,None,None,None), [
+        (12.48258,45.49296),(12.48277,45.49288),(12.48302,45.49295),
+        (12.48298,45.49318),(12.48268,45.49316),
+    ]),
+    # Local occupied ground and open water for the early ducal centre. The
+    # cores and palace interpretation guide the setting, leaving the bank,
+    # inlet and heights schematic.
+    ("san-marco-settlement-ground", "Early San Marco settlement ground", "Suolo dell’abitato di San Marco",
+     "central2017 san-marco-palace-origins", (None,None,None,.9,None,None,None), [
+        (12.33914,45.43351),(12.34010,45.43328),(12.34113,45.43351),(12.34123,45.43401),
+        (12.34069,45.43489),(12.33995,45.43503),(12.33927,45.43481),(12.33917,45.43419),
+    ]),
+    ("san-marco-tidal-basin", "Early San Marco tidal basin", "Bacino di marea di San Marco",
+     "central2017 san-marco-palace-origins san-marco-phases", (None,None,None,-1.35,None,None,None), [
+        (12.3354,45.4325),(12.3373,45.4330),(12.3383,45.43336),(12.33882,45.43404),
+        (12.33922,45.4341),(12.33949,45.43381),(12.33948,45.43349),(12.34007,45.43337),
+        (12.34096,45.43355),(12.3421,45.43345),(12.3452,45.43262),(12.3488,45.43232),
+        (12.3511,45.43202),(12.3524,45.4295),(12.3485,45.4276),(12.3449,45.4260),
+        (12.3417,45.4263),(12.3403,45.4290),(12.3395,45.4307),(12.3367,45.4317),
+    ]),
+    # Reuse the principal banks and canal in the dated Rialto packet.
+    ("rialto-west-bank", "Rialto market bank", "Riva del mercato di Rialto", "med-dorigo med-paolino",
+     (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-west-bank"][0]),
+    ("rialto-east-bank", "Rialto east bank", "Riva orientale di Rialto", "med-dorigo med-paolino",
+     (None,None,None,None,.8,.8,None), MEDIEVAL_SURFACES["medieval-rialto-east-bank"][0][0]),
+    # The tidal apron replaces the regional Dorsoduro surface where it runs
+    # across the west mouth or south of the dated Giudecca channel.
+    ("giudecca-shoals", "Giudecca tidal flats", "Velme della Giudecca",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,-.24,-.26,None), [
+        (12.308,45.4325),(12.312,45.43225),(12.317,45.431),(12.321,45.4299),
+        (12.324,45.4285),(12.3313,45.427),(12.3381,45.42655),(12.342,45.42735),
+        (12.342,45.425),(12.334,45.4241),(12.3282,45.4239),(12.32,45.42465),
+        (12.310,45.4248),
+    ]),
+    ("giudecca-back-marsh", "Marsh behind Spinale", "Barena alle spalle di Spinale",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,.10,.10,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-back-marsh"][0]),
+    ("giudecca-settled-core", "Sant’Eufemia settled ground", "Suolo dell’abitato di Sant’Eufemia",
+     "giudecca-eufemia med-paolino", (None,None,None,None,.75,.75,None),
+     MEDIEVAL_SURFACES["medieval-spinale-settled-core"][0]),
+    ("giudecca-west-church", "Ground near Santi Biagio e Cataldo", "Suolo presso i Santi Biagio e Cataldo",
+     "giudecca-cataldo giudecca-woodcut", (None,None,None,None,.75,None,None), [
+        (12.31897,45.42788),(12.31925,45.42768),(12.31987,45.42769),
+        (12.32013,45.42797),(12.31978,45.42816),(12.31916,45.42812),
+    ]),
+    ("giudecca-west-convent", "Ground of the western convent", "Suolo del convento occidentale",
+     "giudecca-cataldo giudecca-woodcut", (None,None,None,None,None,.75,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-west-convent-ground"][0]),
+    ("giudecca-back-fill", "Possible garden ground behind Spinale", "Possibili orti alle spalle di Spinale",
+     "giudecca-settlement giudecca-woodcut", (None,None,None,None,None,.75,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-back-fill"][0]),
+    ("giudecca-channel", "Giudecca Canal · rivus vicanus", "Canale della Giudecca · rivus vicanus",
+     "giudecca-eufemia med-paolino", (None,None,None,None,-1.35,-1.35,None),
+     MEDIEVAL_SURFACES["medieval-giudecca-channel"][0]),
+    # The post-Ziani basin widens seaward of the Molo and joins the canal mouth.
+    ("san-marco-basin", "San Marco basin", "Bacino di San Marco", "palazzo-muve san-marco-phases central2017",
+     (None,None,None,None,-1.35,-1.35,None), [
+        (12.3387,45.43138),(12.3386,45.43225),(12.33905,45.43320),(12.33972,45.43334),
+        (12.34093,45.43358),(12.34165,45.43336),(12.34245,45.43302),(12.3446,45.43279),
+        (12.3475,45.43270),(12.3522,45.43190),(12.3535,45.4294),(12.3495,45.4276),
+        (12.3430,45.4264),(12.3412,45.4267),(12.3401,45.4287),(12.3407,45.43066),
+        (12.34022,45.43125),
+    ]),
+    ("medieval-grand-canal", "Grand Canal · rivus altus", "Canal Grande · rivus altus", "med-dorigo med-paolino",
+     (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_SURFACES["medieval-grand-canal"][0]),
+]
+
+# Before 900 the natural channels and salt marshes of the 2002 bathymetry lie beneath every
+# drawn landform. They cut through the drawn regional flats and marshes, while dry ground and
+# the cells of the sites stay whole. Each is one record per edition. The waterways inside the
+# later city come from the dated research instead.
+BATHYMETRY_ZONES = [
+    ("lagoon-marshes", "Salt marshes", "Barene", "bathymetry2002 north2017", .12, "marshes"),
+    ("lagoon-channels", "Natural lagoon channels", "Canali naturali della laguna", "bathymetry2002 basins", -1.6, "channels"),
+]
+# The footprints of the sites before 900. Channels have moved since, as at Sparesera, where the
+# 2002 channel runs over the excavated ground, so the derived channels keep clear of them.
+SITES_BEFORE_900 = [
+    feature["geometry"]
+    for packet in ("early-north", "early-rivoalto", "early-ducal")
+    for feature in json.loads((Path(__file__).resolve().parents[1] / f"{packet}.json").read_text(encoding="utf-8"))["features"]
+    if feature["properties"]["kind"] != "water" and {"421", "c540", "c700", "c840"} & set(feature["properties"]["eras"])
+]
+CUT_BY_CHANNELS = {
+    "western-flats", "landward-marsh", "torcello-delta", "northern-margin", "treporti-flats", "murano-flats",
+    "rivoalto-flats", "dorsoduro-flats",
+}
+
+# Ground inside the dated edges of built ground (research/data/period-city/medieval-edges.json)
+# that the proxies above leave wet at working water. The edges take precedence, so
+# build.py lays this cell over that ground, leaving the dated waterways and marshes
+# of the site packet. Its schematic height is land at low and working water and
+# marsh at high water.
+BUILT_GROUND = ("built-ground", "Built ground of the dated edge", "Suolo edificato del limite datato",
+                "medieval-edges central2017 central1999", (None,None,None,None,.38,.45,None))
+EDGES = json.loads(
+    (Path(__file__).resolve().parents[1] / "period-city" / "medieval-edges.json").read_text(encoding="utf-8")
+)
+# The site outlines each edition draws where they differ from the packet, as in src/early-sites.js.
+CASTELLO_1346 = json.loads(
+    (Path(__file__).resolve().parents[1] / "early-castello-c1346.json").read_text(encoding="utf-8")
+)
+EDITION_SITE_GEOMETRY = {
+    "c1200": MEDIEVAL_PACKET["c1200SiteGeometry"],
+    "c1346": {key: value["geometry"] for key, value in CASTELLO_1346["overrides"].items() if "geometry" in value},
+}
+
+# Uncertainty sector within the broad Olivolo proxy, north of the episcopal
+# precinct. The mask sets the scope of this model change, rather than a bank.
+CASTELLO_EAST_SECTOR = [
+    (12.349,45.438), (12.3552,45.43705), (12.358,45.43645),
+    (12.365,45.43635), (12.365,45.443), (12.349,45.443),
+]
+
+# Before 900 these channels follow a dated outline rather than a centre line and width.
+CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
+
+# Widths are full widths in metres. River paths reflect approximate entry
+# directions rather than surveyed historical courses.
+CHANNELS = [
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840",
+     115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
+           (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
+    ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1200 c1346",
+     215, [(12.347,45.450),(12.346,45.443),(12.350,45.436),(12.359,45.43),(12.376,45.44)]),
+    ("piave-vecchia", "Piave Vecchia inflow", "Immissione della Piave Vecchia", "rivers north2017", "c540 c700 c840",
+     370, [(12.508,45.56),(12.504,45.545),(12.494,45.534),(12.489,45.515),(12.474,45.509),(12.463,45.507),(12.454,45.502)]),
+    ("sile-inflow", "Sile inflow", "Immissione del Sile", "rivers north2017", "421 c540 c700 c840 c1200 c1346 1500",
+     290, [(12.424,45.545),(12.418,45.531),(12.417,45.520),(12.423,45.512),(12.429,45.503),(12.436,45.491)]),
+    ("brenta-sant-ilario", "Brenta at Sant’Ilario and Fusina", "Brenta presso Sant’Ilario e Fusina", "works rivers", "c1200",
+     420, [(12.24,45.435),(12.248,45.426),(12.254,45.417),(12.266,45.413),(12.28,45.418),(12.297,45.419)]),
+    ("brenta-southern", "Redirected Brenta inflow", "Immissione della Brenta deviata", "works rivers", "c1346",
+     400, [(12.24,45.434),(12.249,45.422),(12.25,45.409),(12.247,45.394),(12.253,45.38),(12.265,45.37)]),
+    ("torcello-channel", "Torcello tidal channel", "Canale di marea di Torcello", "north2017 north1983", "421 c540 c700 c840 c1200 c1346 1500",
+     190, [(12.445,45.492),(12.44,45.487),(12.435,45.484),(12.424,45.482),(12.414,45.474)]),
+]

@@ -52,7 +52,7 @@
       "finding": "Open shelters tagged building=roof were drawn as closed blocks.",
       "source": "findings[1], bakeCorrections[1]",
       "fix": "I2 entry bakeCorrections[1], cause open-roofs, applied.",
-      "evidence": "All 11 stand in Today as a 0.5 m slab with its base between 2.32 and 9.59 m, with grades CBCCCC and evidence keys t8, t11 and t12, whose notes say OpenStreetMap tags the outline as a roof, so it is drawn on open supports that are not drawn. Every San Marco Today wall that OpenStreetMap tags as a roof, by its matched or containing way in data/period-city/osm-tags.json.gz, is one of these 11, and the 10 that stand in 1997 are drawn the same way. Closer views of the Giglio and Molo landings show thin roofs over the piers and pontoons, not blocks; the Rialto canopy is hidden among the buildings around it.",
+      "evidence": "All 11 stand in Today as a 0.5 m slab with its base between 2.32 and 9.59 m, with grades CBCCCC and evidence keys t8, t11 and t12, whose notes say OpenStreetMap tags the outline as a roof, so it is drawn on open supports that are not drawn. Every San Marco Today wall that OpenStreetMap tags as a roof, by its matched or containing way in research/data/period-city/osm-tags.json.gz, is one of these 11, and the 10 that stand in 1997 are drawn the same way. Closer views of the Giglio and Molo landings show thin roofs over the piers and pontoons, not blocks; the Rialto canopy is hidden among the buildings around it.",
       "outcome": "holds"
     },
     {
@@ -106,7 +106,7 @@
     "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
     "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
     "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual.",
-    "Every San Marco Today and 1997 wall checked against the matched and containing OpenStreetMap tags of data/period-city/osm-tags.json.gz for building=roof or building:part=roof."
+    "Every San Marco Today and 1997 wall checked against the matched and containing OpenStreetMap tags of research/data/period-city/osm-tags.json.gz for building=roof or building:part=roof."
   ],
   "sourcesOpened": [],
   "bakeCorrections": [],

@@ -1,4 +1,4 @@
-import medievalWaterwayBanks from '../data/early-lagoon/waterway-banks.json' with { type: 'json' }
+import medievalWaterwayBanks from '../research/data/early-lagoon/waterway-banks.json' with { type: 'json' }
 import { earlyBlockEditions, earlyBlockLayers } from './early-block-groups.js'
 import { earlyLandscape } from './early-landscape.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from './early-piazza.js'

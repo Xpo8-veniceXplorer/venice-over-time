@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
-const data = read('data/period-city/medieval-edges.json')
-const areas = read('data/production-areas.geojson')
+const data = read('research/data/period-city/medieval-edges.json')
+const areas = read('research/data/production-areas.geojson')
 
 const grades = new Set(['A', 'B', 'C', 'D'])
 const states = new Set(['built', 'reclaimed', 'open', 'marsh', 'water'])
@@ -174,7 +174,7 @@ test('parish cores and located palaces lie inside the built ground of their edit
       }
     }
   }
-  const medieval = read('data/early-medieval.json')
+  const medieval = read('research/data/early-medieval.json')
   for (const palace of data.palaces.filter(palace => palace.featureId)) {
     assert.ok(medieval.features.some(feature => feature.properties.id === palace.featureId), palace.featureId)
   }
@@ -208,7 +208,7 @@ test('material shares, events and later land carry evidence', () => {
     assert.ok((event.zoneIds ?? []).every(id => zones.has(id)), event.id)
     assert.ok(event.areas.every(area => data.areas.includes(area)), event.id)
   }
-  const periodEvents = new Set(read('data/period-city/events.json').events.map(event => event.id))
+  const periodEvents = new Set(read('research/data/period-city/events.json').events.map(event => event.id))
   for (const item of data.laterLand.items) {
     assert.ok(item.zoneIds.every(id => zones.has(id)), item.place)
     assert.ok(item.eventIds.every(id => periodEvents.has(id)), `${item.place}: unknown period event`)

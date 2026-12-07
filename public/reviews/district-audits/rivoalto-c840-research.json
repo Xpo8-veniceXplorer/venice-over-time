@@ -17,12 +17,12 @@
   },
   "branch": "t3/rivoalto-four-editions-acceptance",
   "reviewedFiles": {
-    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
-    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
-    "data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
-    "data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
-    "data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
-    "data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
+    "research/data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "research/data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "research/data/early-pact.json": "716e668bec1b2f57ba67b13cfbc10b7b6be479bbb0485acc22f1e63ee7bdb7e8",
+    "research/data/early-lagoon/geometry.json": "abaaae76f29a19f39aba16c67867a24e8b9df88dfd755845f0d937142bccbae3",
+    "research/data/early-lagoon/sources.json": "fa9605ad04a6cb767caf3eee765e5058c4a6018f019f3b846b99e59e1fbf8ecb",
+    "research/data/period-appearance.json": "34a75619dbb92afd6ac72890c0684f9dc03d442bafd72cf66f3dc63712e197d0",
     "src/early-landscape.js": "f33e04127d8f4f6a6290286c38abe736b615daab4e907a9f326a4fac574c60cc",
     "src/early-landscape-sources.js": "933f14deab10bae4ed3f466a40a613efaa38bcbe66bf8739fac6bc6369e7b0ff",
     "src/early-editions.js": "677e047a6965cf9db55fd09343e3b0e5790ff93b5afad54a15fbee11a1a37567",
@@ -251,8 +251,8 @@
   "gaps": [
     {
       "id": "shore-and-channel-controls",
-      "en": "No dated local bank, shore or channel control tied to the 1897 datum exists for these editions. Terrain dates stay D and the illustrative channels keep position D. Recorded in docs/early-work/rivoalto.md.",
-      "it": "Per queste edizioni non esistono riscontri locali datati di rive, sponde o canali riferiti allo zero del 1897. Le date del terreno restano D e i canali schematici mantengono la posizione D. Registrato in docs/early-work/rivoalto.md."
+      "en": "No dated local bank, shore or channel control tied to the 1897 datum exists for these editions. Terrain dates stay D and the illustrative channels keep position D. Recorded in research/notes/early/rivoalto.md.",
+      "it": "Per queste edizioni non esistono riscontri locali datati di rive, sponde o canali riferiti allo zero del 1897. Le date del terreno restano D e i canali schematici mantengono la posizione D. Registrato in research/notes/early/rivoalto.md."
     },
     {
       "id": "martinelli-2003",

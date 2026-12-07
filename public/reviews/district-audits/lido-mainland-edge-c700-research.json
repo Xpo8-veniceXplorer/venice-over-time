@@ -17,7 +17,7 @@
       "id": "landscape/basins",
       "title": "Bondesan (2017), The Lagoon of Venice",
       "url": "https://link.springer.com/chapter/10.1007/978-3-319-26194-2_15",
-      "record": "Chapter as summarised in docs/early-lagoon.md",
+      "record": "Chapter as summarised in research/notes/early/early-lagoon.md",
       "access": "Not reopened: the Springer chapter is paywalled. The 23 November research record (R421) read it.",
       "finding": "Used only for basin-scale position C. Every C position that cites it also has a source read in this pass (Favero and Serandrei Barbero, Fontana et al., or Bondesan and Furlanetto)."
     },
@@ -57,7 +57,7 @@
       "id": "landscape/altinum",
       "title": "Ninfo et al. (2009), The Map of Altinum, Ancestor of Venice",
       "url": "https://doi.org/10.1126/science.1174206",
-      "record": "Article and fig. S2 as summarised in docs/early-lagoon.md",
+      "record": "Article and fig. S2 as summarised in research/notes/early/early-lagoon.md",
       "access": "Not reopened: Science paywall.",
       "finding": "Northeastern archaeological control for the mainland cell only. The mainland position C also rests on Bondesan and Furlanetto, read in this pass."
     },
@@ -91,7 +91,7 @@
       "url": "https://doi.org/10.2112/03-0113.1",
       "record": "Tables 1–2",
       "access": "Not reopened in this pass.",
-      "finding": "Per docs/early-lagoon.md: offshore core E32-1 at San Francesco del Deserto, AD 410–600, sample altitude −1.995 to −1.970 m ZMPS, in a channel-bank sequence with unknown palaeo-water depth."
+      "finding": "Per research/notes/early/early-lagoon.md: offshore core E32-1 at San Francesco del Deserto, AD 410–600, sample altitude −1.995 to −1.970 m ZMPS, in a channel-bank sequence with unknown palaeo-water depth."
     },
     {
       "id": "metamauco",
@@ -147,7 +147,7 @@
     "verification": {
       "status": "open",
       "datum": "Verified: Zanchettin et al. 2021, §2.1.",
-      "workingLevel": "The working value −1.5 m is consistent with an editorial linear interpolation between Ammerman et al.’s estimates (2017, p. 1625), taking AD 150 at −2.0 m and AD 750 at −1.5 m, the midpoint of their eighth-century range of −1.6 to −1.4 m, which gives −1.542 m at AD 700, inside the published eighth-century range. docs/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
+      "workingLevel": "The working value −1.5 m is consistent with an editorial linear interpolation between Ammerman et al.’s estimates (2017, p. 1625), taking AD 150 at −2.0 m and AD 750 at −1.5 m, the midpoint of their eighth-century range of −1.6 to −1.4 m, which gives −1.542 m at AD 700, inside the published eighth-century range. research/notes/early/early-lagoon.md also lists San Francesco del Deserto, Torcello and Cittanova as research context; none of them is an input to this value, and Cittanova is regional context only.",
       "interpolation": {
         "source": "landscape/central2017",
         "from": {
@@ -159,7 +159,7 @@
           "levelM": -1.5
         }
       },
-      "bounds": "No published index-point set or uncertainty band supports the low (−1.7 m) and high (−0.9 m) values; docs/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
+      "bounds": "No published index-point set or uncertainty band supports the low (−1.7 m) and high (−0.9 m) values; research/notes/early/early-lagoon.md records them as editorial scenario choices. The accuracy standard requires the three surfaces from measured index points, so this remains open for every early edition, not only this area."
     },
     "datedObservations": [
       {
@@ -181,7 +181,7 @@
         "title": "McClennen and Housley (2006), Journal of Coastal Research, tables 1–2",
         "url": "https://doi.org/10.2112/03-0113.1",
         "reopened": false,
-        "note": "San Francesco offshore, AD 410–600, sample altitude −1.995 to −1.970 m ZMPS, per docs/early-lagoon.md."
+        "note": "San Francesco offshore, AD 410–600, sample altitude −1.995 to −1.970 m ZMPS, per research/notes/early/early-lagoon.md."
       },
       {
         "id": "housley2004",

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Box3 } from 'three'
 import { finishLandmarkMesh } from '../src/engraving.js'
-import north from '../data/early-north.json' with { type: 'json' }
+import north from '../research/data/early-north.json' with { type: 'json' }
 import { earlyAltinumLandmarks } from '../src/early-reconstruction.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { anchorCoordinate, readControls, traceGeometry } from '../scripts/altinum-registration.mjs'

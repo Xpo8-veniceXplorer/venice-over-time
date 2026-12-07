@@ -65,7 +65,7 @@
     ],
     "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era 1500 --run castello-1500-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
   },
-  "ordinaryChecks": "Each sampled roof unit was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel in data/period-city/parcels-1846.geojson.gz (98–100% of each wall lies inside its parcel; cut units follow the kept-wall cuts). Heights were recomputed from the 1808 estimate with the edition rule, façade types from the block export, and the evidence keys resolved in data/period-city/tile-evidence.json.",
+  "ordinaryChecks": "Each sampled roof unit was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel in research/data/period-city/parcels-1846.geojson.gz (98–100% of each wall lies inside its parcel; cut units follow the kept-wall cuts). Heights were recomputed from the 1808 estimate with the edition rule, façade types from the block export, and the evidence keys resolved in research/data/period-city/tile-evidence.json.",
   "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
   "score": {
     "ordinaryAttributes": 72,
@@ -1548,7 +1548,7 @@
     {
       "type": "open-item",
       "id": "eastern-castello-before-gardens",
-      "record": "The eastern tip follows the 1808 register, which postdates the first clearances for the Napoleonic gardens. Of 9,675 m² of 1808 buildings inside the later garden site, 4,996 m² stand in 1500. The convents de’ Barbari shows there are not traced (docs/period-city.md, open items). Not counted as a sampled failure."
+      "record": "The eastern tip follows the 1808 register, which postdates the first clearances for the Napoleonic gardens. Of 9,675 m² of 1808 buildings inside the later garden site, 4,996 m² stand in 1500. The convents de’ Barbari shows there are not traced (research/notes/city/period-city.md, open items). Not counted as a sampled failure."
     },
     {
       "type": "observation",
@@ -1583,7 +1583,7 @@
       ],
       "cause": "Modern stock that OpenStreetMap tags as a pier (`man_made=pier`, `building=transportation`) or a small structure (`building=roof`, `boathouse`) lies off the 1808 register land, so the bake gives it the housing storey rule (`period-city-typology`, 6.2–12.4 m) in 1500–1913. The Riva and Fondamente Nove pontoons stand in the water as two- to four-storey blocks. In 1997 and Today the Riva pontoons take their 3–4 m CTRN eaves; the two piers tagged only `building=yes` are covered by the modern correction in those records.",
       "fix": "In scripts/period_city/bake.py, do not carry stock with a pier or small-structure OSM class back into 1500–1913 under the storey rule: omit it before 1881, when the steam ferry service and its pontoons began, and in c. 1886 and 1913 draw a pontoon only where a dated photograph or plan shows one, at pontoon height. Re-bake public/city/tiles and public/roofscape.",
-      "evidence": "OSM tags from data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
+      "evidence": "OSM tags from research/data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
     }
   ]
 }

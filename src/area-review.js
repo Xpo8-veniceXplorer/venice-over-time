@@ -1,4 +1,4 @@
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
 
 // AGENTS.md: one final review accepts an area–edition. Research, artist and
 // editor records stay displayable but no longer gate acceptance.

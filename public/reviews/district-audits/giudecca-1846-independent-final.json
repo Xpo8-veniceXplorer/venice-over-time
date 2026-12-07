@@ -16,7 +16,7 @@
     "revision": "317cd94a7b7f",
     "note": "Between the reviewed revision and this base, #271 gave the c. 1200 and c. 1346 Giudecca houses and convent ranges their roof forms and grades; those features were re-checked on this base. Apart from #271 and e2ad638c, which set the default roof of every c. 1200 and c. 1346 terrain cell to N, no commit in that range changes a Giudecca tile, scene or early feature."
   },
-  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
+  "method": "The shipped walls were decoded from public/city/tiles (scripts/city-audit-tiles.mjs) and assigned to Giudecca by scripts/city-audit-inventory.py. The ordinary sample is the first 12 IDs of auditPlan’s hash order for the run. Each sampled outline was drawn over the edition’s georeferenced survey tiles (public/maps/v1) or, for 1997 and Today, compared with its CTRN record (research/data/ctrn-venice.json.gz) and OpenStreetMap tags; mandatory IDs come from mandatoryAuditIds and their evidence records. The row was viewed from its fixed cameras.",
   "camerasInspected": "Giudecca district overview (12.3258, 45.427, zoom 14.3, pitch 32, bearing 0) and boundary (12.3269, 45.4279, zoom 15.7, pitch 52, bearing 10), the Il Redentore first, second and third approaches, and close views of the west end, the eastern end and the Zitelle, on a local preview build of 0beff46 in Chrome, with no page errors.",
   "sample": {
     "run": "giudecca-1846-final-0beff46",
@@ -822,7 +822,7 @@
         "appearance",
         "date"
       ],
-      "change": "Every listed wall was kept by the same rule: Giudecca lies outside the 1808 cadastre, so the bake keeps each modern outline (storey rule, kept-tall rule or held modern massing) unless a traced group or omitStock entry covers it. Check each against the registered 1846 plan (public/maps/v1/1846) and retire those that stand on gardens, courts, open shore or water, as data/district-work/giudecca-1846-scene.json omitStock already does for three walls in 1846. Do not apply the housing storey rule or the kept-tall rule to modern non-housing outlines (greenhouses, roof canopies, huts, boat stores, chimneys)."
+      "change": "Every listed wall was kept by the same rule: Giudecca lies outside the 1808 cadastre, so the bake keeps each modern outline (storey rule, kept-tall rule or held modern massing) unless a traced group or omitStock entry covers it. Check each against the registered 1846 plan (public/maps/v1/1846) and retire those that stand on gardens, courts, open shore or water, as research/data/district-work/giudecca-1846-scene.json omitStock already does for three walls in 1846. Do not apply the housing storey rule or the kept-tall rule to modern non-housing outlines (greenhouses, roof canopies, huts, boat stores, chimneys)."
     }
   ]
 }

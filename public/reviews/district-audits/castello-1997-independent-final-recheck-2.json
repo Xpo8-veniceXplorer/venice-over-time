@@ -18,7 +18,7 @@
   "reviewedHead": "56d7add1d7300127171718853d97ef48c83029ad",
   "rechecks": "/reviews/district-audits/castello-1997-independent-final-recheck.json",
   "originalRecord": "/reviews/district-audits/castello-1997-independent-final.json",
-  "fixRecord": "data/district-work/castello-arsenale-precinct.json",
+  "fixRecord": "research/data/district-work/castello-arsenale-precinct.json",
   "checked": [
     {
       "ids": [
@@ -31,7 +31,7 @@
       ],
       "finding": "Façade type casa on the three Arsenale components that the first re-check left failing: the Lamierini shed (2,425 m²), the 8,971 m² component around the industrial way/438293972 and the Galeazze sheds (3,272 m²).",
       "source": "/reviews/district-audits/castello-1997-independent-final-recheck.json checked[0] and bakeCorrections[0]",
-      "fix": "PR #286 (merge 56d7add1), reader only, no bake: arsenaleBasis() in src/facade-types.js with data/district-work/castello-arsenale-precinct.json.",
+      "fix": "PR #286 (merge 56d7add1), reader only, no bake: arsenaleBasis() in src/facade-types.js with research/data/district-work/castello-arsenale-precinct.json.",
       "evidence": "The 1997 tiles at 56d7add1 still carry facade_type casa, and facadeTypeFor() resolves all three to industrial: the Lamierini by name (basis arsenale-shed; OpenStreetMap way 138801197 v5, building=yes, name=Lamierini, lies wholly inside the 2,425 m² wall), the component and the Galeazze by precinct (basis arsenale-1808; anchors on the 1808 “Cantieri” buildings way/2286 and way/10858). The inspector reads “Industrial building · C · Inferred” and “Edificio industriale · C · Inferito”, and cites Sommarioni reg. 6bis, p. 213 with the EPFL DOI, or the Infobuild account for the Lamierini. That account says the Thetis conversion ran from January 1996 to March 1997 and put workshops and test bays in the “Lamierini” sheds, with brick piers and arches and metal trusses. The tile grades are unchanged: position, height, roof, appearance and date C, footprint C. A local build with the rule switched off, viewed from the same close cameras, shows the house pattern of small, closely spaced windows on all three walls; the shipped build shows the industrial pattern of fewer, larger and wider-spaced openings over a 5 m ground floor. The number of rows each wall shows depends on its height against the type rule and was not counted.",
       "outcome": "holds"
     },
@@ -53,7 +53,7 @@
         "appearance"
       ],
       "finding": "Are the 11 walls that PR #286 retypes in this edition correct?",
-      "source": "PR #286 test plan and data/district-work/castello-arsenale-precinct.json",
+      "source": "PR #286 test plan and research/data/district-work/castello-arsenale-precinct.json",
       "fix": "PR #286.",
       "evidence": "Every 1997 wall decoded from the zoom-16 tiles between 12.344 and 12.364 E and 45.430 and 45.442 N was run through facadeTypeFor(). Exactly 11 resolve to an Arsenale basis (10 arsenale-1808, 1 arsenale-shed), all at base 0, typed casa by the tiles and eligible for a generated façade. Matched to OpenStreetMap at the pinned state (no building way in that box was edited after 15 November 2026): the component of the three building=industrial ways 138801803, 438293972 and 438293973 (“Squadradori”), the Galeazze (way/438281062, building=ruins), the Lamierini, and eight untagged building=yes outlines of 29–340 m² on the 1808 “Cantieri” and “DR” parts. None carries an OpenStreetMap housing tag. The anchors nearest the edge lie 0.74 m and 1.82 m inside it.",
       "outcome": "holds",
@@ -65,7 +65,7 @@
         "appearance"
       ],
       "finding": "Is the precinct outline sound against the 1808 register?",
-      "source": "data/district-work/castello-arsenale-precinct.json precinct",
+      "source": "research/data/district-work/castello-arsenale-precinct.json precinct",
       "fix": "PR #286.",
       "evidence": "The pinned EPFL geometry and entry files were downloaded again and match the recorded sha256 values (144775c7… and 846f009f…). The union of the building and courtyard parts labelled “Cantieri” (geometry 15800, 64 parts) and “DR” (15817, 9 parts) has the same part IDs as the record and is three polygons without holes, 11.001 ha in UTM 33N. Its symmetric difference with the shipped geometry is 0 m², and the Hausdorff distance is 0 m. Sommarioni entry 23695 (reg. 6bis, p. 213) is the only register entry among these labels and reads “Arsenale della reale marina italiana”. The three “Cantieri” water polygons (way/3035, way/10831, way/4246) cover 6.651 ha.",
       "outcome": "holds",
@@ -127,7 +127,7 @@
         "appearance"
       ],
       "finding": "House façades on walls outside the traced precinct: three walls with anchors on the 1808 “Cantieri” water besides the submarine, 28 with anchors on the 1808 lagoon north and east of the Novissima, and 3 on the San Daniele parcels south-east of it, which were already land in 1808. Whether each lies inside the later Arsenale, and what each was used for, is unverified.",
-      "source": "data/district-work/castello-arsenale-precinct.json open[post-1808-ground]",
+      "source": "research/data/district-work/castello-arsenale-precinct.json open[post-1808-ground]",
       "fix": "Recorded open by PR #286.",
       "evidence": "The three walls with anchors on the “Cantieri” water (73–182 m², 11.56 m) lie 0.24–2.33 m outside the traced precinct. Two of their footprints are 58.7% and 38.8% inside it; the third is wholly outside. An anchor join in UTM 33N finds 28 eligible house-typed walls with anchors on the 1808 lagoon (relation/1098) between 12.3515 and 12.3625 E and 45.4360 and 45.4400 N. Three more lie on the 1808 parcels 8894 (the suppressed San Daniele monastery, then a barracks) and 8895, just south-east of the Novissima. All are building=yes in OpenStreetMap with no use tag; one carries only a house number (way 138802438, 7013). Menichelli reports that the dry-dock works on the former Palude degli Ebrei, the ground bordering the Arsenale to the north-east (p. 134 n. 14), were completed in May 1880 (p. 145). He also reports that the works at the Vergini island had begun by the end of 1871, with the filling of the rio della Guerra that separated it from the Arsenale shown as planned (p. 150), and that every work was complete in the plan of the state of works at 31 December 1881 (p. 151, fig. 16, ISCAG EM 14/A 952; fig. 15 is the plan at 31 December 1880, EM 14/A 951). On 29 November 2026 the regional topographic server (idt2-geoserver.regione.veneto.it) and ARPAV (gaia.arpa.veneto.it) reset the connection, and the Comune’s geoportal and dati.venezia.it returned HTTP 403.",
       "outcome": "open",
@@ -217,7 +217,7 @@
       "owner": "F-CS",
       "bake": false,
       "cause": "castello-arsenale-precinct.json builds the precinct from the 1808 parts labelled “Cantieri” and “DR” only. The parts that the same map labels “Arsenale” (geometry 15757), “Cantieri dell’Arsenale” (15801) and “Fabrica de’ Cordami” (15821) lie inside the Arsenale walls, but the derivation does not mention them, so their 16 untagged walls in each edition keep the casa type.",
-      "fix": "Add the building and courtyard parts of 15757 and 15801 (35 parts, 3.336 ha), and the 15 parts of 15821, to the precinct, or record for any wall that keeps a house type why it does. The union then encloses the 1808 “Cantieri” water way/3035 (3.74 ha) as a hole, and the reader’s ring test reads only outer rings. Either honour the holes or keep the parts unmerged, then update the derivation, the inspector note and the counts in test/facade-types.test.js and docs/period-city.md. Decide at the same time the walls with anchors on the 1808 “Cantieri” water (checked[5]), using footprint overlap rather than the anchor alone. Then georeference Menichelli’s figs. 15–16 (the works plans at 31 December 1880 and 1881), test the walls of checked[5] against the precinct they give, and extend the precinct where a wall lies inside it.",
+      "fix": "Add the building and courtyard parts of 15757 and 15801 (35 parts, 3.336 ha), and the 15 parts of 15821, to the precinct, or record for any wall that keeps a house type why it does. The union then encloses the 1808 “Cantieri” water way/3035 (3.74 ha) as a hole, and the reader’s ring test reads only outer rings. Either honour the holes or keep the parts unmerged, then update the derivation, the inspector note and the counts in test/facade-types.test.js and research/notes/city/period-city.md. Decide at the same time the walls with anchors on the 1808 “Cantieri” water (checked[5]), using footprint overlap rather than the anchor alone. Then georeference Menichelli’s figs. 15–16 (the works plans at 31 December 1880 and 1881), test the walls of checked[5] against the precinct they give, and extend the precinct where a wall lies inside it.",
       "evidence": "Decoded tiles at 56d7add1 and the pinned EPFL files; see checked[3]."
     }
   ],

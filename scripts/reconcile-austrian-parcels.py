@@ -55,7 +55,7 @@ def fit_sheet(sheet, features):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=ROOT / "data/parcel-reconciliation/rialto-accademia.json")
+    parser.add_argument("--dataset", type=Path, default=ROOT / "research/data/parcel-reconciliation/rialto-accademia.json")
     parser.add_argument("--epfl-file", type=Path, help="Use a local copy of the pinned release")
     parser.add_argument("--write-candidates", action="store_true")
     parser.add_argument("--check-candidates", action="store_true")
@@ -144,7 +144,7 @@ def main():
         })
 
     for area, export in exports.items():
-        path = ROOT / f"data/district-work/{args.dataset.stem}-{area}-parcel-check.json"
+        path = ROOT / f"research/data/district-work/{args.dataset.stem}-{area}-parcel-check.json"
         candidate = json.dumps({"area": area, **export}, ensure_ascii=False, indent=2) + "\n"
         if args.write_candidates:
             path.write_text(candidate, encoding="utf-8")

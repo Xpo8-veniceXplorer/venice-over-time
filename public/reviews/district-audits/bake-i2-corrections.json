@@ -35,8 +35,8 @@
   "san-giorgio-tower": "Not applied: the 1913 campanile card and frontage (src/evidence-cards/san-marco.js) are fitted to the stock tower wall and grade its height D. Carrying the 1970 model into 1846–1913 needs those records changed with the geometry.",
   "santa-croce-constructions": "San Simeon Piccolo (1718–1738), San Nicola da Tolentino (1591–1602) and Ca’ Pesaro (1628–1710) are construction events with pinned OSM sites. Before their dates the stock retires and the 1808 roof units take the ground (c. 1729 for San Simeon Piccolo, under construction); afterwards the stock stands with the event date, and the 1808 church parcels inside each site give way. The four other 21–22 m walls (alsoCheck) have no dated record before 1808, so a tall building carried back to 1500 or c. 1729 by the monument rule now has date D.",
   "register-coverage": "Outside the six sestieri, an outline that lies mostly on 1808 register land is classed against the register, so the Santa Chiara outline gives way to parcel 2706 in 1846–c. 1863 and to its roof unit in 1500 and c. 1729.",
-  "fondamente-nove": "The fondamente-nove-sacche-filled-before surface cites the 1500 woodcut for its footprint and names data/period-city/medieval-edges.json#fondamente-nove-band.",
-  "capuzzine": "The three Capuzzine ranges take the roof bake’s inferred roof (ridge 108.7° along the canal on 2829703, along the long courtyard side on 2829704 and 2829705) and the casa type façade, roof and appearance C (data/district-work/cannaregio-today-capuzzine.json).",
+  "fondamente-nove": "The fondamente-nove-sacche-filled-before surface cites the 1500 woodcut for its footprint and names research/data/period-city/medieval-edges.json#fondamente-nove-band.",
+  "capuzzine": "The three Capuzzine ranges take the roof bake’s inferred roof (ridge 108.7° along the canal on 2829703, along the long courtyard side on 2829704 and 2829705) and the casa type façade, roof and appearance C (research/data/district-work/cannaregio-today-capuzzine.json).",
   "dorsoduro-packet": "In the retired Dorsoduro 1997 bulk packet, a signed disposition or named profile takes the 1997 pipeline grade for every attribute it grades D; the reader shows the pipeline reasoning with the review note and sources (scripts/ordinary_review.py, src/pipeline-evidence.js).",
   "gambara": "The Calle Gambara hold (src/domestic-facades.js) covers 1500–1913 only, so 1997 and Today take the pipeline height and grades.",
   "lido": "Already applied by PR #269 (San Nicolò on land in c. 1200 and c. 1346).",
@@ -46,17 +46,17 @@
   "fenice": "The La Fenice stage house wall takes height C from OSM way 813451654 v1, as its record states.",
   "open-roofs": "In 1997 and Today an outline that OpenStreetMap tags as a roof (building=roof or building:part=roof, matched or containing) is drawn as a roof on open supports: the wall keeps only the top 0.5 m, and the note says the supports are not drawn.",
   "register-floors": "scripts/period_city/parcels_1846.py takes the floors that the 1808 register names as a minimum: the highest named floor plus one levels, with the public passage as the ground level under a sottoportico. The parcel export, the 1500 and c. 1729 block exports and the c. 1200 and c. 1346 exports (capped by the 1500 estimate) were rebuilt. sameCause.register-floors lists the walls of 1500–1913 and the c. 1200 and c. 1346 export features whose height rose.",
-  "market-appearance": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
+  "market-appearance": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (research/data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
   "san-rocco": "The San Rocco drum stops at 21.5 m and a tapered metal cap of the tagged 4.5 m rises to 26 m (OSM way 815455016 v2, roof:shape dome). The curvature is not modelled. A click on the cap opens its own evidence in 1997 and Today (src/engraving.js, e2e/san-rocco-dome.spec.js).",
-  "c1200-palaces": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
+  "c1200-palaces": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (research/data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
   "canopy": "The 1884 iron canopy’s roof stands at the record’s 6 m over open sides in c. 1886 (base 5.5 m); the ground tint stays.",
-  "giudecca-checked": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+  "giudecca-checked": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
   "giudecca-san-biagio-1913": "Applied as instructed: the 1911 Tardivo photoplan places both structures inside the Stucky complex, so they stand in 1913 unchanged.",
   "giudecca-mask": "Partly applied. The modern non-housing outlines (huts, roof canopies, greenhouses, boat stores, storage tanks) are no longer carried back under the storey rule or the kept-tall rule. The systematic check of each of the 365 kept outlines against each edition’s registered plan is not applied: no built-ground trace of the Giudecca exists for any edition, so it needs a tracing pass.",
   "zitelle": "Partly applied. A construction event (zitelle-church-built, FAI: inaugurated 1586) retires the outline in 1500 and dates it from c. 1729 (date C, appearance C). The split into church body and hospice wings is not applied: OpenStreetMap maps both as one multipolygon (relation 2382773) and the CTRN snapshot reduces its records to triangles, so no source gives the body’s footprint. The dome needs a measured source.",
-  "giudecca-1997": "Not applied: the 1997 Giudecca forms are the flat-plan layer of data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change.",
-  "ponte-scuole": "The Ponte de le Scuole unit grades its generated roof and type palette C, in the tile and in its record (src/city-evidence.js, data/district-work/giudecca-today-ponte-scuole.json).",
-  "junghans": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (data/district-work/final-review-regrades.json; the published packet keeps its bytes).",
+  "giudecca-1997": "Not applied: the 1997 Giudecca forms are the flat-plan layer of research/data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change.",
+  "ponte-scuole": "The Ponte de le Scuole unit grades its generated roof and type palette C, in the tile and in its record (src/city-evidence.js, research/data/district-work/giudecca-today-ponte-scuole.json).",
+  "junghans": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (research/data/district-work/final-review-regrades.json; the published packet keeps its bytes).",
   "zitelle-modern": "Not applied in this edition: the pipeline already grades the date and appearance C, and the split into church body and hospice wings has no source for the body’s footprint (OpenStreetMap maps both as one multipolygon, relation 2382773, and the CTRN snapshot reduces its records to triangles). The dome needs a measured source."
  },
  "entries": [
@@ -65,13 +65,13 @@
    "entry": "bakeCorrections[0]",
    "cause": "fondamente-nove",
    "outcome": "applied",
-   "detail": "The fondamente-nove-sacche-filled-before surface cites the 1500 woodcut for its footprint and names data/period-city/medieval-edges.json#fondamente-nove-band.",
+   "detail": "The fondamente-nove-sacche-filled-before surface cites the 1500 woodcut for its footprint and names research/data/period-city/medieval-edges.json#fondamente-nove-band.",
    "changes": [
     [
      "fondamente-nove-sacche-filled-before",
      "1500",
      "event source only",
-     "footprint also cites the 1500 woodcut; band data/period-city/medieval-edges.json#fondamente-nove-band"
+     "footprint also cites the 1500 woodcut; band research/data/period-city/medieval-edges.json#fondamente-nove-band"
     ]
    ]
   },
@@ -455,7 +455,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "capuzzine",
    "outcome": "applied",
-   "detail": "The three Capuzzine ranges take the roof bake’s inferred roof (ridge 108.7° along the canal on 2829703, along the long courtyard side on 2829704 and 2829705) and the casa type façade, roof and appearance C (data/district-work/cannaregio-today-capuzzine.json).",
+   "detail": "The three Capuzzine ranges take the roof bake’s inferred roof (ridge 108.7° along the canal on 2829703, along the long courtyard side on 2829704 and 2829705) and the casa type façade, roof and appearance C (research/data/district-work/cannaregio-today-capuzzine.json).",
    "changes": [
     [
      "cannaregio-today-2829703",
@@ -1816,7 +1816,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-20804210-eba9c29a41c37923",
@@ -1837,7 +1837,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-6180992802-b899c5e9d7b436e1",
@@ -2082,7 +2082,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-19269850-ec1bfba0aa79db70",
@@ -2115,7 +2115,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-6180992802-b899c5e9d7b436e1",
@@ -2366,7 +2366,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-1388412270-84f558935e9f0597",
@@ -2626,21 +2626,21 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-1997",
    "outcome": "not-applied",
-   "detail": "Not applied: the 1997 Giudecca forms are the flat-plan layer of data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change."
+   "detail": "Not applied: the 1997 Giudecca forms are the flat-plan layer of research/data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final.json",
    "entry": "bakeCorrections[2]",
    "cause": "giudecca-1997",
    "outcome": "not-applied",
-   "detail": "Not applied: the 1997 Giudecca forms are the flat-plan layer of data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change."
+   "detail": "Not applied: the 1997 Giudecca forms are the flat-plan layer of research/data/giudecca-1997.json with their own reader, coverage and grade view (src/giudecca-evidence.js, src/city-style.js) and the stock cutouts of scripts/giudecca_1997.py. Extruding them replaces that layer, not a pipeline parameter; it is queued as a separate change."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1729-independent-final.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-19269850-b6282d322e52e8af",
@@ -2667,7 +2667,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-6180992802-b899c5e9d7b436e1",
@@ -2912,7 +2912,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-20804210-58711bd54c8b28e1",
@@ -2933,7 +2933,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-6180992802-b899c5e9d7b436e1",
@@ -3178,7 +3178,7 @@
    "entry": "bakeCorrections[0]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-20804210-40386016652afce8",
@@ -3205,7 +3205,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "giudecca-checked",
    "outcome": "applied",
-   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (data/period-city/giudecca-plan-retirements.json).",
+   "detail": "Retired in the edition named, from the outlines the final review checked against the registered plan (research/data/period-city/giudecca-plan-retirements.json).",
    "changes": [
     [
      "osm-6180992802-b899c5e9d7b436e1",
@@ -3463,7 +3463,7 @@
    "entry": "bakeCorrections[1]",
    "cause": "ponte-scuole",
    "outcome": "applied",
-   "detail": "The Ponte de le Scuole unit grades its generated roof and type palette C, in the tile and in its record (src/city-evidence.js, data/district-work/giudecca-today-ponte-scuole.json).",
+   "detail": "The Ponte de le Scuole unit grades its generated roof and type palette C, in the tile and in its record (src/city-evidence.js, research/data/district-work/giudecca-today-ponte-scuole.json).",
    "changes": [
     [
      "ctrn-2810851-4bb65067ed8aee12",
@@ -3478,7 +3478,7 @@
    "entry": "bakeCorrections[2]",
    "cause": "junghans",
    "outcome": "applied",
-   "detail": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (data/district-work/final-review-regrades.json; the published packet keeps its bytes).",
+   "detail": "The Junghans A2–A3 flat caps grade roof C as an inference from the observed roof range (research/data/district-work/final-review-regrades.json; the published packet keeps its bytes).",
    "changes": [
     [
      "giudecca-junghans-a2-a3-ctrn-2826137-today",
@@ -12700,7 +12700,7 @@
    "entryId": "market-volume-appearance",
    "cause": "market-appearance",
    "outcome": "applied",
-   "detail": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
+   "detail": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (research/data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
    "changes": [
     [
      "san-polo-pescaria-stalon-1997",
@@ -12744,7 +12744,7 @@
    "entryId": "market-volume-appearance",
    "cause": "market-appearance",
    "outcome": "applied",
-   "detail": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
+   "detail": "The 1913 Stalon and wholesale loggia, and their 1997 volumes, grade appearance C (research/data/district-work/final-review-regrades.json, src/san-polo-market-1997.js).",
    "changes": [
     [
      "san-polo-pescaria-stalon-1997",
@@ -12766,7 +12766,7 @@
    "entryId": "early-thirteenth-century-palaces",
    "cause": "c1200-palaces",
    "outcome": "applied",
-   "detail": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
+   "detail": "Ca’ Barzizza, Ca’ Businello and Ca’ Donà-Dolcetti stand in c. 1346 only (research/data/period-city/medieval-edges.json); the c. 1200 landmarks and block export were rebuilt. The changes list every c. 1200 export feature that the rebuild added or removed, including those that follow the raised 1500 estimates, which cap the medieval storeys.",
    "changes": [
     [
      "c1200-epfl1808-10033-block-f6026a77bfd4f6d6",
@@ -31375,7 +31375,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "earliest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1776,
      "to": 1808,
      "surface": [
@@ -31388,7 +31388,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "latest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1847,
      "to": 1846,
      "surface": [
@@ -31401,7 +31401,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "dateGrade",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "C",
      "to": "B",
      "surface": [
@@ -31414,7 +31414,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31427,7 +31427,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "effectNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31440,7 +31440,7 @@
      "eventId": "rio-de-le-carampane-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31453,7 +31453,7 @@
      "eventId": "rio-de-san-silvestro-fill",
      "field": "earliest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1840,
      "to": 1808,
      "surface": [
@@ -31466,7 +31466,7 @@
      "eventId": "rio-de-san-silvestro-fill",
      "field": "dateGrade",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "C",
      "to": "B",
      "surface": [
@@ -31479,7 +31479,7 @@
      "eventId": "rio-de-san-silvestro-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31492,7 +31492,7 @@
      "eventId": "rio-de-san-silvestro-fill",
      "field": "effectNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31505,7 +31505,7 @@
      "eventId": "rio-de-san-silvestro-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31518,7 +31518,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "earliest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1842,
      "to": 1808,
      "surface": [
@@ -31531,7 +31531,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "latest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1842,
      "to": 1846,
      "surface": [
@@ -31544,7 +31544,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "dateGrade",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "C",
      "to": "B",
      "surface": [
@@ -31557,7 +31557,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31570,7 +31570,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "effectNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": null,
      "to": "see the handoff row",
      "surface": [
@@ -31583,7 +31583,7 @@
      "eventId": "rio-de-sant-aponal-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31596,7 +31596,7 @@
      "eventId": "rio-dei-nomboli-fill",
      "field": "latest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1818,
      "to": 1846,
      "surface": [
@@ -31609,7 +31609,7 @@
      "eventId": "rio-dei-nomboli-fill",
      "field": "dateGrade",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "C",
      "to": "B",
      "surface": [
@@ -31622,7 +31622,7 @@
      "eventId": "rio-dei-nomboli-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31635,7 +31635,7 @@
      "eventId": "rio-dei-nomboli-fill",
      "field": "effectNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": null,
      "to": "see the handoff row",
      "surface": [
@@ -31648,7 +31648,7 @@
      "eventId": "rio-dei-nomboli-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31661,7 +31661,7 @@
      "eventId": "rio-de-l-isola-san-giacomo-fill",
      "field": "earliest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1968,
      "to": 1966,
      "surface": [
@@ -31674,7 +31674,7 @@
      "eventId": "rio-de-l-isola-san-giacomo-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31687,7 +31687,7 @@
      "eventId": "rio-de-l-isola-san-giacomo-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31700,7 +31700,7 @@
      "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
      "field": "earliest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1933,
      "to": 1913,
      "surface": [
@@ -31713,7 +31713,7 @@
      "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
      "field": "latest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1949,
      "to": 1996,
      "surface": [
@@ -31726,7 +31726,7 @@
      "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31739,7 +31739,7 @@
      "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
      "field": "effectNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": null,
      "to": "see the handoff row",
      "surface": [
@@ -31752,7 +31752,7 @@
      "eventId": "rio-de-sant-andrea-piazzale-roma-fill",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row",
      "surface": [
@@ -31765,7 +31765,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "latest",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": 1592,
      "to": 1591
     },
@@ -31774,7 +31774,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "primaryRecord",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": null,
      "to": "see the handoff row"
     },
@@ -31783,7 +31783,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "primaryRecordMissing",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "removed"
     },
@@ -31792,7 +31792,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "secondarySources",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row"
     },
@@ -31801,7 +31801,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "dateGrade",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "B",
      "to": "A"
     },
@@ -31810,7 +31810,7 @@
      "eventId": "rialto-stone-bridge",
      "field": "dateNote",
      "outcome": "applied",
-     "target": "data/period-city/events.json",
+     "target": "research/data/period-city/events.json",
      "from": "see the handoff row",
      "to": "see the handoff row"
     },
@@ -31820,7 +31820,7 @@
      "field": "scripts/period_city/bake.py · surface fondamente-nove-sacche-filled-before · footprint source (not an events.json field)",
      "outcome": "applied",
      "target": "scripts/period_city/bake.py",
-     "detail": "Already in this bake (entry fondamente-nove): the surface cites the 1500 woodcut (source 1500) for its footprint and names data/period-city/medieval-edges.json#fondamente-nove-band."
+     "detail": "Already in this bake (entry fondamente-nove): the surface cites the 1500 woodcut (source 1500) for its footprint and names research/data/period-city/medieval-edges.json#fondamente-nove-band."
     },
     {
      "index": 37,
@@ -31902,59 +31902,59 @@
     },
     {
      "index": 39,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 40,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 41,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 42,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 43,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 44,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 45,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     },
     {
      "index": 46,
-     "eventId": "docs/period-city-events.md",
+     "eventId": "research/notes/city/period-city-events.md",
      "field": "text (docs, not events.json)",
      "outcome": "applied",
-     "target": "docs/period-city-events.md"
+     "target": "research/notes/city/period-city-events.md"
     }
    ]
   }

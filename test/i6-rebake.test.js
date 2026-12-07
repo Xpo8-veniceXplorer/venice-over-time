@@ -1,15 +1,15 @@
 // The I6 city bake: no church or bell tower stands in its present form in an edition before its dated construction or
-// rebuilding (data/period-city/church-rebuilds.json; public/reviews/district-audits/bake-i6-corrections.json).
+// rebuilding (research/data/period-city/church-rebuilds.json; public/reviews/district-audits/bake-i6-corrections.json).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import events from '../data/period-city/events.json' with { type: 'json' }
-import rebuilds from '../data/period-city/church-rebuilds.json' with { type: 'json' }
-import landmarks from '../data/period-city/medieval-landmarks.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
+import rebuilds from '../research/data/period-city/church-rebuilds.json' with { type: 'json' }
+import landmarks from '../research/data/period-city/medieval-landmarks.json' with { type: 'json' }
 
 const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const byId = Object.fromEntries(events.events.map(event => [event.id, event]))
@@ -20,8 +20,8 @@ const walls = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root))
   return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'wall')
 }))
 const drawn = (id, edition) => walls.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
-// The stock outlines inside each OpenStreetMap church or tower outline (data/period-city/osm-tags.json.gz).
-const tags = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/osm-tags.json.gz', import.meta.url))).toString())
+// The stock outlines inside each OpenStreetMap church or tower outline (research/data/period-city/osm-tags.json.gz).
+const tags = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/osm-tags.json.gz', import.meta.url))).toString())
 const inside = way => Object.entries(tags).filter(([, row]) => row.container?.ref === `way/${way}` || row.ref === `way/${way}`)
   .map(([id]) => id)
 

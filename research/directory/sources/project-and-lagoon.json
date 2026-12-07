@@ -1,0 +1,61 @@
+[
+  {
+    "url": "https://doi.org/10.6084/m9.figshare.1293558.v3",
+    "title": "Bathymetry of Lagoon of Venice, 2002",
+    "creator": "Sarretta et al.",
+    "date": "2002",
+    "holder": "figshare",
+    "type": "dataset",
+    "rights": "cleared",
+    "note": {
+      "en": "A 10 m grid of the lagoon bed in 2002, under CC BY 4.0. The editions before 900 derive their natural channels and salt marshes from it, and the map credits it.",
+      "it": "Una griglia a 10 m del fondale lagunare nel 2002, con licenza CC BY 4.0. Le edizioni anteriori al 900 ne ricavano i canali naturali e le barene, e la mappa la cita nei crediti."
+    }
+  },
+  {
+    "url": "https://ndownloader.figshare.com/files/2288070",
+    "title": "Bathymetry of Lagoon of Venice, 2002, raster download (lagoonVe_2002_GBe.tif)",
+    "creator": "Sarretta et al.",
+    "date": "2002",
+    "holder": "figshare",
+    "type": "dataset",
+    "rights": "cleared",
+    "note": {
+      "en": "The raster file of the 2002 bathymetry, which bathymetry.py checks against its SHA-256 before deriving the channels and marshes.",
+      "it": "Il file raster della batimetria del 2002, che bathymetry.py verifica con il suo SHA-256 prima di ricavare canali e barene."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-city/canals-c1200.geojson.gz",
+    "title": "Atlas canals for c. 1200",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The atlas’s own c. 1200 canal export, cited as an input of the Rivoalto archipelago before 900.",
+      "it": "L’esportazione dei canali del 1200 circa dell’atlante, citata come dato di partenza dell’arcipelago di Rivoalto prima del 900."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map",
+    "title": "Venice Over Time on GitHub",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project’s repository. The atlas links it from its header and from the Suggest an edit link on every place card.",
+      "it": "Il repository del progetto. L’atlante vi rimanda dall’intestazione e dal link Proponi una modifica di ogni scheda di luogo."
+    }
+  },
+  {
+    "url": "https://venicexplorer.com/",
+    "title": "VeniceXplorer",
+    "holder": "VeniceXplorer",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The site that the atlas’s header mark links to.",
+      "it": "Il sito a cui rimanda il marchio nell’intestazione dell’atlante."
+    }
+  }
+]

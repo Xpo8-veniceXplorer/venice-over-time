@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "city-east-austrian-sheets-clearance",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The Archivio di Stato di Venezia has not yet given written clearance (nulla osta) for any use of the Austrian cadastre sheets of 1838–1846: crops of the sheets, control-point coordinates read on them, or outlines derived from them. The enquiry has not been sent, and two 1846 Dorsoduro features read on sheets IV and IX depend on it.",
+      "it": "L’Archivio di Stato di Venezia non ha ancora rilasciato il nulla osta scritto per alcun uso delle mappe del catasto austriaco del 1838–1846: ritagli dei fogli, coordinate di punti di controllo lette sui fogli o sagome ricavate da essi. La richiesta non è ancora stata inviata, e due elementi di Dorsoduro del 1846 letti sui fogli IV e IX dipendono da essa."
+    },
+    "settle": {
+      "en": "The archive’s written clearance for each proposed use, with its credit line and any fee.",
+      "it": "Il nulla osta scritto dell’archivio per ciascun uso previsto, con la dicitura di credito e l’eventuale canone."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/cadastre.md",
+      "research/notes/city/period-city.md",
+      "research/notes/city/rialto-accademia-parcel-check.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/san-marco.md",
+      "research/notes/districts/santa-croce.md",
+      "research/notes/districts/ordinary-audit-findings.md"
+    ]
+  },
+  {
+    "id": "city-east-austrian-sheet-dates",
+    "areaEditions": [
+      "cannaregio/1846",
+      "castello/1846",
+      "dorsoduro/1846",
+      "giudecca/1846",
+      "san-marco/1846",
+      "san-polo/1846",
+      "santa-croce/1846"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The Austrian city sheets belong to a series dated 1838–1846, but the survey and correction dates of the individual sheets are not known. The 1846 held-out checks and parcel comparisons need those dates to say which state each sheet records.",
+      "it": "Le mappe austriache della città appartengono a una serie datata 1838–1846, ma le date di rilevamento e di rettifica dei singoli fogli non sono note. I controlli indipendenti e i confronti particellari del 1846 ne hanno bisogno per stabilire quale stato registri ciascun foglio."
+    },
+    "settle": {
+      "en": "The survey and correction dates of each sheet, supplied by the archive in reply to the same enquiry as the clearance.",
+      "it": "Le date di rilevamento e di rettifica di ciascun foglio, fornite dall’archivio in risposta alla stessa richiesta del nulla osta."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/cadastre.md",
+      "research/notes/city/period-city.md",
+      "research/notes/city/rialto-accademia-parcel-check.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/ordinary-audit-findings.md"
+    ]
+  },
+  {
+    "id": "city-east-servi-cut-rights",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The Santa Maria dei Servi demolition cuts the licensed 1808 outlines at parcel edges measured on Austrian sheet Cannaregio VIII. Whether the archive’s clearance must also cover those cut positions, which reach the 1500 block export and the tiles built from it, is an open decision for the owner.",
+      "it": "La demolizione di Santa Maria dei Servi taglia le sagome del 1808, distribuite con licenza, lungo confini di particella misurati sul foglio austriaco Cannaregio VIII. Resta al titolare del progetto decidere se il nulla osta dell’archivio debba coprire anche queste posizioni di taglio, che arrivano all’esportazione degli isolati del 1500 e ai tasselli che ne derivano."
+    },
+    "settle": {
+      "en": "The owner’s decision and, if it is needed, the archive’s clearance for the cut positions.",
+      "it": "La decisione del titolare e, se necessario, il nulla osta dell’archivio per le posizioni di taglio."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-1808-footprint-accuracy",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-polo/1500",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/1500",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Held-out checks on 20 unchanged houses per area put the 1808 parcel vectors within the 3 m target only in San Polo (2.75 m), while the other areas measure 3.66–4.58 m. Whether each area as a whole meets the target is unverified, and the bridges, banks and canal edges that the authors call less accurate are not measured.",
+      "it": "I controlli indipendenti su 20 case invariate per area collocano i vettori particellari del 1808 entro l’obiettivo di 3 m solo a San Polo (2,75 m), mentre le altre aree misurano 3,66–4,58 m. Non è verificato se ciascuna area nel suo insieme rispetti l’obiettivo, e ponti, rive e sponde dei canali, che gli autori indicano come meno precisi, non sono misurati."
+    },
+    "settle": {
+      "en": "Held-out residuals across each whole area, banks and canal edges included, against features unchanged since 1808.",
+      "it": "Scarti indipendenti sull’intera area, rive e sponde comprese, rispetto a elementi invariati dal 1808."
+    },
+    "notes": [
+      "research/notes/city/cadastre.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-austrian-sheet-registration",
+    "areaEditions": [
+      "cannaregio/1846",
+      "castello/1846",
+      "dorsoduro/1846",
+      "giudecca/1846",
+      "san-marco/1846",
+      "san-polo/1846",
+      "santa-croce/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Only nine of the 81 Austrian sheet records have a measured registration error, each for its checked corners only, and the other 72 are not registered. San Marco II (3.45 m) and the San Marco IV pilot (12.44 m) fall outside the 3 m target, and the margins of every registered sheet are unchecked.",
+      "it": "Solo nove delle 81 schede di fogli austriaci hanno un errore di registrazione misurato, limitato agli angoli controllati, e le altre 72 non sono registrate. San Marco II (3,45 m) e il saggio su San Marco IV (12,44 m) superano l’obiettivo di 3 m, e i margini di ogni foglio registrato non sono controllati."
+    },
+    "settle": {
+      "en": "Held-out residuals for each sheet in use, margins included, stated in the edition notes.",
+      "it": "Scarti indipendenti per ogni foglio in uso, margini compresi, riportati nelle note di edizione."
+    },
+    "notes": [
+      "research/notes/city/cadastre.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-1808-austrian-reconciliation",
+    "areaEditions": [
+      "cannaregio/1846",
+      "castello/1846",
+      "dorsoduro/1846",
+      "san-marco/1846",
+      "san-polo/1846",
+      "santa-croce/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "From 1846 to 1913 ordinary buildings are the 1808 parcel walls carried forward, but they have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets. The Cannaregio 1846 coverage note says that the Austrian sheets and local height checks remain to be reconciled.",
+      "it": "Dal 1846 al 1913 gli edifici ordinari sono i muri delle particelle del 1808 riportati in avanti, ma non sono stati confrontati foglio per foglio con le mappe austriache: la verifica delle particelle ha riguardato 21 casi manuali su cinque fogli. La nota di copertura di Cannaregio 1846 indica che fogli austriaci e verifiche locali delle altezze restano da conciliare."
+    },
+    "settle": {
+      "en": "A sheet-by-sheet comparison of the 1808 parcels with the Austrian scans that records each difference.",
+      "it": "Un confronto foglio per foglio tra le particelle del 1808 e le scansioni austriache che registri ogni differenza."
+    },
+    "notes": [
+      "research/notes/city/cadastre.md",
+      "research/notes/city/cadastral-interior-screen.md",
+      "research/notes/city/city-production-inventory.md",
+      "research/notes/city/rialto-accademia-parcel-check.md",
+      "research/notes/districts/san-marco.md",
+      "research/notes/districts/ordinary-audit-findings.md"
+    ]
+  },
+  {
+    "id": "city-east-plan-survey-dates",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The four city plans that define 1846, c. 1863, c. 1886 and 1913 are dated by a revision inscription or by publication, not by survey. The survey dates behind their linework are unknown, so a change they show may predate the edition, as with the Santa Lucia rail yard on Ettling’s plan.",
+      "it": "Le quattro piante che definiscono il 1846, il 1863 circa, il 1886 circa e il 1913 sono datate da un’iscrizione di aggiornamento o dalla pubblicazione, non dal rilievo. Le date dei rilievi alla base del loro disegno non sono note, per cui un cambiamento che mostrano può precedere l’edizione, come per lo scalo ferroviario di Santa Lucia nella pianta di Ettling."
+    },
+    "settle": {
+      "en": "A dated record of the survey behind each plan.",
+      "it": "Un documento datato del rilievo alla base di ciascuna pianta."
+    },
+    "notes": [
+      "research/notes/city/city-evidence.md",
+      "research/notes/city/city-sources.md",
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/castello.md"
+    ]
+  },
+  {
+    "id": "city-east-catastici-reuse",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "castello/c1729",
+      "dorsoduro/c1729",
+      "giudecca/c1729",
+      "san-marco/c1729",
+      "san-polo/c1729",
+      "santa-croce/c1729"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The EPFL repository of the 1740 Catastici export gives no explicit reuse terms, so the atlas cites only aggregate findings. Whether the atlas may publish parcel-linked records, or outputs derived from them, for c. 1729 is unresolved.",
+      "it": "Il repository EPFL dell’esportazione dei Catastici del 1740 non indica condizioni di riuso esplicite, per cui l’atlante ne cita solo risultati aggregati. Resta da chiarire se l’atlante possa pubblicare record collegati alle particelle, o dati da essi derivati, per il 1729 circa."
+    },
+    "settle": {
+      "en": "The EPFL team’s written reuse terms for the May 2026 export.",
+      "it": "Le condizioni di riuso scritte del gruppo EPFL per l’esportazione di maggio 2026."
+    },
+    "holder": "EPFL, Digital Humanities Laboratory",
+    "notes": [
+      "research/notes/city/cadastre.md"
+    ]
+  },
+  {
+    "id": "city-east-catastico-aligned-views",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "castello/1500",
+      "castello/c1729",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-polo/1500",
+      "san-polo/c1729",
+      "santa-croce/1500",
+      "santa-croce/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1500 and c. 1729 block groups give grade-C massing, typological eaves and frontage-aligned roofs. Grading individual ordinary frontages higher needs dated views aligned to a Catastico entry and an 1808 parcel, and building divisions, roof pitches, colours and materials still need local checks.",
+      "it": "Nel 1500 e nel 1729 circa i gruppi di isolati forniscono volumi di grado C, gronde tipologiche e tetti allineati ai fronti. Per dare un grado più alto ai singoli fronti ordinari servono vedute datate allineate a una voce dei Catastici e a una particella del 1808, e partizioni, pendenze dei tetti, colori e materiali richiedono ancora verifiche locali."
+    },
+    "settle": {
+      "en": "Dated views of identified frontages that match a Catastico entry and an 1808 parcel.",
+      "it": "Vedute datate di fronti identificati che corrispondano a una voce dei Catastici e a una particella del 1808."
+    },
+    "notes": [
+      "research/notes/city/period-city-blocks.md"
+    ]
+  },
+  {
+    "id": "city-east-plaster-finishes",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "cannaregio/1997",
+      "cannaregio/today",
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "castello/1997",
+      "castello/today",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "dorsoduro/1997",
+      "dorsoduro/today",
+      "giudecca/1500",
+      "giudecca/c1729",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "giudecca/1997",
+      "giudecca/today",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-marco/today",
+      "san-polo/1500",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "san-polo/1997",
+      "san-polo/today",
+      "santa-croce/1500",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "santa-croce/1997",
+      "santa-croce/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Which plaster colours and finishes did ordinary houses have at each date? The atlas uses grade-C edition palettes, the dated remnants at San Polo 2356–2358 and Palazzo Morosini Cavagnis leave original colours open, and Doglioni and others (2017), which dates finishes building by building, has not been consulted.",
+      "it": "Quali colori e finiture d’intonaco avevano le case ordinarie a ciascuna data? L’atlante usa tavolozze di edizione di grado C, i resti datati di San Polo 2356–2358 e di Palazzo Morosini Cavagnis lasciano aperti i colori originali, e Doglioni e altri (2017), che data le finiture edificio per edificio, non è stato consultato."
+    },
+    "settle": {
+      "en": "Consulting Doglioni, Scappin, Squassina and Trovò (Il Prato, 2017) for dated finishes, building by building.",
+      "it": "La consultazione di Doglioni, Scappin, Squassina e Trovò (Il Prato, 2017) per finiture datate, edificio per edificio."
+    },
+    "holder": "Il Prato, publisher, or a lending library",
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-typology-plates",
+    "areaEditions": [
+      "cannaregio/c1346",
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "castello/c1346",
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "dorsoduro/c1346",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "giudecca/c1346",
+      "giudecca/1500",
+      "giudecca/c1729",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "san-marco/c1346",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-polo/c1346",
+      "san-polo/1500",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/c1346",
+      "santa-croce/1500",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The façade types and the inferred storeys and roof forms of ordinary buildings are grade C, with illustrative dimensions not measured from the plates of the typology studies. Trincanato’s Venezia minore (1948) and Gianighian and Pavanini’s Dietro i palazzi (1984) have not been consulted, and each plate’s address and date must be matched to a traced building before its section is used.",
+      "it": "I tipi di facciata e il numero di piani e le forme dei tetti dedotti per gli edifici ordinari sono di grado C, con dimensioni illustrative non misurate sulle tavole degli studi tipologici. Venezia minore di Trincanato (1948) e Dietro i palazzi di Gianighian e Pavanini (1984) non sono stati consultati, e indirizzo e data di ogni tavola vanno abbinati a un edificio tracciato prima di usarne la sezione."
+    },
+    "settle": {
+      "en": "Both books, with each plate matched to a traced building by address and date.",
+      "it": "I due volumi, con ogni tavola abbinata a un edificio tracciato per indirizzo e data."
+    },
+    "holder": "Lending libraries, through OPAC SBN",
+    "notes": [
+      "research/notes/city/city-evidence.md",
+      "research/notes/city/period-appearance.md",
+      "research/notes/early/early-1200-1346.md"
+    ]
+  },
+  {
+    "id": "city-east-display-views",
+    "areaEditions": [
+      "san-marco/c1346",
+      "san-marco/1500",
+      "san-polo/1500",
+      "dorsoduro/c1729",
+      "san-marco/c1729",
+      "san-polo/c1729"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "piazza-san-marco"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The atlas links to Carpaccio’s Rialto, Bellini’s Procession, Canaletto’s Grand Canal mouth and stone Rialto, the National Gallery and Wallace Collection Canalettos and the Bodley 264 miniature, but may not yet show thumbnails or crops of them beside the 3D scene. The holders’ terms for thumbnails and crops are open or unverified.",
+      "it": "L’atlante rimanda al Rialto di Carpaccio, alla Processione di Bellini, alla foce del Canal Grande e al Rialto in pietra di Canaletto, ai Canaletto della National Gallery e della Wallace Collection e alla miniatura di Bodley 264, ma non può ancora mostrarne miniature o ritagli accanto alla scena 3D. Le condizioni dei detentori per miniature e ritagli sono aperte o non verificate."
+    },
+    "settle": {
+      "en": "Each holder’s written permission, asked for separately for a full-image thumbnail and for crops.",
+      "it": "Il permesso scritto di ciascun detentore, chiesto separatamente per una miniatura dell’immagine intera e per i ritagli."
+    },
+    "holder": "Gallerie dell’Accademia, Royal Collection Trust, Philadelphia Art Museum, National Gallery, Wallace Collection and Bodleian Libraries",
+    "notes": [
+      "research/notes/city/period-appearance.md",
+      "research/notes/early/early-1200-1346.md"
+    ]
+  },
+  {
+    "id": "city-east-1997-aerial-frames",
+    "areaEditions": [
+      "cannaregio/1997",
+      "castello/1997",
+      "dorsoduro/1997",
+      "giudecca/1997",
+      "san-marco/1997",
+      "san-polo/1997",
+      "santa-croce/1997"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "No aerial image from 1997 has been used to check buildings: Landsat’s 30 m pixels show only broad land and water, and the August 1996 orthophoto is available only through a viewing service. Full-resolution colour frames 1284–1286 of the flight of 31 August 1999, and any regional frames nearer 17 September 1997, have not been obtained.",
+      "it": "Nessuna immagine aerea del 1997 è servita a verificare gli edifici: i pixel di 30 m di Landsat mostrano solo terra e acqua alla grande scala, e l’ortofoto dell’agosto 1996 è disponibile solo attraverso un servizio di consultazione. Non sono stati ottenuti i fotogrammi a colori 1284–1286 a piena risoluzione del volo del 31 agosto 1999, né eventuali fotogrammi regionali più vicini al 17 settembre 1997."
+    },
+    "settle": {
+      "en": "The full-resolution frames from the Regione del Veneto or IUAV CIRCE, with confirmation that the IODL 2.0 terms cover them.",
+      "it": "I fotogrammi a piena risoluzione della Regione del Veneto o di IUAV CIRCE, con la conferma che vi si applicano le condizioni IODL 2.0."
+    },
+    "holder": "Regione del Veneto, Aerofototeca; Università Iuav di Venezia, Laboratorio di Geomatica CIRCE",
+    "notes": [
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/city/city-sources.md",
+      "research/notes/city/period-city-modern.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/castello.md",
+      "research/notes/districts/dorsoduro.md",
+      "research/notes/districts/san-marco.md"
+    ]
+  },
+  {
+    "id": "city-east-orthophoto-outlines-rights",
+    "areaEditions": [
+      "cannaregio/1997",
+      "cannaregio/today",
+      "dorsoduro/1997",
+      "santa-croce/1997"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "May outlines traced from the AIMA August 1996 and AGEA 30 May 2012 orthophotos, viewed through the national WMS, be published, and with what credit? The orthophoto record lists only the viewing service, and nine AIMA and three AGEA study outlines in Dorsoduro wait on the answer.",
+      "it": "Si possono pubblicare, e con quale credito, sagome ricavate dalle ortofoto AIMA dell’agosto 1996 e AGEA del 30 maggio 2012 consultate attraverso il WMS nazionale? La scheda delle ortofoto indica solo il servizio di consultazione, e nove sagome di studio AIMA e tre AGEA a Dorsoduro attendono la risposta."
+    },
+    "settle": {
+      "en": "The ministry’s written answer on publishing traced outlines and the credit it requires.",
+      "it": "La risposta scritta del ministero sulla pubblicazione delle sagome ricavate e sul credito richiesto."
+    },
+    "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
+    "notes": [
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/dorsoduro.md",
+      "research/notes/districts/santa-croce.md"
+    ]
+  },
+  {
+    "id": "city-east-today-roof-palette",
+    "areaEditions": [
+      "cannaregio/today",
+      "castello/today",
+      "dorsoduro/today",
+      "giudecca/today",
+      "san-marco/today",
+      "san-polo/today",
+      "santa-croce/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Today’s roof tones come from the 2012 national orthophoto, fourteen years before the edition. The regional 2024 orthophoto, rv:ortofoto_agea_2024, could not be sampled because its service refused every connection from the build machine on 27 November 2026, and its flight dates and reuse terms are not recorded.",
+      "it": "Le tonalità dei tetti di Oggi provengono dall’ortofoto nazionale del 2012, quattordici anni prima dell’edizione. L’ortofoto regionale del 2024, rv:ortofoto_agea_2024, non è stata campionata perché il suo servizio ha rifiutato ogni connessione dalla macchina di build il 27 novembre 2026, e le sue date di volo e condizioni di riuso non sono registrate."
+    },
+    "settle": {
+      "en": "A rerun of the palette script on the 2024 layer from a network the regional service accepts, with its flight dates and terms recorded.",
+      "it": "Una nuova esecuzione dello script delle tavolozze sullo strato del 2024 da una rete accettata dal servizio regionale, con date di volo e condizioni registrate."
+    },
+    "holder": "Regione del Veneto",
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-lidar-cells",
+    "areaEditions": [
+      "cannaregio/today",
+      "castello/today",
+      "dorsoduro/today",
+      "giudecca/today",
+      "san-marco/today",
+      "san-polo/today",
+      "santa-croce/today"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The height check against airborne LiDAR could not run: the PST cells over the atlas have blank acquisition contracts, a direct download of the cell that holds both bridge pilots gave empty files, and the one contracted eastern cell had no building with enough paired returns. Whether those surveys exist, and what their vertical datum is, is unknown.",
+      "it": "La verifica delle altezze con il LiDAR aereo non è stata possibile: le celle PST sull’atlante hanno contratti di acquisizione vuoti, lo scaricamento diretto della cella che contiene i due saggi sui ponti ha dato file vuoti e l’unica cella orientale con contratto non aveva edifici con abbastanza ritorni appaiati. Non si sa se quei rilievi esistano né quale sia il loro riferimento altimetrico."
+    },
+    "settle": {
+      "en": "The ministry’s original DSM and DTM GeoTIFFs for the blank cells, with their vertical datum.",
+      "it": "I GeoTIFF originali DSM e DTM del ministero per le celle vuote, con il loro riferimento altimetrico."
+    },
+    "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
+    "notes": [
+      "research/notes/city/veneto-lidar-verification.md",
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/city/period-city-modern.md"
+    ]
+  },
+  {
+    "id": "city-east-ctrn-dates-datum",
+    "areaEditions": [
+      "cannaregio/1997",
+      "cannaregio/today",
+      "castello/1997",
+      "castello/today",
+      "dorsoduro/1997",
+      "dorsoduro/today",
+      "giudecca/1997",
+      "giudecca/today",
+      "san-marco/1997",
+      "san-marco/today",
+      "san-polo/1997",
+      "san-polo/today",
+      "santa-croce/1997",
+      "santa-croce/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The CTRN eaves heights come from a mosaic based on the 2007 or earlier regional map with later updates, and most records carry a May 2020 processing date. The acquisition date and vertical datum of each survey are unconfirmed, so the persistence of each measured height to Today and to 1997 is assumed.",
+      "it": "Le altezze di gronda CTRN provengono da un mosaico basato sulla carta regionale del 2007 o precedente, con aggiornamenti successivi, e la maggior parte dei record porta una data di elaborazione di maggio 2020. Data di acquisizione e riferimento altimetrico di ciascun rilievo non sono confermati, per cui la persistenza di ogni altezza misurata fino a Oggi e al 1997 è presunta."
+    },
+    "settle": {
+      "en": "The acquisition date and vertical datum of each survey record, from ARPA Veneto.",
+      "it": "Data di acquisizione e riferimento altimetrico di ciascun record di rilievo, forniti da ARPA Veneto."
+    },
+    "holder": "ARPA Veneto",
+    "notes": [
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/city/period-city-modern.md",
+      "research/notes/city/period-city.md",
+      "research/notes/districts/cannaregio.md",
+      "research/notes/districts/castello.md",
+      "research/notes/districts/dorsoduro.md",
+      "research/notes/districts/san-marco.md",
+      "research/notes/districts/ordinary-audit-findings.md"
+    ]
+  },
+  {
+    "id": "city-east-ctrn-outlines",
+    "areaEditions": [
+      "cannaregio/today",
+      "castello/today",
+      "dorsoduro/today",
+      "giudecca/today",
+      "san-marco/today",
+      "san-polo/today",
+      "santa-croce/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Most CTRN survey records in the atlas snapshot keep only three vertices, so they supply eaves but not building outlines. A close-scale re-acquisition failed on 28 November 2026 when the ARPAV service reset every request, and the regional Edifici del Veneto layer describes whole buildings, not the survey’s volume units.",
+      "it": "La maggior parte dei record CTRN nell’istantanea dell’atlante conserva solo tre vertici, per cui fornisce le gronde ma non le sagome degli edifici. Il nuovo prelievo a scala ravvicinata non è riuscito il 28 novembre 2026, perché il servizio ARPAV ha interrotto ogni richiesta, e lo strato regionale Edifici del Veneto descrive edifici interi, non le unità volumetriche del rilievo."
+    },
+    "settle": {
+      "en": "Full CTRN outlines for each eaves record, from the ARPAV service or a download.",
+      "it": "Sagome CTRN complete per ciascun record di gronda, dal servizio ARPAV o da uno scaricamento."
+    },
+    "holder": "ARPA Veneto",
+    "notes": [
+      "research/notes/city/city-survey-evidence.md"
+    ]
+  },
+  {
+    "id": "city-east-sampled-wall-heights",
+    "areaEditions": [
+      "cannaregio/1997",
+      "cannaregio/today",
+      "castello/1997",
+      "castello/today",
+      "dorsoduro/1997",
+      "dorsoduro/today",
+      "giudecca/1997",
+      "giudecca/today",
+      "san-marco/1997",
+      "san-marco/today",
+      "san-polo/1997",
+      "san-polo/today",
+      "santa-croce/1997",
+      "santa-croce/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "In the current fixed draw, 286 of the 670 sampled Today walls have no linked CTRN eaves, and none of the 322 sampled 1997 walls has a linked survey height. Their heights remain estimates until each is linked to a survey or graded to what the evidence supports.",
+      "it": "Nell’estrazione fissa attuale, 286 dei 670 muri di Oggi campionati non hanno una gronda CTRN collegata, e nessuno dei 322 muri campionati del 1997 ha un’altezza di rilievo collegata. Le loro altezze restano stime finché ciascuna non viene collegata a un rilievo o graduata secondo quanto le fonti sostengono."
+    },
+    "settle": {
+      "en": "A survey height linked to each sampled wall, or a grade that states what the evidence supports.",
+      "it": "Un’altezza di rilievo collegata a ciascun muro campionato, o un grado che dichiari ciò che le fonti sostengono."
+    },
+    "notes": [
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/city/period-city-modern.md"
+    ]
+  },
+  {
+    "id": "city-east-carried-back-heights",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The heights carried back to 1846–1913 from the CTRN survey and from the 1808 storey estimates have not been checked against dated photographs across the sample. Survey age, frontage persistence and independent vertical accuracy remain open for historical review.",
+      "it": "Le altezze riportate indietro al 1846–1913 dal rilievo CTRN e dalle stime di piani del 1808 non sono state confrontate con fotografie datate su tutto il campione. Età del rilievo, persistenza dei fronti e precisione altimetrica indipendente restano aperte alla verifica storica."
+    },
+    "settle": {
+      "en": "A comparison of the sampled carried-back heights with dated photographs, to within one storey.",
+      "it": "Un confronto delle altezze campionate riportate indietro con fotografie datate, con uno scarto massimo di un piano."
+    },
+    "notes": [
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-napoleonic-sheets-canal-banks",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "castello/c1729",
+      "castello/1846",
+      "santa-croce/1846",
+      "santa-croce/c1863"
+    ],
+    "places": [
+      "rio-tera-san-leonardo"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "At the San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria canal banks, the 1808 vector edition gives an ambiguous or two-stage result. The original Napoleonic cadastre sheets have not been consulted there.",
+      "it": "Lungo le rive dei rii di San Leonardo, dei Ballini, di Sant’Isepo, dei Do Ponti e di Gesù e Maria, l’edizione vettoriale del 1808 dà un esito ambiguo o in due fasi. I fogli originali del catasto napoleonico non vi sono stati consultati."
+    },
+    "settle": {
+      "en": "The original Napoleonic sheets for those banks, unless a usable online copy turns up.",
+      "it": "I fogli napoleonici originali per quelle rive, a meno che non emerga una copia in rete utilizzabile."
+    },
+    "holder": "Archivio di Stato di Venezia, Censo stabile",
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-canal-fill-dates",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "castello/c1729",
+      "castello/1846",
+      "santa-croce/1846",
+      "santa-croce/c1863"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The fill dates of the Rio de Sant’Isepo, the Rio dei Do Ponti behind the church, the Rio dei Ballini and the Rio de Gesù e Maria rest on two lists that both derive from Zucchetta, so they count as one source. The municipal works file for each nineteenth-century canal fill has not been consulted.",
+      "it": "Le date di interramento del rio de Sant’Isepo, del rio dei Do Ponti dietro la chiesa, del rio dei Ballini e del rio de Gesù e Maria si basano su due elenchi che derivano entrambi da Zucchetta, e valgono quindi come una sola fonte. Il fascicolo dei lavori municipali di ciascun interramento ottocentesco non è stato consultato."
+    },
+    "settle": {
+      "en": "The municipal works file for each fill.",
+      "it": "Il fascicolo dei lavori municipali di ciascun interramento."
+    },
+    "holder": "Archivio Municipale di Venezia",
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-fills-straddling-1846",
+    "areaEditions": [
+      "cannaregio/1846",
+      "santa-croce/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Several fills fall close to 1846 on either side. The Lista di Spagna and Pensieri fills take the majority date by default, and the Rio Terà del Cristo and Drio la Chiesa reaches of the Do Ponti are unresolved between 1818 and 1850, because Romanelli’s 1818 plan covers only the Guglie–Anconetta reach.",
+      "it": "Diversi interramenti cadono a ridosso del 1846, prima o dopo. Per la Lista di Spagna e i Pensieri si adotta la data prevalente, e i tratti del Rio Terà del Cristo e di Drio la Chiesa dei Do Ponti restano incerti tra il 1818 e il 1850, perché la pianta di Romanelli del 1818 copre solo il tratto tra le Guglie e l’Anconetta."
+    },
+    "settle": {
+      "en": "A reading of these reaches on the plan revised through 1846 and on the Austrian sheets.",
+      "it": "La lettura di questi tratti sulla pianta aggiornata al 1846 e sui fogli austriaci."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-church-demolitions-tassini",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "castello/1846",
+      "dorsoduro/1846",
+      "san-marco/1846",
+      "san-polo/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Twelve demolitions of churches and an oratory after 1808, among them San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
+      "it": "Dodici demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for each demolition date.",
+      "it": "Un documento primario o una seconda fonte indipendente per la data di ciascuna demolizione."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-earlier-churches",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "castello/1500",
+      "castello/c1729",
+      "dorsoduro/1500",
+      "dorsoduro/c1729",
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-polo/1500",
+      "san-polo/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Where a church was rebuilt after 1500 or c. 1729, the atlas draws the earlier church as the present outline at 9 m, or lets the present outline stand in with height D, because no source gives the earlier form. The earlier churches’ plans, heights and towers are unknown, and the old Fava chapel and the Scuola Dalmata’s earlier building have no outline in 1500.",
+      "it": "Dove una chiesa fu ricostruita dopo il 1500 o il 1729 circa, l’atlante disegna la chiesa precedente come la sagoma attuale a 9 m, oppure usa la sagoma attuale come sostituto con altezza D, perché nessuna fonte ne indica la forma. Impianti, altezze e campanili delle chiese precedenti non sono noti, e la vecchia cappella della Fava e l’edificio precedente della Scuola Dalmata non hanno sagoma nel 1500."
+    },
+    "settle": {
+      "en": "A dated plan, view or description of each earlier church.",
+      "it": "Una pianta, una veduta o una descrizione datata di ciascuna chiesa precedente."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-roof-coverings",
+    "areaEditions": [
+      "cannaregio/c1200",
+      "cannaregio/c1346",
+      "cannaregio/1500",
+      "castello/c1200",
+      "castello/c1346",
+      "castello/1500",
+      "dorsoduro/c1200",
+      "dorsoduro/c1346",
+      "dorsoduro/1500",
+      "giudecca/c1200",
+      "giudecca/c1346",
+      "giudecca/1500",
+      "san-marco/c1200",
+      "san-marco/c1346",
+      "san-marco/1500",
+      "san-polo/c1200",
+      "san-polo/c1346",
+      "san-polo/1500",
+      "santa-croce/c1200",
+      "santa-croce/c1346",
+      "santa-croce/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "What share of houses had straw, shingle or tile roofs in c. 1200, c. 1346 and 1500? Dorigo’s examples identify parishes, not buildings, and the original folios, territorial scope and enforcement of the 1341 restriction on reed or straw roofing that Cecchetti reports remain open.",
+      "it": "Quale quota delle case aveva tetti di paglia, di scandole o di coppi nel 1200 circa, nel 1346 circa e nel 1500? Gli esempi di Dorigo indicano parrocchie, non edifici, e restano aperti i fogli originali, l’ambito territoriale e l’applicazione del divieto del 1341 di coperture in canna o paglia riportato da Cecchetti."
+    },
+    "settle": {
+      "en": "The original 1341 and 1353 records and dated, building-level evidence of roof coverings.",
+      "it": "I documenti originali del 1341 e del 1353 e prove datate delle coperture, edificio per edificio."
+    },
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-altana-earliest-source",
+    "areaEditions": [
+      "cannaregio/1500",
+      "castello/1500",
+      "dorsoduro/1500",
+      "giudecca/1500",
+      "san-marco/1500",
+      "san-polo/1500",
+      "santa-croce/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "What is the earliest dated Venetian source that explicitly shows or locates an altana on a roof? Carpaccio depicts the rooftop form in 1496, but the earliest construction and the individual roofs that bore these platforms remain open.",
+      "it": "Qual è la più antica fonte veneziana datata che mostri o localizzi esplicitamente un’altana su un tetto? Carpaccio raffigura la piattaforma sul tetto nel 1496, ma restano aperti la costruzione più antica e i singoli tetti che portavano queste piattaforme."
+    },
+    "settle": {
+      "en": "A dated record or view that ties an altana to an identified roof.",
+      "it": "Un documento o una veduta datata che colleghi un’altana a un tetto identificato."
+    },
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-boarding-platforms-1997",
+    "areaEditions": [
+      "cannaregio/1997",
+      "cannaregio/today",
+      "castello/1997",
+      "santa-croce/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Of the boarding structures that match mapped ferry facilities, 12 remain uncertain in the August 1996 aerial, and the Certosa pier’s attribution is unresolved. The 1997 configuration of the roofed platform at Ferrovia by the Scalzi is unresolved too, so it first appears in Today.",
+      "it": "Tra le strutture d’imbarco che corrispondono a pontili mappati, 12 restano incerte nell’aerofoto dell’agosto 1996, e l’attribuzione del pontile della Certosa non è risolta. Anche la configurazione nel 1997 del pontile coperto di Ferrovia agli Scalzi non è risolta, per cui compare solo in Oggi."
+    },
+    "settle": {
+      "en": "Dated imagery or operator records of each platform close to 17 September 1997.",
+      "it": "Immagini datate o documenti del gestore per ciascun pontile, vicini al 17 settembre 1997."
+    },
+    "notes": [
+      "research/notes/city/city-geography.md",
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/districts/ferry-platforms.csv"
+    ]
+  },
+  {
+    "id": "city-east-rialto-dimensions",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-marco/today",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "san-polo/1997",
+      "san-polo/today"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The stone Rialto model matches 20 of the 21 dimensions on Rondelet’s 1841 drawing, but its ground length is unresolved. Guerra and Fanello’s 2011 photogrammetric and laser survey, which would give a modern numeric check, is not available.",
+      "it": "Il modello del Rialto in pietra corrisponde a 20 delle 21 misure del disegno di Rondelet del 1841, ma la sua lunghezza a terra resta irrisolta. Il rilievo fotogrammetrico e laser di Guerra e Fanello del 2011, che darebbe un controllo numerico moderno, non è disponibile."
+    },
+    "settle": {
+      "en": "Guerra and Fanello’s numeric survey, compared with the model.",
+      "it": "Il rilievo numerico di Guerra e Fanello, confrontato con il modello."
+    },
+    "holder": "Università Iuav di Venezia",
+    "notes": [
+      "research/notes/city/landmark-source-comparisons.md"
+    ]
+  },
+  {
+    "id": "city-east-accademia-iron-bridge-works",
+    "areaEditions": [
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "san-marco/1846",
+      "san-marco/c1863"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Revellini and Tassini independently date the opening of Neville’s iron Accademia bridge to 1854, but the start of works around 1852 rests on Revellini alone.",
+      "it": "Revellini e Tassini datano in modo indipendente l’apertura del ponte di ferro di Neville all’Accademia al 1854, ma l’inizio dei lavori verso il 1852 si basa solo su Revellini."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the start of works.",
+      "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-accademia-iron-bridge-colour",
+    "areaEditions": [
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "What colour was the exposed finish of the iron Accademia bridge at its opening in 1854 and in c. 1863, c. 1886 and 1913? The opening notice gives no coating details, and a photograph of about 1900 supports only a relatively dark tone.",
+      "it": "Di che colore era la finitura a vista del ponte di ferro dell’Accademia all’apertura nel 1854 e nel 1863 circa, nel 1886 circa e nel 1913? L’avviso di apertura non indica la verniciatura, e una fotografia del 1900 circa sostiene solo un tono relativamente scuro."
+    },
+    "settle": {
+      "en": "Dated evidence of the coats applied, such as works records or colour images.",
+      "it": "Prove datate delle mani di vernice applicate, come documenti dei lavori o immagini a colori."
+    },
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-accademia-bridge-measurements",
+    "areaEditions": [
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "dorsoduro/1997",
+      "dorsoduro/today",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-marco/today"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The later Accademia arches follow the 48 m chord and 6 m rise of Miozzi’s 1932 report as quoted by Revellini, but the report itself has not been found online. The historic alignment, landing positions and tread geometry, and the iron bridge’s metalwork and deck, remain approximations.",
+      "it": "Gli archi successivi dell’Accademia seguono la corda di 48 m e la freccia di 6 m della relazione di Miozzi del 1932 citata da Revellini, ma la relazione stessa non è stata trovata in rete. Allineamento storico, posizione degli approdi e geometria dei gradini, come pure carpenteria metallica e impalcato del ponte di ferro, restano approssimazioni."
+    },
+    "settle": {
+      "en": "Miozzi’s 1932 report and measured drawings of the iron and timber bridges.",
+      "it": "La relazione di Miozzi del 1932 e disegni quotati del ponte di ferro e di quello in legno."
+    },
+    "notes": [
+      "research/notes/city/landmark-source-comparisons.md",
+      "research/notes/city/city-landmarks.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-accademia-1984-rebuild",
+    "areaEditions": [
+      "dorsoduro/1997",
+      "san-marco/1997"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Art Bonus dates the visible works on the Accademia bridge to 1985, but the 1984 start rests on Wikipedia, and the designer’s project list could not be reopened. Ballio’s article on the 1984–86 rebuild in L’Industria Italiana delle Costruzioni no. 194 (December 1987) has not been found online.",
+      "it": "Art Bonus data al 1985 i lavori visibili sul ponte dell’Accademia, ma l’inizio nel 1984 si basa su Wikipedia, e l’elenco dei progetti del progettista non si è potuto riaprire. L’articolo di Ballio sulla ricostruzione del 1984–86 in L’Industria Italiana delle Costruzioni n. 194 (dicembre 1987) non è stato trovato in rete."
+    },
+    "settle": {
+      "en": "Ballio’s article or another independent source for the start of works.",
+      "it": "L’articolo di Ballio o un’altra fonte indipendente per l’inizio dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-scalzi-iron-bridge",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "santa-croce/1846",
+      "santa-croce/c1863"
+    ],
+    "places": [
+      "ponte-degli-scalzi"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1858 date of the iron bridge at the Scalzi rests on a single source: other pages repeat the same catalogue, and Tassini (1872) gives nothing.",
+      "it": "La data del 1858 del ponte di ferro agli Scalzi si basa su una sola fonte: altre pagine ripetono lo stesso catalogo, e Tassini (1872) non dice nulla."
+    },
+    "settle": {
+      "en": "A primary record or an independent second source for the bridge’s construction.",
+      "it": "Un documento primario o una seconda fonte indipendente per la costruzione del ponte."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  }
+]

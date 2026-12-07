@@ -18,7 +18,7 @@
     "run": "san-polo-1997-wave2-c0246a4b",
     "drawnAt": "c0246a4b338e871fcb53876a78bf10ad235c8851",
     "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
-    "revisionNote": "The tiles, roofscape and data/period-city are identical at both revisions; the reader grades were re-run on the reviewed revision with the same result.",
+    "revisionNote": "The tiles, roofscape and research/data/period-city are identical at both revisions; the reader grades were re-run on the reviewed revision with the same result.",
     "eraId": "1997",
     "area": "san-polo",
     "inventoryComplete": true,
@@ -307,7 +307,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 1. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/410353937 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 41% of the wall with a weighted median eaves of 22.20 m (-7.12 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+        "record": "Draw 1. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/410353937 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 41% of the wall with a weighted median eaves of 22.20 m (-7.12 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
       },
       {
         "id": "osm-20223010-9bc228c2fedcee53",
@@ -355,7 +355,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 2. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/4182882 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 58% of the wall with a weighted median eaves of 14.28 m (+0.80 m)."
+        "record": "Draw 2. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/4182882 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 58% of the wall with a weighted median eaves of 14.28 m (+0.80 m)."
       },
       {
         "id": "osm-20223010-54bfc881731a438c",
@@ -547,7 +547,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 6. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138843130 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 32% of the wall with a weighted median eaves of 13.25 m (+1.83 m)."
+        "record": "Draw 6. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138843130 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 32% of the wall with a weighted median eaves of 13.25 m (+1.83 m)."
       },
       {
         "id": "osm-20223010-3dc05c105fc909f9",
@@ -643,7 +643,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 8. Wall 15 m equals the explicit OSM height on way/1012376903 (height=15, overlap 0.9374) in data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
+        "record": "Draw 8. Wall 15 m equals the explicit OSM height on way/1012376903 (height=15, overlap 0.9374) in research/data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
       },
       {
         "id": "osm-20804300-9c6cfb4d93f9f7f2",
@@ -931,7 +931,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 14. Wall 4.2 m equals the explicit OSM height on way/1012380618 (height=4.2, overlap 0.9311) in data/period-city/osm-tags.json.gz. CTRN units overlap 90% of the wall with a weighted median eaves of 15.90 m (-11.70 m). The difference exceeds twice the storey-model RMSE (2.63 m); flagged for local review. CTRN unit 2843424 alone covers about 81% of the wall and all intersecting units about 90%, yet only 22% of unit 2843424 lies on it. The 4.2 m OSM tag is traceable and the pipeline method gives C; the shaded interior in both aerials is consistent with a low structure but does not establish its 1997 height, which stays unresolved against the survey."
+        "record": "Draw 14. Wall 4.2 m equals the explicit OSM height on way/1012380618 (height=4.2, overlap 0.9311) in research/data/period-city/osm-tags.json.gz. CTRN units overlap 90% of the wall with a weighted median eaves of 15.90 m (-11.70 m). The difference exceeds twice the storey-model RMSE (2.63 m); flagged for local review. CTRN unit 2843424 alone covers about 81% of the wall and all intersecting units about 90%, yet only 22% of unit 2843424 lies on it. The 4.2 m OSM tag is traceable and the pipeline method gives C; the shaded interior in both aerials is consistent with a low structure but does not establish its 1997 height, which stays unresolved against the survey."
       },
       {
         "id": "osm-19269730-38f2478c00ec5973",
@@ -979,7 +979,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 15. Wall 26 m equals the explicit OSM height on way/815455016 (height=26, overlap 0.9368) in data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
+        "record": "Draw 15. Wall 26 m equals the explicit OSM height on way/815455016 (height=26, overlap 0.9368) in research/data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
       },
       {
         "id": "osm-1388430950-e98c7e7b8d7dc461",
@@ -1075,7 +1075,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 17. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289123 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 4% of the wall with a weighted median eaves of 16.76 m (-1.68 m)."
+        "record": "Draw 17. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289123 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 4% of the wall with a weighted median eaves of 16.76 m (-1.68 m)."
       },
       {
         "id": "osm-20223010-bb268864c13a68d3",
@@ -1123,7 +1123,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 18. Wall 30 m is the OpenFreeMap render height from OSM way 815442215 (a Frari building part, height=30). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (docs/period-city.md, Grades). CTRN units overlap 9% of the wall with a weighted median eaves of 27.30 m (+2.70 m)."
+        "record": "Draw 18. Wall 30 m is the OpenFreeMap render height from OSM way 815442215 (a Frari building part, height=30). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (research/notes/city/period-city.md, Grades). CTRN units overlap 9% of the wall with a weighted median eaves of 27.30 m (+2.70 m)."
       },
       {
         "id": "osm-8154422150-2896174feb968c54",
@@ -1171,7 +1171,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 19. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289133 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 38% of the wall with a weighted median eaves of 15.53 m (-0.45 m)."
+        "record": "Draw 19. Wall 15.08 m equals the pipeline row (osm-levels). OSM relation/2289133 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 38% of the wall with a weighted median eaves of 15.53 m (-0.45 m)."
       },
       {
         "id": "osm-20223010-41cb858c4c004334",
@@ -1459,7 +1459,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 25. Wall 28 m is the OpenFreeMap render height from OSM way 138841819 (Basilica dei Frari outline, height=28). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (docs/period-city.md, Grades). CTRN units overlap 45% of the wall with a weighted median eaves of 20.29 m (+7.71 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
+        "record": "Draw 25. Wall 28 m is the OpenFreeMap render height from OSM way 138841819 (Basilica dei Frari outline, height=28). The pipeline row has only a type median (13.995 m), so the bake keeps the tagged height (research/notes/city/period-city.md, Grades). CTRN units overlap 45% of the wall with a weighted median eaves of 20.29 m (+7.71 m). The difference exceeds twice the storey-model RMSE (2.63 m), but the units cover less than half of the wall; flagged for local review."
       },
       {
         "id": "osm-1388418192-1c93c42468588003",

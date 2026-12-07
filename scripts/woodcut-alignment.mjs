@@ -1,6 +1,6 @@
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
-import controls from '../data/woodcut-controls.json' with { type: 'json' }
+import controls from '../research/data/woodcut-controls.json' with { type: 'json' }
 
 const radians = Math.PI / 180
 const metresPerDegree = 6371008.8 * radians

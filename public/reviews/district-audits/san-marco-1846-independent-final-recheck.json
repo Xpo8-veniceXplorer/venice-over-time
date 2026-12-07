@@ -31,7 +31,7 @@
       "finding": "Parcel walls cut by kept walls to less than half of their parcel claimed the full 1808 outline; the Mint was a 36 m² remnant of its 1,174 m² parcel.",
       "source": "findings[0], bakeCorrections[0] (57 IDs)",
       "fix": "I2 entry bakeCorrections[0], cause remnants, applied.",
-      "evidence": "26 of the 57 have no wall in 1846 or 1913, among them the Mint, epfl1808-15799. The 31 that stand draw 4–49% of their 1808 parcel (measured in UTM 33N against data/period-city/parcels-1846.geojson.gz), and every one carries the bilingual note that other walls, landmarks or water cover most of the parcel and that the height is estimated for the whole parcel. None has a piece narrower than about 3 m (a 1.45 m inward offset leaves each piece). The 1846 views show the Zecca standing on the Mint site with no sliver beside it.",
+      "evidence": "26 of the 57 have no wall in 1846 or 1913, among them the Mint, epfl1808-15799. The 31 that stand draw 4–49% of their 1808 parcel (measured in UTM 33N against research/data/period-city/parcels-1846.geojson.gz), and every one carries the bilingual note that other walls, landmarks or water cover most of the parcel and that the height is estimated for the whole parcel. None has a piece narrower than about 3 m (a 1.45 m inward offset leaves each piece). The 1846 views show the Zecca standing on the Mint site with no sliver beside it.",
       "outcome": "holds"
     },
     {
@@ -61,7 +61,7 @@
       "finding": "Kept modern massing with no evidence key fell back to the district record with D.",
       "source": "bakeCorrections[2] (77 IDs)",
       "fix": "I2 entry bakeCorrections[2], cause kept-walls, applied to 76 of the 77.",
-      "evidence": "49 walls follow their 1808 parcel as period-city-kept and 27 take their Today height as period-city-persisted, including the Ala Napoleonica wall at 19.01 m; the seeded draw of 12 found each at its parcel’s height and grades or its Today height. The held wall at Campo San Gallo stays at 19 m with no evidence key, so its card shows height, appearance and date D, although the 1846 audit of this very wall matched it to 1808 parcel 1649 and to frontage 1570 of the Austrian San Marco IV sheet (docs/district-work/ordinary-audit-findings.md). bake-i2-corrections.json cause kept-walls: “Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.” The outcome record marks the entry applied and does not list the walls it left out.",
+      "evidence": "49 walls follow their 1808 parcel as period-city-kept and 27 take their Today height as period-city-persisted, including the Ala Napoleonica wall at 19.01 m; the seeded draw of 12 found each at its parcel’s height and grades or its Today height. The held wall at Campo San Gallo stays at 19 m with no evidence key, so its card shows height, appearance and date D, although the 1846 audit of this very wall matched it to 1808 parcel 1649 and to frontage 1570 of the Austrian San Marco IV sheet (research/notes/districts/ordinary-audit-findings.md). bake-i2-corrections.json cause kept-walls: “Walls with a whole-wall audit, a card, frontage, hold or relief keep their massing.” The outcome record marks the entry applied and does not list the walls it left out.",
       "outcome": "fails"
     },
     {
@@ -74,7 +74,7 @@
       ],
       "finding": "The San Giorgio bell tower is the modern placeholder block; carry back the 1970 survey model.",
       "source": "bakeCorrections[3], listed as not blocking",
-      "fix": "Not applied by I2 (cause san-giorgio-tower). F-CS’s PR #286 (merged) adds the card san-giorgio-1846-1913-campanile, which grades Mazzoleni’s readings at height C once I3 bakes the 1970 model into slots 2–5 (docs/period-city.md, “Arsenale workshops and the San Giorgio campanile after I2”).",
+      "fix": "Not applied by I2 (cause san-giorgio-tower). F-CS’s PR #286 (merged) adds the card san-giorgio-1846-1913-campanile, which grades Mazzoleni’s readings at height C once I3 bakes the 1970 model into slots 2–5 (research/notes/city/period-city.md, “Arsenale workshops and the San Giorgio campanile after I2”).",
       "evidence": "The two walls stand at 71 and 51 m, period-city-typology, evidence key k9, graded position, footprint, height and roof C, appearance D and date B from san-giorgio-campanile-rebuilt (1774–1791); I2 changed only the date grade, and the height was already C. The card calls the 71 m the Today height, assuming the tower persisted, from OpenStreetMap’s overall height for way 397824459, while Mazzoleni’s 1970 survey, which the 1997 and Today scene draws, puts the roof seat at about 56–57 m and the apex at about 69–70.5 m. The 71 m wall carries a roof tier to 71.95 m, so the drawn eaves stand about 14 m above the surveyed roof seat and the drawn top above the surveyed apex: height C overstates the evidence. The final review left the item not blocking because it read the height as D. That holds in 1913, where the card grades the height D, but not in 1846. Rendered again on 87ed445c, after PR #286: unchanged until I3.",
       "outcome": "fails"
     },
@@ -135,7 +135,7 @@
         "appearance",
         "date"
       ],
-      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key.",
+      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of research/notes/districts/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key.",
       "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
       "blocking": true
     },
@@ -149,7 +149,7 @@
         "1846"
       ],
       "finding": "Not applied by I2; the tower is still the 71 m modern block, and its card grades that height C from OpenStreetMap’s overall height, while the 1970 survey that the 1997 and Today scene draws puts the roof seat at about 56–57 m.",
-      "change": "I3: bake Mazzoleni’s 1970 model into slots 2–5 as docs/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card san-giorgio-1846-1913-campanile from PR #286 (F-CS) applies. Until then the wall’s height reads C where D is supported.",
+      "change": "I3: bake Mazzoleni’s 1970 model into slots 2–5 as research/notes/city/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card san-giorgio-1846-1913-campanile from PR #286 (F-CS) applies. Until then the wall’s height reads C where D is supported.",
       "blocking": true
     }
   ],

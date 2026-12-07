@@ -1,0 +1,821 @@
+{
+  "c1200": {
+    "absorbed": {
+      "medieval-cannaregio-early": 1.0,
+      "medieval-castello-early": 0.746,
+      "medieval-dorsoduro-early": 0.812,
+      "medieval-rialto-market-early": 1.0,
+      "medieval-san-marco-mercatoria-early": 1.0,
+      "medieval-san-polo-early": 1.0,
+      "medieval-santa-croce-early": 1.0
+    },
+    "blockGroups": 960,
+    "byArea": {
+      "cannaregio": {
+        "blockGroups": 186,
+        "openPlots": 561,
+        "roofUnits": 1850
+      },
+      "castello": {
+        "blockGroups": 163,
+        "openPlots": 397,
+        "roofUnits": 1554
+      },
+      "dorsoduro": {
+        "blockGroups": 156,
+        "openPlots": 443,
+        "roofUnits": 1435
+      },
+      "giudecca": {
+        "blockGroups": 0,
+        "openPlots": 0,
+        "roofUnits": 0
+      },
+      "san-marco": {
+        "blockGroups": 241,
+        "openPlots": 583,
+        "roofUnits": 1667
+      },
+      "san-polo": {
+        "blockGroups": 121,
+        "openPlots": 188,
+        "roofUnits": 1255
+      },
+      "santa-croce": {
+        "blockGroups": 93,
+        "openPlots": 163,
+        "roofUnits": 1017
+      }
+    },
+    "bySetting": {
+      "core": {
+        "masonryShare": 0.309,
+        "openPlots": 178,
+        "openShare": 0.0435,
+        "roofUnits": 3913,
+        "shingleShare": 0.5438,
+        "storeys": {
+          "1": 2704,
+          "2": 1209
+        },
+        "strawShare": 0.0,
+        "target": {
+          "masonry": 0.3,
+          "masonryRange": [
+            20,
+            40
+          ],
+          "open": 0,
+          "tile": 0.45,
+          "tileRange": [
+            30,
+            60
+          ]
+        },
+        "tileShare": 0.4562
+      },
+      "outskirts": {
+        "masonryShare": 0.0524,
+        "openPlots": 2157,
+        "openShare": 0.3072,
+        "roofUnits": 4865,
+        "shingleShare": 0.0448,
+        "storeys": {
+          "1": 4865
+        },
+        "strawShare": 0.8294,
+        "target": {
+          "masonry": 0.05,
+          "masonryRange": [
+            0,
+            10
+          ],
+          "open": 0.3,
+          "tile": 0.125,
+          "tileRange": [
+            5,
+            20
+          ]
+        },
+        "tileShare": 0.1258
+      }
+    },
+    "churchSites": {
+      "angelo-raffaele": "roof-epfl1808-15975-block-a38097420cb2f8ce",
+      "san-bartolomeo": "roof-epfl1808-15882-block-7c9fc0bf5f0545c8",
+      "san-benetto": "roof-epfl1808-15887-block-dd0b0c2165882eaa",
+      "san-biagio": "roof-epfl1808-14063-block-a7a243d3913a0eb4",
+      "san-cassiano": "roof-epfl1808-15908-block-14276c9c2b96e226",
+      "san-giacomo-dall-orio": "roof-epfl1808-15926-block-07d9fda0a59e4d9f",
+      "san-giacomo-di-rialto": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+      "san-giovanni-in-bragora": "roof-epfl1808-15781-block-6c89d49cdc3d6265",
+      "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
+      "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+      "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
+      "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
+      "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
+      "san-polo": "roof-epfl1808-15914-block-fd5d16ef0eb9533c",
+      "san-salvador": "roof-epfl1808-15824-block-0b82a16f387de86c",
+      "san-samuele": "roof-epfl1808-15938-block-c324d0909791e7ca",
+      "san-silvestro": "roof-epfl1808-15901-block-f15d632176f8af9f",
+      "san-simeone-profeta": "roof-epfl1808-15930-block-afa443797d10160c",
+      "san-stae": "roof-epfl1808-15925-block-9dfb2199c8bb307c",
+      "san-toma": "roof-epfl1808-15948-block-81b1eb945f14cf35",
+      "san-zan-degola": "roof-epfl1808-1198-block-9fc7490983705f45",
+      "san-zulian": "roof-epfl1808-15888-block-c2d5a3431f99af18",
+      "santa-lucia": "roof-epfl1808-15869-block-fc53b56142266bef",
+      "santa-maria-della-carita": "roof-epfl1808-16003-block-d0d0d859ec336d0a",
+      "santa-maria-formosa": "roof-epfl1808-16870-block-f47a7a7cc05ba74c",
+      "santa-maria-mater-domini": "roof-epfl1808-15922-block-f38dc65e40c01115",
+      "santa-maria-zobenigo": "roof-epfl1808-15818-block-97ae241c3669338f",
+      "santa-sofia": "roof-epfl1808-15825-way-14800-block-90c381c497fd13e7",
+      "santi-apostoli": "roof-epfl1808-15825-block-5e454e560881d7e2",
+      "santi-simone-e-giuda": "roof-epfl1808-15932-block-9e641de7d9b814c2"
+    },
+    "dropped": {
+      "churchSite": 31,
+      "edgeBand": 2,
+      "institutional": 13,
+      "openPassage": 262,
+      "outsideOrCut": 3447,
+      "sliver": 983
+    },
+    "gzipBytes": 741742,
+    "landmarks": {
+      "campanili": [
+        "san-samuele"
+      ],
+      "campaniliNotDrawn": {
+        "san-cassiano": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-cassiano"
+          ]
+        },
+        "san-moise": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-moise"
+          ]
+        },
+        "san-salvador": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-salvador"
+          ]
+        },
+        "san-zaccaria": {
+          "reason": "first-date-after-edition",
+          "sourceIds": [
+            "dorigo-1995",
+            "osm-zaccaria-campanile"
+          ]
+        }
+      },
+      "churches": [
+        "angelo-raffaele",
+        "san-bartolomeo",
+        "san-benetto",
+        "san-cassiano",
+        "san-giacomo-di-rialto",
+        "san-gregorio",
+        "san-moise",
+        "san-pietro-di-castello",
+        "san-salvador",
+        "san-samuele",
+        "san-silvestro",
+        "san-toma",
+        "san-zaccaria",
+        "san-zulian",
+        "santa-maria-della-carita",
+        "santa-maria-formosa",
+        "santa-maria-mater-domini",
+        "santa-maria-zobenigo",
+        "santi-apostoli"
+      ],
+      "notDrawn": {
+        "basilica-di-san-marco": "left-to-site",
+        "san-biagio": "first-date-after-edition",
+        "san-giacomo-dall-orio": "left-to-site",
+        "san-giorgio-maggiore": "left-to-site",
+        "san-giovanni-in-bragora": "first-date-after-edition",
+        "san-marcuola": "first-date-after-edition",
+        "san-marziale": "first-date-after-edition",
+        "san-nicolo-dei-mendicoli": "first-date-after-edition",
+        "san-pantalon": "first-date-after-edition",
+        "san-polo": "first-date-after-edition",
+        "san-simeone-profeta": "first-date-after-edition",
+        "san-stae": "left-to-site",
+        "san-stin": "no-1808-parcel",
+        "san-trovaso": "not-listed-for-edition",
+        "san-zan-degola": "left-to-site",
+        "sant-agostin": "no-1808-parcel",
+        "sant-eufemia": "left-to-site",
+        "santa-croce-della-giudecca": "not-listed-for-edition",
+        "santa-lucia": "no-fit-in-parcel",
+        "santa-marina": "first-date-after-edition",
+        "santa-sofia": "no-fit-in-parcel",
+        "santa-ternita": "no-1808-parcel",
+        "santi-biagio-e-cataldo": "left-to-site",
+        "santi-simone-e-giuda": "first-date-after-edition",
+        "santo-stefano": "not-listed-for-edition"
+      },
+      "palaces": []
+    },
+    "openPlots": 2335,
+    "outlineOnly1500Groups": [
+      "block-before-dogana-da-mar-built",
+      "block-before-trinita-cleared-for-salute",
+      "block-giudecca-san-biagio-east-frontage-block-1500",
+      "block-giudecca-sant-eufemia-west-frontage-block-1500"
+    ],
+    "removedM2": {
+      "arsenale-vecchio-ground": 18881,
+      "c1200-giudecca-channel-1": 2044,
+      "c1200-lagoon-1": 1084,
+      "c1200-medieval-grand-canal-1": 6870,
+      "c1200-olivolo-channel-1": 2419,
+      "c1200-olivolo-channel-2": 1,
+      "c1200-san-marco-basin-1": 4644,
+      "c1200-san-marco-basin-2": 0,
+      "c1200-san-marco-basin-3": 0,
+      "crociferi-islet": 2763,
+      "ducal-basilica": 2929,
+      "ducal-basilica-west": 197,
+      "ducal-campanile": 144,
+      "ducal-ziani-basin": 1588,
+      "ducal-ziani-piazzetta": 918,
+      "ducal-ziani-towers": 278,
+      "giudecca-west-church": 3573,
+      "medieval-arsenale-corner-towers": 107,
+      "medieval-arsenale-old-sheds": 3650,
+      "medieval-arsenale-vecchio": 4557,
+      "medieval-arsenale-walls": 384,
+      "medieval-arsenale-water-gate": 61,
+      "medieval-arsenale-yard-ground-early": 26398,
+      "medieval-badoer-low-ground": 3812,
+      "medieval-ca-farsetti": 698,
+      "medieval-ca-loredan": 618,
+      "medieval-canals": 228426,
+      "medieval-cannaregio-channel": 5143,
+      "medieval-cannaregio-north-marsh": 1214,
+      "medieval-castello-olivolo-channel": 2406,
+      "medieval-giudecca-back-marsh": 1628,
+      "medieval-giudecca-channel": 2045,
+      "medieval-giudecca-early": 353,
+      "medieval-grand-canal": 6871,
+      "medieval-misericordia-marsh": 168,
+      "medieval-olivolo-precinct": 19695,
+      "medieval-rialto-boats": 56,
+      "medieval-rialto-market-open": 1617,
+      "medieval-riva-del-carbon-timber": 82,
+      "medieval-san-daniele-lake": 890,
+      "medieval-san-giorgio-monastic-ground": 18669,
+      "medieval-san-silvestro-palace": 631,
+      "medieval-zanipolo-marsh": 0,
+      "rio-de-la-maddalena-fill": 534,
+      "santa-lucia-church": 5032
+    },
+    "roofUnits": 8778
+  },
+  "c1346": {
+    "absorbed": {
+      "medieval-cannaregio-late": 0.871,
+      "medieval-castello-late": 0.97,
+      "medieval-dorsoduro-late": 0.884,
+      "medieval-rialto-market-late": 1.0,
+      "medieval-san-marco-mercatoria-late": 1.0,
+      "medieval-san-polo-late": 1.0,
+      "medieval-santa-croce-late": 0.995
+    },
+    "blockGroups": 1116,
+    "byArea": {
+      "cannaregio": {
+        "blockGroups": 234,
+        "openPlots": 469,
+        "roofUnits": 2488
+      },
+      "castello": {
+        "blockGroups": 218,
+        "openPlots": 507,
+        "roofUnits": 2175
+      },
+      "dorsoduro": {
+        "blockGroups": 197,
+        "openPlots": 413,
+        "roofUnits": 1983
+      },
+      "giudecca": {
+        "blockGroups": 0,
+        "openPlots": 0,
+        "roofUnits": 0
+      },
+      "san-marco": {
+        "blockGroups": 241,
+        "openPlots": 298,
+        "roofUnits": 1952
+      },
+      "san-polo": {
+        "blockGroups": 125,
+        "openPlots": 118,
+        "roofUnits": 1488
+      },
+      "santa-croce": {
+        "blockGroups": 101,
+        "openPlots": 115,
+        "roofUnits": 1226
+      }
+    },
+    "bySetting": {
+      "core": {
+        "masonryShare": 0.6624,
+        "openPlots": 85,
+        "openShare": 0.0185,
+        "roofUnits": 4514,
+        "shingleShare": 0.1265,
+        "storeys": {
+          "2": 3257,
+          "3": 1257
+        },
+        "strawShare": 0.0,
+        "target": {
+          "masonry": 0.65,
+          "masonryRange": [
+            45,
+            85
+          ],
+          "open": 0,
+          "tile": 0.875,
+          "tileRange": [
+            80,
+            95
+          ]
+        },
+        "tileShare": 0.8735
+      },
+      "outskirts": {
+        "masonryShare": 0.381,
+        "openPlots": 1117,
+        "openShare": 0.1617,
+        "roofUnits": 5792,
+        "shingleShare": 0.1355,
+        "storeys": {
+          "1": 3599,
+          "2": 2193
+        },
+        "strawShare": 0.2105,
+        "target": {
+          "masonry": 0.375,
+          "masonryRange": [
+            25,
+            50
+          ],
+          "open": 0.15,
+          "tile": 0.65,
+          "tileRange": [
+            50,
+            80
+          ]
+        },
+        "tileShare": 0.654
+      },
+      "reclaimed": {
+        "masonryShare": 0.2237,
+        "openPlots": 718,
+        "openShare": 0.4165,
+        "roofUnits": 1006,
+        "shingleShare": 0.1034,
+        "storeys": {
+          "1": 781,
+          "2": 225
+        },
+        "strawShare": 0.3479,
+        "target": {
+          "masonry": 0.225,
+          "masonryRange": [
+            10,
+            35
+          ],
+          "open": 0.4,
+          "tile": 0.55,
+          "tileRange": [
+            40,
+            70
+          ]
+        },
+        "tileShare": 0.5487
+      }
+    },
+    "churchSites": {
+      "angelo-raffaele": "roof-epfl1808-15975-block-a38097420cb2f8ce",
+      "san-bartolomeo": "roof-epfl1808-15882-block-7c9fc0bf5f0545c8",
+      "san-benetto": "roof-epfl1808-15887-block-dd0b0c2165882eaa",
+      "san-biagio": "roof-epfl1808-14063-block-a7a243d3913a0eb4",
+      "san-cassiano": "roof-epfl1808-15908-block-14276c9c2b96e226",
+      "san-giacomo-dall-orio": "roof-epfl1808-15926-block-07d9fda0a59e4d9f",
+      "san-giacomo-di-rialto": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+      "san-giovanni-in-bragora": "roof-epfl1808-15781-block-6c89d49cdc3d6265",
+      "san-gregorio": "roof-epfl1808-5606-block-efd0bd334e673609",
+      "san-marcuola": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+      "san-marziale": "roof-epfl1808-15838-block-748f3b70bce0069d",
+      "san-moise": "roof-epfl1808-15806-block-1424cec24b39d104",
+      "san-nicolo-dei-mendicoli": "roof-epfl1808-15972-block-4c0a71718f952304",
+      "san-pantalon": "roof-epfl1808-15952-block-28717820a4fe8b90",
+      "san-polo": "roof-epfl1808-15914-block-fd5d16ef0eb9533c",
+      "san-salvador": "roof-epfl1808-15824-block-0b82a16f387de86c",
+      "san-samuele": "roof-epfl1808-15938-block-c324d0909791e7ca",
+      "san-silvestro": "roof-epfl1808-15901-block-f15d632176f8af9f",
+      "san-simeone-profeta": "roof-epfl1808-15930-block-afa443797d10160c",
+      "san-stae": "roof-epfl1808-15925-block-9dfb2199c8bb307c",
+      "san-toma": "roof-epfl1808-15948-block-81b1eb945f14cf35",
+      "san-trovaso": "roof-epfl1808-16000-block-9a86fca2459341c2",
+      "san-zan-degola": "roof-epfl1808-1198-block-9fc7490983705f45",
+      "san-zulian": "roof-epfl1808-15888-block-c2d5a3431f99af18",
+      "santa-lucia": "roof-epfl1808-15869-block-fc53b56142266bef",
+      "santa-maria-della-carita": "roof-epfl1808-16003-block-d0d0d859ec336d0a",
+      "santa-maria-formosa": "roof-epfl1808-16870-block-f47a7a7cc05ba74c",
+      "santa-maria-mater-domini": "roof-epfl1808-15922-block-f38dc65e40c01115",
+      "santa-maria-zobenigo": "roof-epfl1808-15818-block-97ae241c3669338f",
+      "santa-sofia": "roof-epfl1808-15825-way-14800-block-90c381c497fd13e7",
+      "santi-apostoli": "roof-epfl1808-15825-block-5e454e560881d7e2",
+      "santi-simone-e-giuda": "roof-epfl1808-15932-block-9e641de7d9b814c2",
+      "santo-stefano": "roof-epfl1808-15846-block-98f5470db6dd2e52"
+    },
+    "dropped": {
+      "churchSite": 33,
+      "edgeBand": 5,
+      "institutional": 13,
+      "openPassage": 255,
+      "outsideOrCut": 1251,
+      "sliver": 1062
+    },
+    "gzipBytes": 891484,
+    "landmarks": {
+      "campanili": [
+        "san-nicolo-dei-mendicoli",
+        "san-samuele",
+        "san-zaccaria"
+      ],
+      "campaniliNotDrawn": {
+        "san-cassiano": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-cassiano"
+          ]
+        },
+        "san-moise": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-moise"
+          ]
+        },
+        "san-polo": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "dorigo-1995",
+            "itwiki-san-polo"
+          ]
+        },
+        "san-salvador": {
+          "reason": "evidence-limit",
+          "sourceIds": [
+            "itwiki-san-salvador"
+          ]
+        }
+      },
+      "churches": [
+        "angelo-raffaele",
+        "san-bartolomeo",
+        "san-benetto",
+        "san-biagio",
+        "san-cassiano",
+        "san-giacomo-di-rialto",
+        "san-giovanni-in-bragora",
+        "san-gregorio",
+        "san-marcuola",
+        "san-marziale",
+        "san-moise",
+        "san-nicolo-dei-mendicoli",
+        "san-pantalon",
+        "san-pietro-di-castello",
+        "san-polo",
+        "san-salvador",
+        "san-samuele",
+        "san-silvestro",
+        "san-simeone-profeta",
+        "san-toma",
+        "san-zaccaria",
+        "san-zulian",
+        "santa-maria-della-carita",
+        "santa-maria-formosa",
+        "santa-maria-mater-domini",
+        "santa-maria-zobenigo",
+        "santi-apostoli",
+        "santo-stefano"
+      ],
+      "notDrawn": {
+        "basilica-di-san-marco": "left-to-site",
+        "san-giacomo-dall-orio": "left-to-site",
+        "san-giorgio-maggiore": "left-to-site",
+        "san-stae": "left-to-site",
+        "san-stin": "no-1808-parcel",
+        "san-trovaso": "no-first-date",
+        "san-zan-degola": "left-to-site",
+        "sant-agostin": "no-1808-parcel",
+        "sant-eufemia": "left-to-site",
+        "santa-croce-della-giudecca": "no-1808-parcel",
+        "santa-lucia": "no-fit-in-parcel",
+        "santa-marina": "no-1808-parcel",
+        "santa-sofia": "no-fit-in-parcel",
+        "santa-ternita": "no-1808-parcel",
+        "santi-biagio-e-cataldo": "left-to-site",
+        "santi-simone-e-giuda": "no-fit-in-parcel"
+      },
+      "palaces": [
+        "ca-barzizza",
+        "ca-businello",
+        "ca-dona-dolcetti",
+        "ca-priuli-bon"
+      ]
+    },
+    "openPlots": 1920,
+    "outlineOnly1500Groups": [
+      "block-before-dogana-da-mar-built",
+      "block-before-trinita-cleared-for-salute",
+      "block-giudecca-san-biagio-east-frontage-block-1500",
+      "block-giudecca-sant-eufemia-west-frontage-block-1500"
+    ],
+    "removedM2": {
+      "arsenale-nuovo-ground": 51646,
+      "bake-santa-chiara": 3538,
+      "c1346-giudecca-channel-1": 37283,
+      "c1346-lagoon-1": 3931,
+      "c1346-lagoon-2": 327,
+      "c1346-medieval-grand-canal-1": 6870,
+      "c1346-olivolo-channel-1": 675,
+      "c1346-olivolo-channel-2": 5826,
+      "c1346-olivolo-channel-3": 1,
+      "c1346-olivolo-channel-4": 234,
+      "c1346-olivolo-channel-5": 12,
+      "c1346-olivolo-channel-6": 355,
+      "c1346-san-marco-basin-1": 15983,
+      "c1346-san-marco-basin-2": 0,
+      "c1346-san-marco-basin-3": 21,
+      "ducal-baptistery-works": 153,
+      "ducal-basilica": 2929,
+      "ducal-basilica-narthex-turns": 219,
+      "ducal-basilica-west-marble": 197,
+      "ducal-campanile": 144,
+      "ducal-gothic-basin-works": 1877,
+      "ducal-ziani-piazzetta": 918,
+      "ducal-ziani-towers": 278,
+      "giudecca-west-convent": 16624,
+      "medieval-arsenale-corner-towers": 144,
+      "medieval-arsenale-gorne-wall": 270,
+      "medieval-arsenale-new-yards": 3033,
+      "medieval-arsenale-north-wall": 161,
+      "medieval-arsenale-nuovo": 4082,
+      "medieval-arsenale-old-sheds": 10547,
+      "medieval-arsenale-vecchio": 6138,
+      "medieval-arsenale-walls": 537,
+      "medieval-arsenale-water-gate": 61,
+      "medieval-arsenale-yard-ground-late": 49684,
+      "medieval-badoer-remnant": 269,
+      "medieval-ca-da-mosto": 115,
+      "medieval-ca-farsetti": 695,
+      "medieval-ca-loredan": 618,
+      "medieval-ca-palmieri-pesaro": 1075,
+      "medieval-ca-palmieri-towers": 98,
+      "medieval-canals": 289056,
+      "medieval-cannaregio-channel": 5288,
+      "medieval-cannaregio-north-marsh": 20819,
+      "medieval-castello-olivolo-channel": 9386,
+      "medieval-fondaco-tedeschi": 913,
+      "medieval-frari-gothic-works": 796,
+      "medieval-frari-older-church": 1253,
+      "medieval-frari-rio": 804,
+      "medieval-giudecca-channel": 47625,
+      "medieval-giudecca-late": 1264,
+      "medieval-giudecca-west-convent": 608,
+      "medieval-giudecca-west-convent-ground": 16624,
+      "medieval-grand-canal": 6871,
+      "medieval-guglie-timber": 62,
+      "medieval-olivolo-precinct": 19695,
+      "medieval-piazza-brick-paving": 415,
+      "medieval-punta-trinita-warehouses": 1202,
+      "medieval-rialto-market-open": 1617,
+      "medieval-rialto-timber-decks": 103,
+      "medieval-rialto-timber-piles": 5,
+      "medieval-riva-schiavoni-early-quay": 188,
+      "medieval-san-biagio-granary": 466,
+      "medieval-san-giorgio-monastic-ground": 18669,
+      "medieval-san-gregorio-canal-house": 83,
+      "medieval-san-gregorio-low-house": 59,
+      "medieval-san-silvestro-palace": 631,
+      "medieval-sant-elena-site": 395,
+      "medieval-zanipolo-gothic-works": 383,
+      "medieval-zanipolo-site": 7693,
+      "medieval-zattere-timber-yard": 293,
+      "rio-de-la-maddalena-fill": 534,
+      "sant-elena-islet": 13045,
+      "santa-croce-giudecca-monastery": 7864,
+      "zanipolo-grant": 26120,
+      "zirada-hospital": 1964
+    },
+    "roofUnits": 11312
+  },
+  "inputs": {
+    "blocks-1500.geojson.gz": "be4e9a620027de25c69ff0e79283fb6cacf575a6a246900b8599e306718f5b1e",
+    "canals-c1200.geojson.gz": "a80a31d81e0da7976f6f0589b51a3743a306dfa5f1a2ad206b4f66a0784c9bff",
+    "canals-c1346.geojson.gz": "d640aa93ce2684865d432b552bbee00af9f19dd883d0d32fc50ad2fef26cf722",
+    "earlySites": "2d530fb6271554be8ad0cc94550cc65d0771abfb3d59c8eb3658df417e974cb4",
+    "events.json": "1c1068726df653bd9d35e0d2f3e0a29570affb23f47d9b1c8cde83963249003a",
+    "medieval-edges.json": "9f52ac050341ce4c769f81173b52a5972efd3414dcd4aec0c499e01b12eadf69",
+    "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd"
+  },
+  "palaces": [
+    {
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "featureId": "medieval-ca-loredan",
+      "id": "ca-loredan",
+      "modeled": {
+        "c1200": true,
+        "c1346": true
+      }
+    },
+    {
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "featureId": "medieval-ca-farsetti",
+      "id": "ca-farsetti",
+      "modeled": {
+        "c1200": true,
+        "c1346": true
+      }
+    },
+    {
+      "editions": [
+        "c1346"
+      ],
+      "featureId": "medieval-ca-palmieri-pesaro",
+      "id": "ca-palmieri-pesaro",
+      "modeled": {
+        "c1346": true
+      }
+    },
+    {
+      "editions": [
+        "c1346"
+      ],
+      "featureId": "medieval-ca-da-mosto",
+      "id": "ca-da-mosto",
+      "modeled": {
+        "c1346": true
+      }
+    },
+    {
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "featureId": "medieval-san-silvestro-palace",
+      "id": "patriarch-palace-san-silvestro",
+      "modeled": {
+        "c1200": true,
+        "c1346": true
+      }
+    },
+    {
+      "coordinate": null,
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-del-papa-portico",
+      "reason": "Dorigo reads the portico fragments inside the so-called Ca’ del Papa as an extension of the patriarch’s palace, added beside it in the thirteenth century. No source places the fragments within the block, so they stay unlocated. The patriarch’s palace itself is a detailed site.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "status": "not located"
+    },
+    {
+      "coordinate": [
+        12.332781,
+        45.436856
+      ],
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-barzizza",
+      "modeled": {
+        "c1346": true
+      },
+      "sourceIds": [
+        "itwiki-palazzo-barzizza"
+      ],
+      "status": "drawn"
+    },
+    {
+      "coordinate": [
+        12.332436,
+        45.436779
+      ],
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-businello",
+      "modeled": {
+        "c1346": true
+      },
+      "sourceIds": [
+        "itwiki-palazzo-giustinian-businello"
+      ],
+      "status": "drawn"
+    },
+    {
+      "coordinate": [
+        12.331345,
+        45.436495
+      ],
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-dona-dolcetti",
+      "modeled": {
+        "c1346": true
+      },
+      "sourceIds": [
+        "itwiki-palazzo-dona-madonnetta"
+      ],
+      "status": "drawn"
+    },
+    {
+      "coordinate": null,
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-foscolo",
+      "reason": "Dorigo places the palace on the rio Nuovo without an address. Conoscere Venezia’s list of palaces gives Palazzo Foscolo at Corte del Tagiapiera 3367, and a blog citing Brusegan’s I palazzi di Venezia puts its thirteenth-century loggia in view of Campo San Pantalon. The only Corte del Tagiapiera in Dorsoduro in OpenStreetMap lies about 370 m south of Campo San Pantalon, so the two locators disagree and the palace stays unlocated.",
+      "sourceIds": [
+        "dorigo-1995",
+        "conoscerevenezia-palazzi",
+        "blog-rio-novo-brusegan",
+        "osm-corte-tagiapiera"
+      ],
+      "status": "not located"
+    },
+    {
+      "coordinate": [
+        12.330533,
+        45.441657
+      ],
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-priuli-bon",
+      "modeled": {
+        "c1346": true
+      },
+      "sourceIds": [
+        "itwiki-palazzo-priuli-bon"
+      ],
+      "status": "drawn"
+    },
+    {
+      "coordinate": [
+        12.346317,
+        45.433717
+      ],
+      "editions": [
+        "c1346"
+      ],
+      "id": "ca-molin-bragora",
+      "reason": "Located at the former convent of the Santo Sepolcro on the Riva degli Schiavoni, now the Caserma Cornoldi, which absorbed the Molin palace with its two towers shown in the 1500 view. Conoscere Venezia lists Palazzo Molin dalle due Torri at Riva degli Schiavoni 4142. Dorigo identifies one corner tower in calle del Dose but gives no plan, and the 1808 parcels are those of the later convent, so no volume is drawn.",
+      "sourceIds": [
+        "itwiki-santo-sepolcro",
+        "osm-caserma-cornoldi",
+        "conoscerevenezia-palazzi",
+        "dorigo-1995"
+      ],
+      "status": "located, not drawn"
+    },
+    {
+      "coordinate": null,
+      "editions": [
+        "c1200",
+        "c1346"
+      ],
+      "id": "domus-a-statio-type",
+      "reason": "A type, not a building. Its 30 and 42 Roman-foot heights set the masonry house heights of the block groups and of these palaces.",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "status": "not located"
+    }
+  ]
+}

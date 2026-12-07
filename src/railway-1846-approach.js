@@ -1,4 +1,4 @@
-import approach from '../data/railway-1846-approach.json' with { type: 'json' }
+import approach from '../research/data/railway-1846-approach.json' with { type: 'json' }
 import { LandmarkGeometry } from './landmark-geometry.js'
 
 function build(overview) {

@@ -14,13 +14,14 @@ import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
 import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
-import ducal from '../data/early-ducal.json' with { type: 'json' }
-import north from '../data/early-north.json' with { type: 'json' }
-import pact from '../data/early-pact.json' with { type: 'json' }
+import ducal from '../research/data/early-ducal.json' with { type: 'json' }
+import north from '../research/data/early-north.json' with { type: 'json' }
+import pact from '../research/data/early-pact.json' with { type: 'json' }
 import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-common.js'
 import { escape as h, icon } from './markup.js'
 import { releasePath } from './release-path.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
+import { researchLink } from './research-links.js'
 
 const campoRialto421 = {
   en: 'Excavated sections beneath the Roman quarter at Campo Rialto record at least 70 cm of levelling fill, provisionally dated to the early Imperial period. The raising predates 421. The extent of the fill and the elevation of the ground surface in 421 remain uncertain.',
@@ -83,7 +84,7 @@ const sourceList = (sources, locale) =>
       title: locale === 'it' ? 'Testo integrale' : 'Full text', url: source.openUrl,
     }, locale) : ''
     return `<li>${sourceLink(source, locale)}${openCopy}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
-      ${rights ? `<small>${rights}</small>` : ''}</li>`
+      ${rights ? `<small>${rights}</small>` : ''} <small>${researchLink('source', { source: source.url }, locale)}</small></li>`
   }).join('')}</ul>`
 const option = (key, label, current) =>
   `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
@@ -712,7 +713,7 @@ export function earlyReview(era, state, locale, featureId = '') {
         <h5>${h(t.limits)}</h5>${row.gaps.map(gap => `<p>${h(gap[locale])}</p>`).join('')}
         ${row.releaseNotes ? `<h5>${locale === 'it' ? 'Edizione attuale' : 'Current release'}</h5>
           ${row.releaseNotes.map(note => `<p>${h(note[locale])}</p>`).join('')}` : ''}
-        ${areaReviewNotes(row.review, locale, { showNotes: !row.releaseNotes })}
+        ${areaReviewNotes(row.review, locale, { showNotes: !row.releaseNotes, key: row.areaId + '/' + row.eraId })}
         <details><summary>${h(rt.sources)}</summary>${sourceList(row.citations, locale)}</details></section>`).join('')}</details>
     ${era.id === pact.era ? pactRegister(locale) : ''}
   </div>`

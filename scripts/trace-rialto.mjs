@@ -15,7 +15,7 @@ const uncertainty = {
 }
 const grades = { position: 'C', footprint: 'B', height: 'D', roof: 'D', appearance: 'D', date: 'B' }
 
-// Pixels in the 4× crop described in docs/rialto-block-pilot.md.
+// Pixels in the 4× crop described in research/notes/city/rialto-block-pilot.md.
 const traces = {
   'san-polo': [
     {
@@ -76,7 +76,7 @@ function geographic([x, y]) {
     .map(value => Number(value.toFixed(7)))
 }
 
-const directory = new URL('../data/district-work/', import.meta.url)
+const directory = new URL('../research/data/district-work/', import.meta.url)
 const check = argv.includes('--check')
 if (!check) mkdirSync(directory, { recursive: true })
 for (const [area, blocks] of Object.entries(traces)) {

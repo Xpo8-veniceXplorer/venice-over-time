@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { coverageFor, featureEvidence, evidenceSources } from '../src/city-evidence.js'
 import { featureCard } from '../src/review-reader.js'
-import packet from '../data/district-work/giudecca-today-junghans.json' with { type: 'json' }
+import packet from '../research/data/district-work/giudecca-today-junghans.json' with { type: 'json' }
 
 for (const { properties: p } of packet.features) {
   test(`${p.id} resolves exact bilingual evidence before generic measured fallback`, () => {
@@ -12,7 +12,7 @@ for (const { properties: p } of packet.features) {
     assert.equal(record.id, p.id)
     assert.equal(featureEvidence('1997', p.id), undefined)
     // The final review grades the flat cap C as an inference from the observed roof range
-    // (data/district-work/final-review-regrades.json).
+    // (research/data/district-work/final-review-regrades.json).
     assert.equal(record.attributes.roof.grade, 'C')
     assert.equal(p.roofColourObservationId, undefined)
     for (const locale of ['en', 'it']) {

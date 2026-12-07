@@ -1,4 +1,4 @@
-import model from '../data/early-lagoon/geometry.json' with { type: 'json' }
+import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
 import { rivoalto540Limit } from './early-landscape-sources.js'
 
 export { earlyLandscapeSources, rivoalto540Limit } from './early-landscape-sources.js'
@@ -182,7 +182,7 @@ const rivoaltoTerrainGrades = {
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
 
-// Before 900 the channels and salt marshes of the 2002 survey (data/early-lagoon/bathymetry.py).
+// Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
 // Main channels can keep their broad course for centuries; the marshes have shrunk since 1927.
 const bathymetryGrades = {
   'lagoon-channels': { position: 'C', date: 'D' },
@@ -203,7 +203,7 @@ const bathymetryNotes = {
     it: 'Il bacino aperto tra i canali è rappresentato come velma poco profonda. La laguna si è approfondita dal 1927, soprattutto a sud di Venezia, perciò le profondità del bacino nel 2002 non sono usate. Perimetro, profondità e data sono schematici (D).',
   },
 }
-// The Rivoalto islands before 900 follow the waterways of the c. 1200 town (data/early-lagoon/archipelago.py).
+// The Rivoalto islands before 900 follow the waterways of the c. 1200 town (research/data/early-lagoon/archipelago.py).
 const archipelagoNotes = {
   'rivoalto-marsh-islands': {
     en: 'The ground of the c. 1200 town, reaching a little beyond its dated edges as marsh and split by its canals. The rii are read as the channels between the marsh islands of the early town, so the islands follow them (C). Outlines, ground level and date are schematic (D).',
@@ -239,7 +239,7 @@ const medievalLagoonZones = new Set([
   'san-nicolo-shore', 'sant-erasmo', 'sant-erasmo-inlet', 'sile-inflow', 'torcello-cathedral-ground', 'torcello-channel',
   'torcello-delta', 'torcello-shore', 'treporti-flats', 'western-flats',
 ])
-// The barrier's lagoon front at the San Nicolò monastery (data/early-lagoon/landforms.py).
+// The barrier's lagoon front at the San Nicolò monastery (research/data/early-lagoon/landforms.py).
 const sanNicoloShoreNote = {
   en: 'The Lido barrier reaches the lagoon front of the San Nicolò monastery, founded in 1053–1063 beside the port mouth. Remains of its basilica survive in place, the crusaders of 1202 camped on the island of St Nicholas in the port, and Gallo’s view of 1559 shows the walled precinct on the water’s edge. Position and date are inferred from these records (C). The outline is schematic (D): it carries the inner shore out to the precinct and basilica with a margin of about 15 m, and the line of the medieval shore is unresolved. The cell takes the barrier’s schematic height, and the survey places the medieval nave below the present cloister, with its foundations under later fill, so the ground level is unresolved too (D).',
   it: 'Il cordone del Lido raggiunge il fronte lagunare del monastero di San Nicolò, fondato tra il 1053 e il 1063 accanto alla bocca di porto. Resti della sua basilica si conservano in situ, i crociati del 1202 si accamparono sull’isola di San Nicolò nel porto e la veduta di Gallo del 1559 mostra il recinto murato in riva all’acqua. Posizione e data sono dedotte da queste testimonianze (C). Il perimetro è schematico (D): porta la riva interna fino al recinto e alla basilica con un margine di circa 15 m, e il tracciato della riva medievale resta incerto. La cella assume la quota schematica del cordone, e il rilievo colloca la navata medievale sotto il piano del chiostro attuale, con le fondazioni coperte da interri successivi: anche la quota del suolo resta incerta (D).',
@@ -264,7 +264,7 @@ const castello1346Terrain = {
   },
 }
 
-// The dated edges of built ground take precedence over the regional proxies (data/early-lagoon/build.py).
+// The dated edges of built ground take precedence over the regional proxies (research/data/early-lagoon/build.py).
 const builtGroundNote = {
   en: 'The dated research edge of built ground places houses here, where the regional proxy had channel water or tidal flat. The edge takes precedence, so this ground is dry at low and working water. Its schematic height keeps it dry at low and working water, so at high water it reads as marsh and the houses stand in the water. The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D).',
   it: 'Il limite datato del suolo edificato della ricerca pone qui delle case, dove il modello regionale aveva un canale o una piana di marea. Il limite prevale, perciò questo terreno è asciutto con acqua bassa e di riferimento. La quota schematica lo mantiene asciutto con acqua bassa e di riferimento: con acqua alta il terreno appare come barena e le case stanno nell’acqua. Il perimetro segue il limite e le unità del modello che sostituisce. Perimetro e quota sono schematici (D).',

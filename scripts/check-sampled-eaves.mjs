@@ -10,7 +10,7 @@ import Pbf from 'pbf'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const collection = resolve(argv[2] || resolve(root,'public'))
 const {run, packets} = JSON.parse(readFileSync(resolve(collection,'reviews/building-draws.json'),'utf8'))
-const source = JSON.parse(gunzipSync(readFileSync(resolve(root,'data/ctrn-venice.json.gz'))).toString())
+const source = JSON.parse(gunzipSync(readFileSync(resolve(root,'research/data/ctrn-venice.json.gz'))).toString())
 const survey = new Map(source.features.map(f => [String(f.id), f.properties]))
 const tiles = new Map()
 function wallsAt(lng, lat) {
@@ -30,7 +30,7 @@ function wallsAt(lng, lat) {
 }
 
 // The chooser resolves the 1997 market row to the two market roofs (src/app.js).
-const market = JSON.parse(readFileSync(resolve(root,'data/district-work/san-polo-market-1997.json'),'utf8'))
+const market = JSON.parse(readFileSync(resolve(root,'research/data/district-work/san-polo-market-1997.json'),'utf8'))
 const results = []
 for (const packet of packets.filter(p => ['today','1997'].includes(p.eraId))) {
   const edition = packet.eraId === 'today' ? 7 : 6

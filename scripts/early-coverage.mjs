@@ -12,14 +12,14 @@ import { readPublishedTracings, reviewWithReportLinks, traceAssets } from './dis
 const earlyPath = 'reviews/early-coverage.json'
 const combinedPath = 'reviews/coverage.json'
 const latePath = 'district-tracings/coverage.json'
-const publicationFile = new URL('../data/tracing-publication.json', import.meta.url)
-const districtDirectory = new URL('../data/district-work/', import.meta.url)
+const publicationFile = new URL('../research/data/tracing-publication.json', import.meta.url)
+const districtDirectory = new URL('../research/data/district-work/', import.meta.url)
 
 const north = 'northern-lagoon'
 const edge = 'lido-mainland-edge'
 const city = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca']
 
-// Ownership follows the historical sites in docs/early-work. The production
+// Ownership follows the historical sites in research/notes/early. The production
 // boundary includes San Giorgio in San Marco. Rialto spans two districts.
 const siteAreas = {
   altinum: [north],
@@ -145,7 +145,7 @@ function addGrades(row, grades, key) {
   }
 }
 
-const periodCity = new URL('../data/period-city/', import.meta.url)
+const periodCity = new URL('../research/data/period-city/', import.meta.url)
 const readExport = file => JSON.parse(gunzipSync(readFileSync(new URL(file, periodCity))).toString('utf8'))
 const blockEditions = ['c1200', 'c1346']
 const medievalInputs = ['events.json', ...blockEditions.flatMap(eraId => [`blocks-${eraId}.geojson.gz`, `canals-${eraId}.geojson.gz`])]

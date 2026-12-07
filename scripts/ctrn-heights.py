@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 from shapely.geometry import box, shape
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'data/ctrn-venice.json.gz'
+OUT = ROOT / 'research/data/ctrn-venice.json.gz'
 BOUNDS = (12.306, 45.421, 12.374, 45.4512)
 SERVICE = 'https://gaia.arpa.veneto.it/geoserver/wms'
 LAYER = 'geonode:v_edifici'

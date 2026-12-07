@@ -43,7 +43,7 @@
       ],
       "finding": "The bake carried San Simeon Piccolo (1718–1738), San Nicola da Tolentino (1591–1602) and Ca’ Pesaro (1628–1710) back to 1500 with their Today heights.",
       "fix": "PR #281 (cause santa-croce-constructions): construction events san-simeon-piccolo-rebuilt, san-nicola-da-tolentino-built and ca-pesaro-built with pinned OSM sites; before their dates the stock retires and the 1808 roof units take the ground.",
-      "evidence": "None of the 16 walls draws in 1500. data/period-city/events.json dates the events 1718–1738, 1591–1602 and 1628–1710 at C, each with a primaryRecordMissing note, and the it.wikipedia pages they cite (opened) give the same years. Measured with Shapely 2.2 against the OSM ways pinned in data/period-city/event-ways.json, the 1808 roof units (period-city-blocks, CCCCCC) cover 505 of 561 m² of the San Simeon Piccolo site (90%), mainly the 12.4 m unit of church parcel 15932; 1,440 of 1,512 m² of the Tolentini site (95%), mainly the 12.4 m unit of church parcel 15955; and 1,296 of 1,687 m² of the Ca’ Pesaro site (77%), mainly the 9.3 m unit of parcel 983, the rest being its courtyard. The boundary camera shows no rotunda opposite the station, and close views show low roof units with no dome, drum or tall front.",
+      "evidence": "None of the 16 walls draws in 1500. research/data/period-city/events.json dates the events 1718–1738, 1591–1602 and 1628–1710 at C, each with a primaryRecordMissing note, and the it.wikipedia pages they cite (opened) give the same years. Measured with Shapely 2.2 against the OSM ways pinned in research/data/period-city/event-ways.json, the 1808 roof units (period-city-blocks, CCCCCC) cover 505 of 561 m² of the San Simeon Piccolo site (90%), mainly the 12.4 m unit of church parcel 15932; 1,440 of 1,512 m² of the Tolentini site (95%), mainly the 12.4 m unit of church parcel 15955; and 1,296 of 1,687 m² of the Ca’ Pesaro site (77%), mainly the 9.3 m unit of parcel 983, the rest being its courtyard. The boundary camera shows no rotunda opposite the station, and close views show low roof units with no dome, drum or tall front.",
       "observation": "At San Simeon Piccolo the roof unit keeps the round plan of the 1808 rotunda parcel at 12.4 m, as the event’s effectNote states (“the roof unit of the 1808 church parcel stands for the building site, as for the medieval church in 1500”), and the block note says the period subdivision is unknown. It is low, has no dome and is not counted.",
       "outcome": "holds"
     },
@@ -95,14 +95,14 @@
       ],
       "finding": "The modern Santa Chiara outline stood in place of 1808 parcel 2706, whose roof unit was cut around it into seven parts.",
       "fix": "PR #281 (cause register-coverage): an outline outside the six sestieri that lies mostly on register land is classed against the register.",
-      "evidence": "osm-18047380-c5d68a8680935ea5 draws nothing in 1500, c. 1729 or 1846. The roof unit draws whole at 9.3 m, period-city-blocks, grades CCCCCC (evidence b12): its two tile fragments, clipped to their tile bounds, join into one polygon of 4,849 m² against the 4,955 m² of its outline in data/period-city/blocks-1500.geojson.gz, intersection over union 0.976.",
+      "evidence": "osm-18047380-c5d68a8680935ea5 draws nothing in 1500, c. 1729 or 1846. The roof unit draws whole at 9.3 m, period-city-blocks, grades CCCCCC (evidence b12): its two tile fragments, clipped to their tile bounds, join into one polygon of 4,849 m² against the 4,955 m² of its outline in research/data/period-city/blocks-1500.geojson.gz, intersection over union 0.976.",
       "outcome": "holds"
     },
     {
       "id": "period-city-rio-de-l-isola-san-giacomo-fill",
       "attribute": "date",
       "finding": "Date C (1968) rested only on two lists from Zucchetta, and the card cited only the 1808 cadastre.",
-      "fix": "EV2 (PR #282): 1966–1968, grade C, with Caniato’s account added to data/period-city/events.json and to the card (src/evidence-revisions.js).",
+      "fix": "EV2 (PR #282): 1966–1968, grade C, with Caniato’s account added to research/data/period-city/events.json and to the card (src/evidence-revisions.js).",
       "evidence": "Caniato, “Passato e presente dei rii veneziani”, Insula Quaderni 2 (2000), pp. 41–44, opened: the author, of the Archivio di Stato di Venezia, went to see the “rio terà de l’isola” at San Giacomo da l’Orio a few months after the flood of 4 November 1966, “interrato fra il 1966 e il 1967”, and notes that the 1963 town plan did not provide for it. That account is independent of Zucchetta’s 1968. The card of rio-de-l-isola-san-giacomo-fill-before in 1500 and c. 1729 cites the 1808 cadastre, the event list and Caniato, gives 1966–1968 with date grade C in English and Italian, and keeps the canal open.",
       "outcome": "holds",
       "decision": "Two independent accounts that differ by a year, and no primary record, support the range at C. The exact year needs archive work."
@@ -129,7 +129,7 @@
     "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties; event surfaces through `featureEvidence`.",
     "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the five rows of this re-check and their detailed sites (Accademia, Salute, San Stae, Guglie), plus close views of each fix, on a local release build of cd803964 in Chrome at 1280×800. Images not committed.",
     "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area santa-croce --era 1500 --run rcwest`, 1,560 walls, tallied by evidence key and grades.",
-    "Site coverage: Shapely 2.2 over the 1500 walls in the tiles around each pinned site; the Santa Chiara unit against data/period-city/blocks-1500.geojson.gz.",
+    "Site coverage: Shapely 2.2 over the 1500 walls in the tiles around each pinned site; the Santa Chiara unit against research/data/period-city/blocks-1500.geojson.gz.",
     "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
   ],
   "sourcesOpened": [

@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib'
 import { districtTracingPlugin } from './scripts/district-tracings.mjs'
 import { earlyPolygonAuditPlugin } from './scripts/audit-early-polygons.mjs'
 import { earlyCoveragePlugin } from './scripts/early-coverage.mjs'
+import { researchPagePlugin } from './scripts/research-page.mjs'
 import { editionDatasets } from './scripts/edition-datasets.mjs'
 import { thirdPartyNoticesPlugin } from './scripts/third-party-notices.mjs'
 import { writeManifest } from './scripts/release/collection.mjs'
@@ -21,6 +22,7 @@ export default defineConfig({
     earlyCoveragePlugin(),
     earlyPolygonAuditPlugin(),
     thirdPartyNoticesPlugin(),
+    researchPagePlugin(),
     {
       name: 'pocket-static-pages',
       buildStart() {
@@ -44,6 +46,6 @@ export default defineConfig({
     },
   ],
   build: {
-    rollupOptions: { input: { en: 'index.html', it: 'it/index.html' } },
+    rollupOptions: { input: { en: 'index.html', it: 'it/index.html', research: 'research/index.html', 'research-it': 'it/research/index.html' } },
   },
 })

@@ -1,4 +1,4 @@
-import packet from '../data/district-work/giudecca-today-junghans.json' with { type: 'json' }
+import packet from '../research/data/district-work/giudecca-today-junghans.json' with { type: 'json' }
 import { finalRegrade } from './final-review-regrades.js'
 
 const bi = (en, it) => ({ en, it })

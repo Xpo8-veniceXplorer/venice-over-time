@@ -1,5 +1,5 @@
 import { bilingual as bi } from '../evidence-sources.js'
-import domesticSources from '../../data/domestic-facade-sources.json' with { type: 'json' }
+import domesticSources from '../../research/data/domestic-facade-sources.json' with { type: 'json' }
 import { camerlenghiSource } from '../camerlenghi-1913.js'
 import { santaSofiaFrontageHolds } from '../santa-sofia-frontage-evidence.js'
 

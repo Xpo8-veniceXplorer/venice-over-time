@@ -27,7 +27,8 @@ test('Ponte Renier chooser draw resolves to the released base wall and bilingual
     const section = card.split('<details data-ponte-renier-frontage>')[1].split('</details>')[0]
     assert.match(section, /C ·/)
     assert.match(section, /D ·/)
-    assert.equal((section.match(/href=/g) ?? []).length, 3)
+    assert.equal((section.match(/target="_blank"/g) ?? []).length, 3)
+    assert.equal((section.match(/class="research-link" href="research\/\?source=/g) ?? []).length, 3)
   }
 })
 

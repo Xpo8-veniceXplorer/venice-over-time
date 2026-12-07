@@ -1,0 +1,539 @@
+{
+  "1500": {
+    "appliedMasks": [
+      "arsenale-dry-docks",
+      "dogana-da-mar-built",
+      "fenice-first-theatre",
+      "giardini-napoleonici-reclamation",
+      "libreria-sansoviniana-built",
+      "palazzo-grassi-built",
+      "procuratie-nuove-built",
+      "redentore-built",
+      "rielo-de-la-lanza-fill",
+      "rielo-de-san-sebastian-fill",
+      "rielo-de-san-toma-fill",
+      "rielo-de-santi-apostoli-fill",
+      "rio-barba-frutariol-fill",
+      "rio-de-la-mandola-fill",
+      "rio-de-la-pergola-fill",
+      "rio-de-le-carampane-fill",
+      "rio-de-san-leonardo-east-fill",
+      "rio-de-san-leonardo-west-fill",
+      "rio-de-san-paternian-fill",
+      "rio-de-san-silvestro-fill",
+      "rio-de-sant-antonin-fill",
+      "rio-de-sant-aponal-fill",
+      "rio-de-sant-isepo-fill",
+      "rio-dei-assassini-fill",
+      "rio-dei-franceschi-fill",
+      "rio-dei-nomboli-fill",
+      "rio-del-bagatin-fill",
+      "rio-del-parucheta-fill",
+      "rio-del-persemolo-fill",
+      "sacca-fisola-first-patch",
+      "sacca-san-biagio-reclaimed",
+      "salute-built",
+      "san-giorgio-maggiore-church",
+      "sant-elena-1920s-reclamation",
+      "sant-elena-first-reclamation",
+      "teatro-san-benedetto-built",
+      "teatro-san-cassiano-rebuilt",
+      "teatro-san-giovanni-grisostomo-built",
+      "teatro-san-luca-built",
+      "teatro-san-moise-built",
+      "teatro-san-samuele-built",
+      "teatro-sant-angelo-built",
+      "via-eugenia-fill",
+      "zitelle-built"
+    ],
+    "blockGroups": 1233,
+    "byArea": {
+      "cannaregio": {
+        "blockGroups": 296,
+        "roofUnits": 4085,
+        "traceMatches": 4
+      },
+      "castello": {
+        "blockGroups": 240,
+        "roofUnits": 3080,
+        "traceMatches": 0
+      },
+      "dorsoduro": {
+        "blockGroups": 210,
+        "roofUnits": 2726,
+        "traceMatches": 17
+      },
+      "giudecca": {
+        "blockGroups": 2,
+        "roofUnits": 0,
+        "traceMatches": 2
+      },
+      "san-marco": {
+        "blockGroups": 249,
+        "roofUnits": 2446,
+        "traceMatches": 0
+      },
+      "san-polo": {
+        "blockGroups": 130,
+        "roofUnits": 1935,
+        "traceMatches": 2
+      },
+      "santa-croce": {
+        "blockGroups": 106,
+        "roofUnits": 1579,
+        "traceMatches": 0
+      }
+    },
+    "events": {
+      "anconetta-oratory-demolished": 1,
+      "campo-manin-san-paternian": 1,
+      "corpus-domini-demolished": 1,
+      "dogana-da-mar-built": 8,
+      "fenice-first-theatre": 2,
+      "ghetto-novissimo": 1,
+      "giardini-napoleonici-reclamation": 5,
+      "incurabili-church-demolished": 1,
+      "libreria-sansoviniana-built": 4,
+      "palazzo-grassi-built": 2,
+      "procuratie-nuove-built": 4,
+      "rielo-de-la-lanza-fill": 2,
+      "rielo-de-san-sebastian-fill": 8,
+      "rielo-de-san-toma-fill": 2,
+      "rielo-de-santi-apostoli-fill": 6,
+      "rio-de-la-mandola-fill": 4,
+      "rio-de-la-pergola-fill": 2,
+      "rio-de-san-leonardo-east-fill": 6,
+      "rio-de-san-leonardo-west-fill": 2,
+      "rio-de-san-paternian-fill": 3,
+      "rio-de-sant-antonin-fill": 12,
+      "rio-de-sant-isepo-fill": 4,
+      "rio-dei-assassini-fill": 3,
+      "rio-dei-franceschi-fill": 9,
+      "rio-del-bagatin-fill": 3,
+      "rio-del-parucheta-fill": 3,
+      "rio-del-persemolo-fill": 3,
+      "salute-built": 7,
+      "san-boldo-demolished": 1,
+      "san-mattio-demolished": 1,
+      "san-severo-demolished": 1,
+      "san-stin-demolished": 1,
+      "san-vio-demolished": 1,
+      "sant-agostin-demolished": 1,
+      "sant-angelo-demolished": 1,
+      "sant-elena-first-reclamation": 3,
+      "santa-lucia-church-demolished": 1,
+      "santa-maria-dei-servi-demolished": 1,
+      "santa-maria-in-broglio-demolished": 1,
+      "santa-maria-nova-campanile-demolished": 1,
+      "santa-maria-nova-demolished": 1,
+      "santa-marina-demolished": 1,
+      "santa-ternita-campanile-collapse": 1,
+      "santa-ternita-demolished": 1,
+      "teatro-san-benedetto-built": 2,
+      "teatro-san-cassiano-rebuilt": 2,
+      "teatro-san-giovanni-grisostomo-built": 2,
+      "teatro-san-luca-built": 2,
+      "teatro-san-moise-built": 2,
+      "teatro-san-samuele-built": 2,
+      "teatro-sant-angelo-built": 2,
+      "trinita-cleared-for-salute": 4,
+      "umilta-demolished": 1,
+      "via-eugenia-fill": 8
+    },
+    "gzipBytes": 2491109,
+    "roofUnits": 15851,
+    "traceOverlap": {
+      "cannaregio-ca-doro-site-1500": {
+        "block-21530260538e325b": 1.0
+      },
+      "cannaregio-guglie-upstream-frontage-1500": {},
+      "cannaregio-marcuola-west-grand-canal-frontage-1500": {
+        "block-777ffe70a30134ac": 0.624,
+        "block-b0993cf24b8fd902": 0.604,
+        "block-cb95831c34b73039": 0.572
+      },
+      "dorsoduro-agnese-east-ranges-1500": {
+        "block-face82df4c707203": 0.93
+      },
+      "dorsoduro-agnese-south-frontage-1500": {},
+      "dorsoduro-carita-1500": {
+        "block-d0d0d859ec336d0a": 0.862
+      },
+      "dorsoduro-carita-west-1500": {
+        "block-d0d0d859ec336d0a": 1.0
+      },
+      "dorsoduro-early-dogana-1500": {
+        "block-31abc285c7b83230-bcc121aa54ecc4af": 1.0,
+        "block-before-dogana-da-mar-built": 1.0
+      },
+      "dorsoduro-fornase-saloni-sheds-1500": {
+        "block-32407bb7d861fa4c": 0.882
+      },
+      "dorsoduro-fornase-spirito-santo-frontage-1500": {
+        "block-9d2bcc1f1769415a": 0.792
+      },
+      "dorsoduro-mendicoli-canal-ranges-1500": {
+        "block-3f2646c66f122115": 1.0
+      },
+      "dorsoduro-saloni-east-frontage-1500": {
+        "block-6cf69354f15c432f": 0.927
+      },
+      "dorsoduro-san-vio-giudecca-frontage-1500": {
+        "block-b1b70201805e580c": 0.825
+      },
+      "dorsoduro-san-vio-inland-ranges-1500": {
+        "block-26ef629626366507": 0.928
+      },
+      "dorsoduro-sebastiano-west-bank-ranges-1500": {
+        "block-76a91e06f43d5221": 0.879,
+        "block-ceddea5087f5fbb3": 0.958
+      },
+      "dorsoduro-spirito-santo-west-ranges-1500": {
+        "block-434c258048b28ea5": 0.729,
+        "block-627b5d78177e8044": 0.788
+      },
+      "dorsoduro-trinity-1500": {
+        "block-31abc285c7b83230-93525d7cd1852a19": 1.0,
+        "block-31abc285c7b83230-daa16fc809d3ce93": 0.955,
+        "block-before-trinita-cleared-for-salute": 1.0
+      },
+      "giudecca-san-biagio-east-frontage-block-1500": {
+        "block-giudecca-san-biagio-east-frontage-block-1500": 1.0
+      },
+      "giudecca-sant-eufemia-west-frontage-block-1500": {
+        "block-giudecca-sant-eufemia-west-frontage-block-1500": 1.0
+      },
+      "san-polo-campo-south-row-1500": {
+        "block-fd5d16ef0eb9533c": 0.561
+      },
+      "san-polo-frari-1500": {
+        "block-577cb208c5b9024e": 0.812
+      }
+    },
+    "unresolvedEvents": [
+      "angelo-raffaele-rebuilt",
+      "ca-pesaro-built",
+      "carmini-campanile-rebuilt",
+      "carmini-chancel-rebuilt",
+      "eremite-church-built",
+      "fondamente-nove-sacche-filled",
+      "gesuati-church-built",
+      "giardini-napoleonici-demolitions",
+      "granai-di-terranova-demolished",
+      "maddalena-rebuilt",
+      "ospedaletto-church-built",
+      "palazzo-mocenigo-san-stae-enlarged",
+      "palazzo-soranzo-cappello-built",
+      "piazzale-roma",
+      "pieta-church-built",
+      "procuratie-nuove-site-cleared",
+      "procuratie-vecchie-rebuilt",
+      "sacca-fisola-completed",
+      "san-barnaba-rebuilt",
+      "san-bartolomeo-rebuilt",
+      "san-basilio-demolished",
+      "san-beneto-rebuilt",
+      "san-biagio-restructured",
+      "san-canciano-nave-raised",
+      "san-fantin-rebuilt",
+      "san-felice-rebuilt",
+      "san-francesco-della-vigna-campanile-built",
+      "san-francesco-della-vigna-rebuilt",
+      "san-francesco-di-paola-rebuilt",
+      "san-gallo-church-built",
+      "san-geminiano-demolished",
+      "san-geminiano-rebuilt",
+      "san-geremia-rebuilt",
+      "san-giacomo-di-rialto-replanned",
+      "san-giorgio-campanile-rebuilt",
+      "san-giorgio-dei-greci-built",
+      "san-giovanni-di-malta-rebuilt",
+      "san-giovanni-grisostomo-campanile-built",
+      "san-giovanni-in-bragora-rebuilt",
+      "san-giuseppe-di-castello-built",
+      "san-leonardo-rebuilt",
+      "san-lio-transformed",
+      "san-lorenzo-rebuilt",
+      "san-luca-rebuilt",
+      "san-marcuola-rebuilt",
+      "san-martino-castello-rebuilt",
+      "san-marziale-rebuilt",
+      "san-maurizio-rebuilt",
+      "san-moise-rebuilt",
+      "san-nicola-da-tolentino-built",
+      "san-pietro-di-castello-rebuilt",
+      "san-rocco-dome-completed",
+      "san-rocco-rebuilt",
+      "san-salvador-rebuilt",
+      "san-samuele-restructured",
+      "san-sebastiano-rebuilt",
+      "san-simeon-piccolo-rebuilt",
+      "san-trovaso-rebuilt",
+      "san-vidal-rebuilt",
+      "san-zulian-rebuilt",
+      "sant-antonin-campanile-completed",
+      "sant-antonin-rebuilt",
+      "santa-croce-church-demolished",
+      "santa-fosca-rebuilt",
+      "santa-lucia-rail-yard",
+      "santa-maria-del-giglio-restored",
+      "santa-maria-della-fava-apse-built",
+      "santa-maria-della-fava-rebuilt",
+      "santa-maria-di-nazareth-built",
+      "santa-maria-formosa-campanile-built",
+      "santa-marta-beach-enlarged",
+      "santa-sofia-restructured",
+      "santi-apostoli-rebuilt",
+      "santo-stefano-campanile-restored",
+      "scuola-dalmata-seat-built",
+      "stazione-marittima-first-basin",
+      "torre-di-porta-nuova-built",
+      "tronchetto-reclaimed",
+      "zecca-rebuilt",
+      "zitelle-church-built"
+    ]
+  },
+  "c1729": {
+    "appliedMasks": [
+      "arsenale-dry-docks",
+      "fenice-first-theatre",
+      "giardini-napoleonici-reclamation",
+      "palazzo-grassi-built",
+      "rielo-de-la-lanza-fill",
+      "rielo-de-san-sebastian-fill",
+      "rielo-de-san-toma-fill",
+      "rielo-de-santi-apostoli-fill",
+      "rio-barba-frutariol-fill",
+      "rio-de-la-mandola-fill",
+      "rio-de-la-pergola-fill",
+      "rio-de-le-carampane-fill",
+      "rio-de-san-leonardo-east-fill",
+      "rio-de-san-leonardo-west-fill",
+      "rio-de-san-paternian-fill",
+      "rio-de-san-silvestro-fill",
+      "rio-de-sant-antonin-fill",
+      "rio-de-sant-aponal-fill",
+      "rio-de-sant-isepo-fill",
+      "rio-dei-assassini-fill",
+      "rio-dei-franceschi-fill",
+      "rio-dei-nomboli-fill",
+      "rio-del-bagatin-fill",
+      "rio-del-parucheta-fill",
+      "rio-del-persemolo-fill",
+      "sacca-fisola-first-patch",
+      "sacca-san-biagio-reclaimed",
+      "sant-elena-1920s-reclamation",
+      "sant-elena-first-reclamation",
+      "teatro-san-benedetto-built",
+      "teatro-san-cassiano-rebuilt",
+      "via-eugenia-fill"
+    ],
+    "blockGroups": 1217,
+    "byArea": {
+      "cannaregio": {
+        "blockGroups": 295,
+        "roofUnits": 4086,
+        "traceMatches": 1
+      },
+      "castello": {
+        "blockGroups": 240,
+        "roofUnits": 3080,
+        "traceMatches": 0
+      },
+      "dorsoduro": {
+        "blockGroups": 202,
+        "roofUnits": 2720,
+        "traceMatches": 5
+      },
+      "giudecca": {
+        "blockGroups": 2,
+        "roofUnits": 0,
+        "traceMatches": 2
+      },
+      "san-marco": {
+        "blockGroups": 242,
+        "roofUnits": 2527,
+        "traceMatches": 2
+      },
+      "san-polo": {
+        "blockGroups": 130,
+        "roofUnits": 1935,
+        "traceMatches": 11
+      },
+      "santa-croce": {
+        "blockGroups": 106,
+        "roofUnits": 1579,
+        "traceMatches": 3
+      }
+    },
+    "events": {
+      "anconetta-oratory-demolished": 1,
+      "campo-manin-san-paternian": 1,
+      "corpus-domini-demolished": 1,
+      "dogana-da-mar-built": 1,
+      "fenice-first-theatre": 2,
+      "ghetto-novissimo": 1,
+      "giardini-napoleonici-reclamation": 5,
+      "incurabili-church-demolished": 1,
+      "libreria-sansoviniana-built": 1,
+      "palazzo-grassi-built": 2,
+      "procuratie-nuove-built": 1,
+      "rielo-de-la-lanza-fill": 2,
+      "rielo-de-san-sebastian-fill": 8,
+      "rielo-de-san-toma-fill": 2,
+      "rielo-de-santi-apostoli-fill": 6,
+      "rio-de-la-mandola-fill": 4,
+      "rio-de-la-pergola-fill": 2,
+      "rio-de-san-leonardo-east-fill": 6,
+      "rio-de-san-leonardo-west-fill": 2,
+      "rio-de-san-paternian-fill": 3,
+      "rio-de-sant-antonin-fill": 12,
+      "rio-de-sant-isepo-fill": 4,
+      "rio-dei-assassini-fill": 3,
+      "rio-dei-franceschi-fill": 9,
+      "rio-del-bagatin-fill": 3,
+      "rio-del-parucheta-fill": 3,
+      "rio-del-persemolo-fill": 3,
+      "salute-built": 1,
+      "san-boldo-demolished": 1,
+      "san-mattio-demolished": 1,
+      "san-severo-demolished": 1,
+      "san-stin-demolished": 1,
+      "san-vio-demolished": 1,
+      "sant-agostin-demolished": 1,
+      "sant-angelo-demolished": 1,
+      "sant-elena-first-reclamation": 3,
+      "santa-lucia-church-demolished": 1,
+      "santa-maria-dei-servi-demolished": 1,
+      "santa-maria-in-broglio-demolished": 1,
+      "santa-maria-nova-campanile-demolished": 1,
+      "santa-maria-nova-demolished": 1,
+      "santa-marina-demolished": 1,
+      "santa-ternita-campanile-collapse": 1,
+      "santa-ternita-demolished": 1,
+      "teatro-san-benedetto-built": 2,
+      "teatro-san-cassiano-rebuilt": 2,
+      "teatro-san-giovanni-grisostomo-built": 1,
+      "teatro-san-luca-built": 1,
+      "teatro-san-moise-built": 1,
+      "teatro-san-samuele-built": 1,
+      "teatro-sant-angelo-built": 1,
+      "umilta-demolished": 1,
+      "via-eugenia-fill": 8
+    },
+    "gzipBytes": 2480226,
+    "roofUnits": 15927,
+    "traceOverlap": {
+      "cannaregio-calle-ghetto-novo-bank-block-1729": {
+        "block-f4ba7ebb2a942e32": 0.687
+      },
+      "dorsoduro-carita-c1729": {
+        "block-d0d0d859ec336d0a": 0.63
+      },
+      "dorsoduro-carita-east-c1729": {
+        "block-0bb6733bad825159": 0.929
+      },
+      "dorsoduro-carita-west-c1729": {
+        "block-188527cd462b162d": 0.938
+      },
+      "dorsoduro-dogana-c1729": {
+        "block-31abc285c7b83230": 0.998
+      },
+      "dorsoduro-salute-gregorio-c1729": {
+        "block-efd0bd334e673609": 0.919
+      },
+      "giudecca-calle-del-mortorio-block-c1729": {
+        "block-giudecca-calle-del-mortorio-block-c1729": 1.0
+      },
+      "giudecca-corte-grande-block-c1729": {
+        "block-giudecca-corte-grande-block-c1729": 1.0
+      },
+      "san-marco-giorgio-cloister-block-east-ughi": {},
+      "san-marco-giorgio-cloister-block-west-ughi": {},
+      "san-marco-rialto-bridgehead-lane": {
+        "block-8dc93bc78b85df40": 0.749
+      },
+      "san-marco-rialto-fontego-side": {
+        "block-638ac58879668b99": 0.88
+      },
+      "san-marco-rialto-southern-frontage": {
+        "block-638ac58879668b99": 0.727
+      },
+      "san-polo-c1729-becarie-long-row": {
+        "block-ee8af08263b96885": 0.565
+      },
+      "san-polo-c1729-becarie-narrow-row": {
+        "block-fec81174080a353c": 0.718
+      },
+      "san-polo-c1729-campaniel-row": {
+        "block-1d986288daf57f9d": 0.828
+      },
+      "san-polo-c1729-donzella-east": {
+        "block-a9bec6310f7e655d": 0.73
+      },
+      "san-polo-c1729-donzella-inland": {},
+      "san-polo-c1729-donzella-west": {
+        "block-57080dd8d6ab754e": 0.73
+      },
+      "san-polo-c1729-fabbriche-inner-block": {
+        "block-eb2c6d988004ee38": 0.59
+      },
+      "san-polo-c1729-olio-botteghe": {
+        "block-41af33dedabed275": 0.572
+      },
+      "san-polo-campo-west-block-1729": {
+        "block-fd5d16ef0eb9533c": 1.0
+      },
+      "san-polo-frari-east-block-1729": {
+        "block-cd235ee6f413a2f0": 0.578
+      },
+      "san-polo-rialto-bridgehead": {
+        "block-ee1d0959dec3ac30": 0.733
+      },
+      "san-polo-rialto-diagonal-frontage": {
+        "block-cbeb7e870fb4b0da": 0.732
+      },
+      "santa-croce-ruga-bella-block-c1729": {
+        "block-17a35aee50f6cbb6": 0.774
+      },
+      "santa-croce-ruga-vecchia-block-c1729": {
+        "block-cfdbfeab8f068600": 0.93
+      },
+      "santa-croce-salizada-ca-giusto-block-c1729": {
+        "block-abc3d3b02217a04b": 0.761
+      }
+    },
+    "unresolvedEvents": [
+      "gesuati-church-built",
+      "giardini-napoleonici-demolitions",
+      "granai-di-terranova-demolished",
+      "maddalena-rebuilt",
+      "piazzale-roma",
+      "pieta-church-built",
+      "sacca-fisola-completed",
+      "san-barnaba-rebuilt",
+      "san-bartolomeo-rebuilt",
+      "san-basilio-demolished",
+      "san-biagio-restructured",
+      "san-canciano-nave-raised",
+      "san-geminiano-demolished",
+      "san-geremia-rebuilt",
+      "san-giorgio-campanile-rebuilt",
+      "san-leonardo-rebuilt",
+      "san-lio-transformed",
+      "san-marcuola-rebuilt",
+      "san-maurizio-rebuilt",
+      "san-rocco-rebuilt",
+      "san-simeon-piccolo-rebuilt",
+      "sant-antonin-campanile-completed",
+      "santa-croce-church-demolished",
+      "santa-fosca-rebuilt",
+      "santa-lucia-rail-yard",
+      "santa-maria-della-fava-apse-built",
+      "santa-marta-beach-enlarged",
+      "stazione-marittima-first-basin",
+      "torre-di-porta-nuova-built",
+      "tronchetto-reclaimed"
+    ]
+  }
+}

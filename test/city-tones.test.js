@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Color, createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
 import { Color as ThreeColor } from 'three'
-import palettes from '../data/period-palettes.json' with { type: 'json' }
+import palettes from '../research/data/period-palettes.json' with { type: 'json' }
 import { buildingHash, paletteFor, roofTone, roofToneExpression, roofTones, trimTone, wallTone, wallToneExpression } from '../src/city-tones.js'
 import { editions } from '../src/catalog.js'
 import { appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'

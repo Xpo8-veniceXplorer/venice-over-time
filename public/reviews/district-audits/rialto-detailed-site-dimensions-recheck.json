@@ -32,7 +32,7 @@
     "Decoded the z16 building tiles (public/city/tiles/16, x 35012–35015 and y 23459–23463) with @mapbox/vector-tile. Placed the bridge footprint at its anchor and 42° bearing, as src/engraving.js does: the deck at ±24.0 × ±11.875 m, the rail posts to ±24.125 m and the arch rings to ±12.125 m within the arc. With Shapely 2.2.0, intersected that footprint with every wall, roof and ridge active in slots 1–7, and with the bake’s Rialto cutout as scripts/city-geography.py builds it: a 50 × 23 m rectangle at 42° united with the OSM outline buffered by 0.6 m.",
     "After main moved to 3318b8e7 (PR #314, the I4 re-bake of the city tiles), the branch was rebased onto it. The tile check and the closer views in 1846 and Today were repeated on the new tiles, with the same results. The rebase changes neither src/landmark-bridges.js nor the Rialto cutout.",
     "Served the build locally and took screenshots in Chrome from the fixed Rialto review cameras in 1846 and Today. Those are first, second and third: centre 12.335939, 45.438053, zoom 17.5, pitch 55, bearings 22°, 142° and 262°. Also used the Today comparison camera (12.33584, 45.43790, zoom 18, pitch 60, bearing 194°) and closer views at zoom 18 and pitch 58–60 of both faces and both ends. The screenshots are not committed.",
-    "Read the Rialto notes in src/evidence-landmarks.js, src/reconstruction-notes.js, src/landmark-references.js and data/early-medieval.json against Rondelet’s p. 26, Tav. IV and the measured model."
+    "Read the Rialto notes in src/evidence-landmarks.js, src/reconstruction-notes.js, src/landmark-references.js and research/data/early-medieval.json against Rondelet’s p. 26, Tav. IV and the measured model."
   ],
   "criteria": "The audit’s criteria. A horizontal dimension passes when the model is within max(0.5 m, 5%) of the measurement, and a height when it is within 1 m. A dimension fails when the difference exceeds the tolerance plus the measurement’s uncertainty: ±0.05 m for Rondelet’s figures and ±3% + 0.2 m for plate readings. It is marginal when the difference falls between the two. Every dimension re-checked here falls within the tolerance itself. Heights above the atlas zero remain provisional. They are reported without deciding a result.",
   "checked": [
@@ -340,12 +340,12 @@
       "result": "States that the record has no file attached and that the atlas compares the bridge with Rondelet instead, as the IUAV catalogue page shows. No change."
     },
     {
-      "file": "data/early-medieval.json",
+      "file": "research/data/early-medieval.json",
       "id": "medieval-rialto-boats and medieval-rialto-timber-decks",
       "result": "Both state that the 46 m length follows the later stone bridge (the model measures 46.1 m) and that no measured dimension was found. No change."
     },
     {
-      "file": "docs/landmark-source-comparisons.md",
+      "file": "research/notes/city/landmark-source-comparisons.md",
       "id": "Rialto bullet",
       "result": "‘Awaits a re-check of the bridge’ was out of date. This PR links this record and states the ramp difference."
     }
@@ -356,7 +356,7 @@
     "afterRamp": "If the ramp is corrected and a reviewer who did not build that change re-checks it, the height can be A in 1846 on the same basis as the footprint. Heights above the atlas zero stay provisional until the datum ties are established.",
     "gradeRule": "The bridge dates after 900, so no D is allowed. No attribute here is D."
   },
-  "registryImpact": "None applied. data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, Rialto now has a cited measurement and a re-checked model: all 21 dimensions pass, the footprint is A in 1846, and the ramp near the ends is the one stated uncertainty, recorded under open. The landmark is built at runtime and changes no bake input.",
+  "registryImpact": "None applied. research/data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, Rialto now has a cited measurement and a re-checked model: all 21 dimensions pass, the footprint is A in 1846, and the ramp near the ends is the one stated uncertainty, recorded under open. The landmark is built at runtime and changes no bake input.",
   "checksRun": [
     "`npm test` on origin/main 40fc6389 before the re-check: 783 pass, 0 fail.",
     "On 40fc6389 plus this change: `npm run lint` pass, `npm run typecheck` pass, `npm test` 783 pass and 0 fail, `npm run build` pass.",
@@ -487,7 +487,7 @@
         "all stone editions": "C. The ramp, the landings against the water, the side flights’ risers and 20 of the 21 audited dimensions hold against Rondelet, and the ground length is unresolved. The flights’ descent of 3.87 m, against the plate’s 1.88–2.00 m, misses by 1.9 m on a datum-free basis. Height A in 1846 is therefore not supported until the scene draws its quay above its water. The other editions carry the bridge from Rondelet and would stay C in any case. In Today and 1997 the CTRN eaves (8.89–9.01 m for the shop rows, 15.58–15.71 m for the central units, database date 2020-05-16) are one value per unit on a datum not yet tied to the atlas. The model’s end bays now have their eaves at 10.3 m, 1.3 m above the shop rows’ CTRN eaves, where they were 8.68 m before PR #321. The loggia band is 16.25–16.65 m, 0.5–1.1 m above the central units’ eaves. That comparison is provisional and decides nothing. The roof steps up to the cornice at each bay’s upper end, so the end bays’ eaves stand 0.6–0.9 m above the end cornice, a schematic form that the roof grade C covers."
       },
       "footprint": "C in every stone edition. This supersedes grades.now, which gave A in 1846 before the approaches existed. The 12 principal footprint dimensions between the end piers still pass, and the 1846 note keeps them. The approaches PR #321 added miss Tav. III by more than the tolerance plus the plate’s uncertainty. San Marco landing: 24.5 m against 26.5 m, which is −2.0 m. That is marginal, beyond the 1.3 m tolerance but within 2.3 m once the plate’s uncertainty is added. San Marco side flights: 1.58 m wide against about 3.7 m, −2.1 m against 0.5 m and 0.8 m. Flight runs: 9.3 m against the plan’s side flights of 4.9–5.8 m, +3.5 to +4.4 m. So A would overstate the whole footprint.",
-      "applied": "src/evidence-landmarks.js: siteEvidence['ponte-di-rialto'][1846].footprint is now C, and a 1846 height card is added at C. Both cite rialto-rondelet-1841 and give their reasoning in English and Italian, keeping the dimensions that pass. The rialtoStone note gives this re-check’s outcome and the simplifications it found unstated. test/open-structure-roofs.test.js pins footprint and height C in every stone edition and the 1846 sources. docs/landmark-source-comparisons.md states the outcome. No file the bake owns was edited.",
+      "applied": "src/evidence-landmarks.js: siteEvidence['ponte-di-rialto'][1846].footprint is now C, and a 1846 height card is added at C. Both cite rialto-rondelet-1841 and give their reasoning in English and Italian, keeping the dimensions that pass. The rialtoStone note gives this re-check’s outcome and the simplifications it found unstated. test/open-structure-roofs.test.js pins footprint and height C in every stone edition and the 1846 sources. research/notes/city/landmark-source-comparisons.md states the outcome. No file the bake owns was edited.",
       "gradeRule": "The bridge dates after 900, so no D is allowed. No attribute here is D."
     },
     "open": [
@@ -511,7 +511,7 @@
         "finding": "The clearances were measured on the tiles at dc162279. I5 is re-baking with the cutout in the program folder (rialto-cutout-for-i5.json). Once that bake merges, re-check only the distances from the landings and flights to the baked buildings and the San Polo south flight’s corner at the water."
       }
     ],
-    "registryImpact": "None applied. data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, the Rialto’s principal dimensions between the end piers rest on a re-checked measured drawing. Its footprint and height stay C because the approaches miss the plate, and the reasons are recorded under open.",
+    "registryImpact": "None applied. research/data/city-reviews.json and docs/release-status.md belong to the coordinator. For release gap 5, the Rialto’s principal dimensions between the end piers rest on a re-checked measured drawing. Its footprint and height stay C because the approaches miss the plate, and the reasons are recorded under open.",
     "checksRun": [
       "`npm test` on origin/main dc162279 before the re-check: 795 pass, 0 fail.",
       "Round 1 head 48a974fd (rebased onto 50361759), with height A in 1846: `npm run lint`, `npm run typecheck` and `npm run build` pass, and `npm test` 795 pass and 0 fail. `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/rialto-comparison-views.spec.js e2e/reconstruction.spec.js` gave 22 passed.",

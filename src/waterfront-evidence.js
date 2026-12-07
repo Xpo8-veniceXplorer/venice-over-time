@@ -1,4 +1,4 @@
-import waterfront from '../data/waterfront-landings.json' with { type: 'json' }
+import waterfront from '../research/data/waterfront-landings.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 const imageryRights = bi('Citation only. Redistribution and tracing permissions remain unconfirmed.',

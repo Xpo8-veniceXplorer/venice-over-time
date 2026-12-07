@@ -1,0 +1,381 @@
+[
+  {
+    "url": "https://fontesistrie.eu/590_HL",
+    "title": "Historia Langobardorum 3.26",
+    "creator": "Paul the Deacon (Paolo Diacono)",
+    "holder": "Fontes Istriae",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The passage of Paul the Deacon that lists Peter of Altino among the bishops at the synod of Marano. Cited for Altinum still having a bishop around 590.",
+      "it": "Il passo di Paolo Diacono che elenca Pietro di Altino tra i vescovi presenti al sinodo di Marano. Citato per la presenza di un vescovo ad Altino intorno al 590."
+    }
+  },
+  {
+    "url": "https://fontesistrie.eu/590_REC",
+    "title": "Epistolae Austrasicae 41",
+    "creator": "The exarch Romanus",
+    "date": "c. 590",
+    "holder": "Fontes Istriae",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The exarch Romanus's letter to Childebert II, which names Altinum among the cities restored to the Empire. It does not mention walls.",
+      "it": "La lettera dell'esarca Romano a Childeberto II, che nomina Altino tra le città restituite all'Impero. Non menziona mura."
+    }
+  },
+  {
+    "url": "https://fontesistrie.eu/840_PL",
+    "title": "Pactum Lotharii",
+    "date": "840",
+    "holder": "Fontes Istriae",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "The text of the 840 pact between Lothar I and Venice. The research cites it for the \"castri Olivoli\", the castle at Olivolo, in the c. 840 edition.",
+      "it": "Il testo del patto dell'840 tra Lotario I e Venezia. La ricerca lo cita per il \"castri Olivoli\", il castello di Olivolo, nell'edizione dell'840 circa."
+    }
+  },
+  {
+    "url": "https://fortuny.visitmuve.it/en/building-and-history/",
+    "title": "Palazzo Pesaro: From its Origins to the 19th Century",
+    "holder": "Fondazione Musei Civici di Venezia",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The Fortuny museum's page on the history of Palazzo Pesaro degli Orfei. Cited for the palace in 1500 and for the Austrian cadastre recording it divided among many owners.",
+      "it": "La pagina del Museo Fortuny sulla storia di Palazzo Pesaro degli Orfei. Citata per il palazzo nel 1500 e per il catasto austriaco, che lo registra suddiviso tra molti proprietari."
+    }
+  },
+  {
+    "url": "https://gilbertopadovaneditore.it/grande-panorama-venezia-7-fogli/",
+    "title": "Grande panorama di Venezia in 7 fogli",
+    "creator": "Guido Albanello",
+    "holder": "Gilberto Padovan Editore",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "The publisher's page for a modern panorama of Venice, with an essay on the city's maps. The research cites it for Fra Paolino's plan showing the inner canals, part of the lagoon, links to outer waterways and the parish confinia.",
+      "it": "La pagina dell'editore per un panorama moderno di Venezia, con un saggio sulla cartografia della città. La ricerca la cita perché la pianta di fra Paolino mostra i canali interni, parte della laguna, i collegamenti con le vie d'acqua esterne e i confini parrocchiali."
+    }
+  },
+  {
+    "url": "https://gis.platform.sim.mase.gov.it/portalgis/rest/services/Hosted/Grigliato_lidar/FeatureServer",
+    "title": "Grigliato_lidar, official PST tile index (FeatureServer)",
+    "holder": "Ministero dell'Ambiente e della Sicurezza Energetica (SIM portal)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The ministry's feature service that indexes the LiDAR tiles and their contracts. The LiDAR check used it to find which Venice cells have data.",
+      "it": "Il servizio del ministero che indicizza le tavole LiDAR e i relativi contratti. La verifica LiDAR lo ha usato per individuare le celle di Venezia che hanno dati."
+    }
+  },
+  {
+    "url": "https://gis.platform.sim.mase.gov.it/portalgis/rest/services/Hosted/Grigliato_lidar/FeatureServer/1/query?where=1%3D1&geometry=12.306%2C45.421%2C12.374%2C45.4512&geometryType=esriGeometryEnvelope&inSR=4326&outFields=fid%2Ctavola%2Ccontratto%2Cdata%2Cx1%2Cy1%2Cx2%2Cy3&returnGeometry=false&f=json",
+    "title": "PST LiDAR 2 m tile index, query over Venice",
+    "holder": "Ministero dell'Ambiente e della Sicurezza Energetica (SIM portal)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "A query of the 2 m tile index over the city's bounding box. The probe record lists the candidate tiles; only the eastern cell C45421236_0202 had data, and none covers the Rialto or Accademia pilots.",
+      "it": "Un'interrogazione dell'indice delle tavole a 2 m sul riquadro della città. Il registro della prova elenca le tavole candidate; solo la cella orientale C45421236_0202 aveva dati, e nessuna copre le prove di Rialto e Accademia."
+    }
+  },
+  {
+    "url": "https://gis.platform.sim.mase.gov.it/portalgis/rest/services/Hosted/Grigliato_lidar/FeatureServer/2/query?where=1%3D1&geometry=12.306%2C45.421%2C12.374%2C45.4512&geometryType=esriGeometryEnvelope&inSR=4326&outFields=fid%2Ctavola%2Ccontratto%2Cdata%2Cx1%2Cy1%2Cx2%2Cy3&returnGeometry=false&f=json",
+    "title": "PST LiDAR 1 m tile index, query over Venice",
+    "holder": "Ministero dell'Ambiente e della Sicurezza Energetica (SIM portal)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "A query of the 1 m tile index over the city's bounding box. It returned 32 candidate tiles and none with data.",
+      "it": "Un'interrogazione dell'indice delle tavole a 1 m sul riquadro della città. Ha restituito 32 tavole candidate e nessuna con dati."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/1504b32/data/production-areas.geojson",
+    "title": "Atlas production-area index at 1504b32",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's index of production areas, pinned at commit 1504b32. The Cannaregio 1846 tracings use it to assign each outline to its area.",
+      "it": "L'indice delle aree di produzione del progetto, fissato al commit 1504b32. I ricalchi di Cannaregio del 1846 lo usano per assegnare ogni contorno alla sua area."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/182eec9fcf0198e391d1808bb0c4a157f72f4b49/data/period-city/modern-summary.json",
+    "title": "Modern height summary before the survey-height change (commit 182eec9f)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's summary of 1997 and Today building heights at commit 182eec9f. The modern-city note links it as the state before the survey-height method changed.",
+      "it": "Il riepilogo del progetto sulle altezze degli edifici del 1997 e di Oggi al commit 182eec9f. La nota sulla città moderna lo indica come lo stato precedente al cambio di metodo per le altezze da rilievo."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/public/reviews/building-draws.json",
+    "title": "Frozen building review draw at 2e7b9a00",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's sample of buildings drawn for review, pinned at commit 2e7b9a00. The Papadopoli c. 1886 note cites it for the stock edge that was checked.",
+      "it": "Il campione di edifici estratto dal progetto per la revisione, fissato al commit 2e7b9a00. La nota su Papadopoli del 1886 circa lo cita per il margine dell'edificato verificato."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2f6717e94cf77e49fc8e73f8c75d625d674a1bd1/docs/district-work/ferry-platforms.csv",
+    "title": "Ferry platform evidence ledger",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's ledger of evidence for the ferry platforms, pinned at commit 2f6717e. It records what the visual sources show; outlines, gangways and heights in 1997 remain to be checked.",
+      "it": "Il registro del progetto sui riscontri per gli approdi, fissato al commit 2f6717e. Registra ciò che mostrano le fonti visive; sagome, passerelle e quote nel 1997 restano da verificare."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/data/early-lagoon/geometry.json",
+    "title": "Early lagoon landform cells (commit 345f8463)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's early lagoon landform cells, pinned at commit 345f8463. The medieval edges layer used them read-only.",
+      "it": "Le celle delle forme del terreno della laguna antica del progetto, fissate al commit 345f8463. Lo strato dei margini medievali le ha usate in sola lettura."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/data/early-medieval.json",
+    "title": "Dated medieval site packet (commit 345f8463)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's packet of dated medieval sites, pinned at commit 345f8463. The medieval edges layer used it read-only.",
+      "it": "Il pacchetto del progetto con i siti medievali datati, fissato al commit 345f8463. Lo strato dei margini medievali lo ha usato in sola lettura."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/345f8463/scripts/city-geography.py",
+    "title": "City bake, edition slot 0 (1500) dated surfaces (commit 345f8463)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's city bake script at commit 345f8463, with its 1500 surfaces traced on the city plans. The medieval edges layer used them read-only.",
+      "it": "Lo script di elaborazione urbana del progetto al commit 345f8463, con le superfici del 1500 ricalcate sulle piante della città. Lo strato dei margini medievali le ha usate in sola lettura."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/3cf3d7a2dbd4fb83cd54f14c936d1cafa8953980/public/reviews/building-draws.json",
+    "title": "Frozen release building draw at 3cf3d7a",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's frozen sample of buildings drawn for the release audit, across eight editions from 1500 to Today. Audit findings refer to this sample's membership.",
+      "it": "Il campione congelato di edifici estratto per la verifica del rilascio, su otto edizioni dal 1500 a Oggi. I risultati della verifica fanno riferimento a questo campione."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/3cf3d7a2dbd4fb83cd54f14c936d1cafa8953980/data/city-reviews.json",
+    "title": "Review register at the audited release (commit 3cf3d7a)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's register of area–edition reviews as it stood at the audited release. The audit findings link it beside the current register.",
+      "it": "Il registro delle revisioni per area ed edizione del progetto, com'era al rilascio verificato. I risultati della verifica lo collegano accanto al registro attuale."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/413c3b9c/data/period-city/events.json",
+    "title": "Citywide dated event list (commit 413c3b9c)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's list of dated changes across the city, pinned at commit 413c3b9c. The medieval edges layer used it read-only to cross-check later land.",
+      "it": "L'elenco del progetto dei cambiamenti datati in tutta la città, fissato al commit 413c3b9c. Lo strato dei margini medievali lo ha usato in sola lettura per il confronto con le terre successive."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/893fd569e7421c20d9768af2dfd5114b52d51f45/docs/city-geography.md",
+    "title": "Atlas city bake and generated roofs (commit 893fd56)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's note on the city bake and generated roofs, pinned at commit 893fd56. The Castello 1913 and Dorsoduro 1997 reviews cite it for the modern building massing.",
+      "it": "La nota del progetto sull'elaborazione urbana e sui tetti generati, fissata al commit 893fd56. Le revisioni di Castello 1913 e Dorsoduro 1997 la citano per la volumetria degli edifici moderni."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/bbed366/docs/period-appearance.md",
+    "title": "Venice atlas period-appearance research note (commit bbed366)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's note on materials, façade types and roof chronology, pinned at commit bbed366. Its default colours are illustrative.",
+      "it": "La nota del progetto su materiali, tipi di facciata e cronologia dei tetti, fissata al commit bbed366. I colori predefiniti sono indicativi."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/db21774e3dd762385ccab153e5a02cfc425a10e9/public/reviews/building-draws.json",
+    "title": "Later building draw at db21774 (port-santelena-1)",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's later review draw, which sampled 2,790 ordinary buildings after the production areas grew. Findings recorded against the earlier frozen draw keep that draw's sample.",
+      "it": "La successiva estrazione per la revisione, che ha campionato 2.790 edifici ordinari dopo l'ampliamento delle aree di produzione. I risultati registrati sull'estrazione congelata precedente mantengono il suo campione."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/f2092795d60966e1c312a3595de501b1bbbd574a/docs/citywide-3d-delivery-plan.md#how-each-date-looks",
+    "title": "Citywide 3D delivery plan, c. 1729 material palette",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The section of the project's delivery plan on how each date looks. The Giudecca frontage research cites its palette, which gives the Redentore Istrian stone.",
+      "it": "La sezione del piano del progetto su come appare ogni data. La ricerca sui fronti della Giudecca ne cita la tavolozza, che attribuisce al Redentore la pietra d'Istria."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-city/events.json",
+    "title": "Atlas register of dated changes",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's register of dated changes across the city, on the main branch. The tile evidence data links it as a source.",
+      "it": "Il registro del progetto dei cambiamenti datati in tutta la città, sul ramo principale. I dati di riscontro delle tessere lo indicano come fonte."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-city/medieval-edges.json",
+    "title": "Atlas research layer: edges of built ground, c. 1200 and c. 1346",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's dated edges of built ground for each sestiere, from records located by parish. The early lagoon sources cite it for the dry ground inside those edges.",
+      "it": "I margini datati del terreno edificato per ogni sestiere, ricavati da documenti localizzati per parrocchia. Le fonti sulla laguna antica lo citano per il terreno asciutto all'interno di quei margini."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-palette-samples.json",
+    "title": "Venice atlas, sampled edition palettes",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "dataset",
+    "rights": "own",
+    "note": {
+      "en": "The project's median colours of lit walls, trim and roofs sampled from dated paintings and colour photographs. The period-appearance data cites it for the edition palettes.",
+      "it": "I colori mediani di muri illuminati, finiture e tetti campionati dal progetto in dipinti datati e fotografie a colori. I dati sull'aspetto storico lo citano per le tavolozze delle edizioni."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/src/early-san-nicolo.js",
+    "title": "Atlas model of the Romanesque basilica of San Nicolò al Lido",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's model of the Romanesque San Nicolò al Lido, after Lazzaretto et al. (2025). The medieval landmark and church rebuild data cite it.",
+      "it": "Il modello del progetto della basilica romanica di San Nicolò al Lido, secondo Lazzaretto et al. (2025). Lo citano i dati sui luoghi medievali e sulle ricostruzioni delle chiese."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/150",
+    "title": "Pull request #150: 1997 San Polo market roofs",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's pull request that added the 1997 San Polo market roofs. The San Marco 1913 note records that the combined export keeps them in the shared tiles.",
+      "it": "La richiesta di modifica del progetto che ha aggiunto i tetti del mercato di San Polo del 1997. La nota su San Marco 1913 registra che l'esportazione combinata li mantiene nelle tessere condivise."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/160",
+    "title": "Pull request #160: 1913 Frari campanile",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's pull request that added the 1913 Frari campanile. The San Marco 1913 note records that the combined export keeps it in the shared tiles.",
+      "it": "La richiesta di modifica del progetto che ha aggiunto il campanile dei Frari del 1913. La nota su San Marco 1913 registra che l'esportazione combinata lo mantiene nelle tessere condivise."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/196",
+    "title": "Pull request #196: Torcello Area 5000 house",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project's pull request that records the excavation matrix entry for the Area 5000 house at Torcello. It is the basis for omitting the house in c. 840.",
+      "it": "La richiesta di modifica del progetto che registra la voce della matrice di scavo per la casa dell'Area 5000 a Torcello. È la base per l'omissione della casa nell'840 circa."
+    }
+  },
+  {
+    "url": "https://github.com/dhlab-epfl/venice-agents",
+    "title": "venice-agents",
+    "holder": "dhlab-epfl (GitHub)",
+    "type": "dataset",
+    "rights": "cleared",
+    "note": {
+      "en": "The MIT-licensed software repository of an earlier EPFL study, which points to research extracts of the land registers. Its terms leave reuse of the 1740 export unresolved.",
+      "it": "Il repository software con licenza MIT di uno studio precedente dell'EPFL, che rimanda a estratti di ricerca dei registri catastali. Le sue condizioni lasciano irrisolto il riuso dell'esportazione del 1740."
+    }
+  },
+  {
+    "url": "https://github.com/epfl-timemachine/venice-1740-landregister",
+    "title": "venice-1740-landregister (Catastici del 1740)",
+    "holder": "epfl-timemachine (GitHub)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "EPFL's transcription of the 1740 Catastici tax survey of the Archivio di Stato di Venezia. Many records link to 1808 parcels; they do not establish roofs or parcel shapes in c. 1729.",
+      "it": "La trascrizione dell'EPFL dei Catastici del 1740 dell'Archivio di Stato di Venezia. Molte voci sono collegate a particelle del 1808; non documentano tetti né forme particellari nel 1729 circa."
+    }
+  },
+  {
+    "url": "https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv#L29295-L29301",
+    "title": "Catastici 1740, Vitalba rows (lines 29295–29301)",
+    "holder": "epfl-timemachine (GitHub)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Seven rows of the pinned 1740 Catastici export for the Vitalba property. Cited with the 1808 Sommarioni for houses and shops in Calle and Corte del Calder.",
+      "it": "Sette righe dell'esportazione fissata dei Catastici del 1740 per la proprietà Vitalba. Citate con i Sommarioni del 1808 per case e botteghe in calle e corte del Calder."
+    }
+  },
+  {
+    "url": "https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv",
+    "title": "1740 land register export (1740_Catastici_2026-05-12.tsv)",
+    "holder": "epfl-timemachine (GitHub)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The pinned 1740 Catastici export of May 2026. The Santa Croce evidence cards cite its entries for Ponte della Croce.",
+      "it": "L'esportazione fissata dei Catastici del 1740, del maggio 2026. Le schede di Santa Croce ne citano le voci per il ponte della Croce."
+    }
+  },
+  {
+    "url": "https://github.com/epfl-timemachine/venice-1740-landregister/tree/6a01d71595738e168c9290b490c4b1bb408067a7",
+    "title": "venice-1740-landregister at commit 6a01d71 (transcription and data dictionary)",
+    "holder": "epfl-timemachine (GitHub)",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The pinned 1740 transcription and its data dictionary. The cadastre note uses it to test how records join 1808 parcels; the repository gives no explicit reuse terms.",
+      "it": "La trascrizione del 1740 fissata e il relativo dizionario dei dati. La nota sul catasto la usa per verificare come le voci si collegano alle particelle del 1808; il repository non indica condizioni di riuso esplicite."
+    }
+  }
+]

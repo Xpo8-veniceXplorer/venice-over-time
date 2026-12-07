@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponte di Rialto · Research</title>
+<link rel="stylesheet" href="research.css">
+<style>
+  html { scroll-padding-top: 84px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Heading */
+  .pl-aka { margin-top: 10px; font-size: 1.02rem; color: var(--ink-2); }
+  .pl-coord { margin-top: 6px; font-size: .84rem; color: var(--ink-3); overflow-wrap: anywhere; }
+  .pl-coord .mono { color: var(--ink-2); }
+  .pl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pl-stats { margin-top: 28px; gap: 36px; }
+  .pl-stats .stat { color: inherit; }
+  .pl-stats .stat:hover { text-decoration: none; }
+  .pl-stats .stat:hover b { color: var(--accent); }
+
+  /* Two-column body */
+  .pl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
+  .pl-layout > .rail { position: static; }
+  .pl-main .section { margin-top: 56px; }
+  .pl-main .section:first-child { margin-top: 0; }
+  .section__head h2 { display: flex; align-items: center; gap: 8px; }
+  .section__head > a { font-size: .85rem; white-space: nowrap; }
+  .pl-count { font-size: .75rem; font-weight: 600; letter-spacing: 0; color: var(--ink-3); background: var(--surface-2); padding: 1px 8px; border-radius: 999px; }
+  .pl-intro { margin: -4px 0 22px; max-width: 64ch; font-size: .88rem; color: var(--ink-3); }
+
+  /* EN / IT text switch */
+  .pl-textlang { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--ink-3); }
+  .pl-seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; }
+  .pl-seg a { padding: 3px 10px; font-weight: 600; color: var(--ink-3); }
+  .pl-seg a[aria-current="true"] { background: var(--surface-2); color: var(--ink); }
+  .pl-seg a:hover { text-decoration: none; color: var(--ink); }
+
+  /* Timeline */
+  .pl-tl { list-style: none; margin: 0; padding: 0; }
+  .pl-tl > li { display: grid; grid-template-columns: 84px 36px minmax(0, 1fr); grid-template-areas: "date axis body"; }
+  .pl-tl__date { grid-area: date; text-align: right; font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pl-tl__axis { grid-area: axis; position: relative; }
+  .pl-tl__axis::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--line); }
+  .pl-tl > li:first-child .pl-tl__axis::before { top: 10px; }
+  .pl-tl > li:last-child .pl-tl__axis::before { bottom: auto; height: 10px; }
+  .pl-tl__axis::after { content: ''; position: absolute; left: 50%; top: 5px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .pl-tl__body { grid-area: body; min-width: 0; padding-bottom: 40px; }
+  .pl-tl > li:last-child .pl-tl__body { padding-bottom: 0; }
+
+  .pl-obs__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .pl-obs__title { font-size: 1.04rem; }
+  .pl-obs__text { margin-top: 6px; max-width: 64ch; font: 1rem/1.65 var(--serif); color: var(--ink); }
+  .pl-flag { display: inline-flex; align-items: center; font-size: .72rem; font-weight: 650; padding: 1px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--unverified) 55%, transparent); color: var(--unverified); white-space: nowrap; }
+  .pl-flag:hover { text-decoration: none; background: var(--unverified-soft); }
+  .pl-srcs { list-style: none; margin: 14px 0 0; padding: 0; max-width: 64ch; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  .pl-srcs li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 12px; border-top: 1px solid var(--line); font-size: .84rem; }
+  .pl-srcs li:first-child { border-top: 0; }
+  .pl-src__name { flex: 1 1 220px; min-width: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+  .pl-src__go { margin-left: auto; font-weight: 600; white-space: nowrap; }
+  .pl-obs__foot { margin-top: 10px; font-size: .84rem; font-weight: 600; }
+
+  /* Faint atlas-date marks */
+  .pl-tick .pl-tl__date { padding-top: 2px; font-size: .78rem; font-weight: 600; color: var(--ink-3); }
+  .pl-tick .pl-tl__axis::after { top: 8px; width: 7px; height: 7px; margin-left: -3.5px; background: var(--bg); border: 1.5px solid var(--ink-3); box-shadow: none; }
+  .pl-tick .pl-tl__body { padding-bottom: 32px; font-size: .82rem; color: var(--ink-3); }
+  .pl-tick__dates { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .pl-tick__dates a { padding: 1px 9px; border: 1px dashed var(--line-2); border-radius: 999px; font-size: .76rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .pl-tick__dates a:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+
+  /* Reconstructed forms */
+  .pl-grades { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 12px; font-size: .82rem; color: var(--ink-2); }
+  .pl-grades span { display: inline-flex; align-items: center; gap: 7px; }
+  .pl-forms-wrap { position: relative; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .pl-forms { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: .86rem; }
+  .pl-forms th, .pl-forms td { padding: 11px 10px; border-top: 1px solid var(--line); text-align: center; vertical-align: middle; white-space: nowrap; }
+  .pl-forms thead th { border-top: 0; background: var(--surface-2); font-size: .76rem; font-weight: 600; color: var(--ink-3); }
+  .pl-forms th:first-child { position: sticky; left: 0; z-index: 1; padding-left: 16px; text-align: left; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+  .pl-forms thead th:first-child { background: var(--surface-2); }
+  .pl-forms tbody th { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .pl-forms .pl-form { min-width: 150px; text-align: left; font-weight: 600; white-space: normal; }
+  .pl-form small { display: block; font-size: .76rem; font-weight: 400; color: var(--ink-3); }
+  .pl-forms td:last-child { padding-right: 16px; text-align: right; font-weight: 600; }
+  .pl-forms .pl-forms__break td { padding: 7px 16px; background: color-mix(in srgb, var(--surface-2) 55%, transparent); text-align: left; font-size: .78rem; color: var(--ink-3); }
+  .pl-forms__break span { position: sticky; left: 16px; }
+  .gr { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font: 700 .78rem var(--sans); }
+  .pl-grades .gr { width: 20px; height: 20px; font-size: .72rem; }
+  .gr--a { background: var(--cleared-soft); color: var(--cleared); }
+  .gr--b { background: var(--holder-soft); color: var(--holder); }
+  .gr--c { background: var(--unverified-soft); color: var(--unverified); }
+  .gr--d { background: transparent; color: var(--ink-3); border: 1.5px dashed var(--line-2); }
+  .pl-rule { margin-top: 10px; max-width: 72ch; font-size: .8rem; color: var(--ink-3); }
+
+  /* Method */
+  .pl-method .prose { max-width: 66ch; }
+  .pl-method .prose p:last-child { margin-bottom: 0; }
+  .pl-method__more { display: inline-block; margin-top: 14px; font-size: .88rem; font-weight: 600; }
+
+  /* Open questions */
+  .pl-stack { display: flex; flex-direction: column; gap: 10px; }
+  .pl-settle { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .88rem; }
+  .pl-settle b { display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+
+  /* Rail */
+  .pl-rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .panel__section .pl-rail-head h4 { margin: 0; }
+  .pl-col li { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .pl-col small { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+  .pl-col .rights { margin-top: 4px; }
+  .pl-col a { font-weight: 600; }
+  .rail .pl-row li { align-items: center; }
+  .pl-more { display: inline-block; margin-top: 14px; font-size: .86rem; font-weight: 600; }
+  .pl-rail-sub { margin: -4px 0 12px; font-size: .82rem; color: var(--ink-3); }
+
+  @media (max-width: 860px) {
+    .pl-layout { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  }
+  @media (max-width: 640px) {
+    .pl-stats { gap: 18px 24px; }
+    .pl-layout { margin-top: 32px; padding-top: 28px; }
+    .pl-main .section { margin-top: 48px; }
+    .pl-tl > li { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "axis date" "axis body"; column-gap: 10px; }
+    .pl-tl__date { text-align: left; margin-bottom: 4px; }
+    .pl-tl__body { padding-bottom: 32px; }
+    .pl-tick .pl-tl__body { padding-bottom: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"></span>Venice Over Time</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="06-map-links.html">Map</a>
+      <a href="#">Places</a>
+      <a href="01-browse.html" aria-current="page">Research</a>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">IT</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="01-browse.html">Research</a><span aria-hidden="true">›</span>
+    <a href="01-browse.html">Places</a><span aria-hidden="true">›</span>
+    <span aria-current="page">Ponte di Rialto</span>
+  </nav>
+
+  <p class="eyebrow">Place</p>
+  <h1 class="title">Ponte di Rialto</h1>
+  <p class="pl-aka">Rialto Bridge · Ponte de Rialto · San Polo / San Marco</p>
+  <p class="pl-coord"><span class="mono">12.33593° E, 45.43804° N</span> · from <a class="link-out" href="#">OpenStreetMap relation 2289364</a></p>
+
+  <div class="pl-actions">
+    <a class="btn btn--primary" href="06-map-links.html">Open on the map at 1500</a>
+    <a class="btn" href="06-map-links.html">Compare 1500 and Today</a>
+    <button class="btn btn--ghost" type="button">Copy link</button>
+    <button class="btn btn--ghost" type="button">Copy citation</button>
+  </div>
+
+  <div class="stat-row pl-stats">
+    <a class="stat" href="#across-time"><b>6</b><span>dated observations</span></a>
+    <a class="stat" href="#notes"><b>5</b><span>notes</span></a>
+    <a class="stat" href="#sources"><b>12</b><span>sources</span></a>
+    <a class="stat" href="#questions"><b>2</b><span>open questions</span></a>
+  </div>
+
+  <div class="pl-layout">
+    <div class="pl-main">
+
+      <!-- 1. Across time -->
+      <section class="section" id="across-time">
+        <div class="section__head">
+          <h2>Across time <span class="pl-count">6</span></h2>
+          <div class="pl-textlang">
+            <span>Text</span>
+            <span class="pl-seg"><a href="#" aria-current="true">EN</a><a href="#" lang="it">IT</a></span>
+          </div>
+        </div>
+        <p class="pl-intro">Dated observations, oldest first. Each has an English and an Italian text. Faint marks are atlas dates where the bridge is modeled but nothing is observed.</p>
+
+        <ol class="pl-tl">
+          <li class="pl-obs" id="obs-1500">
+            <div class="pl-tl__date">1500</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head"><h3 class="pl-obs__title">A wooden crossing</h3></div>
+              <p class="pl-obs__text">In Jacopo de’ Barbari’s woodcut, sloping ramps lead to the central span of a timber bridge over the Grand Canal.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">Cleveland Museum of Art · <span class="mono">1949.565</span></span>
+                  <span class="rights rights--cleared">Cleared · CC0</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+              <p class="pl-obs__foot"><a href="06-map-links.html">Open on the map at 1500 ›</a></p>
+            </div>
+          </li>
+
+          <li class="pl-obs" id="obs-1588">
+            <div class="pl-tl__date">1588</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head"><h3 class="pl-obs__title">From timber to stone</h3></div>
+              <p class="pl-obs__text">Work began on Antonio da Ponte’s stone bridge. A single arch would leave the canal open to boats.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">Italia.it</span>
+                  <span class="rights rights--unverified">Unverified</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pl-obs" id="obs-1590">
+            <div class="pl-tl__date">1590</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head">
+                <h3 class="pl-obs__title">The stone arch is closed</h3>
+                <a class="pl-flag" href="#q-crossing">Contested reading</a>
+              </div>
+              <p class="pl-obs__text">Mauro Petrecca’s <i>Dizionario Biografico</i> entry records that the arch was completed in the course of 1590 and the shops then begun. In an earlier and separate account, Giovanni Malgarotto quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. The crossing and its month rest on his quotation alone.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">Conoscere Venezia · Malgarotto, “Il ponte di Rialto”</span>
+                  <span class="rights rights--unverified">Unverified</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+                <li>
+                  <span class="pl-src__name">Mauro Petrecca, “Da Ponte, Antonio”, <i>Dizionario Biografico degli Italiani</i>, vol. 32 (1986), Treccani</span>
+                  <span class="rights rights--unverified">Unverified</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pl-obs" id="obs-1591">
+            <div class="pl-tl__date">1591</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head"><h3 class="pl-obs__title">The bridge and its shops are completed</h3></div>
+              <p class="pl-obs__text">Andrea Morosini’s history of the Republic, written by public decree, records the stone bridge completed in 1591, with one arch, three streets and two rows of shops. Giovanni Stringa, who watched the works, wrote in 1604 that it was finished a little under three years after the first stone of 9 June 1588, and counted twenty-four shops. The dedication slab is dated 1591.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">Andrea Morosini, <i>Historia Veneta</i> · archive.org</span>
+                  <span class="rights rights--holder">Holder: no known restrictions</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+                <li>
+                  <span class="pl-src__name">Giovanni Stringa (ed.), Francesco Sansovino, <i>Venetia città nobilissima et singolare</i> (1604), book VIII, f. 254 · archive.org</span>
+                  <span class="rights rights--holder">Holder: no known restrictions</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+                <li>
+                  <span class="pl-src__name">Inscription dated 1591 · Wikimedia Commons</span>
+                  <span class="rights rights--cleared">Cleared</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pl-obs" id="obs-1729">
+            <div class="pl-tl__date">c. 1729</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head"><h3 class="pl-obs__title">Rialto on Ughi’s plan</h3></div>
+              <p class="pl-obs__text">Ughi labels the crossing “Ponte di Rialto”. The plan shows passages between blocks of shops, with steps leading down to both banks of the Grand Canal.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">Library of Congress · <span class="mono">2006629148</span>, Rialto detail</span>
+                  <span class="rights rights--holder">Holder: no known restrictions</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+              <p class="pl-obs__foot"><a href="06-map-links.html">Open on the map at c. 1729 ›</a></p>
+            </div>
+          </li>
+
+          <li class="pl-tick">
+            <div class="pl-tl__date">1846–1997</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-tick__dates">
+                <a href="06-map-links.html">1846</a>
+                <a href="06-map-links.html">c. 1863</a>
+                <a href="06-map-links.html">c. 1886</a>
+                <a href="06-map-links.html">1913</a>
+                <a href="06-map-links.html">1997</a>
+              </div>
+              <p>Atlas dates · stone bridge modeled · no dated observation</p>
+            </div>
+          </li>
+
+          <li class="pl-obs" id="obs-2016">
+            <div class="pl-tl__date">2016</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-obs__head"><h3 class="pl-obs__title">Restoration of the stone bridge</h3></div>
+              <p class="pl-obs__text">The bridge restoration funded by OTB was completed in the second half of the year. Pedestrians kept crossing during the works.</p>
+              <ul class="pl-srcs" aria-label="Sources">
+                <li>
+                  <span class="pl-src__name">OTB Foundation</span>
+                  <span class="rights rights--unverified">Unverified</span>
+                  <a class="pl-src__go" href="01-browse.html">Source ›</a>
+                </li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="pl-tick">
+            <div class="pl-tl__date">Today</div>
+            <div class="pl-tl__axis" aria-hidden="true"></div>
+            <div class="pl-tl__body">
+              <div class="pl-tick__dates"><a href="06-map-links.html">Today</a></div>
+              <p>Atlas date · stone bridge modeled</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 2. Reconstructed forms -->
+      <section class="section" id="forms">
+        <div class="section__head">
+          <h2>Reconstructed forms <span class="pl-count">8 dates</span></h2>
+        </div>
+        <p class="pl-intro">How the bridge is modeled at each atlas date, with the evidence grade of each attribute.</p>
+
+        <div class="pl-grades">
+          <span><i class="gr gr--a" aria-hidden="true">A</i>Measured</span>
+          <span><i class="gr gr--b" aria-hidden="true">B</i>Depicted</span>
+          <span><i class="gr gr--c" aria-hidden="true">C</i>Inferred</span>
+          <span><i class="gr gr--d" aria-hidden="true">D</i>Placeholder</span>
+        </div>
+
+        <div class="pl-forms-wrap">
+          <table class="pl-forms">
+            <thead>
+              <tr>
+                <th scope="col">Atlas date</th>
+                <th scope="col" class="pl-form">Form</th>
+                <th scope="col">Position</th>
+                <th scope="col">Footprint</th>
+                <th scope="col">Height</th>
+                <th scope="col">Roof</th>
+                <th scope="col">Appearance</th>
+                <th scope="col">Date</th>
+                <th scope="col"><span class="sr">Map</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1500</th>
+                <td class="pl-form">Timber bridge<small>Sloping ramps, raised pair of leaves</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--b" title="B · Depicted">B</span></td>
+                <td><span class="gr gr--b" title="B · Depicted">B</span></td>
+                <td><span class="gr gr--b" title="B · Depicted">B</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr class="pl-forms__break">
+                <td colspan="9"><span>1588–1591 · rebuilt in stone</span></td>
+              </tr>
+              <tr>
+                <th scope="row">c. 1729</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">1846</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">c. 1863</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">c. 1886</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">1913</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">1997</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Today</th>
+                <td class="pl-form">Stone bridge<small>One arch, 24 shops</small></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><span class="gr gr--c" title="C · Inferred">C</span></td>
+                <td><a href="06-map-links.html">Open on the map</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pl-rule">A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.</p>
+      </section>
+
+      <!-- 3. How the model was built -->
+      <section class="section pl-method" id="method">
+        <div class="section__head">
+          <h2>How the model was built</h2>
+        </div>
+        <div class="prose">
+          <p>The sloping timber ramps and raised pair of leaves of the 1500 bridge are based on the woodcut <a class="cite" href="#src-cleveland">de’ Barbari, 1500</a>. The Gallerie dell’Accademia dates Vittore Carpaccio’s canvas, catalogue 566, to 1496 <a class="cite" href="#src-carpaccio">Carpaccio, cat. 566</a>; a close view shows a continuous boarded shop range over the timber piles beside the crossing, which the 1500 model uses for the sides of the fixed ramps. The timber supports and clearances are inferred, and so are the width, the post spacing and the opposite side. The museum retains the image; the atlas links to it.</p>
+          <p>The later stone crossing is approximately 48 × 22 m and has one open arch <a class="cite" href="#src-morosini">Morosini</a> plus 24 shops <a class="cite" href="#src-stringa">Stringa, 1604</a> in four blocks, with roofed arches at the center.</p>
+        </div>
+        <a class="pl-method__more" href="02-note.html">Read the note · Landmark models ›</a>
+      </section>
+
+      <!-- 4. Open questions -->
+      <section class="section" id="questions">
+        <div class="section__head">
+          <h2>Open questions <span class="pl-count">2</span></h2>
+          <a href="04-open-questions.html">All open questions ›</a>
+        </div>
+        <div class="pl-stack">
+          <article class="gap" id="q-crossing">
+            <div class="gap__head">
+              <span class="status status--open">Open</span>
+              <span class="tag">Contested reading</span>
+              <span class="tag tag--date">1590</span>
+            </div>
+            <p class="gap__text">The first crossing in August 1590 rests on Giovanni Malgarotto’s quotation of a chronicle alone.</p>
+            <p class="pl-settle"><b>What would settle it</b>The chronicle itself.</p>
+            <div class="gap__foot">
+              <span>Research task</span>
+              <a href="#obs-1590">From the 1590 observation ›</a>
+            </div>
+          </article>
+          <article class="gap" id="q-timber">
+            <div class="gap__head">
+              <span class="status status--open">Open</span>
+              <span class="tag">Needs a source</span>
+              <span class="tag tag--date">1500</span>
+            </div>
+            <p class="gap__text">The 1500 timber bridge’s width, post spacing and opposite side are inferred.</p>
+            <p class="pl-settle"><b>What would settle it</b>A measured or dated depiction of the timber bridge.</p>
+            <div class="gap__foot">
+              <span>Research task</span>
+              <a href="#forms">Affects the 1500 model ›</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="rail" aria-label="Related research">
+      <section class="panel" id="notes">
+        <div class="panel__section">
+          <div class="pl-rail-head"><h4>Notes</h4><span class="pl-count">5</span></div>
+          <ul class="links pl-col">
+            <li><a href="02-note.html">Landmark models</a><small><code>research/notes/city/city-landmarks.md</code></small></li>
+            <li><a href="02-note.html">Dated views and measured survey leads</a><small><code>research/notes/city/landmark-source-comparisons.md</code></small></li>
+            <li><a href="02-note.html">1500 · View of Venice</a><small><code>research/notes/city/woodcut-1500.md</code></small></li>
+            <li><a href="02-note.html">Rialto block-group candidates from Ughi</a><small><code>research/notes/city/rialto-block-pilot.md</code></small></li>
+            <li><a href="02-note.html">Rialto and Accademia parcel reconciliation pilot</a><small><code>research/notes/city/rialto-accademia-parcel-check.md</code></small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" id="sources">
+        <div class="panel__section">
+          <div class="pl-rail-head"><h4>Sources</h4><span class="pl-count">12</span></div>
+          <ul class="links pl-col">
+            <li id="src-cleveland">
+              <a href="01-browse.html">Jacopo de’ Barbari, View of Venice, 1500</a>
+              <small>Cleveland Museum of Art · 1949.565</small>
+              <span class="rights rights--cleared">Cleared · CC0</span>
+            </li>
+            <li id="src-carpaccio">
+              <a href="01-browse.html">Vittore Carpaccio, canvas, cat. 566</a>
+              <small>Gallerie dell’Accademia · dated 1496 · linked, image retained by the museum</small>
+              <span class="rights rights--unverified">Unverified</span>
+            </li>
+            <li id="src-petrecca">
+              <a href="01-browse.html">Mauro Petrecca, “Da Ponte, Antonio”</a>
+              <small>Dizionario Biografico degli Italiani, vol. 32 (1986) · Treccani</small>
+              <span class="rights rights--unverified">Unverified</span>
+            </li>
+            <li id="src-morosini">
+              <a href="01-browse.html">Andrea Morosini, Historia Veneta</a>
+              <small>archive.org</small>
+              <span class="rights rights--holder">Holder: no known restrictions</span>
+            </li>
+            <li id="src-stringa">
+              <a href="01-browse.html">Stringa (ed.), Sansovino, Venetia città nobilissima et singolare</a>
+              <small>1604 · book VIII, f. 254 · archive.org</small>
+              <span class="rights rights--holder">Holder: no known restrictions</span>
+            </li>
+            <li id="src-ughi">
+              <a href="01-browse.html">Ughi plan, Rialto detail</a>
+              <small>Library of Congress · 2006629148</small>
+              <span class="rights rights--holder">Holder: no known restrictions</span>
+            </li>
+            <li id="src-osm">
+              <a href="01-browse.html">OpenStreetMap relation 2289364</a>
+              <small>Coordinate</small>
+              <span class="rights rights--cleared">Cleared · ODbL</span>
+            </li>
+          </ul>
+          <a class="pl-more" href="01-browse.html">All 12 in the catalogue ›</a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <div class="pl-rail-head"><h4>Area–editions</h4></div>
+          <p class="pl-rail-sub">The bridge joins two districts.</p>
+          <ul class="links pl-row">
+            <li><a href="03-area-edition.html">San Polo · 1500</a><span class="status status--passed">Passed review</span></li>
+            <li><a href="03-area-edition.html">San Marco · 1500</a><span class="status status--passed">Passed review</span></li>
+            <li><a href="03-area-edition.html">San Polo · Today</a><span class="status status--building">In production</span></li>
+            <li><a href="03-area-edition.html">San Marco · Today</a><span class="status status--open">Open</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <div class="pl-rail-head"><h4>Nearby places</h4></div>
+          <ul class="links">
+            <li><a href="#">Fondaco dei Tedeschi</a></li>
+            <li><a href="#">Rialto market (San Giacomo di Rialto)</a></li>
+            <li><a href="#">Palazzo dei Camerlenghi</a></li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="mockup-note">Static mockup with sample data. The Rialto grades follow the atlas record. Counts and review statuses are illustrative.</footer>
+
+</body>
+</html>

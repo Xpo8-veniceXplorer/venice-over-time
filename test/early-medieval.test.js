@@ -15,8 +15,8 @@ import { gradeColors } from '../src/grade-colors.js'
 import { periodMaterials } from '../src/period-materials.js'
 import { readState } from '../src/state.js'
 
-import medieval from '../data/early-medieval.json' with { type: 'json' }
-import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
+import medieval from '../research/data/early-medieval.json' with { type: 'json' }
+import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
 
 const features = [...medieval.features, ...santaCroce.features]
 const sources = { ...medieval.sources, ...santaCroce.sources }
@@ -172,7 +172,7 @@ test('every medieval site has a local anchor and carries the modern extract cred
   assert.ok(sources[sourceId].rights.includes(snapshot))
   assert.match(sources[sourceId].rights, /Open Database License 1\.0/)
   assert.deepEqual(Object.keys(sites).sort(), [...new Set(features.map(({ properties }) => properties.site))].sort())
-  const places = JSON.parse(readFileSync(new URL('../data/places.json', import.meta.url)))
+  const places = JSON.parse(readFileSync(new URL('../research/data/places.json', import.meta.url)))
   const placeCoordinates = new Map([...places, ...earlyPlaces].map(({ id, coordinate }) => [id, coordinate]))
   for (const [site, anchors] of Object.entries(sites)) {
     assert.ok(Object.keys(anchors).length, site)

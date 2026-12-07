@@ -1,4 +1,4 @@
-import packet from '../data/castello-today-ctrn.json' with { type: 'json' }
+import packet from '../research/data/castello-today-ctrn.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { datedEvent } from './evidence-landmarks.js'
 

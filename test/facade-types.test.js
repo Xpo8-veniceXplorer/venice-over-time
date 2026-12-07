@@ -5,8 +5,8 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Color, Scene, ShaderLib } from 'three'
-import data from '../data/facade-types.json' with { type: 'json' }
-import arsenale from '../data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
+import data from '../research/data/facade-types.json' with { type: 'json' }
+import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import cadastreSource from '../public/cadastre/source.json' with { type: 'json' }
 import santaCroce1913Audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import castello1997Recheck from '../public/reviews/district-audits/castello-1997-independent-final-recheck-2.json' with { type: 'json' }

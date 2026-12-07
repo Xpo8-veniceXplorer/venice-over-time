@@ -1,4 +1,4 @@
-import data from '../data/early-domestic-facades.json' with { type: 'json' }
+import data from '../research/data/early-domestic-facades.json' with { type: 'json' }
 import { santaCroceFrontageSources } from './santa-croce-c1729-frontage.js'
 import { sanLucaFrontage, sanLucaSources } from './san-luca-frontage.js'
 

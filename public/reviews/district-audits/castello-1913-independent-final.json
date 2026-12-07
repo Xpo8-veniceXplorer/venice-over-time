@@ -60,7 +60,7 @@
     ],
     "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era 1913 --run castello-1913-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
   },
-  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel; heights against the parcel export and its stated method (footprint area, surveyed neighbours or CTRN carry-back); carried-back church components against their OSM height tags and 1808 register entry; evidence keys resolved in data/period-city/tile-evidence.json.",
+  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles and compared in UTM 33N with its 1808 parcel; heights against the parcel export and its stated method (footprint area, surveyed neighbours or CTRN carry-back); carried-back church components against their OSM height tags and 1808 register entry; evidence keys resolved in research/data/period-city/tile-evidence.json.",
   "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
   "score": {
     "ordinaryAttributes": 72,
@@ -1358,7 +1358,7 @@
       "id": "giardini-first-pavilions",
       "attribute": "footprint",
       "supportsGrade": false,
-      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and docs/district-work/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
+      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and research/notes/districts/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
       "fixed": true
     },
     {
@@ -1366,7 +1366,7 @@
       "id": "giardini-first-pavilions",
       "attribute": "height",
       "supportsGrade": false,
-      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and docs/district-work/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
+      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and research/notes/districts/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
       "fixed": true
     },
     {
@@ -1374,7 +1374,7 @@
       "id": "giardini-first-pavilions",
       "attribute": "roof",
       "supportsGrade": false,
-      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and docs/district-work/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
+      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and research/notes/districts/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
       "fixed": true
     },
     {
@@ -1382,7 +1382,7 @@
       "id": "giardini-first-pavilions",
       "attribute": "appearance",
       "supportsGrade": false,
-      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and docs/district-work/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
+      "record": "The record grades the pavilions standing on the flat exhibition ground (its label and note describe them, and test/open-structure-roofs.test.js treats it so). It was graded C while its own note said each footprint and roof still had to be checked, and research/notes/districts/castello.md says the guidebook marks cannot locate or trace the individual pavilions. No reasoning supports an inferred footprint, height, roof or appearance. Lowered to D in this PR with a note that says why (src/evidence-revisions.js, test/open-structure-roofs.test.js). Position C (the site mark on the 1913 plan) and date C (La Biennale’s pavilion dates) hold.",
       "fixed": true
     },
     {
@@ -1391,7 +1391,7 @@
       "attribute": "footprint",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (docs/district-work/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
+      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (research/notes/districts/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
     },
     {
       "type": "failure",
@@ -1399,7 +1399,7 @@
       "attribute": "footprint",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (docs/district-work/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
+      "record": "Footprint graded C for a representative volume whose dimensions scripts/city-geography.py calls schematic, inside an exhibition site the 1913 plan marks only at guidebook scale (research/notes/districts/castello.md). Found by the PR review. Lowered to D with a note in src/evidence-revisions.js; test/open-structure-roofs.test.js checks it. Height, roof and appearance were already D."
     },
     {
       "type": "visible",
@@ -1480,7 +1480,7 @@
       ],
       "cause": "Modern stock that OpenStreetMap tags as a pier (`man_made=pier`, `building=transportation`) or a small structure (`building=roof`, `boathouse`) lies off the 1808 register land, so the bake gives it the housing storey rule (`period-city-typology`, 6.2–12.4 m) in 1500–1913. The Riva and Fondamente Nove pontoons stand in the water as two- to four-storey blocks. In 1997 and Today the Riva pontoons take their 3–4 m CTRN eaves; the two piers tagged only `building=yes` are covered by the modern correction in those records.",
       "fix": "In scripts/period_city/bake.py, do not carry stock with a pier or small-structure OSM class back into 1500–1913 under the storey rule: omit it before 1881, when the steam ferry service and its pontoons began, and in c. 1886 and 1913 draw a pontoon only where a dated photograph or plan shows one, at pontoon height. Re-bake public/city/tiles and public/roofscape.",
-      "evidence": "OSM tags from data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
+      "evidence": "OSM tags from research/data/period-city/osm-tags.json.gz: way/265934995 and way/222465068 (building=transportation, man_made=pier), way/138804300, way/138803710 and way/138803561 (building=roof); the 1913 and 1500 boundary cameras show the blocks in the water."
     },
     {
       "ids": [
@@ -1521,9 +1521,9 @@
         "roof"
       ],
       "sampled": [],
-      "cause": "Where a carried-back church or bell-tower component covers most of its 1808 church, bell-tower or chapel parcel, the uncovered remainder of the parcel still stands as its own wall with the housing storey rule or the parcel’s carried-back eaves. These remainders are registration offsets between the 1808 outline and the modern component. They range from a 1.0 × 31.8 m strip 24.07 m tall beside San Francesco della Vigna (epfl1808-15761) to a 7.9 m square 9.3 m stub against the San Pietro di Castello campanile (epfl1808-15780-way-2183). The storey rule describes housing, as docs/period-city.md says for the carried-back church components themselves.",
+      "cause": "Where a carried-back church or bell-tower component covers most of its 1808 church, bell-tower or chapel parcel, the uncovered remainder of the parcel still stands as its own wall with the housing storey rule or the parcel’s carried-back eaves. These remainders are registration offsets between the 1808 outline and the modern component. They range from a 1.0 × 31.8 m strip 24.07 m tall beside San Francesco della Vigna (epfl1808-15761) to a 7.9 m square 9.3 m stub against the San Pietro di Castello campanile (epfl1808-15780-way-2183). The storey rule describes housing, as research/notes/city/period-city.md says for the carried-back church components themselves.",
       "fix": "In scripts/period_city/bake.py, drop the remainder of an 1808 church, bell-tower or chapel parcel when a carried-back church or tower component covers at least half of the parcel, or merge it into that component’s height. At least drop remainders narrower than 3 m (epfl1808-15761 in 1846–1913 and epfl1808-15779-way-11028 in c. 1886). Re-bake public/city/tiles and public/roofscape.",
-      "evidence": "Wall area against parcel area in UTM 33N from the decoded tiles and data/period-city/parcels-1846.geojson.gz; the tile-evidence notes p78 and p86 name the register entry as church and bell tower."
+      "evidence": "Wall area against parcel area in UTM 33N from the decoded tiles and research/data/period-city/parcels-1846.geojson.gz; the tile-evidence notes p78 and p86 name the register entry as church and bell tower."
     }
   ]
 }

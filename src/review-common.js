@@ -5,6 +5,7 @@ import { evidenceAttributes } from './evidence-editions.js'
 import { gradeColors } from './grade-colors.js'
 import { escape as h } from './markup.js'
 import { releasePath } from './release-path.js'
+import { researchLink } from './research-links.js'
 
 export const words = {
   en: {
@@ -82,7 +83,8 @@ export function cadastreCredit() {
   return `<a href="${cadastre1808.doi}">${h(cadastre1808.credit)}</a> · <a href="${cadastre1808.license}">CC BY 4.0</a>`
 }
 
-export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
+/** Review lines of one area–edition, then a link to its research. `key` is the area–edition, such as `giudecca/1846`. */
+export function areaReviewNotes(review, locale, { showNotes = true, key = '' } = {}) {
   const it = locale === 'it'
   const labels = {
     research: it ? 'Verifica precedente della ricerca' : 'Earlier research review',
@@ -111,5 +113,5 @@ export function areaReviewNotes(review, locale, { showNotes = true } = {}) {
     const note = showNotes && decision.note?.[locale]
     const update = decision.followUp?.[locale]
     return `<p data-review-stage="${stage}">${h(label)} · ${h(statuses[status])}${evidence}</p>${note ? `<p>${h(note)}</p>` : ''}${update ? `<p><b>${it ? 'Verifica successiva' : 'Follow-up check'}</b> · ${h(update)}</p>` : ''}`
-  }).join('')
+  }).join('') + (key ? `<p>${researchLink('area', { ae: key }, locale)}</p>` : '')
 }

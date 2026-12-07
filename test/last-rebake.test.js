@@ -1,11 +1,11 @@
 // The corrections of the last city re-bake (I3), from the re-check wave after the final review re-bake
-// (public/reviews/district-audits/bake-i3-corrections.json, docs/period-city.md#the-last-re-bake).
+// (public/reviews/district-audits/bake-i3-corrections.json, research/notes/city/period-city.md#the-last-re-bake).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.com')

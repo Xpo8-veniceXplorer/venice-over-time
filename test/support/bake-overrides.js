@@ -1,7 +1,7 @@
-// Reads data/period-city/bake-overrides.json, which the city bake writes.
+// Reads research/data/period-city/bake-overrides.json, which the city bake writes.
 import { readFileSync } from 'node:fs'
 
-export const overrides = JSON.parse(readFileSync(new URL('../../data/period-city/bake-overrides.json', import.meta.url), 'utf8'))
+export const overrides = JSON.parse(readFileSync(new URL('../../research/data/period-city/bake-overrides.json', import.meta.url), 'utf8'))
 
 /** The class under which the 1846–1913 integration kept a stock wall, or undefined if retired.
  * @param {number} edition @param {string} id */

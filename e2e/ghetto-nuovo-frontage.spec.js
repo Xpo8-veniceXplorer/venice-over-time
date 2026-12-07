@@ -40,7 +40,7 @@ for (const [path, frontY, photographDate, todayLimits, comparisonLimits] of [
       await expect(frontage).toContainText(era === 'today' ? todayLimits : comparisonLimits)
       if (era === '1997') {
         await expect(frontage).toContainText('127160w')
-        await expect(frontage.locator('a[href*="pcn.minambiente.it"]')).toBeVisible()
+        await expect(frontage.locator('a[target="_blank"][href*="pcn.minambiente.it"]')).toBeVisible()
       }
     }
   })

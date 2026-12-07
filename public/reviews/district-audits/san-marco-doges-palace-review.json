@@ -25,8 +25,8 @@
   "method": [
     "Decoded public/city/tiles/16/35014/23462 and 23463 with @mapbox/vector-tile and kept every wall, roof and ridge piece inside OSM way 138803915 (v60, fetched from the OSM API on 29 November 2026). Areas and overlaps were measured with shapely 2.2.0 in a local metric frame.",
     "Decoded public/roofscape chunks 0_-540 and 0_0, with vertices offset by their chunk origin, and read each palace roof batch’s edition range and height range.",
-    "Rendered each piece’s reader card with featureCard and featureEvidence in Node for every edition, and read its evidence key in data/period-city/tile-evidence.json (c1, c2, c4, c13, b12, b61, p9, p24, p32, y0, y1, y5, t0 and t1).",
-    "Compared heights with every CTRN record overlapping each piece in data/ctrn-venice.json.gz, and the footprint with the EPFL 1808 parcels in data/period-city/parcels-1846.geojson.gz.",
+    "Rendered each piece’s reader card with featureCard and featureEvidence in Node for every edition, and read its evidence key in research/data/period-city/tile-evidence.json (c1, c2, c4, c13, b12, b61, p9, p24, p32, y0, y1, y5, t0 and t1).",
+    "Compared heights with every CTRN record overlapping each piece in research/data/ctrn-venice.json.gz, and the footprint with the EPFL 1808 parcels in research/data/period-city/parcels-1846.geojson.gz.",
     "Looked at the palace from three fixed cameras in all eight editions on a local release build.",
     "Read the MUVE history page and guide, cropped the palace from the atlas’s de’ Barbari tiles, and inspected Bellini (1496) and Canaletto (1743, RCIN 400517) through Wikimedia Commons."
   ],
@@ -42,7 +42,7 @@
       "use": "The three wings: total heights 30, 28 and 29 m with roof:height 5, 3 and 4 m (hipped, hipped, gabled), roof:material metal, roof:colour #D8D5D8. These totals include the roof. The north pieces: ways 452881848 v3 (28 m, roof:height 4, skillion), 810476267 v1 (28 m, roof:height 3, skillion) and 452881858 v2 (27 m, roof:height 3, hipped), all roof:material roof_tiles, roof:colour #BD492F."
     },
     "arpav-ctrn-edifici": {
-      "title": "Regione Veneto / ARPAV, CTRN Edifici (v_edifici), the atlas snapshot data/ctrn-venice.json.gz",
+      "title": "Regione Veneto / ARPAV, CTRN Edifici (v_edifici), the atlas snapshot research/data/ctrn-venice.json.gz",
       "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
       "use": "Measured eaves. Record 2848386 covers the three wings (foot 0.75 m, eaves 26.29 m, height 25.54 m). Records 2845700 (basin front), 2848371 and 2848372 (Piazzetta front) are the arcaded strips, foot 6.25 m, eaves 26.29 m. North and courtyard records: 2848250 25.10 m, 2848254 26.48 m, 2848406 27.59 m, 2848251 25.95 m, 2848385 13.52 m, 2848397 13.48 m, 2848398 6.16 m."
     },
@@ -746,7 +746,7 @@
     },
     {
       "cause": "An OSM total height read as eaves",
-      "effect": "OSM height includes the roof. Here the snapshot in data/period-city/osm-tags.json.gz keeps height but drops roof:height, so the wall rises to the full height and the roof mesh is added on top.",
+      "effect": "OSM height includes the roof. Here the snapshot in research/data/period-city/osm-tags.json.gz keeps height but drops roof:height, so the wall rises to the full height and the roof mesh is added on top.",
       "searchFor": "Walls with height_method osm-height that overlap a CTRN record by more than half their area while their height differs from its eaves by more than 1 m."
     }
   ],
@@ -920,7 +920,7 @@
           "osm-4310037262-9a9c323a96cad073",
           "osm-4310037190-6f0b0bf09fdbd928"
         ],
-        "covering": "Lead (material lead in data/period-appearance.json) in place of “Clay roof tiles · C”. 1997 and Today: C, from OSM roof:material metal on ways 430896949, 431003726 and 431003719, with MUVE’s note that the Piombi are named after the lead roof (guide PDF p. 16). 1500–1913: C, carried back with the same reasoning. The cited sources do not date when the lead was laid or say which wing covers the Piombi.",
+        "covering": "Lead (material lead in research/data/period-appearance.json) in place of “Clay roof tiles · C”. 1997 and Today: C, from OSM roof:material metal on ways 430896949, 431003726 and 431003719, with MUVE’s note that the Piombi are named after the lead roof (guide PDF p. 16). 1500–1913: C, carried back with the same reasoning. The cited sources do not date when the lead was laid or say which wing covers the Piombi.",
         "colour": "Graded separately. c1729: grey, B, on the roofs Canaletto shows (the basin wing and the south end of the canal wing). Today: #D8D5D8, C (OSM roof:colour). Other roofs and editions: C, from the material.",
         "noChange": {
           "osm-176512880-8ef01e446dbacbb0, osm-176512880-62958d7e851d725a, osm-1388040650-35c7af70dd15ecc1": "Clay tiles agree with OSM roof:material roof_tiles (#BD492F).",
@@ -989,7 +989,7 @@
           "osm-4308969490-58f59cd31c6c6efb": "D to B in 1500 (de’ Barbari shows the basin wing; MUVE dates it from 1340) and c1729 (Canaletto 1743).",
           "osm-176512880-8ef01e446dbacbb0": "D to C in 1500 and c1729. It lies on the canal side between the Ponte della Canonica and the Ponte della Paglia, where MUVE dates the new structure raised after 1483 and completed by 1510. No view of that stretch is cited, and in 1500 it was a building site."
         },
-        "key": "Give the palace pieces their own evidence key in data/period-city/tile-evidence.json. It names the palace, the wing dates (basin from 1340, Piazzetta from 1424, canal wing 1483–1565), the 1574 and 1577 fires and the sources. It replaces c4 (“No record dates it before the 1808 register”), c2 (which calls osm-176512880-62958d7e851d725a a tower), c1 (which reads osm-1388040650-35c7af70dd15ecc1 as part of the basilica’s parcel 15797), c13, the parcel and block keys, and y0/y1/y5/t0/t1 (“Ordinary building”).",
+        "key": "Give the palace pieces their own evidence key in research/data/period-city/tile-evidence.json. It names the palace, the wing dates (basin from 1340, Piazzetta from 1424, canal wing 1483–1565), the 1574 and 1577 fires and the sources. It replaces c4 (“No record dates it before the 1808 register”), c2 (which calls osm-176512880-62958d7e851d725a a tower), c1 (which reads osm-1388040650-35c7af70dd15ecc1 as part of the basilica’s parcel 15797), c13, the parcel and block keys, and y0/y1/y5/t0/t1 (“Ordinary building”).",
         "sources": [
           "muve-history",
           "muve-guide",
@@ -999,7 +999,7 @@
       }
     ]
   },
-  "registryImpact": "Not applied here: data/city-reviews.json is the coordinator’s. Under the final-review rule (pass only when nothing visible is wrong, missing landmarks included), the visible Piazzetta and canal wings in 1500–1913 are a visible error for the San Marco rows. San Marco 1500, c. 1729, 1846 and 1913 are already held for I4. The accepted rows c. 1863 and c. 1886 show the same error, and 1997 and Today show the façade, covering and height failures. Under owner rule 4, re-check only the palace pieces after the bake.",
+  "registryImpact": "Not applied here: research/data/city-reviews.json is the coordinator’s. Under the final-review rule (pass only when nothing visible is wrong, missing landmarks included), the visible Piazzetta and canal wings in 1500–1913 are a visible error for the San Marco rows. San Marco 1500, c. 1729, 1846 and 1913 are already held for I4. The accepted rows c. 1863 and c. 1886 show the same error, and 1997 and Today show the façade, covering and height failures. Under owner rule 4, re-check only the palace pieces after the bake.",
   "checksRun": [
     "On f2c174c4 plus this record (round 2 fixes): `npm run lint` pass, `npm run typecheck` pass, `npm test` 766 pass and 0 fail, `npm run build` pass.",
     "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npm run test:e2e` on viewer, reconstruction, tracing-selection, bovolo-reader and san-luca-frontage: 52 passed (first head; the record is data only and no spec reads it)."

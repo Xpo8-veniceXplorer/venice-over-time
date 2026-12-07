@@ -6,7 +6,7 @@ import { fromGeojsonVt } from '@maplibre/vt-pbf'
 import { districtTraceBounds as bounds } from '../src/district-tracings.js'
 import { productionAreas, evidenceAttributes, coverageRows, evidenceSources, evidenceEditionIds } from '../src/city-evidence.js'
 
-const sourceDir = new URL('../data/district-work/', import.meta.url)
+const sourceDir = new URL('../research/data/district-work/', import.meta.url)
 const world = [-180, -85, 180, 85]
 const signed = text => typeof text === 'string' && text.trim().length > 0
 const translated = value => value && signed(value.en) && signed(value.it)
@@ -112,7 +112,7 @@ export function traceAssets(districts) {
   return assets
 }
 
-const publicationFile = new URL('../data/tracing-publication.json', import.meta.url)
+const publicationFile = new URL('../research/data/tracing-publication.json', import.meta.url)
 const geometryTerms = new Set(['Public domain','CC0 1.0','No known restrictions','CC BY 4.0','CC BY 3.0','ODbL 1.0','IODL 2.0'])
 
 export function readPublishedTracings(publication, readPacket) {

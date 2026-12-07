@@ -8,7 +8,7 @@ import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
 import { deriveSeaLevels, editionYears, fitPoints, readLedger } from '../scripts/early-sea-levels.mjs'
 
 const ledger = readLedger()
-const derived = JSON.parse(readFileSync(new URL('../data/early-lagoon/sea-levels.json', import.meta.url), 'utf8'))
+const derived = JSON.parse(readFileSync(new URL('../research/data/early-lagoon/sea-levels.json', import.meta.url), 'utf8'))
 const eras = Object.keys(editionYears)
 const scenarios = ['low', 'working', 'high']
 

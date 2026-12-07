@@ -34,7 +34,7 @@
         "northern-lagoon/c840"
       ],
       "finding": "The northern workpaper should say both stages checked the derived levels and areas, keep the benchmark tie open and call for a new area check if the tie changes the fit.",
-      "file": "docs/early-work/north.md",
+      "file": "research/notes/early/north.md",
       "resolution": "Fixed after review in c0a8fe54."
     },
     {
@@ -50,7 +50,7 @@
   ],
   "addressedAfterReview": "Nits fixed in c0a8fe54 without a further round, under the owner’s rule 5.",
   "checksRun": [
-    "`node scripts/early-sea-levels.mjs` and `git diff --exit-code data/early-lagoon/sea-levels.json` reproduced the stored levels byte for byte; an in-memory run of the terrain builder with Shapely 2.2.0 reproduced geometry.json byte for byte.",
+    "`node scripts/early-sea-levels.mjs` and `git diff --exit-code research/data/early-lagoon/sea-levels.json` reproduced the stored levels byte for byte; an in-memory run of the terrain builder with Shapely 2.2.0 reproduced geometry.json byte for byte.",
     "`node scripts/audit-early-polygons.mjs` reported zero engineering errors. A comparison against a1ce11f6^1 verified all 235 terrain geometries and working classes across the four editions, all 12 row totals and sensitivity areas, and the scenario classes at the 58 recorded site cells.",
     "Checked the reader figures, the bilingual water-source notes in the water panels and terrain cards, the Fusina catalogue entry and card rendering through Places, and the Sparesera marker classes.",
     "Matched all 24 fitted points to the Vacchi et al. 2016 workbook and reproduced the Ammerman comparisons against the fit’s ±2σ bands. Housley et al. 2004 confirmed the four excavation heights and their 1897 reference.",

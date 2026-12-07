@@ -10,7 +10,7 @@ from shapely import make_valid
 from shapely.geometry import shape
 
 
-DATA = Path(__file__).resolve().parents[1] / 'data'
+DATA = Path(__file__).resolve().parents[1] / 'research' / 'data'
 SOURCE_ID = 'arpav-ctrn-edifici'
 SNAPSHOT = DATA / 'ctrn-venice.json.gz'
 

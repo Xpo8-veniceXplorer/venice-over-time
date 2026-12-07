@@ -4,7 +4,7 @@ import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { BufferGeometry, Float32BufferAttribute, Group, Mesh } from 'three'
-import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
+import rules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
 import { featureCard } from '../src/review-reader.js'
 import { carpaccioChimneys, roofFittingEvidence } from '../src/roof-fitting-evidence.js'
 import { fittingForm, ordinaryRoofFitting, roofHeightSampler } from '../src/roof-fitting-placement.js'

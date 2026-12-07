@@ -18,16 +18,16 @@
   },
   "branch": "t3/audit-san-polo-1997-today",
   "reviewedFiles": {
-    "data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
-    "data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
-    "data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
-    "data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
-    "data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
-    "data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
-    "data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
-    "data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
-    "data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
-    "data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
+    "research/data/period-city/tile-evidence.json": "c2b04c8bd130deeb95eb8ca7134a76df2013b46750fb5f79a5b906917b344430",
+    "research/data/period-city/city-1997.geojson.gz": "d979b4308143dca220ce06b78dfc6af7b4cd236730cf3577ddc0473ff4cd0654",
+    "research/data/period-city/today-heights.json.gz": "c4fef27018d397fb91eebbae6e4eb3e420bf3f3b573d0c40a952b72bdd9549e7",
+    "research/data/period-city/osm-tags.json.gz": "33683d83fd81dc2d2b62875863e57f7e4505386eee81034449a4c6bedce0b8c6",
+    "research/data/period-city/events.json": "9071d4ee3a939ca7c00e09a97029463f1d1b29a647a024409bf3801c99bd4252",
+    "research/data/period-city/post-1997.json": "8fa33937450b976d9b8827f78e91209ee8a9ee378293f01c1c32804faad9a6d6",
+    "research/data/period-city/1997-aerial-checks.json": "d613186be20501bf9196d9b91a67f5229b96f1f063ab6f4c0bb93785c24cbfd4",
+    "research/data/period-city/bake-overrides.json": "9b8099ba648b8f8c25904eeae878018a08e86f93b40476fdae17eb70653fe520",
+    "research/data/ctrn-venice.json.gz": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce",
+    "research/data/district-work/san-polo-market-1997.json": "3e8ac803e737d9df947ef410d9278d09fb968a5e44140652bdd8b123a8e8ec34",
     "src/evidence-landmarks.js": "c6b0437b732b8ace5f8070723c5a1fefec54c498ddc494839c50aac903300b60",
     "src/pipeline-evidence.js": "a70b12fa4ac36b72c1261fbac0b686ab4bbdb0b38b934ba96425f0d1c7a61f42",
     "public/city/tiles/16 (sorted path and bytes)": "e7a728e6d19149b94b5d7bd48f9477631e3ac98cb39ab718376d536c09951e28"
@@ -55,7 +55,7 @@
     },
     {
       "id": "osm-tags",
-      "title": "OSM tag snapshot data/period-city/osm-tags.json.gz",
+      "title": "OSM tag snapshot research/data/period-city/osm-tags.json.gz",
       "date": "2026-11-15",
       "url": "https://wiki.openstreetmap.org/wiki/Key:height",
       "role": "Explicit heights and storey counts",
@@ -71,9 +71,9 @@
     },
     {
       "id": "period-city-1997",
-      "title": "17 September 1997 stock reconstruction, data/period-city/city-1997.geojson.gz",
+      "title": "17 September 1997 stock reconstruction, research/data/period-city/city-1997.geojson.gz",
       "date": "2026-11",
-      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/docs/period-city-modern.md",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/city/period-city-modern.md",
       "role": "Heights, grades and notes of every 1997 stock wall",
       "assessment": "Reproducible from pinned inputs. The tiles match it for all sampled walls except the 13 tall components whose render height the bake keeps."
     },
@@ -83,7 +83,7 @@
       "date": "1996-08",
       "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
       "role": "Roof presence before the target date",
-      "assessment": "Flight dates in data/venice-aerial-dates.json. All 30 sampled outlines were overlaid; 29 match a roof and one is inconclusive."
+      "assessment": "Flight dates in research/data/venice-aerial-dates.json. All 30 sampled outlines were overlaid; 29 match a roof and one is inconclusive."
     },
     {
       "id": "mase-1998-07-09",
@@ -103,17 +103,17 @@
     },
     {
       "id": "1997-aerial-checks",
-      "title": "Pipeline spot checks, data/period-city/1997-aerial-checks.json",
+      "title": "Pipeline spot checks, research/data/period-city/1997-aerial-checks.json",
       "date": "2026-11",
-      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-city/1997-aerial-checks.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-city/1997-aerial-checks.json",
       "role": "Independent roof comparisons",
       "assessment": "Eight San Polo envelopes: six consistent, two inconclusive."
     },
     {
       "id": "post-1997",
-      "title": "Post-1997 inventory, data/period-city/post-1997.json",
+      "title": "Post-1997 inventory, research/data/period-city/post-1997.json",
       "date": "2026-11",
-      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/data/period-city/post-1997.json",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/data/period-city/post-1997.json",
       "role": "Changes after 17 September 1997 removed from the modern stock",
       "assessment": "Sixteen entries, none in San Polo."
     },
@@ -151,7 +151,7 @@
     }
   ],
   "events": {
-    "eventList": "data/period-city/events.json lists ten San Polo events: seven canal fills between 1776 and 1847, the stone Rialto bridge (1588–1592), the Pescheria iron canopy (1884) and the Pescheria loggia (1901–1908). All precede 1913; the 1913→1997 and after-1997 buckets for San Polo are empty (docs/period-city-events.md).",
+    "eventList": "research/data/period-city/events.json lists ten San Polo events: seven canal fills between 1776 and 1847, the stone Rialto bridge (1588–1592), the Pescheria iron canopy (1884) and the Pescheria loggia (1901–1908). All precede 1913; the 1913→1997 and after-1997 buckets for San Polo are empty (research/notes/city/period-city-events.md).",
     "landmarkEvents": "The Rialto bridge record lists 1500, 1588, 1590, 1592, 1729 and 2016. The sources read on 28 November 2026 support each date; 1588, 1590, 1592 and 2016 keep their record-needed status.",
     "completenessCheck": {
       "query": "Overpass API, 28 November 2026: [out:json][timeout:60];nwr[\"building\"][\"start_date\"](45.4335,12.3205,45.4415,12.3375);out tags center;",

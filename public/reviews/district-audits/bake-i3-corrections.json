@@ -25,14 +25,14 @@
  "causes": {
   "san-giorgio-tower": "Mazzoleni’s 1970 campanile model stands from 1846, the first edition after the tower was completed in 1791 (san-giorgio-campanile-rebuilt), one geometry per part. In 1846–1913 its parts carry the 1791 tower’s evidence (position, footprint, height and roof C, appearance D, date B from the event) and cite sheets R0000084 and R0000083 for height and roof; the card san-giorgio-1846-1913-campanile applies. The stock outline stands in for the earlier tower in 1500 and c. 1729 only. The spire and belfry tiers draw from 1846 (src/city-style.js), and the roof picker keeps the taper’s evidence in c. 1863 and c. 1886 (src/engraving.js).",
   "church-remainders": "A cut part of an 1808 church, bell-tower or chapel parcel or roof unit no longer stands where opening it by the 3 m width (a 1.5 m inward offset grown back by 1.5 m, CUT_HALF_WIDTH) keeps less than half of it: such a part is a strip along the carried-back church (scripts/period_city/bake.py church_remainders, in integrate_parcels and integrate_blocks).",
-  "san-giuseppe": "The 1846–1913 giardini garden surface leaves the San Giuseppe di Castello church outline (OSM way 138803936, v14, pinned in data/period-city/event-ways.json) and the 1808 convent parcel epfl1808-15794 open, so the carried-back nave and its parts stand whole and the convent parcel stands. The plan revised through 1846 and the c. 1863 Ettling plan (public/maps/v1) draw the convent’s ranges around their courts; the c. 1886 and 1913 plans are not legible there at their scale, and it.wikipedia records that the Salesian Visitation nuns gave the convent to the city as a school only in 1912.",
+  "san-giuseppe": "The 1846–1913 giardini garden surface leaves the San Giuseppe di Castello church outline (OSM way 138803936, v14, pinned in research/data/period-city/event-ways.json) and the 1808 convent parcel epfl1808-15794 open, so the carried-back nave and its parts stand whole and the convent parcel stands. The plan revised through 1846 and the c. 1863 Ettling plan (public/maps/v1) draw the convent’s ranges around their courts; the c. 1886 and 1913 plans are not legible there at their scale, and it.wikipedia records that the Salesian Visitation nuns gave the convent to the city as a school only in 1912.",
   "santa-croce-palaces": "Palazzo Soranzo Cappello (palazzo-soranzo-cappello-built, 1550–1600, C, OSM way 138841367 v6) is a dated construction, so in 1500 the stock retires and the 1808 roof units take its site, and from c. 1729 it stands with the event date. Palazzo Mocenigo at San Stae (palazzo-mocenigo-san-stae-enlarged, 1600–1630, C, outer way 138841555 of relation 2382816) is dated the same way from c. 1729. In 1500 it stands, under the stock ID, as the nearly square palace around a central court that the Musei Civici read in de’ Barbari’s view: the square of the present depth (about 26 m) centred on the surviving court, clipped to the present outline, at the 9.3 m of the 1808 roof unit of parcel 1008, with a reason for each of its six C grades; the roof unit covers most of the rest of the present outline (about 520 of 676 m²), and about 155 m² stay open where the 1808 parcel and the present outline differ. After each event the 1808 parcel lying mostly inside the site gives way, as for the other dated constructions. The other two tall Santa Croce walls of the final review’s alsoCheck keep date D.",
   "kept-walls": "In 1500–1913 a wall kept only for a roof fitting (which samples the roof height, src/roof-fitting-placement.js) or for the Bovolo finish record follows the pipeline like a wall kept for a listed façade (height_source period-city-kept, record prefix f). A wall kept for its card, frontage, hold, model or relief keeps its massing; where its card would otherwise fall back to the district record (flag district-record from scripts/period-city-bespoke.mjs, and the special walls with no reader treatment), it takes the evidence of the pipeline estimate for its outline (the 1808 roof unit or parcel, its Today height, or its dated event): record prefix m, the kept height D as a placeholder fitted to the treatment with the estimate given beside it, the other five grades from the estimate. The walls this rule exempts or skips are listed under exempted.kept-walls.",
   "dorsoduro-download": "scripts/ordinary_review.py writes into the wall model of each signed wall of the retired Dorsoduro 1997 packet the pipeline grade of every attribute its profile grades D (public/reviews/ordinary/dorsoduro-1997.json).",
-  "submarine": "The stock outline osm-20716090-5741f082a3b88fbe is the submarine S 513 Enrico Dandolo (OSM way 1549403561, historic=ship since v2). It was decommissioned on 30 September 1996 and has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (it.wikipedia, unsourced). The post-1997 inventory (data/period-city/post-1997.json, submarine-enrico-dandolo, omit) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam (en.wikipedia, Toti-class submarine) with no roof tier, no roof mesh and facade_type none, under a vessel record: position C, footprint B, height C, roof N (a hull has no roof), appearance D, date C. The reader shows no building materials or covering for a vessel record (src/review-reader.js, pipelineKind).",
-  "arsenale-typing": "Reader-side in PR #286 (src/facade-types.js, data/district-work/castello-arsenale-precinct.json); no bake change. F-ARS2 continues it in PR #294.",
+  "submarine": "The stock outline osm-20716090-5741f082a3b88fbe is the submarine S 513 Enrico Dandolo (OSM way 1549403561, historic=ship since v2). It was decommissioned on 30 September 1996 and has stood on its slipway at the Arsenale as a museum ship since 2001 (QDPnews, 4 June 2024) or 2002 (it.wikipedia, unsourced). The post-1997 inventory (research/data/period-city/post-1997.json, submarine-enrico-dandolo, omit) removes it from 1500–1997. Today draws it as a plain hull to the class’s published 4.75 m beam (en.wikipedia, Toti-class submarine) with no roof tier, no roof mesh and facade_type none, under a vessel record: position C, footprint B, height C, roof N (a hull has no roof), appearance D, date C. The reader shows no building materials or covering for a vessel record (src/review-reader.js, pipelineKind).",
+  "arsenale-typing": "Reader-side in PR #286 (src/facade-types.js, research/data/district-work/castello-arsenale-precinct.json); no bake change. F-ARS2 continues it in PR #294.",
   "lost-buildings-untraced": "Not a bake correction until a footprint registered on the woodcut exists.",
-  "docs": "docs/period-city-medieval-blocks.md: the coverage table and gzip sizes are refreshed from data/period-city/medieval-blocks-summary.json after this bake."
+  "docs": "research/notes/city/period-city-medieval-blocks.md: the coverage table and gzip sizes are refreshed from research/data/period-city/medieval-blocks-summary.json after this bake."
  },
  "entries": [
   {
@@ -813,119 +813,119 @@
    "entry": "followUps[0]",
    "cause": "docs",
    "outcome": "applied",
-   "detail": "docs/period-city-medieval-blocks.md now gives 960 and 1,116 groups, 8,778 and 11,312 houses, 2,335 and 1,920 open plots, and gzips of 742 kB and 892 kB."
+   "detail": "research/notes/city/period-city-medieval-blocks.md now gives 960 and 1,116 groups, 8,778 and 11,312 houses, 2,335 and 1,920 open plots, and gzips of 742 kB and 892 kB."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1500-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1846-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1913-independent-final-recheck.json",
    "entry": "bakeCorrections[2]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-1997-independent-final-recheck.json",
    "entry": "bakeCorrections[2]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1729-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1863-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-c1886-independent-final-recheck.json",
    "entry": "bakeCorrections[1]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   },
   {
    "source": "public/reviews/district-audits/giudecca-today-independent-final-recheck.json",
    "entry": "bakeCorrections[0]",
    "cause": "giudecca",
    "outcome": "not-applied",
-   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; docs/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
+   "detail": "Pending: fix agent F-GIU prepares the Giudecca inputs (the period mask traced from each plan, the Zitelle body and dome, the San Biagio 1913 footprints, the boat store, bunker and greenhouse, and the held outlines; research/notes/city/period-city.md, \"Giudecca period mask\"). They had not merged when this record was written; the bake applies them in this PR once they do. The 1997 flat layer is F-GIU’s own fix, without the bake."
   }
  ],
  "sameCause": {

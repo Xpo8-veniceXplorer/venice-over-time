@@ -9,8 +9,8 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import { Scene } from 'three'
-import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
-import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
+import periodEdges from '../research/data/domestic-period-edges.json' with { type: 'json' }
+import retirements from '../research/data/domestic-facade-retirements.json' with { type: 'json' }
 import { domesticFacadeEditions, domesticFacadeFor, domesticParcelFacade } from '../src/domestic-facades.js'
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { hasBespokeFrontage } from '../src/facade-types.js'

@@ -184,7 +184,7 @@ test('close views keep the far Isolotto slips and north wall, and distant slip r
 })
 
 test('the Isolotto row ends at the surviving slip and takes its surveyed eaves', () => {
-  const survey = JSON.parse(gunzipSync(readFileSync(new URL('../data/ctrn-venice.json.gz', import.meta.url))).toString())
+  const survey = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/ctrn-venice.json.gz', import.meta.url))).toString())
   const slip = survey.features.find(({ id }) => id === '2859209')
   const corners = slip.geometry.coordinates.flat(2).map(arsenaleLocal)
   const [row] = arsenalePlans(feature('c1346', 'medieval-arsenale-new-yards').geometry)

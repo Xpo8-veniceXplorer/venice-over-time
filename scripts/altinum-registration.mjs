@@ -9,7 +9,7 @@ import process from 'node:process'
 import console from 'node:console'
 import { pathToFileURL, URL } from 'node:url'
 
-export const controlsUrl = new URL('../data/early-work/altinum-controls.json', import.meta.url)
+export const controlsUrl = new URL('../research/data/early-work/altinum-controls.json', import.meta.url)
 
 export function readControls() {
   return JSON.parse(readFileSync(controlsUrl, 'utf8'))

@@ -9,13 +9,13 @@ import { apexTriangles, earlyBlockRoofGroup, roofTriangles } from '../src/early-
 import { earlyBlockCard } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { periodMaterials } from '../src/period-materials.js'
-import edges from '../data/period-city/medieval-edges.json' with { type: 'json' }
-import data from '../data/period-city/medieval-landmarks.json' with { type: 'json' }
-import summary from '../data/period-city/medieval-blocks-summary.json' with { type: 'json' }
+import edges from '../research/data/period-city/medieval-edges.json' with { type: 'json' }
+import data from '../research/data/period-city/medieval-landmarks.json' with { type: 'json' }
+import summary from '../research/data/period-city/medieval-blocks-summary.json' with { type: 'json' }
 
 const years = { c1200: 1200, c1346: 1346 }
 const eras = Object.keys(years)
-const read = era => JSON.parse(gunzipSync(readFileSync(new URL(`../data/period-city/blocks-${era}.geojson.gz`, import.meta.url))))
+const read = era => JSON.parse(gunzipSync(readFileSync(new URL(`../research/data/period-city/blocks-${era}.geojson.gz`, import.meta.url))))
 const collections = Object.fromEntries(eras.map(era => [era, read(era)]))
 const records = era => Object.values(collections[era].landmarks.records)
 const churches = era => records(era).filter(({ kind }) => kind === 'church')
@@ -245,7 +245,7 @@ test('the located palaces are drawn with their sources and the rest say why not'
 })
 
 test('each church lies wholly inside the 1808 parcel it cites', () => {
-  const source = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/blocks-1500.geojson.gz', import.meta.url))))
+  const source = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/blocks-1500.geojson.gz', import.meta.url))))
   const parcels = new Map(source.features.map(({ properties, geometry }) => [properties.id, shapes(geometry)]))
   const edgeDistance = (point, polygons) => Math.min(...polygons.flatMap(rings => rings.flatMap(ring =>
     ring.slice(1).map((end, index) => segmentDistance(point, ring[index], end)))))

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import data from '../data/period-appearance.json' with { type: 'json' }
+import data from '../research/data/period-appearance.json' with { type: 'json' }
 import { editions } from '../src/catalog.js'
 import { donatoId } from '../src/murano-donato.js'
 import { appearanceFieldsFor, appearanceFor, periodAppearanceSources, periodMaterials } from '../src/period-materials.js'

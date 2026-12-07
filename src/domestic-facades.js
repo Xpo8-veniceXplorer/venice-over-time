@@ -1,7 +1,7 @@
-import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
-import retirements from '../data/domestic-facade-retirements.json' with { type: 'json' }
+import periodEdges from '../research/data/domestic-period-edges.json' with { type: 'json' }
+import retirements from '../research/data/domestic-facade-retirements.json' with { type: 'json' }
 import { paradisoHouse } from './paradiso-house.js'
-import data from '../data/domestic-facades.json' with { type: 'json' }
+import data from '../research/data/domestic-facades.json' with { type: 'json' }
 import { cannaregioHouse } from './cannaregio-c1863-facade.js'
 import { earlyDomesticColour, earlyDomesticFacade, earlyDomesticIds } from './early-domestic-facades.js'
 import { featureEvidence } from './city-evidence.js'

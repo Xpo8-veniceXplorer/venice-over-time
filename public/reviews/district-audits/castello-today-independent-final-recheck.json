@@ -58,7 +58,7 @@
       "finding": "The bake correction asked for a check of this 60 m² building=hut near San Zaccaria, which takes 16.52 m CTRN eaves.",
       "source": "bakeCorrections[0]",
       "fix": "None in I2.",
-      "evidence": "OpenStreetMap way 138803159 is version 1 of 28 November 2011, tagged only building=hut, a 3 × 20 m strip about 30 m south of San Zaccaria. The CTRN record 2853370 (data/ctrn-venice.json.gz: foot 1.26 m, eaves 16.52 m, height 15.26 m, data_ini 2020-05-16) is centred inside it, and evidence key t1 says a CTRN survey record inside the outline supplies the eaves. Its neighbours stand at 10.33, 17.07 and 19.57 m; the closer top-down and oblique views show no tower above them.",
+      "evidence": "OpenStreetMap way 138803159 is version 1 of 28 November 2011, tagged only building=hut, a 3 × 20 m strip about 30 m south of San Zaccaria. The CTRN record 2853370 (research/data/ctrn-venice.json.gz: foot 1.26 m, eaves 16.52 m, height 15.26 m, data_ini 2020-05-16) is centred inside it, and evidence key t1 says a CTRN survey record inside the outline supplies the eaves. Its neighbours stand at 10.33, 17.07 and 19.57 m; the closer top-down and oblique views show no tower above them.",
       "outcome": "holds",
       "decision": "Height C holds: a 2020 survey record of a 15.26 m building centred in a 3 m wide outline outweighs an unrevised 2011 type tag, and C states that the survey is carried to the edition."
     }
@@ -81,8 +81,8 @@
   "checksRun": [
     "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
     "All features of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, and the tiles of d8076e22 (the I2 base) decoded the same way for the before state.",
-    "Row membership by footprint overlap with data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
-    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/period-city/parcels-1846.geojson.gz, data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
+    "Row membership by footprint overlap with research/data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
+    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against research/data/period-city/parcels-1846.geojson.gz, research/data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the eight Castello rows and the Arsenale detailed site, on a local release build of cd803964 in Chrome at 1280 × 800, plus closer views at zoom 17.6–18 of each re-checked site; 90 images, no capture errors."
   ],
   "sourcesOpened": [

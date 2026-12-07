@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the map into the research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Tokens copied from src/style.css and src/grade-colors.js. Violet marks the new research links. */
+  :root {
+    --teal: #0e7478;
+    --dark: #095b5e;
+    --pale: #e3f2ef;
+    --brick: #a84a30;
+    --sand: #faf6ef;
+    --line: #e5e1d8;
+    --muted: #576a69;
+    --ink: #1d2a2c;
+    --shadow: 0 5px 24px #18383b22, 0 1px 4px #18383b1c;
+    --gA: #167d75;
+    --gB: #5477ad;
+    --gC: #c69338;
+    --gD: #a74661;
+    --new: #6a4fc2;
+    --new-soft: #6a4fc20d;
+    --new-line: #6a4fc280;
+    --panel: 430px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+    font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ebe5d9; -webkit-text-size-adjust: 100%; }
+  a { color: var(--dark); }
+  button { font: inherit; color: inherit; border: 0; background: #fff; font-weight: 700; cursor: pointer; }
+  .icon {
+    width: 21px; height: 21px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  /* Mockup banner */
+  .banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px;
+    padding: 9px clamp(16px, 3vw, 32px);
+    background: #203f40; color: #e6f1ef; font-size: .78rem; font-weight: 600; line-height: 1.45;
+  }
+  .banner p { margin: 0; }
+  .banner b { color: #fff; font-weight: 800; }
+  .banner a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid #ffffff70; white-space: nowrap; }
+
+  .page { max-width: 1320px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 32px) 56px; }
+  .cap { margin: 0 0 9px; font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+
+  /* New-link annotation */
+  .nb {
+    position: absolute; top: -9px; right: -9px; z-index: 3;
+    display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--new); color: #fff; font-size: .64rem; font-weight: 800; line-height: 1;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .new { position: relative; border-radius: 14px; background: var(--new-soft); box-shadow: 0 0 0 1.5px var(--new-line); }
+  .nl {
+    position: relative; display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 14px; white-space: nowrap;
+    font-size: .74rem; font-weight: 750; line-height: 1.4; text-decoration: none; color: var(--dark);
+    background: var(--new-soft); box-shadow: 0 0 0 1.5px var(--new-line);
+  }
+  .nl i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+  /* App frame */
+  .app { background: var(--sand); border: 1px solid #d8d0bf; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 50px #18383b1f; }
+
+  .mast {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px clamp(16px, 2vw, 28px); background: #fff; border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark { flex: none; width: 44px; height: 44px; border-radius: 14px; overflow: hidden; background: #f1e5c9; border: 1px solid #ddcfb1; }
+  .brand-mark svg { display: block; width: 100%; height: 100%; }
+  .brand > div { min-width: 0; }
+  .brand h1 { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.6rem); line-height: 1.2; letter-spacing: -.025em; }
+  .brand p { margin: 3px 0 0; font-size: .75rem; font-weight: 600; color: var(--muted); }
+  .segments { display: flex; gap: 2px; padding: 4px; background: #eeeae2; border-radius: 28px; }
+  .segments button { background: transparent; border-radius: 22px; min-height: 38px; padding: 0 20px; font-size: .85rem; }
+  .segments [aria-pressed='true'] { background: var(--teal); color: #fff; box-shadow: 0 2px 5px #18525033; }
+  .mast-actions { display: flex; gap: 10px; }
+  .mast-actions a, .mast-actions button {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 15px;
+    border-radius: 24px; font-size: .81rem; font-weight: 750; text-decoration: none;
+  }
+  .mast-actions a { border: 1px solid var(--line); color: inherit; }
+  .mast-actions button { background: var(--pale); color: var(--dark); }
+  .mast-actions .icon { width: 18px; height: 18px; }
+
+  /* Stage: the map, with the Inspect panel over its right side */
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--panel) + 16px);
+    min-height: 640px; background: #ece3d4;
+  }
+  .map-area { position: absolute; inset: 0; }
+  .map-svg {
+    position: absolute; top: 0; height: 100%; display: block;
+    left: calc(-1 * (var(--panel) + 16px)); width: calc(100% + var(--panel) + 16px);
+  }
+  .map-view { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--panel) + 16px); }
+  .map-wash { position: absolute; inset: 0; background: linear-gradient(to bottom, #faf6ef50, transparent 24%); pointer-events: none; }
+  .places-pill {
+    position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px;
+    min-height: 42px; padding: 0 14px; border-radius: 24px; box-shadow: var(--shadow); font-size: .81rem; font-weight: 750;
+  }
+  .places-pill .icon { width: 17px; height: 17px; }
+  .map-tag {
+    position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 22px;
+    background: #f5ead0; color: #664c2c; box-shadow: var(--shadow);
+    font-size: .69rem; font-weight: 800; white-space: nowrap;
+  }
+  .map-tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .area-label {
+    position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+    font-size: .66rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: #6d5643; text-shadow: 0 0 3px #f3ece0, 0 0 7px #f3ece0;
+  }
+  .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; }
+  .pin-head { position: relative; }
+  .pin-dot {
+    position: relative; width: 27px; height: 27px; transform: rotate(-45deg);
+    border-radius: 50% 50% 50% 2px; background: var(--brick); border: 3px solid #fff; box-shadow: 0 2px 5px #172f3470;
+  }
+  .pin-dot::after { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+  .pin-stem { width: 1px; height: 38px; background: #604b34; }
+  .pin-name {
+    position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    padding: 6px 11px; border-radius: 20px; background: #fff; box-shadow: var(--shadow); font-size: 12px; font-weight: 800;
+  }
+  .tools { position: absolute; top: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .camera-menu { display: grid; grid-template-columns: repeat(2, 34px); overflow: hidden; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+  .tools button { display: grid; place-items: center; height: 35px; padding: 0; color: var(--dark); background: #fff; }
+  .tools .icon { width: 17px; height: 17px; }
+  .camera-toggle { display: none !important; }
+  .compass { width: 38px; height: 42px !important; border-radius: 18px; box-shadow: var(--shadow); align-content: center; gap: 1px; }
+  .compass b { font-size: 8px; line-height: 1; }
+  .compass i { display: block; width: 8px; height: 17px; transform: rotate(-48deg); background: linear-gradient(var(--brick) 50%, #667c7a 50%); clip-path: polygon(50% 0, 100% 56%, 50% 100%, 0 44%); }
+  .angles { padding: 3px 6px; border-radius: 12px; background: #fffc; font-size: .62rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .survey-credit {
+    position: absolute; left: 16px; bottom: 30px; max-width: calc(100% - 32px);
+    display: flex; align-items: center; gap: 5px; min-height: 23px; padding: 3px 8px; margin: 0;
+    border-radius: 10px; background: #fffdf5f2; color: #574630; box-shadow: var(--shadow); font-size: .63rem; line-height: 1.35;
+  }
+  .survey-credit strong { white-space: nowrap; color: #704e23; border-right: 1px solid #d7c7aa; padding-right: 6px; }
+  .survey-credit .icon { width: 13px; height: 13px; }
+  .map-credit {
+    position: absolute; left: 12px; bottom: 6px; max-width: calc(100% - 24px); margin: 0;
+    padding: 4px 9px; border-radius: 9px; background: #ffffffeb; color: #344c49; font-size: 9px;
+  }
+  .map-credit a { color: inherit; }
+
+  /* Inspect the reconstruction */
+  .inspect {
+    grid-column: 2; align-self: start; position: relative; z-index: 2;
+    margin: 16px 16px 16px 0; padding: 22px 22px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
+    font-size: .86rem; line-height: 1.5;
+  }
+  .dismiss { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #f3f0e9; }
+  .dismiss .icon { width: 18px; height: 18px; }
+  .inspect h2 { margin: 0 44px 0 0; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.015em; }
+  .inspect .sub { margin: 6px 0 14px; font-size: .88rem; }
+  .layer-row { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .layer-row label { display: grid; gap: 5px; font-size: .84rem; }
+  .select {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 156px; min-height: 38px;
+    padding: 0 9px 0 11px; border: 1px solid #7d8c89; border-radius: 9px; font-size: .86rem;
+  }
+  .select .icon { width: 14px; height: 14px; color: var(--dark); }
+  .notes {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px;
+    border-radius: 24px; background: var(--pale); color: var(--dark); font-size: .73rem; font-weight: 750; text-decoration: none;
+  }
+  .inspect details { border-top: 1px solid var(--line); padding: 9px 0; }
+  .inspect summary { font-size: .92rem; font-weight: 700; cursor: pointer; }
+  .inspect details[open] > summary { margin-bottom: 7px; }
+  .grade-legend { display: flex; flex-wrap: wrap; gap: 4px 13px; margin: 0; font-size: .8rem; }
+  .grade-key { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .grade-key i { width: .72em; height: .72em; border-radius: 50%; }
+  .form-title { margin: 12px 0 4px; font-size: 1.05rem; line-height: 1.3; }
+  .inspect .note { margin: 0 0 8px; font-size: .84rem; line-height: 1.55; color: #33413f; }
+  .record-id { margin: 0 0 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; color: #33413f; }
+  .grades { margin: 0 0 12px; }
+  .grades > div { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: .82rem; }
+  .grades dt { flex: 1; }
+  .grades dd { margin: 0; }
+  .grades .val { font-weight: 700; }
+  .grades .val::before { content: ''; display: inline-block; margin: 0 7px 1px 0; border-left: 5px solid #33413f; border-block: 3.5px solid transparent; }
+  .sources, .events { list-style: none; margin: 0; padding: 0; display: grid; }
+  .sources { gap: 12px; }
+  .sources li { display: grid; gap: 2px; font-size: .82rem; line-height: 1.4; }
+  .sources .ext { font-weight: 650; }
+  .sources .rights { color: var(--muted); font-size: .75rem; }
+  .sources .nl { justify-self: start; margin-top: 5px; }
+  .events { gap: 8px; font-size: .82rem; line-height: 1.4; }
+  .events small { display: block; color: var(--muted); font-size: .72rem; }
+  .review-line { margin: 2px 0 0; font-size: .82rem; }
+  .review-status { margin: 6px 0 0; font-size: .82rem; color: #33413f; }
+  .review-line .nl { white-space: normal; }
+  .research { margin-top: 12px; padding: 14px 14px 15px; }
+  .research h3 { margin: 0 0 6px; font-size: .95rem; }
+  .research ul { list-style: none; margin: 0 0 12px; padding: 0; }
+  .research li a {
+    display: flex; align-items: center; gap: 8px; padding: 7px 2px;
+    border-bottom: 1px solid #6a4fc226; font-size: .8rem; font-weight: 700; line-height: 1.35; text-decoration: none;
+  }
+  .research li small { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: .68rem; font-weight: 650; white-space: nowrap; }
+  .research .icon { width: 15px; height: 16px; }
+
+  /* Timeline dock */
+  .dock { padding: 14px clamp(16px, 2vw, 30px) 10px; background: #faf8f1; border-top: 1px solid #d7d4c7; }
+  .dock-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .dock-heading > div { display: flex; align-items: center; gap: 8px; }
+  .rule { width: 22px; height: 3px; border-radius: 3px; background: var(--brick); }
+  .dock h2 { margin: 0; font-size: .94rem; letter-spacing: -.015em; }
+  .edition { display: flex; align-items: center; gap: 2px; font-size: .7rem; font-weight: 650; color: var(--muted); }
+  .edition span { display: inline-flex; align-items: center; gap: 4px; padding: 5px 7px; color: var(--dark); font-size: .72rem; font-weight: 750; }
+  .edition .icon { width: 13px; height: 13px; }
+  .rail { display: flex; align-items: stretch; gap: 8px; }
+  .step { min-width: 34px; margin-block: 3px; display: grid; place-items: center; border-radius: 14px; background: var(--pale); color: var(--dark); }
+  .step .icon { width: 18px; height: 18px; }
+  .chips { flex: 1; min-width: 0; display: flex; gap: 7px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
+  .chip {
+    flex: none; display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px; text-align: left;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .chip[aria-pressed='true'] { background: var(--teal); color: #fff; border-color: var(--teal); box-shadow: 0 2px 5px #17494d30; }
+  .chip-image { flex: none; width: 40px; height: 52px; overflow: hidden; border-radius: 8px; background: #e7dabf; }
+  .chip-image svg { display: block; width: 100%; height: 100%; }
+  .chip-type { width: 7rem; }
+  .chip b, .chip small { display: block; }
+  .chip b { font-size: .8rem; line-height: 1.2; white-space: nowrap; }
+  .chip small { margin-top: 3px; font-size: .65rem; line-height: 1.25; font-weight: 550; }
+  .scrub { display: block; height: 12px; margin: 4px 42px 0; }
+  .scrub input { display: block; width: 100%; height: 12px; margin: 0; accent-color: var(--teal); }
+
+  /* Below the map */
+  .below { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 30px; }
+  .index-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .index-card > small { color: var(--muted); font-weight: 650; font-size: .8rem; }
+  .index-card h2 { margin: 4px 0 6px; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.015em; }
+  .index-card h3 { margin: 20px 0 0; font-size: .98rem; line-height: 1.35; }
+  .index-card p { margin: 6px 0; font-size: .92rem; line-height: 1.6; }
+  .index-card a { font-size: .85rem; }
+  .index-card details { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .85rem; }
+  .index-card summary { font-weight: 700; cursor: pointer; }
+  .index-card ul { padding-left: 1.2rem; }
+  .index-card li { margin-top: 8px; line-height: 1.5; }
+  .index-card li small { color: var(--muted); font-weight: 600; }
+  .place-research { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 2px; padding: 10px; }
+  .index-card .place-research a { font-size: .74rem; }
+  .q-chip {
+    display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 24px;
+    background: #fff3d5; border: 1px solid #d0aa64; color: #6b4e12; font-weight: 750; text-decoration: none;
+  }
+  .share { padding: 18px 18px 16px; }
+  .share h3 { margin: 0 0 12px; font-size: .98rem; }
+  .url-row + .url-row { margin-top: 14px; padding-top: 14px; border-top: 1px solid #6a4fc226; }
+  .dir { display: block; margin-bottom: 6px; font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .url {
+    display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; line-height: 1.65; color: #4a5856; overflow-wrap: break-word;
+  }
+  .url b { color: var(--dark); font-weight: 700; }
+  .url mark { white-space: nowrap; padding: 1px 3px; border-radius: 4px; background: #6a4fc222; color: #47318f; font-weight: 700; }
+  .url-row p { margin: 7px 0 0; font-size: .8rem; line-height: 1.5; color: #3d4b49; }
+
+  /* Legend */
+  .legend { margin-top: 30px; padding: 22px 24px 10px; background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  .legend h2 { margin: 0 0 4px; font-size: 1.15rem; letter-spacing: -.015em; }
+  .legend > p { margin: 0 0 14px; font-size: .85rem; color: var(--muted); }
+  .legend ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 32px; }
+  .legend li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; padding: 13px 0; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.5; }
+  .legend li .nb { position: static; grid-row: span 2; margin-top: 1px; box-shadow: none; }
+  .legend li b { display: block; font-weight: 750; }
+  .legend .to { font-size: .78rem; color: var(--muted); }
+  .legend .to a { font-weight: 700; }
+  .legend .to code { font-size: .76rem; color: #47318f; }
+
+  @media (min-width: 761px) and (max-width: 1040px) {
+    :root { --panel: 340px; }
+    .brand-mark { display: none; }
+    .segments button { padding: 0 13px; }
+    .map-tag { top: 66px; }
+    .chip { flex-direction: column; align-items: stretch; width: 5.5rem; gap: 4px; padding: 4px; text-align: center; }
+    .chip-image { width: 100%; height: 30px; }
+    .chip-type { width: auto; }
+    .chip b { white-space: normal; }
+    .chip small { display: none; }
+    .below { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 760px) {
+    .page { padding: 14px 10px 40px; }
+    .app { display: flex; flex-direction: column; border-radius: 14px; }
+    .mast { order: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding: 10px; }
+    .brand { gap: 9px; }
+    .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+    .brand h1 { font-size: 1.06rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p .subtitle { display: none; }
+    .mast-actions { gap: 5px; }
+    .mast-actions a, .mast-actions button { min-height: 36px; padding: 0 9px; font-size: .72rem; }
+    .mast-actions .icon { width: 16px; height: 16px; }
+    .mast-actions { grid-column: 2; grid-row: 1; }
+    .segments { grid-column: 1 / -1; grid-row: 2; margin-top: 3px; padding: 3px; }
+    .segments button { flex: 1 1 auto; min-height: 32px; padding: 0 8px; font-size: .76rem; }
+
+    .stage { display: contents; }
+    .map-area { order: 2; position: relative; height: 400px; overflow: hidden; isolation: isolate; background: #ece3d4; }
+    .map-svg { left: -75%; width: 250%; }
+    .map-view { right: 0; }
+    .places-pill { left: 10px; top: 10px; min-height: 40px; padding: 0 12px; }
+    .map-tag { top: 60px; left: 10px; transform: none; }
+    .tools { top: 10px; right: 10px; align-items: flex-end; gap: 5px; }
+    .camera-menu { display: none; }
+    .tools .camera-toggle { display: grid !important; width: 40px; height: 40px; border-radius: 18px; box-shadow: var(--shadow); }
+    .angles { font-size: .59rem; }
+    .survey-credit { left: 6px; bottom: 20px; max-width: calc(100% - 12px); font-size: .54rem; }
+    .survey-credit span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .map-credit { left: 6px; bottom: 1px; font-size: 8px; padding: 2px 7px; }
+
+    .dock { order: 3; padding: 7px 8px 8px; }
+    .dock-heading { justify-content: flex-start; gap: 4px; margin: 0 3px 4px; }
+    .dock h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .rule { width: 14px; }
+    .edition { font-size: 0; }
+    .edition span { padding-block: 1px; font-size: .7rem; }
+    .rail { gap: 3px; }
+    .chips { gap: 4px; }
+    .chip { flex: 1 0 70px; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px; border-radius: 10px; text-align: center; }
+    .chip-image { width: 100%; height: 30px; border-radius: 6px; }
+    .chip-type { width: auto; }
+    .chip b { font-size: .68rem; }
+    .chip small, .chip.c840 { display: none; }
+    .scrub { margin: 2px 35px 0; }
+
+    .inspect { order: 4; margin: 0; padding: 20px 16px; border-width: 1px 0 0; border-radius: 22px 22px 0 0; box-shadow: 0 -3px 16px #18383b18; }
+    .inspect h2 { font-size: 1.25rem; }
+    .dismiss { top: 15px; right: 14px; }
+
+    .below { grid-template-columns: 1fr; margin-top: 24px; }
+    .index-card { padding: 18px 16px; }
+    .legend { padding: 18px 16px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-turnl" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3 4v5h5"/></symbol>
+  <symbol id="i-turnr" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1M21 4v5h-5"/></symbol>
+  <symbol id="i-tiltu" viewBox="0 0 24 24"><path d="M7 15h10l3.5 6h-17zM12 3v8M8.5 6.5L12 3l3.5 3.5"/></symbol>
+  <symbol id="i-tiltd" viewBox="0 0 24 24"><path d="M7 15h10l3.5 6h-17zM12 3v8M8.5 7.5L12 11l3.5-3.5"/></symbol>
+  <symbol id="i-flat" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-near" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18-3-3.5-3-14.5 0-18"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.2"/></symbol>
+  <symbol id="i-cl" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-cd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="th-early" viewBox="0 0 40 52" preserveAspectRatio="xMidYMid slice"><rect width="40" height="52" fill="#efe1c3"/><path d="M3 17c8-6 14 6 22 0s10-4 13-2M1 29c8-6 16 6 24 0s10-2 14-1M5 41c6-4 12 4 18 0" fill="none" stroke="#a0805a" stroke-width="1.4"/></symbol>
+  <symbol id="th-print" viewBox="0 0 40 52" preserveAspectRatio="xMidYMid slice"><rect width="40" height="52" fill="#cbb999"/><path d="M2 8h36M2 13h36M2 18h36M2 41h36M2 46h36" stroke="#8a7457" stroke-width=".8"/><path d="M-2 34c10-6 20-2 44-11" stroke="#6f5a3e" stroke-width="5" fill="none" opacity=".55"/></symbol>
+  <symbol id="th-survey" viewBox="0 0 40 52" preserveAspectRatio="xMidYMid slice"><rect width="40" height="52" fill="#e3dccd"/><path d="M6 4v44M16 4v44M26 4v44M34 4v44M2 10h36M2 20h36M2 40h36" stroke="#b7aa92" stroke-width=".7"/><path d="M-2 31c12-4 22 2 44-7" stroke="#9fb8b4" stroke-width="4" fill="none"/></symbol>
+  <symbol id="th-today" viewBox="0 0 40 52" preserveAspectRatio="xMidYMid slice"><rect width="40" height="52" fill="#eef0ea"/><path d="M4 10h14v10H4zM22 7h14v12H22zM6 38h12v9H6zM24 36h12v11H24z" fill="#e0dbd0"/><path d="M-2 31c12-4 22 2 44-7" stroke="#9cc7d6" stroke-width="4" fill="none"/></symbol>
+</svg>
+
+<div class="banner">
+  <p><b>Mockup</b> · the map’s existing panels, with the new research links marked ①–⑥</p>
+  <a href="index.html">← All research mockups</a>
+</div>
+
+<main class="page">
+  <p class="cap">The map · 3D city at 1500, Inspect panel open on the Ponte di Rialto</p>
+
+  <div class="app">
+    <header class="mast">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#f1e5c9"/><path d="M4 31h36" stroke="#8c7350" stroke-width="1.6"/><path d="M8 31c4-9 9-12 14-12s10 3 14 12" fill="none" stroke="#5a4630" stroke-width="3"/><path d="M11 21h22l-2-4H13z" fill="#8a5a3c"/><path d="M14 21v4M30 21v4M22 19v-2" stroke="#5a4630" stroke-width="1.4"/><path d="M4 35c5-2 9 2 14 0s9-2 14 0 6 1 8 0" fill="none" stroke="#7fa9a5" stroke-width="1.4"/></svg>
+        </span>
+        <div>
+          <h1>Venice Over Time</h1>
+          <p>Research preview<span class="subtitle"> · 421–Today</span></p>
+        </div>
+      </div>
+      <div class="segments" role="group" aria-label="View">
+        <button type="button" aria-pressed="true">3D city</button>
+        <button type="button" aria-pressed="false">Original print</button>
+      </div>
+      <div class="mast-actions">
+        <a href="#" lang="it" aria-label="Italiano"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>IT</a>
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="map-area">
+        <svg class="map-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="fabric" width="120" height="86" patternUnits="userSpaceOnUse" patternTransform="rotate(-51)">
+              <rect width="120" height="86" fill="#eee6d9"/>
+              <g fill="#dfc4b5">
+                <rect x="3" y="3" width="31" height="35" rx="2"/>
+                <rect x="61" y="3" width="32" height="16" rx="2"/>
+                <rect x="96" y="3" width="21" height="35" rx="2"/>
+                <rect x="3" y="42" width="21" height="17" rx="2"/>
+                <rect x="67" y="42" width="26" height="41" rx="2"/>
+              </g>
+              <g fill="#e5cfc2">
+                <rect x="37" y="3" width="21" height="35" rx="2"/>
+                <rect x="61" y="22" width="32" height="16" rx="2"/>
+                <rect x="3" y="62" width="21" height="21" rx="2"/>
+                <rect x="96" y="42" width="21" height="17" rx="2"/>
+              </g>
+              <g fill="#d9bcac">
+                <rect x="27" y="42" width="37" height="18" rx="2"/>
+                <rect x="27" y="63" width="37" height="20" rx="2"/>
+                <rect x="96" y="62" width="21" height="21" rx="2"/>
+              </g>
+            </pattern>
+            <radialGradient id="vignette" cx="50%" cy="50%" r="62%">
+              <stop offset="52%" stop-color="#faf6ef" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#faf6ef" stop-opacity=".6"/>
+            </radialGradient>
+            <path id="canal" d="M -80 870 C 200 790 380 650 500 500 S 700 220 1080 165"/>
+            <path id="rii" d="M 270 711 C 236 640 180 596 40 556 M 420 588 C 476 650 520 760 548 1010 M 588 392 C 652 440 730 500 1010 520 M 810 233 C 796 160 770 90 748 -10"/>
+          </defs>
+          <rect width="1000" height="1000" fill="url(#fabric)"/>
+          <rect x="430" y="358" width="80" height="54" rx="3" fill="#efe8da" transform="rotate(-51 470 385)"/>
+          <rect x="564" y="489" width="72" height="62" rx="3" fill="#c08f7d" transform="rotate(-51 600 520)"/>
+          <use href="#rii" fill="none" stroke="#f1ebdf" stroke-width="24"/>
+          <use href="#rii" fill="none" stroke="#82b7b3" stroke-width="13"/>
+          <use href="#canal" fill="none" stroke="#f1ebdf" stroke-width="96"/>
+          <use href="#canal" fill="none" stroke="#6eaba7" stroke-width="72"/>
+          <use href="#canal" fill="none" stroke="#88bcb8" stroke-width="28" opacity=".45"/>
+          <g transform="translate(500 500) rotate(38.7)">
+            <circle r="86" fill="#a84a30" fill-opacity=".08"/>
+            <circle r="86" fill="none" stroke="#a84a30" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 6"/>
+            <rect x="-62" y="-12" width="124" height="24" rx="3" fill="#7d5c42"/>
+            <rect x="-15" y="-12" width="30" height="24" fill="#5f4430"/>
+            <path d="M-52 -12v24M-42 -12v24M-32 -12v24M-22 -12v24M22 -12v24M32 -12v24M42 -12v24M52 -12v24" stroke="#94735a" stroke-width="1.5"/>
+            <path d="M-62 -12h124M-62 12h124" stroke="#4e3828" stroke-width="2"/>
+          </g>
+          <rect width="1000" height="1000" fill="url(#vignette)"/>
+        </svg>
+        <div class="map-wash"></div>
+
+        <div class="map-view">
+          <span class="area-label" style="left:30%;top:30%">San Polo</span>
+          <span class="area-label" style="left:70%;top:72%">San Marco</span>
+          <div class="pin" aria-label="Ponte di Rialto, selected">
+            <div class="pin-head"><div class="pin-dot"></div><span class="pin-name">Ponte di Rialto</span></div>
+            <div class="pin-stem"></div>
+          </div>
+
+          <button type="button" class="places-pill"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Places<svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <span class="map-tag">1500 · 3D reconstruction</span>
+
+          <div class="tools">
+            <button type="button" class="camera-toggle" aria-label="Map controls"><svg class="icon" aria-hidden="true"><use href="#i-tiltu"/></svg></button>
+            <div class="camera-menu">
+              <button type="button" aria-label="Zoom in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              <button type="button" aria-label="Zoom out"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <button type="button" aria-label="Turn left"><svg class="icon" aria-hidden="true"><use href="#i-turnl"/></svg></button>
+              <button type="button" aria-label="Turn right"><svg class="icon" aria-hidden="true"><use href="#i-turnr"/></svg></button>
+              <button type="button" aria-label="Tilt up"><svg class="icon" aria-hidden="true"><use href="#i-tiltu"/></svg></button>
+              <button type="button" aria-label="Tilt down"><svg class="icon" aria-hidden="true"><use href="#i-tiltd"/></svg></button>
+              <button type="button" aria-label="Flat"><svg class="icon" aria-hidden="true"><use href="#i-flat"/></svg></button>
+              <button type="button" aria-label="Fit"><svg class="icon" aria-hidden="true"><use href="#i-near"/></svg></button>
+            </div>
+            <button type="button" class="compass" aria-label="Reset north"><b>N</b><i></i></button>
+            <span class="angles">60° / 48°</span>
+          </div>
+
+          <p class="survey-credit"><strong>Estimated cityscape</strong><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Jacopo de’ Barbari · The Cleveland Museum of Art</span></p>
+          <p class="map-credit"><a href="#">1808 land register · EPFL, adapted</a> · CC BY 4.0 · Map data <a href="#">© OpenStreetMap</a></p>
+        </div>
+      </div>
+
+      <aside class="inspect" aria-labelledby="inspect-title">
+        <button type="button" class="dismiss" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        <h2 id="inspect-title">Inspect the reconstruction</h2>
+        <p class="sub">1500 · Ponte di Rialto</p>
+
+        <div class="layer-row">
+          <label>Map layer <span class="select">Period materials<svg class="icon" aria-hidden="true"><use href="#i-cd"/></svg></span></label>
+          <button type="button" class="notes">Show on map</button>
+        </div>
+
+        <details open>
+          <summary>Evidence grades</summary>
+          <p class="grade-legend">
+            <span class="grade-key"><i style="background:var(--gA)"></i>A · Measured</span>
+            <span class="grade-key"><i style="background:var(--gB)"></i>B · Depicted</span>
+            <span class="grade-key"><i style="background:var(--gC)"></i>C · Inferred</span>
+            <span class="grade-key"><i style="background:var(--gD)"></i>D · Placeholder</span>
+          </p>
+        </details>
+
+        <h3 class="form-title">Timber ramps and lifting leaves</h3>
+        <p class="note">The sources consulted give no measured dimension of the timber bridge. Its length follows the banks of the later stone bridge; the deck, ramps and raised leaves are estimated from Carpaccio’s and de’ Barbari’s views.</p>
+        <p class="record-id">1500 / ponte-di-rialto</p>
+
+        <dl class="grades">
+          <div><dt>Position</dt><dd class="val">C · Inferred</dd><dd><a class="nl" href="05-place.html#position"><i style="background:var(--gC)"></i>Why C? ›<span class="nb" aria-hidden="true">1</span></a></dd></div>
+          <div><dt>Footprint</dt><dd class="val">C · Inferred</dd><dd><a class="nl" href="05-place.html#footprint"><i style="background:var(--gC)"></i>Why C? ›</a></dd></div>
+          <div><dt>Height</dt><dd class="val">C · Inferred</dd><dd><a class="nl" href="05-place.html#height"><i style="background:var(--gC)"></i>Why C? ›</a></dd></div>
+          <div><dt>Roof</dt><dd class="val">B · Depicted</dd><dd><a class="nl" href="05-place.html#roof"><i style="background:var(--gB)"></i>Why B? ›</a></dd></div>
+          <div><dt>Appearance</dt><dd class="val">B · Depicted</dd><dd><a class="nl" href="05-place.html#appearance"><i style="background:var(--gB)"></i>Why B? ›</a></dd></div>
+          <div><dt>Date</dt><dd class="val">B · Depicted</dd><dd><a class="nl" href="05-place.html#date"><i style="background:var(--gB)"></i>Why B? ›</a></dd></div>
+        </dl>
+
+        <details open>
+          <summary>Evidence and rights</summary>
+          <ul class="sources">
+            <li>
+              <a class="ext" href="https://www.clevelandart.org/art/1949.565" target="_blank" rel="noopener">Jacopo de’ Barbari, View of Venice, 1500 ↗</a>
+              <span class="rights">Cleveland Museum of Art 1949.565 · CC0</span>
+              <a class="nl" href="01-browse.html">Catalogue entry ›<span class="nb" aria-hidden="true">2</span></a>
+            </li>
+            <li>
+              <a class="ext" href="https://www.gallerieaccademia.it/opera/miracolo-della-reliquia-della-croce-al-ponte-di-rialto/" target="_blank" rel="noopener">Vittore Carpaccio, Miracle of the Relic of the Cross at the Ponte di Rialto, c. 1496 ↗</a>
+              <span class="rights">Gallerie dell’Accademia, cat. 566</span>
+              <a class="nl" href="01-browse.html">Catalogue entry ›</a>
+            </li>
+            <li>
+              <a class="ext" href="https://www.openstreetmap.org/relation/2289364" target="_blank" rel="noopener">Ponte di Rialto · OpenStreetMap ↗</a>
+              <span class="rights">ODbL 1.0</span>
+              <a class="nl" href="01-browse.html">Catalogue entry ›</a>
+            </li>
+          </ul>
+        </details>
+
+        <details open>
+          <summary>Dated changes</summary>
+          <ul class="events">
+            <li><b>1500</b> · A wooden crossing<small>Period depiction</small></li>
+            <li><b>1588</b> · From timber to stone<small>Primary record or independent corroboration needed</small></li>
+            <li><b>1591</b> · The bridge and its shops are completed<small>Contemporary written record</small></li>
+          </ul>
+        </details>
+
+        <details open>
+          <summary>Independent review</summary>
+          <p class="review-line"><a class="nl" href="03-area-edition.html">Independent review · San Polo · 1500 ›<span class="nb" aria-hidden="true">3</span></a></p>
+          <p class="review-status">Passed · 30 Nov 2026 · <a href="#">Review report</a></p>
+        </details>
+
+        <section class="research new" aria-labelledby="research-title">
+          <span class="nb" aria-hidden="true">4</span>
+          <h3 id="research-title">Research behind this feature</h3>
+          <ul>
+            <li><a href="02-note.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Landmark models<small>Note</small></a></li>
+            <li><a href="02-note.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Dated views and measured survey leads<small>Note</small></a></li>
+            <li><a href="02-note.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>1500 · View of Venice<small>Edition note</small></a></li>
+          </ul>
+          <a class="notes" href="05-place.html">All research on Ponte di Rialto ›</a>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="dock">
+      <div class="dock-heading">
+        <div><span class="rule"></span><h2>Timeline</h2></div>
+        <span class="edition">Edition <span>1500 · Bird’s-eye print<svg class="icon" aria-hidden="true"><use href="#i-cd"/></svg></span></span>
+      </div>
+      <div class="rail">
+        <button type="button" class="step" aria-label="Previous edition"><svg class="icon" aria-hidden="true"><use href="#i-cl"/></svg></button>
+        <div class="chips">
+          <button type="button" class="chip c840"><span class="chip-image"><svg aria-hidden="true"><use href="#th-early"/></svg></span><span class="chip-type"><b>c. 840</b><small>The ducal seat at Rivoalto</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-early"/></svg></span><span class="chip-type"><b>c. 1200</b><small>The Romanesque city</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-early"/></svg></span><span class="chip-type"><b>c. 1346</b><small>The Gothic city under construction</small></span></button>
+          <button type="button" class="chip" aria-pressed="true"><span class="chip-image"><svg aria-hidden="true"><use href="#th-print"/></svg></span><span class="chip-type"><b>1500</b><small>Bird’s-eye print</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-survey"/></svg></span><span class="chip-type"><b>c. 1729</b><small>Ughi</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-survey"/></svg></span><span class="chip-type"><b>1846</b><small>Pianta della R. città</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-survey"/></svg></span><span class="chip-type"><b>c. 1863</b><small>Ettling</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-survey"/></svg></span><span class="chip-type"><b>c. 1886</b><small>Wagner &amp; Debes</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-survey"/></svg></span><span class="chip-type"><b>1913</b><small>Baedeker</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-today"/></svg></span><span class="chip-type"><b>1997</b><small>Landsat 5</small></span></button>
+          <button type="button" class="chip"><span class="chip-image"><svg aria-hidden="true"><use href="#th-today"/></svg></span><span class="chip-type"><b>Today</b><small>Modern map</small></span></button>
+        </div>
+        <button type="button" class="step" aria-label="Next edition"><svg class="icon" aria-hidden="true"><use href="#i-cr"/></svg></button>
+      </div>
+      <label class="scrub"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Edition</span><input type="range" min="0" max="13" step="1" value="6"></label>
+    </footer>
+  </div>
+
+  <div class="below">
+    <div>
+      <p class="cap">Landmark index · place card</p>
+      <article class="index-card" aria-labelledby="card-title">
+        <small>San Polo / San Marco</small>
+        <h2 id="card-title">Ponte di Rialto</h2>
+        <p><a href="#">Map · 1500</a></p>
+        <div class="place-research new">
+          <span class="nb" aria-hidden="true">5</span>
+          <a class="notes" href="05-place.html">All research on this place ›</a>
+          <a class="q-chip" href="04-open-questions.html">Open questions (2)</a>
+        </div>
+        <section>
+          <h3>1500 · A wooden crossing</h3>
+          <p>In Jacopo de’ Barbari’s woodcut, sloping ramps lead to the central span of a timber bridge over the Grand Canal.</p>
+          <a href="https://www.clevelandart.org/art/1949.565" target="_blank" rel="noopener">Cleveland Museum of Art · 1949.565</a>
+        </section>
+        <section>
+          <h3>1591 · The bridge and its shops are completed</h3>
+          <p>Andrea Morosini’s history records the stone bridge completed in 1591, with one arch, three streets and two rows of shops.</p>
+          <a href="https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up" target="_blank" rel="noopener">Andrea Morosini · Historia Veneta, 1591</a>
+        </section>
+        <details>
+          <summary>Reconstructed forms and grades</summary>
+          <ul>
+            <li><a href="#">1500</a> · Timber ramps and lifting leaves<br><small>Position C · Footprint C · Height C · Roof B · Appearance B · Date B</small></li>
+            <li><a href="#">c. 1729</a> · Stone arch with shops<br><small>Position C · Footprint C · Height C · Roof C · Appearance C · Date C</small></li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <div>
+      <p class="cap">Shared links</p>
+      <section class="share new" aria-labelledby="share-title">
+        <span class="nb" aria-hidden="true">6</span>
+        <h3 id="share-title">Links carry the view both ways</h3>
+        <div class="url-row">
+          <span class="dir">From the map</span>
+          <code class="url">/?<wbr><b>era</b>=1500<wbr>&amp;<b>place</b>=ponte-di-rialto<wbr>&amp;<b>view</b>=3d<wbr>&amp;<b>cam</b>=12.33584,45.43808,18.00,60.0,48.0<wbr>&amp;<b>inspect</b>=height<wbr>&amp;<mark>research=places/ponte-di-rialto</mark></code>
+          <p>Reopens this view with Inspect on Height and a link back to the bridge’s research page.</p>
+        </div>
+        <div class="url-row">
+          <span class="dir">From the research</span>
+          <code class="url">/research/places/ponte-di-rialto/?<wbr><b>era</b>=1500<wbr>&amp;<b>view</b>=3d<wbr>&amp;<b>cam</b>=12.33584,45.43808,18.00,60.0,48.0</code>
+          <p>The research page keeps the date and camera, so its “Open in the map” button returns to the same place, date and view.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="legend" aria-labelledby="legend-title">
+    <h2 id="legend-title">What’s new on this screen</h2>
+    <p>Everything else is the map as it works today. The Rialto grades follow the atlas record. The review record is illustrative.</p>
+    <ol>
+      <li><span class="nb" aria-hidden="true">1</span><span><b>Why C?</b> Each attribute grade opens the sources and reasoning for that attribute.</span><span class="to">→ <a href="05-place.html">Place research page</a>, at the attribute</span></li>
+      <li><span class="nb" aria-hidden="true">2</span><span><b>Catalogue entry</b> Each source opens its entry in the research catalogue, beside the existing link to the holder.</span><span class="to">→ <a href="01-browse.html">Research directory</a></span></li>
+      <li><span class="nb" aria-hidden="true">3</span><span><b>Independent review</b> The review line opens the research page for San Polo in 1500.</span><span class="to">→ <a href="03-area-edition.html">District at a date</a></span></li>
+      <li><span class="nb" aria-hidden="true">4</span><span><b>Research behind this feature</b> A new footer lists the notes this model draws on and links to all research on the bridge.</span><span class="to">→ <a href="02-note.html">Note</a> · <a href="05-place.html">Place research page</a></span></li>
+      <li><span class="nb" aria-hidden="true">5</span><span><b>Place card</b> The landmark index card links to the place’s research and counts its open questions.</span><span class="to">→ <a href="05-place.html">Place research page</a> · <a href="04-open-questions.html">Open questions</a></span></li>
+      <li><span class="nb" aria-hidden="true">6</span><span><b>Shared links</b> Map links keep era, place, view, cam and inspect as today. The new <code>research</code> parameter is a proposal, and so is a research page that keeps era, view and cam.</span><span class="to">→ <code>src/state.js</code> builds the map link</span></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

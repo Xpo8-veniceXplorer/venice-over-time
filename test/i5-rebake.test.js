@@ -1,13 +1,13 @@
 // The I5 city bake: parts that tag their own roof stand at their eaves with that roof above, and the Giudecca pools
-// stand in 1997 (public/reviews/district-audits/bake-i5-corrections.json, docs/period-city.md#the-i5-bake).
+// stand in 1997 (public/reviews/district-audits/bake-i5-corrections.json, research/notes/city/period-city.md#the-i5-bake).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import tagged from '../data/period-city/tagged-roofs.json' with { type: 'json' }
-import summary from '../data/period-city/modern-summary.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import tagged from '../research/data/period-city/tagged-roofs.json' with { type: 'json' }
+import summary from '../research/data/period-city/modern-summary.json' with { type: 'json' }
 import { modernPondIds, modernPoolIds, omittedWaterIds } from '../src/giudecca-water.js'
 
 const root = new URL('../public/city/tiles/16/', import.meta.url)

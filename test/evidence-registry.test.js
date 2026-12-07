@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import groupEvidence from '../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
+import groupEvidence from '../research/data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
 import { editions, places } from '../src/catalog.js'
 import { evidenceEditionIds, evidenceSources } from '../src/city-evidence.js'
 import { evidenceCard, evidenceCards, evidenceCardsFor } from '../src/evidence-cards/index.js'

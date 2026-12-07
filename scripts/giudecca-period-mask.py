@@ -3,8 +3,8 @@
 The Giudecca lies outside the 1808 cadastre, so the bake carries its modern outlines back. This script reads the
 registered plan tiles (public/maps/v1), refits each plan locally where the measured residuals require it, traces the
 built ground and lists, per edition, the stock walls that stand on gardens, courts, open shore or water. It writes
-data/period-city/giudecca-period-mask.json, a bake input (docs/period-city.md, "Giudecca period mask"), and
-data/period-city/giudecca-ughi-east-registration.json.
+research/data/period-city/giudecca-period-mask.json, a bake input (research/notes/city/period-city.md, "Giudecca period mask"), and
+research/data/period-city/giudecca-ughi-east-registration.json.
 
 It reads the walls of a bake without the mask. From the repository root, rebuild them from the shipped tiles with the
 mask those tiles were baked with:
@@ -30,7 +30,7 @@ from shapely import make_valid, transform, union_all
 from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'data/period-city/giudecca-period-mask.json'
+OUT = ROOT / 'research/data/period-city/giudecca-period-mask.json'
 Z = 16
 TILE_X, TILE_Y, TILES_W, TILES_H = 35007, 23463, 9, 4      # z16 tiles over 12.3045–12.3475 E, 45.420–45.432 N
 LAT0, LON0 = 45.426, 12.32                                 # origin of the local metre frame
@@ -43,7 +43,7 @@ PLANS = {
     'c1886': ('wagner-debes-c1886', 'https://www.loc.gov/item/2001620482/'),
     '1913': ('baedeker-1913', 'https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg'),
 }
-# The documented Giudecca translations (docs/district-work/giudecca.md): true ground = atlas placement + shift (E, N m).
+# The documented Giudecca translations (research/notes/districts/giudecca.md): true ground = atlas placement + shift (E, N m).
 SHIFT = {'c1729': (-15.6, -1.8), '1846': (0.0, 0.0), 'c1863': (0.0, 0.0), 'c1886': (-31.7, 11.6), '1913': (-37.2, 12.0)}
 # The local refit each plan needs: 'none' keeps the documented placement. 1846 and c. 1863 fit worse than the others
 # with it (leave-one-out median 29 and 45 m), so they take a similarity and an affine fit to the picks below.
@@ -263,7 +263,7 @@ CTRN_WMS = 'https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&
 EAST_CHECKS = {
     'CR': dict(pixel=PICKS['c1729']['CR'],
                feature=dict(en='north mouth of the Rio della Croce', it='bocca settentrionale del rio della Croce'),
-               source='data/giudecca-1997.json, giudecca-rio-croce (as the CR control)'),
+               source='research/data/giudecca-1997.json, giudecca-rio-croce (as the CR control)'),
     'SCR': dict(pixel=(8963479.5, 6007075), modern=(12.3352538, 45.4248751),
                 feature=dict(en='Santa Croce church, the block Ughi labels S. Croce',
                              it='chiesa di Santa Croce, il blocco che Ughi indica come S. Croce'),
@@ -280,7 +280,7 @@ EAST_CHECKS = {
 # The placement's own fit points: the c. 1729 fit rows of the atlas affine and the two references of the documented shift.
 PLACEMENT_FIT = [f'atlas-{row["reference_id"]}' for row in csv.DictReader((ROOT / 'scripts/surveys/control-points.csv').open())
                  if row['edition'] == 'c1729' and row['role'] == 'fit'] + ['shift-ponte-longo', 'shift-redentore']
-EAST_REGISTRATION = ROOT / 'data/period-city/giudecca-ughi-east-registration.json'
+EAST_REGISTRATION = ROOT / 'research/data/period-city/giudecca-ughi-east-registration.json'
 # Ughi's Zitelle as drawn: the domed octagon on the quay, the long range behind it and the court block labelled le Cit.,
 # traced at 12x. CIT shows that Ughi draws the church about 153 m from its site while the placement holds within 10 m
 # at the Rio della Croce, Santa Croce and the tip, so the plan cannot say whether an outline near either position stood
@@ -348,7 +348,7 @@ OFF_SHEET_1913 = {
     'osm-23828290-f59a5d9f2c0374c6': ('M', 'unsettled', 'a path at a garden edge, with a building about 15 m away, within the fit’s error',
                                       'un sentiero al margine di un giardino, con un edificio a circa 15 m, entro l’errore della registrazione'),
 }
-# De' Barbari's 1500 view has no geographic fit for the Giudecca (docs/woodcut-1500-alignment.md). It shows the west
+# De' Barbari's 1500 view has no geographic fit for the Giudecca (research/notes/city/woodcut-1500-alignment.md). It shows the west
 # stretch and the east stretch, from the Redentore strip to the S. Zuane Battista campanile, with walled gardens and
 # open marsh behind the north frontage; the Auster wind head hides the middle. The stretches are matched to the
 # island by the rios on either side of the clouds, so an outline whose centroid lies between these longitudes is
@@ -400,7 +400,7 @@ GRADE_SOURCES = {
     'bpl-1846': dict(title=dict(en='Pianta di Venezia, revised through 1846', it='Pianta di Venezia, aggiornata al 1846'),
                      url=PLANS['1846'][1]),
 }
-# Grade records the re-baker writes onto walls the mask keeps (docs/period-city.md, "Giudecca period mask").
+# Grade records the re-baker writes onto walls the mask keeps (research/notes/city/period-city.md, "Giudecca period mask").
 GRADES = [
     dict(id='osm-7914047330-35bd0b5c95612dd8', editions=['1913'], attributes=dict(
         footprint=dict(grade='C', sources=['tardivo-1911'], note=dict(
@@ -549,7 +549,7 @@ def placed(edition, px, py):
 
 def controls():
     """Modern positions of the control features, from the published 1997 rio polygons and the Redentore outline."""
-    rios = {item['id']: shape(item['geometry']) for item in json.loads((ROOT / 'data/giudecca-1997.json').read_text())['features']
+    rios = {item['id']: shape(item['geometry']) for item in json.loads((ROOT / 'research/data/giudecca-1997.json').read_text())['features']
             if item['properties']['kind'] == 'water'}
     out = {}
     for name, key in [('SB', 'san-biagio'), ('SE', 'sant-eufemia'), ('PP', 'ponte-picolo'), ('PL', 'ponte-longo'), ('CR', 'croce')]:
@@ -561,7 +561,7 @@ def controls():
                        ('PA-PL', 'pallada', 'ponte-longo'), ('PA-PP', 'pallada', 'ponte-picolo')]:
         junction = rios['giudecca-rio-' + a].intersection(rios['giudecca-rio-' + b]).centroid
         out[name] = (round(junction.x, 6), round(junction.y, 6))
-    out['RED'] = (12.332389, 45.424969)  # OSM way 154856677 v12 footprint centroid (docs/district-work/giudecca.md)
+    out['RED'] = (12.332389, 45.424969)  # OSM way 154856677 v12 footprint centroid (research/notes/districts/giudecca.md)
     return out
 
 
@@ -605,7 +605,7 @@ def registration(edition, modern):
 
 
 def east_registration(modern):
-    """Residuals of the eastern check points under the documented Ughi placement, as data/period-city/
+    """Residuals of the eastern check points under the documented Ughi placement, as research/data/period-city/
     giudecca-ughi-east-registration.json stores them (scripts/evidence-audit.mjs sheetResiduals recomputes the P90)."""
     points, checks = [], []
     for name, item in EAST_CHECKS.items():
@@ -619,8 +619,8 @@ def east_registration(modern):
     ranked = sorted(math.hypot(c['eastMeters'], c['northMeters']) for c in checks)
     p90 = ranked[math.ceil(len(ranked) * 0.9) - 1]
     record = dict(sheetId='ughi-c1729/giudecca-east', placement=dict(
-        en='The atlas affine of the c. 1729 sheet (the fit rows of scripts/surveys/control-points.csv) and the documented Giudecca shift of −15.6 m east and −1.8 m north (docs/district-work/giudecca.md), with no local refit. Points are global z16 pixels of public/maps/v1/c1729; metres are east and north of 12.32° E, 45.426° N in the frame of scripts/giudecca-period-mask.py.',
-        it='La trasformazione affine dell’atlante per il foglio del 1729 circa (le righe fit di scripts/surveys/control-points.csv) e lo spostamento documentato per la Giudecca di −15,6 m a est e −1,8 m a nord (docs/district-work/giudecca.md), senza nuova registrazione locale. I punti sono pixel globali z16 di public/maps/v1/c1729; i metri sono verso est e nord da 12,32° E, 45,426° N nel sistema di scripts/giudecca-period-mask.py.'),
+        en='The atlas affine of the c. 1729 sheet (the fit rows of scripts/surveys/control-points.csv) and the documented Giudecca shift of −15.6 m east and −1.8 m north (research/notes/districts/giudecca.md), with no local refit. Points are global z16 pixels of public/maps/v1/c1729; metres are east and north of 12.32° E, 45.426° N in the frame of scripts/giudecca-period-mask.py.',
+        it='La trasformazione affine dell’atlante per il foglio del 1729 circa (le righe fit di scripts/surveys/control-points.csv) e lo spostamento documentato per la Giudecca di −15,6 m a est e −1,8 m a nord (research/notes/districts/giudecca.md), senza nuova registrazione locale. I punti sono pixel globali z16 di public/maps/v1/c1729; i metri sono verso est e nord da 12,32° E, 45,426° N nel sistema di scripts/giudecca-period-mask.py.'),
         shiftM=list(SHIFT['c1729']), fitIds=PLACEMENT_FIT, points=points, checkPoints=checks, p90Meters=round(p90, 2),
         status='within-target' if p90 <= 3 else 'outside-target')
     offset = tuple(-v for v in (checks[list(EAST_CHECKS).index('CIT')][k] for k in ('eastMeters', 'northMeters')))
@@ -689,7 +689,7 @@ def island(edition, matrix, shape_px):
     """The modern Giudecca and Sacca Fisola land in the plan's pixels, as a raster mask."""
     canvas = Image.new('1', (shape_px[1], shape_px[0]), 0)
     draw = ImageDraw.Draw(canvas)
-    for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']:
+    for item in json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']:
         if item['properties']['areaId'] != 'giudecca':
             continue
         polygon = to_pixels(edition, matrix, shape(item['geometry']))
@@ -723,8 +723,8 @@ def built_mask(edition, matrix):
 
 def walls(path):
     """Giudecca stock walls per edition slot 0–5, as local-metre footprints."""
-    areas = [shape(item['geometry']) for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']]
-    owners = [item['properties']['areaId'] for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']]
+    areas = [shape(item['geometry']) for item in json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']]
+    owners = [item['properties']['areaId'] for item in json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']]
     giudecca = union_all([area for area, owner in zip(areas, owners) if owner == 'giudecca'])
     others = [area for area, owner in zip(areas, owners) if owner != 'giudecca']
     near = giudecca.buffer(0.002).envelope
@@ -768,7 +768,7 @@ def main(walls_path):
     modern = controls()
     stock = walls(walls_path)
     # The published traces keep the island and 60 m around it.
-    extent = apply(union_all([shape(item['geometry']) for item in json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']
+    extent = apply(union_all([shape(item['geometry']) for item in json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']
                               if item['properties']['areaId'] == 'giudecca']), local).buffer(60)
     record = dict(registration={}, editions={}, checks={}, zitelleUnsettled={}, inRio={})
     east, zitelle_offset = east_registration(modern)
@@ -850,7 +850,7 @@ def main(walls_path):
     # The final reviews' plan readings (giudecca-plan-retirements.json) retire outlines before the mask sees them, and
     # the modern structures retire in every edition by their own rows (NON_PLAN).
     final_reviews = defaultdict(set)
-    for row in json.loads((ROOT / 'data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
+    for row in json.loads((ROOT / 'research/data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
         final_reviews[row['edition']].update(row['ids'])
     structures = {item['id'] for item in NON_PLAN}
     covered_on = {edition: {row[0]: row[1] for row in record['checks'][edition]} for edition in EDITIONS[1:]}
