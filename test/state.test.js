@@ -19,23 +19,31 @@ test('shared selection, divider, and tilted camera survive reopening', () => {
     state,
   )
 })
-test('bad camera and unknown selections recover to Rialto', () => {
+test('bad camera and unknown selections recover to Rialto in the 3D city', () => {
   const state = readState(
     '?era=bad&place=no&cam=NaN,0,50,120,0&split=broken',
     eras,
     places,
   )
-  assert.equal(state.era, '1729')
+  assert.deepEqual([state.era, state.place, state.view], ['1729', 'ponte-di-rialto', '3d'])
   assert.equal(state.split, 52)
-  assert.deepEqual(state.camera.center, places[0].coordinate)
+  assert.deepEqual(state.camera, readState('', eras, places).camera)
 })
 test('the woodcut cannot open in split mode', () => {
   assert.equal(readState('?era=1500&view=split', eras, places).view, 'print')
 })
 
-test('dated legacy links keep their original source views', () => {
-  assert.equal(readState('?era=1500', eras, places).view, 'print')
-  assert.equal(readState('?era=1729', eras, places).view, 'split')
+test('links without a view open the 3D city, and an explicit view is kept', () => {
+  for (const query of ['?era=1500', '?era=1729', '?era=today', '?place=ponte-di-rialto'])
+    assert.equal(readState(query, eras, places).view, '3d', query)
+  assert.equal(readState('?era=1500&view=print', eras, places).view, 'print')
+  assert.equal(readState('?era=1729&view=split', eras, places).view, 'split')
+  assert.equal(readState('?era=1729&view=historic', eras, places).view, 'historic')
+  // A link that names no edition keeps the earlier fallback, the first surveyed plan, now in 3D.
+  for (const query of ['?era=1729', '?place=ponte-di-rialto', '?cam=12.336,45.438,17,45,90']) {
+    const state = readState(query, editions('en'), allPlaces)
+    assert.deepEqual([state.era, state.view], ['c1729', '3d'], query)
+  }
   for (const { id } of eras) {
     const state = readState('?view=3d&era=' + id + '&cam=12.336,45.438,17,45,90', eras, places)
     assert.deepEqual(readState(stateURL(state, 'https://example.org/it/').search, eras, places), state)
