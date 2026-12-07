@@ -210,8 +210,8 @@ const archipelagoNotes = {
     it: 'Il suolo della città del 1200 circa, esteso come barena poco oltre i suoi limiti datati e diviso dai suoi canali. I rii sono letti come i canali tra le isole di barena della città più antica, perciò le isole li seguono (C). Perimetri, quota e data sono schematici (D).',
   },
   'rivoalto-creeks': {
-    en: 'The canals of c. 1200, drawn wider, as the tidal channels between the Rivoalto islands. The rii are read as the channels between the marsh islands of the early town (C). Widths, beds and date are schematic (D).',
-    it: 'I canali del 1200 circa, disegnati più larghi, come canali di marea tra le isole di Rivoalto. I rii sono letti come i canali tra le isole di barena della città più antica (C). Larghezze, fondali e data sono schematici (D).',
+    en: 'The canals of c. 1200, drawn wider, as the tidal channels between the Rivoalto islands. The rii are read as the channels between the marsh islands of the early town. Widths, beds and date are schematic (D).',
+    it: 'I canali del 1200 circa, disegnati più larghi, come canali di marea tra le isole di Rivoalto. I rii sono letti come i canali tra le isole di barena della città più antica. Larghezze, fondali e data sono schematici (D).',
   },
   'rivoalto-north': {
     en: 'The drawn island ground, kept only where the c. 1200 town later stood and split by its canals, which are read as the channels between the early islands. Outlines, ground level and date are schematic (D).',
@@ -219,6 +219,7 @@ const archipelagoNotes = {
   },
 }
 archipelagoNotes['rivoalto-south'] = archipelagoNotes['rivoalto-north']
+const archipelagoIslands = new Set(['rivoalto-north', 'rivoalto-south'])
 
 // These early northern cells have broad context but no dated shorelines.
 const northScenarioZones = new Set([
@@ -368,6 +369,10 @@ export function earlyLandscape(eraId, water = 'working') {
       const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
+      // Before 900 the 2002 survey and the archipelago explain their own cells; a row's general note follows.
+      const ownNote = before900.has(eraId) ? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] : undefined
+      /** @param {{en: string, it: string}} note */
+      const withOwn = note => ownNote ? { en: `${ownNote.en} ${note.en}`, it: `${ownNote.it} ${note.it}` } : note
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
@@ -383,6 +388,9 @@ export function earlyLandscape(eraId, water = 'working') {
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
           sourceIds: before900.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
+            // Before 900 the drawn islands keep only the ground of the c. 1200 archipelago.
+            : before900.has(eraId) && archipelagoIslands.has(properties.zone)
+            ? [...properties.sourceIds, 'medieval-edges', 'canals1200']
             : rivoalto && properties.zone === 'olivolo'
             ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
@@ -415,14 +423,13 @@ export function earlyLandscape(eraId, water = 'working') {
           ...(sanNicoloShore ? { note: sanNicoloShoreNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
-          ...(before900.has(eraId) && (bathymetryNotes[properties.zone] || archipelagoNotes[properties.zone])
-            ? { note: bathymetryNotes[properties.zone] || archipelagoNotes[properties.zone] } : {}),
-          ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
+          ...(ownNote ? { note: ownNote } : {}),
+          ...(rivoalto540 ? { note: withOwn(rivoalto540Limit) } : northScenario ? { note: withOwn(northScenarioNote) } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
-          ...(lidoTerrainGrades[properties.id] ? { note: {
+          ...(lidoTerrainGrades[properties.id] ? { note: withOwn({
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',
             it: 'Anteprima di ricerca schematica: il limite di fase, la data e la quota esatti restano incerti. La posizione C indica soltanto un orientamento regionale generale; i tracciati delle bocche nominate restano D. Gli scenari idrici descrivono la sensibilità del modello, non date accertate di allagamento o abbandono.',
-          } } : {}),
+          }) } : {}),
         },
       }
     }),

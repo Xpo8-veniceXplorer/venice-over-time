@@ -211,8 +211,6 @@ def edition(era, index, levels):
             geometry = shape(points)
         else:
             geometry = Polygon(spline(points) if smooth and zone not in EXACT_OUTLINES else points)
-            if not geometry.is_valid:
-                geometry = geometry.buffer(0)
         zones.append((zone, en, it, refs, height, geometry))
     if smooth:
         zones = archipelago(zones)
@@ -237,6 +235,9 @@ def edition(era, index, levels):
         if not geometry.is_valid:
             raise ValueError(f"Invalid input polygon for {zone}")
         geometry = set_precision(geometry, PRECISION_BEFORE_900 if smooth else PRECISION).intersection(EXTENT)
+        if smooth:
+            # Snapping can collapse slivers to lines; keep the areas so their outlines reach the noding.
+            geometry = unary_union(list(polygons(geometry)))
         clipped.append((zone, en, it, refs, elevation, geometry))
 
     assigned = partition(era, clipped)

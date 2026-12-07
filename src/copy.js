@@ -102,7 +102,7 @@ export const copy = {
       legendNote: 'Medieval tradition places Venice’s founding on 25 March 421. Martino da Canal’s thirteenth-century account gives the year 421 in its founding passage. Around 1334, Jacopo Dondi tells of Paduans establishing a settlement at Rialto and choosing three consuls. In 1514, Marin Sanudo repeats the tradition that San Giacomo di Rialto was the first church. A published account cites a testament from 1152 that names its parish priest. The scene depicts Altinum, working sites in the northern lagoon and schematic tidal ground around the future Rialto.',
       rivoalto421: {
         area: 'Around the future sites of Rialto, San Marco and Olivolo, the map shows a schematic tidal landscape. The channel routes are illustrative and the shoreline error is unknown. Local dating evidence for the 10 modeled cells is unavailable. The model shows no buildings or settlement structures here.',
-        sensitivity: 'Local model sensitivity in Rivoalto · 3.60 km²',
+        sensitivity: 'Local model sensitivity in Rivoalto · 4.06 km²',
         outlines: 'Under Inspect the reconstruction, dashed outlines mark whole cells whose terrain class changes between the low and high scenarios.',
         water: 'Provisional mean sea level scenarios',
         waterRange: 'Lagoon-wide model sensitivity',
@@ -233,7 +233,7 @@ export const copy = {
       legendNote: 'La tradizione medievale colloca la fondazione di Venezia al 25 marzo 421. Nel passo sulla fondazione della sua cronaca duecentesca, Martino da Canal indica l’anno 421. Intorno al 1334, Jacopo Dondi racconta che alcuni padovani fondarono un insediamento a Rialto e scelsero tre consoli. Nel 1514 Marin Sanudo riprende la tradizione secondo cui San Giacomo di Rialto fu la prima chiesa. Una fonte edita cita un testamento del 1152 che ne menziona il parroco. La scena mostra Altino, i siti di lavoro della laguna settentrionale e una ricostruzione schematica della zona di marea intorno alla futura Rialto.',
       rivoalto421: {
         area: 'Intorno ai futuri siti di Rialto, San Marco e Olivolo, la mappa presenta una ricostruzione schematica del paesaggio di marea. I tracciati dei canali sono indicativi e lo scarto della linea di riva è ignoto. Mancano riscontri locali per datare le 10 aree modellate. In quest’area il modello non rappresenta edifici o strutture insediative.',
-        sensitivity: 'Sensibilità locale del modello a Rivoalto · 3,60 km²',
+        sensitivity: 'Sensibilità locale del modello a Rivoalto · 4,06 km²',
         outlines: 'In «Esamina la ricostruzione» i contorni tratteggiati delimitano per intero le aree in cui la classe del terreno cambia tra lo scenario basso e quello alto.',
         water: 'Scenari provvisori del livello medio del mare',
         waterRange: 'Sensibilità del modello per l’intera laguna',
