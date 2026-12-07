@@ -1,0 +1,656 @@
+[
+  {
+    "id": "city-east-san-giorgio-earlier-complex",
+    "areaEditions": [
+      "san-marco/1500"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The woodcut shows the San Giorgio monastery before Palladio’s works, with steep roofs, a tall pointed bell tower and walled gardens, but foreground buildings obscure its ground edges. The earlier church and monastery remain a documented presence with unresolved footprints.",
+      "it": "La xilografia mostra il monastero di San Giorgio prima dei lavori di Palladio, con tetti ripidi, un alto campanile a punta e giardini cintati, ma gli edifici in primo piano ne nascondono i margini a terra. Chiesa e monastero precedenti restano una presenza documentata con impianti irrisolti."
+    },
+    "settle": {
+      "en": "A dated plan of the complex before the works of the 1560s.",
+      "it": "Una pianta datata del complesso anteriore ai lavori degli anni Sessanta del Cinquecento."
+    },
+    "notes": [
+      "research/notes/districts/san-marco.md",
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-church-dates",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Palladian church’s works, dated 1565–1611, rest on the Palladio Museum and the Dizionario Biografico, which count as one source. Sansovino (1581) supports the works but neither of their bounds.",
+      "it": "I lavori della chiesa palladiana, datati 1565–1611, si basano sul Palladio Museum e sul Dizionario Biografico, che valgono come una sola fonte. Sansovino (1581) conferma i lavori ma nessuno dei due estremi."
+    },
+    "settle": {
+      "en": "A primary record or an independent source for the start and the completion.",
+      "it": "Un documento primario o una fonte indipendente per l’inizio e il completamento."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/districts/san-marco.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-campanile-chronology",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Levi (1890) records that San Giorgio’s earlier pointed tower fell in 1774 and the present one was finished on 24 December 1791, but no source dates the start of the rebuilding or gives the earlier tower’s height or footprint. The exact sequence of construction and removal still needs primary records.",
+      "it": "Levi (1890) riporta che il precedente campanile a punta di San Giorgio crollò nel 1774 e che quello attuale fu finito il 24 dicembre 1791, ma nessuna fonte data l’inizio della ricostruzione né indica altezza e impianto del campanile precedente. La sequenza esatta di costruzione e demolizione richiede ancora documenti di prima mano."
+    },
+    "settle": {
+      "en": "Primary records of the collapse and of the rebuilding works.",
+      "it": "Documenti di prima mano sul crollo e sui lavori di ricostruzione."
+    },
+    "notes": [
+      "research/notes/districts/san-marco.md",
+      "research/notes/city/period-city.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-campanile-height",
+    "areaEditions": [
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "How tall was San Giorgio’s bell tower of 1791 before the twentieth century? The atlas carries back Mazzoleni’s 1970 model to 68.8 m, which does not reconcile with Levi’s 63 m, and Levi notes nineteenth-century alterations without describing them.",
+      "it": "Quanto era alto il campanile di San Giorgio del 1791 prima del Novecento? L’atlante riporta indietro il modello di Mazzoleni del 1970, alto 68,8 m, che non si concilia con i 63 m di Levi, e Levi ricorda modifiche ottocentesche senza descriverle."
+    },
+    "settle": {
+      "en": "A dated measured drawing or photograph of the tower before 1913.",
+      "it": "Un disegno quotato o una fotografia datata del campanile anteriore al 1913."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-harbour-wall",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ughi draws the San Giorgio quay directly on open water, and the 1841 correction sheet is the first source to show a detached curved breakwater. The drawings bracket its first appearance, but the date of the works remains open.",
+      "it": "Ughi disegna la riva di San Giorgio direttamente sull’acqua aperta, e il foglio di rettifica del 1841 è la prima fonte a mostrare una diga curva distaccata. I disegni ne racchiudono la prima comparsa, ma la data dei lavori resta aperta."
+    },
+    "settle": {
+      "en": "A dated works record of the breakwater.",
+      "it": "Un documento datato dei lavori della diga."
+    },
+    "notes": [
+      "research/notes/districts/san-marco.md",
+      "research/notes/districts/ordinary-audit-findings.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-east-recess",
+    "areaEditions": [
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Only the c. 1886 guide draws a rectangular recess in San Giorgio’s east bank, and the 1913 guide appears to omit it. Its construction date and continuity are unresolved.",
+      "it": "Solo la guida del 1886 circa disegna un incavo rettangolare nella riva orientale di San Giorgio, e quella del 1913 sembra ometterlo. Data di costruzione e continuità restano irrisolte."
+    },
+    "settle": {
+      "en": "A dated large-scale plan or photograph of the island’s east bank.",
+      "it": "Una pianta datata a grande scala o una fotografia della riva orientale dell’isola."
+    },
+    "notes": [
+      "research/notes/districts/san-marco.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giorgio-west-breakwater-1913",
+    "areaEditions": [
+      "san-marco/1913"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The San Marco 1913 review records that the alignment of San Giorgio’s western breakwater in 1913 still needs separate evidence.",
+      "it": "La revisione di San Marco del 1913 registra che il tracciato occidentale della diga di San Giorgio nel 1913 richiede ancora riscontri distinti."
+    },
+    "settle": {
+      "en": "A dated survey or photograph that fixes the line of the breakwater in 1913.",
+      "it": "Un rilievo o una fotografia datata che fissi il tracciato della diga nel 1913."
+    },
+    "notes": []
+  },
+  {
+    "id": "city-east-san-giorgio-monastery",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/today"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The San Giorgio church and monastery still need checks: Ughi abstracts the monastery as two hatched squares and gives no usable roof dimensions, the exact alignment of the two courts is open in c. 1863, the c. 1886 and 1913 ranges have not been checked against photographs or cadastral corrections, and the modern wings are not separated.",
+      "it": "Chiesa e monastero di San Giorgio richiedono ancora verifiche: Ughi astrae il monastero in due quadrati tratteggiati e non dà misure utili dei tetti, l’allineamento esatto delle due corti è aperto nel 1863 circa, i corpi del 1886 circa e del 1913 non sono stati confrontati con fotografie o rettifiche catastali, e le ali moderne non sono distinte."
+    },
+    "settle": {
+      "en": "Dated photographs, cadastral corrections and drawings of the church and monastery.",
+      "it": "Fotografie datate, rettifiche catastali e disegni della chiesa e del monastero."
+    },
+    "notes": [
+      "research/notes/districts/san-marco.md"
+    ]
+  },
+  {
+    "id": "city-east-campanile-before-1902",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886"
+    ],
+    "places": [
+      "campanile-di-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The tower that collapsed in 1902 reuses the mesh of its 1912 successor, so its height, reliefs and cap dimensions are unverified, and the 1500 cap profile and belfry details are simplified.",
+      "it": "Il campanile crollato nel 1902 riutilizza il modello del suo successore del 1912, per cui altezza, rilievi e misure del coronamento non sono verificati, e il profilo della copertura del 1500 e i dettagli della cella sono semplificati."
+    },
+    "settle": {
+      "en": "A measured drawing of the tower before its collapse.",
+      "it": "Un disegno quotato del campanile prima del crollo."
+    },
+    "notes": [
+      "research/notes/city/landmark-source-comparisons.md",
+      "research/notes/city/city-landmarks.md"
+    ]
+  },
+  {
+    "id": "city-east-procuratie-nuove",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Two independent accounts date the start of the Procuratie Nuove to 1582–83, but Longhena’s completion around 1660 rests on the encyclopaedia alone. Morolli’s 1994 study of the building has not been found online.",
+      "it": "Due resoconti indipendenti datano l’avvio delle Procuratie Nuove al 1582–83, ma il completamento di Longhena intorno al 1660 si basa solo sull’enciclopedia. Lo studio di Morolli del 1994 sull’edificio non è stato trovato in rete."
+    },
+    "settle": {
+      "en": "Morolli (1994) or another independent source that dates the last bays.",
+      "it": "Morolli (1994) o un’altra fonte indipendente che dati le ultime campate."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-procuratie-vecchie",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Generali independently dates the completion of the rebuilt Procuratie Vecchie to 1538, but the start of works in 1514, after the fire, rests on one source.",
+      "it": "Generali data in modo indipendente al 1538 il completamento delle Procuratie Vecchie ricostruite, ma l’inizio dei lavori nel 1514, dopo l’incendio, si basa su una sola fonte."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the start of works.",
+      "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-zecca",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The rebuilding of the Zecca is dated 1536–1545 from two language editions of one encyclopaedia article, which count as one source, and the sources differ on whether the works began in 1536 or 1537.",
+      "it": "La ricostruzione della Zecca è datata 1536–1545 da due edizioni linguistiche della stessa voce enciclopedica, che valgono come una sola fonte, e le fonti divergono sull’inizio dei lavori nel 1536 o nel 1537."
+    },
+    "settle": {
+      "en": "A primary record or an independent source for both ends of the works.",
+      "it": "Un documento primario o una fonte indipendente per entrambi gli estremi dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-libreria",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "biblioteca-marciana"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Both ends of the Libreria’s construction, 1537 and 1588, rest on the Biblioteca Marciana’s own history. Sansovino (1581) shows the library in use but gives neither year.",
+      "it": "Entrambi gli estremi della costruzione della Libreria, 1537 e 1588, si basano sulla storia scritta dalla stessa Biblioteca Marciana. Sansovino (1581) mostra la biblioteca in uso ma non indica nessuno dei due anni."
+    },
+    "settle": {
+      "en": "A primary record or an independent source for each end of the works.",
+      "it": "Un documento primario o una fonte indipendente per ciascun estremo dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-san-geminiano-demolition",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "San Geminiano’s demolition is dated 1807 from two Wikipedia articles that count as one source; the Correr page gives no date, and Moschini (1815) has the church gone without giving the year.",
+      "it": "La demolizione di San Geminiano è datata 1807 da due voci di Wikipedia che valgono come una sola fonte; la pagina del Correr non dà una data, e Moschini (1815) riporta la chiesa già scomparsa senza indicarne l’anno."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the demolition.",
+      "it": "Un documento primario o una seconda fonte indipendente per la demolizione."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-ala-napoleonica-date",
+    "areaEditions": [
+      "san-marco/1846",
+      "san-marco/c1863"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Correr dates the start of the Ala Napoleonica to 1806–1814 and its completion only to the Austrian period, and its sources are not shown to be independent. The wing’s state in 1846 and c. 1863 is a default that needs checking.",
+      "it": "Il Correr data l’avvio dell’Ala Napoleonica al 1806–1814 e il completamento solo al periodo austriaco, e le sue fonti non risultano indipendenti. Lo stato dell’ala nel 1846 e nel 1863 circa è un valore predefinito da verificare."
+    },
+    "settle": {
+      "en": "A dated record of the wing’s completion.",
+      "it": "Un documento datato del completamento dell’ala."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-ala-napoleonica-1913",
+    "areaEditions": [
+      "san-marco/1913"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Léon’s October 1912 autochrome supports the Piazza front of the Ala Napoleonica and its pale grey colour family, but its stone type, exact shade, heights and arcade depth remain unresolved.",
+      "it": "L’autocromia di Léon dell’ottobre 1912 sostiene il fronte sulla Piazza dell’Ala Napoleonica e la sua gamma di grigi chiari, ma tipo di pietra, tonalità esatta, altezze e profondità del porticato restano irrisolti."
+    },
+    "settle": {
+      "en": "A measured survey or dated close views of the front.",
+      "it": "Un rilievo misurato o vedute ravvicinate datate del fronte."
+    },
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-granai-di-terranova",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "giardini-reali"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The demolition of the Granai di Terranova in 1808 is dated from Conoscere Venezia and Venezia Museo, neither of which cites a source.",
+      "it": "La demolizione dei Granai di Terranova nel 1808 è datata da Conoscere Venezia e da Venezia Museo, che non citano alcuna fonte."
+    },
+    "settle": {
+      "en": "A primary record of the demolition.",
+      "it": "Un documento primario della demolizione."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-giardini-reali",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "giardini-reali"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The laying out of the Giardini Reali in 1815–17 rests on a Generali press kit and Conoscere Venezia, which repeat the same wording about Santi’s work and are not independent.",
+      "it": "La sistemazione dei Giardini Reali nel 1815–17 si basa su una cartella stampa di Generali e su Conoscere Venezia, che ripetono le stesse parole sul lavoro di Santi e non sono indipendenti."
+    },
+    "settle": {
+      "en": "A primary record or an independent source for the works.",
+      "it": "Un documento primario o una fonte indipendente per i lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-clock-tower-wings",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The scene first shows the Clock Tower wings in c. 1729, but no dated source for their construction has been read.",
+      "it": "La scena mostra per la prima volta le ali della Torre dell’Orologio nel 1729 circa, ma non è stata letta alcuna fonte datata sulla loro costruzione."
+    },
+    "settle": {
+      "en": "A dated source for the wings’ construction.",
+      "it": "Una fonte datata sulla costruzione delle ali."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-fenice-early-dates",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "teatro-la-fenice"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The first Fenice of 1790–92 is dated from Wikipedia and from the theatre, which repeats it, and the 1847 account is independent but names neither year. For the rebuilding after the fire of 1836, no source dates the start of works.",
+      "it": "La prima Fenice del 1790–92 è datata da Wikipedia e dal teatro, che la ripete, e il resoconto del 1847 è indipendente ma non indica nessuno dei due anni. Per la ricostruzione dopo l’incendio del 1836, nessuna fonte data l’inizio dei lavori."
+    },
+    "settle": {
+      "en": "Primary records or independent sources for the start of works in 1790 and in 1837.",
+      "it": "Documenti primari o fonti indipendenti per l’inizio dei lavori nel 1790 e nel 1837."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-fenice-1996",
+    "areaEditions": [
+      "san-marco/1997",
+      "san-marco/today"
+    ],
+    "places": [
+      "teatro-la-fenice"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The theatre’s chronology and the Italian Wikipedia share their wording for the fire of January 1996 and the reconstruction to 2004, so both dates count as one source. The 1997 state, a gutted shell, is not in doubt, but a dated press report is needed for a higher grade.",
+      "it": "La cronologia del teatro e la Wikipedia italiana condividono le stesse parole per l’incendio del gennaio 1996 e per la ricostruzione fino al 2004, per cui entrambe le date valgono come una sola fonte. Lo stato del 1997, un involucro svuotato, non è in dubbio, ma per un grado più alto serve un articolo di stampa datato."
+    },
+    "settle": {
+      "en": "A dated press report of the fire and a record of the reconstruction works.",
+      "it": "Un articolo di stampa datato sull’incendio e un documento dei lavori di ricostruzione."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-theatre-halls",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846",
+      "cannaregio/c1729"
+    ],
+    "places": [
+      "teatro-goldoni",
+      "teatro-malibran"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The construction dates of six theatre halls, San Benedetto, Sant’Angelo, San Moisè, San Samuele and San Luca in San Marco and San Giovanni Grisostomo in Cannaregio, rest on the Italian and English encyclopaedia entries, which are not independent. Venezia e le sue lagune (1847) corroborates only some years or brackets.",
+      "it": "Le date di costruzione di sei sale teatrali, San Benedetto, Sant’Angelo, San Moisè, San Samuele e San Luca a San Marco e San Giovanni Grisostomo a Cannaregio, si basano sulle voci enciclopediche italiana e inglese, che non sono indipendenti. Venezia e le sue lagune (1847) conferma solo alcuni anni o intervalli."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for each theatre’s construction.",
+      "it": "Un documento primario o una seconda fonte indipendente per la costruzione di ciascun teatro."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-albergo-luna",
+    "areaEditions": [
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Albergo Luna on the site of the Ascensione has no replacement footprint or date in the event list, so its modern outline is undated.",
+      "it": "L’Albergo Luna sul sito dell’Ascensione non ha un impianto sostitutivo né una data nell’elenco degli eventi, per cui la sua sagoma moderna non è datata."
+    },
+    "settle": {
+      "en": "A dated record of the hotel’s construction and its outline.",
+      "it": "Un documento datato della costruzione dell’albergo e della sua sagoma."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-palazzo-grassi-built",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846"
+    ],
+    "places": [
+      "palazzo-grassi"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The start of Palazzo Grassi in 1748 has two independent sources, but its completion in 1772 rests on one.",
+      "it": "L’avvio di Palazzo Grassi nel 1748 ha due fonti indipendenti, ma il completamento nel 1772 si basa su una sola."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the completion.",
+      "it": "Un documento primario o una seconda fonte indipendente per il completamento."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-grassi-garden",
+    "areaEditions": [
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "places": [
+      "palazzo-grassi"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The source gives no year for laying out the Palazzo Grassi garden under De Sina, and in 1913 the garden’s perimeter, boundary walls, greenhouse and pergola footprints, fountains, canopy and dimensions remain open. The earlier editions keep schematic proxies that need review edition by edition.",
+      "it": "La fonte non indica in quale anno fu sistemato il giardino di Palazzo Grassi sotto i De Sina, e nel 1913 restano aperti perimetro, muri di cinta, impianti di serra e pergolato, fontane, tettoia e dimensioni del giardino. Le edizioni precedenti conservano sostituti schematici che richiedono una verifica edizione per edizione."
+    },
+    "settle": {
+      "en": "A dated plan or dated photographs of the garden.",
+      "it": "Una pianta datata o fotografie datate del giardino."
+    },
+    "notes": [
+      "research/notes/districts/san-marco-1913-grassi-garden.md"
+    ]
+  },
+  {
+    "id": "city-east-teatrino-grassi",
+    "areaEditions": [
+      "san-marco/1997"
+    ],
+    "places": [
+      "palazzo-grassi"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Pinault’s English overview dates the roof over the open-air theatre to the 1970s, while its Italian overview and its Teatrino history give the 1960s, though all three place it before 1997. The 1997 envelope, eaves and roof form are schematic and still need a dated survey.",
+      "it": "La panoramica inglese di Pinault data la copertura del teatro all’aperto agli anni Settanta, mentre quella italiana e la storia del Teatrino indicano gli anni Sessanta, anche se tutte e tre la collocano prima del 1997. Involucro, gronda e forma del tetto nel 1997 sono schematici e richiedono ancora un rilievo datato."
+    },
+    "settle": {
+      "en": "A dated survey or works record of the covered theatre.",
+      "it": "Un rilievo datato o un documento dei lavori del teatro coperto."
+    },
+    "notes": [
+      "research/notes/districts/san-marco-1913-grassi-garden.md"
+    ]
+  },
+  {
+    "id": "city-east-teatro-verde",
+    "areaEditions": [
+      "san-marco/1913",
+      "san-marco/1997"
+    ],
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Art Bonus and the architecture census independently date the inauguration of the Teatro Verde to 11 July 1954, but its start of works in September 1952 rests on the census alone.",
+      "it": "Art Bonus e il censimento delle architetture datano in modo indipendente l’inaugurazione del Teatro Verde all’11 luglio 1954, ma l’inizio dei lavori nel settembre 1952 si basa solo sul censimento."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the date.",
+      "it": "Un documento primario o una seconda fonte indipendente per la data."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-fondaco-tedeschi-1500",
+    "areaEditions": [
+      "san-marco/1500",
+      "san-marco/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1500 Fondaco dei Tedeschi is an inferred low mass, because the outline, height and roof of the depot that burned in 1505 are uncertain. The rebuilt Fondaco has no dated event, because no dated source for its construction has been read.",
+      "it": "Il Fondaco dei Tedeschi del 1500 è un volume basso dedotto, perché sagoma, altezza e copertura del deposito bruciato nel 1505 sono incerte. Il Fondaco ricostruito non ha un evento datato, perché non è stata letta alcuna fonte datata sulla sua costruzione."
+    },
+    "settle": {
+      "en": "A dated depiction or plan of the depot before 1505, and a dated source for the rebuilding.",
+      "it": "Una raffigurazione o una pianta datata del deposito anteriore al 1505, e una fonte datata sulla ricostruzione."
+    },
+    "notes": [
+      "research/notes/city/city-landmarks.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-fondaco-tedeschi-court",
+    "areaEditions": [
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The historical editions keep the Fondaco dei Tedeschi’s court open as an assumption, because the date of its first glass cover is uncertain; the 1997 view shows the court covered.",
+      "it": "Le edizioni storiche mantengono aperto per ipotesi il cortile del Fondaco dei Tedeschi, perché la data della prima copertura in vetro è incerta; la veduta del 1997 mostra il cortile coperto."
+    },
+    "settle": {
+      "en": "A dated record or photograph of the first glass cover.",
+      "it": "Un documento o una fotografia datata della prima copertura in vetro."
+    },
+    "notes": [
+      "research/notes/city/city-landmarks.md"
+    ]
+  }
+]

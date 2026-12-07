@@ -1,0 +1,882 @@
+[
+  {
+    "path": "research/data/period-city/1997-aerial-checks.json",
+    "title": {
+      "en": "1997 aerial checks",
+      "it": "Verifiche aeree per il 1997"
+    },
+    "summary": {
+      "en": "56 buildings checked against the national orthophotos flown in 1996, in seven close views, one per city area. Each records the building, the CTRN record compared, the view and a bilingual result note: 39 are consistent with the imagery and 17 inconclusive.",
+      "it": "56 edifici verificati sulle ortofoto nazionali riprese nel 1996, in sette viste ravvicinate, una per area della città. Per ognuno sono indicati l’edificio, il record CTRN confrontato, la vista e una nota bilingue sull’esito: 39 risultano coerenti con le immagini e 17 non sono risolutivi."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/bake-overrides.json",
+    "title": {
+      "en": "City bake overrides",
+      "it": "Eccezioni dell’elaborazione della città"
+    },
+    "summary": {
+      "en": "The decisions the city bake applies on top of its citywide rules, written by the geography script: walls with bespoke façades, held walls, stock kept or omitted in 1997 and Today, parcels removed or adjusted, storey-rule exceptions, small structures left out and counts of block walls. It holds identifiers and reasons, not geometry.",
+      "it": "Le decisioni che l’elaborazione della città applica oltre alle regole generali, scritte dallo script di geografia: muri con facciate specifiche, muri sospesi, edificato mantenuto od omesso nel 1997 e oggi, mappali rimossi o corretti, eccezioni alla regola dei piani, piccole strutture escluse e conteggi dei muri d’isolato. Contiene identificativi e motivazioni, non geometrie."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/bell-towers.json",
+    "title": {
+      "en": "Citywide bell-tower rule",
+      "it": "Regola generale per i campanili"
+    },
+    "summary": {
+      "en": "The rule the bake applies to every bell tower from 1500 to 1913, and to standing towers that 1997 and Today did not draw: a standing tower takes its own CTRN eaves, or OpenStreetMap where CTRN has none, and is carried back only with evidence that it persisted. It lists eight towers that are parcels of their own in the 1808 register, with heights from Levi (1890), and 38 tower outlines by name.",
+      "it": "La regola che l’elaborazione applica a ogni campanile dal 1500 al 1913, e ai campanili esistenti che il 1997 e oggi non disegnavano: un campanile ancora in piedi prende la propria gronda CTRN, o quella di OpenStreetMap se manca la CTRN, ed è riportato indietro solo se la sua continuità è documentata. Elenca otto campanili che nel catasto del 1808 sono mappali a sé, con le altezze di Levi (1890), e 38 sagome di campanili per nome."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "san-pietro-di-castello",
+      "basilica-dei-frari",
+      "madonna-dell-orto",
+      "san-giorgio-maggiore",
+      "san-francesco-della-vigna"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-1500.geojson.gz",
+    "title": {
+      "en": "1500 block groups and roof units",
+      "it": "Gruppi d’isolato e unità di copertura del 1500"
+    },
+    "summary": {
+      "en": "The ordinary city for 1500: 17,084 features, 1,233 block groups and 15,851 roof units, carried back from the 1808 register and pinned OpenStreetMap ways, with the dated changes applied and outlines registered on de’ Barbari’s woodcut. Each has a height, roof, storeys, the events it depends on, per-attribute grades and sources. The bake and the medieval block builder read it.",
+      "it": "La città ordinaria del 1500: 17.084 elementi, di cui 1.233 gruppi d’isolato e 15.851 unità di copertura, riportati indietro dal catasto del 1808 e da tracciati fissati di OpenStreetMap, con i cambiamenti datati applicati e sagome registrate sulla xilografia di de’ Barbari. Ognuno ha altezza, copertura, piani, eventi da cui dipende, gradi per attributo e fonti. Lo leggono l’elaborazione e il generatore degli isolati medievali."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-c1200.geojson.gz",
+    "title": {
+      "en": "c. 1200 block groups",
+      "it": "Gruppi d’isolato del 1200 circa"
+    },
+    "summary": {
+      "en": "The ordinary city for c. 1200: 12,073 features, among them 960 block groups with their lots, open plots and roof units, built back from the 1500 blocks with the medieval edges, settings and landmarks. Each lot has a wall and roof material and storey count from its setting’s profile; documented open ground and parish churches are recorded with their reasoning.",
+      "it": "La città ordinaria del 1200 circa: 12.073 elementi, fra cui 960 gruppi d’isolato con lotti, spazi aperti e unità di copertura, ricostruiti a partire dagli isolati del 1500 con i margini, i contesti e i punti di riferimento medievali. Ogni lotto ha materiale di muro e copertura e numero di piani secondo il profilo del suo contesto; gli spazi aperti documentati e le chiese parrocchiali sono registrati con le relative motivazioni."
+    },
+    "editions": [
+      "c1200"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-c1346.geojson.gz",
+    "title": {
+      "en": "c. 1346 block groups",
+      "it": "Gruppi d’isolato del 1346 circa"
+    },
+    "summary": {
+      "en": "The ordinary city for c. 1346: 14,348 features, among them 1,116 block groups with their lots, open plots and roof units, built back from the 1500 blocks with the medieval edges, settings and landmarks. Materials, storeys and open ground follow each setting’s profile and the documented records, with grades and reasoning on every feature.",
+      "it": "La città ordinaria del 1346 circa: 14.348 elementi, fra cui 1.116 gruppi d’isolato con lotti, spazi aperti e unità di copertura, ricostruiti a partire dagli isolati del 1500 con i margini, i contesti e i punti di riferimento medievali. Materiali, piani e spazi aperti seguono il profilo di ciascun contesto e le fonti documentate, con gradi e motivazioni per ogni elemento."
+    },
+    "editions": [
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-c1729.geojson.gz",
+    "title": {
+      "en": "c. 1729 block groups and roof units",
+      "it": "Gruppi d’isolato e unità di copertura del 1729 circa"
+    },
+    "summary": {
+      "en": "The ordinary city for c. 1729: 17,144 features, 1,217 block groups and 15,927 roof units, carried back from the 1808 register and pinned OpenStreetMap ways, checked against Ughi’s plan and linked to entries of the 1740 Catastici where they fall. Each has a height, roof, storeys, events, per-attribute grades and sources.",
+      "it": "La città ordinaria del 1729 circa: 17.144 elementi, di cui 1.217 gruppi d’isolato e 15.927 unità di copertura, riportati indietro dal catasto del 1808 e da tracciati fissati di OpenStreetMap, confrontati con la pianta di Ughi e collegati alle voci dei Catastici del 1740 dove ricadono. Ognuno ha altezza, copertura, piani, eventi, gradi per attributo e fonti."
+    },
+    "editions": [
+      "c1729"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-osm-references.geojson",
+    "title": {
+      "en": "Pinned OpenStreetMap references for the blocks",
+      "it": "Riferimenti OpenStreetMap fissati per gli isolati"
+    },
+    "summary": {
+      "en": "32 OpenStreetMap ways and relations, each with its version and geometry, that the block and canal builders use as fixed references where the 1808 register gives no line. Pinning the versions keeps the bake reproducible when OpenStreetMap changes.",
+      "it": "32 tracciati e relazioni di OpenStreetMap, ciascuno con versione e geometria, che i generatori di isolati e canali usano come riferimenti fissi dove il catasto del 1808 non fornisce una linea. Fissare le versioni rende l’elaborazione riproducibile anche quando OpenStreetMap cambia."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/blocks-summary.json",
+    "title": {
+      "en": "1500 and c. 1729 block bake summary",
+      "it": "Riepilogo dell’elaborazione degli isolati, 1500 e 1729 circa"
+    },
+    "summary": {
+      "en": "Counts from the 1500 and c. 1729 block bakes: block groups and roof units by area, the dated masks applied, events used and left unresolved, overlap with registered tracings and output size. Tests compare a fresh bake against it.",
+      "it": "I conteggi delle elaborazioni degli isolati del 1500 e del 1729 circa: gruppi d’isolato e unità di copertura per area, maschere datate applicate, eventi usati e rimasti irrisolti, sovrapposizione con i tracciati registrati e dimensione dei file. I test vi confrontano ogni nuova elaborazione."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/canals-c1200.geojson.gz",
+    "title": {
+      "en": "c. 1200 canals",
+      "it": "Canali del 1200 circa"
+    },
+    "summary": {
+      "en": "239 canal reaches open in c. 1200, about 216,000 m², taken from the 1808 water, pinned OpenStreetMap ways and the registered tracings named by dated events, 32 of them reaches filled later. It lists the events it applied, the canals excluded with reasons, such as the Rio Batario filled in 1172–1178, and the events still unresolved.",
+      "it": "239 tratti di canale aperti nel 1200 circa, circa 216.000 m², tratti dalle acque del 1808, da tracciati fissati di OpenStreetMap e dai tracciati registrati citati negli eventi datati; 32 sono tratti interrati in seguito. Elenca gli eventi applicati, i canali esclusi con le ragioni, come il rio Batario interrato nel 1172–1178, e gli eventi ancora irrisolti."
+    },
+    "editions": [
+      "c1200"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/canals-c1346.geojson.gz",
+    "title": {
+      "en": "c. 1346 canals",
+      "it": "Canali del 1346 circa"
+    },
+    "summary": {
+      "en": "271 canal reaches open in c. 1346, about 274,000 m², taken from the 1808 water, pinned OpenStreetMap ways and the registered tracings named by dated events, 36 of them reaches filled later. As for c. 1200, it records the events applied, the canals excluded and the events still unresolved.",
+      "it": "271 tratti di canale aperti nel 1346 circa, circa 274.000 m², tratti dalle acque del 1808, da tracciati fissati di OpenStreetMap e dai tracciati registrati citati negli eventi datati; 36 sono tratti interrati in seguito. Come per il 1200 circa, registra gli eventi applicati, i canali esclusi e gli eventi ancora irrisolti."
+    },
+    "editions": [
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/church-rebuilds.json",
+    "title": {
+      "en": "Church and bell-tower rebuilds",
+      "it": "Ricostruzioni di chiese e campanili"
+    },
+    "summary": {
+      "en": "60 churches and bell towers whose present outlines the bake would otherwise draw before they were built or rebuilt. Each names its dated event and, edition by edition, whether the bake draws the earlier building, a stand-in or nothing, with a bilingual note and sources such as Dorigo, Levi and Corner.",
+      "it": "60 chiese e campanili che l’elaborazione disegnerebbe altrimenti con la sagoma attuale prima della loro costruzione o ricostruzione. Ognuno indica l’evento datato e, edizione per edizione, se l’elaborazione disegna l’edificio precedente, un sostituto o nulla, con una nota bilingue e fonti come Dorigo, Levi e Corner."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo"
+    ],
+    "places": [
+      "santi-apostoli",
+      "san-francesco-della-vigna",
+      "san-sebastiano",
+      "san-rocco",
+      "san-pietro-di-castello",
+      "gli-scalzi",
+      "santa-maria-dei-carmini"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/city-1997.geojson.gz",
+    "title": {
+      "en": "1997 city buildings",
+      "it": "Edifici della città nel 1997"
+    },
+    "summary": {
+      "en": "6,201 modern building outlines from OpenStreetMap carried back to 17 September 1997 as approximate envelopes, each with a height and its source, mostly CTRN eaves or a CTRN median, otherwise OpenStreetMap height or level tags, with grades and the survey records used. The bake draws the 1997 edition’s ordinary stock from it.",
+      "it": "6.201 sagome di edifici moderni da OpenStreetMap riportate al 17 settembre 1997 come ingombri indicativi, ciascuna con un’altezza e la sua fonte, per lo più la gronda CTRN o una mediana CTRN, altrimenti i tag di altezza o di piani di OpenStreetMap, con gradi e record di rilievo usati. L’elaborazione ne ricava l’edificato ordinario dell’edizione del 1997."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/doges-palace.json",
+    "title": {
+      "en": "Doge’s Palace in the city editions",
+      "it": "Palazzo Ducale nelle edizioni della città"
+    },
+    "summary": {
+      "en": "How the Doge’s Palace is drawn from 1500 to Today: nine pieces of its OpenStreetMap outline, each with its wing, CTRN eaves, roof form and material, and the dates MUVE gives for the basin, Piazzetta and canal wings. In 1500 the canal wing, then being rebuilt, is shown finished as a stand-in.",
+      "it": "Come Palazzo Ducale è disegnato dal 1500 a oggi: nove parti della sua sagoma OpenStreetMap, ciascuna con ala, gronda CTRN, forma e materiale della copertura, e le date che il MUVE dà per le ali verso il bacino, la Piazzetta e il rio. Nel 1500 l’ala sul rio, allora in ricostruzione, è mostrata finita come sostituto."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [
+      "palazzo-ducale"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/event-surfaces.json",
+    "title": {
+      "en": "Dated surfaces of the city bake",
+      "it": "Superfici datate dell’elaborazione della città"
+    },
+    "summary": {
+      "en": "35 surfaces drawn by dated events: canal reaches kept open before their recorded fill, such as the Rio Barba Frutariol before 1808–1818, and eight site markers for city theatres. Each has the editions it shows in, an earliest and latest date with a date grade, its source and a bilingual note.",
+      "it": "35 superfici disegnate da eventi datati: tratti di canale mantenuti aperti prima dell’interramento documentato, come il rio Barba Frutariol prima del 1808–1818, e otto indicatori dei siti di teatri cittadini. Ognuna ha le edizioni in cui compare, una data minima e massima con grado di datazione, la fonte e una nota bilingue."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/event-ways.json",
+    "title": {
+      "en": "OpenStreetMap ways for dated events",
+      "it": "Tracciati OpenStreetMap per gli eventi datati"
+    },
+    "summary": {
+      "en": "102 OpenStreetMap ways named by the register of dated changes, each with its version, timestamp, tags and geometry as fetched from the OpenStreetMap API in late November 2026. The bake and the medieval canal builder read the event geometry from here rather than from a live service.",
+      "it": "102 tracciati di OpenStreetMap citati dal registro dei cambiamenti datati, ciascuno con versione, data, tag e geometria come scaricati dall’API di OpenStreetMap a fine novembre 2026. L’elaborazione e il generatore dei canali medievali leggono da qui le geometrie degli eventi, non da un servizio in linea."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/events.json",
+    "title": {
+      "en": "Register of dated changes",
+      "it": "Registro dei cambiamenti datati"
+    },
+    "summary": {
+      "en": "The atlas’s register of 230 dated changes to the city from 1500 to Today: constructions, canal fills and cuts, demolitions, reclamations, bridges, quays and street cuts. Each gives an earliest and latest date with a grade, the primary record and secondary sources, and a geometry reference to OpenStreetMap ways, 1808 register features, registered tracings or inline polygons derived from them. The bake applies these changes edition by edition.",
+      "it": "Il registro dell’atlante con 230 cambiamenti datati della città dal 1500 a oggi: costruzioni, interramenti e scavi di canali, demolizioni, bonifiche, ponti, rive e nuove strade. Ognuno indica una data minima e massima con il grado, la fonte primaria e quelle secondarie, e un riferimento geometrico a tracciati di OpenStreetMap, elementi del catasto del 1808, tracciati registrati o poligoni derivati da questi. L’elaborazione applica i cambiamenti edizione per edizione."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/giudecca-period-mask.json",
+    "title": {
+      "en": "Giudecca period mask",
+      "it": "Maschera d’epoca della Giudecca"
+    },
+    "summary": {
+      "en": "Giudecca lies outside the 1808 register, so the bake carries modern outlines back. This record traces each edition’s built ground on its registered plan, from Ughi to Baedeker, and lists the outlines that stand on gardens, courts, shore or water there for retirement. It also holds the plan registrations and their residuals, grade records and the outlines the 1911 Tardivo photoplan keeps in 1913.",
+      "it": "La Giudecca è fuori dal catasto del 1808, quindi l’elaborazione vi riporta indietro le sagome moderne. Questa scheda traccia l’edificato di ogni edizione sulla pianta registrata, da Ughi a Baedeker, ed elenca da ritirare le sagome che cadono su orti, corti, rive o acqua. Contiene anche le registrazioni delle piante con i loro scarti, le schede dei gradi e le sagome che il fotopiano Tardivo del 1911 conserva nel 1913."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [
+      "le-zitelle"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/giudecca-plan-retirements.json",
+    "title": {
+      "en": "Giudecca outlines retired by plan",
+      "it": "Sagome della Giudecca ritirate in base alle piante"
+    },
+    "summary": {
+      "en": "11 rows of Giudecca stock outlines that the final reviews found on open ground in an edition’s registered plan, each with the edition, the outline ids, the review record and the reason. The bake retires them in the edition named.",
+      "it": "11 righe di sagome dell’edificato della Giudecca che le revisioni finali hanno trovato su terreno libero nella pianta registrata di un’edizione, ciascuna con edizione, identificativi delle sagome, scheda di revisione e motivazione. L’elaborazione le ritira nell’edizione indicata."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/giudecca-ughi-east-registration.json",
+    "title": {
+      "en": "Ughi east Giudecca registration check",
+      "it": "Verifica della registrazione di Ughi per la Giudecca orientale"
+    },
+    "summary": {
+      "en": "A check of how well Ughi’s c. 1729 plan, as the atlas places it with the documented Giudecca shift, fits the east of the Giudecca: four check points with their plan pixels and ground positions. The 90th-percentile error is 153 m, outside the target.",
+      "it": "Una verifica di quanto la pianta di Ughi del 1729 circa, collocata dall’atlante con lo spostamento documentato della Giudecca, corrisponda alla parte orientale dell’isola: quattro punti di controllo con pixel sulla pianta e posizioni a terra. L’errore al 90° percentile è di 153 m, oltre l’obiettivo."
+    },
+    "editions": [
+      "c1729"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/medieval-blocks-summary.json",
+    "title": {
+      "en": "Medieval block bake summary",
+      "it": "Riepilogo dell’elaborazione degli isolati medievali"
+    },
+    "summary": {
+      "en": "Counts from the c. 1200 and c. 1346 block bakes: block groups, open plots and roof units by area and setting, the share of each detailed site absorbed, church sites, landmarks and palaces drawn, and the checksums of every input. Tests compare a fresh bake against it.",
+      "it": "I conteggi delle elaborazioni degli isolati del 1200 circa e del 1346 circa: gruppi d’isolato, spazi aperti e unità di copertura per area e contesto, la quota assorbita di ciascun sito di dettaglio, siti di chiese, punti di riferimento e palazzi disegnati, e le impronte di ogni file d’ingresso. I test vi confrontano ogni nuova elaborazione."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/medieval-edges.json",
+    "title": {
+      "en": "Edges of built ground, c. 1200 and c. 1346",
+      "it": "Margini dell’area edificata, 1200 circa e 1346 circa"
+    },
+    "summary": {
+      "en": "The research layer that bounds built ground in each area at c. 1200 and c. 1346. It starts from each area’s OpenStreetMap boundary less modern water, then sets reclamation fronts, parish cores, material mixes, later land and palaces from dated records located by parish, with A–D grades and 37 cited sources. The medieval blocks, canals and lagoon terrain are built inside these edges.",
+      "it": "Lo strato di ricerca che delimita l’area edificata di ciascuna zona nel 1200 circa e nel 1346 circa. Parte dal confine OpenStreetMap di ogni area meno le acque moderne, poi fissa fronti di bonifica, nuclei parrocchiali, composizione dei materiali, terre successive e palazzi in base a fonti datate localizzate per parrocchia, con gradi da A a D e 37 fonti citate. Isolati, canali e terreno lagunare medievali sono costruiti entro questi margini."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/medieval-landmarks.json",
+    "title": {
+      "en": "Medieval parish churches, campanili and palaces",
+      "it": "Chiese parrocchiali, campanili e palazzi medievali"
+    },
+    "summary": {
+      "en": "The rule and records for landmarks in c. 1200 and c. 1346: a church type after Dorigo, 32 parish churches with the record that first dates each, seven located palaces and a house type, with frontage, depth and height, and the cores left to detailed sites. A church is drawn only if it is dated by the edition and its parish point lies on an 1808 parcel.",
+      "it": "La regola e le schede dei punti di riferimento nel 1200 circa e nel 1346 circa: un tipo di chiesa secondo Dorigo, 32 chiese parrocchiali con la fonte che ne dà la prima data, sette palazzi localizzati e un tipo di casa, con fronte, profondità e altezza, e i nuclei lasciati ai siti di dettaglio. Una chiesa è disegnata solo se è datata entro l’edizione e il suo punto parrocchiale cade su un mappale del 1808."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [
+      "santi-apostoli",
+      "san-pietro-di-castello"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/modern-summary.json",
+    "title": {
+      "en": "1997 and Today height summary",
+      "it": "Riepilogo delle altezze per il 1997 e oggi"
+    },
+    "summary": {
+      "en": "Counts from the modern height pipeline: how the CTRN records attach to the stock outlines, the share of outlines with a surveyed height (about 73% in both editions), counts by area, grade and height source, the storey-height calibration with its held-out error, and the 1997 aerial checks, post-1997 omissions and Giudecca clipping.",
+      "it": "I conteggi della procedura delle altezze moderne: come i record CTRN si collegano alle sagome dell’edificato, la quota di sagome con altezza rilevata (circa il 73% in entrambe le edizioni), i conteggi per area, grado e fonte dell’altezza, la taratura dell’altezza di piano con il suo errore di controllo, e le verifiche aeree del 1997, le omissioni successive al 1997 e i ritagli della Giudecca."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/osm-tags.json.gz",
+    "title": {
+      "en": "OpenStreetMap building tags by wall",
+      "it": "Tag degli edifici OpenStreetMap per muro"
+    },
+    "summary": {
+      "en": "For 3,867 walls of the city model, the OpenStreetMap way matched to each, with its overlap and building tags such as levels, height, use and roof, and the containing way where there is one. The modern pipeline reads heights and types from these tags where no survey record applies.",
+      "it": "Per 3.867 muri del modello della città, il tracciato di OpenStreetMap collegato a ciascuno, con la sovrapposizione e i tag dell’edificio come piani, altezza, uso e copertura, e il tracciato che lo contiene quando esiste. La procedura moderna ricava da questi tag altezze e tipi dove non c’è un record di rilievo."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/parcels-1846-summary.json",
+    "title": {
+      "en": "1846–1913 parcel bake summary",
+      "it": "Riepilogo dell’elaborazione dei mappali 1846–1913"
+    },
+    "summary": {
+      "en": "Counts for the 15,950 parcel buildings of 1846 to 1913: by area, grade, height source and persistence, the spread of heights, and how the 1808 outlines compare with CTRN and OpenStreetMap footprints today. Tests compare a fresh bake against it.",
+      "it": "I conteggi dei 15.950 edifici particellari dal 1846 al 1913: per area, grado, fonte dell’altezza e continuità, la distribuzione delle altezze e il confronto fra le sagome del 1808 e quelle attuali della CTRN e di OpenStreetMap. I test vi confrontano ogni nuova elaborazione."
+    },
+    "editions": [
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/parcels-1846.geojson.gz",
+    "title": {
+      "en": "1846–1913 parcel buildings",
+      "it": "Edifici particellari 1846–1913"
+    },
+    "summary": {
+      "en": "15,950 building outlines from the EPFL edition of the 1808 register carried into 1846 to 1913, each with a height, storeys, roof and ridge, façade type, persistence to today, per-attribute grades and sources. Heights come mostly from typology and neighbouring surveyed buildings; three outlines were compared with Austrian cadastre sheets by eye.",
+      "it": "15.950 sagome di edifici dall’edizione EPFL del catasto del 1808 riportate al periodo 1846–1913, ciascuna con altezza, piani, copertura e colmo, tipo di facciata, continuità fino a oggi, gradi per attributo e fonti. Le altezze derivano per lo più dalla tipologia e dagli edifici vicini rilevati; tre sagome sono state confrontate a vista con i fogli del catasto austriaco."
+    },
+    "editions": [
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/post-1997.json",
+    "title": {
+      "en": "Buildings after 17 September 1997",
+      "it": "Edifici successivi al 17 settembre 1997"
+    },
+    "summary": {
+      "en": "20 buildings and structures completed or changed after 17 September 1997, such as the Ponte della Costituzione, the People Mover and the rebuilt Fenice, each with its date, source and whether the 1997 bake omits it or handles it otherwise. It adds 12 landmark masks that keep the 1997 stock clear of landmark models.",
+      "it": "20 edifici e strutture completati o modificati dopo il 17 settembre 1997, come il Ponte della Costituzione, il People Mover e la Fenice ricostruita, ciascuno con data, fonte e indicazione se l’elaborazione del 1997 lo omette o lo tratta diversamente. Aggiunge 12 maschere che tengono l’edificato del 1997 separato dai modelli dei monumenti."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "santa-croce"
+    ],
+    "places": [
+      "ponte-della-costituzione",
+      "teatro-la-fenice"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/rialto-cutout.json",
+    "title": {
+      "en": "Rialto bridge cutout",
+      "it": "Ritaglio del ponte di Rialto"
+    },
+    "summary": {
+      "en": "The footprint of the stone Rialto bridge that the city bake keeps clear of ordinary walls and roofs, after the ramp, landing and axis corrections of the bridge model. It records the anchor, bearing, local frame, extent and the measured clearance to the nearest baked walls.",
+      "it": "La sagoma del ponte di Rialto in pietra che l’elaborazione della città mantiene libera da muri e coperture ordinari, dopo le correzioni di rampe, approdi e asse del modello del ponte. Registra il punto di ancoraggio, l’orientamento, il sistema locale, l’estensione e la distanza misurata dai muri più vicini."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "san-polo",
+      "san-marco"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/san-marco-lost-buildings.json",
+    "title": {
+      "en": "Lost buildings of Piazza San Marco",
+      "it": "Edifici scomparsi di piazza San Marco"
+    },
+    "summary": {
+      "en": "17 lost buildings of the Piazza, the Piazzetta and Terranova for 1500 and c. 1729, among them the procurators’ houses, the Ospizio Orseolo, San Geminiano, the old Zecca and the Terranova granaries. Each has a footprint traced from di Lenardo et al. (2025) and other sources, height, roof form, per-attribute grades with reasons, and the events that date it.",
+      "it": "17 edifici scomparsi della Piazza, della Piazzetta e di Terranova per il 1500 e il 1729 circa, fra cui le case dei procuratori, l’Ospizio Orseolo, San Geminiano, la vecchia Zecca e i granai di Terranova. Ognuno ha una sagoma ricalcata da di Lenardo e altri (2025) e da altre fonti, altezza, forma della copertura, gradi per attributo con motivazioni e gli eventi che lo datano."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [
+      "piazza-san-marco",
+      "giardini-reali"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/tagged-roofs.json",
+    "title": {
+      "en": "OpenStreetMap roof tags for tall parts",
+      "it": "Tag di copertura OpenStreetMap per le parti alte"
+    },
+    "summary": {
+      "en": "24 church, tower and pavilion parts whose OpenStreetMap height includes a tagged roof, each with its way, version, timestamp and tags, so the bake can draw eaves below the roof in each edition that shows them. Four San Marco parts, such as San Moisè’s nave and La Fenice’s stage range, carry notes on whether their present eaves can be carried back.",
+      "it": "24 parti di chiese, torri e padiglioni la cui altezza in OpenStreetMap comprende una copertura indicata nei tag, ciascuna con tracciato, versione, data e tag, così che l’elaborazione possa disegnare la gronda sotto la copertura in ogni edizione che le mostra. Quattro parti di San Marco, come la navata di San Moisè e il corpo scenico della Fenice, hanno note sulla possibilità di riportare indietro la gronda attuale."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [
+      "teatro-la-fenice"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/tile-evidence.json",
+    "title": {
+      "en": "Evidence records for the city tiles",
+      "it": "Schede di riscontro delle tessere della città"
+    },
+    "summary": {
+      "en": "The bilingual reasoning the reader shows for baked features: 819 record texts keyed by short ids, covering parcels, events, 1997 and Today stock, towers and blocks; 123 dated events with their grades and sources; and 92 references. The tiles carry only the short ids.",
+      "it": "Le motivazioni bilingui che il visualizzatore mostra per gli elementi elaborati: 819 testi indicizzati da brevi identificativi, relativi a mappali, eventi, edificato del 1997 e di oggi, campanili e isolati; 123 eventi datati con gradi e fonti; e 92 riferimenti. Le tessere contengono solo gli identificativi."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/today-heights.json.gz",
+    "title": {
+      "en": "Today building heights",
+      "it": "Altezze attuali degli edifici"
+    },
+    "summary": {
+      "en": "Heights for 6,351 walls of the city model today, each with its area, type, grade and source: 4,668 from their own CTRN eaves, 953 from CTRN block or type medians and 730 from OpenStreetMap height, level or roof tags. The bake uses them for Today and for heights carried back to earlier editions.",
+      "it": "Altezze di 6.351 muri del modello della città oggi, ciascuno con area, tipo, grado e fonte: 4.668 dalla propria gronda CTRN, 953 da mediane CTRN per isolato o per tipo e 730 dai tag OpenStreetMap di altezza, piani o copertura. L’elaborazione le usa per l’edizione di oggi e per le altezze riportate alle edizioni precedenti."
+    },
+    "editions": [
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/period-city/zitelle-ctrn.json",
+    "title": {
+      "en": "Zitelle CTRN volumes",
+      "it": "Volumi CTRN delle Zitelle"
+    },
+    "summary": {
+      "en": "The two CTRN Edifici records for the Zitelle church body and the drum of its dome, as ARPAV’s service returned them on 30 November 2026, with eaves and survey values. The bake draws both from c. 1729 to Today with a flat cap; the dome and lantern are not drawn.",
+      "it": "I due record CTRN Edifici del corpo della chiesa delle Zitelle e del tamburo della cupola, come restituiti dal servizio di ARPAV il 30 novembre 2026, con gronda e valori di rilievo. L’elaborazione li disegna dal 1729 circa a oggi con copertura piana; cupola e lanterna non sono disegnate."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [
+      "le-zitelle"
+    ],
+    "licence": "CC-BY-3.0"
+  }
+]

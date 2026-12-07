@@ -1,0 +1,565 @@
+[
+  {
+    "id": "city-east-cannaregio-western-registration",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "places": [
+      "santa-lucia",
+      "rio-tera-san-leonardo"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The western Cannaregio traces use the atlas-wide registration of each plan, with no local fit. Local stable ground points and held-out errors are still needed to reconcile the 1846 church–peninsula seam at Santa Lucia, check the two c. 1729 San Leonardo bank widths and retrace the railway shorelines before they serve as land–water masks.",
+      "it": "I tracciati della Cannaregio occidentale usano la registrazione generale di ciascuna pianta, senza un adattamento locale. Servono ancora punti stabili a terra ed errori indipendenti locali per conciliare la giunzione del 1846 tra chiesa e penisola a Santa Lucia, verificare le larghezze delle due rive di San Leonardo nel 1729 circa e ritracciare le rive ferroviarie prima di usarle come maschere di terra e acqua."
+    },
+    "settle": {
+      "en": "A local fit with held-out errors at the two sites and a second tracing pass of the railway shorelines.",
+      "it": "Un adattamento locale con errori indipendenti nei due siti e un secondo tracciamento delle rive ferroviarie."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-lucia-church-1846",
+    "areaEditions": [
+      "cannaregio/1846"
+    ],
+    "places": [
+      "santa-lucia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No complete, independently dated footprint or measured elevation of the Santa Lucia church is known, and the inland extent of the 1808 parcel used for 1846 is unverified. Which railway facilities stood beside the church when the lagoon crossing opened in 1846 is also unresolved.",
+      "it": "Non si conosce un impianto completo e datato in modo indipendente né un prospetto misurato della chiesa di Santa Lucia, e l’estensione verso l’interno della particella del 1808 usata per il 1846 non è verificata. Resta irrisolto anche quali impianti ferroviari stessero accanto alla chiesa all’apertura del ponte sulla laguna nel 1846."
+    },
+    "settle": {
+      "en": "A dated plan or measured drawing of the church, and a dated plan of the terminal at its opening.",
+      "it": "Una pianta datata o un rilievo misurato della chiesa, e una pianta datata del terminale alla sua apertura."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md",
+      "research/notes/city/city-sources.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-lucia-station-plans",
+    "areaEditions": [
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "places": [
+      "santa-lucia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The first Santa Lucia station of 1861 has no defensible building footprint, because the guidebook plans merge the passenger building with the train shed, and only the yard extent is traced. Dimensioned plans of the station, its platform roofs, spur and small pier are still needed, and the c. 1886 passenger frontage’s materials, colours, side walls, rear plan and roof remain open.",
+      "it": "La prima stazione di Santa Lucia del 1861 non ha un impianto difendibile, perché le piante delle guide fondono il fabbricato viaggiatori con la tettoia dei binari, e solo l’estensione dello scalo è tracciata. Servono ancora piante quotate della stazione, delle pensiline, del raccordo e del piccolo molo, e per il fronte viaggiatori del 1886 circa restano aperti materiali, colori, pareti laterali, pianta posteriore e copertura."
+    },
+    "settle": {
+      "en": "Dimensioned plans and dated elevations of the station and its later reworks.",
+      "it": "Piante quotate e prospetti datati della stazione e dei suoi rifacimenti successivi."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md",
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-lucia-new-station",
+    "areaEditions": [
+      "cannaregio/1913",
+      "cannaregio/1997"
+    ],
+    "places": [
+      "santa-lucia"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The start of the present station’s construction in 1936 has independent sources, but its completion in 1952 rests on Wikipedia alone.",
+      "it": "L’inizio della costruzione della stazione attuale, nel 1936, ha fonti indipendenti, ma il completamento nel 1952 si basa solo su Wikipedia."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the completion.",
+      "it": "Un documento primario o una seconda fonte indipendente per il completamento."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-cannaregio-woodcut-controls",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The woodcut’s Cannaregio frontages cannot yet be transferred to map coordinates: its composite perspective and the lack of independent ground controls leave block boundaries unresolved. The bank-scale house group above San Geremia has held-out offsets of 12–72 m.",
+      "it": "I fronti della xilografia a Cannaregio non si possono ancora trasferire in coordinate: la prospettiva composita e la mancanza di punti di controllo indipendenti a terra lasciano irrisolti i confini degli isolati. Il gruppo di case a scala di riva sopra San Geremia ha scarti di controllo di 12–72 m."
+    },
+    "settle": {
+      "en": "Independent 1500 ground controls in western Cannaregio.",
+      "it": "Punti di controllo a terra indipendenti per il 1500 nella Cannaregio occidentale."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md"
+    ]
+  },
+  {
+    "id": "city-east-cannaregio-1500-houses",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Above San Geremia the woodcut shows short runs of pitched houses with small upper openings, but leaves the individual house fronts and the shapes of their openings unresolved. The 1500 doorway positions, storey count, trim and roof material of these houses remain open.",
+      "it": "Sopra San Geremia la xilografia mostra brevi file di case a falde con piccole aperture ai piani alti, ma lascia irrisolti i singoli fronti e la forma delle aperture. Restano aperti posizione delle porte, numero dei piani, finiture e materiale di copertura di queste case nel 1500."
+    },
+    "settle": {
+      "en": "A dated depiction or record that separates the individual fronts on this reach.",
+      "it": "Una raffigurazione o un documento datato che distingua i singoli fronti di questo tratto."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md"
+    ]
+  },
+  {
+    "id": "city-east-guglie-timber-bridge",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "places": [
+      "ponte-delle-guglie"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The woodcut shows the timber Guglie crossing on four rows of piles, but the mechanism of its central deck and the bridge’s dimensions remain uncertain, and no source supplies measured landings for it.",
+      "it": "La xilografia mostra il ponte in legno delle Guglie su quattro file di pali, ma il meccanismo dell’impalcato centrale e le dimensioni del ponte restano incerti, e nessuna fonte ne fornisce approdi misurati."
+    },
+    "settle": {
+      "en": "A dated description or drawing of the timber bridge before the stone arch of 1580.",
+      "it": "Una descrizione o un disegno datato del ponte in legno precedente all’arco in pietra del 1580."
+    },
+    "notes": [
+      "research/notes/city/city-landmarks.md",
+      "research/notes/city/landmark-source-comparisons.md"
+    ]
+  },
+  {
+    "id": "city-east-sant-alvise-1500",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "places": [
+      "sant-alvise"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1500 Sant’Alvise candidate locates the church from the shared part of the 1808 parcel and the modern outline. Its 1500 walls, tower base and heights are unresolved.",
+      "it": "Il candidato del 1500 per Sant’Alvise colloca la chiesa sulla parte comune tra la particella del 1808 e la sagoma moderna. Muri, base del campanile e altezze del 1500 restano irrisolti."
+    },
+    "settle": {
+      "en": "A dated plan or description of the church around 1500.",
+      "it": "Una pianta o una descrizione datata della chiesa intorno al 1500."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md"
+    ]
+  },
+  {
+    "id": "city-east-ca-d-oro-1500",
+    "areaEditions": [
+      "cannaregio/1500"
+    ],
+    "places": [
+      "ca-d-oro"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1500 Ca’ d’Oro is located by the overlap of the 1808 parcel and the present outline, which differ. Its exact plan in 1500 is unresolved, and Franchetti’s restoration rules out reading the present courtyard as a dated plan of the original.",
+      "it": "La Ca’ d’Oro del 1500 è collocata dalla sovrapposizione tra la particella del 1808 e la sagoma attuale, che non coincidono. L’impianto esatto nel 1500 resta irrisolto, e il restauro di Franchetti esclude di leggere il cortile attuale come una pianta datata di quello originale."
+    },
+    "settle": {
+      "en": "A plan or survey of the palace made before Franchetti’s restoration.",
+      "it": "Una pianta o un rilievo del palazzo anteriore al restauro di Franchetti."
+    },
+    "notes": [
+      "research/notes/city/city-evidence.md"
+    ]
+  },
+  {
+    "id": "city-east-ghetto-frontage-1729",
+    "areaEditions": [
+      "cannaregio/c1729"
+    ],
+    "places": [
+      "ghetto-novo"
+    ],
+    "status": "source",
+    "text": {
+      "en": "On Ughi’s plan a dark, continuous edge along the Calle del Ghetto Novo is read as a frontage group. The individual buildings within it need stronger evidence, and the group should be compared with historical parish records before it is used as volumetric geometry.",
+      "it": "Sulla pianta di Ughi un bordo scuro e continuo lungo la Calle del Ghetto Novo è letto come gruppo di fronti. I singoli edifici al suo interno richiedono prove più solide, e il gruppo va confrontato con i registri parrocchiali storici prima di usarlo come volume."
+    },
+    "settle": {
+      "en": "Parish or property records that identify the buildings on this frontage around 1729.",
+      "it": "Registri parrocchiali o fondiari che identifichino gli edifici di questo fronte intorno al 1729."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md"
+    ]
+  },
+  {
+    "id": "city-east-ghetto-novissimo",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729"
+    ],
+    "places": [
+      "ghetto-novo"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1633 date of the Ghetto Novissimo rests on Wikipedia and ghettovenezia.com, and their independence is not shown.",
+      "it": "La data del 1633 del Ghetto Novissimo si basa su Wikipedia e su ghettovenezia.com, di cui non è dimostrata l’indipendenza."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the date.",
+      "it": "Un documento primario o una seconda fonte indipendente per la data."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-san-leonardo-fill-records",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "cannaregio/1997",
+      "cannaregio/today"
+    ],
+    "places": [
+      "rio-tera-san-leonardo"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The local history dates the fill of the Rio di San Leonardo to 1818, and the traced street follows the 1846 plan. The exact commissioning date and the street’s later widths need primary survey or works records.",
+      "it": "La storia locale data l’interramento del rio di San Leonardo al 1818, e la strada tracciata segue la pianta del 1846. La data esatta dell’incarico e le larghezze successive della strada richiedono rilievi o documenti dei lavori di prima mano."
+    },
+    "settle": {
+      "en": "The works records or a dated survey of the Rio Terà San Leonardo.",
+      "it": "I documenti dei lavori o un rilievo datato del Rio Terà San Leonardo."
+    },
+    "notes": [
+      "research/notes/districts/cannaregio.md",
+      "research/notes/city/city-sources.md"
+    ]
+  },
+  {
+    "id": "city-east-rio-morto-fill",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Was the Rio Morto, today’s Rio Terà Farsetti, filled in 1851 or in 1915? The atlas follows 1915, and the c. 1886 and 1913 plans both colour the reach as water, but the date is still listed among the defaults that need checking.",
+      "it": "Il rio Morto, oggi Rio Terà Farsetti, fu interrato nel 1851 o nel 1915? L’atlante segue il 1915, e le piante del 1886 circa e del 1913 colorano entrambe il tratto come acqua, ma la data figura ancora tra i valori predefiniti da verificare."
+    },
+    "settle": {
+      "en": "A dated works record of the fill.",
+      "it": "Un documento datato dei lavori di interramento."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-maria-nova-demolition",
+    "areaEditions": [
+      "cannaregio/1846"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Was the Santa Maria Nova church demolished with its bell tower in January 1839, as Levi (1890) says, or in 1852–53, as Tassini and Wikipedia say? The atlas keeps 1852–53, but the conflict decides whether the church stands in 1846.",
+      "it": "La chiesa di Santa Maria Nova fu demolita con il campanile nel gennaio 1839, come scrive Levi (1890), o nel 1852–53, come riportano Tassini e Wikipedia? L’atlante mantiene il 1852–53, ma il conflitto decide se la chiesa sia in piedi nel 1846."
+    },
+    "settle": {
+      "en": "The Austrian Cannaregio sheet that shows the site.",
+      "it": "Il foglio austriaco di Cannaregio che mostra il sito."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-maddalena-san-paternian",
+    "areaEditions": [
+      "cannaregio/1500",
+      "san-marco/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Two canal fills have an uncertain state at an edition: the Rio de la Maddalena, filled between 1398 and 1720, in 1500, and the Rio de San Paternian, filled between 1710 and 1776, in c. 1729.",
+      "it": "Due interramenti hanno uno stato incerto in un’edizione: il rio de la Maddalena, interrato tra il 1398 e il 1720, nel 1500, e il rio de San Paternian, interrato tra il 1710 e il 1776, nel 1729 circa."
+    },
+    "settle": {
+      "en": "A reading of both canals on the woodcut and on Ughi’s plan.",
+      "it": "La lettura dei due rii sulla xilografia e sulla pianta di Ughi."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-sofia-tower",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Santa Sofia’s bell tower lost its bell chamber and spire in a reduction that no source dates. The atlas therefore lets its present form stand in, with height D, in every edition before Levi’s account of 1890.",
+      "it": "Il campanile di Santa Sofia perse la cella campanaria e la cuspide in un ridimensionamento che nessuna fonte data. L’atlante usa quindi la forma attuale come sostituto, con altezza D, in ogni edizione precedente al resoconto di Levi del 1890."
+    },
+    "settle": {
+      "en": "A dated record or view of the tower before and after its reduction.",
+      "it": "Un documento o una veduta datata del campanile prima e dopo il ridimensionamento."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-cannaregio-1913-walls",
+    "areaEditions": [
+      "cannaregio/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1911 photoplan supports roof-scale observations for the Cannaregio 1913 sample, but ground-level wall lines, heights, sections and finishes remain open.",
+      "it": "Il fotopiano del 1911 sostiene osservazioni alla scala dei tetti per il campione di Cannaregio del 1913, ma linee dei muri a terra, altezze, sezioni e finiture restano aperte."
+    },
+    "settle": {
+      "en": "Dated ground-level photographs or surveys of the sampled buildings around 1913.",
+      "it": "Fotografie o rilievi datati a livello del suolo degli edifici campionati intorno al 1913."
+    },
+    "notes": []
+  },
+  {
+    "id": "city-east-macello-san-giobbe",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Both accounts give 1843 for the completion of the San Giobbe slaughterhouse, but its 1841 start rests on Randolfi’s chain alone, and the Dizionario Biografico dates only the assembly of the land from 1832.",
+      "it": "Entrambi i resoconti danno il 1843 per il completamento del Macello di San Giobbe, ma l’inizio nel 1841 si basa solo sulla catena di Randolfi, e il Dizionario Biografico data soltanto l’acquisizione dei terreni a partire dal 1832."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the start of works.",
+      "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-railway-bridge-four-tracks",
+    "areaEditions": [
+      "cannaregio/1913",
+      "cannaregio/1997"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The widening of the railway bridge to four tracks is dated 1975–1984 from two Wikipedia articles that are not independent and disagree with each other.",
+      "it": "L’allargamento a quattro binari del ponte ferroviario è datato 1975–1984 da due voci di Wikipedia che non sono indipendenti e si contraddicono."
+    },
+    "settle": {
+      "en": "A primary record of the works.",
+      "it": "Un documento primario dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-rio-de-la-crea-reopening",
+    "areaEditions": [
+      "cannaregio/1997",
+      "cannaregio/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The last 57 m or so of the Rio de la Crea, filled in 1834, was reopened between the decision of 1998 and its OpenStreetMap mapping of 21 July 2012. The two lists that date it are not independent, so only that bracket is established.",
+      "it": "L’ultimo tratto di circa 57 m del rio de la Crea, interrato nel 1834, fu riaperto tra la decisione del 1998 e la sua mappatura in OpenStreetMap del 21 luglio 2012. I due elenchi che lo datano non sono indipendenti, per cui è accertato solo questo intervallo."
+    },
+    "settle": {
+      "en": "A works record that dates the reopening.",
+      "it": "Un documento dei lavori che dati la riapertura."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-strada-nova-santa-sofia",
+    "areaEditions": [
+      "cannaregio/c1863",
+      "cannaregio/c1886"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Strada Nova cut is dated from the notice of 1871, which does not cover the reach from Santa Sofia to Santa Fosca, and no dated source has been read for that reach.",
+      "it": "Il taglio della Strada Nova è datato dall’avviso del 1871, che non comprende il tratto da Santa Sofia a Santa Fosca, e per quel tratto non è stata letta alcuna fonte datata."
+    },
+    "settle": {
+      "en": "A dated record of the works between Santa Sofia and Santa Fosca.",
+      "it": "Un documento datato dei lavori tra Santa Sofia e Santa Fosca."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-corpus-domini-site",
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The buildings that went up on the cleared Corpus Domini ground have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and the Direzione Compartimentale (1913).",
+      "it": "Gli edifici sorti sull’area sgomberata del Corpus Domini non hanno un impianto: un corpo lungo e una casa sul foglio austriaco, la fabbrica di cera della ferrovia (1863 circa), magazzini (1886 circa) e la Direzione Compartimentale (1913)."
+    },
+    "settle": {
+      "en": "Dated plans of the site that give each building’s outline.",
+      "it": "Piante datate del sito che diano la sagoma di ciascun edificio."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-servi-patronato",
+    "areaEditions": [
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Patronato for women released from prison, begun on the Servi site on 30 June 1862, has no outline of its own, because OpenStreetMap maps it only as part of larger blocks.",
+      "it": "Il Patronato per le donne uscite dal carcere, avviato sul sito dei Servi il 30 giugno 1862, non ha una sagoma propria, perché OpenStreetMap lo mappa solo come parte di isolati più grandi."
+    },
+    "settle": {
+      "en": "A dated plan that separates the Patronato’s buildings.",
+      "it": "Una pianta datata che distingua gli edifici del Patronato."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-scalzi-church",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729"
+    ],
+    "places": [
+      "gli-scalzi"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Scalzi church is a visible change between 1500 and c. 1729 that has no dated event, because no dated source for its construction has been read.",
+      "it": "La chiesa degli Scalzi è un cambiamento visibile tra il 1500 e il 1729 circa privo di un evento datato, perché non è stata letta alcuna fonte datata sulla sua costruzione."
+    },
+    "settle": {
+      "en": "A dated source for the church’s construction.",
+      "it": "Una fonte datata sulla costruzione della chiesa."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-ex-saffa-housing",
+    "areaEditions": [
+      "cannaregio/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The ex-Saffa housing of 1981–85 is a visible change that has no dated event, because no dated source for it has been read.",
+      "it": "Le case dell’ex Saffa del 1981–85 sono un cambiamento visibile privo di un evento datato, perché non è stata letta alcuna fonte datata."
+    },
+    "settle": {
+      "en": "A dated source for the housing’s construction.",
+      "it": "Una fonte datata sulla costruzione delle case."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-fondamente-nove-1500-shore",
+    "areaEditions": [
+      "cannaregio/1500",
+      "castello/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1808 lots behind the Fondamente Nove quay of 1588–1607 were made after 1500, but no earlier shoreline fit bounds them. Until one exists, the 1500 scene keeps a 100 m band behind the quay as lagoon.",
+      "it": "I lotti del 1808 dietro la riva delle Fondamente Nove del 1588–1607 furono formati dopo il 1500, ma nessun adattamento di una riva più antica li delimita. Finché non ne esiste uno, la scena del 1500 mantiene come laguna una fascia di 100 m dietro la riva."
+    },
+    "settle": {
+      "en": "A registered shoreline from a source earlier than the quay.",
+      "it": "Una linea di riva registrata da una fonte anteriore alla riva."
+    },
+    "notes": [
+      "research/notes/city/period-city-blocks.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-fondamente-nove-lots",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "castello/c1729"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The lot sales behind the Fondamente Nove date only the land, and Palazzo Donà, begun in 1610, is the one dated building there. The terminazione and lot-sale registers of 1590–1641 have not been consulted.",
+      "it": "Le vendite dei lotti dietro le Fondamente Nove datano solo il terreno, e Palazzo Donà, iniziato nel 1610, è l’unico edificio datato. I registri della terminazione e delle vendite dei lotti del 1590–1641 non sono stati consultati."
+    },
+    "settle": {
+      "en": "ASVe, Savi ed esecutori alle acque, reg. 347, cc. 4v–5r and c. 23r, and reg. 323.",
+      "it": "ASVe, Savi ed esecutori alle acque, reg. 347, cc. 4v–5r e c. 23r, e reg. 323."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  }
+]

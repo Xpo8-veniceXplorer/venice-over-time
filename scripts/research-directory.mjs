@@ -17,7 +17,7 @@ const ignoredLinks = /^https?:\/\/(?:www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:
 
 const walk = (root, dir) => {
   const full = join(root, dir)
-  return readdirSync(full).sort().flatMap(name => {
+  return readdirSync(full).filter(name => !name.startsWith('.') && name !== '__pycache__').sort().flatMap(name => {
     const path = join(dir, name)
     return statSync(join(root, path)).isDirectory() ? walk(root, path) : [path]
   })

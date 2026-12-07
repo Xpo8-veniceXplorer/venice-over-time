@@ -1,0 +1,272 @@
+[
+  {
+    "path": "research/data/district-work/cannaregio-1500-guglie-frontage.json",
+    "title": {
+      "en": "Cannaregio 1500 frontage at the Guglie crossing",
+      "it": "Fronte edilizio presso il ponte delle Guglie, Cannaregio 1500"
+    },
+    "summary": {
+      "en": "One flat tracing of the canal frontage upstream of the timber Cannaregio crossing, at the site of today’s Ponte delle Guglie, read on de’ Barbari’s 1500 woodcut. An affine fit to four 1808 cadastre controls places it, with withheld checks of about 12 to 72 m. Position and footprint are graded C, height D, and roof, appearance and date B; the stone arch followed in 1580.",
+      "it": "Un unico tracciato in piano del fronte sul canale a monte del ponte in legno di Cannaregio, nel sito dell’attuale ponte delle Guglie, letto sulla xilografia di de’ Barbari del 1500. Lo colloca una trasformazione affine su quattro punti di controllo del catasto del 1808, con scarti di verifica da circa 12 a 72 m. Posizione e sagoma hanno grado C, l’altezza D, copertura, aspetto e data B; l’arco in pietra risale al 1580."
+    },
+    "editions": ["1500"],
+    "areas": ["cannaregio"],
+    "places": ["ponte-delle-guglie"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio-1500-marcuola-frontage.json",
+    "title": {
+      "en": "Cannaregio 1500 Grand Canal frontage at San Marcuola",
+      "it": "Fronte sul Canal Grande presso San Marcuola, Cannaregio 1500"
+    },
+    "summary": {
+      "en": "One flat tracing of the row of buildings facing the Grand Canal west of Campo San Marcuola, as de’ Barbari’s 1500 woodcut shows it. Four 1808 cadastre vertices register the outline, and Ughi’s plan of c. 1729 confirms place names and canal order. The inland edge is inferred and the height is graded D.",
+      "it": "Un unico tracciato in piano della fila di edifici affacciati sul Canal Grande a ovest di Campo San Marcuola, come la raffigura la xilografia di de’ Barbari del 1500. Quattro vertici del catasto del 1808 servono alla registrazione, e la pianta di Ughi del 1729 circa conferma toponimi e successione dei rii. Il limite verso l’interno è ipotetico e l’altezza ha grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["cannaregio"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio-1500.json",
+    "title": {
+      "en": "Sant’Alvise church site in 1500",
+      "it": "Sito della chiesa di Sant’Alvise nel 1500"
+    },
+    "summary": {
+      "en": "One candidate outline for the church of Sant’Alvise in 1500, taken from the area shared by its 1808 cadastre parcel and the modern OpenStreetMap outline. De’ Barbari’s woodcut and Ughi’s plan identify the church, whose foundation in 1383 predates the woodcut. Height and roof are graded D.",
+      "it": "Un unico perimetro candidato per la chiesa di Sant’Alvise nel 1500, ricavato dall’area comune alla particella del catasto del 1808 e alla sagoma attuale di OpenStreetMap. La xilografia di de’ Barbari e la pianta di Ughi identificano la chiesa, fondata nel 1383, prima della xilografia. Altezza e copertura hanno grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["cannaregio"],
+    "places": ["sant-alvise"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio-1846-flat-tracings.json",
+    "title": {
+      "en": "Cannaregio 1846 flat tracings: Ghetto Nuovo and San Leonardo",
+      "it": "Tracciati in piano di Cannaregio nel 1846: Ghetto Nuovo e San Leonardo"
+    },
+    "summary": {
+      "en": "Two flat surfaces for 1846: Campo del Ghetto Nuovo with its short approaches, from EPFL way/23199, and the filled core of Rio Terà San Leonardo, from EPFL relation/1098. The Austrian revision and the Combatti survey of 1846 date both, and the notes give local check residuals. The Austrian sheet is used for comparison only.",
+      "it": "Due superfici in piano per il 1846: Campo del Ghetto Nuovo con i brevi accessi, dalla way/23199 dell’EPFL, e il nucleo interrato del Rio Terà San Leonardo, dalla relation/1098 dell’EPFL. La revisione austriaca e il rilievo dei Combatti del 1846 le datano, e le note riportano gli scarti delle verifiche locali. Il foglio austriaco serve solo per confronto."
+    },
+    "editions": ["1846"],
+    "areas": ["cannaregio"],
+    "places": ["ghetto-novo", "rio-tera-san-leonardo"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio-ca-doro.json",
+    "title": {
+      "en": "Ca’ d’Oro site in 1500",
+      "it": "Sito della Ca’ d’Oro nel 1500"
+    },
+    "summary": {
+      "en": "One comparison outline locating the late Gothic house-fondaco of the Ca’ d’Oro in 1500: the part of 1808 building parcel 5149 that lies inside the palace as mapped today. The museum dates the original courtyard wellhead to 1427. The edges, room plan, height and roof are not established.",
+      "it": "Un unico perimetro di confronto che localizza nel 1500 la casa-fondaco tardogotica della Ca’ d’Oro: la parte della particella edificata 5149 del 1808 che ricade nel palazzo come è cartografato oggi. Il museo data al 1427 la vera da pozzo originale del cortile. Limiti, distribuzione interna, altezza e copertura non sono accertati."
+    },
+    "editions": ["1500"],
+    "areas": ["cannaregio"],
+    "places": ["ca-d-oro"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio-today-capuzzine.json",
+    "title": {
+      "en": "Cannaregio Today: building on Fondamenta de le Capuzzine",
+      "it": "Cannaregio Oggi: edificio sulla Fondamenta de le Capuzzine"
+    },
+    "summary": {
+      "en": "Three records for a canal-front building and its two courtyard ranges on Fondamenta de le Capuzzine. Each takes a CTRN Edifici outline (2829703–2829705) with its surveyed base, eaves and height, recorded on 16 May 2020. Roof and façade are inferred from the building type; a 2025 satellite image and three OpenStreetMap outlines serve only for comparison.",
+      "it": "Tre schede per un edificio sul rio e i suoi due corpi di cortile sulla Fondamenta de le Capuzzine. Ognuna riprende una sagoma CTRN Edifici (2829703–2829705) con le quote rilevate di base, gronda e altezza, registrate il 16 maggio 2020. Copertura e facciata sono dedotte dal tipo edilizio; un’immagine satellitare del 2025 e tre sagome di OpenStreetMap servono solo per confronto."
+    },
+    "editions": ["today"],
+    "areas": ["cannaregio"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/cannaregio.json",
+    "title": {
+      "en": "Cannaregio district packet: San Leonardo and Santa Lucia",
+      "it": "Scheda del sestiere di Cannaregio: San Leonardo e Santa Lucia"
+    },
+    "summary": {
+      "en": "Sixteen dated features for two places in Cannaregio: the Rio di San Leonardo and its banks on Ughi’s plan of c. 1729, then the filled Rio Terà from 1846 to Today; and the Santa Lucia church site, railway yard and station from c. 1729 to Today. Each is traced on a period plan, the 1808 cadastre, Landsat or CTRN and carries six graded attributes. Austrian sheets and orthophotos are cited for comparison only.",
+      "it": "Sedici elementi datati per due luoghi di Cannaregio: il Rio di San Leonardo con le fondamenta nella pianta di Ughi del 1729 circa, poi il rio terà dal 1846 a Oggi; e il sito della chiesa di Santa Lucia, lo scalo ferroviario e la stazione dal 1729 circa a Oggi. Ogni elemento è tracciato su una pianta d’epoca, sul catasto del 1808, su Landsat o sulla CTRN e ha sei attributi graduati. I fogli austriaci e le ortofoto sono citati solo per confronto."
+    },
+    "editions": ["c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["cannaregio"],
+    "places": ["rio-tera-san-leonardo", "santa-lucia"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1500-flat.json",
+    "title": {
+      "en": "Castello 1500 Arsenale basins and lagoon approach",
+      "it": "Darsene dell’Arsenale e accesso lagunare, Castello 1500"
+    },
+    "summary": {
+      "en": "Four flat surfaces for 1500: the lagoon north of Castello, the interior water of the Darsena Vecchia and of the Arsenale Nuovo, and the strip dividing the Nuova from the Novissima. De’ Barbari’s woodcut supports the sequence and Ughi’s later plan supplies approximate outlines, so footprints are graded C. Dates draw on the 1325–26 exchange and published studies of the Arsenale.",
+      "it": "Quattro superfici in piano per il 1500: la laguna a nord di Castello, le acque interne della Darsena Vecchia e dell’Arsenale Nuovo e la striscia che separa la Nuova dalla Novissima. La xilografia di de’ Barbari conferma la sequenza e la pianta successiva di Ughi fornisce contorni approssimativi, per cui le sagome hanno grado C. Le date si basano sulla permuta del 1325–26 e su studi pubblicati sull’Arsenale."
+    },
+    "editions": ["1500"],
+    "areas": ["castello"],
+    "places": ["arsenale"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1500-inspector.json",
+    "title": {
+      "en": "Castello 1500 inspector records",
+      "it": "Schede dell’ispettore per Castello nel 1500"
+    },
+    "summary": {
+      "en": "Ten graded records, without geometry, for places in Castello in 1500: the Riva degli Schiavoni edge, the waterfront east of the Arsenale, the open Rio de Castelo, the San Pietro channel, the Novissima, Campo Santi Giovanni e Paolo, the Motta and three groups of ordinary blocks. Each compares de’ Barbari’s woodcut with Ughi’s later plan and explains why the footprint stays at grade D.",
+      "it": "Dieci schede graduate, senza geometria, per luoghi di Castello nel 1500: il margine della Riva degli Schiavoni, il fronte d’acqua a est dell’Arsenale, il Rio de Castelo ancora aperto, il canale di San Pietro, la Novissima, Campo Santi Giovanni e Paolo, la Motta e tre gruppi di isolati ordinari. Ognuna confronta la xilografia di de’ Barbari con la pianta successiva di Ughi e spiega perché la sagoma resta al grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["castello"],
+    "places": ["arsenale", "santi-giovanni-e-paolo", "via-garibaldi"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1500.json",
+    "title": {
+      "en": "Santi Giovanni e Paolo church site in 1500",
+      "it": "Sito della chiesa dei Santi Giovanni e Paolo nel 1500"
+    },
+    "summary": {
+      "en": "One candidate outline for the Dominican basilica of Santi Giovanni e Paolo in 1500, taken from the area shared by its 1808 cadastre parcel and the modern OpenStreetMap outline. The woodcut names the church and shows its flank and dome; the basilica’s own history dates its consecration to 1430. Height and roof are graded D.",
+      "it": "Un unico perimetro candidato per la basilica domenicana dei Santi Giovanni e Paolo nel 1500, ricavato dall’area comune alla particella del catasto del 1808 e alla sagoma attuale di OpenStreetMap. La xilografia nomina la chiesa e ne mostra il fianco e la cupola; la storia della basilica ne data la consacrazione al 1430. Altezza e copertura hanno grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["castello"],
+    "places": ["santi-giovanni-e-paolo"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1846-flat.json",
+    "title": {
+      "en": "Castello 1846 flat tracings",
+      "it": "Tracciati in piano di Castello nel 1846"
+    },
+    "summary": {
+      "en": "Five flat surfaces for 1846: the lagoon before the Arsenale dry docks, the water east of the Giardini Pubblici, the island of San Pietro di Castello, Strada Eugenia on the filled Rio de Castelo, and an inferred courtyard at Campo dei Greci. Four are traced on the Boston Public Library plan revised through 1846. The courtyard uses an EPFL 1808 outline, compared with Austrian Castello sheet VI only by lot numbers and a centroid distance.",
+      "it": "Cinque superfici in piano per il 1846: la laguna davanti ai futuri bacini di carenaggio dell’Arsenale, le acque a est dei Giardini Pubblici, l’isola di San Pietro di Castello, la Strada Eugenia sul Rio de Castelo interrato e una corte ipotizzata a Campo dei Greci. Quattro sono tracciate sulla pianta aggiornata al 1846 della Boston Public Library. La corte riprende un contorno EPFL del 1808, confrontato con il foglio austriaco VI di Castello solo per i numeri di mappale e la distanza tra i centroidi."
+    },
+    "editions": ["1846"],
+    "areas": ["castello"],
+    "places": ["arsenale", "san-pietro-di-castello", "via-garibaldi"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1913-inspector.json",
+    "title": {
+      "en": "Castello 1913 inspector records",
+      "it": "Schede dell’ispettore per Castello nel 1913"
+    },
+    "summary": {
+      "en": "Seven graded records, without geometry, for Castello in 1913: three canal reaches compared with Auguste Léon’s 1912 autochromes, the Principe di Piemonte dock, whose 1913 state is unknown, and the exclusion of two modern platforms at the Danieli and the Jolanda. The note gives a 46.8 m P90 alignment error for the 1913 guidebook plan and records the independent audit’s 119 failures in 324 checks.",
+      "it": "Sette schede graduate, senza geometria, per Castello nel 1913: tre tratti di rio confrontati con le autocromie di Auguste Léon del 1912, il bacino Principe di Piemonte, il cui stato nel 1913 è ignoto, e l’esclusione di due piattaforme moderne al Danieli e al Jolanda. La nota indica un errore di allineamento P90 di 46,8 m per la pianta della guida del 1913 e riporta le 119 non conformità su 324 verifiche della revisione indipendente."
+    },
+    "editions": ["1913"],
+    "areas": ["castello"],
+    "places": ["arsenale"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1913-ordinary-review.json",
+    "title": {
+      "en": "Castello 1913 ordinary-building review",
+      "it": "Revisione degli edifici ordinari di Castello nel 1913"
+    },
+    "summary": {
+      "en": "Grade profiles for the ordinary buildings of Castello in 1913, for unlocated walls, blocks and the French and British pavilions in the Giardini. It also lists five modern walls left out of 1913, the Palasport Gianquinto and four Biennale pavilions, each with its documented construction date. The atlas applies these grades to the 1913 city model.",
+      "it": "Profili di grado per gli edifici ordinari di Castello nel 1913: muri non localizzati, isolati e i padiglioni francese e britannico ai Giardini. Elenca inoltre cinque muri moderni esclusi dal 1913, il Palasport Gianquinto e quattro padiglioni della Biennale, ciascuno con la data di costruzione documentata. L’atlante applica questi gradi al modello urbano del 1913."
+    },
+    "editions": ["1913"],
+    "areas": ["castello"],
+    "places": ["giardini-della-biennale"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1997-ordinary.json",
+    "title": {
+      "en": "Castello 1997 rows north of Ramo Terzo Correr",
+      "it": "Schiere a nord di Ramo Terzo Correr, Castello 1997"
+    },
+    "summary": {
+      "en": "One feature for two rectangular rows on either side of Calle Giovanni Battista Tiepolo, north of Secco Marina. The outlines are OpenStreetMap ways 138802451 and 138802804. The 1996 and 2012 orthophoto mosaics show the roofs and the lane; height and roof are graded D.",
+      "it": "Un unico elemento per due schiere rettangolari ai lati di Calle Giovanni Battista Tiepolo, a nord di Secco Marina. Le sagome sono le way 138802451 e 138802804 di OpenStreetMap. I mosaici di ortofoto del 1996 e del 2012 mostrano le coperture e la calle; altezza e copertura hanno grado D."
+    },
+    "editions": ["1997"],
+    "areas": ["castello"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/castello-1997.json",
+    "title": {
+      "en": "Castello 1997 Palasport and Darsena Grande",
+      "it": "Palasport e Darsena Grande, Castello 1997"
+    },
+    "summary": {
+      "en": "Two 1997 features: the Palasport Giobatta Gianquinto beside the Arsenale, opened in 1977, and the open water of the Darsena Grande. Both outlines come from OpenStreetMap, the basin as a 12 m inset. Aerials of 1996 and 1999 and the 17 September 1997 Landsat scene support their presence.",
+      "it": "Due elementi del 1997: il Palasport Giobatta Gianquinto accanto all’Arsenale, inaugurato nel 1977, e lo specchio d’acqua della Darsena Grande. Entrambe le sagome derivano da OpenStreetMap, quella del bacino ridotta di 12 m verso l’interno. Le riprese aeree del 1996 e del 1999 e la scena Landsat del 17 settembre 1997 ne confermano la presenza."
+    },
+    "editions": ["1997"],
+    "areas": ["castello"],
+    "places": ["arsenale"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/castello-arsenale-precinct.json",
+    "title": {
+      "en": "Arsenale precinct and industrial building type",
+      "it": "Recinto dell’Arsenale e tipologia industriale"
+    },
+    "summary": {
+      "en": "Defines the Arsenale precinct as the union of 123 EPFL 1808 building and courtyard geometries under five register entries, and the rule by which the atlas gives the industrial type to walls inside it in 1846–1913, 1997 and Today. It lists the walls decided by footprint, basin or name, with the OpenStreetMap evidence for each. Six open items follow, including 28 walls on ground made after 1808 and a request for the 1880–81 works plans.",
+      "it": "Definisce il recinto dell’Arsenale come unione di 123 geometrie EPFL del 1808, tra edifici e cortili, appartenenti a cinque voci del catasto, e la regola con cui l’atlante attribuisce la tipologia industriale ai muri al suo interno nel 1846–1913, nel 1997 e Oggi. Elenca i muri decisi in base a sagoma, bacino o nome, con i riscontri di OpenStreetMap per ciascuno. Seguono sei questioni aperte, tra cui 28 muri su terreni formati dopo il 1808 e la richiesta dei piani dei lavori del 1880–81."
+    },
+    "editions": ["1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["castello"],
+    "places": ["arsenale"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello-c1886-arsenale.json",
+    "title": {
+      "en": "Castello c. 1886 Arsenale ranges",
+      "it": "Corpi dell’Arsenale, Castello 1886 circa"
+    },
+    "summary": {
+      "en": "Six features for the Arsenale and nearby blocks around 1886: the Corderie ropewalk, modelled at 12.10 m to the eaves, and five flat groups for the Novissima sheds, the Artiglierie, the sheds near the Gaggiandre and the blocks east and south of the yard. Outlines come from the 1808 cadastre and the c. 1886 guidebook plan. Menichelli’s study of the 1881 works plans dates the changes.",
+      "it": "Sei elementi per l’Arsenale e gli isolati vicini intorno al 1886: le Corderie, modellate con 12,10 m alla gronda, e cinque gruppi in piano per le tese della Novissima, le Artiglierie, le tese presso le Gaggiandre e gli isolati a est e a sud del cantiere. Le sagome derivano dal catasto del 1808 e dalla pianta della guida del 1886 circa. Lo studio di Menichelli sui piani dei lavori del 1881 data le trasformazioni."
+    },
+    "editions": ["c1886"],
+    "areas": ["castello"],
+    "places": ["arsenale"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/castello.json",
+    "title": {
+      "en": "Castello district packet, 1500 to Today",
+      "it": "Scheda del sestiere di Castello, dal 1500 a Oggi"
+    },
+    "summary": {
+      "en": "Forty-six dated features for eastern Castello from 1500 to Today: the Arsenale basins and dry docks, the island of San Pietro di Castello, the Giardini Pubblici and the Central Pavilion, Sant’Elena, the open Rio de Castelo and the Riva shoreline. Each is traced on its edition’s period plan, on Landsat for 1997, or on OpenStreetMap and CTRN for Today, and carries six graded attributes.",
+      "it": "Quarantasei elementi datati per Castello orientale dal 1500 a Oggi: le darsene e i bacini di carenaggio dell’Arsenale, l’isola di San Pietro di Castello, i Giardini Pubblici e il Padiglione Centrale, Sant’Elena, il Rio de Castelo ancora aperto e la linea di riva. Ognuno è tracciato sulla pianta d’epoca della sua edizione, su Landsat per il 1997 o su OpenStreetMap e CTRN per Oggi, e ha sei attributi graduati."
+    },
+    "editions": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["castello"],
+    "places": ["arsenale", "giardini-della-biennale", "san-pietro-di-castello", "via-garibaldi"],
+    "licence": "ODbL-1.0"
+  }
+]

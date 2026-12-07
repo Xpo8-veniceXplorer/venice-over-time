@@ -1,0 +1,257 @@
+[
+  {
+    "path": "research/data/district-work/rialto-accademia-dorsoduro-parcel-check.json",
+    "title": {
+      "en": "Dorsoduro 1846 parcel check at Calle Gambara",
+      "it": "Verifica catastale presso Calle Gambara, Dorsoduro 1846"
+    },
+    "summary": {
+      "en": "One candidate that carries 1808 parcel 14634, a courtyard building on the Grand Canal beside Calle Gambara, into the 1846 edition. Austrian Dorsoduro sheet VI shows a corresponding courtyard and corner at parcel 1942. No local metric registration was made, and the sheet supplies no geometry.",
+      "it": "Un unico candidato che porta nell’edizione del 1846 la particella 14634 del 1808, un edificio a corte sul Canal Grande accanto a Calle Gambara. Il foglio austriaco VI di Dorsoduro mostra una corte e un angolo corrispondenti alla particella 1942. Non è stata eseguita una registrazione metrica locale e il foglio non fornisce geometrie."
+    },
+    "editions": ["1846"],
+    "areas": ["dorsoduro"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/rialto-accademia-san-marco-parcel-check.json",
+    "title": {
+      "en": "Palazzo Dolfin Manin, 1846 parcel check",
+      "it": "Palazzo Dolfin Manin, verifica catastale del 1846"
+    },
+    "summary": {
+      "en": "One flat outline of Palazzo Dolfin Manin on the Riva del Ferro for 1846, taken from 1808 parcel 1830. Lot 711 on Austrian sheet San Marco II shows a corresponding block and courtyard, and three withheld checkpoints give a P90 difference of 3.94 m. The 1846 plan, an 1847 guide and an 1850s photograph are cited for comparison.",
+      "it": "Un unico contorno in piano di Palazzo Dolfin Manin sulla Riva del Ferro per il 1846, ricavato dalla particella 1830 del 1808. Il mappale 711 del foglio austriaco San Marco II mostra un corpo e una corte corrispondenti, e tre punti di verifica esclusi danno una differenza P90 di 3,94 m. La pianta del 1846, una guida del 1847 e una fotografia degli anni Cinquanta dell’Ottocento sono citate per confronto."
+    },
+    "editions": ["1846"],
+    "areas": ["san-marco"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/rialto-san-marco.json",
+    "title": {
+      "en": "Rialto c. 1729: blocks on the San Marco side",
+      "it": "Rialto nel 1729 circa: isolati sul lato di San Marco"
+    },
+    "summary": {
+      "en": "Three block tracings at the San Marco end of the Rialto bridge on Ughi’s plan of c. 1729: beside Rio del Fontego, behind the bridge approach and a parallel row to the south. Across 13 held-out checks the sheet’s P90 offset is 68 m, and no heights were established.",
+      "it": "Tre tracciati di isolati all’estremità del ponte di Rialto verso San Marco, nella pianta di Ughi del 1729 circa: accanto al Rio del Fontego, dietro la salita al ponte e una schiera parallela più a sud. Su 13 punti di verifica esclusi lo scarto P90 del foglio è di 68 m, e non sono state accertate altezze."
+    },
+    "editions": ["c1729"],
+    "areas": ["san-marco"],
+    "places": ["ponte-di-rialto"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/rialto-san-polo.json",
+    "title": {
+      "en": "Rialto c. 1729: blocks on the San Polo side",
+      "it": "Rialto nel 1729 circa: isolati sul lato di San Polo"
+    },
+    "summary": {
+      "en": "Two block tracings at the San Polo end of the Rialto bridge on Ughi’s plan of c. 1729: the stepped bridgehead block and a diagonal row southwest of the bridge. Across 13 held-out checks the sheet’s P90 offset is 68 m, and no heights were established.",
+      "it": "Due tracciati di isolati all’estremità del ponte di Rialto verso San Polo, nella pianta di Ughi del 1729 circa: l’isolato a gradoni in testa al ponte e una schiera diagonale a sud-ovest del ponte. Su 13 punti di verifica esclusi lo scarto P90 del foglio è di 68 m, e non sono state accertate altezze."
+    },
+    "editions": ["c1729"],
+    "areas": ["san-polo"],
+    "places": ["ponte-di-rialto"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-marco-1500-1997.json",
+    "title": {
+      "en": "Clock Tower in 1500 and San Giorgio Maggiore in 1997",
+      "it": "Torre dell’Orologio nel 1500 e San Giorgio Maggiore nel 1997"
+    },
+    "summary": {
+      "en": "Two features: the central body of the Clock Tower in 1500, at a 24 m proxy height, and the plan of the San Giorgio Maggiore church and bell tower in 1997. Both outlines are modern OpenStreetMap ways carried back. Bellini’s 1496 procession, de’ Barbari’s woodcut, a 1997 photograph and aerials of 1996–99 support them.",
+      "it": "Due elementi: il corpo centrale della Torre dell’Orologio nel 1500, con un’altezza indicativa di 24 m, e la pianta della chiesa e del campanile di San Giorgio Maggiore nel 1997. Entrambe le sagome sono way attuali di OpenStreetMap riportate indietro nel tempo. Le sostengono la processione di Bellini del 1496, la xilografia di de’ Barbari, una fotografia del 1997 e le riprese aeree del 1996–99."
+    },
+    "editions": ["1500", "1997"],
+    "areas": ["san-marco"],
+    "places": ["san-giorgio-maggiore"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/san-marco-1500-water-squares.json",
+    "title": {
+      "en": "San Marco 1500 canals and open squares",
+      "it": "Rii e spazi aperti di San Marco nel 1500"
+    },
+    "summary": {
+      "en": "Seven flat surfaces for 1500: two reaches of the Grand Canal, the Rio di San Moisè, Rio di San Luca and Rio di San Salvador, and the open interiors of Piazza San Marco and Campo San Beneto. Outlines are clipped from 1808 cadastre water and streets. De’ Barbari, Bellini, Carpaccio and Ughi support their presence; heights are graded D.",
+      "it": "Sette superfici in piano per il 1500: due tratti del Canal Grande, i rii di San Moisè, San Luca e San Salvador e gli spazi aperti di Piazza San Marco e Campo San Beneto. Le sagome sono ritagliate dalle acque e dalle strade del catasto del 1808. De’ Barbari, Bellini, Carpaccio e Ughi ne attestano la presenza; le altezze hanno grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["san-marco"],
+    "places": ["piazza-san-marco"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-marco-1846-colonne.json",
+    "title": {
+      "en": "Rio Terà de le Colonne, 1846",
+      "it": "Rio Terà de le Colonne, 1846"
+    },
+    "summary": {
+      "en": "One flat surface for the street on the filled canal, adapted from two reaches of the banks in the 1808 cadastre. Tassini reports that the canal was filled in 1837 and Ponte delle Campane demolished. Austrian sheet San Marco IV shows the street and is cited for comparison only.",
+      "it": "Un’unica superficie in piano per la strada sul rio interrato, adattata da due tratti delle rive del catasto del 1808. Tassini riferisce che il rio fu interrato nel 1837 e che il ponte delle Campane fu demolito. Il foglio austriaco San Marco IV mostra la strada ed è citato solo per confronto."
+    },
+    "editions": ["1846"],
+    "areas": ["san-marco"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-marco-1997-ordinary.json",
+    "title": {
+      "en": "San Marco 1997 canal fronts above the Accademia",
+      "it": "Fronti sul Canal Grande a monte dell’Accademia, San Marco 1997"
+    },
+    "summary": {
+      "en": "Two 1997 features for the canal-front ranges of Palazzo Falier and Palazzo Giustinian Lolin, upstream of the Accademia bridge. The outlines are unchanged OpenStreetMap polygons, and the AIMA and later colour aerials show their roofs. Heights and appearance are graded D.",
+      "it": "Due elementi del 1997 per i corpi sul Canal Grande di Palazzo Falier e di Palazzo Giustinian Lolin, a monte del ponte dell’Accademia. Le sagome sono poligoni di OpenStreetMap non modificati, e le riprese AIMA e le successive ortofoto a colori ne mostrano le coperture. Altezze e aspetto hanno grado D."
+    },
+    "editions": ["1997"],
+    "areas": ["san-marco"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/san-marco.json",
+    "title": {
+      "en": "San Marco district packet: Piazza, Molo and San Giorgio Maggiore",
+      "it": "Scheda del sestiere di San Marco: Piazza, Molo e San Giorgio Maggiore"
+    },
+    "summary": {
+      "en": "Twenty-seven dated features from 1500 to Today for Piazza San Marco, the Piazzetta and Molo, the Royal Gardens waterfront and the island of San Giorgio Maggiore with its church, cloisters, harbour and breakwater. Period plans placed with OpenStreetMap controls supply the outlines to 1913, Landsat the 1997 island and OpenStreetMap the Today outlines, with CTRN heights. Austrian sheets corroborate only.",
+      "it": "Ventisette elementi datati dal 1500 a Oggi per Piazza San Marco, la Piazzetta e il Molo, la riva dei Giardini Reali e l’isola di San Giorgio Maggiore con chiesa, chiostri, porto e diga. Le piante d’epoca collocate con punti di controllo di OpenStreetMap forniscono le sagome fino al 1913, Landsat l’isola del 1997 e OpenStreetMap le sagome di Oggi, con altezze dalla CTRN. I fogli austriaci servono solo da conferma."
+    },
+    "editions": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["san-marco"],
+    "places": ["piazza-san-marco", "san-giorgio-maggiore", "giardini-reali"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-1846-cadastral-reference.json",
+    "title": {
+      "en": "San Polo 1846 reference outlines 10409 and 10410",
+      "it": "Contorni di riferimento 10409 e 10410, San Polo 1846"
+    },
+    "summary": {
+      "en": "Two reference-only outlines from EPFL 1808 parcels 10409 and 10410, compared with lots 1299 and 1300 on Austrian sheet San Polo II. The sheet’s four held-out checks give an 8.73 m P90. The file holds only EPFL geometry and gives no 1846 wall heights.",
+      "it": "Due contorni di solo riferimento dalle particelle EPFL 10409 e 10410 del 1808, confrontati con i mappali 1299 e 1300 del foglio austriaco San Polo II. I quattro punti di verifica esclusi del foglio danno un P90 di 8,73 m. Il file contiene solo geometrie EPFL e non indica altezze dei muri nel 1846."
+    },
+    "editions": ["1846"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-1846-courtyard.json",
+    "title": {
+      "en": "San Polo 1846 courtyard of parcel 10410",
+      "it": "Corte della particella 10410, San Polo 1846"
+    },
+    "summary": {
+      "en": "One flat outline of the open court of 1808 parcel 10410 (way/15014), carried into 1846 because lot 1300 on Austrian sheet San Polo II shows a corresponding court. The Combatti plan revised through 1846 and Ettling’s plan of c. 1863 corroborate the surrounding block.",
+      "it": "Un unico contorno in piano della corte aperta della particella 10410 del 1808 (way/15014), riportato al 1846 perché il mappale 1300 del foglio austriaco San Polo II mostra una corte corrispondente. La pianta dei Combatti aggiornata al 1846 e quella di Ettling del 1863 circa confermano l’isolato circostante."
+    },
+    "editions": ["1846"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-1846-sheet-ii.json",
+    "title": {
+      "en": "San Polo 1846 parcels on sheet II",
+      "it": "Particelle del foglio II, San Polo 1846"
+    },
+    "summary": {
+      "en": "Five building outlines from EPFL 1808 parcels at Campo dei Frari, Calle Larga, Calle Donà dello Spezier, Calle della Chiesa and San Stin, carried into 1846. Each is compared with the matching lot on Austrian sheet San Polo II, with overlap figures, and the 1839–40 correction campaign and its March 1841 review are cited. The sheets supply no coordinates.",
+      "it": "Cinque contorni di edifici dalle particelle EPFL del 1808 in Campo dei Frari, Calle Larga, Calle Donà dello Spezier, Calle della Chiesa e a San Stin, riportati al 1846. Ognuno è confrontato con il mappale corrispondente del foglio austriaco San Polo II, con le percentuali di sovrapposizione, e sono citate la campagna di rettifica del 1839–40 e la sua revisione del marzo 1841. I fogli non forniscono coordinate."
+    },
+    "editions": ["1846"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-c1729-flat.json",
+    "title": {
+      "en": "San Polo c. 1729 Rialto market blocks",
+      "it": "Isolati del mercato di Rialto, San Polo 1729 circa"
+    },
+    "summary": {
+      "en": "Nine flat tracings around the Rialto market on Ughi’s plan of c. 1729, from the Riva de l’Ogio and Calle del Campaniel to the Donzella lanes, the Fabbriche and the open approach north of San Giacomo. The 1808 parcels give a later comparison, and six independent points differ by up to 17 m in the plate fit.",
+      "it": "Nove tracciati in piano intorno al mercato di Rialto nella pianta di Ughi del 1729 circa, dalla Riva de l’Ogio e da Calle del Campaniel alle calli della Donzella, alle Fabbriche e allo spazio aperto a nord di San Giacomo. Le particelle del 1808 offrono un confronto successivo, e sei punti indipendenti differiscono fino a 17 m nell’allineamento della tavola."
+    },
+    "editions": ["c1729"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-market-1886-1913.json",
+    "title": {
+      "en": "Rialto fish market, c. 1886 and 1913",
+      "it": "Pescheria di Rialto, 1886 circa e 1913"
+    },
+    "summary": {
+      "en": "Four features for the Pescaria: the iron canopy of 1884 in c. 1886, and for 1913 the cleared campo, the new wholesale loggia and the rebuilt Stalon. Beltrami’s 1901 plan and OpenStreetMap outlines supply the geometry, and the 1908 report and photographs date the rebuilding.",
+      "it": "Quattro elementi per la Pescaria: la tettoia in ferro del 1884 nel 1886 circa e, per il 1913, il campo sgomberato, la nuova loggia per la vendita all’ingrosso e lo Stalon ricostruito. La pianta di Beltrami del 1901 e le sagome di OpenStreetMap forniscono la geometria, e la relazione del 1908 con le sue fotografie data la ricostruzione."
+    },
+    "editions": ["c1886", "1913"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-market-1997.json",
+    "title": {
+      "en": "Rialto fish market roofs, 1997",
+      "it": "Coperture della Pescheria di Rialto, 1997"
+    },
+    "summary": {
+      "en": "Roof forms for the Stalon and the wholesale Pescheria in 1997, reusing the 1913 outlines and their 12 m wall height. Aerials of August 1996 and 9 July 1998 bracket the edition and give the ridge orientations. Roof edges, pitch, covering and colours remain unresolved.",
+      "it": "Forme delle coperture dello Stalon e della Pescheria all’ingrosso nel 1997, che riprendono le sagome del 1913 e la loro altezza dei muri di 12 m. Le ortofoto dell’agosto 1996 e del 9 luglio 1998 inquadrano l’edizione e danno l’orientamento dei colmi. Bordi, pendenze, manto e colori delle coperture restano da verificare."
+    },
+    "editions": ["1997"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo-today-roof.json",
+    "title": {
+      "en": "San Polo Today: roof of an ordinary building near Rialto",
+      "it": "San Polo Oggi: copertura di un edificio ordinario presso Rialto"
+    },
+    "summary": {
+      "en": "Graded attributes for one ordinary building near Rialto, modelled with a gabled roof along its long axis. OpenStreetMap way 142378758 gives the outline, four storeys and the gabled roof, and the 2012 AGEA orthophoto shows the roof break. Pitch, ridge height and finishes are inferred.",
+      "it": "Attributi graduati per un edificio ordinario presso Rialto, modellato con un tetto a due falde lungo l’asse maggiore. La way 142378758 di OpenStreetMap fornisce la sagoma, i quattro piani e il tetto a due falde, e l’ortofoto AGEA del 2012 mostra il cambio di falda. Pendenza, quota del colmo e finiture sono dedotte."
+    },
+    "editions": ["today"],
+    "areas": ["san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/san-polo.json",
+    "title": {
+      "en": "San Polo district packet: Frari, San Rocco and Campo San Polo",
+      "it": "Scheda del sestiere di San Polo: Frari, San Rocco e Campo San Polo"
+    },
+    "summary": {
+      "en": "Sixty-one dated features from 1500 to Today: the Frari and its bell tower, San Rocco, the Scuola Grande di San Rocco, the San Polo church, Campo San Polo, the Rio di San Polo, the Rielo de San Tomà and its later fill, and eight surveyed buildings Today. Outlines come from period plans, the 1808 cadastre and OpenStreetMap, with CTRN heights as massing analogues. Austrian sheets serve as a contextual check.",
+      "it": "Sessantuno elementi datati dal 1500 a Oggi: i Frari e il loro campanile, San Rocco, la Scuola Grande di San Rocco, la chiesa di San Polo, Campo San Polo, il Rio di San Polo, il Rielo de San Tomà con il successivo interramento e otto edifici rilevati per Oggi. Le sagome derivano dalle piante d’epoca, dal catasto del 1808 e da OpenStreetMap, con le altezze della CTRN come riferimento volumetrico. I fogli austriaci servono come verifica di contesto."
+    },
+    "editions": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["san-polo"],
+    "places": ["campo-san-polo", "basilica-dei-frari", "scuola-grande-di-san-rocco", "san-rocco"],
+    "licence": "ODbL-1.0"
+  }
+]

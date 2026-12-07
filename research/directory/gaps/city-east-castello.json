@@ -1,0 +1,716 @@
+[
+  {
+    "id": "city-east-arsenale-basins-1500-1729",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Five 1808 roof units in each of 1500 and c. 1729 lie 44–100% inside the traced Darsena basins, which are approximate envelopes, and the woodcut leaves the Arsenale’s building footprints and basin outline unresolved. Whether those buildings stood in 1500 or c. 1729 needs a dated plan of the Arsenale.",
+      "it": "Cinque unità di copertura del 1808, sia nel 1500 sia nel 1729 circa, ricadono per il 44–100% dentro le darsene tracciate, che sono inviluppi approssimativi, e la xilografia lascia irrisolti gli impianti degli edifici e il contorno dei bacini dell’Arsenale. Per sapere se quegli edifici esistessero nel 1500 o nel 1729 circa serve una pianta datata dell’Arsenale."
+    },
+    "settle": {
+      "en": "A dated plan of the Arsenale for each edition.",
+      "it": "Una pianta datata dell’Arsenale per ciascuna edizione."
+    },
+    "notes": [
+      "research/notes/districts/castello.md",
+      "research/notes/city/period-city-blocks.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-sixteenth-century-works",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The completion of the Corderie and the building of the Arsenale Novissimo and the Gaggiandre are visible changes between 1500 and c. 1729 that have no dated event, because no dated source for them has been read.",
+      "it": "Il completamento delle Corderie e la costruzione dell’Arsenale Novissimo e delle Gaggiandre sono cambiamenti visibili tra il 1500 e il 1729 circa privi di un evento datato, perché non è stata letta alcuna fonte datata."
+    },
+    "settle": {
+      "en": "A dated source for each campaign of works.",
+      "it": "Una fonte datata per ciascuna campagna di lavori."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-gate-1500",
+    "areaEditions": [
+      "castello/1500"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "In the 1500 model the lengths, tower heights and earlier crown profiles of the Arsenale gate are approximate, and the towers’ roof and crenellation details are inferred.",
+      "it": "Nel modello del 1500 le lunghezze, le altezze delle torri e i profili più antichi dei coronamenti della porta dell’Arsenale sono approssimativi, e i dettagli di copertura e merlatura delle torri sono dedotti."
+    },
+    "settle": {
+      "en": "A measured survey or a dated depiction of the gate towers around 1500.",
+      "it": "Un rilievo misurato o una raffigurazione datata delle torri della porta intorno al 1500."
+    },
+    "notes": [
+      "research/notes/city/landmark-source-comparisons.md",
+      "research/notes/city/city-landmarks.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-isolotto-report",
+    "areaEditions": [
+      "castello/c1863",
+      "castello/c1886"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The demolition of the double row of buildings on the Isolotto, 1875–1881, cites La Società veneta per imprese e costruzioni pubbliche (Bassano, 1881, pp. 56–78) through Carraro, but the volume has not been inspected or found online.",
+      "it": "La demolizione della doppia fila di edifici sull’Isolotto, 1875–1881, cita La Società veneta per imprese e costruzioni pubbliche (Bassano, 1881, pp. 56–78) tramite Carraro, ma il volume non è stato esaminato né trovato in rete."
+    },
+    "settle": {
+      "en": "An inspection of pp. 56–78 of the 1881 volume.",
+      "it": "L’esame delle pp. 56–78 del volume del 1881."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-maggiore-c1886",
+    "areaEditions": [
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The guidebook inset hides the inland end of the Bacino Maggiore, so its complete c. 1886 footprint and the exact coordinates of its head and sill are unresolved. The completion date of its extension to 160 m, and the level and endpoints of the length that Lloyd’s Register lists in 1890, are undocumented.",
+      "it": "Il riquadro della guida nasconde l’estremità interna del Bacino Maggiore, per cui l’impianto completo del 1886 circa e le coordinate esatte di testata e soglia restano irrisolti. La data di completamento dell’allungamento a 160 m, e il livello e gli estremi della lunghezza che il Lloyd’s Register riporta nel 1890, non sono documentati."
+    },
+    "settle": {
+      "en": "Large-scale works plans of the dock and its extension.",
+      "it": "Piante dei lavori a grande scala del bacino e del suo allungamento."
+    },
+    "notes": [
+      "research/notes/districts/castello.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-piemonte-1913",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Menichelli dates a second expansion cycle to 1903–17, which leaves the Arsenale’s exact configuration in 1913 and the stages of the Principe di Piemonte dock open. The dock’s dates of 1910–15 rest on one unsourced local history, and the scene shows a headland in 1913 that the event’s default contradicts.",
+      "it": "Menichelli data un secondo ciclo di ampliamenti al 1903–17, che lascia aperte la configurazione esatta dell’Arsenale nel 1913 e le fasi del bacino Principe di Piemonte. Le date del bacino, 1910–15, si basano su una sola storia locale priva di fonti, e la scena mostra nel 1913 un promontorio che il valore predefinito dell’evento contraddice."
+    },
+    "settle": {
+      "en": "A dated record of the 1903–17 works.",
+      "it": "Un documento datato dei lavori del 1903–17."
+    },
+    "notes": [
+      "research/notes/districts/castello.md",
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/city/period-city.md",
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-iscag-plans",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Did the 28 house-typed walls on the 1808 lagoon north and east of the Novissima, and the three walls on the San Daniele parcels, stand inside the Arsenale? Menichelli’s reproductions of the 1880 and 1881 works plans are too coarse to tell, so their façade type and appearance are graded D.",
+      "it": "I 28 muri di tipo abitativo sulla laguna del 1808 a nord e a est della Novissima, e i tre muri sulle particelle di San Daniele, stavano dentro l’Arsenale? Le riproduzioni di Menichelli delle piante dei lavori del 1880 e del 1881 sono troppo grossolane per stabilirlo, per cui tipo di facciata e aspetto hanno grado D."
+    },
+    "settle": {
+      "en": "Full-resolution reproductions of ISCAG, EM 14/A 951 and 952, with terms for publishing outlines georeferenced from them.",
+      "it": "Riproduzioni a piena risoluzione di ISCAG, EM 14/A 951 e 952, con le condizioni per pubblicare sagome georeferenziate da esse."
+    },
+    "holder": "Istituto Storico e di Cultura dell’Arma del Genio (ISCAG), Rome",
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-cantieri-building",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "One building stands on the 1808 Cantieri water beside the submarine, with no traced shipyard land under it and no source for its use.",
+      "it": "Un edificio sorge sull’acqua dei Cantieri del 1808 accanto al sottomarino, senza terreno del cantiere tracciato sotto di sé e senza una fonte sul suo uso."
+    },
+    "settle": {
+      "en": "A dated plan or record of the building and its use.",
+      "it": "Una pianta o un documento datato dell’edificio e del suo uso."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-galeazze-roof",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "OpenStreetMap tags the roof of the Galeazze sheds as ruins, and no dated photograph shows it, so the roof is graded D.",
+      "it": "OpenStreetMap indica la copertura delle tettoie delle Galeazze come rudere, e nessuna fotografia datata la mostra, per cui la copertura ha grado D."
+    },
+    "settle": {
+      "en": "A dated photograph of the sheds’ roof.",
+      "it": "Una fotografia datata della copertura delle tettoie."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-lamierini",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Lamierini shed stands on ground that the 1808 register maps as lagoon, yet it is drawn from 1500 to 1913, and its construction date is open.",
+      "it": "Il capannone dei Lamierini sorge su un terreno che il catasto del 1808 indica come laguna, eppure è disegnato dal 1500 al 1913, e la data della sua costruzione è aperta."
+    },
+    "settle": {
+      "en": "A dated record of the shed’s construction.",
+      "it": "Un documento datato della costruzione del capannone."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-crossings-1846-1913",
+    "areaEditions": [
+      "castello/1846",
+      "castello/1913"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Which crossings stood at the Arsenale water entrance in 1846 and in 1913? The 1846 plan and views are inconclusive at bridge scale, so both sites are unmodeled, and a photograph published in 1919 shows a low iron bridge at the outer site whose exposure and installation dates are unknown, so the 1913 scene omits it.",
+      "it": "Quali ponti stavano all’ingresso acqueo dell’Arsenale nel 1846 e nel 1913? Nel 1846 pianta e vedute non sono risolutive alla scala dei ponti, per cui entrambi i siti non sono modellati, e una fotografia pubblicata nel 1919 mostra nel sito esterno un ponte basso in ferro di cui non si conoscono le date di scatto e di posa, per cui la scena del 1913 lo omette."
+    },
+    "settle": {
+      "en": "Dated views or works records of each crossing.",
+      "it": "Vedute datate o documenti dei lavori di ciascun ponte."
+    },
+    "notes": [
+      "research/notes/districts/arsenale-crossings.md"
+    ]
+  },
+  {
+    "id": "city-east-arsenale-crossings-forms",
+    "areaEditions": [
+      "castello/c1729",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The meshes of the Arsenale entrance crossings are illustrative: historic landing dimensions, measured elevations and moving mechanisms are open. So are the twentieth-century replacement dates beyond the attribution of the outer bridge to Miozzi, and the installation date of the inner timber crossing.",
+      "it": "I modelli dei ponti all’ingresso dell’Arsenale sono illustrativi: restano aperti le dimensioni storiche degli approdi, le quote misurate e i meccanismi mobili. Restano aperte anche le date delle sostituzioni novecentesche oltre all’attribuzione del ponte esterno a Miozzi, e la data di posa del ponte interno in legno."
+    },
+    "settle": {
+      "en": "Measured drawings and dated works records of both crossings.",
+      "it": "Disegni quotati e documenti datati dei lavori di entrambi i ponti."
+    },
+    "notes": [
+      "research/notes/districts/arsenale-crossings.md"
+    ]
+  },
+  {
+    "id": "city-east-sant-elena-reclamation",
+    "areaEditions": [
+      "castello/c1886",
+      "castello/1913",
+      "castello/1997"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The date and full outline of the Sant’Elena reclamation are unresolved: the guidebooks clip the land at their frames, and the fill after 1911 has no dated depiction between the 1913 plan and the August 1996 aerial. The municipal files on Sant’Elena for 1884–89 and 1920 have not been consulted.",
+      "it": "Data e contorno completo della bonifica di Sant’Elena restano irrisolti: le guide tagliano il terreno ai margini della cornice, e l’interramento successivo al 1911 non ha raffigurazioni datate tra la pianta del 1913 e l’aerofoto dell’agosto 1996. I fascicoli municipali su Sant’Elena del 1884–89 e del 1920 non sono stati consultati."
+    },
+    "settle": {
+      "en": "Archivio Municipale di Venezia, 1890-1894, I/4/11 and Contratti C/2 n. 1862, and 1915-1920, I/4/10.",
+      "it": "Archivio Municipale di Venezia, 1890-1894, I/4/11 e Contratti C/2 n. 1862, e 1915-1920, I/4/10."
+    },
+    "holder": "Archivio Municipale di Venezia",
+    "notes": [
+      "research/notes/districts/castello.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-sant-elena-islet",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No registered edition plan reaches Sant’Elena and the 1808 cadastre does not cover it, so the islet before the reclamation is a schematic disc with an unknown shoreline. Its church and monastery are not drawn from 1500 to 1913.",
+      "it": "Nessuna pianta di edizione registrata arriva a Sant’Elena e il catasto del 1808 non la copre, per cui l’isoletta prima della bonifica è un disco schematico dalla riva ignota. Chiesa e monastero non sono disegnati dal 1500 al 1913."
+    },
+    "settle": {
+      "en": "A dated plan of the islet and its monastery.",
+      "it": "Una pianta datata dell’isoletta e del suo monastero."
+    },
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/districts/castello.md"
+    ]
+  },
+  {
+    "id": "city-east-giardini-clearances",
+    "areaEditions": [
+      "castello/c1729"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The 1808 register postdates the clearances of 1807–08 for the Napoleonic gardens, so the c. 1729 scene has no roof units for the buildings cleared there, and they remain untraced. The Prefettura dell’Adriatico files on the gardens have not been consulted.",
+      "it": "Il catasto del 1808 è posteriore agli sgomberi del 1807–08 per i giardini napoleonici, per cui la scena del 1729 circa non ha unità di copertura per gli edifici demoliti in quell’area, che restano non tracciati. I fascicoli della Prefettura dell’Adriatico sui giardini non sono stati consultati."
+    },
+    "settle": {
+      "en": "ASVe, Prefettura dell’Adriatico, b. 230, b. 307 fasc. 1 and b. 468 fasc. 10, with the 1807 decree n. 261.",
+      "it": "ASVe, Prefettura dell’Adriatico, b. 230, b. 307 fasc. 1 e b. 468 fasc. 10, con il decreto n. 261 del 1807."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-biennale-1913-footprints",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1913 guidebook marks only a generalized site for the exhibition palace, which reused older buildings and was enlarged until 1977, and gives too little to locate the pavilions of 1907–1912. A period plan of the grounds and scaled drawings are needed for their footprints, heights and roofs.",
+      "it": "La guida del 1913 segna solo un sito generico per il palazzo dell’esposizione, che riutilizzò edifici precedenti e fu ampliato fino al 1977, e non basta a collocare i padiglioni del 1907–1912. Servono una pianta dell’area dell’epoca e disegni in scala per impianti, altezze e coperture."
+    },
+    "settle": {
+      "en": "A dated plan of the exhibition grounds and scaled drawings of each building.",
+      "it": "Una pianta datata dell’area espositiva e disegni in scala di ciascun edificio."
+    },
+    "notes": [
+      "research/notes/districts/castello.md",
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-biennale-first-pavilions",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The dates of the first foreign pavilions, 1907–1912, rest on La Biennale alone, and the British Council’s history of its pavilion could not be opened.",
+      "it": "Le date dei primi padiglioni stranieri, 1907–1912, si basano solo sulla Biennale, e la storia del padiglione scritta dal British Council non si è potuta aprire."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for each pavilion.",
+      "it": "Un documento primario o una seconda fonte indipendente per ciascun padiglione."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-british-pavilion-cafe",
+    "areaEditions": [
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Search snippets say the British pavilion of 1909 remodelled a café-restaurant of 1887, which would put a building on its site from 1887. The page could not be opened, so nothing was changed.",
+      "it": "Alcuni estratti di ricerca indicano che il padiglione britannico del 1909 trasformò un caffè-ristorante del 1887, il che collocherebbe un edificio sul sito dal 1887. La pagina non si è potuta aprire, per cui nulla è stato modificato."
+    },
+    "settle": {
+      "en": "The British Council’s history of its pavilion, or another dated record of the café.",
+      "it": "La storia del padiglione del British Council, o un altro documento datato del caffè."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-australian-pavilion",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Philip Cox’s Australian pavilion of 1988 has no digitized outline and OpenStreetMap’s history yields none, so the 1997 scene gives only its site. Independent reports bracket the start of its replacement between August 2013 and 1 August 2014, but none dates it.",
+      "it": "Il padiglione australiano di Philip Cox del 1988 non ha una sagoma digitalizzata e la cronologia di OpenStreetMap non ne fornisce, per cui la scena del 1997 ne indica solo il sito. Resoconti indipendenti collocano l’inizio della sua sostituzione tra l’agosto 2013 e il 1° agosto 2014, ma nessuno lo data."
+    },
+    "settle": {
+      "en": "A dated plan of the 1988 pavilion and a record of the start of its replacement.",
+      "it": "Una pianta datata del padiglione del 1988 e un documento sull’inizio della sua sostituzione."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/period-city.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-palasport-1997",
+    "areaEditions": [
+      "castello/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1977 opening of the Palasport Gianquinto rests on the Reyer club history, and the August 1996 aerial bounds only the latest year. The 1997 wall polygon is inferred from later surveys, and its height is unresolved.",
+      "it": "L’apertura del Palasport Gianquinto nel 1977 si basa sulla storia della società Reyer, e l’aerofoto dell’agosto 1996 fissa solo l’anno più tardo possibile. Il poligono dei muri del 1997 è dedotto da rilievi successivi, e la sua altezza resta irrisolta."
+    },
+    "settle": {
+      "en": "A dated record of the opening and a dated survey of the hall.",
+      "it": "Un documento datato dell’apertura e un rilievo datato del palazzetto."
+    },
+    "notes": [
+      "research/notes/districts/castello.md",
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-stadio-penzo",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Stadio Penzo is dated 1910–1913 from La Nuova Venezia and the English Wikipedia, and their independence is not shown.",
+      "it": "Lo Stadio Penzo è datato 1910–1913 da La Nuova Venezia e dalla Wikipedia inglese, di cui non è dimostrata l’indipendenza."
+    },
+    "settle": {
+      "en": "A primary record or a second independent source for the date.",
+      "it": "Un documento primario o una seconda fonte indipendente per la data."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-sant-elena-housing",
+    "areaEditions": [
+      "castello/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Sant’Elena housing of 1923–1996 rests on independent kinds of source, but none of them dates individual buildings.",
+      "it": "Le case di Sant’Elena del 1923–1996 si basano su fonti di tipo indipendente, ma nessuna data i singoli edifici."
+    },
+    "settle": {
+      "en": "Construction dates for the individual buildings.",
+      "it": "Date di costruzione dei singoli edifici."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-riva-dell-impero",
+    "areaEditions": [
+      "castello/1997"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Wikipedia, Canal Grande di Venezia and La Voce di Venezia are independent of one another but disagree on whether to date the Riva dell’Impero to 1937 or to 1941.",
+      "it": "Wikipedia, Canal Grande di Venezia e La Voce di Venezia sono indipendenti tra loro ma non concordano se datare la Riva dell’Impero al 1937 o al 1941."
+    },
+    "settle": {
+      "en": "A primary record of the works.",
+      "it": "Un documento primario dei lavori."
+    },
+    "notes": [
+      "research/notes/city/event-sources-audit.md"
+    ]
+  },
+  {
+    "id": "city-east-santa-ternita-tower",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The Gazzetta di Venezia gives Santa Ternita’s bell tower as 22 m tall when it fell in 1880, after it had been cut down by half at a time no source gives. Its earlier height and the date of the reduction are unknown, so the tower stands at 22 m with height D.",
+      "it": "La Gazzetta di Venezia attribuisce al campanile di Santa Ternita un’altezza di 22 m al momento del crollo nel 1880, dopo che era stato dimezzato in un momento che nessuna fonte indica. L’altezza precedente e la data della riduzione non sono note, per cui il campanile è alto 22 m con altezza D."
+    },
+    "settle": {
+      "en": "A dated record or view of the tower before its reduction.",
+      "it": "Un documento o una veduta datata del campanile prima della riduzione."
+    },
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-san-severo",
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729",
+      "castello/1846"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No source gives the form of San Severo, razed in 1829, so the prisons later built on its site stand in for it in 1500 and c. 1729. The prisons themselves have no replacement footprint or date in the event list.",
+      "it": "Nessuna fonte indica la forma di San Severo, rasa al suolo nel 1829, per cui le prigioni costruite poi sul sito la sostituiscono nel 1500 e nel 1729 circa. Le prigioni stesse non hanno un impianto sostitutivo né una data nell’elenco degli eventi."
+    },
+    "settle": {
+      "en": "A dated plan of the church and a dated record of the prisons’ construction.",
+      "it": "Una pianta datata della chiesa e un documento datato della costruzione delle prigioni."
+    },
+    "notes": [
+      "research/notes/city/period-city.md",
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-castello-suppressed-churches",
+    "areaEditions": [
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Several Castello churches have no dated outline of what was demolished or kept: San Provolo, made into houses in 1818; San Giovanni Laterano, whose oratory went soon after 1806; the Celestia, demolished after 1810 on no dated source; and San Daniele (1839) and the Santo Sepolcro, which the 1808 register folds into their convents’ outlines.",
+      "it": "Diverse chiese di Castello non hanno una sagoma datata di ciò che fu demolito o conservato: San Provolo, trasformata in case nel 1818; San Giovanni Laterano, il cui oratorio scomparve poco dopo il 1806; la Celestia, demolita dopo il 1810 senza fonte datata; San Daniele (1839) e il Santo Sepolcro, che il catasto del 1808 ingloba nelle sagome dei rispettivi conventi."
+    },
+    "settle": {
+      "en": "Dated plans of each site that separate the church from its convent or from later houses.",
+      "it": "Piante datate di ciascun sito che distinguano la chiesa dal convento o dalle case successive."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-castello-undated-fills",
+    "areaEditions": [
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The fills of the Darsena delle Galeazze (1810) and the Isola delle Vergini (1869–71) are visible changes that have no dated event, because no dated source for them has been read.",
+      "it": "Gli interramenti della Darsena delle Galeazze (1810) e dell’Isola delle Vergini (1869–71) sono cambiamenti visibili privi di un evento datato, perché non è stata letta alcuna fonte datata."
+    },
+    "settle": {
+      "en": "A dated source for each fill.",
+      "it": "Una fonte datata per ciascun interramento."
+    },
+    "notes": [
+      "research/notes/city/period-city-events.md"
+    ]
+  },
+  {
+    "id": "city-east-san-giuseppe-convent",
+    "areaEditions": [
+      "castello/c1886",
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "At their scale the c. 1886 and 1913 plans are not legible at San Giuseppe di Castello, so the convent’s ranges in those editions are not read; the nuns gave the convent to the city as a school only in 1912.",
+      "it": "Alla loro scala le piante del 1886 circa e del 1913 non sono leggibili a San Giuseppe di Castello, per cui i corpi del convento in quelle edizioni non sono letti; le suore cedettero il convento al comune come scuola solo nel 1912."
+    },
+    "settle": {
+      "en": "A dated plan or photograph of the convent between 1886 and 1913.",
+      "it": "Una pianta o una fotografia datata del convento tra il 1886 e il 1913."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "city-east-santi-giovanni-e-paolo-1500",
+    "areaEditions": [
+      "castello/1500"
+    ],
+    "places": [
+      "santi-giovanni-e-paolo"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 1500 candidate places Santi Giovanni e Paolo between its west front and apse from the overlap of an 1808 parcel and the modern outline. Its minor attachments, heights and 1500 walls remain open.",
+      "it": "Il candidato del 1500 colloca Santi Giovanni e Paolo tra facciata ovest e abside in base alla sovrapposizione tra una particella del 1808 e la sagoma moderna. Annessi minori, altezze e muri del 1500 restano aperti."
+    },
+    "settle": {
+      "en": "A dated plan or measured survey of the church around 1500.",
+      "it": "Una pianta datata o un rilievo misurato della chiesa intorno al 1500."
+    },
+    "notes": [
+      "research/notes/districts/castello.md"
+    ]
+  },
+  {
+    "id": "city-east-papadopoli-front-c1886",
+    "areaEditions": [
+      "castello/c1886"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ongania’s plate 56 shows the Marcello–Pindemonte–Papadopoli front on the Rio di Santa Marina, but its exposure date is unknown and the oblique views leave both limits of the front unregistered. The placement of its bays, balconies and trim, and its dimensions, colour, materials and roof, are on hold.",
+      "it": "La tavola 56 di Ongania mostra il fronte Marcello–Pindemonte–Papadopoli sul rio di Santa Marina, ma la data dello scatto è ignota e le vedute oblique lasciano non registrati entrambi i limiti del fronte. La collocazione di campate, balconi e cornici, e dimensioni, colore, materiali e copertura, restano sospese."
+    },
+    "settle": {
+      "en": "A dated, registrable view or survey of the front.",
+      "it": "Una veduta o un rilievo datato e registrabile del fronte."
+    },
+    "notes": [
+      "research/notes/districts/castello-papadopoli-c1886.md"
+    ]
+  },
+  {
+    "id": "city-east-pieta-front-1913",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Léon’s October 1912 autochrome places the arched front on the Rio della Pietà, but the camera station, height and calibration are uncertain, and the front’s exact materials and finish colours are unresolved.",
+      "it": "L’autocromia di Léon dell’ottobre 1912 colloca il fronte ad archi sul rio della Pietà, ma stazione, altezza e calibrazione della fotocamera sono incerte, e materiali e colori esatti delle finiture restano irrisolti."
+    },
+    "settle": {
+      "en": "A measured survey or dated close views of the front.",
+      "it": "Un rilievo misurato o vedute ravvicinate datate del fronte."
+    },
+    "notes": [
+      "research/notes/districts/castello-pieta-1913-frontage.md"
+    ]
+  },
+  {
+    "id": "city-east-fraterna-front-1913",
+    "areaEditions": [
+      "castello/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Léon’s October 1912 autochrome shows the northern part of the west façade at Castello 3347–3348, on the Campiello de la Fraterna. The full historic bay count, exact dimensions and finishes, roof, other elevations and continuity into 1913 remain unresolved.",
+      "it": "L’autocromia di Léon dell’ottobre 1912 mostra la parte settentrionale della facciata ovest a Castello 3347–3348, in Campiello de la Fraterna. Restano irrisolti il numero storico completo delle campate, dimensioni e finiture esatte, copertura, altri prospetti e continuità fino al 1913."
+    },
+    "settle": {
+      "en": "Dated views or a survey of the whole façade around 1913.",
+      "it": "Vedute datate o un rilievo dell’intera facciata intorno al 1913."
+    },
+    "notes": [
+      "research/notes/city/period-appearance.md"
+    ]
+  },
+  {
+    "id": "city-east-via-garibaldi-altana",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "places": [
+      "via-garibaldi"
+    ],
+    "status": "source",
+    "text": {
+      "en": "A photograph of 12 August 2023 shows a rooftop altana by the east end of Via Garibaldi, but no source places the deck on a single building component, so its placement is on hold. Its installation date, and whether it stood on 17 September 1997, are unknown.",
+      "it": "Una fotografia del 12 agosto 2023 mostra un’altana sul tetto presso l’estremità orientale di Via Garibaldi, ma nessuna fonte colloca la piattaforma su un singolo corpo di fabbrica, per cui la sua collocazione è sospesa. Non si conoscono la data di installazione né se esistesse il 17 settembre 1997."
+    },
+    "settle": {
+      "en": "A rectified outline of the deck or surveyed control points on the house, with a dated record of its installation.",
+      "it": "Un contorno rettificato della piattaforma o punti di controllo rilevati sulla casa, con un documento datato della sua installazione."
+    },
+    "notes": [
+      "research/notes/districts/castello-today-altana.md"
+    ]
+  }
+]

@@ -1,0 +1,421 @@
+[
+  {
+    "path": "research/data/early-lagoon/README.md",
+    "title": {
+      "en": "Early lagoon landforms",
+      "it": "Forme del paesaggio lagunare nelle prime edizioni"
+    },
+    "summary": {
+      "en": "Explains how the lagoon landscape of the six early editions, 421 to c. 1346, is built: authored proxy outlines and surface heights, three water levels per edition fitted to measured sea-level index points, and four classes from land to channel. It sets out the location controls and shoreline limits at Altinum, Torcello, Ammiana, Sparesera and the inlets, the medieval waterfront at the Molo, Rialto, Giudecca and San Nicolò, and how to regenerate the files.",
+      "it": "Spiega come è costruito il paesaggio lagunare delle sei prime edizioni, dal 421 al 1346 circa: sagome e quote di superficie elaborate come approssimazioni, tre livelli dell’acqua per edizione adattati a punti indice del livello del mare misurati, e quattro classi dalla terra al canale. Illustra i controlli di posizione e i limiti delle rive ad Altino, Torcello, Ammiana, Sparesera e alle bocche di porto, il fronte d’acqua medievale al Molo, a Rialto, alla Giudecca e a San Nicolò, e come rigenerare i file."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500"
+    ],
+    "areas": [
+      "northern-lagoon",
+      "rivoalto",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "early-altinum",
+      "early-torcello",
+      "early-ammiana"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/build.py",
+    "title": {
+      "en": "Lagoon terrain builder",
+      "it": "Generatore del terreno lagunare"
+    },
+    "summary": {
+      "en": "The Python script that partitions the authored landform proxies into non-overlapping polygons for each early edition and the 1500 comparison, classifies each cell at the low, working and high water levels, and adds built ground inside the dated medieval edges. It writes `geometry.json` and `waterway-banks.json`; the bake and tests also import it.",
+      "it": "Lo script Python che suddivide le approssimazioni delle forme del paesaggio in poligoni non sovrapposti per ogni prima edizione e per il confronto del 1500, classifica ogni cella ai livelli d’acqua basso, di lavoro e alto, e aggiunge il suolo edificato entro i margini medievali datati. Scrive `geometry.json` e `waterway-banks.json`; anche l’elaborazione e i test lo importano."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/geometry.json",
+    "title": {
+      "en": "Early lagoon terrain",
+      "it": "Terreno lagunare delle prime edizioni"
+    },
+    "summary": {
+      "en": "The built lagoon landscape for 421 to c. 1346 and the 1500 comparison: for each edition its three water levels and between 55 and 139 polygons, each with its zone, label, sources, proxy surface height and class at each water level. In c. 1200 and c. 1346 it includes built-ground cells cut from the dated medieval edges, which derive in part from OpenStreetMap. The reader draws the early landscape from it.",
+      "it": "Il paesaggio lagunare elaborato dal 421 al 1346 circa e per il confronto del 1500: per ogni edizione i tre livelli dell’acqua e da 55 a 139 poligoni, ciascuno con zona, etichetta, fonti, quota approssimata della superficie e classe a ogni livello dell’acqua. Nel 1200 circa e nel 1346 circa comprende celle di suolo edificato ritagliate dai margini medievali datati, derivati in parte da OpenStreetMap. Il visualizzatore ne ricava il paesaggio delle prime edizioni."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-lagoon/landforms.py",
+    "title": {
+      "en": "Lagoon landform inputs",
+      "it": "Input delle forme del paesaggio lagunare"
+    },
+    "summary": {
+      "en": "The Python module of authoring inputs for the lagoon terrain: the map bounds, each edition’s water levels read from `sea-levels.json`, and the schematic polygon vertices, priorities and proxy heights of landforms and channels, with the medieval site surfaces read from the early medieval record.",
+      "it": "Il modulo Python con gli input del terreno lagunare: i limiti della mappa, i livelli dell’acqua di ogni edizione letti da `sea-levels.json`, e i vertici schematici dei poligoni, le priorità e le quote approssimate di forme del paesaggio e canali, con le superfici dei siti medievali lette dalla scheda medievale."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/reference-1500.md",
+    "title": {
+      "en": "1500 lagoon reference",
+      "it": "Riferimento lagunare del 1500"
+    },
+    "summary": {
+      "en": "Describes the optional 1500 lagoon comparison, which carries the early landscape forward with dated changes: the sources by date, from de’ Barbari’s woodcut to Sabbadino’s charts of 1546–1557 and the 1611 reconstruction, what each supports, and the schematic Grand Canal, Brenta, San Nicolò and Lio Maggiore treatments. It notes that registered archival rasters and their reuse terms are still pending, and how the reader should show the comparison.",
+      "it": "Descrive il confronto lagunare facoltativo del 1500, che porta avanti il paesaggio delle prime edizioni con i cambiamenti datati: le fonti in ordine di data, dalla xilografia di de’ Barbari alle carte di Sabbadino del 1546–1557 e alla ricostruzione del 1611, ciò che ciascuna sostiene e le soluzioni schematiche per Canal Grande, Brenta, San Nicolò e Lio Maggiore. Segnala che le riproduzioni d’archivio registrate e le loro condizioni di riuso sono ancora in sospeso, e come il visualizzatore deve presentare il confronto."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/reference_1500.py",
+    "title": {
+      "en": "1500 lagoon additions",
+      "it": "Aggiunte lagunari del 1500"
+    },
+    "summary": {
+      "en": "The Python module of schematic landforms and channels added or replaced for the 1500 lagoon comparison, such as the woodcut’s urban ground, Giudecca, San Giorgio and the Arsenale basins, the San Nicolò southern approach and the Lio Maggiore outlet, each with its labels, sources and proxy height.",
+      "it": "Il modulo Python con le forme del paesaggio e i canali schematici aggiunti o sostituiti per il confronto lagunare del 1500, come il suolo urbano della xilografia, la Giudecca, San Giorgio e le darsene dell’Arsenale, l’accesso meridionale a San Nicolò e la bocca di Lio Maggiore, ciascuno con etichette, fonti e quota approssimata."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/sea-level-index-points.json",
+    "title": {
+      "en": "Sea-level index points",
+      "it": "Punti indice del livello del mare"
+    },
+    "summary": {
+      "en": "53 measured relative sea-level index points for the lagoon, mostly from the Vacchi et al. (2016) workbook, each with its source, site, material, calibrated age, altitude, indicative meaning and datum. 24 are fitted for the early editions; the others are kept for comparison, as limiting points, as duplicates or because they fall outside the 3,000-year window. It also records the datum ties to ZMPS.",
+      "it": "53 punti indice del livello relativo del mare misurati in laguna, per lo più dal foglio di calcolo di Vacchi e altri (2016), ciascuno con fonte, sito, materiale, età calibrata, quota, significato indicativo e riferimento altimetrico. 24 sono usati nell’adattamento per le prime edizioni; gli altri sono tenuti per confronto, come punti limite, come duplicati o perché fuori dalla finestra di 3.000 anni. Registra anche i collegamenti dei riferimenti allo zero ZMPS."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/sea-levels.json",
+    "title": {
+      "en": "Early edition water levels",
+      "it": "Livelli dell’acqua delle prime edizioni"
+    },
+    "summary": {
+      "en": "The low, working and high water levels for each early edition, in metres relative to the 1897 Punta della Salute datum (ZMPS), from a weighted linear fit of 24 index points (about 0.43 mm a year), with each edition’s uncertainty and the sensitivity cases. The landform builder reads them.",
+      "it": "I livelli d’acqua basso, di lavoro e alto per ogni prima edizione, in metri rispetto allo zero di Punta della Salute del 1897 (ZMPS), da un adattamento lineare ponderato su 24 punti indice (circa 0,43 mm all’anno), con l’incertezza di ogni edizione e i casi di sensibilità. Il generatore delle forme del paesaggio li legge."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/sources.json",
+    "title": {
+      "en": "Early lagoon sources",
+      "it": "Fonti della laguna nelle prime edizioni"
+    },
+    "summary": {
+      "en": "39 source records for the early lagoon landscape, from sea-level and core studies to river and lagoon histories and site studies at Altinum, Ammiana, San Marco and the Giudecca, each with a link and a bilingual note on what the atlas takes from it. Other parts of the reader also cite them.",
+      "it": "39 schede di fonti per il paesaggio lagunare delle prime edizioni, dagli studi sul livello del mare e sui carotaggi alle storie dei fiumi e della laguna e agli studi dei siti di Altino, Ammiana, San Marco e della Giudecca, ciascuna con collegamento e una nota bilingue su ciò che l’atlante ne ricava. Le citano anche altre parti del visualizzatore."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-lagoon/waterway-banks.json",
+    "title": {
+      "en": "Medieval waterway banks",
+      "it": "Rive dei corsi d’acqua medievali"
+    },
+    "summary": {
+      "en": "The bank lines of the dated waterways in c. 1200 and c. 1346, such as the Grand Canal and the Giudecca Canal, written by the terrain builder from the edges of those channels. The reader draws them as lines over the early landscape.",
+      "it": "Le linee di riva dei corsi d’acqua datati nel 1200 circa e nel 1346 circa, come il Canal Grande e il canale della Giudecca, scritte dal generatore del terreno a partire dai margini di quei canali. Il visualizzatore le disegna come linee sul paesaggio delle prime edizioni."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-work/altinum-controls.json",
+    "title": {
+      "en": "Altinum plan registration",
+      "it": "Registrazione delle piante di Altino"
+    },
+    "summary": {
+      "en": "The registration of two published Altinum plans to modern map features: the fit and held-out control points, the affine transform and residuals for each plan (held-out P90 of 19.2 m and 5.8 m), cross-checks between them, and the pixel outlines traced for the city wall, forum, theatres, canal and Campo Rialto. The 421 and c. 540 Altinum records are drawn from these traces.",
+      "it": "La registrazione di due piante pubblicate di Altino su elementi della cartografia moderna: punti di controllo di adattamento e di verifica, trasformazione affine e scarti per ciascuna pianta (90° percentile di verifica di 19,2 m e 5,8 m), riscontri incrociati e le sagome in pixel ricalcate per mura, foro, teatri, canale e Campo Rialto. Le schede di Altino del 421 e del 540 circa derivano da questi ricalchi."
+    },
+    "editions": [
+      "421",
+      "c540"
+    ],
+    "areas": [
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-altinum"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-work/paolino-controls.json",
+    "title": {
+      "en": "Fra Paolino plan control pilot",
+      "it": "Prova dei punti di controllo della pianta di Fra Paolino"
+    },
+    "summary": {
+      "en": "A pilot registration of Fra Paolino’s 14th-century plan of Venice (Marciana Lat. Z. 399, fol. 7r): 12 church symbols read on the library’s web facsimile, each with its pixel position, reading and modern location, eight used to fit and four held out. Held-out errors of about 225 m (affine) and 238 m (thin-plate spline) show the plan cannot place features metrically.",
+      "it": "Una prova di registrazione della pianta di Venezia di Fra Paolino del XIV secolo (Marciana Lat. Z. 399, c. 7r): 12 simboli di chiese letti sul facsimile in rete della biblioteca, ciascuno con posizione in pixel, lettura e localizzazione moderna, otto usati per l’adattamento e quattro per la verifica. Errori di verifica di circa 225 m (affine) e 238 m (spline a lastra sottile) mostrano che la pianta non permette di collocare gli elementi in modo metrico."
+    },
+    "editions": [
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003240.json",
+    "title": {
+      "en": "Austrian cadastre Castello VI registration points",
+      "it": "Punti di registrazione del catasto austriaco, Castello VI"
+    },
+    "summary": {
+      "en": "17 control points for Austrian cadastre sheet Castello VI (ASVE_MA_003240), each a block corner with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "17 punti di controllo per il foglio Castello VI del catasto austriaco (ASVE_MA_003240), ciascuno un angolo d’isolato con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "castello"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003263.json",
+    "title": {
+      "en": "Austrian cadastre Santa Croce III registration points",
+      "it": "Punti di registrazione del catasto austriaco, Santa Croce III"
+    },
+    "summary": {
+      "en": "25 control points for Austrian cadastre sheet Santa Croce III (ASVE_MA_003263), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "25 punti di controllo per il foglio Santa Croce III del catasto austriaco (ASVE_MA_003263), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003270.json",
+    "title": {
+      "en": "Austrian cadastre San Polo I registration points",
+      "it": "Punti di registrazione del catasto austriaco, San Polo I"
+    },
+    "summary": {
+      "en": "15 control points for Austrian cadastre sheet San Polo I (ASVE_MA_003270), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "15 punti di controllo per il foglio San Polo I del catasto austriaco (ASVE_MA_003270), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-polo"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003271.json",
+    "title": {
+      "en": "Austrian cadastre San Polo II registration points",
+      "it": "Punti di registrazione del catasto austriaco, San Polo II"
+    },
+    "summary": {
+      "en": "44 control points for Austrian cadastre sheet San Polo II (ASVE_MA_003271), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "44 punti di controllo per il foglio San Polo II del catasto austriaco (ASVE_MA_003271), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-polo"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003280.json",
+    "title": {
+      "en": "Austrian cadastre Dorsoduro VI registration points",
+      "it": "Punti di registrazione del catasto austriaco, Dorsoduro VI"
+    },
+    "summary": {
+      "en": "13 control points for Austrian cadastre sheet Dorsoduro VI (ASVE_MA_003280), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "13 punti di controllo per il foglio Dorsoduro VI del catasto austriaco (ASVE_MA_003280), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003283.json",
+    "title": {
+      "en": "Austrian cadastre Dorsoduro IX registration points",
+      "it": "Punti di registrazione del catasto austriaco, Dorsoduro IX"
+    },
+    "summary": {
+      "en": "25 control points for Austrian cadastre sheet Dorsoduro IX (ASVE_MA_003283), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "25 punti di controllo per il foglio Dorsoduro IX del catasto austriaco (ASVE_MA_003283), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/survey-registrations/ASVE_MA_003284.json",
+    "title": {
+      "en": "Austrian cadastre Dorsoduro X registration points",
+      "it": "Punti di registrazione del catasto austriaco, Dorsoduro X"
+    },
+    "summary": {
+      "en": "9 control points for Austrian cadastre sheet Dorsoduro X (ASVE_MA_003284), each with its pixel position on the archive’s IIIF image and its ground position from a CTRN Edifici vertex, used to fit the sheet and hold out checks. Withheld from publication until the Archivio di Stato di Venezia clears the use of coordinates read on its sheets.",
+      "it": "9 punti di controllo per il foglio Dorsoduro X del catasto austriaco (ASVE_MA_003284), ciascuno con la posizione in pixel sull’immagine IIIF dell’archivio e la posizione a terra da un vertice CTRN Edifici, usati per adattare il foglio e per le verifiche. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza l’uso di coordinate lette sui suoi fogli."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/parcel-reconciliation/rialto-accademia.json",
+    "title": {
+      "en": "Rialto to Accademia parcel reconciliation",
+      "it": "Confronto particellare da Rialto all’Accademia"
+    },
+    "summary": {
+      "en": "Nine comparisons of 1808 register parcels with their counterparts on three Austrian cadastre sheets, San Marco II, San Polo III and Dorsoduro VI, between Rialto and the Accademia: two match, one changed and six uncertain, each with a bilingual note. It holds the sheet records and control-point pixel positions read on San Marco II, so it is withheld from publication until the Archivio di Stato di Venezia clears that use.",
+      "it": "Nove confronti fra mappali del catasto del 1808 e i corrispondenti su tre fogli del catasto austriaco, San Marco II, San Polo III e Dorsoduro VI, fra Rialto e l’Accademia: due coincidono, uno è cambiato e sei sono incerti, ciascuno con una nota bilingue. Contiene le schede dei fogli e posizioni in pixel di punti di controllo lette su San Marco II, quindi non è pubblicato finché l’Archivio di Stato di Venezia non autorizza questo uso."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-marco",
+      "san-polo",
+      "dorsoduro"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  }
+]
