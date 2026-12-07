@@ -1,0 +1,117 @@
+// Pure helpers for the research page: routes, search and the relations between entries.
+
+const pages = ['note', 'dataset', 'source', 'place', 'ae']
+export const tabs = ['sources', 'notes', 'places', 'questions', 'areas']
+
+/** The page and filters named by a query string. */
+export function parseRoute(search) {
+  const params = new URLSearchParams(search)
+  const page = pages.find(name => params.has(name))
+  const tab = tabs.includes(params.get('tab')) ? params.get('tab') : 'sources'
+  return {
+    page: page ?? 'browse', id: page ? params.get(page) : null, tab,
+    q: params.get('q') ?? '', era: params.get('era') ?? '', district: params.get('district') ?? '',
+    type: params.get('type') ?? '', status: params.get('status') ?? '', show: Number(params.get('show')) || 0,
+  }
+}
+
+/** A query string for the given values, leaving out empty ones. */
+export function routeHref(values) {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(values)) if (value !== undefined && value !== null && value !== '' && value !== 0) params.set(key, String(value))
+  const query = params.toString()
+  return query ? '?' + query : '?'
+}
+
+/** Lower case without accents, so "citta" finds "città". */
+export const normalized = text => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+/** True when every word of the query occurs in one of the fields. */
+export function matchesQuery(fields, query) {
+  const words = normalized(query).split(/\s+/).filter(Boolean)
+  if (!words.length) return true
+  const text = normalized(fields.filter(Boolean).join(' \n '))
+  return words.every(word => text.includes(word))
+}
+
+const sourceFields = source => [source.title, source.creator, source.date, source.holder, source.url, source.note.en, source.note.it]
+const fileFields = entry => [entry.path, entry.title.en, entry.title.it, entry.summary.en, entry.summary.it]
+
+/** The editions and areas a source is used for, from the notes and data files that cite it. */
+export function sourceUse(index, source) {
+  const editions = new Set(), areas = new Set()
+  for (const ref of source.citedBy) {
+    const entry = ref[0] === 'n' ? index.notes[Number(ref.slice(1))] : ref[0] === 'd' ? index.datasets[Number(ref.slice(1))] : null
+    for (const id of entry?.editions ?? []) editions.add(id)
+    for (const id of entry?.areas ?? []) areas.add(id)
+  }
+  return { editions: index.editions.map(era => era.id).filter(id => editions.has(id)), areas: [...areas] }
+}
+
+const inScope = (entry, { era, district }) =>
+  (!era || entry.editions.includes(era)) && (!district || entry.areas.includes(district))
+
+/** Sources that match the search, date, district and type filters, most cited first. */
+export function filterSources(index, route) {
+  return index.sources
+    .map((source, i) => ({ source, i }))
+    .filter(({ source }) => (!route.type || source.type === route.type) && matchesQuery(sourceFields(source), route.q)
+      && ((!route.era && !route.district) || inScope(sourceUse(index, source), route)))
+    .sort((a, b) => b.source.citedBy.length - a.source.citedBy.length || a.source.title.localeCompare(b.source.title))
+}
+
+/** Notes, then data files, that match the filters. `type` picks one kind. */
+export function filterFiles(index, route) {
+  const pick = (kind, list) => list.map((entry, i) => ({ kind, entry, i }))
+    .filter(({ entry }) => inScope(entry, route) && matchesQuery(fileFields(entry), route.q))
+  return [...(route.type !== 'dataset' ? pick('note', index.notes) : []), ...(route.type !== 'note' ? pick('dataset', index.datasets) : [])]
+}
+
+/** Open questions that match the filters. */
+export function filterGaps(index, route) {
+  return index.gaps.filter(gap => (!route.status || gap.status === route.status)
+    && (!route.era || gap.areaEditions.some(key => key.endsWith('/' + route.era)))
+    && (!route.district || gap.areaEditions.some(key => key.startsWith(route.district + '/')))
+    && matchesQuery([gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions], route.q))
+}
+
+/** Places whose name, aliases or observations match the search. */
+export function filterPlaces(index, route) {
+  return index.places.filter(place => matchesQuery([place.name, ...place.aliases, place.district,
+    ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])], route.q))
+}
+
+/** passed, corrections or pending: the independent review stage of an area–edition. */
+export function reviewStatus(stages) {
+  const status = stages?.independent?.status
+  return status === 'passed' ? 'passed' : status === 'corrections-required' ? 'corrections' : 'pending'
+}
+
+/** Notes and data files about one area at one date, and the citywide ones for that date. */
+export function coveringFiles(index, key) {
+  const [area, era] = key.split('/')
+  const dated = entry => !entry.editions.length || entry.editions.includes(era)
+  const all = [...index.notes.map((entry, i) => ({ kind: 'note', entry, i })), ...index.datasets.map((entry, i) => ({ kind: 'dataset', entry, i }))]
+  return {
+    local: all.filter(({ entry }) => entry.areas.includes(area) && dated(entry)),
+    citywide: all.filter(({ entry }) => !entry.areas.length && entry.editions.includes(era)),
+  }
+}
+
+/** Area–editions a file covers: its areas at its dates, or at every date of those areas. */
+export function fileCovers(index, entry) {
+  return index.areaEditions.map(({ key }) => key).filter(key => {
+    const [area, era] = key.split('/')
+    return entry.areas.includes(area) && (!entry.editions.length || entry.editions.includes(era))
+  })
+}
+
+/** Sources grouped by holder, largest group first. */
+export function byHolder(sources) {
+  const groups = new Map()
+  for (const item of sources) {
+    if (!groups.has(item.source.holder)) groups.set(item.source.holder, [])
+    groups.get(item.source.holder).push(item)
+  }
+  return [...groups].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+}

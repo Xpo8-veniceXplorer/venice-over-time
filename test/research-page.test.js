@@ -1,0 +1,91 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
+import { coveringFiles, fileCovers, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
+
+const fixture = {
+  editions: ['1500', 'c1729', '1846'].map(id => ({ id, label: { en: id, it: id } })),
+  areas: [{ id: 'giudecca' }, { id: 'san-polo' }],
+  areaEditions: [{ key: 'giudecca/1846', stages: {} }, { key: 'giudecca/1500', stages: {} }, { key: 'san-polo/1846', stages: {} }],
+  notes: [
+    { path: 'research/notes/districts/giudecca.md', title: { en: 'Giudecca', it: 'Giudecca' }, summary: { en: 's', it: 's' }, editions: ['1846'], areas: ['giudecca'], sources: [0] },
+    { path: 'research/notes/city/period-city.md', title: { en: 'Parcels', it: 'Particelle' }, summary: { en: 's', it: 's' }, editions: ['1846'], areas: [], sources: [1] },
+  ],
+  datasets: [{ path: 'research/data/giudecca.json', title: { en: 'Data', it: 'Dati' }, summary: { en: 's', it: 's' }, editions: [], areas: ['giudecca'], sources: [] }],
+  sources: [
+    { url: 'https://a.org/ughi', title: 'Iconografica rappresentatione', holder: 'Library of Congress', type: 'map', note: { en: 'Città plan', it: 'Pianta' }, citedBy: ['n0', 'csrc/x.js'] },
+    { url: 'https://b.org/austrian', title: 'Austrian sheet', holder: 'ASVe', type: 'archive', note: { en: 'Sheet', it: 'Foglio' }, citedBy: ['n1'] },
+  ],
+}
+
+test('routes keep their filters and name their page', () => {
+  assert.deepEqual(parseRoute('?tab=questions&era=1846&q=Fisola&status=archive'),
+    { page: 'browse', id: null, tab: 'questions', q: 'Fisola', era: '1846', district: '', type: '', status: 'archive', show: 0 })
+  assert.equal(parseRoute('?tab=nonsense').tab, 'sources')
+  assert.deepEqual([parseRoute('?ae=giudecca%2F1846').page, parseRoute('?ae=giudecca%2F1846').id], ['ae', 'giudecca/1846'])
+  assert.equal(routeHref({ note: 'research/notes/a.md', q: '', show: 0 }), '?note=research%2Fnotes%2Fa.md')
+  assert.equal(routeHref({}), '?')
+})
+
+test('search ignores accents and case and needs every word', () => {
+  assert.ok(matchesQuery(['Iconografica rappresentatione della inclita città'], 'CITTA iconografica'))
+  assert.ok(!matchesQuery(['Iconografica'], 'iconografica ughi'))
+  assert.ok(matchesQuery(['anything'], '  '))
+})
+
+test('sources filter by the dates and areas of the files that cite them, most cited first', () => {
+  const route = parseRoute('')
+  assert.deepEqual(filterSources(fixture, route).map(({ i }) => i), [0, 1])
+  assert.deepEqual(filterSources(fixture, { ...route, district: 'giudecca' }).map(({ i }) => i), [0])
+  assert.deepEqual(filterSources(fixture, { ...route, type: 'archive' }).map(({ i }) => i), [1])
+  assert.deepEqual(filterSources(fixture, { ...route, era: '1500' }).map(({ i }) => i), [])
+})
+
+test('an area–edition gathers its own files and the citywide files for its date', () => {
+  const { local, citywide } = coveringFiles(fixture, 'giudecca/1846')
+  assert.deepEqual(local.map(({ entry }) => entry.path), ['research/notes/districts/giudecca.md', 'research/data/giudecca.json'])
+  assert.deepEqual(citywide.map(({ entry }) => entry.path), ['research/notes/city/period-city.md'])
+  assert.deepEqual(fileCovers(fixture, fixture.datasets[0]), ['giudecca/1846', 'giudecca/1500'])
+})
+
+test('review status follows the independent stage', () => {
+  assert.equal(reviewStatus({ independent: { status: 'passed' } }), 'passed')
+  assert.equal(reviewStatus({ independent: { status: 'corrections-required' }, research: { status: 'passed' } }), 'corrections')
+  assert.equal(reviewStatus({ research: { status: 'passed' } }), 'pending')
+})
+
+test('links in a note open notes and data in the directory and other repository files on GitHub', () => {
+  const note = 'research/notes/districts/giudecca.md'
+  assert.equal(noteLink('../city/period-city.md#giudecca-period-mask', note), '?note=research%2Fnotes%2Fcity%2Fperiod-city.md#giudecca-period-mask')
+  assert.equal(noteLink('../../data/district-work/giudecca.json', note), '?dataset=research%2Fdata%2Fdistrict-work%2Fgiudecca.json')
+  assert.equal(noteLink('../../../docs/human-actions.md#actions', note), githubBase + 'docs/human-actions.md#actions')
+  assert.equal(noteLink('https://www.loc.gov/item/2006629148/', note), 'https://www.loc.gov/item/2006629148/')
+  assert.equal(noteLink('#redentore-waterfront', note), '#redentore-waterfront')
+})
+
+test('headings get the anchors GitHub gives them', () => {
+  const seen = new Map()
+  assert.equal(headingSlug('Ordinary housing façades in September 1997', seen), 'ordinary-housing-façades-in-september-1997')
+  assert.equal(headingSlug('c. 1200 &amp; c. 1346 · <em>Gothic</em>', seen), 'c-1200--c-1346--gothic')
+  assert.equal(headingSlug('Ordinary housing façades in September 1997', seen), 'ordinary-housing-façades-in-september-1997-1')
+})
+
+test('a rendered note drops its title, wraps its tables and lists its sections', () => {
+  const { html, headings } = renderNote('research/notes/city/a.md', '# Title\n\nText with [a note](b.md).\n\n## Sources and limits\n\n| a | b |\n|---|---|\n| 1 | 2 |\n')
+  assert.ok(!html.includes('Title'))
+  assert.ok(html.includes('href="?note=research%2Fnotes%2Fcity%2Fb.md"'))
+  assert.ok(html.includes('<div class="table-wrap"><table>'))
+  assert.deepEqual(headings, [{ id: 'sources-and-limits', depth: 2, text: 'Sources and limits' }])
+})
+
+test('the built index links every source to the files that cite it and withholds restricted notes', () => {
+  const index = buildIndex()
+  assert.ok(index.sources.every(source => source.citedBy.length > 0))
+  for (const note of index.notes) for (const i of note.sources) assert.ok(index.sources[i].citedBy.includes('n' + index.notes.indexOf(note)))
+  const restricted = index.notes.filter(note => note.public === false)
+  assert.ok(restricted.length > 0 && restricted.every(note => !note.rendered))
+  const assets = researchAssets()
+  for (const note of restricted) assert.ok(!assets.has(noteFile(note.path)), note.path)
+  assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
+  assert.equal(index.areaEditions.length, 86)
+})

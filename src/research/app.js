@@ -1,0 +1,358 @@
+// The public research directory at /research/ and /it/research/. It reads research/directory.json, built from
+// research/directory/ by scripts/research-page.mjs, and renders each view from the query string.
+import '@fontsource-variable/plus-jakarta-sans'
+import './research.css'
+import { copy } from './copy.js'
+import {
+  byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
+} from './model.js'
+
+const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
+const locale = mount.dataset.locale === 'it' ? 'it' : 'en'
+const root = mount.dataset.root ?? '..'
+const t = copy[locale]
+const mapPath = root + (locale === 'it' ? '/it/' : '/')
+const pageSize = 50
+const early = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346']
+const copyTexts = new Map()
+/** @type {any} */
+let index
+
+const h = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const local = value => (value && typeof value === 'object' ? value[locale] ?? value.en : value) ?? ''
+const edition = id => local(index.editions.find(era => era.id === id)?.label) || id
+const area = id => local(index.areas.find(item => item.id === id)?.name) || id
+const aeLabel = key => area(key.split('/')[0]) + ' · ' + edition(key.split('/')[1])
+const stages = key => index.areaEditions.find(item => item.key === key)?.stages
+const noteHref = path => routeHref({ note: path })
+const datasetHref = path => routeHref({ dataset: path })
+const fileHref = (kind, path) => kind === 'note' ? noteHref(path) : datasetHref(path)
+const github = path => index.github + path
+const sourceIndex = url => index.sources.findIndex(source => source.url === url)
+
+const tag = (text, kind = '') => `<span class="tag${kind ? ' tag--' + kind : ''}">${h(text)}</span>`
+const rights = value => `<span class="rights rights--${h(value)}">${h(t.rights[value])}</span>`
+const licence = value => `<span class="rights rights--${value === 'restricted' ? 'restricted' : 'cleared'}">${h(t.licences[value] ?? value)}</span>`
+const review = key => { const status = reviewStatus(stages(key)); return `<span class="status status--${status}">${h(t.review[status])}</span>` }
+const gapStatus = value => `<span class="status status--gap-${h(value)}">${h(t.gapStatus[value])}</span>`
+const editionTags = ids => ids.map(id => tag(edition(id), 'date')).join('')
+const copyButton = (label, text) => { const id = String(copyTexts.size); copyTexts.set(id, text); return `<button type="button" class="btn btn--ghost" data-copy="${id}">${h(label)}</button>` }
+const citation = title => `${t.brand}, ${t.directory}, “${title}”, ${location.href}, ${t.accessed} ${new Date().toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`
+const crumbs = items => `<nav class="crumbs" aria-label="${h(t.breadcrumb)}">${items.map(([label, href], i) =>
+  (i ? '<span aria-hidden="true">›</span>' : '') + (href ? `<a href="${h(href)}">${h(label)}</a>` : `<span>${h(label)}</span>`)).join('')}</nav>`
+
+function header() {
+  const query = location.search
+  return `<header class="site-header"><div class="site-header__inner">
+    <a class="brand" href="${h(mapPath)}"><span class="brand__mark"></span>${h(t.brand)}</a>
+    <nav class="site-nav" aria-label="${h(t.mainNav)}"><a href="${h(mapPath)}">${h(t.map)}</a><a href="?" aria-current="page">${h(t.research)}</a></nav>
+    <div class="lang"><a href="${h(root + '/research/' + query)}" lang="en"${locale === 'en' ? ' aria-current="true"' : ''}>EN</a><a href="${h(root + '/it/research/' + query)}" lang="it"${locale === 'it' ? ' aria-current="true"' : ''}>IT</a></div>
+  </div></header>`
+}
+
+function footer() {
+  return `<footer class="site-footer"><p>${h(t.downloads)}: <a href="${h(root)}/research/directory.json">JSON</a> · <a href="${h(root)}/research/sources.csv">CSV</a></p>
+    <p>${h(t.licenceLine)} · <a href="${h(github('LICENSE-RESEARCH.md'))}">${h(t.licenceTerms)}</a></p></footer>`
+}
+
+function dateFilter(route) {
+  const chip = era => `<a class="date-chip" href="${h(routeHref({ ...filters(route), era: route.era === era.id ? '' : era.id }))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
+  const group = (label, list) => `<div class="dates__group"><span class="dates__label">${h(label)}</span><div class="dates__row">${list.map(chip).join('')}</div></div>`
+  return `<div class="dates" role="group" aria-label="${h(t.dates)}">${group(t.lagoon, index.editions.filter(era => early.includes(era.id)))}${group(t.city, index.editions.filter(era => !early.includes(era.id)))}</div>`
+}
+
+const filters = route => ({ tab: route.tab === 'sources' ? '' : route.tab, q: route.q, era: route.era, district: route.district, type: route.type, status: route.status })
+
+function pills(label, current, options, key, route) {
+  return `<div class="pills" role="group" aria-label="${h(label)}"><span class="pills__label">${h(label)}</span>${[['', t.all], ...options].map(([value, text]) =>
+    `<a class="pill" href="${h(routeHref({ ...filters(route), [key]: value }))}" aria-pressed="${current === value}">${h(text)}</a>`).join('')}</div>`
+}
+
+function counts() {
+  return [[index.notes.length, t.stats.notes], [index.datasets.length, t.stats.datasets], [index.sources.length, t.stats.sources],
+    [index.places.length, t.stats.places], [index.gaps.length, t.stats.questions]]
+    .map(([n, label]) => `<div class="stat"><b>${n.toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')}</b><span>${h(label)}</span></div>`).join('')
+}
+
+function more(route, shown, total) {
+  if (shown >= total) return ''
+  return `<a class="btn more" href="${h(routeHref({ ...filters(route), show: (route.show || 1) + 1 }))}">${h(t.showMore)} (${total - shown})</a>`
+}
+
+function sourceRow(source, route, active) {
+  const href = routeHref({ ...filters(route), source: source.url, show: route.show })
+  return `<a class="result${active ? ' result--active' : ''}" href="${h(href)}">
+    <span class="result__kind">${h(t.typeOne[source.type])}<span class="result__count">${h(t.citedCount(source.citedBy.length))}</span></span>
+    <span class="result__title">${h(source.title)}</span>
+    <span class="result__meta">${h([source.creator, source.date, source.holder].filter(Boolean).join(' · '))}</span>
+    <span class="result__snippet">${h(local(source.note))}</span>
+    <span class="result__tags">${rights(source.rights)}</span></a>`
+}
+
+function sourcePanel(i) {
+  const source = index.sources[i]
+  if (!source) return `<div class="panel"><div class="panel__section"><p>${h(t.notFound)}</p></div></div>`
+  const use = sourceUse(index, source)
+  const cited = source.citedBy.map(ref => {
+    if (ref[0] === 'c') return `<li><a href="${h(github(ref.slice(1)))}">${h(t.code)}</a><small>${h(ref.slice(1))}</small></li>`
+    const kind = ref[0] === 'n' ? 'note' : 'dataset'
+    const entry = (kind === 'note' ? index.notes : index.datasets)[Number(ref.slice(1))]
+    return `<li><a href="${h(fileHref(kind, entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`
+  })
+  return `<article class="panel" aria-label="${h(source.title)}">
+    <div class="panel__head"><p class="eyebrow">${h(t.typeOne[source.type])} · ${h(t.source)}</p><h2 class="title">${h(source.title)}</h2>
+      <p class="muted">${h([source.creator, source.date].filter(Boolean).join(' · '))}</p>${rights(source.rights)}
+      <div class="panel__actions"><a class="btn btn--primary link-out" href="${h(source.url)}">${h(t.openOriginal)}</a>${copyButton(t.copyCitation, `${source.creator ? source.creator + ', ' : ''}${source.title}${source.date ? ', ' + source.date : ''}, ${source.holder}, ${source.url}`)}${copyButton(t.copyLink, location.href)}</div></div>
+    <section class="panel__section"><h3 class="h4">${h(t.whatItShows)}</h3><p>${h(local(source.note))}</p></section>
+    <section class="panel__section"><h3 class="h4">${h(t.record)}</h3><dl class="meta">
+      ${source.creator ? `<dt>${h(t.creator)}</dt><dd>${h(source.creator)}</dd>` : ''}${source.date ? `<dt>${h(t.date)}</dt><dd>${h(source.date)}</dd>` : ''}
+      <dt>${h(t.holder)}</dt><dd>${h(source.holder)}</dd><dt>${h(t.type)}</dt><dd>${h(t.typeOne[source.type])}</dd>
+      <dt>${h(t.reuse)}</dt><dd>${rights(source.rights)}</dd><dt>${h(t.link)}</dt><dd><a class="url" href="${h(source.url)}">${h(source.url)}</a></dd></dl></section>
+    ${use.editions.length || use.areas.length ? `<section class="panel__section"><h3 class="h4">${h(t.usedFor)}</h3><div class="result__tags">${editionTags(use.editions)}${use.areas.map(id => tag(area(id), 'district')).join('')}</div></section>` : ''}
+    <section class="panel__section"><h3 class="h4">${h(t.citedIn(source.citedBy.length))}</h3><ul class="links">${cited.join('')}</ul></section>
+  </article>`
+}
+
+function fileRow({ kind, entry }) {
+  return `<a class="result" href="${h(fileHref(kind, entry.path))}">
+    <span class="result__kind">${h(kind === 'note' ? t.note : t.dataset)}<span class="result__count">${h(t.citedCount(entry.sources.length, true))}</span></span>
+    <span class="result__title">${h(local(entry.title))}</span>
+    <span class="result__meta mono">${h(entry.path)}</span>
+    <span class="result__snippet">${h(local(entry.summary))}</span>
+    <span class="result__tags">${editionTags(entry.editions)}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</span></a>`
+}
+
+function gapCard(gap) {
+  const keys = gap.areaEditions
+  const shown = keys.slice(0, 4).map(key => `<a class="tag tag--date" href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>`).join('')
+  const places = (gap.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
+    .map(place => `<a class="tag" href="${h(routeHref({ place: place.id }))}">${h(place.name)}</a>`).join('')
+  return `<article class="gap gap--${h(gap.status)}">
+    <div class="gap__head">${gapStatus(gap.status)}${shown}${keys.length > 4 ? tag('+' + (keys.length - 4)) : ''}${places}</div>
+    <p class="gap__text">${h(local(gap.text))}</p>
+    <p class="gap__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
+    <p class="gap__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}${(gap.notes ?? []).map(path => {
+      const note = index.notes.find(entry => entry.path === path)
+      return note ? `<a href="${h(noteHref(path))}">${h(local(note.title))}</a>` : ''
+    }).join('')}</p></article>`
+}
+
+function matrix(eras, caption) {
+  const keys = new Set(index.areaEditions.map(item => item.key))
+  const rows = index.areas.filter(item => eras.some(era => keys.has(item.id + '/' + era)))
+  const open = key => index.gaps.filter(gap => gap.areaEditions.includes(key)).length
+  return `<section class="section"><div class="section__head"><h2>${h(caption)}</h2></div><div class="matrix-wrap"><table class="matrix">
+    <thead><tr><th scope="col">${h(t.area)}</th>${eras.map(era => `<th scope="col">${h(edition(era))}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(row => `<tr><th scope="row">${h(local(row.name))}</th>${eras.map(era => {
+      const key = row.id + '/' + era
+      if (!keys.has(key)) return '<td><span class="cell cell--none">—</span></td>'
+      const status = reviewStatus(stages(key))
+      return `<td><a class="cell cell--${status}" href="${h(routeHref({ ae: key }))}" title="${h(aeLabel(key) + ' · ' + t.review[status])}">${open(key)}<small>${h(t.review[status])}</small></a></td>`
+    }).join('')}</tr>`).join('')}</tbody></table></div></section>`
+}
+
+function browse(route) {
+  const tab = route.tab
+  let body = ''
+  if (tab === 'sources') {
+    const results = filterSources(index, route)
+    const shown = results.slice(0, (route.show || 1) * pageSize)
+    const selected = route.page === 'source' ? sourceIndex(route.id) : -1
+    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', route)}
+      <div class="split${selected >= 0 ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
+      ${shown.map(({ source, i }) => sourceRow(source, route, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(route, shown.length, results.length)}</div>
+      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
+  } else if (tab === 'notes') {
+    const results = filterFiles(index, route)
+    const shown = results.slice(0, (route.show || 1) * pageSize)
+    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', route)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}`
+  } else if (tab === 'places') {
+    const results = filterPlaces(index, route)
+    body = `<p class="list-meta">${h(t.results(results.length))}</p><div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
+      <small>${h(place.district)}</small><h3>${h(place.name)}</h3><p>${h(t.observations(place.observations.length))}${place.forms.length ? ' · ' + h(t.modeled) : ''}</p></a>`).join('')}</div>`
+  } else if (tab === 'questions') {
+    const results = filterGaps(index, route)
+    const shown = results.slice(0, (route.show || 1) * pageSize)
+    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', route)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}
+      <aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>`
+  } else {
+    body = `<p class="lede">${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
+      <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
+  }
+  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', route)
+  return `<main class="page"><p class="eyebrow">${h(t.directory)}</p><h1 class="title">${h(t.title)}</h1><p class="lede">${h(t.lede)}</p>
+    <div class="stat-row">${counts()}</div>
+    <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search__input" type="search" name="q" value="${h(route.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
+    <p class="search__hint">${h(t.searchHint)}</p>
+    ${tab === 'places' ? '' : dateFilter(route)}${tab === 'places' ? '' : districts}
+    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(route), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
+    ${body}</main>`
+}
+
+const tabCount = name => ({ sources: index.sources.length, notes: index.notes.length + index.datasets.length, places: index.places.length, questions: index.gaps.length, areas: index.areaEditions.length })[name].toLocaleString(locale === 'it' ? 'it-IT' : 'en-GB')
+
+function filePage(kind, path) {
+  const list = kind === 'note' ? index.notes : index.datasets
+  const entry = list.find(item => item.path === path)
+  if (!entry) return missing()
+  document.title = local(entry.title) + ' · ' + t.research + ' · ' + t.brand
+  const sources = entry.sources.map(i => ({ source: index.sources[i], i }))
+  const covers = fileCovers(index, entry)
+  const gaps = index.gaps.filter(gap => (gap.notes ?? []).includes(entry.path))
+  const places = (entry.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
+  const list10 = items => items.slice(0, 12).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')
+  const article = entry.public === false ? `<p class="notice">${h(t.withheld)}</p>`
+    : entry.rendered ? `<div class="prose" lang="en" data-note="${h(entry.path)}"><p class="muted">${h(t.loadingNote)}</p></div>`
+      : `<div class="prose"><p>${h(local(entry.summary))}</p><p><a class="link-out" href="${h(github(entry.path))}">${h(t.openFile)}</a></p></div>`
+  return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.notes, routeHref({ tab: 'notes' })], [local(entry.title)]])}
+    <p class="eyebrow">${h(kind === 'note' ? t.note : t.dataset)}</p><h1 class="title">${h(local(entry.title))}</h1>
+    <p class="lede">${h(local(entry.summary))}</p>
+    <div class="result__tags">${editionTags(entry.editions)}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</div>
+    <p class="file-meta"><code>${h(entry.path)}</code> · ${h(t.citedCount(entry.sources.length, true))}</p>
+    <div class="panel__actions"><a class="btn link-out" href="${h(github(entry.path))}">${h(t.github)}</a>${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}</div>
+    <div class="reader">
+      ${entry.headings?.length ? `<nav class="rail rail--toc" aria-label="${h(t.contents)}"><h2 class="h4">${h(t.contents)}</h2><ul class="toc">${entry.headings.filter(item => item.depth === 2).map(item => `<li><a href="#${h(item.id)}">${h(item.text)}</a></li>`).join('')}</ul></nav>` : '<div class="rail rail--toc"></div>'}
+      <article class="reader__body">${t.noteLanguage && entry.rendered ? `<p class="notice notice--language" lang="it">${h(t.noteLanguage)}</p>` : ''}${article}</article>
+      <aside class="rail">
+        ${sources.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesInFile)} (${sources.length})</h2><ul class="links">${list10(sources)}</ul>
+          ${sources.length > 12 ? `<details><summary>${h(t.showAll(sources.length))}</summary><ul class="links">${sources.slice(12).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul></details>` : ''}</div></section>` : ''}
+        ${covers.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.covers)}</h2><ul class="links">${covers.map(key => `<li><a href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>${review(key)}</li>`).join('')}</ul></div></section>` : ''}
+        ${places.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.placesLabel)}</h2><ul class="links">${places.map(place => `<li><a href="${h(routeHref({ place: place.id }))}">${h(place.name)}</a><small>${h(place.district)}</small></li>`).join('')}</ul></div></section>` : ''}
+        ${gaps.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.questionsHere)} (${gaps.length})</h2>${gaps.slice(0, 6).map(gap => `<p class="mini-gap gap--${h(gap.status)}">${gapStatus(gap.status)} ${h(local(gap.text))}</p>`).join('')}
+          ${gaps.length > 6 ? `<a href="${h(routeHref({ tab: 'questions', q: '' }))}">${h(t.allQuestions)}</a>` : ''}</div></section>` : ''}
+      </aside></div></main>`
+}
+
+function placePage(id) {
+  const place = index.places.find(item => item.id === id)
+  if (!place) return missing()
+  document.title = place.name + ' · ' + t.research + ' · ' + t.brand
+  const notes = index.notes.filter(entry => entry.places?.includes(id))
+  const datasets = index.datasets.filter(entry => entry.places?.includes(id))
+  const gaps = index.gaps.filter(gap => gap.places?.includes(id))
+  const sourceLink = (url, text) => sourceIndex(url) >= 0 ? `<a href="${h(routeHref({ source: url }))}">${h(text)}</a>` : `<a class="link-out" href="${h(url)}">${h(text)}</a>`
+  const mapHref = mapPath + '?' + new URLSearchParams({ ...(place.era ? { era: place.era } : {}), place: id }).toString()
+  return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name]])}
+    <p class="eyebrow">${h(t.place)}</p><h1 class="title">${h(place.name)}</h1>
+    <p class="lede">${h([...place.aliases, place.district].filter(Boolean).join(' · '))}</p>
+    ${place.coordinate ? `<p class="file-meta">${h(place.coordinate[0].toFixed(5))}° E, ${h(place.coordinate[1].toFixed(5))}° N${place.coordinateSource ? ' · ' + sourceLink(place.coordinateSource, t.coordinateSource) : ''}</p>` : ''}
+    <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
+    <div class="two-col"><div>
+      <section class="section"><h2>${h(t.acrossTime)}</h2><ol class="timeline">${place.observations.map(item => `<li><span class="timeline__date">${h(local(item.dateLabel) || item.year)}</span>
+        <div><h3>${h(local(item.title))}</h3><p>${h(local(item.text))}</p><p class="timeline__sources">${sourceLink(item.url, item.source)}${item.citations.map(cite => ' · ' + sourceLink(cite.url, local(cite.title))).join('')}</p></div></li>`).join('')}</ol></section>
+      ${place.forms.length ? `<section class="section"><h2>${h(t.forms)}</h2><p class="muted">${h(t.gradesNote)}</p><div class="table-wrap"><table class="forms"><thead><tr><th scope="col">${h(t.date)}</th><th scope="col">${h(t.form)}</th>${t.attributes.map(name => `<th scope="col">${h(name)}</th>`).join('')}<th></th></tr></thead>
+        <tbody>${place.forms.map(form => `<tr><th scope="row">${h(edition(form.edition))}</th><td>${h(form.state === 'absent' ? t.absent : local(form.form))}</td>${[...form.grades].map(grade => `<td><span class="grade grade--${h(grade.toLowerCase())}">${h(grade)}</span></td>`).join('')}
+          <td><a href="${h(mapPath + '?view=3d&era=' + encodeURIComponent(form.edition) + '&place=' + encodeURIComponent(id))}">${h(t.onMapShort)}</a></td></tr>`).join('')}</tbody></table></div></section>` : ''}
+      ${gaps.length ? `<section class="section"><h2>${h(t.questionsHere)}</h2><div class="gaps">${gaps.map(gapCard).join('')}</div></section>` : ''}
+    </div><aside class="rail">
+      ${notes.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.notesLabel)} (${notes.length})</h2><ul class="links">${notes.map(entry => `<li><a href="${h(noteHref(entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`).join('')}</ul></div></section>` : ''}
+      ${datasets.length ? `<section class="panel"><div class="panel__section"><h2 class="h4">${h(t.datasetsLabel)} (${datasets.length})</h2><ul class="links">${datasets.map(entry => `<li><a href="${h(datasetHref(entry.path))}">${h(local(entry.title))}</a><small>${h(entry.path)}</small></li>`).join('')}</ul></div></section>` : ''}
+    </aside></div></main>`
+}
+
+function areaPage(key) {
+  const item = index.areaEditions.find(entry => entry.key === key)
+  if (!item) return missing()
+  const [areaId, era] = key.split('/')
+  document.title = aeLabel(key) + ' · ' + t.research + ' · ' + t.brand
+  const { local: files, citywide } = coveringFiles(index, key)
+  const gaps = index.gaps.filter(gap => gap.areaEditions.includes(key))
+  const sourceIds = [...new Set(files.flatMap(({ entry }) => entry.sources))]
+  const groups = byHolder(sourceIds.map(i => ({ source: index.sources[i], i })))
+  const siblings = index.areaEditions.filter(entry => entry.key.startsWith(areaId + '/')).map(entry => entry.key)
+    .sort((a, b) => index.editions.findIndex(e => e.id === a.split('/')[1]) - index.editions.findIndex(e => e.id === b.split('/')[1]))
+  const neighbours = index.areaEditions.filter(entry => entry.key.endsWith('/' + era) && entry.key !== key).map(entry => entry.key)
+  const stageRows = Object.entries(item.stages).map(([stage, record]) => `<tr><th scope="row">${h(t.stages[stage] ?? stage)}</th><td><span class="status status--${record.status === 'passed' ? 'passed' : 'corrections'}">${h(record.status === 'passed' ? t.review.passed : t.review.corrections)}</span></td>
+    <td>${h(record.date ?? '')}</td><td>${h(local(record.note) || '')}</td></tr>`).join('')
+  const mapHref = mapPath + '?' + new URLSearchParams({ era, view: '3d', ...(areaId === 'lido-mainland-edge' ? { area: areaId } : {}) }).toString()
+  return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.areas, routeHref({ tab: 'areas' })], [aeLabel(key)]])}
+    <p class="eyebrow">${h(t.areaEdition)}</p><h1 class="title">${h(aeLabel(key))} ${review(key)}</h1>
+    <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
+    <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${reviewStatus(stages(other))}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
+    <div class="switcher"><span class="dates__label">${h(t.otherAreas)}</span><div class="dates__row">${neighbours.map(other => `<a class="pill" href="${h(routeHref({ ae: other }))}">${h(area(other.split('/')[0]))}</a>`).join('')}</div></div>
+    <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${sourceIds.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
+    <div class="two-col"><div>
+      <section class="section"><h2>${h(t.reviewLabel)}</h2><div class="table-wrap"><table class="stages"><tbody>${stageRows}</tbody></table></div></section>
+      <section class="section"><h2>${h(t.questionsHere)} (${gaps.length})</h2>${gaps.length ? `<div class="gaps">${gaps.map(gapCard).join('')}</div>` : `<p class="muted">${h(t.noQuestions)}</p>`}</section>
+      <section class="section"><h2>${h(t.aboutArea)} (${files.length})</h2><div class="list">${files.map(fileRow).join('') || `<p class="muted">${h(t.none)}</p>`}</div></section>
+      ${citywide.length ? `<details class="section"><summary><h2>${h(t.citywide)} (${citywide.length})</h2></summary><div class="list">${citywide.map(fileRow).join('')}</div></details>` : ''}
+    </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesByHolder)} (${sourceIds.length})</h2>
+      ${groups.slice(0, 12).map(([holder, list]) => `<h3 class="holder">${h(holder)} <span class="tab__count">${list.length}</span></h3><ul class="links">${list.slice(0, 3).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul>`).join('')}
+    </div></section></aside></div></main>`
+}
+
+function missing() {
+  return `<main class="page"><p>${h(t.notFound)}</p><p><a href="?">${h(t.back)}</a></p></main>`
+}
+
+async function loadNote() {
+  const holder = mount.querySelector('[data-note]')
+  if (!(holder instanceof HTMLElement)) return
+  const path = holder.dataset.note ?? ''
+  try {
+    const response = await fetch(root + '/research/note/' + path.replace(/^research\/notes\//, '').replace(/\.md$/, '').replace(/\//g, '--') + '.html')
+    if (!response.ok) throw new Error(String(response.status))
+    holder.innerHTML = await response.text()
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  } catch {
+    holder.innerHTML = `<p class="notice">${h(t.noteFailed)}</p>`
+  }
+}
+
+function render() {
+  const route = parseRoute(location.search)
+  copyTexts.clear()
+  document.title = t.research + ' · ' + t.brand
+  const page = route.page === 'note' ? filePage('note', route.id) : route.page === 'dataset' ? filePage('dataset', route.id)
+    : route.page === 'place' ? placePage(route.id) : route.page === 'ae' ? areaPage(route.id) : browse(route)
+  const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
+  mount.innerHTML = header() + page + footer()
+  if (search !== null) {
+    const input = mount.querySelector('input[name="q"]')
+    if (input instanceof HTMLInputElement) { input.focus(); input.setSelectionRange(search, search) }
+  }
+  const tabRow = mount.querySelector('.tabs'), current = mount.querySelector('.tab[aria-current="page"]')
+  if (tabRow instanceof HTMLElement && current instanceof HTMLElement) tabRow.scrollLeft = current.offsetLeft - tabRow.offsetLeft - 16
+  loadNote()
+}
+
+function navigate(href, { replace = false, scroll = true } = {}) {
+  history[replace ? 'replaceState' : 'pushState'](null, '', href)
+  render()
+  if (scroll && !location.hash) window.scrollTo(0, 0)
+}
+
+let typing
+mount.addEventListener('input', event => {
+  const input = event.target
+  if (!(input instanceof HTMLInputElement) || input.name !== 'q') return
+  clearTimeout(typing)
+  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value }), { replace: true, scroll: false }), 180)
+})
+mount.addEventListener('submit', event => event.preventDefault())
+mount.addEventListener('click', async event => {
+  const target = /** @type {Element} */ (event.target)
+  const button = target.closest('[data-copy]')
+  if (button instanceof HTMLElement) {
+    await navigator.clipboard?.writeText(copyTexts.get(button.dataset.copy ?? '') ?? '').catch(() => {})
+    button.textContent = t.copied
+    return
+  }
+  const link = target.closest('a')
+  if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const href = link.getAttribute('href') ?? ''
+  if (!href.startsWith('?')) return
+  event.preventDefault()
+  const next = parseRoute(href)
+  const keepPlace = next.page === 'source' && matchMedia('(min-width: 861px)').matches
+  navigate(href, { scroll: !keepPlace })
+})
+window.addEventListener('popstate', render)
+
+fetch(root + '/research/directory.json')
+  .then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json() })
+  .then(data => { index = data; render() })
+  .catch(() => { mount.innerHTML = `<p class="loading">${h(t.loadFailed)}</p>` })
