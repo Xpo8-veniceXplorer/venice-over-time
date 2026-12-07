@@ -4,7 +4,7 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './research.css'
 import { copy } from './copy.js'
 import {
-  byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
+  byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -161,7 +161,7 @@ function browse(route) {
     body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', route)}
       <div class="split${route.page === 'source' ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
       ${shown.map(({ source, i }) => sourceRow(source, route, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(route, shown.length, results.length)}</div>
-      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p><a class="link-out url" href="${h(route.id)}">${h(route.id)}</a></p></div>`
+      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p class="url">${httpUrl(route.id) ? `<a class="link-out" href="${h(httpUrl(route.id))}">${h(route.id)}</a>` : h(route.id)}</p></div>`
         : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
   } else if (tab === 'notes') {
     const results = filterFiles(index, route)

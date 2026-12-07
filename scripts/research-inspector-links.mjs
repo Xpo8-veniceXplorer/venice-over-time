@@ -1,11 +1,13 @@
-// The catalogue links the map's inspector shows, rendered for every place at every date. Code assembles some
+// The catalogue links the map's inspector shows, rendered for every place at every date and every sampled feature
+// and ordinary building in public/reviews/building-draws.json. Code assembles some
 // sources at run time, such as WMS requests and pinned OpenStreetMap versions, so the text scan of src/ cannot
 // see them, yet each one opens its catalogue entry.
 import { editions, places } from '../src/catalog.js'
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { earlyReview } from '../src/early-reader.js'
 import { URLSearchParams } from 'node:url'
-import { reviewPanel } from '../src/review-reader.js'
+import { featureCard, reviewPanel } from '../src/review-reader.js'
+import draws from '../public/reviews/building-draws.json' with { type: 'json' }
 
 const catalogueLinks = html => [...html.matchAll(/href="research\/\?source=([^"]+)"/g)]
   .map(match => new URLSearchParams('source=' + match[1].replace(/&amp;/g, '&')).get('source'))
@@ -19,6 +21,10 @@ export function inspectorLinks() {
   for (const era of editions('en')) {
     if (evidenceEditionIds.includes(era.id)) for (const place of places) add(reviewPanel(era, place, places, '', 'en'), 'src/review-reader.js')
     else add(earlyReview(era, { water: 'working', reading: 'forlati', inspection: '' }, 'en'), 'src/early-reader.js')
+  }
+  for (const packet of draws.packets) {
+    for (const id of packet.mandatory) add(featureCard(packet.eraId, id, 'en'), 'src/review-reader.js')
+    for (const [id] of packet.ordinary) add(featureCard(packet.eraId, 'ordinary-building', 'en', { building_id: id, id }), 'src/review-reader.js')
   }
   return links
 }

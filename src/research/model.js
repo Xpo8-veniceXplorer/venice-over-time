@@ -115,3 +115,13 @@ export function byHolder(sources) {
   }
   return [...groups].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
 }
+
+/** The value as an absolute http or https URL, or null, so a query value never becomes a script link. */
+export function httpUrl(value) {
+  try {
+    const url = new URL(String(value ?? '').trim())
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null
+  } catch {
+    return null
+  }
+}

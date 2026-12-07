@@ -801,5 +801,102 @@
       "en": "A query of Esri’s World Imagery service that returns the capture date and source of the image at one point. The inspector cites it to date the imagery behind a 1997 or Today comparison.",
       "it": "Un’interrogazione del servizio World Imagery di Esri che restituisce la data e la fonte dell’immagine in un punto. L’ispettore la cita per datare l’immagine di un confronto del 1997 o di oggi."
     }
+  },
+  {
+    "url": "https://archive.org/details/labibliotecamarc00frat/page/8/mode/1up",
+    "title": "La Biblioteca Marciana di Venezia, p. 8",
+    "creator": "Luigi Frati",
+    "date": "1909",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Page 8 of Frati’s 1909 account of the Marciana’s new seat in the Zecca. The inspector cites it for the Zecca courtyard in c. 1886.",
+      "it": "Pagina 8 del resoconto di Frati del 1909 sulla nuova sede della Marciana nella Zecca. L’ispettore la cita per il cortile della Zecca nel 1886 circa."
+    }
+  },
+  {
+    "url": "https://archive.org/details/labibliotecamarc00frat/page/52/mode/1up",
+    "title": "La Biblioteca Marciana di Venezia, p. 52",
+    "creator": "Luigi Frati",
+    "date": "1909",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Page 52 of Frati’s 1909 account of the Marciana’s new seat in the Zecca. The inspector cites it for the Zecca courtyard in c. 1886.",
+      "it": "Pagina 52 del resoconto di Frati del 1909 sulla nuova sede della Marciana nella Zecca. L’ispettore la cita per il cortile della Zecca nel 1886 circa."
+    }
+  },
+  {
+    "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00/docs/city-geography.md",
+    "title": "Atlas city bake and generated roofs, pinned at commit 2e7b9a00",
+    "holder": "Venice Over Time (GitHub)",
+    "type": "web",
+    "rights": "own",
+    "note": {
+      "en": "The project’s note on the city bake and its generated roofs, pinned at commit 2e7b9a00. The inspector cites it for walls whose height and roof come from the bake.",
+      "it": "La nota del progetto sulla generazione della città e dei tetti, fissata al commit 2e7b9a00. L’ispettore la cita per i muri la cui altezza e il cui tetto derivano dalla generazione."
+    }
+  },
+  {
+    "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/42412?f=pjson",
+    "title": "IUAV CIRCE catalogue record for aerial frame 35_398, 25 May 1982",
+    "date": "25 May 1982",
+    "holder": "IUAV (CIRCE)",
+    "type": "archive",
+    "rights": "unverified",
+    "note": {
+      "en": "The catalogue record of the aerial frame 35_398 of 25 May 1982, cited in the 1913 building samples of San Polo. Reproduction and derivative permissions need confirmation.",
+      "it": "La scheda di catalogo del fotogramma aereo 35_398 del 25 maggio 1982, citata nei campioni di edifici di San Polo del 1913. I permessi di riproduzione e di elaborazione vanno confermati."
+    }
+  },
+  {
+    "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/41764?f=pjson",
+    "title": "IUAV CIRCE catalogue record for aerial frame 35_458, 28 June 1982",
+    "date": "28 June 1982",
+    "holder": "IUAV (CIRCE)",
+    "type": "archive",
+    "rights": "unverified",
+    "note": {
+      "en": "The catalogue record of the aerial frame 35_458 of 28 June 1982, cited in the 1913 building samples of San Polo. Reproduction and derivative permissions need confirmation.",
+      "it": "La scheda di catalogo del fotogramma aereo 35_458 del 28 giugno 1982, citata nei campioni di edifici di San Polo del 1913. I permessi di riproduzione e di elaborazione vanno confermati."
+    }
+  },
+  {
+    "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziacol/1982veneziacol_35_398.jpg",
+    "title": "1982 colour aerial photograph, flight 1982veneziacol, frame 35_398, preview",
+    "date": "25 May 1982",
+    "holder": "IUAV (CIRCE)",
+    "type": "photo",
+    "rights": "unverified",
+    "note": {
+      "en": "A preview of the colour aerial frame 35_398 of 25 May 1982, cited in the 1913 building samples of San Polo as a later view of the sampled buildings.",
+      "it": "Un’anteprima del fotogramma aereo a colori 35_398 del 25 maggio 1982, citata nei campioni di edifici di San Polo del 1913 come veduta successiva degli edifici campionati."
+    }
+  },
+  {
+    "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziabn/1982veneziabn_35_458.jpg",
+    "title": "1982 black-and-white aerial photograph, flight 1982veneziabn, frame 35_458, preview",
+    "date": "28 June 1982",
+    "holder": "IUAV (CIRCE)",
+    "type": "photo",
+    "rights": "unverified",
+    "note": {
+      "en": "A preview of the black-and-white aerial frame 35_458 of 28 June 1982, cited in the 1913 building samples of San Polo as a later view of the sampled buildings.",
+      "it": "Un’anteprima del fotogramma aereo in bianco e nero 35_458 del 28 giugno 1982, citata nei campioni di edifici di San Polo del 1913 come veduta successiva degli edifici campionati."
+    }
+  },
+  {
+    "url": "https://circe.iuav.it/anteprime/foto-aeree/1982veneziabn/1982veneziabn_35_460.jpg",
+    "title": "1982 black-and-white aerial photograph, flight 1982veneziabn, frame 35_460, preview",
+    "date": "28 June 1982",
+    "holder": "IUAV (CIRCE)",
+    "type": "photo",
+    "rights": "unverified",
+    "note": {
+      "en": "A preview of the black-and-white aerial frame 35_460 of 28 June 1982, cited in the 1913 building samples of San Polo as a later view of the sampled buildings.",
+      "it": "Un’anteprima del fotogramma aereo in bianco e nero 35_460 del 28 giugno 1982, citata nei campioni di edifici di San Polo del 1913 come veduta successiva degli edifici campionati."
+    }
   }
 ]

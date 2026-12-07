@@ -109,3 +109,11 @@ test('open questions match the area and the date on the same area–edition', ()
   assert.deepEqual(filterGaps(index, route).map(item => item.id), ['both'])
   assert.deepEqual(filterGaps(index, { ...route, era: '' }).map(item => item.id), ['split', 'both'])
 })
+
+test('only an http or https source from the query becomes a link', async () => {
+  const { httpUrl } = await import('../src/research/model.js')
+  assert.equal(httpUrl('https://www.loc.gov/item/2006629148/'), 'https://www.loc.gov/item/2006629148/')
+  assert.equal(httpUrl('http://wms.pcn.minambiente.it/ogc?a=1&b=2'), 'http://wms.pcn.minambiente.it/ogc?a=1&b=2')
+  for (const value of ['javascript:alert(1)', ' JaVaScRiPt:alert(1)', 'data:text/html,<script>x</script>', '//evil.org/', 'research/?source=x', ''])
+    assert.equal(httpUrl(value), null, value)
+})
