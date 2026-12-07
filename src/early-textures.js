@@ -283,9 +283,10 @@ const textures = {
       const salicornia = hex('#9b6a42')
       paintField(context, size, 2, (x, y) => {
         const v = community(x, y)
-        if (v < 0.45) return [spartina, Math.min(0.3, (0.45 - v) * 1.4)]
+        // Faint, so the cord-grass and glasswort patches do not read as dark blotches.
+        if (v < 0.45) return [spartina, Math.min(0.15, (0.45 - v) * 0.7)]
         const r = red(x, y)
-        if (r > 0.6) return [salicornia, Math.min(0.2, (r - 0.6) * 1.1)]
+        if (r > 0.6) return [salicornia, Math.min(0.1, (r - 0.6) * 0.55)]
         return null
       })
       // Vegetation grain: thousands of small clumps, each with a shaded side.
@@ -359,29 +360,6 @@ const textures = {
           context.fill()
         })
       }
-      // A few shrubs with a shadow cast to the north-east.
-      for (let i = 0; i < (near ? 90 : 0); i++) {
-        const x = next() * size
-        const y = next() * size
-        const r = 1.4 + next() * 2.2
-        wrapped(size, x, y, r + 3, (cx, cy) => {
-          context.globalAlpha = 0.28
-          context.fillStyle = '#2a2c18'
-          context.beginPath()
-          context.arc(cx + r * 0.7, cy - r * 0.6, r, 0, Math.PI * 2)
-          context.fill()
-          context.globalAlpha = 0.55
-          context.fillStyle = '#4c5a2f'
-          context.beginPath()
-          context.arc(cx, cy, r, 0, Math.PI * 2)
-          context.fill()
-          context.globalAlpha = 0.35
-          context.fillStyle = '#9fa865'
-          context.beginPath()
-          context.arc(cx - r * 0.3, cy + r * 0.25, r * 0.45, 0, Math.PI * 2)
-          context.fill()
-        })
-      }
       context.globalAlpha = 1
     },
   },
@@ -443,8 +421,8 @@ const textures = {
   },
   settled: {
     size: 512,
-    draw(context, size, ratio, near) {
-      const next = random(51)
+    // No trees or plots: the texture lies under the built city and open squares.
+    draw(context, size, ratio) {
       const mottle = noise(size, 3, 52, 5)
       const dust = noise(size, 7, 53, 3)
       const earth = hex('#5f5140')
@@ -457,37 +435,6 @@ const textures = {
         return v > 0.54 ? [pale, Math.min(0.18, (v - 0.54) * 0.6)] : v < 0.46 ? [earth, Math.min(0.16, (0.46 - v) * 0.6)] : null
       })
       paintGrain(context, size, ratio, 0.05, 54)
-      if (!near) return
-      // Scattered clumps of trees; no tracks or plots that could read as mapped features.
-      for (let i = 0; i < 9; i++) {
-        const x = next() * size
-        const y = next() * size
-        const w = 12 + next() * 26
-        const h = 9 + next() * 18
-        for (let t = 0; t < 3 + next() * 5; t++) {
-          const tx = x + (next() - 0.5) * (w + 22)
-          const ty = y + (next() - 0.5) * (h + 22)
-          const r = 1.4 + next() * 2.2
-          wrapped(size, tx, ty, r + 4, (cx, cy) => {
-            context.globalAlpha = 0.26
-            context.fillStyle = '#2b2a1c'
-            context.beginPath()
-            context.arc(cx + r * 0.8, cy - r * 0.7, r, 0, Math.PI * 2)
-            context.fill()
-            context.globalAlpha = 0.62
-            context.fillStyle = '#4f6034'
-            context.beginPath()
-            context.arc(cx, cy, r, 0, Math.PI * 2)
-            context.fill()
-            context.globalAlpha = 0.35
-            context.fillStyle = '#93a061'
-            context.beginPath()
-            context.arc(cx - r * 0.3, cy + r * 0.3, r * 0.5, 0, Math.PI * 2)
-            context.fill()
-          })
-        }
-      }
-      context.globalAlpha = 1
     },
   },
 }
