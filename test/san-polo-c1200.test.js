@@ -129,7 +129,8 @@ test('c. 1200 San Polo cards name the source readings and distinguish terrain fr
         assert.ok(card.includes(`data-review-feature="${siteId}"`))
         assert.ok(card.includes(new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format([-1.97, 0.18][index]) + ' m ZMPS'))
       }
-      for (const [zone, count] of [['flats', flatsParts], ['north', 2], ['south', 2]]) {
+      // The basin took the second southern piece, which lay off the Molo.
+      for (const [zone, count] of [['flats', flatsParts], ['north', 2], ['south', 1]]) {
         for (let part = 1; part <= count; part++) {
           const id = `c1200-rivoalto-${zone}-${part}`
           const card = landscape(id, water)

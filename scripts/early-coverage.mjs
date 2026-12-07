@@ -92,7 +92,7 @@ const landscapeAreas = {
   'rivoalto-south': ['san-marco', 'san-polo'],
   'san-francesco-bank': [north],
   'san-francesco-marsh': [north],
-  'san-marco-basin': ['san-marco'],
+  'san-marco-basin': ['castello', 'dorsoduro', 'san-marco'],
   'san-marco-settlement-ground': ['san-marco'],
   'san-marco-tidal-basin': ['san-marco'],
   'san-nicolo-inlet': [edge],
