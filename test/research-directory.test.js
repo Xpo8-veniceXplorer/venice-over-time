@@ -36,6 +36,14 @@ test('links lose trailing prose punctuation and unmatched brackets but keep thei
 test('links that are not citations are not catalogued', () => {
   assert.deepEqual(extractLinks('`https://iiif.example.org/${id}/full` http://www.w3.org/2000/svg http://127.0.0.1:4188 https://ok.org'), ['https://ok.org'])
   assert.deepEqual(extractLinks('"https://a.org/x" "https://a.org/x"'), ['https://a.org/x'])
+  assert.deepEqual(extractLinks("const href = 'https://www.openstreetmap.org/way/' + id, other = \"https://b.org/\""), ['https://b.org/'])
+})
+
+test('a CSV field ends its link but a comma inside prose or a query does not', () => {
+  const row = 'zattere,https://www.openstreetmap.org/way/171137028/history/12,0.9489,127160w,Bare\nASVE_MA_1,https://a.org/rec,https://b.org/manifest\n'
+  assert.deepEqual(extractLinks(row, { csv: true }),
+    ['https://www.openstreetmap.org/way/171137028/history/12', 'https://a.org/rec', 'https://b.org/manifest'])
+  assert.deepEqual(extractLinks('https://wms.org/ogc?bbox=12.3,45.4,12.4,45.5&width=10, then'), ['https://wms.org/ogc?bbox=12.3,45.4,12.4,45.5&width=10'])
 })
 
 test('a complete entry set passes its field checks', () => {

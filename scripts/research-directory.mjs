@@ -9,7 +9,7 @@ export const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 export const editionIds = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 export const sourceTypes = ['map', 'archive', 'book', 'article', 'view', 'photo', 'dataset', 'map-feature', 'image', 'encyclopedia', 'web']
 export const sourceRights = ['cleared', 'holder', 'own', 'unverified', 'restricted']
-export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC0-1.0', 'restricted']
+export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC0-1.0', 'MIT', 'restricted']
 export const gapStatuses = ['archive', 'rights', 'source', 'contested']
 
 const binary = /\.(gz|png|jpe?g|pbf|woff2?)$/
@@ -42,12 +42,16 @@ export function cleanLink(link) {
   }
 }
 
-/** Every distinct link in a text. A link that a template literal finishes at run time is skipped. */
-export function extractLinks(text) {
+/**
+ * Every distinct link in a text. A link that code finishes at run time, by a template literal or by joining
+ * strings, is skipped. In CSV a comma ends the field, so it ends the link.
+ */
+export function extractLinks(text, { csv = false } = {}) {
   const links = new Set()
-  for (const match of text.matchAll(/https?:\/\/[^\s"'<>`\]\\{}|^]+/g)) {
-    const next = text[match.index + match[0].length]
-    if (next === '$' || next === '{') continue
+  const pattern = csv ? /https?:\/\/[^\s"'<>`\]\\{}|^,]+/g : /https?:\/\/[^\s"'<>`\]\\{}|^]+/g
+  for (const match of text.matchAll(pattern)) {
+    const rest = text.slice(match.index + match[0].length, match.index + match[0].length + 8)
+    if (/^[${]|^['"`]\s*\+/.test(rest)) continue
     const url = cleanLink(match[0])
     if (!ignoredLinks.test(url) && /^https?:\/\/[^/]+\.[^/]+/.test(url)) links.add(url)
   }
@@ -57,7 +61,7 @@ export function extractLinks(text) {
 /** Map of each cited link to the sorted files that cite it. */
 export function citations(root = repoRoot, files = researchFiles(root).cited) {
   const cited = new Map()
-  for (const path of files) for (const url of extractLinks(readFileSync(join(root, path), 'utf8'))) {
+  for (const path of files) for (const url of extractLinks(readFileSync(join(root, path), 'utf8'), { csv: path.endsWith('.csv') })) {
     if (!cited.has(url)) cited.set(url, [])
     cited.get(url).push(path)
   }
