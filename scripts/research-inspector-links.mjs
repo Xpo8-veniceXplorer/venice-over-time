@@ -12,6 +12,8 @@ import draws from '../public/reviews/building-draws.json' with { type: 'json' }
 const catalogueLinks = html => [...html.matchAll(/href="research\/\?source=([^"]+)"/g)]
   .map(match => new URLSearchParams('source=' + match[1].replace(/&amp;/g, '&')).get('source'))
 
+const surfaces = [{}, { tier: 'wall', base: 0, height: 10, wall_height: 10 }, { tier: 'roof' }, { tier: 'ridge' }]
+
 /** @returns {Map<string, string[]>} each linked source with the module that renders the link */
 export function inspectorLinks() {
   const links = new Map()
@@ -24,7 +26,9 @@ export function inspectorLinks() {
   }
   for (const packet of draws.packets) {
     for (const id of packet.mandatory) add(featureCard(packet.eraId, id, 'en'), 'src/review-reader.js')
-    for (const [id] of packet.ordinary) add(featureCard(packet.eraId, 'ordinary-building', 'en', { building_id: id, id }), 'src/review-reader.js')
+    // A sampled building opens as a wall, a roof or a ridge, and some cards show their evidence only on one of them.
+    for (const [id] of packet.ordinary) for (const part of surfaces)
+      add(featureCard(packet.eraId, 'ordinary-building', 'en', { building_id: id, id, ...part }), 'src/review-reader.js')
   }
   return links
 }
