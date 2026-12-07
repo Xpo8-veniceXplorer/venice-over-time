@@ -34,6 +34,7 @@ import { sanLucaFrontage } from './san-luca-frontage.js'
 import { dorsoduro1846Disposition, dorsoduro1846Palette } from './dorsoduro-1846-ordinary.js'
 import { marketGrades1997, marketPlan1901, marketReport1908, marketRoof1997, sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { grassiGardenDisposition } from './grassi-garden-1913.js'
+import { researchLink } from './research-links.js'
 
 export { areaReviewNotes, attributeName, cadastreCredit, gradeLegend }
 export { reviewWords } from './review-common.js'
@@ -48,7 +49,7 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 
 function sourceLink(source, locale) {
   const credit = source.rights?.[locale] ?? source.credit
-  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''}</li>`
+  return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''} · ${researchLink('source', { source: source.url }, locale)}</li>`
 }
 
 const dorsoduroTodayAuditPath = '/reviews/district-audits/dorsoduro-today.json'
@@ -625,6 +626,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
     <details><summary>${h(t.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(t.gradingNote)}</p></details>
     <details id="trace-chooser"><summary>${h(t.traceGo)}</summary><div></div></details>
     ${featureCard(era.id, place.id, locale, { id: place.id })}
+    <p>${researchLink('place', { place: place.id }, locale)}</p>
     ${evidenceCardsFor('place', era.id, { place: place.id }).map(({ feature }) => `<details>
       <summary>${h(featureEvidence(era.id, feature).form[locale])}</summary>
       ${featureCard(era.id, feature, locale)}</details>`).join('')}
@@ -649,7 +651,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
           <p><a href="${h(releasePath(row.fixedPacketAudit.record))}" download>${h(fixedPacketLabel)}</a></p>` : ''}
         ${row.areaId === dorsoduroTodayAudit.area && era.id === dorsoduroTodayAudit.edition
           ? `<p>${dorsoduroTodayDownload(locale)}</p>` : ''}
-        ${areaReviewNotes(row.review, locale)}
+        ${areaReviewNotes(row.review, locale, { key: row.areaId + '/' + row.eraId })}
         ${row.fixedAudit ? `<p><a href="${h(releasePath(row.fixedAudit.record))}" download>${h(t.fixedAudit)}</a></p>` : ''}
         ${row.areaId === 'castello' && castelloInspector ? `<p>${h(castelloInspector.note[locale])}</p>
           <details><summary>${locale === 'it' ? 'Confronti e questioni aperte' : 'Comparisons and open questions'}</summary>

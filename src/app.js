@@ -22,6 +22,7 @@ import { arcadeReading } from './grand-canal-arcades.js'
 import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth.js'
 import { rialtoComparisonView } from './rialto-comparison-views.js'
 import { sanPoloMarket1997 } from './san-polo-market-1997.js'
+import { researchLink } from './research-links.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -232,6 +233,7 @@ function renderStory() {
       <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    <p class="research-place">${researchLink('place', { place: p.id }, locale)}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   positionReviewButton()
 }

@@ -89,3 +89,11 @@ test('the built index links every source to the files that cite it and withholds
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
   assert.equal(index.areaEditions.length, 86)
 })
+
+test('the map links into the research page by id, beside its own language', async () => {
+  const { researchHref, researchLink } = await import('../src/research-links.js')
+  assert.equal(researchHref({ source: 'https://a.org/x?y=1&z=2' }), 'research/?source=https%3A%2F%2Fa.org%2Fx%3Fy%3D1%26z%3D2')
+  assert.equal(researchHref({ ae: 'giudecca/1846' }), 'research/?ae=giudecca%2F1846')
+  assert.ok(researchLink('place', { place: 'ponte-di-rialto' }, 'it').includes('>Tutta la ricerca su questo luogo</a>'))
+  assert.deepEqual(parseRoute(researchHref({ ae: 'giudecca/1846' }).slice('research/'.length)), { ...parseRoute(''), page: 'ae', id: 'giudecca/1846' })
+})
