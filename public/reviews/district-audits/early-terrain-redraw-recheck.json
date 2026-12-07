@@ -1,0 +1,105 @@
+{
+  "title": "Re-check needed after the terrain redraw before 900",
+  "stage": "archaeology",
+  "status": "corrections-required",
+  "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+  "date": "2026-12-07",
+  "record": "/reviews/district-audits/early-terrain-redraw-recheck.json",
+  "keys": [
+    "lido-mainland-edge/421",
+    "lido-mainland-edge/c540",
+    "lido-mainland-edge/c700",
+    "lido-mainland-edge/c840",
+    "northern-lagoon/421",
+    "northern-lagoon/c540",
+    "northern-lagoon/c700",
+    "northern-lagoon/c840",
+    "rivoalto/421",
+    "rivoalto/c540",
+    "rivoalto/c700",
+    "rivoalto/c840"
+  ],
+  "note": {
+    "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+    "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
+  },
+  "provenance": {
+    "en": "Recorded at the owner’s direction by the agent that redrew the terrain. It is a flag, not a review: it withdraws acceptance until the archaeology stage is re-run on the redrawn cells.",
+    "it": "Registrato su indicazione del titolare dall’agente che ha ridisegnato il terreno. È una segnalazione, non una revisione: sospende l’accettazione finché la fase archeologica non viene ripetuta sulle unità ridisegnate."
+  },
+  "changes": [
+    "Each authored outline before 900 is a smooth curve through its vertices; edges on the map frame stay straight.",
+    "The natural channels and salt marshes of the 2002 lagoon bathymetry (Sarretta et al., CC BY 4.0) lie under the drawn landforms, without the dredged channels and about 50 m clear of each site. The open basin between them is shallow tidal flat.",
+    "Rivoalto is an archipelago: the c. 1200 ground split by its widened rii and the Grand Canal. The drawn northern and southern islands keep only that ground; the rest is marsh, except where the drawn Dorsoduro flats keep priority, because Dorsoduro was reclaimed only in the third quarter of the ninth century.",
+    "Each terrain zone before 900 is one multipolygon record. Ids ending in -1 now name whole zones; the earlier findings refer to the former per-part cells.",
+    "Three c. 840 sites now stand on marsh rather than tidal flat: the Ca’ Foscari and Malibran reclaimed ground and the Olivolo castle. No site stands in a channel."
+  ],
+  "recheck": [
+    "Grades, notes and sources of every terrain record in the 12 rows.",
+    "The terrain class beneath each site record in each water scenario.",
+    "The reader’s counts and areas of water-sensitive cells against the polygon audit.",
+    "Whether the 2002 channels and salt marshes, and the c. 1200 rii, are acceptable proxies for each edition."
+  ],
+  "rows": {
+    "rivoalto/421": {
+      "terrainRecords": 10,
+      "sensitiveRecords": 5,
+      "sensitiveAreaKm2": 4.06
+    },
+    "northern-lagoon/421": {
+      "terrainRecords": 23,
+      "sensitiveRecords": 10,
+      "sensitiveAreaKm2": 67.64
+    },
+    "lido-mainland-edge/421": {
+      "terrainRecords": 11,
+      "sensitiveRecords": 2,
+      "sensitiveAreaKm2": 46.6
+    },
+    "rivoalto/c540": {
+      "terrainRecords": 10,
+      "sensitiveRecords": 5,
+      "sensitiveAreaKm2": 6.69
+    },
+    "northern-lagoon/c540": {
+      "terrainRecords": 25,
+      "sensitiveRecords": 12,
+      "sensitiveAreaKm2": 66.52
+    },
+    "lido-mainland-edge/c540": {
+      "terrainRecords": 11,
+      "sensitiveRecords": 3,
+      "sensitiveAreaKm2": 95.94
+    },
+    "rivoalto/c700": {
+      "terrainRecords": 10,
+      "sensitiveRecords": 2,
+      "sensitiveAreaKm2": 4.79
+    },
+    "northern-lagoon/c700": {
+      "terrainRecords": 24,
+      "sensitiveRecords": 10,
+      "sensitiveAreaKm2": 66.57
+    },
+    "lido-mainland-edge/c700": {
+      "terrainRecords": 11,
+      "sensitiveRecords": 3,
+      "sensitiveAreaKm2": 95.12
+    },
+    "rivoalto/c840": {
+      "terrainRecords": 12,
+      "sensitiveRecords": 2,
+      "sensitiveAreaKm2": 2.03
+    },
+    "northern-lagoon/c840": {
+      "terrainRecords": 24,
+      "sensitiveRecords": 11,
+      "sensitiveAreaKm2": 72.4
+    },
+    "lido-mainland-edge/c840": {
+      "terrainRecords": 11,
+      "sensitiveRecords": 3,
+      "sensitiveAreaKm2": 94.93
+    }
+  }
+}

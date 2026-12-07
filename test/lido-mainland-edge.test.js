@@ -30,7 +30,8 @@ test('Lido terrain has no roof grade and the San Nicolò opening is labelled sch
   for (const eraId of eras) {
     const features = new Map(earlyLandscape(eraId).features.map(feature => [feature.id, feature.properties]))
     const ids = edgeTerrain(eraId).map(record => record.id)
-    assert.ok(ids.length > 20)
+    // Before 900 each terrain zone is one record.
+    assert.ok(ids.length >= 10)
     for (const id of ids) assert.equal(features.get(id).grades.roof, 'N', id)
     assert.deepEqual(features.get(`${eraId}-san-nicolo-inlet-1`).label,
       { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' })
@@ -38,7 +39,7 @@ test('Lido terrain has no roof grade and the San Nicolò opening is labelled sch
 })
 
 test('each Lido row states the number and area of its water-sensitive cells', () => {
-  const count = { en: { 3: 'Three', 9: 'Nine', 10: 'Ten' }, it: { 3: 'Tre', 9: 'Nove', 10: 'Dieci' } }
+  const count = { en: { 2: 'Two', 3: 'Three' }, it: { 2: 'Due', 3: 'Tre' } }
   for (const eraId of eras) {
     const sensitive = edgeTerrain(eraId).filter(record => record.sensitive)
     const km2 = sensitive.reduce((sum, record) => sum + record.polygons.reduce((m2, part) => m2 + part.areaM2, 0), 0) / 1e6

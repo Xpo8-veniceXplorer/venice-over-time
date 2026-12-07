@@ -43,15 +43,8 @@ const terrain421Grades = {
   '421-costanziaco-la-cura-1': { roof: 'N', date: 'D' },
   '421-east-barrier-1': { roof: 'N', date: 'D' },
   '421-lagoon-1': { roof: 'N', date: 'D' },
-  '421-lagoon-2': { roof: 'N', date: 'D' },
-  '421-lagoon-3': { roof: 'N', date: 'D' },
-  '421-lagoon-4': { roof: 'N', date: 'D' },
-  '421-lagoon-5': { roof: 'N', date: 'D' },
   '421-landward-marsh-1': { roof: 'N', date: 'D' },
-  '421-landward-marsh-2': { roof: 'N', date: 'D' },
-  '421-landward-marsh-3': { roof: 'N', date: 'D' },
   '421-lido-barrier-1': { roof: 'N', date: 'D' },
-  '421-lido-barrier-2': { roof: 'N', date: 'D' },
   '421-mainland-1': { roof: 'N', date: 'D' },
   '421-malamocco-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   '421-murano-flats-1': { roof: 'N', date: 'D' },
@@ -60,22 +53,14 @@ const terrain421Grades = {
   '421-san-francesco-marsh-1': { roof: 'N', date: 'D' },
   '421-san-nicolo-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   '421-sant-erasmo-1': { roof: 'N', date: 'D' },
-  '421-sant-erasmo-2': { roof: 'N', date: 'D' },
   '421-sant-erasmo-inlet-1': { roof: 'N', position: 'D', date: 'D' },
-  '421-sant-erasmo-inlet-2': { roof: 'N', position: 'D', date: 'D' },
   '421-sile-inflow-1': { roof: 'N', position: 'D', date: 'D' },
   '421-torcello-channel-1': { roof: 'N', position: 'D', date: 'D' },
   '421-torcello-delta-1': { roof: 'N', date: 'D' },
-  '421-torcello-delta-2': { roof: 'N', date: 'D' },
   '421-torcello-occupation-1': { roof: 'N' },
   '421-torcello-shore-1': { roof: 'N', date: 'D' },
   '421-treporti-flats-1': { roof: 'N', date: 'D' },
   '421-western-flats-1': { roof: 'N', date: 'D' },
-  '421-western-flats-2': { roof: 'N', date: 'D' },
-  '421-western-flats-3': { roof: 'N', date: 'D' },
-  '421-western-flats-4': { roof: 'N', date: 'D' },
-  '421-western-flats-5': { roof: 'N', date: 'D' },
-  '421-western-flats-6': { roof: 'N', date: 'D' },
 }
 
 // Individually reviewed c540 cells; no other edition changes.
@@ -95,43 +80,16 @@ const terrain540Grades = {
   "c540-lagoon-1": {
     "date": "D"
   },
-  "c540-lagoon-2": {
-    "date": "D"
-  },
-  "c540-lagoon-3": {
-    "date": "D"
-  },
-  "c540-lagoon-4": {
-    "date": "D"
-  },
-  "c540-lagoon-5": {
-    "date": "D"
-  },
   "c540-landward-marsh-1": {
     "date": "D"
   },
-  "c540-landward-marsh-2": {
-    "date": "D"
-  },
-  "c540-landward-marsh-3": {
-    "date": "D"
-  },
-  "c540-landward-marsh-4": {
-    "date": "D"
-  },
   "c540-mainland-1": {
-    "date": "D"
-  },
-  "c540-mainland-2": {
     "date": "D"
   },
   "c540-murano-flats-1": {
     "date": "D"
   },
   "c540-northern-margin-1": {
-    "date": "D"
-  },
-  "c540-northern-margin-2": {
     "date": "D"
   },
   "c540-piave-vecchia-1": {
@@ -144,14 +102,7 @@ const terrain540Grades = {
   "c540-sant-erasmo-1": {
     "date": "D"
   },
-  "c540-sant-erasmo-2": {
-    "date": "D"
-  },
   "c540-sant-erasmo-inlet-1": {
-    "position": "D",
-    "date": "D"
-  },
-  "c540-sant-erasmo-inlet-2": {
     "position": "D",
     "date": "D"
   },
@@ -164,9 +115,6 @@ const terrain540Grades = {
     "date": "D"
   },
   "c540-torcello-delta-1": {
-    "date": "D"
-  },
-  "c540-torcello-delta-2": {
     "date": "D"
   },
   "c540-torcello-shore-1": {
@@ -182,71 +130,30 @@ const lidoTerrainGrades = {
   'c540-adriatic-1': { roof: 'N', date: 'D' },
   'c540-east-barrier-1': { roof: 'N', date: 'D' },
   'c540-lagoon-1': { roof: 'N', date: 'D' },
-  'c540-lagoon-2': { roof: 'N', date: 'D' },
-  'c540-lagoon-3': { roof: 'N', date: 'D' },
-  'c540-lagoon-4': { roof: 'N', date: 'D' },
-  'c540-lagoon-5': { roof: 'N', date: 'D' },
   'c540-landward-marsh-1': { roof: 'N', date: 'D' },
-  'c540-landward-marsh-2': { roof: 'N', date: 'D' },
-  'c540-landward-marsh-3': { roof: 'N', date: 'D' },
-  'c540-landward-marsh-4': { roof: 'N', date: 'D' },
   'c540-lido-barrier-1': { roof: 'N', date: 'D' },
-  'c540-lido-barrier-2': { roof: 'N', date: 'D' },
   'c540-mainland-1': { roof: 'N', date: 'D' },
-  'c540-mainland-2': { roof: 'N', date: 'D' },
   'c540-malamocco-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c540-san-nicolo-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c540-western-flats-1': { roof: 'N', date: 'D' },
-  'c540-western-flats-2': { roof: 'N', date: 'D' },
-  'c540-western-flats-3': { roof: 'N', date: 'D' },
-  'c540-western-flats-4': { roof: 'N', date: 'D' },
-  'c540-western-flats-5': { roof: 'N', date: 'D' },
-  'c540-western-flats-6': { roof: 'N', date: 'D' },
   'c700-adriatic-1': { roof: 'N', date: 'D' },
   'c700-east-barrier-1': { roof: 'N', date: 'D' },
   'c700-lagoon-1': { roof: 'N', date: 'D' },
-  'c700-lagoon-2': { roof: 'N', date: 'D' },
-  'c700-lagoon-3': { roof: 'N', date: 'D' },
-  'c700-lagoon-4': { roof: 'N', date: 'D' },
-  'c700-lagoon-5': { roof: 'N', date: 'D' },
   'c700-landward-marsh-1': { roof: 'N', date: 'D' },
-  'c700-landward-marsh-2': { roof: 'N', date: 'D' },
-  'c700-landward-marsh-3': { roof: 'N', date: 'D' },
-  'c700-landward-marsh-4': { roof: 'N', date: 'D' },
   'c700-lido-barrier-1': { roof: 'N', date: 'D' },
-  'c700-lido-barrier-2': { roof: 'N', date: 'D' },
   'c700-mainland-1': { roof: 'N', date: 'D' },
-  'c700-mainland-2': { roof: 'N', date: 'D' },
   'c700-malamocco-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c700-san-nicolo-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c700-western-flats-1': { roof: 'N', date: 'D' },
-  'c700-western-flats-2': { roof: 'N', date: 'D' },
-  'c700-western-flats-3': { roof: 'N', date: 'D' },
-  'c700-western-flats-4': { roof: 'N', date: 'D' },
-  'c700-western-flats-5': { roof: 'N', date: 'D' },
-  'c700-western-flats-6': { roof: 'N', date: 'D' },
   'c840-adriatic-1': { roof: 'N', date: 'D' },
   'c840-east-barrier-1': { roof: 'N', date: 'D' },
   'c840-lagoon-1': { roof: 'N', date: 'D' },
-  'c840-lagoon-2': { roof: 'N', date: 'D' },
-  'c840-lagoon-3': { roof: 'N', date: 'D' },
-  'c840-lagoon-4': { roof: 'N', date: 'D' },
-  'c840-lagoon-5': { roof: 'N', date: 'D' },
   'c840-landward-marsh-1': { roof: 'N', date: 'D' },
-  'c840-landward-marsh-2': { roof: 'N', date: 'D' },
-  'c840-landward-marsh-3': { roof: 'N', date: 'D' },
-  'c840-landward-marsh-4': { roof: 'N', date: 'D' },
   'c840-lido-barrier-1': { roof: 'N', date: 'D' },
-  'c840-lido-barrier-2': { roof: 'N', date: 'D' },
   'c840-mainland-1': { roof: 'N', date: 'D' },
-  'c840-mainland-2': { roof: 'N', date: 'D' },
   'c840-malamocco-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c840-san-nicolo-inlet-1': { roof: 'N', position: 'D', date: 'D' },
   'c840-western-flats-1': { roof: 'N', date: 'D' },
-  'c840-western-flats-2': { roof: 'N', date: 'D' },
-  'c840-western-flats-3': { roof: 'N', date: 'D' },
-  'c840-western-flats-4': { roof: 'N', date: 'D' },
-  'c840-western-flats-5': { roof: 'N', date: 'D' },
 }
 
 // Terrain dates and local channel positions checked against the Rivoalto excavation record.
@@ -256,35 +163,63 @@ const rivoaltoTerrainGrades = {
   'c700-olivolo-channel-1': { date: 'D', position: 'D' },
   'c700-rivoalto-channel-1': { date: 'D', position: 'D' },
   'c700-rivoalto-flats-1': { date: 'D' },
-  'c700-rivoalto-flats-2': { date: 'D' },
-  'c700-rivoalto-flats-3': { date: 'D' },
-  'c700-rivoalto-flats-4': { date: 'D' },
-  'c700-rivoalto-flats-5': { date: 'D' },
-  'c700-rivoalto-flats-6': { date: 'D' },
   'c700-rivoalto-north-1': { date: 'D' },
-  'c700-rivoalto-north-2': { date: 'D' },
   'c700-rivoalto-south-1': { date: 'D' },
-  'c700-rivoalto-south-2': { date: 'D' },
+  'c700-rivoalto-creeks-1': { date: 'D' },
+  'c700-rivoalto-marsh-islands-1': { date: 'D' },
   'c840-dorsoduro-flats-1': { date: 'D' },
   'c840-olivolo-1': { date: 'D' },
   'c840-olivolo-channel-1': { date: 'D', position: 'D' },
   'c840-rivoalto-channel-1': { date: 'D', position: 'D' },
   'c840-rivoalto-flats-1': { date: 'D' },
-  'c840-rivoalto-flats-2': { date: 'D' },
-  'c840-rivoalto-flats-3': { date: 'D' },
-  'c840-rivoalto-flats-4': { date: 'D' },
-  'c840-rivoalto-flats-5': { date: 'D' },
-  'c840-rivoalto-flats-6': { date: 'D' },
   'c840-rivoalto-north-1': { date: 'D' },
-  'c840-rivoalto-north-2': { date: 'D' },
   'c840-rivoalto-south-1': { date: 'D' },
-  'c840-rivoalto-south-2': { date: 'D' },
+  'c840-rivoalto-creeks-1': { date: 'D' },
+  'c840-rivoalto-marsh-islands-1': { date: 'D' },
   'c840-san-marco-settlement-ground-1': { date: 'D' },
   'c840-san-marco-tidal-basin-1': { date: 'D', position: 'D' },
-  'c840-san-marco-tidal-basin-2': { date: 'D', position: 'D' },
 }
 
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
+
+// Before 900 the channels and salt marshes of the 2002 survey (data/early-lagoon/bathymetry.py).
+// Main channels can keep their broad course for centuries; the marshes have shrunk since 1927.
+const bathymetryGrades = {
+  'lagoon-channels': { position: 'C', date: 'D' },
+  'lagoon-marshes': { position: 'D', date: 'D' },
+}
+const bathymetryNotes = {
+  'lagoon-channels': {
+    en: 'The natural channels of the 2002 lagoon survey, leaving out those dredged since the nineteenth century. Main lagoon channels can keep their broad course for centuries, so their position stands in for the channels of this edition (C). Their outlines, widths and beds are those of 2002 and schematic here (D), and no source dates them to this edition (D).',
+    it: 'I canali naturali del rilievo lagunare del 2002, esclusi quelli scavati dal XIX secolo. I principali canali lagunari possono conservare a lungo il loro corso generale, perciò la loro posizione rappresenta i canali di questa edizione (C). Perimetri, larghezze e fondali sono quelli del 2002, qui schematici (D), e nessuna fonte li data a questa edizione (D).',
+  },
+  'lagoon-marshes': {
+    en: 'The salt marshes of the 2002 lagoon survey: ground above mean sea level. Between 1927 and 2002 the lagoon lost more than half its salt marsh, so these are a minimum. Position, outline, height and date are schematic for this edition (D).',
+    it: 'Le barene del rilievo lagunare del 2002: terreni sopra il livello medio del mare. Tra il 1927 e il 2002 la laguna ha perso oltre metà delle barene, perciò queste sono un minimo. Posizione, perimetro, quota e data sono schematici per questa edizione (D).',
+  },
+  // Between the channels the open basin is shallow tidal flat.
+  lagoon: {
+    en: 'The open basin between the channels is drawn as shallow tidal flat. The lagoon has deepened since 1927, most of all south of Venice, so the 2002 depths of the basin are not used. Outline, depth and date are schematic (D).',
+    it: 'Il bacino aperto tra i canali è rappresentato come velma poco profonda. La laguna si è approfondita dal 1927, soprattutto a sud di Venezia, perciò le profondità del bacino nel 2002 non sono usate. Perimetro, profondità e data sono schematici (D).',
+  },
+}
+// The Rivoalto islands before 900 follow the waterways of the c. 1200 town (data/early-lagoon/archipelago.py).
+const archipelagoNotes = {
+  'rivoalto-marsh-islands': {
+    en: 'The ground of the c. 1200 town, reaching a little beyond its dated edges as marsh and split by its canals. The rii are read as the channels between the marsh islands of the early town, so the islands follow them (C). Outlines, ground level and date are schematic (D).',
+    it: 'Il suolo della città del 1200 circa, esteso come barena poco oltre i suoi limiti datati e diviso dai suoi canali. I rii sono letti come i canali tra le isole di barena della città più antica, perciò le isole li seguono (C). Perimetri, quota e data sono schematici (D).',
+  },
+  'rivoalto-creeks': {
+    en: 'The canals of c. 1200, drawn wider, as the tidal channels between the Rivoalto islands. The rii are read as the channels between the marsh islands of the early town. Widths, beds and date are schematic (D).',
+    it: 'I canali del 1200 circa, disegnati più larghi, come canali di marea tra le isole di Rivoalto. I rii sono letti come i canali tra le isole di barena della città più antica. Larghezze, fondali e data sono schematici (D).',
+  },
+  'rivoalto-north': {
+    en: 'The drawn island ground, kept only where the c. 1200 town later stood and split by its canals, which are read as the channels between the early islands. Outlines, ground level and date are schematic (D).',
+    it: 'Il suolo insulare disegnato, mantenuto solo dove sorse poi la città del 1200 circa e diviso dai suoi canali, letti come i canali tra le isole più antiche. Perimetri, quota e data sono schematici (D).',
+  },
+}
+archipelagoNotes['rivoalto-south'] = archipelagoNotes['rivoalto-north']
+const archipelagoIslands = new Set(['rivoalto-north', 'rivoalto-south'])
 
 // These early northern cells have broad context but no dated shorelines.
 const northScenarioZones = new Set([
@@ -337,7 +272,7 @@ const builtGroundNote = {
 
 const rivoaltoEarlyZones = new Set([
   'dorsoduro-flats', 'olivolo', 'olivolo-channel', 'rivoalto-channel',
-  'rivoalto-flats', 'rivoalto-north', 'rivoalto-south',
+  'rivoalto-flats', 'rivoalto-north', 'rivoalto-south', 'rivoalto-creeks', 'rivoalto-marsh-islands',
 ])
 const cannaregio1200Terrain = {
   'medieval-grand-canal': {
@@ -357,6 +292,7 @@ const cannaregio1200Terrain = {
 const rivoaltoEarlyChannelLabels = {
   'rivoalto-channel': { en: 'Illustrative Rivoalto tidal channel', it: 'Canale di marea schematico di Rivoalto' },
   'olivolo-channel': { en: 'Illustrative Olivolo tidal channel', it: 'Canale di marea schematico di Olivolo' },
+  'rivoalto-creeks': { en: 'Illustrative tidal channels between the Rivoalto islands', it: 'Canali di marea schematici tra le isole di Rivoalto' },
 }
 
 export const isRivoalto421Terrain = (eraId, zone) => eraId === '421' && rivoaltoEarlyZones.has(zone)
@@ -405,7 +341,7 @@ const giudeccaTerrain = {
 /**
  * @param {string} eraId
  * @param {'low' | 'working' | 'high'} [water]
- * @returns {import('geojson').FeatureCollection<import('geojson').Polygon, {
+ * @returns {import('geojson').FeatureCollection<import('geojson').Polygon | import('geojson').MultiPolygon, {
  *   id: string, zone: string, label: {en: string, it: string}, sourceIds: string[],
  *   surfaceM: number, kind: string, classification: string, uncertain: boolean,
  *   grades: typeof grades, basis: string, note?: {en: string, it: string}
@@ -433,18 +369,29 @@ export function earlyLandscape(eraId, water = 'working') {
       const northScenario = (eraId === 'c700' || eraId === 'c840') && northScenarioZones.has(properties.zone)
       const medievalNote = eraId === 'c1200' && cannaregio1200Terrain[properties.zone]
       const giudeccaNote = giudeccaTerrain[properties.zone]
+      // Before 900 the 2002 survey and the archipelago explain their own cells; a row's general note follows.
+      const ownNote = before900.has(eraId) ? bathymetryNotes[properties.zone] ?? archipelagoNotes[properties.zone] : undefined
+      /** @param {{en: string, it: string}} note */
+      const withOwn = note => ownNote ? { en: `${ownNote.en} ${note.en}`, it: `${ownNote.it} ${note.it}` } : note
       const featureGrades = rivoalto ? { ...grades, position: channelLabel ? 'D' : 'C', roof: 'N', date: 'D' }
         : properties.sourceIds.includes('woodcut1500') ? { ...grades, date: 'B' } : { ...grades, ...(eraId === '421' ? terrain421Grades[properties.id] : eraId === 'c540' ? terrain540Grades[properties.id] : {}) }
       return {
         type: 'Feature',
         id: properties.id,
-        geometry: { type: 'Polygon', coordinates: geometry.coordinates },
+        // Before 900 each zone is one record, drawn as a multipolygon.
+        geometry: geometry.type === 'MultiPolygon'
+          ? { type: 'MultiPolygon', coordinates: geometry.coordinates }
+          : { type: 'Polygon', coordinates: geometry.coordinates },
         properties: {
           ...properties,
           label: properties.zone === 'san-nicolo-inlet' && (eraId === '421' || lidoTerrainGrades[properties.id])
             ? { en: 'Schematic San Nicolò inlet', it: 'Bocca schematica di San Nicolò' }
             : channelLabel || properties.label,
-          sourceIds: rivoalto && properties.zone === 'olivolo'
+          sourceIds: before900.has(eraId) && properties.zone === 'lagoon' ? [...properties.sourceIds, 'bathymetry2002']
+            // Before 900 the drawn islands keep only the ground of the c. 1200 archipelago.
+            : before900.has(eraId) && archipelagoIslands.has(properties.zone)
+            ? [...properties.sourceIds, 'medieval-edges', 'canals1200']
+            : rivoalto && properties.zone === 'olivolo'
             ? [...properties.sourceIds, rivoalto540 ? 'fortiOlivolo540' : 'fortiOlivolo', 'gliozzoOlivolo']
             : rivoalto540 ? properties.sourceIds.map(id => id === 'cassiodorus' ? 'cassiodorus540' : id)
             : properties.sourceIds,
@@ -468,6 +415,7 @@ export function earlyLandscape(eraId, water = 'working') {
             } : {}),
             ...(builtGround ? { roof: 'N' } : {}),
             ...(northScenario ? { date: 'D', ...(northScenarioChannels.has(properties.zone) ? { position: 'D' } : {}) } : {}),
+            ...(before900.has(eraId) ? bathymetryGrades[properties.zone] : {}),
           },
           basis: 'schematic',
           ...(castelloNote ? { note: castelloNote } : {}),
@@ -475,12 +423,13 @@ export function earlyLandscape(eraId, water = 'working') {
           ...(sanNicoloShore ? { note: sanNicoloShoreNote } : {}),
           ...(medievalNote ? { note: medievalNote } : {}),
           ...(giudeccaNote ? { note: giudeccaNote } : {}),
-          ...(rivoalto540 ? { note: rivoalto540Limit } : northScenario ? { note: northScenarioNote } : {}),
+          ...(ownNote ? { note: ownNote } : {}),
+          ...(rivoalto540 ? { note: withOwn(rivoalto540Limit) } : northScenario ? { note: withOwn(northScenarioNote) } : {}),
           ...(medievalGround ? { note: medievalRivoaltoGround } : medievalCanal ? { note: medievalGrandCanal } : {}),
-          ...(lidoTerrainGrades[properties.id] ? { note: {
+          ...(lidoTerrainGrades[properties.id] ? { note: withOwn({
             en: 'Schematic research preview: the exact phase boundary, date and elevation are unresolved. Position C means broad regional orientation only; named inlet alignments remain D. Water scenarios describe model sensitivity, not dated flooding or abandonment.',
             it: 'Anteprima di ricerca schematica: il limite di fase, la data e la quota esatti restano incerti. La posizione C indica soltanto un orientamento regionale generale; i tracciati delle bocche nominate restano D. Gli scenari idrici descrivono la sensibilità del modello, non date accertate di allagamento o abbandono.',
-          } } : {}),
+          }) } : {}),
         },
       }
     }),

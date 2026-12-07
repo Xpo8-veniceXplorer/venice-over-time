@@ -310,6 +310,27 @@ const textures = {
         })
       }
       context.globalAlpha = 1
+      // Decorative tidal creeks: branching, tapering channels that wind through the marsh.
+      // They are texture only and map no surveyed creek.
+      const creeks = []
+      for (let i = 0; i < (near ? 5 : 4); i++) {
+        const trunk = meander(next, next() * size, next() * size, next() * Math.PI * 2, 150 + next() * 170, 3, 0.22)
+        creeks.push({ path: trunk, width: near ? 2.6 + next() * 1.2 : 1.8 + next() * 0.8 })
+        for (let b = 0; b < 5; b++) {
+          const [bx, by] = trunk[Math.floor(next() * trunk.length * 0.85)]
+          const branch = meander(next, bx, by, next() * Math.PI * 2, 35 + next() * 70, 2.5, 0.3)
+          creeks.push({ path: branch, width: near ? 1.2 + next() * 0.6 : 0.9 })
+          const [tx, ty] = branch[Math.floor(branch.length / 2)]
+          creeks.push({ path: meander(next, tx, ty, next() * Math.PI * 2, 15 + next() * 25, 2, 0.35), width: near ? 0.8 : 0.6 })
+        }
+      }
+      context.lineCap = 'round'
+      context.lineJoin = 'round'
+      taperedStrokes(context, size, ratio, creeks, [
+        { colour: '#25331f', alpha: 0.3, scale: 1, add: 1.6 },
+        { colour: '#4f7f7a', alpha: 0.85, scale: 1 },
+        { colour: '#c4d8d2', alpha: 0.3, scale: 0.4, offset: [-0.3, -0.35] },
+      ], 0.6)
     },
   },
   land: {

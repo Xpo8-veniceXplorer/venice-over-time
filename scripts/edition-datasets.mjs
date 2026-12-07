@@ -1,7 +1,7 @@
 // The editions that draw from each dataset of the map credit line (src/map-credits.js). An edition
 // draws from a dataset when a record of something it draws cites a source at that dataset's URL.
 // The city model draws the walls and their pipeline records, the detailed sites and the city GeoJSON
-// surfaces, and the early editions their sites, block groups and canals. The tracing inspector
+// surfaces, and the early editions their terrain, sites, block groups and canals. The tracing inspector
 // replaces the city model with the dated tracings, so it has its own list.
 import { readFileSync, readdirSync } from 'node:fs'
 import { URL } from 'node:url'
@@ -12,6 +12,7 @@ import { mapDatasets } from '../src/map-credits.js'
 import { detailedSiteIds, evidenceEditionIds, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyBlockEditions } from '../src/early-block-groups.js'
+import { earlyLandscape, earlyLandscapeSources } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { readPublishedTracings } from './district-tracings.mjs'
 
@@ -78,7 +79,15 @@ function* tracingCitations() {
 
 /** @returns {Generator<[string, string | undefined]>} */
 function* earlyCitations() {
+  const canals1200 = JSON.parse(String(gunzipSync(read('data/period-city/canals-c1200.geojson.gz')))).sources
   for (const era of earlyEditionIds) {
+    // Before 900 the Rivoalto islands derive from the c. 1200 canals, so they draw on that layer's sources too.
+    for (const { properties } of earlyLandscape(era).features) {
+      for (const id of properties.sourceIds) {
+        yield [era, earlyLandscapeSources[id]?.url]
+        if (id === 'canals1200') for (const { url } of Object.values(canals1200)) yield [era, url]
+      }
+    }
     for (const { properties } of earlySiteFeatures(era).features) {
       const sources = earlySiteRecord(properties.id, era)?.sources ?? {}
       for (const id of properties.sourceIds ?? []) yield [era, sources[id]?.url]

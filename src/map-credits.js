@@ -4,7 +4,7 @@ export const noticesFile = 'third-party-notices.txt'
 export const noticesLabel = { en: 'Third-party notices', it: 'Licenze di terze parti' }
 
 // The datasets that the map credit line names in each edition that draws from them. The atlas adapts
-// both (CC BY 4.0 §3(a)(1)(B), CC BY 3.0 §4(b)), and the credit says so.
+// each (CC BY 4.0 §3(a)(1)(B), CC BY 3.0 §4(b)), and the credit says so.
 // scripts/edition-datasets.mjs finds those editions: a dataset is drawn when a record of
 // something the edition draws cites a source whose URL matches `source`.
 export const mapDatasets = [
@@ -21,5 +21,12 @@ export const mapDatasets = [
     url: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici',
     credit: { en: 'CTRN · ARPA Veneto, adapted', it: 'CTRN · ARPA Veneto, rielaborata' },
     licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' },
+  },
+  {
+    id: 'lagoon-bathymetry-2002',
+    source: /10\.6084\/m9\.figshare\.1293558/,
+    url: 'https://doi.org/10.6084/m9.figshare.1293558.v3',
+    credit: { en: 'Lagoon bathymetry 2002 · Sarretta et al., adapted', it: 'Batimetria lagunare 2002 · Sarretta et al., rielaborata' },
+    licence: { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
   },
 ]

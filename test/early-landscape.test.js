@@ -27,13 +27,16 @@ function area(polygon) {
   return degreesSquared * metresPerDegree ** 2 * Math.cos(midpoint * Math.PI / 180)
 }
 
-function includesPoint({ coordinates }, point) {
+// Before 900 each zone is one record, drawn as a multipolygon.
+const polygonsOf = ({ type, coordinates }) => type === 'MultiPolygon' ? coordinates : [coordinates]
+
+function includesPoint(geometry, point) {
   const [x, y] = point
   const inside = ring => ring.slice(1).reduce((crosses, [x2, y2], index) => {
     const [x1, y1] = ring[index]
     return ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) ? !crosses : crosses
   }, false)
-  return inside(coordinates[0]) && !coordinates.slice(1).some(inside)
+  return polygonsOf(geometry).some(rings => inside(rings[0]) && !rings.slice(1).some(inside))
 }
 
 test('the later dry-dock sector is water-sensitive while the episcopal locality remains dry', () => {
@@ -110,8 +113,8 @@ for (const [era, levels] of Object.entries(editions)) {
       assert.equal(higher.id, feature.id)
       assert.deepEqual(lower.geometry, geometry)
       assert.deepEqual(higher.geometry, geometry)
-      assert.equal(geometry.type, 'Polygon')
-      for (const ring of geometry.coordinates) {
+      assert.equal(geometry.type, ['421', 'c540', 'c700', 'c840'].includes(era) ? 'MultiPolygon' : 'Polygon')
+      for (const ring of polygonsOf(geometry).flat()) {
         assert.deepEqual(ring[0], ring.at(-1))
         for (const [longitude, latitude] of ring) {
           assert.ok(longitude >= west && longitude <= east)
@@ -128,7 +131,7 @@ for (const [era, levels] of Object.entries(editions)) {
       assert.ok(kinds.indexOf(lower.properties.kind) >= kinds.indexOf(higher.properties.kind))
       assert.equal(properties.uncertain, lower.properties.kind !== higher.properties.kind)
       assert.equal(properties.kind, properties.uncertain ? 'uncertain' : properties.classification)
-      const polygonArea = area(geometry.coordinates)
+      const polygonArea = polygonsOf(geometry).reduce((sum, rings) => sum + area(rings), 0)
       assert.ok(polygonArea > 0)
       mappedArea += polygonArea
       if (properties.uncertain) unstableArea += polygonArea

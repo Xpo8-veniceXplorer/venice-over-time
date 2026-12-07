@@ -12,6 +12,12 @@ LEVELS = {
     "1500": (-0.8, -0.65, -0.45),
 }
 
+# The natural channels and salt marshes of the 2002 bathymetry (bathymetry.py), used before 900.
+BATHYMETRY = json.loads(Path(__file__).with_name("bathymetry-2002.json").read_text(encoding="utf-8"))
+
+# The Rivoalto islands and channels before 900, derived from the c. 1200 waterways (archipelago.py).
+ARCHIPELAGO = json.loads(Path(__file__).with_name("rivoalto-archipelago.json").read_text(encoding="utf-8"))
+
 MEDIEVAL_PACKET = json.loads(
     (Path(__file__).resolve().parents[1] / "early-medieval.json").read_text(encoding="utf-8")
 )
@@ -31,7 +37,9 @@ TORCELLO_EXCAVATION_VICINITY = [
 # A tuple gives one elevation per edition, in chronological order.
 # None omits the local landform in that edition.
 LAND_FORMS = [
-    ("lagoon", "Lagoon basin", "Bacino lagunare", "basins", -1.6, [
+    # Before 900 the open basin between the channels is shallow tidal flat. The lagoon has deepened
+    # since the 1920s (Sarretta et al. 2010), so the 2002 depths there are not used.
+    ("lagoon", "Lagoon basin", "Bacino lagunare", "basins", (-.25,-.25,-.25,-.25,-1.6,-1.6,-1.6), [
         (12.24,45.33),(12.52,45.33),(12.52,45.56),(12.24,45.56),
     ]),
     ("adriatic", "Adriatic water", "Mare Adriatico", "basins works", -3, [
@@ -130,6 +138,10 @@ LAND_FORMS = [
         (12.305,45.444),(12.309,45.432),(12.322,45.427),(12.341,45.427),(12.353,45.432),
         (12.366,45.432),(12.37,45.442),(12.357,45.449),(12.338,45.451),(12.321,45.451),
     ]),
+    # Before 900 the islands of the archipelago outside the drawn northern and southern islands are
+    # marsh. build.py cuts the drawn islands to the archipelago too.
+    ("rivoalto-marsh-islands", "Rivoalto marsh islands", "Barene di Rivoalto", "central2017 medieval-edges canals1200",
+     (.12,.12,.12,.12,None,None,None), ARCHIPELAGO["islands"]),
     ("rivoalto-north", "Northern Rivoalto islands", "Isole settentrionali di Rivoalto", "central2017 central1999", (.14,.27,.58,.81,1.05,1.2), [
         (12.314,45.441),(12.325,45.440),(12.3305,45.4384),(12.336,45.439),(12.342,45.441),
         (12.342,45.446),(12.329,45.448),(12.320,45.446),
@@ -138,6 +150,8 @@ LAND_FORMS = [
         (12.329,45.435),(12.331,45.431),(12.341,45.431),(12.349,45.434),(12.345,45.438),
         (12.337,45.436),(12.334,45.437),
     ]),
+    ("rivoalto-creeks", "Tidal channels between the Rivoalto islands", "Canali di marea tra le isole di Rivoalto",
+     "central2017 canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
     ("dorsoduro-flats", "Dorsoduro shore", "Riva di Dorsoduro", "central2017 central1999", (-.34,-.28,-.22,-.16,.39,.64), [
         (12.308,45.434),(12.315,45.425),(12.328,45.425),(12.34,45.428),(12.34,45.431),
         (12.322,45.434),
@@ -250,6 +264,27 @@ LAND_FORMS = [
      (None,None,None,None,-1.35,-1.35,None), MEDIEVAL_SURFACES["medieval-grand-canal"][0]),
 ]
 
+# Before 900 the natural channels and salt marshes of the 2002 bathymetry lie beneath every
+# drawn landform. They cut through the drawn regional flats and marshes, while dry ground and
+# the cells of the sites stay whole. Each is one record per edition. The waterways inside the
+# later city come from the dated research instead.
+BATHYMETRY_ZONES = [
+    ("lagoon-marshes", "Salt marshes", "Barene", "bathymetry2002 north2017", .12, "marshes"),
+    ("lagoon-channels", "Natural lagoon channels", "Canali naturali della laguna", "bathymetry2002 basins", -1.6, "channels"),
+]
+# The footprints of the sites before 900. Channels have moved since, as at Sparesera, where the
+# 2002 channel runs over the excavated ground, so the derived channels keep clear of them.
+SITES_BEFORE_900 = [
+    feature["geometry"]
+    for packet in ("early-north", "early-rivoalto", "early-ducal")
+    for feature in json.loads((Path(__file__).resolve().parents[1] / f"{packet}.json").read_text(encoding="utf-8"))["features"]
+    if feature["properties"]["kind"] != "water" and {"421", "c540", "c700", "c840"} & set(feature["properties"]["eras"])
+]
+CUT_BY_CHANNELS = {
+    "western-flats", "landward-marsh", "torcello-delta", "northern-margin", "treporti-flats", "murano-flats",
+    "rivoalto-flats", "dorsoduro-flats",
+}
+
 # Ground inside the dated edges of built ground (data/period-city/medieval-edges.json)
 # that the proxies above leave wet at working water. The edges take precedence, so
 # build.py lays this cell over that ground, leaving the dated waterways and marshes
@@ -276,10 +311,13 @@ CASTELLO_EAST_SECTOR = [
     (12.365,45.43635), (12.365,45.443), (12.349,45.443),
 ]
 
+# Before 900 these channels follow a dated outline rather than a centre line and width.
+CHANNEL_OUTLINES = {"rivoalto-channel": ARCHIPELAGO["grandCanal"]}
+
 # Widths are full widths in metres. River paths reflect approximate entry
 # directions rather than surveyed historical courses.
 CHANNELS = [
-    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels", "421 c540 c700 c840",
+    ("rivoalto-channel", "Rivoalto tidal channel", "Canale di marea di Rivoalto", "central2017 palaeochannels med-dorigo med-paolino", "421 c540 c700 c840",
      115, [(12.307,45.443),(12.318,45.439),(12.328,45.44),(12.33594,45.43805),
            (12.331,45.435),(12.334,45.433),(12.344,45.43),(12.359,45.429)]),
     ("olivolo-channel", "Olivolo tidal channel", "Canale di marea di Olivolo", "central2017 palaeochannels", "421 c540 c700 c840 c1200 c1346",

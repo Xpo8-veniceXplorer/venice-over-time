@@ -133,8 +133,8 @@ test('the northern 421 reader labels inapplicable roofs and keeps current notes 
       .match(/<section data-area-id="northern-lagoon">[\s\S]*?<\/section>/)[0]
     const north = review('421')
     assert.match(north, locale === 'it'
-      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 30 unità di terreno/
-      : /Current release.*[\s\S]*12 site markers and 30 terrain cells/)
+      ? /Edizione attuale.*[\s\S]*12 indicatori di sito e 23 unità di terreno/
+      : /Current release.*[\s\S]*12 site markers and 23 terrain cells/)
     assert.match(north, locale === 'it'
       ? /Rimossa la precedente sponda di Sparesera.*trincea scavata/
       : /former Sparesera bank removed.*excavated trench/)
