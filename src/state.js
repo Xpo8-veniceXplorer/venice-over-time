@@ -60,9 +60,11 @@ export function editionView(era, requested) {
 export function readState(search, eras, places) {
   const params = new URLSearchParams(search)
   const requested = params.get('view')
-  // The atlas opens in the 3D city unless a link names another view.
+  const fresh = !['era', 'view', 'place', 'cam', 'split'].some((key) => params.has(key))
+  // The atlas opens in the 3D city unless a link names another view. A link without a valid
+  // edition keeps the earlier fallback: 1500 for a fresh visit, otherwise the first surveyed plan.
   const city = !requested || requested === '3d'
-  const initialMode = city ? 'print' : 'survey'
+  const initialMode = fresh || requested === '3d' ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
   const era = eras.find((era) => era.id === params.get('era')) || fallback
   const compareFrom = params.get('from')

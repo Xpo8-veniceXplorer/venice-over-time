@@ -123,6 +123,8 @@ function record(push) {
   $('lang').setAttribute('href', link.href)
   const terrain = $('story').querySelector('[data-early-reference]')
   if (terrain) terrain.setAttribute('href', terrainLink())
+  const correction = $('story').querySelector('[data-suggest-edit]')
+  if (correction) correction.setAttribute('href', suggestEditHref())
 }
 function setList(open) {
   listOpen = open
@@ -155,12 +157,15 @@ function citations(observation) {
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`).join('')
 }
-// Every place card ends with the way to correct it: a pre-filled GitHub issue that links this view.
-function fixSection(place, edition) {
-  const link = url()
-  link.searchParams.delete('cam')
+// Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view.
+// record() keeps the link in step with the camera and divider.
+function suggestEditHref() {
+  const place = findPlace()
+  return place ? suggestEditURL({ place, edition: findEra(), link: url().href }) : ''
+}
+function fixSection() {
   return `<section class="fix"><h3>${h(t.fixTitle)}</h3><p>${h(t.fixNote)}</p>
-    <a class="notes" href="${h(suggestEditURL({ place, edition, link: link.href }))}" target="_blank" rel="noopener">${icon('edit')}${h(t.suggestEdit)}</a></section>`
+    <a class="notes" data-suggest-edit href="${h(suggestEditHref())}" target="_blank" rel="noopener">${icon('edit')}${h(t.suggestEdit)}</a></section>`
 }
 function positionReviewButton() {
   const story = $('story')
@@ -182,7 +187,7 @@ function renderStory() {
   const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
   if (era.mode === 'early') {
     $('story').innerHTML = header + (earlyReader
-      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) + fixSection(p, era)
+      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) + (p ? fixSection() : '')
       : earlyReader === null ? earlyReaderFallback() : '')
     if (!earlyReaderLoad) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
@@ -197,7 +202,7 @@ function renderStory() {
       <h3>${h(historic.label)} · ${h(historic.title)}</h3>
       <a class="citation" href="https://www.openstreetmap.org/#map=16/${lat}/${lng}" target="_blank" rel="noopener">${icon('near')}<span>${h(t.early.openTodayMap)}</span><span aria-hidden="true">↗</span></a>
       <button class="notes" data-era="${h(historic.id)}">${h(t.early.backToEdition)}</button>
-      </div></section>`
+      </div></section>${fixSection()}`
     return
   }
   const exact = closest.year === era.year
@@ -227,7 +232,7 @@ function renderStory() {
       <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
-    <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection(p, era)}`
+    <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   positionReviewButton()
 }
 function divider(value) {
