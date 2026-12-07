@@ -137,14 +137,14 @@
       "record": "/reviews/district-audits/rivoalto-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 6 of them, covering 4.59 km², change class between low and high water. The reader gives the 14 cells and the 4.59 km² area. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 6 di esse, per 4,59 km², cambiano classe tra il livello basso e quello alto. Il testo indica le 14 unità e la superficie di 4,59 km². In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "lido-mainland-edge/421": {
@@ -189,14 +189,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 21 terrain cells keep their working classes; 3 of them, covering 44.6 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 21 unità di terreno mantengono la classe dello scenario di riferimento; 3 di esse, per 44,6 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "northern-lagoon/421": {
@@ -241,14 +241,14 @@
       "record": "/reviews/district-audits/northern-lagoon-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.14, −0.95 and −0.76 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 30 terrain cells keep their working classes; 12 of them, covering 65.7 km², change class between low and high water, as the reader states. All 12 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Francesco del Deserto timbers at −1.67 and −1.80 m lie 0.7–0.9 m below the derived working level. The terrain is a proxy set relative to working water, so the bank stays land at working water, as before; the timbers’ working tide is unknown. The Sparesera cell, mudflat at working water as before, is now mudflat at low water too, as the northern workpaper records. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,14, −0,95 e −0,76 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 30 unità di terreno mantengono la classe dello scenario di riferimento; 12 di esse, per 65,7 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 12 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le strutture lignee di San Francesco del Deserto a −1,67 e −1,80 m si trovano 0,7–0,9 m sotto il livello di riferimento stimato. Il terreno è un’approssimazione riferita al livello di riferimento, quindi la sponda resta emersa nello scenario di riferimento, come prima; la marea dell’epoca rispetto a quei legni è ignota. L’unità di Sparesera, velma nello scenario di riferimento come prima, è ora velma anche nello scenario basso, come registra la nota di lavoro sulla laguna nord. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "giudecca/1846": {
@@ -371,14 +371,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c540-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 35 terrain cells keep their working classes; 16 of them, covering 67.5 km², change class between low and high water, as the reader states. All 15 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Francesco del Deserto timbers at −1.67 and −1.80 m lie 0.7–0.9 m below the derived working level. The terrain is a proxy set relative to working water, so the bank stays land at working water, as before; the timbers’ working tide is unknown. The Sparesera cell, mudflat at working water as before, is now mudflat at low water too, as the northern workpaper records. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 35 unità di terreno mantengono la classe dello scenario di riferimento; 16 di esse, per 67,5 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 15 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le strutture lignee di San Francesco del Deserto a −1,67 e −1,80 m si trovano 0,7–0,9 m sotto il livello di riferimento stimato. Il terreno è un’approssimazione riferita al livello di riferimento, quindi la sponda resta emersa nello scenario di riferimento, come prima; la marea dell’epoca rispetto a quei legni è ignota. L’unità di Sparesera, velma nello scenario di riferimento come prima, è ora velma anche nello scenario basso, come registra la nota di lavoro sulla laguna nord. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "lido-mainland-edge/c540": {
@@ -423,14 +423,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 23 terrain cells keep their working classes; 10 of them, covering 102.0 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 23 unità di terreno mantengono la classe dello scenario di riferimento; 10 di esse, per 102,0 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "lido-mainland-edge/c700": {
@@ -475,14 +475,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c700-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 23 terrain cells keep their working classes; 10 of them, covering 102.0 km², change class between low and high water, as the reader states. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 23 unità di terreno mantengono la classe dello scenario di riferimento; 10 di esse, per 102,0 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "lido-mainland-edge/c840": {
@@ -527,14 +527,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c840-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 22 terrain cells keep their working classes; 9 of them, covering 101.9 km², change class between low and high water, as the reader states. No site polygon is drawn in this row. The pins for Fusina and present-day Malamocco keep the working class of their cells, mudflat and land, so neither moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 22 unità di terreno mantengono la classe dello scenario di riferimento; 9 di esse, per 101,9 km², cambiano classe tra il livello basso e quello alto, come indica il testo. In questa sezione non sono rappresentati poligoni di sito. I segnaposto di Fusina e di Malamocco attuale mantengono la classe di riferimento delle rispettive unità, velma e terreno emerso, quindi nessuno dei due finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "castello/1913": {
@@ -663,14 +663,14 @@
       "record": "/reviews/district-audits/rivoalto-c700-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 6 of them, covering 5.22 km², change class between low and high water. The reader gives no local count or area for this row. All 5 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Marco canal-fill samples at −2.75 and −2.77 m lie below every c. 700 level, as they lie below the authors’ estimate that the card cites. The San Lorenzo horizon at −1.9 m lies about 1.1 m below the derived working level; the terrain is a proxy set relative to working water, so the reclamation stays on dry ground, and its working tide is unknown. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 6 di esse, per 5,22 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. Ciascuno dei 5 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. I campioni del riempimento del canale di San Marco a −2,75 e −2,77 m si trovano sotto ogni livello del 700 circa, come sotto la stima degli autori citata nella scheda. Il livello di San Lorenzo a −1,9 m si trova circa 1,1 m sotto il livello di riferimento stimato; il terreno è un’approssimazione riferita al livello di riferimento, quindi la bonifica resta su terreno emerso, e la marea dell’epoca è ignota. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "rivoalto/c840": {
@@ -715,14 +715,14 @@
       "record": "/reviews/district-audits/rivoalto-c840-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 17 terrain cells keep their working classes. The polygon audit finds that one of them, covering 1.83 km², changes class between low and high water. The reader gives no local count or area for this row. All 18 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The San Lorenzo pile tops at −0.8 m lie at about the derived working level, below the church’s modelled ground. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 17 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che una di esse, per 1,83 km², cambia classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. Ciascuno dei 18 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le teste dei pali di San Lorenzo a −0,8 m si trovano all’incirca al livello di riferimento stimato, sotto il terreno modellato della chiesa. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "rivoalto/c540": {
@@ -767,14 +767,14 @@
       "record": "/reviews/district-audits/rivoalto-c540-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.09, −0.90 and −0.71 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 14 terrain cells keep their working classes. The polygon audit finds that 11 of them, covering 7.98 km², change class between low and high water. The reader gives no local count or area for this row. No site is drawn in this row, so no excavated feature can move under water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,09, −0,90 e −0,71 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 14 unità di terreno mantengono la classe dello scenario di riferimento. La verifica dei poligoni indica che 11 di esse, per 7,98 km², cambiano classe tra il livello basso e quello alto. Il testo non indica un conteggio o una superficie locali per questa sezione. In questa sezione non sono rappresentati siti, quindi nessun elemento scavato può finire sott’acqua. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "san-marco/1997": {
@@ -885,14 +885,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −1.03, −0.83 and −0.63 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 34 terrain cells keep their working classes; 14 of them, covering 67.5 km², change class between low and high water, as the reader states. All 6 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −1,03, −0,83 e −0,63 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 34 unità di terreno mantengono la classe dello scenario di riferimento; 14 di esse, per 67,5 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 6 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "northern-lagoon/c840": {
@@ -937,14 +937,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c840-editor.json"
     },
     "archaeology": {
-      "status": "passed",
-      "reviewer": "Atlas archaeology re-check · early rows (Claude)",
-      "date": "2026-11-28",
+      "status": "corrections-required",
+      "reviewer": "Terrain redraw before 900 · early rows (Claude)",
+      "date": "2026-12-07",
       "note": {
-        "en": "Re-check of the water levels only. The row now uses −0.99, −0.77 and −0.56 m ZMPS for low, working and high water, fitted to the Vacchi et al. 2016 index points (PR #234); the stored levels and terrain match the script output. All 34 terrain cells keep their working classes; 15 of them, covering 72.8 km², change class between low and high water, as the reader states. All 2 site records keep the working class of the cell beneath them, so no excavated site moves under working water. The reader’s water sources now state that the datum conversion is assumed and that Ammerman et al.’s curve lies below the fit.",
-        "it": "Riverifica limitata ai livelli dell’acqua. La sezione usa ora −0,99, −0,77 e −0,56 m ZMPS per i livelli basso, di riferimento e alto, stimati dai punti indice di Vacchi et al. 2016 (PR #234); i livelli e il terreno salvati coincidono con l’output dello script. Le 34 unità di terreno mantengono la classe dello scenario di riferimento; 15 di esse, per 72,8 km², cambiano classe tra il livello basso e quello alto, come indica il testo. Ciascuno dei 2 elementi di sito mantiene la classe di riferimento dell’unità sottostante, quindi nessun sito scavato finisce sotto il livello di riferimento. Le fonti sull’acqua indicano ora che la conversione del datum è ipotizzata e che la curva di Ammerman et al. resta sotto la stima."
+        "en": "Re-check required. On 7 December 2026 the terrain before 900 was redrawn: rounded outlines, the natural channels and salt marshes of the 2002 bathymetry, the Rivoalto archipelago from the c. 1200 waterways, and one record per zone. The earlier stage reviews describe the previous cells. Re-check the redrawn cells’ grades, notes and sources, and the class beneath each site.",
+        "it": "Riverifica necessaria. Il 7 dicembre 2026 il terreno anteriore al 900 è stato ridisegnato: contorni arrotondati, canali naturali e barene della batimetria del 2002, arcipelago di Rivoalto dalle vie d’acqua del 1200 circa e una scheda per zona. Le revisioni precedenti descrivono le unità precedenti. Vanno riverificati gradi, note e fonti delle unità ridisegnate e la classe sotto ciascun sito."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-recheck.json"
+      "record": "/reviews/district-audits/early-terrain-redraw-recheck.json"
     }
   },
   "dorsoduro/c1346": {
