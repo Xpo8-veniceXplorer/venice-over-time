@@ -1825,3 +1825,51 @@ dialog input {
     right: 63px;
   }
 }
+
+/* Open source: the header links, the correction prompt on each place card and the credit line. */
+.mast-actions .contribute {
+  border-color: var(--navy);
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
+.open-source-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+}
+.open-source-credit .icon {
+  width: 10px;
+  height: 10px;
+}
+.fix {
+  margin: 16px 2px 4px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+.fix h3 {
+  font-size: 0.9rem;
+}
+.fix p {
+  margin: 6px 0 10px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.fix .notes {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+@media (max-width: 1040px) {
+  .mast-actions .github span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .mast-actions .contribute {
+    display: none;
+  }
+}

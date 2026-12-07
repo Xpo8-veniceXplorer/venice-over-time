@@ -1,5 +1,6 @@
 import '@fontsource-variable/roboto'
 import './style.css'
+import { suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
@@ -154,6 +155,13 @@ function citations(observation) {
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`).join('')
 }
+// Every place card ends with the way to correct it: a pre-filled GitHub issue that links this view.
+function fixSection(place, edition) {
+  const link = url()
+  link.searchParams.delete('cam')
+  return `<section class="fix"><h3>${h(t.fixTitle)}</h3><p>${h(t.fixNote)}</p>
+    <a class="notes" href="${h(suggestEditURL({ place, edition, link: link.href }))}" target="_blank" rel="noopener">${icon('edit')}${h(t.suggestEdit)}</a></section>`
+}
 function positionReviewButton() {
   const story = $('story')
   const review = story.querySelector('[data-review]')
@@ -174,7 +182,7 @@ function renderStory() {
   const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
   if (era.mode === 'early') {
     $('story').innerHTML = header + (earlyReader
-      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area)
+      ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) + fixSection(p, era)
       : earlyReader === null ? earlyReaderFallback() : '')
     if (!earlyReaderLoad) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
@@ -218,7 +226,7 @@ function renderStory() {
     ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
       <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
     ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
-    <button class="notes" data-info>${icon('info')}${t.notes}</button>`
+    <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection(p, era)}`
   positionReviewButton()
 }
 function divider(value) {
