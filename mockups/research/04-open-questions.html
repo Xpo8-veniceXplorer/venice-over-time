@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open questions · Research</title>
+<link rel="stylesheet" href="research.css">
+<style>
+  /* Page-specific additions for the open questions screen */
+  .stat b small { margin-left: 3px; font-size: .9rem; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+
+  .section--spaced { margin-top: 56px; }
+  .section__meta { font-size: .85rem; color: var(--ink-3); white-space: nowrap; }
+  .section__desc { max-width: 70ch; margin: -4px 0 16px; font-size: .92rem; color: var(--ink-2); }
+
+  /* Matrix: big counts, sticky row labels, empty squares */
+  .matrix { table-layout: fixed; }
+  .matrix--city { min-width: 860px; }
+  .matrix thead th:first-child { width: 168px; text-align: left; padding-left: 14px; }
+  .matrix--lagoon thead th:first-child { width: 230px; }
+  .matrix thead th:first-child,
+  .matrix tbody th { position: sticky; left: 0; z-index: 1; box-shadow: inset -1px 0 0 var(--line); }
+  .matrix tbody th { background: var(--surface); }
+  .matrix tbody th small { display: block; font-size: .74rem; font-weight: 500; color: var(--ink-3); }
+  .cell { padding: 12px 6px; }
+  .cell__n { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .cell--none { color: var(--ink-3); background: repeating-linear-gradient(135deg, var(--surface-2) 0 5px, var(--surface) 5px 10px); }
+  .cell--none .cell__n { font-weight: 400; }
+  .cell--none:hover { outline: 0; }
+
+  .key--passed { background: var(--cleared-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cleared) 45%, transparent); }
+  .key--open { background: var(--unverified-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--unverified) 45%, transparent); }
+  .key--hold { background: var(--restricted-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--restricted) 45%, transparent); }
+  .key--building { background: var(--holder-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--holder) 45%, transparent); }
+  .key--none { background: repeating-linear-gradient(135deg, var(--surface-2) 0 3px, var(--surface) 3px 6px); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .matrix-note { margin-top: 8px; font-size: .82rem; color: var(--ink-3); }
+
+  /* Filters and question list */
+  .pills__label { min-width: 52px; }
+  .list-meta { margin: 24px 0 12px; }
+  .questions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 14px; }
+  .gap { display: flex; flex-direction: column; padding: 18px 20px; }
+  .gap__head { margin-bottom: 10px; }
+  .gap__head .status { margin-left: auto; }
+  .gap__text { line-height: 1.6; }
+  .gap__foot { margin-top: auto; padding-top: 14px; gap: 10px 12px; align-items: baseline; }
+  .gap__foot b { font-weight: 600; color: var(--ink-2); }
+  .gap__settle { flex-basis: 100%; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: .86rem; color: var(--ink-2); }
+  .gap__settle b { color: var(--ink); }
+  .gap__link { margin-left: auto; font-weight: 600; }
+  .more { margin-top: 20px; text-align: center; }
+
+  /* Call to action */
+  .help { margin-top: 56px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+  .help p { max-width: 62ch; margin-top: 6px; color: var(--ink-2); }
+  .help__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 640px) {
+    .matrix thead th:first-child { width: 124px; }
+    .matrix tbody th { white-space: normal; padding: 10px 12px; }
+    .gap { padding: 16px; }
+    .help { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"></span>Venice Over Time</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#">Map</a>
+      <a href="#">Places</a>
+      <a href="01-browse.html" aria-current="page">Research</a>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">IT</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="01-browse.html">Research</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">Open questions</span>
+  </nav>
+
+  <p class="eyebrow">Research directory</p>
+  <h1 class="title">What we still don’t know</h1>
+  <p class="lede">Every district at every date lists the sources it still lacks, the readings that stay contested and the archive requests that are waiting. If you can help with one, each question says what would settle it.</p>
+
+  <div class="tabs" role="tablist" aria-label="Research directory">
+    <a class="tab" role="tab" aria-selected="false" href="01-browse.html">Sources<span class="tab__count">2,418</span></a>
+    <a class="tab" role="tab" aria-selected="false" href="01-browse.html">Notes and data<span class="tab__count">212</span></a>
+    <a class="tab" role="tab" aria-selected="true" href="04-open-questions.html">Open questions<span class="tab__count">214</span></a>
+    <a class="tab" role="tab" aria-selected="false" href="01-browse.html">Districts by date<span class="tab__count">86</span></a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><b>214</b><span>open questions</span></div>
+    <div class="stat"><b>41</b><span>waiting on an archive</span></div>
+    <div class="stat"><b>12</b><span>on hold for rights</span></div>
+    <div class="stat"><b>58<small>of 86</small></b><span>area–editions passed review</span></div>
+  </div>
+
+  <!-- City matrix -->
+  <section class="section section--spaced" aria-labelledby="city-heading">
+    <div class="section__head">
+      <h2 id="city-heading">City, 1500 to Today</h2>
+      <span class="section__meta">141 open questions</span>
+    </div>
+    <p class="section__desc">Each square is one district at one date. The number counts its open questions and the colour shows its review status. Select a square to open that area–edition.</p>
+
+    <div class="matrix-wrap">
+      <table class="matrix matrix--city">
+        <thead>
+          <tr>
+            <th scope="col">District</th>
+            <th scope="col">1500</th>
+            <th scope="col">c. 1729</th>
+            <th scope="col">1846</th>
+            <th scope="col">c. 1863</th>
+            <th scope="col">c. 1886</th>
+            <th scope="col">1913</th>
+            <th scope="col">1997</th>
+            <th scope="col">Today</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Cannaregio</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--hold" href="03-area-edition.html"><span class="cell__n">7</span><small>On hold</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">3</span><small>In production</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Castello</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--hold" href="03-area-edition.html"><span class="cell__n">8</span><small>On hold</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">5</span><small>Open</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">3</span><small>In production</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Dorsoduro</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">5</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">3</span><small>In production</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Giudecca</th>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--hold cell--active" href="03-area-edition.html" aria-current="true"><span class="cell__n">6</span><small>On hold</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">5</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">6</span><small>In production</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">3</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">San Marco</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--hold" href="03-area-edition.html"><span class="cell__n">6</span><small>On hold</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">3</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">2</span><small>In production</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">San Polo</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">2</span><small>In production</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">3</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">2</span><small>In production</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">0</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Santa Croce</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">3</span><small>In production</small></a></td>
+            <td><a class="cell cell--hold" href="03-area-edition.html"><span class="cell__n">7</span><small>On hold</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">4</span><small>Open</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">5</span><small>In production</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">3</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><i class="key--passed"></i>Passed review</span>
+      <span><i class="key--open"></i>Open</span>
+      <span><i class="key--hold"></i>On hold</span>
+      <span><i class="key--building"></i>In production</span>
+    </div>
+    <p class="matrix-note">Most 1846 squares wait on written clearance for the Austrian cadastral sheets.</p>
+  </section>
+
+  <!-- Lagoon matrix -->
+  <section class="section section--spaced" aria-labelledby="lagoon-heading">
+    <div class="section__head">
+      <h2 id="lagoon-heading">Lagoon, 421 to c. 1346</h2>
+      <span class="section__meta">73 open questions</span>
+    </div>
+    <p class="section__desc">Early areas of the lagoon. An area has a square only at the dates it existed.</p>
+
+    <div class="matrix-wrap">
+      <table class="matrix matrix--lagoon">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">421</th>
+            <th scope="col">c. 540</th>
+            <th scope="col">c. 700</th>
+            <th scope="col">c. 840</th>
+            <th scope="col">c. 1200</th>
+            <th scope="col">c. 1346</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Northern lagoon<small>Torcello, Ammiana</small></th>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">5</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">4</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Rivoalto and the Lido</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">4</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">San Marco ducal centre</th>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">1</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--open" href="03-area-edition.html"><span class="cell__n">7</span><small>Open</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">4</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">4</span><small>Passed</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">Arsenale</th>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+            <td><a class="cell cell--building" href="03-area-edition.html"><span class="cell__n">6</span><small>In production</small></a></td>
+          </tr>
+          <tr>
+            <th scope="row">San Nicolò al Lido</th>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><span class="cell cell--none"><span class="cell__n" aria-hidden="true">—</span><small>No area</small></span></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">2</span><small>Passed</small></a></td>
+            <td><a class="cell cell--passed" href="03-area-edition.html"><span class="cell__n">3</span><small>Passed</small></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <span><i class="key--passed"></i>Passed review</span>
+      <span><i class="key--open"></i>Open</span>
+      <span><i class="key--hold"></i>On hold</span>
+      <span><i class="key--building"></i>In production</span>
+      <span><i class="key--none"></i>No area at this date</span>
+    </div>
+  </section>
+
+  <!-- Question list -->
+  <section class="section section--spaced" aria-labelledby="questions-heading">
+    <div class="section__head">
+      <h2 id="questions-heading">Open questions</h2>
+    </div>
+
+    <div class="pills" role="group" aria-label="Status">
+      <span class="pills__label">Status</span>
+      <button class="pill" type="button" aria-pressed="true">All</button>
+      <button class="pill" type="button" aria-pressed="false">Waiting on an archive</button>
+      <button class="pill" type="button" aria-pressed="false">On hold for rights</button>
+      <button class="pill" type="button" aria-pressed="false">Needs a source</button>
+      <button class="pill" type="button" aria-pressed="false">Contested reading</button>
+    </div>
+    <div class="pills" role="group" aria-label="Holder">
+      <span class="pills__label">Holder</span>
+      <button class="pill" type="button" aria-pressed="true">All</button>
+      <button class="pill" type="button" aria-pressed="false">Archivio di Stato di Venezia</button>
+      <button class="pill" type="button" aria-pressed="false">Biblioteca Nazionale Marciana</button>
+      <button class="pill" type="button" aria-pressed="false">Soprintendenza</button>
+      <button class="pill" type="button" aria-pressed="false">Ca’ Foscari</button>
+      <button class="pill" type="button" aria-pressed="false">Procuratoria di San Marco</button>
+    </div>
+
+    <div class="list-meta">
+      <span>214 open questions</span>
+      <label>Sort
+        <select>
+          <option selected>Oldest first</option>
+          <option>Newest first</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="questions">
+
+      <article class="gap gap--hold">
+        <div class="gap__head">
+          <span class="tag tag--district">Giudecca</span>
+          <span class="tag tag--date">1846</span>
+          <span class="status status--hold">On hold for rights</span>
+        </div>
+        <p class="gap__text">Sheet crops, control-point coordinates and any geometry derived from the Austrian cadastral sheets need the archive’s written clearance (<i>nulla osta</i>).</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> the archive’s written clearance.</p>
+          <span><b>Holder:</b> Archivio di Stato di Venezia</span>
+          <a class="gap__link" href="03-area-edition.html">See the research ›</a>
+        </div>
+      </article>
+
+      <article class="gap">
+        <div class="gap__head">
+          <span class="tag tag--district">All city districts</span>
+          <span class="tag tag--date">1846</span>
+          <span class="status status--open">Waiting on an archive</span>
+        </div>
+        <p class="gap__text">Each Austrian sheet has its own survey and correction dates. A sheet surveyed in 1838 can miss changes made before 1846.</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> the survey and correction dates from the archive’s records.</p>
+          <span><b>Holder:</b> Archivio di Stato di Venezia</span>
+          <a class="gap__link" href="02-note.html">See the research ›</a>
+        </div>
+      </article>
+
+      <article class="gap">
+        <div class="gap__head">
+          <span class="tag tag--district">All areas</span>
+          <span class="tag tag--date">c. 1346</span>
+          <span class="status status--open">Waiting on an archive</span>
+        </div>
+        <p class="gap__text">The date of Fra Paolino’s plan is contested between the 1320s and 1346, and its geometry may be older.</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> the master of Lat. Z. 399, fol. 7r, and a check of whether Vat. lat. 1960 holds a second copy.</p>
+          <span><b>Holder:</b> Biblioteca Nazionale Marciana</span>
+          <a class="gap__link" href="02-note.html">See the research ›</a>
+        </div>
+      </article>
+
+      <article class="gap">
+        <div class="gap__head">
+          <span class="tag tag--district">San Marco ducal centre</span>
+          <span class="tag tag--date">c. 700</span>
+          <span class="status status--open">Waiting on an archive</span>
+        </div>
+        <p class="gap__text">The trench plans for Ca’ Foscari, Teatro Malibran, ex-Cinema San Marco and San Lorenzo di Castello, and the San Marco core logs.</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> copies of the trench plans and core logs.</p>
+          <span><b>Holder:</b> Soprintendenza, Ca’ Foscari and the Procuratoria di San Marco</span>
+          <a class="gap__link" href="03-area-edition.html">See the research ›</a>
+        </div>
+      </article>
+
+      <article class="gap">
+        <div class="gap__head">
+          <span class="tag tag--district">Giudecca</span>
+          <span class="tag tag--date">1846</span>
+          <span class="status status--open">Needs a source</span>
+        </div>
+        <p class="gap__text">A local history cites plans of 1839 and 1840 for the first Sacca Fisola deposits. Neither plan has been identified.</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> identifying and inspecting both sheets.</p>
+          <span><b>Holder:</b> not yet identified</span>
+          <a class="gap__link" href="03-area-edition.html">See the research ›</a>
+        </div>
+      </article>
+
+      <article class="gap">
+        <div class="gap__head">
+          <span class="tag tag--district">Northern lagoon</span>
+          <span class="tag tag--date">421</span>
+          <span class="status status--open">Contested reading</span>
+        </div>
+        <p class="gap__text">Does Cassiodorus’s letter to the maritime tribunes (<i>Variae</i> 12.24, written 537–538) describe this lagoon? Dorigo doubts it.</p>
+        <div class="gap__foot">
+          <p class="gap__settle"><b>What would settle it:</b> a specialist reading of the letter.</p>
+          <a class="gap__link" href="02-note.html">See the research ›</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="more"><a class="btn" href="#">Show more questions</a></div>
+  </section>
+
+  <!-- Call to action -->
+  <section class="panel help" aria-labelledby="help-heading">
+    <div>
+      <h2 id="help-heading">Can you help?</h2>
+      <p>Specialists and archive staff can comment on any question or send a source; the project records every review alongside the research.</p>
+    </div>
+    <div class="help__actions">
+      <a class="btn btn--primary" href="#">Suggest a source</a>
+      <a class="btn" href="#">Download open questions (CSV)</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mockup-note">Static mockup with sample data. Counts and review statuses are illustrative.</footer>
+
+</body>
+</html>

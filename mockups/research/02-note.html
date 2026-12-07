@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giudecca period GIS candidates · Research</title>
+<link rel="stylesheet" href="research.css">
+<style>
+  /* ---------- Note head ---------- */
+  @media (min-width: 1081px) { .note-head { margin-left: 240px; } }
+  .note-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
+  .note-tags__sep { width: 1px; height: 16px; margin: 0 4px; background: var(--line-2); }
+  .note-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px 24px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  }
+  .note-meta { font-size: .84rem; color: var(--ink-3); overflow-wrap: anywhere; }
+  .note-meta code { color: var(--ink-2); background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
+  .note-meta .sep { margin: 0 5px; color: var(--line-2); }
+  .note-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn--sm { padding: 6px 11px; font-size: .8rem; border-radius: 7px; }
+  .btn svg { width: 14px; height: 14px; flex: none; }
+
+  /* ---------- Prose additions ---------- */
+  .reader > * { min-width: 0; } /* lets wide tables scroll inside their wrapper on one-column layouts */
+  .prose h2 { scroll-margin-top: 84px; }
+  .prose .intro { font-size: 1.1rem; }
+  .prose .num { font-variant-numeric: tabular-nums; }
+  .table-wrap {
+    overflow-x: auto; margin: 0 0 1.3em;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .table-wrap table { margin: 0; }
+  .table-wrap th, .table-wrap td { padding: 10px 14px; }
+  .table-wrap thead th {
+    border-top: 0; background: var(--surface-2);
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .table-wrap tbody th { width: 30%; color: var(--ink); font-weight: 600; }
+  .table-wrap td code { font-size: .82em; }
+  .table--trace { min-width: 560px; }
+  .table--trace td { font-variant-numeric: tabular-nums; }
+  .table--trace td:nth-child(2) { white-space: nowrap; color: var(--ink-2); }
+
+  /* ---------- Citation chip: hovered state + preview card ---------- */
+  .cite-anchor { position: relative; }
+  .prose .cite.is-active {
+    background: var(--accent); color: var(--accent-ink);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+  .cite-pop {
+    position: absolute; z-index: 5; top: calc(100% + 12px); left: 50%;
+    transform: translateX(-50%); width: 288px;
+    display: block; padding: 13px 15px 12px;
+    background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius);
+    box-shadow: var(--shadow), 0 14px 36px rgba(20, 20, 20, .12);
+    font: 400 .84rem/1.45 var(--sans); color: var(--ink); text-align: left;
+  }
+  .cite-pop::before {
+    content: ''; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px;
+    background: var(--surface); border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .cite-pop__eyebrow { display: block; font-size: .7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-3); }
+  .cite-pop__title { display: block; margin-top: 2px; font-size: .95rem; font-weight: 650; }
+  .cite-pop__meta { display: block; margin-top: 2px; color: var(--ink-2); }
+  .cite-pop__foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+  }
+  .prose .cite-pop a { text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+  /* ---------- Right rail ---------- */
+  .reader > .rail:not(.rail--toc) { position: static; }
+  .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .panel__section .rail-head h4 { margin: 0; }
+  .count { flex: none; font-size: .74rem; font-weight: 600; color: var(--ink-3); background: var(--surface-2); padding: 1px 8px; border-radius: 999px; }
+  .panel__foot { display: block; padding: 11px 22px; font-size: .85rem; font-weight: 600; }
+  .panel__foot:hover { background: var(--surface-2); text-decoration: none; }
+
+  .src-list li { justify-content: flex-start; align-items: flex-start; gap: 10px; scroll-margin-top: 84px; }
+  .src-n {
+    flex: none; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-top: 1px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-size: .72rem; font-weight: 650;
+  }
+  .src-list li.is-active .src-n { background: var(--accent); color: var(--accent-ink); }
+  .src-body { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+  .src-title { color: var(--ink); font-size: .86rem; font-weight: 600; line-height: 1.38; }
+  .src-by { font-size: .79rem; color: var(--ink-3); }
+  .src-body .rights { white-space: normal; margin-top: 3px; }
+
+  .covers li { padding: 0; }
+  .covers a {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    padding: 7px 0; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums;
+  }
+  .covers li:first-child a { padding-top: 0; }
+  .covers li:last-child a { padding-bottom: 0; }
+  .covers a:hover { color: var(--accent); text-decoration: none; }
+
+  .gap-stack { display: flex; flex-direction: column; gap: 8px; }
+  .gap-stack .gap { padding: 10px 12px; }
+  .gap-stack .gap__head { margin-bottom: 4px; }
+  .gap-stack .gap__text { font-size: .86rem; line-height: 1.45; }
+
+  /* ---------- Narrow screens ---------- */
+  /* Without the contents rail there is no room left of the column, so the preview card drops in under its paragraph */
+  @media (max-width: 1080px) {
+    .cite-anchor { position: static; }
+    .cite-pop { position: static; width: auto; max-width: 380px; transform: none; margin: 12px 0 4px; }
+    .cite-pop::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .panel__foot { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"></span>Venice Over Time</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#">Map</a>
+      <a href="#">Places</a>
+      <a href="01-browse.html" aria-current="page">Research</a>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">IT</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="note-head">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="01-browse.html">Research</a><span aria-hidden="true">›</span>
+      <a href="#">Notes</a><span aria-hidden="true">›</span>
+      <a href="#">Districts</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Giudecca</span>
+    </nav>
+
+    <p class="eyebrow">Research note · Giudecca</p>
+    <h1 class="title">Giudecca period GIS candidates</h1>
+
+    <div class="note-tags">
+      <span class="tag tag--date">1500</span>
+      <span class="tag tag--date">c. 1729</span>
+      <span class="tag tag--date">1846</span>
+      <span class="tag tag--date">c. 1863</span>
+      <span class="tag tag--date">c. 1886</span>
+      <span class="tag tag--date">1913</span>
+      <span class="tag tag--date">1997</span>
+      <span class="tag tag--date">Today</span>
+      <span class="note-tags__sep" aria-hidden="true"></span>
+      <span class="rights rights--own">Our work · CC BY 4.0</span>
+    </div>
+
+    <div class="note-bar">
+      <p class="note-meta">
+        <code>research/notes/districts/giudecca.md</code><span class="sep">·</span>Last changed <time datetime="2026-12-02">2 December 2026</time><span class="sep">·</span>21 sources<span class="sep">·</span>16 mapped features
+      </p>
+      <div class="note-actions">
+        <a class="btn btn--sm" href="#">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
+          Download data (GeoJSON)
+        </a>
+        <a class="btn btn--sm" href="#">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+          Copy citation
+        </a>
+        <a class="btn btn--ghost btn--sm link-out" href="#">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="reader">
+
+    <!-- Left: contents -->
+    <aside class="rail rail--toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ul class="toc">
+        <li><a href="#redentore-waterfront" aria-current="true">Redentore waterfront</a></li>
+        <li><a href="#reclamation-and-housing">Reclamation and housing evidence</a></li>
+        <li><a href="#trace-references">Trace references and registration</a></li>
+        <li><a href="#open-questions">Open questions</a></li>
+      </ul>
+    </aside>
+
+    <!-- Middle: the note -->
+    <article class="prose">
+      <p class="intro">The candidate GeoJSON features cover two parts of Giudecca: the waterfront at Il&nbsp;Redentore and the western end at San&nbsp;Biagio and Sacca&nbsp;Fisola. The sixteen features are surfaces in WGS84 longitude and latitude, and each belongs to one edition. The rest of Giudecca, including its parcel-level building fabric, remains open for survey and review.</p>
+
+      <h2 id="redentore-waterfront">Redentore waterfront</h2>
+      <p>In the Cleveland Museum’s <span class="num">3,400 × 1,637</span> proof of the 1500 woodcut, the Giudecca strip at about <span class="num">x 1,080–1,345, y 1,390–1,530</span> shows low built frontage facing the channel and cultivated plots behind it.&#8239;<a class="cite" href="#src-1">1</a> Perspective and the limited landmarks in the crop leave the exact pre-church frontage and parcels unresolved. Palladio’s church dates to 1577–1592.&#8239;<a class="cite" href="#src-2">2</a></p>
+
+      <p>In the <span class="num">3,000 × 2,220</span> Ughi JPEG, the bank runs from about <span class="num">(1203, 1923)</span> to <span class="num">(1466, 1928)</span>, beside the church symbol at about <span class="num">(1401, 1959)</span>.&#8239;<span class="cite-anchor"><a class="cite is-active" href="#src-4" aria-describedby="cite-pop-4">4</a><span class="cite-pop" id="cite-pop-4" role="group" aria-label="Source 4 preview">
+          <span class="cite-pop__eyebrow">Source 4</span>
+          <span class="cite-pop__title">Ughi plan</span>
+          <span class="cite-pop__meta">Lodovico Ughi · c. 1729 · Library of Congress</span>
+          <span class="cite-pop__foot">
+            <span class="rights rights--holder">Holder: no known restrictions</span>
+            <a href="#">Open source ›</a>
+          </span>
+        </span></span></p>
+
+      <p>Berardi’s 1742 engraving shows layered pediments, the dome and the stair of the church; its inscription calls the surrounding features imaginary.&#8239;<a class="cite" href="#src-3">3</a> It supports the silhouette; façade measurements and a period church footprint are still open.</p>
+
+      <h2 id="reclamation-and-housing">Reclamation and housing evidence</h2>
+      <p>Dated evidence for the western end, at San&nbsp;Biagio and Sacca&nbsp;Fisola:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Date or edition</th><th scope="col">Observation</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Reported 1839–1840 deposits</th>
+              <td>Conoscere Venezia reports two early plans and attributes the reclamation to deposits in a barena, completed after 1880.&#8239;<a class="cite" href="#src-5">5</a> It cites Riccardo Vianello, <cite>Sacca Fisola. Origini, storia e toponomastica</cite> (1987). The 1839 and 1840 sheets still need identification.</td>
+            </tr>
+            <tr>
+              <th scope="row">1841 correction, 1846 and c.&nbsp;1863</th>
+              <td>The 1841 corrected cadastral sheet 1, <code>ASVE_MA_001971</code>, shows the western tip and the Rio di San Biagio.&#8239;<a class="cite" href="#src-6">6</a> The cadastral record gives no reuse licence; the image served only as a visual comparison.</td>
+            </tr>
+            <tr>
+              <th scope="row">c.&nbsp;1886</th>
+              <td>In grid B7 of Wagner &amp; Debes, the northern patch reads “Sacca S. Biagio detta Fisola” and a single southern patch reads “Sacca S. Biagio”.&#8239;<a class="cite" href="#">8</a></td>
+            </tr>
+            <tr>
+              <th scope="row">17 September 1997</th>
+              <td>The Landsat 5 TM scene shows a broad developed extent at Sacca Fisola.&#8239;<a class="cite" href="#src-7">7</a> Its 30&nbsp;m pixels mix shoreline, roofs and water; no building boundaries can be established from it.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="trace-references">Trace references and registration</h2>
+      <p>Pixel references are given in each image’s own grid. The candidate features themselves are stored in WGS84 longitude and latitude, one edition per feature.</p>
+
+      <div class="table-wrap">
+        <table class="table--trace">
+          <thead>
+            <tr><th scope="col">Edition · source</th><th scope="col">Image</th><th scope="col">Reference</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1500 · de’ Barbari proof&#8239;<a class="cite" href="#src-1">1</a></th>
+              <td>3,400 × 1,637</td>
+              <td>Giudecca strip, x 1,080–1,345, y 1,390–1,530</td>
+            </tr>
+            <tr>
+              <th scope="row">c.&nbsp;1729 · Ughi plan&#8239;<a class="cite" href="#src-4">4</a></th>
+              <td>3,000 × 2,220 JPEG</td>
+              <td>Bank (1203, 1923) to (1466, 1928); church symbol (1401, 1959)</td>
+            </tr>
+            <tr>
+              <th scope="row">1841 · cadastral sheet 1&#8239;<a class="cite" href="#src-6">6</a></th>
+              <td>—</td>
+              <td>Visual comparison only; no reuse licence</td>
+            </tr>
+            <tr>
+              <th scope="row">c.&nbsp;1886 · Wagner &amp; Debes&#8239;<a class="cite" href="#">8</a></th>
+              <td>—</td>
+              <td>Grid B7</td>
+            </tr>
+            <tr>
+              <th scope="row">1997 · Landsat 5 TM&#8239;<a class="cite" href="#src-7">7</a></th>
+              <td>30 m pixels</td>
+              <td>Developed extent only; no building boundaries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="open-questions">Open questions</h2>
+      <ul>
+        <li>The 1839 and 1840 sheets reported for the Sacca Fisola deposits need identification.&#8239;<a class="cite" href="#src-5">5</a></li>
+        <li>The three 1913 southern forms need a dated works plan or photograph.</li>
+        <li>The state of the second ex-Fregnan housing lot on 17 September 1997 is unresolved.&#8239;<a class="cite" href="#src-7">7</a></li>
+        <li>The pre-church Redentore frontage is unresolved.&#8239;<a class="cite" href="#src-1">1</a></li>
+      </ul>
+      <p>These are tracked with every other open question in <a href="04-open-questions.html">Open questions</a>.</p>
+    </article>
+
+    <!-- Right: sources, coverage, open questions -->
+    <aside class="rail" aria-label="About this note">
+
+      <section class="panel">
+        <div class="panel__section">
+          <div class="rail-head"><h4>Sources in this note</h4><span class="count">21</span></div>
+          <ol class="links src-list">
+            <li id="src-1">
+              <span class="src-n">1</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Jacopo de’ Barbari, View of Venice, 1500</a>
+                <span class="src-by">Cleveland Museum of Art · CC0</span>
+                <span class="rights rights--cleared">Cleared</span>
+              </div>
+            </li>
+            <li id="src-2">
+              <span class="src-n">2</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Redentore church history</a>
+                <span class="src-by">Venice Tourism</span>
+                <span class="rights rights--unverified">Unverified</span>
+              </div>
+            </li>
+            <li id="src-3">
+              <span class="src-n">3</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Fabio Berardi after Canaletto, Veduta del Prospetto della Chiesa del SS.&nbsp;Redentore, 1742</a>
+                <span class="src-by">National Gallery of Art · CC0</span>
+                <span class="rights rights--cleared">Cleared</span>
+              </div>
+            </li>
+            <li id="src-4" class="is-active">
+              <span class="src-n">4</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Lodovico Ughi, plan of Venice, c.&nbsp;1729</a>
+                <span class="src-by">Library of Congress</span>
+                <span class="rights rights--holder">Holder: no known restrictions</span>
+              </div>
+            </li>
+            <li id="src-5">
+              <span class="src-n">5</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Sacca Fisola housing history</a>
+                <span class="src-by">Conoscere Venezia</span>
+                <span class="rights rights--unverified">Unverified</span>
+              </div>
+            </li>
+            <li id="src-6">
+              <span class="src-n">6</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Austrian cadastre, corrected sheet 1, 1841, ASVE_MA_001971</a>
+                <span class="src-by">Archivio di Stato di Venezia</span>
+                <span class="rights rights--restricted">Restricted · awaiting clearance</span>
+              </div>
+            </li>
+            <li id="src-7">
+              <span class="src-n">7</span>
+              <div class="src-body">
+                <a class="src-title" href="#">Landsat 5 TM scene, 17 September 1997</a>
+                <span class="src-by">USGS</span>
+                <span class="rights rights--cleared">Cleared</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <a class="panel__foot" href="#">Show all 21 ›</a>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <div class="rail-head"><h4>Covers</h4><span class="count">8</span></div>
+          <ul class="links covers">
+            <li><a href="03-area-edition.html">Giudecca · 1500<span class="status status--passed">Passed review</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · c. 1729<span class="status status--passed">Passed review</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · 1846<span class="status status--open">Open</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · c. 1863<span class="status status--open">Open</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · c. 1886<span class="status status--building">In production</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · 1913<span class="status status--building">In production</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · 1997<span class="status status--passed">Passed review</span></a></li>
+            <li><a href="03-area-edition.html">Giudecca · Today<span class="status status--passed">Passed review</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__section">
+          <div class="rail-head"><h4>Open questions from this note</h4><span class="count">4</span></div>
+          <div class="gap-stack">
+            <div class="gap">
+              <div class="gap__head"><span class="tag">Sacca Fisola</span></div>
+              <p class="gap__text">The 1839 and 1840 sheets need identification.</p>
+            </div>
+            <div class="gap">
+              <div class="gap__head"><span class="tag tag--date">1913</span></div>
+              <p class="gap__text">The three 1913 southern forms need a dated works plan or photograph.</p>
+            </div>
+            <div class="gap">
+              <div class="gap__head"><span class="tag tag--date">1997</span></div>
+              <p class="gap__text">The state of the second ex-Fregnan housing lot on 17 September 1997 is unresolved.</p>
+            </div>
+            <div class="gap">
+              <div class="gap__head"><span class="tag tag--date">1500</span></div>
+              <p class="gap__text">The pre-church Redentore frontage is unresolved.</p>
+            </div>
+          </div>
+        </div>
+        <a class="panel__foot" href="04-open-questions.html">See all open questions ›</a>
+      </section>
+
+    </aside>
+  </div>
+</main>
+
+<footer class="mockup-note">Static mockup with sample data. Counts and review statuses are illustrative.</footer>
+</body>
+</html>

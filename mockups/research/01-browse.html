@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Venice Over Time</title>
+<link rel="stylesheet" href="research.css">
+<style>
+  /* Page-specific additions for the Research home */
+  .stat-row { margin-top: 26px; gap: 36px; }
+  .stat b { font-variant-numeric: tabular-nums; }
+
+  .search { margin-top: 32px; }
+  .search .btn--ghost { padding: 8px 12px; }
+
+  .filters .pills__label { min-width: 64px; }
+
+  .list-meta { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 6px; }
+  .list-meta b { color: var(--ink); font-weight: 600; }
+
+  .split__list .result { padding: 16px 18px; }
+  .result__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .result__cites { font-size: .78rem; color: var(--ink-3); white-space: nowrap; }
+  .result mark { background: var(--unverified-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+
+  .panel__by { margin-top: 6px; color: var(--ink-2); font-size: .92rem; }
+  .panel__head .rights { margin-top: 12px; }
+  .panel__section p { font-size: .93rem; }
+  .panel__section p + p { margin-top: 8px; }
+  .credit { margin-top: 6px; font-size: .84rem; color: var(--ink-2); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .links--stack li { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .links--stack small { white-space: normal; overflow-wrap: anywhere; font-family: var(--mono); font-size: .76rem; }
+  .show-all { display: inline-block; margin-top: 12px; font-size: .88rem; font-weight: 600; }
+
+  .downloads { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: .86rem; color: var(--ink-3); }
+
+  @media (max-width: 640px) {
+    .stat-row { gap: 20px; }
+    .stat b { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html"><span class="brand__mark"></span>Venice Over Time</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#">Map</a>
+      <a href="#">Places</a>
+      <a href="01-browse.html" aria-current="page">Research</a>
+    </nav>
+    <div class="lang"><a href="#" aria-current="true">EN</a><a href="#">IT</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <nav class="crumbs" aria-label="Breadcrumb"><span aria-current="page">Research</span></nav>
+  <div class="eyebrow">Research directory</div>
+  <h1 class="title">Everything behind the map</h1>
+  <p class="lede">Every note, dataset and source behind the reconstruction is listed here. Each entry shows its reuse terms and what we use it for.</p>
+
+  <div class="stat-row">
+    <div class="stat"><b>52</b><span>notes</span></div>
+    <div class="stat"><b>160</b><span>datasets</span></div>
+    <div class="stat"><b>2,418</b><span>sources</span></div>
+    <div class="stat"><b>214</b><span>open questions</span></div>
+  </div>
+
+  <form class="search" role="search" action="#">
+    <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input class="search__input" type="search" name="q" value="Ughi" placeholder="Search titles, authors, archives, places…" aria-label="Search the research directory">
+    <button class="btn btn--ghost" type="button">Clear</button>
+  </form>
+  <p class="search__hint">You can search by archive shelfmark too, e.g. <code>ASVE_MA_001971</code>.</p>
+
+  <div class="filters">
+    <div class="dates" role="group" aria-label="Date">
+      <div class="dates__group">
+        <span class="dates__label">Lagoon</span>
+        <div class="dates__row">
+          <button class="date-chip" type="button" aria-pressed="false">421</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 540</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 700</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 840</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 1200</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 1346</button>
+        </div>
+      </div>
+      <div class="dates__group">
+        <span class="dates__label">City</span>
+        <div class="dates__row">
+          <button class="date-chip" type="button" aria-pressed="false">1500</button>
+          <button class="date-chip" type="button" aria-pressed="true">c. 1729</button>
+          <button class="date-chip" type="button" aria-pressed="false">1846</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 1863</button>
+          <button class="date-chip" type="button" aria-pressed="false">c. 1886</button>
+          <button class="date-chip" type="button" aria-pressed="false">1913</button>
+          <button class="date-chip" type="button" aria-pressed="false">1997</button>
+          <button class="date-chip" type="button" aria-pressed="false">Today</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pills" role="group" aria-label="District">
+      <span class="pills__label">District</span>
+      <button class="pill" type="button" aria-pressed="true">All districts</button>
+      <button class="pill" type="button" aria-pressed="false">Cannaregio</button>
+      <button class="pill" type="button" aria-pressed="false">Castello</button>
+      <button class="pill" type="button" aria-pressed="false">Dorsoduro</button>
+      <button class="pill" type="button" aria-pressed="false">Giudecca</button>
+      <button class="pill" type="button" aria-pressed="false">San Marco</button>
+      <button class="pill" type="button" aria-pressed="false">San Polo</button>
+      <button class="pill" type="button" aria-pressed="false">Santa Croce</button>
+    </div>
+
+    <div class="pills" role="group" aria-label="Type">
+      <span class="pills__label">Type</span>
+      <button class="pill" type="button" aria-pressed="true">All</button>
+      <button class="pill" type="button" aria-pressed="false">Plans and maps</button>
+      <button class="pill" type="button" aria-pressed="false">Archive sheets</button>
+      <button class="pill" type="button" aria-pressed="false">Books and papers</button>
+      <button class="pill" type="button" aria-pressed="false">Photos and views</button>
+      <button class="pill" type="button" aria-pressed="false">Datasets</button>
+      <button class="pill" type="button" aria-pressed="false">Web pages</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Directory sections">
+    <a class="tab" role="tab" href="#" aria-selected="true">Sources<span class="tab__count">2,418</span></a>
+    <a class="tab" role="tab" href="#" aria-selected="false">Notes and data<span class="tab__count">212</span></a>
+    <a class="tab" role="tab" href="#" aria-selected="false">Open questions<span class="tab__count">214</span></a>
+    <a class="tab" role="tab" href="#" aria-selected="false">Districts by date<span class="tab__count">86</span></a>
+  </nav>
+
+  <div class="split">
+
+    <section class="split__list" aria-label="Results">
+      <div class="list-meta">
+        <span><b>6 results</b> for “Ughi” · c. 1729</span>
+        <label>Sort by
+          <select>
+            <option selected>Most cited</option>
+            <option>Title</option>
+            <option>Date</option>
+          </select>
+        </label>
+      </div>
+
+      <a class="result result--active" href="#" aria-current="true">
+        <div class="result__top"><span class="result__kind">Map</span><span class="result__cites">14 notes</span></div>
+        <div class="result__title">Iconografica rappresentatione della inclita città di Venezia</div>
+        <div class="result__meta">Lodovico <mark>Ughi</mark> · c. 1729 · Library of Congress (item 2006629148)</div>
+        <p class="result__snippet">The plan registered for the c. 1729 edition. Shows the open Rio di San Leonardo running east from the Cannaregio Canal.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="rights rights--holder" title="The holder's statement">Holder: no known restrictions</span>
+        </div>
+      </a>
+
+      <a class="result" href="#">
+        <div class="result__top"><span class="result__kind">Map detail</span><span class="result__cites">5 notes</span></div>
+        <div class="result__title"><mark>Ughi</mark> plan, Giudecca bank at the Redentore</div>
+        <div class="result__meta">Lodovico <mark>Ughi</mark> · c. 1729 · crop of the Library of Congress plan, 3,000 × 2,220 JPEG</div>
+        <p class="result__snippet">Used to trace the Redentore waterfront.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="tag tag--district">Giudecca</span>
+          <span class="rights rights--holder" title="The holder's statement">Holder: no known restrictions</span>
+        </div>
+      </a>
+
+      <a class="result" href="#">
+        <div class="result__top"><span class="result__kind">Web page</span><span class="result__cites">4 notes</span></div>
+        <div class="result__title">Rio di San Leonardo</div>
+        <div class="result__meta">Conoscere Venezia</div>
+        <p class="result__snippet">Dates the filling of the canal to 1818. The canal is still open on the <mark>Ughi</mark> plan.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="tag tag--district">Cannaregio</span>
+          <span class="rights rights--unverified" title="No terms recorded">Unverified</span>
+        </div>
+      </a>
+
+      <a class="result" href="#">
+        <div class="result__top"><span class="result__kind">Web page</span><span class="result__cites">3 notes</span></div>
+        <div class="result__title">Via Garibaldi</div>
+        <div class="result__meta">Conoscere Venezia</div>
+        <p class="result__snippet">Dates the filling of the Castello canal to 1807. Cited alongside <mark>Ughi</mark>.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="tag tag--district">Castello</span>
+          <span class="rights rights--unverified" title="No terms recorded">Unverified</span>
+        </div>
+      </a>
+
+      <a class="result" href="#">
+        <div class="result__top"><span class="result__kind">Dataset</span><span class="result__cites">3 notes</span></div>
+        <div class="result__title">1740 land register (Catastici)</div>
+        <div class="result__meta">EPFL Time Machine · 1740 · GitHub</div>
+        <p class="result__snippet">Used with <mark>Ughi</mark> to confirm which 1808 parcels already existed.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="rights rights--cleared" title="A licence or public domain permits reuse">Cleared</span>
+        </div>
+      </a>
+
+      <a class="result" href="#">
+        <div class="result__top"><span class="result__kind">Print</span><span class="result__cites">2 notes</span></div>
+        <div class="result__title">Prospectus Magni Canalis Venetiarum</div>
+        <div class="result__meta">Antonio Visentini after Canaletto · 1735</div>
+        <p class="result__snippet">Grand Canal frontage heights and roof lines. Cited alongside <mark>Ughi</mark>.</p>
+        <div class="result__tags">
+          <span class="tag tag--date">c. 1729</span>
+          <span class="rights rights--cleared" title="A licence or public domain permits reuse">Cleared</span>
+        </div>
+      </a>
+    </section>
+
+    <aside class="split__panel" aria-label="Selected source">
+      <article class="panel">
+        <div class="panel__head">
+          <div class="eyebrow">Map · Source</div>
+          <h2 class="title">Iconografica rappresentatione della inclita città di Venezia</h2>
+          <p class="panel__by">Lodovico Ughi · c. 1729</p>
+          <span class="rights rights--holder" title="The holder's statement">Holder: no known restrictions</span>
+          <div class="panel__actions">
+            <a class="btn btn--primary link-out" href="#">Open at the Library of Congress</a>
+            <a class="btn" href="#">Open c. 1729 on the map</a>
+            <button class="btn btn--ghost" type="button">Copy citation</button>
+            <button class="btn btn--ghost" type="button">Copy link</button>
+          </div>
+        </div>
+
+        <section class="panel__section">
+          <h4>What it shows and how we use it</h4>
+          <p>This is the base plan registered for the c. 1729 edition. Its 90th-percentile error on held-out points is at district scale; across the five registered plans that error ranges from 37 to 92 m.</p>
+          <p>It shows the Rio di San Leonardo still open. Local histories date its filling to 1818. Modeled canal widths are estimates.</p>
+        </section>
+
+        <section class="panel__section">
+          <h4>Record</h4>
+          <dl class="meta">
+            <dt>Creator</dt><dd>Lodovico Ughi</dd>
+            <dt>Date</dt><dd>c. 1729 (publication)</dd>
+            <dt>Holder</dt><dd>Library of Congress, Geography and Map Division</dd>
+            <dt>Identifier</dt><dd>item 2006629148</dd>
+            <dt>Type</dt><dd>Engraved plan</dd>
+            <dt>Our copy</dt><dd>JPEG 2000, SHA-256 <code>075db0eb…</code></dd>
+            <dt>Rights</dt>
+            <dd>
+              <span class="rights rights--holder" title="The holder's statement">Holder: no known restrictions</span>
+              <p class="credit">Credit: Lodovico Ughi, Library of Congress, World Digital Library.</p>
+            </dd>
+          </dl>
+        </section>
+
+        <section class="panel__section">
+          <h4>Used for</h4>
+          <div class="tag-row">
+            <a class="tag tag--date" href="#">c. 1729</a>
+            <a class="tag tag--district" href="#">Cannaregio</a>
+            <a class="tag tag--district" href="#">Castello</a>
+            <a class="tag tag--district" href="#">Giudecca</a>
+            <a class="tag tag--district" href="#">San Polo</a>
+          </div>
+        </section>
+
+        <section class="panel__section">
+          <h4>Cited in 14 notes</h4>
+          <ul class="links links--stack">
+            <li><a href="#">Sources for the reconstructed city</a><small>research/notes/city/city-sources.md</small></li>
+            <li><a href="#">Rialto block-group candidates from Ughi</a><small>research/notes/city/rialto-block-pilot.md</small></li>
+            <li><a href="#">Giudecca period GIS candidates</a><small>research/notes/districts/giudecca.md</small></li>
+            <li><a href="#">Block groups for 1500 and c. 1729</a><small>research/notes/city/period-city-blocks.md</small></li>
+            <li><a href="#">Castello GIS candidates</a><small>research/notes/districts/castello.md</small></li>
+          </ul>
+          <a class="show-all" href="#">Show all 14</a>
+        </section>
+      </article>
+    </aside>
+
+  </div>
+
+  <p class="downloads">
+    <span>Download the directory:</span>
+    <a href="#">JSON</a><span aria-hidden="true">·</span>
+    <a href="#">CSV</a><span aria-hidden="true">·</span>
+    <span>Licence: <a href="#">CC BY 4.0</a></span>
+  </p>
+
+</main>
+
+<footer class="mockup-note">Static mockup with sample data. Counts and review statuses are illustrative.</footer>
+
+</body>
+</html>
