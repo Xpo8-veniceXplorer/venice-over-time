@@ -30,8 +30,8 @@
   "changes": [
     "Each authored outline before 900 is a smooth curve through its vertices; edges on the map frame stay straight.",
     "The natural channels and salt marshes of the 2002 lagoon bathymetry (Sarretta et al., CC BY 4.0) lie under the drawn landforms, without the dredged channels and about 50 m clear of each site. The open basin between them is shallow tidal flat.",
-    "Rivoalto is an archipelago: the c. 1200 ground split by its widened rii and the Grand Canal. The drawn northern and southern islands keep only that ground; the rest is marsh.",
-    "Each terrain zone before 900 is one multipolygon record, so the earlier cell ids no longer exist.",
+    "Rivoalto is an archipelago: the c. 1200 ground split by its widened rii and the Grand Canal. The drawn northern and southern islands keep only that ground; the rest is marsh, except where the drawn Dorsoduro flats keep priority, because Dorsoduro was reclaimed only in the third quarter of the ninth century.",
+    "Each terrain zone before 900 is one multipolygon record. Ids ending in -1 now name whole zones; the earlier findings refer to the former per-part cells.",
     "Three c. 840 sites now stand on marsh rather than tidal flat: the Ca’ Foscari and Malibran reclaimed ground and the Olivolo castle. No site stands in a channel."
   ],
   "recheck": [
