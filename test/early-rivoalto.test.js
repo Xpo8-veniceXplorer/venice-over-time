@@ -13,16 +13,16 @@ import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
 import { churchReadings, earlyBounds } from '../src/state.js'
 
-test('the 14 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audited terrain grades', () => {
+test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audited terrain grades', () => {
   const { rows } = earlyInventory()
   for (const edition of ['421', 'c540']) {
     const row = rows.find(({ eraId, areaId }) => eraId === edition && areaId === 'rivoalto')
     assert.deepEqual(row.featureIds, [])
-    assert.equal(row.landscapeFeatureIds.length, 14)
-    const channelIds = [edition + '-rivoalto-channel-1', edition + '-olivolo-channel-1']
+    assert.equal(row.landscapeFeatureIds.length, 10)
+    const channelIds = [edition + '-rivoalto-channel-1', edition + '-olivolo-channel-1', edition + '-rivoalto-creeks-1']
     for (const water of ['low', 'working', 'high']) {
       const features = earlyLandscape(edition, water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
-      assert.equal(features.length, 14)
+      assert.equal(features.length, 10)
       for (const { properties: { id, grades, classification } } of features) {
         assert.equal(grades.date, 'D', id)
         assert.equal(grades.roof, 'N', id)
@@ -36,7 +36,7 @@ test('the 14 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
 
 test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
   const { rows } = earlyInventory()
-  for (const [era, cells] of [['c700', 14], ['c840', 17]]) {
+  for (const [era, cells] of [['c700', 10], ['c840', 12]]) {
     const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
     const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
     assert.equal(terrain.length, cells, era)
@@ -53,9 +53,9 @@ test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 a
 
 test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify the historical evidence', () => {
   const examples = {
-    en: [/4\.59 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
+    en: [/3\.60 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
       /Provisional mean sea level scenarios/, /Illustrative Rivoalto tidal channel/, /Not applicable/, /later regional comparison/],
-    it: [/4,59 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
+    it: [/3,60 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
       /Scenari provvisori del livello medio del mare/, /Canale di marea schematico di Rivoalto/, /Non applicabile/, /confronto regionale successivo/],
   }
   const forti = 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'
@@ -65,7 +65,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /70[,.]25 km²/)
+    assert.match(markup, /71[,.]24 km²/)
     assert.match(markup, /Sanudo.*1514.*1152/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {
@@ -83,11 +83,10 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     assert.match(card('421-rivoalto-channel-1'), channel)
     assert.match(card('421-rivoalto-channel-1'), roof)
     assert.match(card('421-rivoalto-flats-1'), cassiodorus)
-    for (let part = 1; part <= 6; part++) {
-      const flats = card('421-rivoalto-flats-' + part)
-      assert.ok(flats.includes('https://fontesistrie.eu/537_CV3'))
-      assert.ok(flats.includes('https://hdl.handle.net/10278/5093888'))
-    }
+    // Before 900 the flats are one record.
+    const flats = card('421-rivoalto-flats-1')
+    assert.ok(flats.includes('https://fontesistrie.eu/537_CV3'))
+    assert.ok(flats.includes('https://hdl.handle.net/10278/5093888'))
     assert.ok(card('421-olivolo-1').includes(forti))
     const laterChannel = card('c540-rivoalto-channel-1', later)
     assert.match(laterChannel, roof)

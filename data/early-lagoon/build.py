@@ -4,13 +4,14 @@ import json
 import math
 from pathlib import Path
 
-from shapely import affinity, line_merge, remove_repeated_points, set_precision
-from shapely.geometry import LineString, Polygon, box, mapping, shape
+from shapely import affinity, line_merge, remove_repeated_points, set_precision, union_all
+from shapely.geometry import LineString, MultiPolygon, Polygon, box, mapping, shape
 from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
 from landforms import (
-    BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
+    ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES, CHANNELS,
+    CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET, SITES_BEFORE_900,
 )
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
@@ -18,22 +19,76 @@ EARTH_RADIUS_M = 6371008.8
 METRES_PER_DEGREE = math.pi * EARTH_RADIUS_M / 180
 METRES_PER_LONGITUDE = METRES_PER_DEGREE * math.cos(math.radians(45.445))
 PRECISION = 0.000001
+# About 1 m. The schematic outlines before 900 need no finer grid, and it halves the download.
+PRECISION_BEFORE_900 = 0.00001
 # About 4 m east–west and 5.5 m north–south: wider than the 3 m simplification of the edges.
 EDGE_REACH = 0.00005
 EXTENT = set_precision(box(*BOUNDS), PRECISION)
 # Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
 DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
+BEFORE_900 = {"421", "c540", "c700", "c840"}
+# Drawn islands that keep only the ground of the Rivoalto archipelago before 900.
+ARCHIPELAGO_ISLANDS = {"rivoalto-north", "rivoalto-south"}
+# About 30 m: the bathymetry's channels stop short of the archipelago, whose own channels take over.
+TOWN_MARGIN = 0.0003
+# About 50 m around each site before 900, and about 10 m inside the Rivoalto archipelago.
+SITE_MARGIN, TOWN_SITE_MARGIN = 0.0006, 0.0001
+SITES = unary_union([shape(geometry) for geometry in SITES_BEFORE_900])
+# Outlines kept as drawn before 900: the map extent, and cells shared with the site packets.
+EXACT_OUTLINES = {"lagoon", "torcello-occupation", "torcello-port", "san-marco-settlement-ground", "san-marco-tidal-basin"}
 OUTPUT = Path(__file__).with_name("geometry.json")
 
 
-def channel_polygon(points, width):
+def channel_polygon(points, width, smooth=False):
+    if smooth:
+        points = spline(points, closed=False)
     line = affinity.scale(LineString(points), METRES_PER_LONGITUDE, METRES_PER_DEGREE, origin=(0, 0))
     return affinity.scale(
-        line.buffer(width / 2, quad_segs=2),
+        line.buffer(width / 2, quad_segs=8 if smooth else 2),
         1 / METRES_PER_LONGITUDE,
         1 / METRES_PER_DEGREE,
         origin=(0, 0),
     )
+
+
+def on_bounds(point):
+    west, south, east, north = BOUNDS
+    return point[0] in (west, east) or point[1] in (south, north)
+
+
+def spline(points, closed=True, samples=5):
+    """Draw a smooth outline through every authored vertex (centripetal Catmull-Rom).
+
+    The curve passes through the drawn corners, so ground drawn around a site stays around it.
+    An edge between two vertices on the map edge stays straight, and an open line keeps its ends.
+    """
+    points = list(points[:-1] if closed and points[0] == points[-1] else points)
+    # Work in local metres so the parameterisation follows true distances.
+    scale = METRES_PER_LONGITUDE / METRES_PER_DEGREE
+    metric = [(x * scale, y) for x, y in points]
+    count = len(points)
+    out = []
+    for i in range(count if closed else count - 1):
+        start, end = points[i], points[(i + 1) % count]
+        out.append(start)
+        if closed and on_bounds(start) and on_bounds(end):
+            continue
+        before = metric[i - 1] if closed or i else metric[i]
+        after = metric[(i + 2) % count] if closed or i + 2 < count else metric[i + 1]
+        p0, p1, p2, p3 = before, metric[i], metric[(i + 1) % count], after
+        knots = [0.0]
+        for a, b in ((p0, p1), (p1, p2), (p2, p3)):
+            knots.append(knots[-1] + max(math.dist(a, b), 1e-12) ** .5)
+        t0, t1, t2, t3 = knots
+        for k in range(1, samples):
+            t = t1 + (t2 - t1) * k / samples
+            lerp = lambda a, b, ta, tb: tuple((tb - t) / (tb - ta) * u + (t - ta) / (tb - ta) * v for u, v in zip(a, b))
+            a1, a2, a3 = lerp(p0, p1, t0, t1), lerp(p1, p2, t1, t2), lerp(p2, p3, t2, t3)
+            x, y = lerp(lerp(a1, a2, t0, t2), lerp(a2, a3, t1, t3), t1, t2)
+            out.append((x / scale, y))
+    if not closed:
+        out.append(points[-1])
+    return out
 
 
 def polygons(geometry):
@@ -57,10 +112,44 @@ def classify(surface, water):
     return "channel"
 
 
+def archipelago(zones):
+    """Keep the archipelago's ground within the drawn islands; the rest of the archipelago is marsh."""
+    islands = shape(ARCHIPELAGO["islands"])
+    drawn = unary_union([zone[-1] for zone in zones if zone[0] in ARCHIPELAGO_ISLANDS])
+    return [(zone, en, it, refs, height,
+             geometry.intersection(islands) if zone in ARCHIPELAGO_ISLANDS
+             else geometry.difference(drawn) if zone == "rivoalto-marsh-islands"
+             # No widened rio runs over a site.
+             else geometry.difference(SITES.buffer(TOWN_SITE_MARGIN, quad_segs=4)) if zone == "rivoalto-creeks" else geometry)
+            for zone, en, it, refs, height, geometry in zones]
+
+
+def with_bathymetry(zones):
+    """Lay the 2002 channels and salt marshes under the drawn landforms, cutting the wet regional proxies."""
+    city = unary_union([shape(ARCHIPELAGO["islands"]), shape(ARCHIPELAGO["channels"])]).buffer(TOWN_MARGIN, quad_segs=2)
+    sea = next(zone[-1] for zone in zones if zone[0] == "adriatic")
+    layers = {
+        "channels": shape(BATHYMETRY["channels"]).difference(city).difference(sea).difference(SITES.buffer(SITE_MARGIN, quad_segs=4)),
+        "marshes": shape(BATHYMETRY["marshes"]).difference(sea),
+    }
+    cut = []
+    for zone, en, it, refs, height, geometry in zones:
+        if zone in CUT_BY_CHANNELS and height < .3:
+            geometry = geometry.difference(layers["channels"])
+            if height < 0:
+                geometry = geometry.difference(layers["marshes"])
+        cut.append((zone, en, it, refs, height, geometry))
+    # The basin and the sea stay lowest; the bathymetry lies directly above them.
+    assert [zone[0] for zone in cut[:2]] == ["lagoon", "adriatic"]
+    return cut[:2] + [(zone, en, it, refs, height, layers[key]) for zone, en, it, refs, height, key in BATHYMETRY_ZONES] + cut[2:]
+
+
 def partition(era, clipped):
     """Assign each cell of the noded boundaries to the highest-priority zone covering it."""
     # Node all boundaries together so adjacent polygons share identical edges.
-    boundaries = unary_union([zone[-1].boundary for zone in clipped])
+    # Before 900 the noding snap-rounds every crossing to the outlines' grid.
+    grid = PRECISION_BEFORE_900 if era in BEFORE_900 else None
+    boundaries = union_all([zone[-1].boundary for zone in clipped], grid_size=grid)
     cells = list(polygonize(boundaries))
     if not unary_union(cells).equals(EXTENT):
         raise ValueError(f"Unmodelled area in {era}")
@@ -108,13 +197,27 @@ def edition(era, index, levels):
     low, working, high = levels
     zones = []
     reference = era == "1500"
+    # The editions before 900 draw rounded outlines. The later editions keep their drawn
+    # corners, because the medieval block groups are baked against them.
+    smooth = era in BEFORE_900
     landforms = LAND_FORMS + REFERENCE_LANDFORMS if reference else LAND_FORMS
     for zone, en, it, refs, elevations, points in landforms:
         if reference and zone in REFERENCE_REPLACEMENTS:
             continue
         height = elevations[min(index, len(elevations) - 1)] if isinstance(elevations, tuple) else elevations
-        if height is not None:
-            zones.append((zone, en, it, refs, height, Polygon(points)))
+        if height is None:
+            continue
+        if isinstance(points, dict):
+            geometry = shape(points)
+        else:
+            geometry = Polygon(spline(points) if smooth and zone not in EXACT_OUTLINES else points)
+            if not geometry.is_valid:
+                geometry = geometry.buffer(0)
+        zones.append((zone, en, it, refs, height, geometry))
+    if smooth:
+        zones = archipelago(zones)
+    if smooth:
+        zones = with_bathymetry(zones)
     if era == "c1346":
         olivolo = next(zone[-1] for zone in zones if zone[0] == "olivolo")
         zones.append((
@@ -124,7 +227,8 @@ def edition(era, index, levels):
             olivolo.intersection(Polygon(CASTELLO_EAST_SECTOR)),
         ))
     zones.extend(
-        (zone, en, it, refs, -1.35, channel_polygon(points, width))
+        (zone, en, it, refs, -1.35, shape(CHANNEL_OUTLINES[zone]) if smooth and zone in CHANNEL_OUTLINES
+         else channel_polygon(points, width, smooth))
         for zone, en, it, refs, dates, width, points in CHANNELS + REFERENCE_CHANNELS
         if era in dates.split()
     )
@@ -132,7 +236,7 @@ def edition(era, index, levels):
     for zone, en, it, refs, elevation, geometry in reversed(zones):
         if not geometry.is_valid:
             raise ValueError(f"Invalid input polygon for {zone}")
-        geometry = set_precision(geometry, PRECISION).intersection(EXTENT)
+        geometry = set_precision(geometry, PRECISION_BEFORE_900 if smooth else PRECISION).intersection(EXTENT)
         clipped.append((zone, en, it, refs, elevation, geometry))
 
     assigned = partition(era, clipped)
@@ -163,7 +267,8 @@ def edition(era, index, levels):
         uncertain = classifications[0] != classifications[-1]
         if uncertain:
             uncertainty_area += sum(piece.area for piece in pieces) * METRES_PER_LONGITUDE * METRES_PER_DEGREE
-        for part, piece in enumerate(pieces):
+        # Before 900 the channels split the flats into many parts, so each zone is one record.
+        for part, piece in enumerate([MultiPolygon(pieces)] if smooth and pieces else pieces):
             features.append({
                 "id": f"{era}-{zone}-{part + 1}",
                 "zone": "olivolo" if zone == "olivolo-east-flats" else zone,

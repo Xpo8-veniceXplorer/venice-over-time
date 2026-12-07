@@ -95,9 +95,9 @@ test('reader numbers follow the regenerated terrain', () => {
 
   const north = sensitive('421', 'northern-lagoon')
   const note = earlyCoverageRows.find(row => row.eraId === '421' && row.areaId === 'northern-lagoon').releaseNotes[1]
-  assert.equal(north.length, 12)
-  assert.ok(note.en.includes(`Twelve cells covering about ${area(north).toFixed(1)} km²`))
-  assert.ok(note.it.includes(`Dodici unità, per circa ${area(north).toFixed(1).replace('.', ',')} km²`))
+  assert.equal(north.length, 10)
+  assert.ok(note.en.includes(`Ten cells covering about ${area(north).toFixed(1)} km²`))
+  assert.ok(note.it.includes(`Dieci unità, per circa ${area(north).toFixed(1).replace('.', ',')} km²`))
 
   const rivoalto = area(sensitive('421', 'rivoalto')).toFixed(2)
   assert.ok(copy.en.early.rivoalto421.sensitivity.endsWith(`${rivoalto} km²`))

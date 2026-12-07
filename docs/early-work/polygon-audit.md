@@ -8,16 +8,16 @@ node scripts/audit-early-polygons.mjs > early-polygon-audit.json
 
 ## Results from the delivered geometry
 
-| Edition | Site records / polygon parts | Alternative site records | Site records with D | Terrain polygons | Working channel / mudflat / marsh / land | Scenario-sensitive cells / area |
+| Edition | Site records / polygon parts | Alternative site records | Site records with D | Terrain records | Working channel / mudflat / marsh / land | Scenario-sensitive cells / area |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| 421 · legendary | 12 / 39 | 0 | 12 | 55 | 14 / 18 / 8 / 15 | 18 / 70.25 km² |
-| c. 540 | 15 / 44 | 1 | 13 | 60 | 15 / 18 / 16 / 11 | 33 / 133.74 km² |
-| c. 700 | 11 / 11 | 0 | 11 | 59 | 15 / 14 / 13 / 17 | 26 / 130.96 km² |
-| c. 840 | 20 / 22 | 5 | 20 | 61 | 17 / 17 / 6 / 21 | 21 / 132.77 km² |
+| 421 · legendary | 12 / 39 | 0 | 12 | 37 | 10 / 8 / 8 / 11 | 15 / 71.24 km² |
+| c. 540 | 15 / 44 | 1 | 13 | 39 | 11 / 8 / 12 / 8 | 18 / 124.91 km² |
+| c. 700 | 11 / 11 | 0 | 11 | 38 | 11 / 6 / 9 / 12 | 13 / 123.06 km² |
+| c. 840 | 20 / 22 | 5 | 20 | 40 | 12 / 6 / 6 / 16 | 14 / 125.73 km² |
 | c. 1200 | — | — | — | 122 | 19 / 44 / 8 / 51 | 80 / 133.64 km² |
 | c. 1346 | — | — | — | 139 | 23 / 43 / 7 / 66 | 91 / 134.74 km² |
 
-All six editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
+Before 900 each terrain zone is one record, a multipolygon whose parts the 2002 channels and the Rivoalto rii separate. The four editions hold 687, 716, 739 and 725 parts. From c. 1200 each part is its own record. All six editions cover about **558.65 km²** on the builder’s local area approximation. The sum of terrain polygon areas agrees with the rectangular scene extent within 1 m². The calculated sensitivity area agrees with the stored figure within 1 m². The Shapely 2.2 waterfront tests check that each terrain union equals the scene rectangle with no positive-area overlap. The JavaScript report checks ring closure, finite coordinates, bounds and positive net area. Its area sum checks conservation. [Landform construction and datum](../../data/early-lagoon/README.md) · [Early coverage standard](../citywide-3d-delivery-plan.md#accuracy-standard)
 
 The report enumerates every site and terrain record and each polygon part within it, including extent, area, ring and vertex counts. It checks the support IDs against the viewer records, preserves their bilingual notes, and exposes all six grades. The terrain records recompute the class from the fixed surface and each low, working and high mean level. They verify that all scenarios use the same coordinates and height, and that the working rendering marks a change between low and high as sensitive. Counts report the cell classification before that display treatment. These are sensitivity counts for the model’s scenario bounds. [Landscape record implementation](../../src/early-landscape.js) · [Matched datum and proxy limits](../early-lagoon.md#what-the-observations-resolve)
 

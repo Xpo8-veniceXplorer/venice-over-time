@@ -74,7 +74,8 @@ class MedievalWaterfrontTest(unittest.TestCase):
         ])
         molo = project(Point(12.3405, 45.4332))
         rivoalto_channel = project(Point(12.3404, 45.431))
-        open_lagoon = project(Point(12.348, 45.425))
+        # Before 900 the open basin is shallow flat; the basin reaches the sea through the channels.
+        open_lagoon = project(Point(12.405, 45.438))
         for scenario, water_level in enumerate(SCENARIOS):
             with self.subTest(water=water_level):
                 settlement = union_all([

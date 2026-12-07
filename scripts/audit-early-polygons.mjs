@@ -169,7 +169,9 @@ function checkAbsences(era, rows, sites, working) {
     checks.push({ id: 'ducal-centre', modeledSites, expectedSiteCount: 0, passed: modeledSites === 0 })
   }
   if (era === '421' || era === 'c540') {
-    const cells = working.filter(({ geometry }) => pointInPolygon([12.33594, 45.43805], geometry.coordinates))
+    // Before 900 each terrain zone is one multipolygon record.
+    const cells = working.filter(({ geometry }) => (geometry.type === 'MultiPolygon' ? geometry.coordinates : [geometry.coordinates])
+      .some(rings => pointInPolygon([12.33594, 45.43805], rings)))
     const cell = cells[0]
     checks.push({
       id: 'rialto-anchor', coordinate: [12.33594, 45.43805], terrainId: cell?.id ?? null,

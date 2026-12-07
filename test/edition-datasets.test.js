@@ -13,7 +13,7 @@ test('an edition is credited with each dataset whose URL one of its sources cite
     ['c1863', orthophoto],
     ['c1886', 'https://zenodo.org/records/14350090'],
     ['1913', undefined],
-  ]), { 'epfl-1808': ['1500', 'today'], ctrn: ['1846'] })
+  ]), { 'epfl-1808': ['1500', 'today'], ctrn: ['1846'], 'lagoon-bathymetry-2002': [] })
 })
 
 test('the credit line names the 1808 register and the CTRN survey wherever the atlas draws from them', () => {
@@ -22,8 +22,11 @@ test('the credit line names the 1808 register and the CTRN survey wherever the a
   const survey = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
   for (const edition of register) assert.ok(model['epfl-1808'].includes(edition), edition)
   for (const edition of survey) assert.ok(model.ctrn.includes(edition), edition)
-  // The 421 sites rest on excavation reports and present-day map positions only.
-  assert.ok(!model['epfl-1808'].includes('421') && !model.ctrn.includes('421'))
+  // Before 900 the Rivoalto islands derive from the c. 1200 canals, which adapt the register, and the
+  // lagoon channels and salt marshes from the 2002 bathymetry. No early record cites the CTRN survey.
+  const before900 = ['421', 'c540', 'c700', 'c840']
+  assert.deepEqual(model['lagoon-bathymetry-2002'], before900)
+  for (const edition of before900) assert.ok(model['epfl-1808'].includes(edition) && !model.ctrn.includes(edition), edition)
   // The tracing inspector draws only the dated tracings, and no published Today tracing cites the register.
   assert.ok(!tracings['epfl-1808'].includes('today') && tracings.ctrn.includes('today'))
 

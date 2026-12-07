@@ -69,6 +69,9 @@ const landscapeAreas = {
   'giudecca-west-church': ['giudecca'],
   'giudecca-west-convent': ['giudecca'],
   lagoon: [north, edge],
+  // The 2002 channels reach the city's waters; before 900 the city areas count as Rivoalto.
+  'lagoon-channels': [north, edge, 'san-marco'],
+  'lagoon-marshes': [north, edge],
   'landward-marsh': [north, edge],
   'lido-barrier': [edge],
   'lio-piccolo-bank': [north],
@@ -83,6 +86,8 @@ const landscapeAreas = {
   'rialto-west-bank': ['san-polo'],
   'rivoalto-channel': ['cannaregio', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce'],
   'rivoalto-flats': city.filter(area => area !== 'giudecca'),
+  'rivoalto-creeks': city.filter(area => area !== 'giudecca'),
+  'rivoalto-marsh-islands': city.filter(area => area !== 'giudecca'),
   'rivoalto-north': ['cannaregio', 'santa-croce'],
   'rivoalto-south': ['san-marco', 'san-polo'],
   'san-francesco-bank': [north],
