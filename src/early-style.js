@@ -54,6 +54,16 @@ function metres(value, minimum = 0, maximum = Infinity) {
     : ['interpolate', ['exponential', 2], ['zoom'], 9, at(9), 18, at(18)]
   return width
 }
+
+/** `value` metres, held at `minimum` pixels while zoomed out until the metres are wider, and capped at `maximum`
+ * pixels. `metres` instead blends its minimum into every width up to zoom 18. */
+function metresAtLeast(value, minimum, maximum = Infinity) {
+  const zoom = (/** @type {number} */ pixels) => Math.log2(pixels * 54900 / value)
+  const top = Math.min(18, zoom(maximum))
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const width = ['interpolate', ['exponential', 2], ['zoom'], zoom(minimum), minimum, top, value * 2 ** top / 54900]
+  return width
+}
 // Wide shore strokes stay within the GeoJSON tiles' 128-pixel buffer, so they do
 // not end at tile edges: half of a 240-pixel line reaches 120 pixels.
 const bufferedWidth = 240
@@ -138,7 +148,10 @@ export function earlyStyle(eraId, {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
       'mudflat', '#86765f', 'channel', bankColor, '#6b8880'],
     // Water and the shallow water over the flats meet without a seam; the soft shore layers carry the waterline.
-    'line-opacity': painterly ? ['match', ['get', 'kind'], ['channel', 'mudflat'], 0, 0.22] : 0.5,
+    // Zoomed out over the whole lagoon the ink would trace the schematic outlines' long straight edges, so it fades in.
+    'line-opacity': painterly
+      ? ['interpolate', ['linear'], ['zoom'], 12.5, 0, 14, ['match', ['get', 'kind'], ['channel', 'mudflat'], 0, 0.22]]
+      : 0.5,
     'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 17, 1],
   }
   /** @param {string} name @param {import('maplibre-gl').ExpressionSpecification} filter @param {number} opacity
@@ -150,7 +163,8 @@ export function earlyStyle(eraId, {
       // No feature has a texture property. Reading one makes MapLibre collect the pattern
       // per drawn feature, so a tile packs only the textures its features use.
       'fill-pattern': ['image', ['coalesce', ['get', 'texture'], texture(image)]],
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11, opacity * 0.45, 14, opacity * 0.85, 16, opacity],
+      // Held when zoomed out, so the wide marsh and flats do not read as flat colour.
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 14, opacity * 0.85, 16, opacity],
     })
     // Separate zoom ranges, rather than a zoom expression, so each tile packs one version of each texture.
     return [
@@ -182,8 +196,9 @@ export function earlyStyle(eraId, {
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': mix(channelColor, colors.shallows, (index + 1) / bands.length),
-        // Capping each band in proportion keeps their spacing at close zoom.
-        'line-width': metres(shallows * reach, 1 + bands.length - index, bufferedWidth * reach),
+        // Capping each band in proportion keeps their spacing at close zoom. Zoomed out over the whole lagoon,
+        // a 16-pixel floor keeps the shores fading into the water, and narrow channels keep a dark core.
+        'line-width': metresAtLeast(shallows * reach, 16 * reach, bufferedWidth * reach),
         'line-blur': metres(shallows * 0.07, 1),
       },
     })),
@@ -198,11 +213,12 @@ export function earlyStyle(eraId, {
     ...textureLayer('dune', dune, 0.9),
     ...textureLayer('settled', settled, 0.9),
     // Each ground class bleeds past its outline over its neighbours' texture, so
-    // shores and class boundaries blend instead of meeting on a hard edge.
+    // shores and class boundaries blend instead of meeting on a hard edge. The 10-pixel floor keeps
+    // the blend visible zoomed out, where 26 m is a pixel or two.
     {
       id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: ground,
       layout: { 'line-join': 'round' },
-      paint: { 'line-color': groundColor, 'line-width': metres(26, 2), 'line-blur': metres(26, 2), 'line-opacity': 0.75 },
+      paint: { 'line-color': groundColor, 'line-width': metresAtLeast(26, 10), 'line-blur': metresAtLeast(26, 10), 'line-opacity': 0.75 },
     },
   ] : []
   /** @type {import('maplibre-gl').StyleSpecification} */

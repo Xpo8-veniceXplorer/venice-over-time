@@ -48,6 +48,26 @@ test('textures load as one version per zoom range, and only where the browser ca
   }
 })
 
+test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
+  const style = withTextures(() => earlyStyle('c1200'))
+  const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value
+  const at = (id, key, zoom, properties = {}) => paint(id, key).evaluate({ zoom }, { type: 3, properties })
+  // About the zoom at which the lagoon fills a laptop screen.
+  const far = 12
+  assert.ok(at('early-shallows-0', 'line-width', far) >= 16)
+  assert.ok(at('early-ground-fade', 'line-width', far) >= 10)
+  assert.ok(at('early-ground-fade', 'line-blur', far) >= 10)
+  assert.equal(at('early-landscape-ink', 'line-opacity', far, { kind: 'marsh' }), 0)
+  assert.equal(at('early-texture-marsh-far', 'fill-opacity', far), 0.85)
+  // Close up the widths are world-scaled: 120 m of shallows at working water and a 26 m ground fade.
+  const pixels = (metres, zoom) => metres * 2 ** zoom / 54900
+  for (const zoom of [15, 16]) {
+    assert.ok(Math.abs(at('early-shallows-0', 'line-width', zoom) - pixels(120, zoom)) < 0.01, `${zoom}`)
+    assert.ok(Math.abs(at('early-ground-fade', 'line-width', zoom) - pixels(26, zoom)) < 0.01, `${zoom}`)
+  }
+  assert.equal(at('early-landscape-ink', 'line-opacity', 16, { kind: 'marsh' }), 0.22)
+})
+
 test('all early editions load only landscape, dated sites and block groups in both views', () => {
   for (const id of earlyEditionIds) {
     const scene = withTextures(() => earlyStyle(id))
