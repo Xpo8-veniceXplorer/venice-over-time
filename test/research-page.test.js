@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
-import { coveringFiles, fileCovers, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
+import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
 const fixture = {
   editions: ['1500', 'c1729', '1846'].map(id => ({ id, label: { en: id, it: id } })),
@@ -61,6 +61,8 @@ test('links in a note open notes and data in the directory and other repository 
   assert.equal(noteLink('../../../docs/human-actions.md#actions', note), githubBase + 'docs/human-actions.md#actions')
   assert.equal(noteLink('https://www.loc.gov/item/2006629148/', note), 'https://www.loc.gov/item/2006629148/')
   assert.equal(noteLink('#redentore-waterfront', note), '#redentore-waterfront')
+  assert.equal(noteLink('../../data/survey-registrations/', 'research/notes/city/cadastre.md'),
+    githubBase.replace('/blob/', '/tree/') + 'research/data/survey-registrations/')
 })
 
 test('headings get the anchors GitHub gives them', () => {
@@ -86,6 +88,8 @@ test('the built index links every source to the files that cite it and withholds
   assert.ok(restricted.length > 0 && restricted.every(note => !note.rendered))
   const assets = researchAssets()
   for (const note of restricted) assert.ok(!assets.has(noteFile(note.path)), note.path)
+  for (const entry of [...index.notes, ...index.datasets].filter(item => item.rendered)) assert.ok(assets.has(noteFile(entry.path)), entry.path)
+  assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
   assert.equal(index.areaEditions.length, 86)
 })
@@ -96,4 +100,12 @@ test('the map links into the research page by id, beside its own language', asyn
   assert.equal(researchHref({ ae: 'giudecca/1846' }), 'research/?ae=giudecca%2F1846')
   assert.ok(researchLink('place', { place: 'ponte-di-rialto' }, 'it').includes('>Tutta la ricerca su questo luogo</a>'))
   assert.deepEqual(parseRoute(researchHref({ ae: 'giudecca/1846' }).slice('research/'.length)), { ...parseRoute(''), page: 'ae', id: 'giudecca/1846' })
+})
+
+test('open questions match the area and the date on the same area–edition', () => {
+  const gap = (id, areaEditions) => ({ id, areaEditions, status: 'source', text: { en: id, it: id }, settle: { en: 's', it: 's' } })
+  const index = { gaps: [gap('split', ['castello/1846', 'cannaregio/1500']), gap('both', ['cannaregio/1846'])] }
+  const route = { ...parseRoute(''), district: 'cannaregio', era: '1846' }
+  assert.deepEqual(filterGaps(index, route).map(item => item.id), ['both'])
+  assert.deepEqual(filterGaps(index, { ...route, era: '' }).map(item => item.id), ['split', 'both'])
 })

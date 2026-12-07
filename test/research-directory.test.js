@@ -4,6 +4,7 @@ import { allPlaces, editions } from '../src/catalog.js'
 import {
   areaEditions, checkCompleteness, checkEntries, citations, cleanLink, editionIds, extractLinks, readDirectory, researchFiles,
 } from '../scripts/research-directory.mjs'
+import { inspectorLinks } from '../scripts/research-inspector-links.mjs'
 
 const note = {
   path: 'research/notes/districts/giudecca.md',
@@ -84,10 +85,11 @@ test('completeness names missing and stale entries in both directions', () => {
 })
 
 test('the directory lists every research note, data file and cited link, and each entry is complete', () => {
+  // Includes every source the map's inspector links to, since code assembles some of their URLs at run time.
   const directory = readDirectory()
   const problems = [
     ...checkEntries(directory, { areaEditionKeys: areaEditions(), placeIds: allPlaces.map(place => place.id) }),
-    ...checkCompleteness(directory, { files: researchFiles(), cited: citations() }),
+    ...checkCompleteness(directory, { files: researchFiles(), cited: citations(undefined, undefined, inspectorLinks()) }),
   ]
   assert.deepEqual(problems, [], 'Add or correct the entries in research/directory/ (see AGENTS.md):\n' + problems.slice(0, 20).join('\n'))
 })

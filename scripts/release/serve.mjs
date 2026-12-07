@@ -12,11 +12,18 @@ const documents = new Map([
   ['/it', '/it/'],
   ['/it/', '/it/'],
   ['/it/index.html', '/it/'],
+  ['/research', '/research/'],
+  ['/research/', '/research/'],
+  ['/research/index.html', '/research/'],
+  ['/it/research', '/it/research/'],
+  ['/it/research/', '/it/research/'],
+  ['/it/research/index.html', '/it/research/'],
 ])
 const manifest = '/collection-manifest.json'
 const lagoon = '/modern/lagoon-context.geojson'
 const types = {
   '.css': 'text/css; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
   '.geojson': 'application/geo+json',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { URL, fileURLToPath } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 export const repoRoot = fileURLToPath(new URL('..', import.meta.url))
 
@@ -13,6 +14,7 @@ export const licences = ['CC-BY-4.0', 'ODbL-1.0', 'CC-BY-3.0', 'CC0-1.0', 'MIT',
 export const gapStatuses = ['archive', 'rights', 'source', 'contested']
 
 const binary = /\.(gz|png|jpe?g|pbf|woff2?)$/
+const gzippedJson = /\.(geo)?json\.gz$/
 const ignoredLinks = /^https?:\/\/(?:www\.w3\.org\/|localhost[:/]|127\.0\.0\.1[:/])/
 
 const walk = (root, dir) => {
@@ -23,11 +25,14 @@ const walk = (root, dir) => {
   })
 }
 
-/** Files every note entry must cover, every dataset entry must cover, and the files whose links the catalogue covers. */
+/**
+ * Files every note entry must cover, every dataset entry must cover, and the files whose links the catalogue covers.
+ * Gzipped JSON is read unzipped; other binary files cite nothing.
+ */
 export function researchFiles(root = repoRoot) {
   const notes = walk(root, 'research/notes')
   const datasets = walk(root, 'research/data')
-  const cited = [...notes, ...datasets, ...walk(root, 'src')].filter(path => !binary.test(path))
+  const cited = [...notes, ...datasets, ...walk(root, 'src')].filter(path => !binary.test(path) || gzippedJson.test(path))
   return { notes, datasets, cited }
 }
 
@@ -59,14 +64,21 @@ export function extractLinks(text, { csv = false, code = false } = {}) {
   return [...links]
 }
 
-/** Map of each cited link to the sorted files that cite it. */
-export function citations(root = repoRoot, files = researchFiles(root).cited) {
+/**
+ * Map of each cited link to the files that cite it. `extra` adds links that code assembles at run time, such as
+ * those the map's inspector emits (scripts/research-inspector-links.mjs), with the file that emits them.
+ * @param {Map<string, string[]>} [extra]
+ */
+export function citations(root = repoRoot, files = researchFiles(root).cited, extra = new Map()) {
   const cited = new Map()
   const options = path => ({ csv: path.endsWith('.csv'), code: /\.(m?js|py)$/.test(path) })
-  for (const path of files) for (const url of extractLinks(readFileSync(join(root, path), 'utf8'), options(path))) {
+  const read = path => gzippedJson.test(path) ? gunzipSync(readFileSync(join(root, path))).toString('utf8') : readFileSync(join(root, path), 'utf8')
+  const add = (url, path) => {
     if (!cited.has(url)) cited.set(url, [])
-    cited.get(url).push(path)
+    if (!cited.get(url).includes(path)) cited.get(url).push(path)
   }
+  for (const path of files) for (const url of extractLinks(read(path), options(path))) add(url, path)
+  for (const [url, paths] of extra) for (const path of paths) add(url, path)
   return cited
 }
 

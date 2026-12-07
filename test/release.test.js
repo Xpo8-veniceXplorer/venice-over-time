@@ -170,3 +170,44 @@ test('negotiate manifested lagoon gzip on GET and HEAD while older releases stil
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('the research pages redirect into the current release and keep their query', async () => {
+  const root = await mkdtemp('.release-test-')
+  const build = join(root, 'build')
+  const stage = join(root, 'staging')
+  const server = createStageServer(stage)
+  try {
+    await mkdir(join(build, 'it/research'), { recursive: true })
+    await mkdir(join(build, 'research'))
+    await writeFile(join(build, 'index.html'), 'English')
+    await writeFile(join(build, 'it/index.html'), 'Italiano')
+    await writeFile(join(build, 'research/index.html'), 'Research')
+    await writeFile(join(build, 'it/research/index.html'), 'Ricerca')
+    await writeFile(join(build, 'research/sources.csv'), 'url,title\n')
+    const version = await writeManifest(build)
+    await stageCollection(build, stage)
+    server.listen(0, '127.0.0.1')
+    await once(server, 'listening')
+    const origin = 'http://127.0.0.1:' + server.address().port
+    const prefix = '/releases/' + version
+    for (const [path, target, text] of [
+      ['/research/?place=ponte-di-rialto', '/research/?place=ponte-di-rialto', 'Research'],
+      ['/it/research?ae=giudecca%2F1846', '/it/research/?ae=giudecca%2F1846', 'Ricerca'],
+    ]) {
+      const alias = await fetch(origin + path, { redirect: 'manual' })
+      assert.equal(alias.status, 307)
+      assert.equal(alias.headers.get('location'), prefix + target)
+      assert.equal(await (await fetch(origin + alias.headers.get('location'))).text(), text)
+    }
+    const bare = await fetch(origin + prefix + '/research?source=x', { redirect: 'manual' })
+    assert.equal(bare.status, 308)
+    assert.equal(bare.headers.get('location'), prefix + '/research/?source=x')
+    assert.equal((await fetch(origin + prefix + '/research/sources.csv')).headers.get('content-type'), 'text/csv; charset=utf-8')
+  } finally {
+    await new Promise(resolve => {
+      server.close(resolve)
+      server.closeAllConnections()
+    })
+    await rm(root, { recursive: true, force: true })
+  }
+})

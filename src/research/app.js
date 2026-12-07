@@ -159,9 +159,10 @@ function browse(route) {
     const shown = results.slice(0, (route.show || 1) * pageSize)
     const selected = route.page === 'source' ? sourceIndex(route.id) : -1
     body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', route)}
-      <div class="split${selected >= 0 ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="split${route.page === 'source' ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
       ${shown.map(({ source, i }) => sourceRow(source, route, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(route, shown.length, results.length)}</div>
-      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
+      <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p><a class="link-out url" href="${h(route.id)}">${h(route.id)}</a></p></div>`
+        : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
   } else if (tab === 'notes') {
     const results = filterFiles(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)

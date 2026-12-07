@@ -69,9 +69,9 @@ export function filterFiles(index, route) {
 
 /** Open questions that match the filters. */
 export function filterGaps(index, route) {
+  const [district, era] = [route.district, route.era]
   return index.gaps.filter(gap => (!route.status || gap.status === route.status)
-    && (!route.era || gap.areaEditions.some(key => key.endsWith('/' + route.era)))
-    && (!route.district || gap.areaEditions.some(key => key.startsWith(route.district + '/')))
+    && (!district && !era || gap.areaEditions.some(key => (!district || key.startsWith(district + '/')) && (!era || key.endsWith('/' + era))))
     && matchesQuery([gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions], route.q))
 }
 

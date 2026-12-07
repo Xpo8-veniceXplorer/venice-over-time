@@ -7,6 +7,7 @@ import { allPlaces, editions, placesForEra } from '../src/catalog.js'
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
+import { inspectorLinks } from './research-inspector-links.mjs'
 
 export const githubBase = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 export const indexFile = 'research/directory.json'
@@ -45,13 +46,14 @@ const escapeAttribute = text => text.replace(/&(?!amp;)/g, '&amp;').replace(/"/g
 
 /**
  * Where a link in a note should go on the research page. Notes and research data open in the directory,
- * other repository files on GitHub, and outside links stay as they are.
+ * folders and other repository files on GitHub, and outside links stay as they are.
  */
 export function noteLink(href, notePath) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('#')) return href
   const [path, fragment = ''] = href.split('#')
   const target = posix.normalize(posix.join(posix.dirname(notePath), path)).replace(/\/$/, '')
   const hash = fragment ? '#' + fragment : ''
+  if (path.endsWith('/')) return githubBase.replace('/blob/', '/tree/') + target + '/' + hash
   if (target.startsWith('research/notes/')) return '?note=' + encodeURIComponent(target) + hash
   if (target.startsWith('research/data/')) return '?dataset=' + encodeURIComponent(target) + hash
   return githubBase + target + hash
@@ -92,7 +94,7 @@ const placeRecord = place => {
 export function buildIndex(root = repoRoot) {
   const directory = readDirectory(root)
   const files = researchFiles(root)
-  const cited = citations(root, files.cited)
+  const cited = citations(root, files.cited, inspectorLinks())
   const reviews = JSON.parse(readFileSync(join(root, 'research/data/city-reviews.json'), 'utf8'))
   const [english, italian] = [editions('en'), editions('it')]
   const areaNames = new Map(earlyCoverageRows.map(row => [row.areaId, row.name]))
@@ -134,11 +136,11 @@ export function sourcesCsv(index) {
   return [header, ...rows].map(row => row.map(csvCell).join(',')).join('\n') + '\n'
 }
 
-/** Everything the page serves: the index, the CSV and the rendered public notes. */
+/** Everything the page serves: the index, the CSV and every public Markdown note or data file, rendered. */
 export function researchAssets(root = repoRoot) {
   const index = buildIndex(root)
   const assets = new Map([[indexFile, JSON.stringify(index)], [sourcesFile, sourcesCsv(index)]])
-  for (const note of index.notes) {
+  for (const note of [...index.notes, ...index.datasets]) {
     if (!note.rendered) continue
     const { html, headings } = renderNote(note.path, readFileSync(join(root, note.path), 'utf8'))
     note.headings = headings
