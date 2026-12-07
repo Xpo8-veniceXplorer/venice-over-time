@@ -101,7 +101,7 @@ Stock components with CTRN eaves, by method:
 | Outside the production areas | 5 of 331 | 68 of 331 | 4 of 327 | 65 of 327 |
 | **All** | **575 of 6,351 (9.05%), 1,173 records** | **4,654 of 6,351 (73.28%), 18,099 records** | **547 of 6,213 (8.80%), 1,138 records** | **4,540 of 6,213 (73.07%), 17,843 records** |
 
-Of the 30,831 records with valid measurements, 25,656 attach to a Today component and 15,583 of those are unambiguous. Today grades 2,871 components A and 1,783 B. The 1997 stock carries back 2,820 at B and 1,720 at C. The overlap method needed a survey polygon with area, so it could not use the 18,551 records with at most two vertices. [Before: commit 182eec9f](https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/182eec9fcf0198e391d1808bb0c4a157f72f4b49/research/data/period-city/modern-summary.json)
+Of the 30,831 records with valid measurements, 25,656 attach to a Today component and 15,583 of those are unambiguous. Today grades 2,871 components A and 1,783 B. The 1997 stock carries back 2,820 at B and 1,720 at C. The overlap method needed a survey polygon with area, so it could not use the 18,551 records with at most two vertices. [Before: commit 182eec9f](https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/182eec9fcf0198e391d1808bb0c4a157f72f4b49/data/period-city/modern-summary.json)
 
 ## Bake integration
 

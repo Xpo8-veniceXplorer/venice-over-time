@@ -51,7 +51,7 @@
         "sources": [
           {
             "title": "Production boundaries",
-            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/production-areas.geojson"
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/production-areas.geojson"
           },
           {
             "title": "Inventory code",
@@ -79,7 +79,7 @@
           },
           {
             "title": "AIMA metadata",
-            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/venice-aerial-dates.json"
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/venice-aerial-dates.json"
           }
         ]
       },
@@ -107,7 +107,7 @@
           },
           {
             "title": "CIRCE results and survey limits",
-            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/city/city-survey-evidence.md#regional-color-coverage-after-1997"
+            "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/city-survey-evidence.md#regional-color-coverage-after-1997"
           }
         ]
       }
@@ -213,11 +213,11 @@
     "sources": [
       {
         "title": "District comparison limits",
-        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/districts/cannaregio.md#registration"
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md#registration"
       },
       {
         "title": "Survey and rights notes",
-        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/city/city-survey-evidence.md"
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/city-survey-evidence.md"
       }
     ]
   },
@@ -2075,7 +2075,7 @@
     "sources": [
       {
         "title": "Place register",
-        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/places.json"
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/places.json"
       },
       {
         "title": "Landmark events",
@@ -2087,7 +2087,7 @@
       },
       {
         "title": "District traces",
-        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/district-work/cannaregio.json"
+        "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/district-work/cannaregio.json"
       }
     ],
     "locators": {
@@ -2382,7 +2382,7 @@
         },
         {
           "title": "Cadastral sheet evidence",
-          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/districts/cannaregio.md"
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
         }
       ]
     },
@@ -2579,7 +2579,7 @@
         },
         {
           "title": "District trace and registration",
-          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/districts/cannaregio.md"
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
         }
       ]
     },
@@ -2633,7 +2633,7 @@
         },
         {
           "title": "Station footprint and survey components",
-          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/district-work/cannaregio.json"
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/district-work/cannaregio.json"
         }
       ]
     }
@@ -2647,11 +2647,11 @@
       "sources": [
         {
           "title": "Ferrovia evidence",
-          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/data/ferry-pier-evidence.json"
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/data/ferry-pier-evidence.json"
         },
         {
           "title": "Station comparison",
-          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/research/notes/districts/cannaregio.md"
+          "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/2e7b9a00f52da0d6884de79456a2826df6071bb9/docs/district-work/cannaregio.md"
         }
       ]
     },
