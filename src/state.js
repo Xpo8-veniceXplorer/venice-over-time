@@ -60,8 +60,8 @@ export function editionView(era, requested) {
 export function readState(search, eras, places) {
   const params = new URLSearchParams(search)
   const requested = params.get('view')
-  const fresh = !['era', 'view', 'place', 'cam', 'split'].some((key) => params.has(key))
-  const city = fresh || requested === '3d'
+  // The atlas opens in the 3D city unless a link names another view.
+  const city = !requested || requested === '3d'
   const initialMode = city ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
   const era = eras.find((era) => era.id === params.get('era')) || fallback
