@@ -6,6 +6,7 @@ import { Marked } from 'marked'
 import { allPlaces, editions, placesForEra } from '../src/catalog.js'
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
+import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
 
@@ -90,6 +91,31 @@ const placeRecord = place => {
   }
 }
 
+/**
+ * A map camera [lng, lat, zoom] that frames each area: a city district by its production area, Rivoalto by the
+ * whole city it became, and an early area by its places. The Lido edge opens with its own `area` overview instead.
+ */
+export function areaCameras(root = repoRoot, areaNames = new Map()) {
+  const districts = new Map()
+  for (const { properties, geometry } of JSON.parse(readFileSync(join(root, 'research/data/production-areas.geojson'), 'utf8')).features) {
+    const points = geometry.coordinates.flat(geometry.type === 'MultiPolygon' ? 2 : 1)
+    districts.set(properties.areaId, [...(districts.get(properties.areaId) ?? []), ...points])
+  }
+  const frame = points => {
+    const [west, south, east, north] = points.reduce(([w, s, e, n], [x, y]) => [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)], [Infinity, Infinity, -Infinity, -Infinity])
+    const zoom = Math.min(16, Math.max(11, Math.log2(360 / Math.max(east - west, (north - south) * 1.4)) + 0.8))
+    const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
+    return [clamp((west + east) / 2, lagoonBounds[0], lagoonBounds[2]), clamp((south + north) / 2, lagoonBounds[1], lagoonBounds[3]), zoom].map(value => Math.round(value * 1e5) / 1e5)
+  }
+  const cameras = Object.fromEntries([...districts].map(([id, points]) => [id, frame(points)]))
+  cameras.rivoalto = frame([...districts.values()].flat())
+  for (const [id, name] of areaNames) {
+    const points = allPlaces.filter(place => place.district === name?.en && place.coordinate).map(place => place.coordinate)
+    if (!cameras[id] && id !== 'lido-mainland-edge' && points.length) cameras[id] = frame(points)
+  }
+  return cameras
+}
+
 /** The index the research page reads. Entries refer to each other by position in their lists. */
 export function buildIndex(root = repoRoot) {
   const directory = readDirectory(root)
@@ -118,7 +144,7 @@ export function buildIndex(root = repoRoot) {
   return {
     github: githubBase,
     editions: english.map((era, i) => ({ id: era.id, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
-    areas: [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id } })),
+    areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
     areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages })),
     notes, datasets, sources,
     gaps: directory.gaps.map(strip).sort((a, b) => a.id.localeCompare(b.id)),

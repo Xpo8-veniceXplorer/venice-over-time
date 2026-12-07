@@ -117,3 +117,20 @@ test('only an http or https source from the query becomes a link', async () => {
   for (const value of ['javascript:alert(1)', ' JaVaScRiPt:alert(1)', 'data:text/html,<script>x</script>', '//evil.org/', 'research/?source=x', ''])
     assert.equal(httpUrl(value), null, value)
 })
+
+test('an area page opens the map on that area, not on Rialto', async () => {
+  const { areaMapQuery } = await import('../src/research/model.js')
+  const { readState } = await import('../src/state.js')
+  const { allPlaces, editions, places } = await import('../src/catalog.js')
+  const index = buildIndex()
+  const eras = editions('en')
+  const rialto = readState('?era=1846&view=3d', eras, places).camera.center
+  for (const key of ['giudecca/1846', 'cannaregio/today', 'castello/c1200', 'northern-lagoon/c540', 'rivoalto/c700']) {
+    const area = index.areas.find(item => item.id === key.split('/')[0])
+    const early = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346'].includes(key.split('/')[1])
+    const state = readState('?' + areaMapQuery(index, key, early), eras, allPlaces)
+    assert.deepEqual(state.camera.center, area.camera.slice(0, 2), key)
+    assert.notDeepEqual(state.camera.center, rialto, key)
+  }
+  assert.match(areaMapQuery(index, 'lido-mainland-edge/c540', true), /area=lido-mainland-edge/)
+})

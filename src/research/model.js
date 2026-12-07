@@ -125,3 +125,13 @@ export function httpUrl(value) {
     return null
   }
 }
+
+/** The map query that opens one area at one date: its camera, or the Lido edge's own overview. */
+export function areaMapQuery(index, key, early) {
+  const [area, era] = key.split('/')
+  const camera = index.areas.find(item => item.id === area)?.camera
+  const params = new URLSearchParams({ era, view: '3d' })
+  if (camera) params.set('cam', [...camera, early ? 0 : 45, 0].join(','))
+  else if (area === 'lido-mainland-edge') params.set('area', area)
+  return params.toString()
+}

@@ -4,7 +4,7 @@ import '@fontsource-variable/plus-jakarta-sans'
 import './research.css'
 import { copy } from './copy.js'
 import {
-  byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
+  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -268,7 +268,7 @@ function areaPage(key) {
   const neighbours = index.areaEditions.filter(entry => entry.key.endsWith('/' + era) && entry.key !== key).map(entry => entry.key)
   const stageRows = Object.entries(item.stages).map(([stage, record]) => `<tr><th scope="row">${h(t.stages[stage] ?? stage)}</th><td><span class="status status--${record.status === 'passed' ? 'passed' : 'corrections'}">${h(record.status === 'passed' ? t.review.passed : t.review.corrections)}</span></td>
     <td>${h(record.date ?? '')}</td><td>${h(local(record.note) || '')}</td></tr>`).join('')
-  const mapHref = mapPath + '?' + new URLSearchParams({ era, view: '3d', ...(areaId === 'lido-mainland-edge' ? { area: areaId } : {}) }).toString()
+  const mapHref = mapPath + '?' + areaMapQuery(index, key, early.includes(era))
   return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.areas, routeHref({ tab: 'areas' })], [aeLabel(key)]])}
     <p class="eyebrow">${h(t.areaEdition)}</p><h1 class="title">${h(aeLabel(key))} ${review(key)}</h1>
     <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
