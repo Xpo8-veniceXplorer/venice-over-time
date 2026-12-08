@@ -18,7 +18,7 @@
     "run": "san-polo-today-wave2-c0246a4b",
     "drawnAt": "c0246a4b338e871fcb53876a78bf10ad235c8851",
     "reviewedRevision": "aac86f4f8c83de37b573544e50619a20d1ef0ac3",
-    "revisionNote": "The tiles, roofscape and data/period-city are identical at both revisions; the reader grades were re-run on the reviewed revision with the same result.",
+    "revisionNote": "The tiles, roofscape and research/data/period-city are identical at both revisions; the reader grades were re-run on the reviewed revision with the same result.",
     "eraId": "today",
     "area": "san-polo",
     "inventoryComplete": true,
@@ -445,7 +445,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 1. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2848314 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2848314-8a4fb30043a6019d",
@@ -453,7 +453,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 1. Wall 14.62 m equals CTRN unit 2848314 eaves 14.62 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 1. Wall 14.62 m equals CTRN unit 2848314 eaves 14.62 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2848314-8a4fb30043a6019d",
@@ -493,7 +493,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 2. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2849948 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2849948-539fb20b168241ee",
@@ -501,7 +501,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 2. Wall 16.93 m equals CTRN unit 2849948 eaves 16.93 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 2. Wall 16.93 m equals CTRN unit 2849948 eaves 16.93 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2849948-539fb20b168241ee",
@@ -541,7 +541,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 3. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838281 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2838281-178c9ad37370957b",
@@ -549,7 +549,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 3. Wall 8.29 m equals CTRN unit 2838281 eaves 8.29 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 3. Wall 8.29 m equals CTRN unit 2838281 eaves 8.29 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2838281-178c9ad37370957b",
@@ -637,7 +637,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 5. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833660 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2833660-980d6924537db34e",
@@ -645,7 +645,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 5. Wall 17.62 m equals CTRN unit 2833660 eaves 17.62 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 5. Wall 17.62 m equals CTRN unit 2833660 eaves 17.62 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2833660-980d6924537db34e",
@@ -685,7 +685,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 6. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843430 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2843430-10783b10f3017a21",
@@ -693,7 +693,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 6. Wall 9.78 m equals CTRN unit 2843430 eaves 9.78 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 6. Wall 9.78 m equals CTRN unit 2843430 eaves 9.78 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2843430-10783b10f3017a21",
@@ -733,7 +733,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 7. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841319 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841319-561f8721f30c68c1",
@@ -741,7 +741,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 7. Wall 15.79 m equals CTRN unit 2841319 eaves 15.79 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 7. Wall 15.79 m equals CTRN unit 2841319 eaves 15.79 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841319-561f8721f30c68c1",
@@ -781,7 +781,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 8. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838482 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (8 vertices, intersection over union 0.788 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2838482-df578bc0335f1f2d",
@@ -789,7 +789,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 8. Wall 11.49 m equals CTRN unit 2838482 eaves 11.49 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 8. Wall 11.49 m equals CTRN unit 2838482 eaves 11.49 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2838482-df578bc0335f1f2d",
@@ -877,7 +877,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 10. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2833940 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2833940-7d7eab5d28368bcd",
@@ -885,7 +885,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 10. Wall 4.81 m equals CTRN unit 2833940 eaves 4.81 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 10. Wall 4.81 m equals CTRN unit 2833940 eaves 4.81 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2833940-7d7eab5d28368bcd",
@@ -925,7 +925,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 11. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846321 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2846321-3ffa604bd41995fc",
@@ -933,7 +933,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 11. Wall 16.01 m equals CTRN unit 2846321 eaves 16.01 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 11. Wall 16.01 m equals CTRN unit 2846321 eaves 16.01 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2846321-3ffa604bd41995fc",
@@ -973,7 +973,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 12. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842270 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2842270-416d6d79b58ff1fa",
@@ -981,7 +981,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 12. Wall 14.18 m equals CTRN unit 2842270 eaves 14.18 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 12. Wall 14.18 m equals CTRN unit 2842270 eaves 14.18 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2842270-416d6d79b58ff1fa",
@@ -1021,7 +1021,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 13. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840566 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2840566-6a36f08f5a263b83",
@@ -1029,7 +1029,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 13. Wall 14.29 m equals CTRN unit 2840566 eaves 14.29 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 13. Wall 14.29 m equals CTRN unit 2840566 eaves 14.29 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2840566-6a36f08f5a263b83",
@@ -1069,7 +1069,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 14. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847505 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2847505-420cf8c8d2d7378a",
@@ -1077,7 +1077,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 14. Wall 16.71 m equals CTRN unit 2847505 eaves 16.71 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 14. Wall 16.71 m equals CTRN unit 2847505 eaves 16.71 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2847505-420cf8c8d2d7378a",
@@ -1117,7 +1117,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 15. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834509 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2834509-22e2fe43788fc18a",
@@ -1125,7 +1125,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 15. Wall 10.61 m equals CTRN unit 2834509 eaves 10.61 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 15. Wall 10.61 m equals CTRN unit 2834509 eaves 10.61 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2834509-22e2fe43788fc18a",
@@ -1165,7 +1165,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 16. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2843813 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2843813-f8b5fe5341cf23ff",
@@ -1173,7 +1173,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 16. Wall 6.64 m equals CTRN unit 2843813 eaves 6.64 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 16. Wall 6.64 m equals CTRN unit 2843813 eaves 6.64 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2843813-f8b5fe5341cf23ff",
@@ -1261,7 +1261,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 18. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847033 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.973 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2847033-66d9fec9d4ef330a",
@@ -1269,7 +1269,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 18. Wall 15.99 m equals CTRN unit 2847033 eaves 15.99 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 18. Wall 15.99 m equals CTRN unit 2847033 eaves 15.99 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2847033-66d9fec9d4ef330a",
@@ -1309,7 +1309,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 19. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841445 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841445-a62d525d43236258",
@@ -1317,7 +1317,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 19. Wall 11.51 m equals CTRN unit 2841445 eaves 11.51 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 19. Wall 11.51 m equals CTRN unit 2841445 eaves 11.51 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841445-a62d525d43236258",
@@ -1357,7 +1357,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 20. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2844109 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2844109-d50eefecdc583373",
@@ -1365,7 +1365,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 20. Wall 17.04 m equals CTRN unit 2844109 eaves 17.04 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 20. Wall 17.04 m equals CTRN unit 2844109 eaves 17.04 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2844109-d50eefecdc583373",
@@ -1405,7 +1405,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 21. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841133 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841133-6ad54b188eb769ed",
@@ -1413,7 +1413,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 21. Wall 14.71 m equals CTRN unit 2841133 eaves 14.71 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 21. Wall 14.71 m equals CTRN unit 2841133 eaves 14.71 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841133-6ad54b188eb769ed",
@@ -1453,7 +1453,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 22. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846305 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4 vertices, intersection over union 0.396 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2846305-05a528b2343ed559",
@@ -1461,7 +1461,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 22. Wall 6.01 m equals CTRN unit 2846305 eaves 6.01 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 22. Wall 6.01 m equals CTRN unit 2846305 eaves 6.01 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2846305-05a528b2343ed559",
@@ -1501,7 +1501,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 23. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841435 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841435-1de14e54171b8b40",
@@ -1509,7 +1509,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 23. Wall 16.31 m equals CTRN unit 2841435 eaves 16.31 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 23. Wall 16.31 m equals CTRN unit 2841435 eaves 16.31 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841435-1de14e54171b8b40",
@@ -1645,7 +1645,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 26. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838481 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (6 vertices, intersection over union 0.985 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2838481-a85cf6c86ea4a509",
@@ -1653,7 +1653,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 26. Wall 13.94 m equals CTRN unit 2838481 eaves 13.94 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 26. Wall 13.94 m equals CTRN unit 2838481 eaves 13.94 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2838481-a85cf6c86ea4a509",
@@ -1741,7 +1741,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 28. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842032 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2842032-f584e2b0f6e345e3",
@@ -1749,7 +1749,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 28. Wall 9.88 m equals CTRN unit 2842032 eaves 9.88 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 28. Wall 9.88 m equals CTRN unit 2842032 eaves 9.88 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2842032-f584e2b0f6e345e3",
@@ -1837,7 +1837,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 30. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2834520 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (3 vertices, intersection over union 0.491 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2834520-148714155051d8c8",
@@ -1845,7 +1845,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 30. Wall 19.09 m equals CTRN unit 2834520 eaves 19.09 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 30. Wall 19.09 m equals CTRN unit 2834520 eaves 19.09 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2834520-148714155051d8c8",
@@ -1893,7 +1893,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 31. Wall 34 m equals the explicit OSM height on way/815621490 (height=34, overlap 0.9356) in data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
+        "record": "Draw 31. Wall 34 m equals the explicit OSM height on way/815621490 (height=34, overlap 0.9356) in research/data/period-city/osm-tags.json.gz. No CTRN unit overlaps the wall, so no survey comparison is possible."
       },
       {
         "id": "osm-8156214902-98e771def32ff67f",
@@ -1933,7 +1933,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 32. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846303 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2846303-ea0346073236c3a3",
@@ -1941,7 +1941,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 32. Wall 16.98 m equals CTRN unit 2846303 eaves 16.98 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 32. Wall 16.98 m equals CTRN unit 2846303 eaves 16.98 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2846303-ea0346073236c3a3",
@@ -1981,7 +1981,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 33. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841221 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841221-e20c7ecec62bee5e",
@@ -1989,7 +1989,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 33. Wall 23.2 m equals CTRN unit 2841221 eaves 23.2 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 33. Wall 23.2 m equals CTRN unit 2841221 eaves 23.2 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841221-e20c7ecec62bee5e",
@@ -2029,7 +2029,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 34. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846142 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2846142-de82ab990645c60f",
@@ -2037,7 +2037,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 34. Wall 8.67 m equals CTRN unit 2846142 eaves 8.67 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 34. Wall 8.67 m equals CTRN unit 2846142 eaves 8.67 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2846142-de82ab990645c60f",
@@ -2133,7 +2133,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 36. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138804363 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). No CTRN unit overlaps the wall, so no survey comparison is possible."
+        "record": "Draw 36. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138804363 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). No CTRN unit overlaps the wall, so no survey comparison is possible."
       },
       {
         "id": "osm-20223010-bd70ade0ae3a8d89",
@@ -2181,7 +2181,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 37. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138800310 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, docs/period-city-modern.md). CTRN units overlap 15% of the wall with a weighted median eaves of 13.44 m (+1.64 m)."
+        "record": "Draw 37. Wall 15.08 m equals the pipeline row (osm-levels). OSM way/138800310 tags building:levels=4; 4 × 3.7692 m per storey = 15.08 m (calibration on 134 surveyed buildings, held-out mean error 1.85 m, research/notes/city/period-city-modern.md). CTRN units overlap 15% of the wall with a weighted median eaves of 13.44 m (+1.64 m)."
       },
       {
         "id": "osm-20223010-840141d9c545a769",
@@ -2221,7 +2221,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 38. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2838472 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2838472-0f1c060064aa6f2a",
@@ -2229,7 +2229,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 38. Wall 10.14 m equals CTRN unit 2838472 eaves 10.14 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 38. Wall 10.14 m equals CTRN unit 2838472 eaves 10.14 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2838472-0f1c060064aa6f2a",
@@ -2269,7 +2269,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 39. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2842035 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2842035-3b58608b34d45aa9",
@@ -2277,7 +2277,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 39. Wall 13.06 m equals CTRN unit 2842035 eaves 13.06 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 39. Wall 13.06 m equals CTRN unit 2842035 eaves 13.06 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2842035-3b58608b34d45aa9",
@@ -2317,7 +2317,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 40. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841256 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841256-50d28a4d8cf808c0",
@@ -2325,7 +2325,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 40. Wall 12.22 m equals CTRN unit 2841256 eaves 12.22 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 40. Wall 12.22 m equals CTRN unit 2841256 eaves 12.22 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841256-50d28a4d8cf808c0",
@@ -2365,7 +2365,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 41. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841087 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders a remnant of that triangle clipped by neighbouring volumes (4+3 vertices, intersection over union 0.74 with the ring). Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841087-bb11d8bc2ece93ef",
@@ -2373,7 +2373,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 41. Wall 16.79 m equals CTRN unit 2841087 eaves 16.79 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 41. Wall 16.79 m equals CTRN unit 2841087 eaves 16.79 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841087-bb11d8bc2ece93ef",
@@ -2461,7 +2461,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 43. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2840498 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2840498-3e44d33cd98f49a0",
@@ -2469,7 +2469,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 43. Wall 13.98 m equals CTRN unit 2840498 eaves 13.98 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 43. Wall 13.98 m equals CTRN unit 2840498 eaves 13.98 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2840498-3e44d33cd98f49a0",
@@ -2509,7 +2509,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 44. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2847090 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2847090-25e46aa8f22c090f",
@@ -2517,7 +2517,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 44. Wall 18.11 m equals CTRN unit 2847090 eaves 18.11 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 44. Wall 18.11 m equals CTRN unit 2847090 eaves 18.11 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2847090-25e46aa8f22c090f",
@@ -2557,7 +2557,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 45. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2846998 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2846998-60543348715ed2e9",
@@ -2565,7 +2565,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 45. Wall 13.19 m equals CTRN unit 2846998 eaves 13.19 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 45. Wall 13.19 m equals CTRN unit 2846998 eaves 13.19 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2846998-60543348715ed2e9",
@@ -2653,7 +2653,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 47. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2839331 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2839331-f56b11722a784f9e",
@@ -2661,7 +2661,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 47. Wall 19.8 m equals CTRN unit 2839331 eaves 19.8 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 47. Wall 19.8 m equals CTRN unit 2839331 eaves 19.8 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2839331-f56b11722a784f9e",
@@ -2701,7 +2701,7 @@
         "attribute": "footprint",
         "grade": "C",
         "supportsGrade": false,
-        "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (docs/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
+        "record": "Draw 48. Fails. The WMS GetFeatureInfo snapshot (scripts/ctrn-heights.py) stores unit 2841835 as a three-vertex ring, a map-scale generalization (research/notes/city/city-survey-evidence.md), and the wall renders that triangle. Overlaid on the 1998 and 2012 orthophotos its diagonal edges cross roof planes. The card states the regional survey footprint, which this outline does not represent."
       },
       {
         "id": "ctrn-2841835-229de35b19841859",
@@ -2709,7 +2709,7 @@
         "attribute": "height",
         "grade": "C",
         "supportsGrade": true,
-        "record": "Draw 48. Wall 20.14 m equals CTRN unit 2841835 eaves 20.14 m in atlas metres, carried forward to Today at C (docs/city-survey-evidence.md)."
+        "record": "Draw 48. Wall 20.14 m equals CTRN unit 2841835 eaves 20.14 m in atlas metres, carried forward to Today at C (research/notes/city/city-survey-evidence.md)."
       },
       {
         "id": "ctrn-2841835-229de35b19841859",
@@ -3093,7 +3093,7 @@
         "attribute": "height",
         "grade": "D",
         "supportsGrade": false,
-        "record": "Fails the grade D rule. The wall keeps the 15 m atlas-modern-massing height at D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C (data/period-city/today-heights.json.gz)."
+        "record": "Fails the grade D rule. The wall keeps the 15 m atlas-modern-massing height at D, but OSM tags building:levels=4 and the Today pipeline gives 15.08 m at C (research/data/period-city/today-heights.json.gz)."
       },
       {
         "id": "osm-20223010-54bfc881731a438c",

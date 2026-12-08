@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Box3, Raycaster, Vector3 } from 'three'
-import surveys from '../data/surveys.json' with { type: 'json' }
+import surveys from '../research/data/surveys.json' with { type: 'json' }
 import { landmarkDefinitions, landmarkModels } from '../src/city-landmarks.js'
 
 function models(era) {

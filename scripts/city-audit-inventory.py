@@ -16,7 +16,7 @@ EDITIONS = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 
 def load_areas():
     boundaries = defaultdict(list)
-    for feature in json.loads((ROOT / 'data' / 'production-areas.geojson').read_text())['features']:
+    for feature in json.loads((ROOT / 'research' / 'data' / 'production-areas.geojson').read_text())['features']:
         boundaries[feature['properties']['areaId']].append(shape(feature['geometry']))
     return {area_id: union_all(parts) for area_id, parts in sorted(boundaries.items())}
 
@@ -56,18 +56,18 @@ def catalog(stream, boundaries, anchor_footprints=None):
     inventories = {edition: {area: [] for area in boundaries} for edition in EDITIONS}
     unassigned = {edition: [] for edition in EDITIONS}
     shared = {edition: {} for edition in EDITIONS}
-    pier_ids = set(json.loads((ROOT / 'data/ferry-pier-evidence.json').read_text()))
-    waterfront = json.loads((ROOT / 'data/waterfront-landings.json').read_text())
+    pier_ids = set(json.loads((ROOT / 'research/data/ferry-pier-evidence.json').read_text()))
+    waterfront = json.loads((ROOT / 'research/data/waterfront-landings.json').read_text())
     pier_ids.update(landing['buildingId'] for landing in waterfront['landings'].values())
     modeled_volumes = set()
     for file in ('san-polo-market-1886-1913.json', 'castello-c1886-arsenale.json'):
-        packet = json.loads((ROOT / 'data' / 'district-work' / file).read_text())
+        packet = json.loads((ROOT / 'research' / 'data' / 'district-work' / file).read_text())
         modeled_volumes.update(item['properties']['id'] for item in packet['features'] if item['properties']['height'] > 0)
-    junghans = json.loads((ROOT / 'data/district-work/giudecca-today-junghans.json').read_text())
-    capuzzine = json.loads((ROOT / 'data/district-work/cannaregio-today-capuzzine.json').read_text())
-    ponte_scuole = json.loads((ROOT / 'data/district-work/giudecca-today-ponte-scuole.json').read_text())
-    castello = json.loads((ROOT / 'data/castello-today-ctrn.json').read_text())
-    san_polo_roof = json.loads((ROOT / 'data/district-work/san-polo-today-roof.json').read_text())
+    junghans = json.loads((ROOT / 'research/data/district-work/giudecca-today-junghans.json').read_text())
+    capuzzine = json.loads((ROOT / 'research/data/district-work/cannaregio-today-capuzzine.json').read_text())
+    ponte_scuole = json.loads((ROOT / 'research/data/district-work/giudecca-today-ponte-scuole.json').read_text())
+    castello = json.loads((ROOT / 'research/data/castello-today-ctrn.json').read_text())
+    san_polo_roof = json.loads((ROOT / 'research/data/district-work/san-polo-today-roof.json').read_text())
     today_mandatory_walls = {
         san_polo_roof['buildingId'],
         ponte_scuole['buildingId'],

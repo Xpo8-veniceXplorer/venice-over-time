@@ -22,7 +22,7 @@ def projected(feature):
 
 
 def measure(collection):
-    districts = json.loads((ROOT / "data/production-areas.geojson").read_text())
+    districts = json.loads((ROOT / "research/data/production-areas.geojson").read_text())
     areas = {}
     for feature in districts["features"]:
         areas.setdefault(feature["properties"]["areaId"], []).append(projected(feature))
@@ -64,7 +64,7 @@ if __name__ == "__main__":
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     report = {
         "crs": "EPSG:32633",
-        "productionAreasSHA256": digest(ROOT / "data/production-areas.geojson"),
+        "productionAreasSHA256": digest(ROOT / "research/data/production-areas.geojson"),
         "geometrySHA256": {p.name: digest(p) for p in sorted(archive.glob("*.geojson"))},
         "rows": rows,
     }

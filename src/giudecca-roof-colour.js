@@ -1,4 +1,4 @@
-import data from '../data/giudecca-roof-colour.json' with { type: 'json' }
+import data from '../research/data/giudecca-roof-colour.json' with { type: 'json' }
 
 const paintedIds = new Set(data.paintedIds)
 

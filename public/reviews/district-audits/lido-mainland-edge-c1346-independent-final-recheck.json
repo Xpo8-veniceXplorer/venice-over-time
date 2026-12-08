@@ -42,7 +42,7 @@
     "changingCells": 10,
     "changingAreaKm2": 99.6,
     "edition": "Lagoon-wide sensitivity area 134.74 km², unchanged by the shore cell, which is land in every scenario.",
-    "check": "The row has 24 terrain cells, 23 before the fix plus the shore cell. 10 change class, about 99.6 km², as the final review recorded. Every cell grades the roof N. docs/early-lagoon.md gives 71,847 m², a margin of about 14 m and anchors 300 m and 450 m from the barrier’s bend, and each figure was recomputed and matches."
+    "check": "The row has 24 terrain cells, 23 before the fix plus the shore cell. 10 change class, about 99.6 km², as the final review recorded. Every cell grades the roof N. research/notes/early/early-lagoon.md gives 71,847 m², a margin of about 14 m and anchors 300 m and 450 m from the barrier’s bend, and each figure was recomputed and matches."
   },
   "originalFindings": [
     {
@@ -95,7 +95,7 @@
   "verdict": "passed",
   "checksRun": [
     "`npm test` on origin/main before the re-check: 743 pass.",
-    "`node scripts/audit-early-polygons.mjs`: no errors in c. 1200 or c. 1346. Terrain polygons 78 and 99, scenario-sensitive cells 36 and 50, sensitivity areas 133,638,604 m² and 134,740,698 m², as docs/early-work/polygon-audit.md and the reader’s water panel state.",
+    "`node scripts/audit-early-polygons.mjs`: no errors in c. 1200 or c. 1346. Terrain polygons 78 and 99, scenario-sensitive cells 36 and 50, sensitivity areas 133,638,604 m² and 134,740,698 m², as research/notes/early/polygon-audit.md and the reader’s water panel state.",
     "Row membership from `earlyInventory()` in scripts/early-coverage.mjs, with cell areas on the builder’s local area reference and Shapely 2.2 for the land checks.",
     "`scripts/review-cameras.mjs` `generateReviewGallery` with the plan filtered to the four lagoon rows, on a local release build of 9410246c in Chrome at 1280×800: the fixed overview, boundary and Torcello views, closer Torcello views from the south-west and north-west, and San Nicolò from above at low, working and high water and obliquely from the lagoon.",
     "The previous geometry from d4752b8f^1 compared zone by zone with the shipped geometry.",

@@ -1,8 +1,8 @@
 """Rebuild the Giudecca wall export of a bake without the period mask from one that applies it.
 
-The bake drops each (outline, edition) pair that data/period-city/giudecca-period-mask.json retires. This script adds
+The bake drops each (outline, edition) pair that research/data/period-city/giudecca-period-mask.json retires. This script adds
 each pair back with the same outline's fragments from its nearest drawn run in 1500–1913, or from its Today run where
-none is drawn, so scripts/giudecca-period-mask.py can be rerun on the shipped tiles (docs/period-city.md, "Giudecca
+none is drawn, so scripts/giudecca-period-mask.py can be rerun on the shipped tiles (research/notes/city/period-city.md, "Giudecca
 period mask"). An outline drawn in no edition, which another rule of the bake retires everywhere, stays out. Pass the
 mask the tiles were baked with.
 

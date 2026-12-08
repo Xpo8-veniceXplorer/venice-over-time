@@ -121,7 +121,7 @@ def main():
     with (HERE / 'control-points.csv').open() as f:
         rows = list(csv.DictReader(f))
     records = [build(s, [r for r in rows if r['edition'] == s['id']], args.cache, ROOT / 'public/maps') for s in specs]
-    (ROOT / 'data/surveys.json').write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
+    (ROOT / 'research/data/surveys.json').write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

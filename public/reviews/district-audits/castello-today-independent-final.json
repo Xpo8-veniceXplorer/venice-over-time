@@ -61,7 +61,7 @@
     ],
     "method": "node scripts/city-audit-tiles.mjs > walls.ndjson; uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area castello --era today --run castello-today-final-0beff464 < walls.ndjson | node scripts/evidence-audit.mjs sample -; the first 12 IDs of `ordinary` (hash order)"
   },
-  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles. CTRN heights equal the `gronda` reading of the named record in data/ctrn-venice.json.gz (the documented eaves elevation from the atlas water plane); OSM heights and levels equal their tags in data/period-city/osm-tags.json.gz; façade types were checked against the OSM classes and, for untagged components, the building at the anchor on the OpenStreetMap API.",
+  "ordinaryChecks": "Each sampled wall was decoded from public/city/tiles. CTRN heights equal the `gronda` reading of the named record in research/data/ctrn-venice.json.gz (the documented eaves elevation from the atlas water plane); OSM heights and levels equal their tags in research/data/period-city/osm-tags.json.gz; façade types were checked against the OSM classes and, for untagged components, the building at the anchor on the OpenStreetMap API.",
   "mandatoryChecks": "Every mandatory feature record was read with its grades, notes and cited sources, its geometry located in the edition, and each dated event checked for a cited source and the edition’s before or after state. Sources spot-checked online on 28 November 2026 include conoscerevenezia.it/?p=38818 (Via Eugenia filled 1807, renamed after 1866) and labiennale.org/en/venues/arsenale (Corderie rebuilt 1579–85, first used by the Biennale in 1980).",
   "score": {
     "ordinaryAttributes": 72,
@@ -1331,7 +1331,7 @@
       ],
       "cause": "scripts/period_city/modern.py osm_class() ignores `man_made=pier` when the building tag is only `yes`, so the Fondamente Nove pier (osm-19269730-3579bc0a971fe158, 205 m²) and the Sant’Elena pier (osm-19222710-c4572d3abe091d58, 216 m²) become `casa` walls with the 11.56 m `ctrn-type-median` height, standing in the water. The Riva pontoons tagged `building=transportation` take their 3–4 m CTRN eaves.",
       "fix": "Treat `man_made=pier` as a small structure (no house façade, the small-structure height) in osm_class(), then re-bake public/city/tiles. Also check osm-19269730-a73efd0caf1bc26f, a 60 m² `building=hut` near San Zaccaria that takes a 16.52 m CTRN eaves.",
-      "evidence": "Tile properties at the reviewed revision and data/period-city/osm-tags.json.gz (building=yes, man_made=pier)."
+      "evidence": "Tile properties at the reviewed revision and research/data/period-city/osm-tags.json.gz (building=yes, man_made=pier)."
     },
     {
       "ids": [
@@ -1348,7 +1348,7 @@
       ],
       "cause": "scripts/period_city/modern.py osm_class() types an unclassed component as `industrial` only inside `landuse=port` or `landuse=industrial`. OpenStreetMap maps the Arsenale as `landuse=military`, so untagged Arsenale workshops fall back to `casa` and draw a house façade. osm-20716090-71004bbe9c51b817 is the Lamierini workshop (way/138801197); osm-20716090-c91e6599171e6f42 is an 8,970 m² component around the industrial way/438293972; osm-20716090-99b92ecc6e633c1b covers the Galeazze sheds, which OpenStreetMap maps as `building=ruins`.",
       "fix": "Type unclassed components inside the Arsenale precinct (`landuse=military` there, or a traced precinct) as `industrial`, and check the Galeazze ruins against a dated photograph before giving them a roof. Re-bake public/city/tiles. Other large unclassed walls in the precinct were not individually confirmed; find them with the same rule.",
-      "evidence": "OpenStreetMap API map calls of 28 November 2026 at the sampled anchors (https://api.openstreetmap.org/api/0.6/map); data/period-city/osm-tags.json.gz has no class for the three components."
+      "evidence": "OpenStreetMap API map calls of 28 November 2026 at the sampled anchors (https://api.openstreetmap.org/api/0.6/map); research/data/period-city/osm-tags.json.gz has no class for the three components."
     }
   ]
 }

@@ -21,7 +21,7 @@ import { rialtoTodayFrontage } from '../src/rialto-today-frontage.js'
 import { ramoQuintoTodayFrontage } from '../src/ramo-quinto-today-frontage.js'
 import { campo1501Frontage } from '../src/santa-croce-campo-frontage.js'
 import { typeFacadeFor } from '../src/facade-types.js'
-import facadeTypes from '../data/facade-types.json' with { type: 'json' }
+import facadeTypes from '../research/data/facade-types.json' with { type: 'json' }
 import { wallAt } from './support/tile-walls.js'
 
 globalThis.location ??= new URL('https://example.com')
@@ -561,7 +561,7 @@ test('Formenti–Riosa ties the later plan to one 1997 building and retains the 
   const controls = walls.filter(p => controlIds.includes(p.building_id))
   assert.equal(controls.length, controlIds.length)
 
-  const packet = JSON.parse(readFileSync(new URL('../data/district-work/dorsoduro-1997-ordinary-review.json', import.meta.url)))
+  const packet = JSON.parse(readFileSync(new URL('../research/data/district-work/dorsoduro-1997-ordinary-review.json', import.meta.url)))
   const download = JSON.parse(readFileSync(new URL('../public/reviews/ordinary/dorsoduro-1997.json', import.meta.url)))
   const { attributes } = packet.profiles['formenti-riosa']
   assert.deepEqual(download.profiles['formenti-riosa'], attributes)
@@ -741,7 +741,7 @@ test('all 22 September 1997 wall dispositions match their shipped wall and distr
     ['santa-croce', 6, ['2006-09-21', '2007-08-13', '2015-05']],
   ]) {
     const name = area + '-1997'
-    const packet = JSON.parse(readFileSync(new URL(`../data/district-work/${name}-ordinary-review.json`, import.meta.url)))
+    const packet = JSON.parse(readFileSync(new URL(`../research/data/district-work/${name}-ordinary-review.json`, import.meta.url)))
     const download = JSON.parse(readFileSync(new URL(`../public/reviews/ordinary/${name}.json`, import.meta.url)))
     const dispositions = Object.entries(packet.wallDispositions)
     assert.deepEqual(download.wallDispositions, packet.wallDispositions)

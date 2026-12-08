@@ -1,11 +1,11 @@
 // The kept-wall corrections of the I4 city bake: kept walls stand at their pipeline estimate
-// (public/reviews/district-audits/bake-i4-corrections.json, docs/period-city.md#the-last-re-bake).
+// (public/reviews/district-audits/bake-i4-corrections.json, research/notes/city/period-city.md#the-last-re-bake).
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
 import audit from '../public/reviews/district-audits/santa-croce-1913.json' with { type: 'json' }
 import { camerlenghiEaves, camerlenghiId } from '../src/camerlenghi-1913.js'
 

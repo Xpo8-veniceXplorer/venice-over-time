@@ -16,7 +16,7 @@ among its controls.
     uv run --with 'shapely==2.2.0' --with 'pyproj==3.8.0' --with numpy \\
       python scripts/measure-1808-residuals.py --cache <dir> [--epfl-dir <dir>]
 
-It prints the `parcels1808` entries recorded in data/survey-residuals.json.
+It prints the `parcels1808` entries recorded in research/data/survey-residuals.json.
 """
 
 import argparse
@@ -241,7 +241,7 @@ def main():
         if entry["geometry_id"] is not None:
             qualities[entry["geometry_id"]].update(entry.get("qualities") or [])
     areas = [(f["properties"]["areaId"], utm(f["geometry"]))
-             for f in json.loads((ROOT / "data/production-areas.geojson").read_text())["features"]]
+             for f in json.loads((ROOT / "research/data/production-areas.geojson").read_text())["features"]]
 
     landmarks, ordinary, every = defaultdict(list), defaultdict(list), []
     for feature in geometries:

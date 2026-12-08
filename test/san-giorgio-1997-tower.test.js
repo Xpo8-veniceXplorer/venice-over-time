@@ -141,7 +141,7 @@ test('the detailed 1997 roof is one fan from the wall seat to one apex', () => {
       // In 1846–1913 the taper opens the 1791 tower's evidence, dated by its event (scripts/city-geography.py).
       if (edition <= 5) {
         assert.equal(taper.tags?.event_ids, 'san-giorgio-campanile-rebuilt')
-        // The campanile's rebuilding is dated C since the source audit of PR #310 (data/period-city/events.json).
+        // The campanile's rebuilding is dated C since the source audit of PR #310 (research/data/period-city/events.json).
         assert.equal(taper.tags?.date_grade, 'C')
       }
     } else {

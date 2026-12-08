@@ -4,7 +4,7 @@ import test from 'node:test'
 import { sheetResiduals } from '../scripts/evidence-audit.mjs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
-const data = JSON.parse(read('data/survey-residuals.json'))
+const data = JSON.parse(read('research/data/survey-residuals.json'))
 const csv = (path) => {
   const [header, ...lines] = read(path).trim().split('\n').map((line) => line.split(','))
   return lines.map((cells) => {
@@ -46,7 +46,7 @@ function affine(points) {
 }
 
 test('every registered Austrian sheet has one residual entry with a P90 or a reason', () => {
-  const register = csv('docs/austrian-cadastre-sheets.csv')
+  const register = csv('research/notes/city/austrian-cadastre-sheets.csv')
   assert.deepEqual(data.austrianSheets.map(({ record }) => record), register.map(({ record }) => record))
   for (const sheet of data.austrianSheets) {
     assert.ok(['within-target', 'outside-target', 'unverified', 'not-registered'].includes(sheet.status), sheet.record)
@@ -114,7 +114,7 @@ test('re-registered Austrian sheets keep their earlier values and hold out every
     assert.ok(sheet.history[0].reason?.trim(), sheet.archiveId)
     const [registration] = sheet.registrations
     assert.equal(registration.reference, 'arpav-ctrn')
-    assert.equal(registration.pointFile, `data/survey-registrations/${sheet.archiveId}.json`)
+    assert.equal(registration.pointFile, `research/data/survey-registrations/${sheet.archiveId}.json`)
     const points = pointsOf(registration)
     for (const point of points) {
       // Control-point coordinates only: no imagery or traced geometry from the sheets under archive clearance.
@@ -129,19 +129,19 @@ test('re-registered Austrian sheets keep their earlier values and hold out every
 test('the San Marco registrations use the published pilot table and parcel picks', () => {
   const sheet = (id) => data.austrianSheets.find(({ archiveId }) => archiveId === id)
   const pilot = sheet('ASVE_MA_003231').registrations[0]
-  assert.equal(pilot.pointTable, 'docs/austrian-san-marco-iv-pilot.csv')
+  assert.equal(pilot.pointTable, 'research/notes/city/austrian-san-marco-iv-pilot.csv')
   assert.deepEqual(pilot.points, csv(pilot.pointTable).map((row) => ({
     id: row.feature, role: row.role, pixel: [Number(row.x_pixel), Number(row.y_pixel)],
     ground: [Number(row.easting_32633), Number(row.northing_32633)],
   })))
-  const parcels = JSON.parse(read('data/parcel-reconciliation/rialto-accademia.json')).sheets['san-marco-ii']
+  const parcels = JSON.parse(read('research/data/parcel-reconciliation/rialto-accademia.json')).sheets['san-marco-ii']
   const linework = sheet('ASVE_MA_003229').registrations.find(({ reference }) => reference === 'epfl-1808')
   assert.deepEqual(linework.points.map(({ id, pixel, epflVertex }) => ({ feature: id, id: epflVertex.id, vertex: epflVertex.vertex, pixel })),
     [...parcels.fit, ...parcels.check])
 })
 
 test('every production area has a residual entry for the 1808 parcel vectors', () => {
-  const areas = [...new Set(JSON.parse(read('data/production-areas.geojson')).features.map((f) => f.properties.areaId))].sort()
+  const areas = [...new Set(JSON.parse(read('research/data/production-areas.geojson')).features.map((f) => f.properties.areaId))].sort()
   assert.deepEqual(data.parcels1808.map(({ area }) => area).sort(), areas)
   for (const sheet of data.parcels1808) {
     if (!sheet.checkPoints) {

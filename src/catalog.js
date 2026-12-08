@@ -1,6 +1,6 @@
-import santaCroce from '../data/early-santa-croce.json' with { type: 'json' }
-import surveys from '../data/surveys.json' with { type: 'json' }
-import places from '../data/places.json' with { type: 'json' }
+import santaCroce from '../research/data/early-santa-croce.json' with { type: 'json' }
+import surveys from '../research/data/surveys.json' with { type: 'json' }
+import places from '../research/data/places.json' with { type: 'json' }
 import { copy } from './copy.js'
 import { earlyEditionIds, earlyEditions, earlyPlaces } from './early-editions.js'
 

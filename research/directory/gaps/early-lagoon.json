@@ -1,0 +1,952 @@
+[
+  {
+    "id": "early-lagoon-benchmark-ties",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The low, working and high water levels of each edition come from a fit to measured index points and depend on an assumed datum conversion. Several compiled points have no verified survey tie, and their altitudes are given against “MSL”.",
+      "it": "I livelli d’acqua bassa, di lavoro e alta di ogni edizione derivano da un adattamento a punti indice misurati e dipendono da una conversione di riferimento ipotizzata. Diversi punti raccolti non hanno un collegamento di rilievo verificato, e le loro quote sono riferite al livello medio del mare."
+    },
+    "settle": {
+      "en": "Benchmark ties for the compiled index points, with the stated areas re-checked if a tie changes the fit.",
+      "it": "I collegamenti ai capisaldi dei punti indice raccolti, ricontrollando le aree indicate se un collegamento modifica l’adattamento."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/north.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-spatial-difference",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Did relative sea level differ across the lagoon? The 17 points north of 45.46° N sit 0.25 ± 0.35 m below those at Mestre and in the south, a difference under 1σ, so each edition keeps one water plane and the spatial correction stays open.",
+      "it": "Il livello relativo del mare variava da un punto all’altro della laguna? I 17 punti a nord di 45,46° N stanno 0,25 ± 0,35 m sotto quelli di Mestre e della laguna sud, una differenza inferiore a 1σ, perciò ogni edizione mantiene un unico piano d’acqua e la correzione spaziale resta aperta."
+    },
+    "settle": {
+      "en": "Independently replicated northern and central index points matched within a tight age window, with a southern control.",
+      "it": "Punti indice settentrionali e centrali replicati in modo indipendente e confrontati entro una finestra di età ristretta, con un controllo a sud."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-datum-offset",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Which offset between the ZMPS and IGM datums applies to the regional DTM and the 2002 bathymetry? The Comune publishes a local tie, but whether each terrain and bathymetry product uses it is unconfirmed.",
+      "it": "Quale scarto tra i riferimenti ZMPS e IGM vale per il DTM regionale e per la batimetria del 2002? Il Comune pubblica un collegamento locale, ma non è confermato che ciascun prodotto di terreno e di batimetria lo usi."
+    },
+    "settle": {
+      "en": "The vertical survey metadata of each product.",
+      "it": "I metadati altimetrici di ciascun prodotto."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-ammerman-curve",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ammerman’s central sea-level curve (Ammerman et al. 1999, figs 2–3, and Ammerman 2005, fig. 13.2) is behind a paywall and its points are not openly available. His readings for the 2nd and 8th centuries lie below the atlas fit.",
+      "it": "La curva centrale del livello del mare di Ammerman (Ammerman e colleghi 1999, figg. 2–3, e Ammerman 2005, fig. 13.2) è ad accesso riservato e i suoi punti non sono liberamente disponibili. Le sue letture per il II e l’VIII secolo stanno sotto l’adattamento dell’atlante."
+    },
+    "settle": {
+      "en": "The curve’s points tied to the ZMPS datum, entered in the index-point ledger once their indicative meaning is known.",
+      "it": "I punti della curva riferiti allo ZMPS, inseriti nel registro dei punti indice una volta noto il loro significato indicativo."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-vacchi-beltrame",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "places": [
+      "early-san-francesco-del-deserto"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The confidence level of the errors and ranges in the Vacchi et al. (2016) workbook needs the article text. Several San Francesco del Deserto altitudes in that compilation differ from the original survey by 0.21–0.30 m, and the comparison values from Beltrame et al. (2025) and the survey tables need re-checking.",
+      "it": "Il livello di confidenza degli errori e degli intervalli nella tabella di Vacchi e colleghi (2016) richiede il testo dell’articolo. Diverse quote di San Francesco del Deserto in quella raccolta differiscono di 0,21–0,30 m dal rilievo originale, e i valori di confronto tratti da Beltrame e colleghi (2025) e dalle tabelle di rilievo vanno ricontrollati."
+    },
+    "settle": {
+      "en": "The article text of Vacchi et al. 2016, and a re-check against Beltrame et al. 2025 and the San Francesco survey tables.",
+      "it": "Il testo dell’articolo di Vacchi e colleghi 2016, e un nuovo controllo su Beltrame e colleghi 2025 e sulle tabelle di rilievo di San Francesco."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-ammerman-1995",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The late Roman elevation estimate in Ammerman et al. 1995, “More on the origins of Venice”, still needs the original text.",
+      "it": "La stima di quota tardoromana in Ammerman e colleghi 1995, “More on the origins of Venice”, richiede ancora il testo originale."
+    },
+    "settle": {
+      "en": "A reading of the 1995 article.",
+      "it": "La lettura dell’articolo del 1995."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-serandrei-1997",
+    "areaEditions": [
+      "northern-lagoon/421",
+      "northern-lagoon/c540"
+    ],
+    "places": [
+      "early-san-francesco-del-deserto",
+      "early-torcello"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The −2.15 m marsh estimate at San Francesco del Deserto (Serandrei Barbero et al. 1997) is given against “MSL” with an unverified tie. Its original sections, levelling and indicative range, and the tide-gauge tie for the Torcello core, have not been seen.",
+      "it": "La stima di barena a −2,15 m a San Francesco del Deserto (Serandrei Barbero e colleghi 1997) è riferita al livello medio del mare con un collegamento non verificato. Le sezioni originali, la livellazione e l’intervallo indicativo, e il collegamento al mareografo del carotaggio di Torcello, non sono stati visti."
+    },
+    "settle": {
+      "en": "The original sections and levelling of the 1997 study and the tide-gauge tie for the Torcello core.",
+      "it": "Le sezioni e la livellazione originali dello studio del 1997 e il collegamento al mareografo del carotaggio di Torcello."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-camuffo-surges",
+    "areaEditions": [
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Camuffo et al.’s 2017 water-stair table and Enzi and Camuffo’s 1995 list of surges have not been obtained. Converting Camuffo’s levels for 1350 to the ZMPS datum also needs the annual mean for 2000, which the sources read do not tabulate.",
+      "it": "La tabella delle scale d’acqua di Camuffo e colleghi (2017) e l’elenco delle acque alte di Enzi e Camuffo (1995) non sono stati acquisiti. Per convertire allo ZMPS i livelli di Camuffo per il 1350 serve anche la media annua del 2000, che le fonti lette non riportano."
+    },
+    "settle": {
+      "en": "The two publications and the annual mean for 2000 on the ZMPS datum.",
+      "it": "Le due pubblicazioni e la media annua del 2000 riferita allo ZMPS."
+    },
+    "holder": "Springer",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-donnici-caranto",
+    "areaEditions": [
+      "rivoalto/421",
+      "rivoalto/c540",
+      "rivoalto/c700",
+      "rivoalto/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Donnici et al. 2011, on the depth of the caranto clay under the city, has not been obtained.",
+      "it": "Lo studio di Donnici e colleghi 2011 sulla profondità del caranto sotto la città non è stato acquisito."
+    },
+    "settle": {
+      "en": "A copy of the article.",
+      "it": "Una copia dell’articolo."
+    },
+    "holder": "Wiley",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-primon-mozzi",
+    "areaEditions": [
+      "northern-lagoon/421",
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-torcello"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Primon and Mozzi’s chapter on Torcello and the shape of the lagoon between the Roman period and the Middle Ages (Torcello scavata 2, pp. 105–122) has not been obtained.",
+      "it": "Il capitolo di Primon e Mozzi su Torcello e la morfologia della laguna tra l’età romana e il medioevo (Torcello scavata 2, pp. 105–122) non è stato acquisito."
+    },
+    "settle": {
+      "en": "A copy of the chapter.",
+      "it": "Una copia del capitolo."
+    },
+    "holder": "Regione del Veneto",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-morphology-books",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Two regional studies have not been consulted: Favero et al., Morfologia storica della laguna di Venezia (1988), and Bondesan and Meneghel, Geomorfologia della provincia di Venezia (2004).",
+      "it": "Due studi regionali non sono stati consultati: Favero e colleghi, Morfologia storica della laguna di Venezia (1988), e Bondesan e Meneghel, Geomorfologia della provincia di Venezia (2004)."
+    },
+    "settle": {
+      "en": "Library copies of both books.",
+      "it": "Copie in biblioteca dei due volumi."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-carg-128",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The notes and map of geological sheet CARG Foglio 128 (Tosi et al. 2007) have not been consulted.",
+      "it": "Le note illustrative e la carta del Foglio 128 della cartografia geologica CARG (Tosi e colleghi 2007) non sono state consultate."
+    },
+    "settle": {
+      "en": "The sheet and its notes.",
+      "it": "Il foglio e le sue note."
+    },
+    "holder": "CNR Solar; ISPRA",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-sabbadino-maps",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Sabbadino’s lagoon maps of 1546, 1556 and 1557 and his Brondolo map of 1557 are the first surveyed lagoon, from which the land and water of the early editions would be carried back. Scans and reuse terms are still to be requested.",
+      "it": "Le carte lagunari di Sabbadino del 1546, del 1556 e del 1557 e la sua carta di Brondolo del 1557 sono il primo rilievo della laguna, da cui si ricaverebbero a ritroso terre e acque delle edizioni antiche. Scansioni e condizioni di riuso sono ancora da richiedere."
+    },
+    "settle": {
+      "en": "Scans of ASVe, S.E.A., disegni, Laguna nn. 9, 13 and 14 and of Marciana mss. it. IV, 485 (=5350), with their reuse terms.",
+      "it": "Le scansioni di ASVe, S.E.A., disegni, Laguna nn. 9, 13 e 14 e del Marciano it. IV, 485 (=5350), con le relative condizioni di riuso."
+    },
+    "holder": "Archivio di Stato di Venezia; Biblioteca Nazionale Marciana",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-zendrini-plates",
+    "areaEditions": [
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Zendrini’s Memorie storiche (1811) include reconstructed plates of the northern inlets in 1350 and 1400. They are known here through D’Alpaos and have not been consulted directly.",
+      "it": "Le Memorie storiche di Zendrini (1811) contengono tavole ricostruttive delle bocche settentrionali nel 1350 e nel 1400. Sono note qui attraverso D’Alpaos e non sono state consultate direttamente."
+    },
+    "settle": {
+      "en": "A reading of the plates.",
+      "it": "La consultazione delle tavole."
+    },
+    "holder": "Biblioteca Centrale di Ingegneria, Università di Padova",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-palaeochannels-1611",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The Madricardo and Donnici palaeochannel layers and the Tommasini et al. terrain model of 1611 are available only on request. The dated buried channels in the lagoon base of the early editions depend on them.",
+      "it": "Gli strati dei paleoalvei di Madricardo e Donnici e il modello del terreno del 1611 di Tommasini e colleghi sono disponibili solo su richiesta. Da essi dipendono i canali sepolti datati nella base lagunare delle edizioni antiche."
+    },
+    "settle": {
+      "en": "The layers from CNR-ISMAR and the terrain model from the University of Padua’s hydraulics group.",
+      "it": "Gli strati dal CNR-ISMAR e il modello del terreno dal gruppo di idraulica dell’Università di Padova."
+    },
+    "holder": "CNR, Istituto di Scienze Marine, Venice; Università di Padova",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-sea-level-path",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Did sea level follow the steady rise of the index-point fit, or Favero and Serandrei Barbero’s sequence of Roman emersion, late Roman transgression, a brief 7th-century fall and a rise in the 9th–11th centuries? Whether the 7th-century fall is still defensible is open.",
+      "it": "Il livello del mare seguì la crescita regolare dell’adattamento ai punti indice, oppure la sequenza di Favero e Serandrei Barbero, con emersione romana, trasgressione tardoromana, breve abbassamento nel VII secolo e risalita tra IX e XI secolo? Resta aperto se l’abbassamento del VII secolo sia ancora sostenibile."
+    },
+    "settle": {
+      "en": "A specialist judgment on whether the facies record local emersion and flooding or a lagoon-wide change.",
+      "it": "Il parere di uno specialista sulle facies, per stabilire se registrino emersioni e allagamenti locali o un cambiamento di tutta la laguna."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-inlets",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Which inlets were open in 421, c. 540, c. 700 and c. 840, and where was the Treporti inlet? Inlets before 1350 are graded D to C, starting from the 1556 configuration, and the earlier extent of the Cavallino spit is unknown.",
+      "it": "Quali bocche di porto erano aperte nel 421 e verso il 540, il 700 e l’840, e dove si trovava la bocca di Treporti? Le bocche anteriori al 1350 hanno grado da D a C, a partire dalla configurazione del 1556, e l’estensione più antica del litorale del Cavallino non è nota."
+    },
+    "settle": {
+      "en": "Dated coastal evidence for each inlet, read by a specialist.",
+      "it": "Prove costiere datate per ciascuna bocca, lette da uno specialista."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-piave-vecchia",
+    "areaEditions": [
+      "northern-lagoon/421",
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Where did the Piave Vecchia enter the northern lagoon, and when did it leave? A 6th-century avulsion formed it, and it flowed into the lagoon “probably for some centuries”.",
+      "it": "Dove entrava la Piave Vecchia nella laguna nord, e quando ne uscì? Si formò con una rotta del VI secolo e sfociò in laguna “probabilmente per alcuni secoli”."
+    },
+    "settle": {
+      "en": "Dated channel and core evidence for the river’s mouth.",
+      "it": "Prove datate da canali e carotaggi per la foce del fiume."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-sile-dese-zero",
+    "areaEditions": [
+      "northern-lagoon/421",
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Where did the Sile’s main channel run, and where were the mouths of the Dese and the Zero, before 1500?",
+      "it": "Dove scorreva il ramo principale del Sile, e dove si trovavano le foci del Dese e dello Zero, prima del 1500?"
+    },
+    "settle": {
+      "en": "Dated channel and core evidence for each river.",
+      "it": "Prove datate da canali e carotaggi per ciascun fiume."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-grand-canal",
+    "areaEditions": [
+      "rivoalto/421",
+      "rivoalto/c540",
+      "rivoalto/c700",
+      "rivoalto/c840",
+      "cannaregio/c1200",
+      "cannaregio/c1346",
+      "dorsoduro/c1200",
+      "dorsoduro/c1346",
+      "san-marco/c1200",
+      "san-marco/c1346",
+      "san-polo/c1200",
+      "san-polo/c1346",
+      "santa-croce/c1200",
+      "santa-croce/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "What were the natural origin, course and width of the Grand Canal? Secondary sources often call it a branch of the Brenta, which is unverified, and no peer-reviewed source read here describes its origin, so it is modelled as a natural tidal channel of the Lido basin.",
+      "it": "Quali erano l’origine naturale, il percorso e la larghezza del Canal Grande? Le fonti secondarie lo indicano spesso come un ramo del Brenta, senza verifica, e nessuna fonte scientifica letta qui ne descrive l’origine, perciò è modellato come un canale di marea naturale del bacino di Lido."
+    },
+    "settle": {
+      "en": "Core evidence for the canal’s early course and width.",
+      "it": "Prove da carotaggio per il percorso e la larghezza originari del canale."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-tidal-range",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540",
+      "rivoalto/c700",
+      "northern-lagoon/c700",
+      "lido-mainland-edge/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840",
+      "lido-mainland-edge/c840",
+      "cannaregio/c1200",
+      "castello/c1200",
+      "dorsoduro/c1200",
+      "giudecca/c1200",
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "santa-croce/c1200",
+      "northern-lagoon/c1200",
+      "lido-mainland-edge/c1200",
+      "cannaregio/c1346",
+      "castello/c1346",
+      "dorsoduro/c1346",
+      "giudecca/c1346",
+      "san-marco/c1346",
+      "san-polo/c1346",
+      "santa-croce/c1346",
+      "northern-lagoon/c1346",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Was the medieval tidal range close to today’s 1.0 m, given more inlets and no dredging? Whether modern tidal amplitudes and the +0.30 m convention for mean high water apply to historical dates remains open.",
+      "it": "L’escursione di marea medievale era vicina al metro di oggi, con più bocche e senza dragaggi? Resta aperto se le ampiezze di marea moderne e la convenzione di +0,30 m per l’alta marea media valgano per le date storiche."
+    },
+    "settle": {
+      "en": "A specialist judgment on the historical tidal range.",
+      "it": "Il parere di uno specialista sull’escursione di marea storica."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-bacchiglione",
+    "areaEditions": [
+      "lido-mainland-edge/421",
+      "lido-mainland-edge/c540",
+      "lido-mainland-edge/c700",
+      "lido-mainland-edge/c840",
+      "lido-mainland-edge/c1200",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The course of the Bacchiglione before it joined the Brenta Nova in 1507 was not found. The sources read place it only within the depression between the Adige and Brenta fans.",
+      "it": "Il corso del Bacchiglione prima che confluisse nel Brenta Nova nel 1507 non è stato trovato. Le fonti lette lo collocano solo nella depressione tra i conoidi dell’Adige e del Brenta."
+    },
+    "settle": {
+      "en": "A source that maps the river’s earlier course.",
+      "it": "Una fonte che cartografi il corso precedente del fiume."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-northern-islands-ground",
+    "areaEditions": [
+      "northern-lagoon/421",
+      "northern-lagoon/c540",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No source of physical evidence for the early ground of Murano, Burano or Mazzorbo was found.",
+      "it": "Non è stata trovata alcuna fonte con prove materiali sul terreno antico di Murano, Burano o Mazzorbo."
+    },
+    "settle": {
+      "en": "Excavation or core evidence for the islands’ early ground.",
+      "it": "Prove di scavo o da carotaggio per il terreno antico delle isole."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-lagoon-province-atlas",
+    "areaEditions": [
+      "rivoalto/421",
+      "northern-lagoon/421",
+      "lido-mainland-edge/421",
+      "rivoalto/c540",
+      "northern-lagoon/c540",
+      "lido-mainland-edge/c540"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The province’s geology atlas (Vitturi, ed., 2011), with its figure of the lagoon in Roman times, has not been opened because the PDF exceeds the size limit.",
+      "it": "L’atlante geologico della provincia (Vitturi, a cura di, 2011), con la sua figura della laguna in età romana, non è stato aperto perché il PDF supera il limite di dimensione."
+    },
+    "settle": {
+      "en": "A reading of the atlas.",
+      "it": "La lettura dell’atlante."
+    },
+    "holder": "Provincia di Venezia",
+    "notes": [
+      "research/notes/early/early-lagoon.md"
+    ]
+  },
+  {
+    "id": "early-giudecca-reclamation",
+    "areaEditions": [
+      "giudecca/c1200",
+      "giudecca/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The medieval reclamation of the Giudecca is known only in outline. Deed-by-deed reclamation dates, the dates and plots of gardens, the extent of fill, local ground and bed heights, the shape of the earliest western church and the outer shore remain unresolved.",
+      "it": "La bonifica medievale della Giudecca è nota solo a grandi linee. Restano irrisolti le date di bonifica atto per atto, le date e i lotti degli orti, l’estensione dei riporti, le quote locali del terreno e dei fondali, la forma della prima chiesa occidentale e la riva esterna."
+    },
+    "settle": {
+      "en": "Dated reclamation deeds for the island and ground levels tied to the ZMPS datum.",
+      "it": "Atti di bonifica datati per l’isola e quote del terreno riferite allo ZMPS."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/medieval.md"
+    ]
+  },
+  {
+    "id": "early-giudecca-nuova-boundary",
+    "areaEditions": [
+      "giudecca/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Where does Giudecca Nuova begin? The data puts the boundary 60 m east of Santa Croce della Giudecca, but the drainage canal Crouzet-Pavan describes could instead be the Rio de la Croce, about 200 m further west.",
+      "it": "Dove inizia la Giudecca Nuova? I dati pongono il confine 60 m a est di Santa Croce della Giudecca, ma il canale di scolo descritto da Crouzet-Pavan potrebbe essere invece il Rio de la Croce, circa 200 m più a ovest."
+    },
+    "settle": {
+      "en": "A dated record that identifies the drainage canal.",
+      "it": "Un documento datato che identifichi il canale di scolo."
+    },
+    "notes": [
+      "research/notes/city/period-city-medieval.md"
+    ]
+  },
+  {
+    "id": "early-giudecca-canal-front",
+    "areaEditions": [
+      "giudecca/c1346"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Is a 90 m built strip along the Giudecca canal front defensible in c. 1346, or should the edition keep only the dated institutions?",
+      "it": "Una fascia costruita di 90 m lungo il fronte del canale della Giudecca è sostenibile nel 1346 circa, oppure l’edizione dovrebbe mantenere solo le istituzioni datate?"
+    },
+    "settle": {
+      "en": "A reviewer’s judgment based on dated records of the canal front.",
+      "it": "Il giudizio di un revisore basato su documenti datati del fronte sul canale."
+    },
+    "notes": [
+      "research/notes/city/period-city-medieval.md"
+    ]
+  },
+  {
+    "id": "early-san-nicolo-shore",
+    "areaEditions": [
+      "lido-mainland-edge/c1200",
+      "lido-mainland-edge/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The line of the medieval shore at San Nicolò al Lido is unresolved, so the shore cell under the monastery has footprint, height and appearance D. The atrium, towers, monastery buildings and roof covering would also need their own evidence.",
+      "it": "La linea della riva medievale a San Nicolò del Lido non è risolta, perciò la cella di riva sotto il monastero ha impronta, altezza e aspetto D. Anche l’atrio, le torri, gli edifici del monastero e il manto di copertura richiederebbero prove proprie."
+    },
+    "settle": {
+      "en": "Dated evidence for the medieval shore and for the monastery buildings.",
+      "it": "Prove datate per la riva medievale e per gli edifici del monastero."
+    },
+    "notes": [
+      "research/notes/early/early-lagoon.md",
+      "research/notes/early/san-nicolo.md"
+    ]
+  },
+  {
+    "id": "early-mainland-edge-works",
+    "areaEditions": [
+      "lido-mainland-edge/c1200",
+      "lido-mainland-edge/c1346"
+    ],
+    "places": [
+      "early-fusina",
+      "early-sant-ilario",
+      "early-malamocco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "On the mainland edge the medieval settlement boundaries, the exact river banks and which sections of the embankment begun in 1330 were complete by c. 1346 remain open.",
+      "it": "Sul margine di terraferma restano aperti i confini degli insediamenti medievali, il tracciato esatto delle sponde fluviali e quali tratti dell’argine iniziato nel 1330 fossero completati verso il 1346."
+    },
+    "settle": {
+      "en": "Dated records or maps of the river banks and of the embankment works.",
+      "it": "Documenti o carte datate delle sponde e dei lavori d’argine."
+    },
+    "notes": [
+      "research/notes/early/medieval.md"
+    ]
+  }
+]

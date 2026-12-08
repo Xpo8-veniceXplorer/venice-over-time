@@ -51,7 +51,7 @@
         "osm-20804300-0bbe2e9068a1bad4",
         "osm-8154422150-df3a776b84ba4d50"
       ],
-      "source": "bake-i5-corrections.json entries[9] and [11]; data/period-city/events.json, san-simeon-piccolo-rebuilt",
+      "source": "bake-i5-corrections.json entries[9] and [11]; research/data/period-city/events.json, san-simeon-piccolo-rebuilt",
       "evidence": "The date rows graded B, which the source audit gave the event on Flaminio Corner, Notizie storiche (Padova, 1758), p. 386, beside the encyclopaedia, but cited only Wikipedia (it), and the dated changes labelled the event “Primary record or independent corroboration needed”. The bake cites one source per event, its primary record or else its first linked secondary source (scripts/period_city/bake.py, cited), so Corner never reached the card. The reader now cites Corner (src/event-corroboration.js, read by src/pipeline-evidence.js) beside the encyclopaedia on the date row and in the dated changes, and labels the event “Two independent sources” (“Due fonti indipendenti”). test/event-corroboration.test.js renders both 1913 cards and the 1846 rotunda card in both languages. The Corner item resolves on archive.org and its metadata give the 1758 Notizie storiche; the page reading is the source audit’s, recorded in events.json, and was not reopened here."
     },
     {
@@ -88,7 +88,7 @@
     "At 7a16e7ac, before any edit: npm run lint and npm run typecheck pass, npm test gives 802 pass and 0 fail, and npm run build passes.",
     "Zoom 12–16 city tiles and the roofscape decoded with @mapbox/vector-tile and pbf at 7a16e7ac and at 753639d2 (git archive).",
     "featureCard() imported from src/review-reader.js and run in Node 22 for both walls in 1846, c. 1886 and 1913, in English and Italian.",
-    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the 1808 cover against data/period-city/parcels-1846.geojson.gz.",
+    "Python with shapely 2.2.0 and pyproj 3.8.0 measured the 1808 cover against research/data/period-city/parcels-1846.geojson.gz.",
     "npm run build, then vite preview on 127.0.0.1 and Playwright with the installed Chrome took the San Simeon views, which are not committed."
   ],
   "sourcesOpened": [

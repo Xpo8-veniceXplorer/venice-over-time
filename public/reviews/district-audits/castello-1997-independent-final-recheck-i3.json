@@ -32,7 +32,7 @@
       ],
       "finding": "The submarine S 513 Enrico Dandolo drew as an 11.56 m wall with a house façade.",
       "source": "/reviews/district-audits/castello-1997-independent-final-recheck-2.json checked[4] and bakeCorrections[0]",
-      "fix": "PR #295 (I3), cause submarine: data/period-city/post-1997.json omits the boat from 1500–1997, and Today draws it as a plain hull under a vessel record.",
+      "fix": "PR #295 (I3), cause submarine: research/data/period-city/post-1997.json omits the boat from 1500–1997, and Today draws it as a plain hull under a vessel record.",
       "evidence": "No tier of the wall draws in 1997 at c7c26099 (at 3b3e5a3a it drew 11.56 m, CCCCCC, with a house façade), and no other wall stands on its 157.5 m² footprint; the closer views show the slipway open. The sources agree that the boat was decommissioned on 30 September 1996 (it.wikipedia; the S 513 row of the en.wikipedia Toti-class table). The earliest dated statement of its display at the Arsenale is 2001 (QDPnews, 4 June 2024: “esposto dal 2001 all’Arsenale di Venezia”), against 2002 in it.wikipedia without a source. No source places it at the Arsenale on 17 September 1997, so leaving it out holds.",
       "outcome": "holds"
     },
@@ -106,7 +106,7 @@
         "appearance"
       ],
       "finding": "Do the walls the precinct record leaves open carry a grade their evidence supports? These are 28 walls on the 1808 lagoon north and east of the Novissima (post-1808-ground), three on the San Daniele parcels (san-daniele-parcels) and one on the 1808 “Cantieri” water beside the submarine (cantieri-water-wall).",
-      "source": "data/district-work/castello-arsenale-precinct.json open; /reviews/district-audits/castello-1997-independent-final-recheck-2.json checked[5]",
+      "source": "research/data/district-work/castello-arsenale-precinct.json open; /reviews/district-audits/castello-1997-independent-final-recheck-2.json checked[5]",
       "fix": "Made with this re-check, reader only (src/facade-types.js, src/review-style.js): the inspector grades the façade type and the appearance of these walls D with the reason, and the appearance review view colours them D.",
       "evidence": "At c7c26099 the tiles type all 32 casa with appearance C, and the card read “House (casa) · C · Inferred”, citing Trincanato’s and Maretto’s studies of the Venetian house, with an appearance row at C citing the domestic typology study. The precinct record itself says that all are building=yes in OpenStreetMap with no use tag, that no reachable dated source gives their use, and that by eye fig. 16 of Menichelli’s 1880–81 works plans leaves the strip north of the Novissima outside the dry-dock enclosure, so not all stood on Arsenale ground. The house type is therefore only the pipeline’s fallback, and neither the buildings’ type nor their neighbours, which are shipyard sheds, support it, so C overstated the evidence. With the reader change the card reads “House (casa) · D · Placeholder” and “Casa · D · Segnaposto”, the appearance row reads D with the reason in both languages, and the appearance review view shows the 32 walls in the D colour while the retyped workshops stay C. The façade still draws as a house and the tiles keep C. test/facade-types.test.js covers all 32 walls in 1997 and Today, and a retyped workshop and a house just outside the precinct keep C.",
       "outcome": "holds",
@@ -120,8 +120,8 @@
         "roof"
       ],
       "finding": "The Galeazze sheds, which OpenStreetMap way 438281062 (v3) tags building=ruins, draw a closed roof graded C, although the first re-check’s correction asked for a dated photograph before giving them a roof. Raised by the independent review.",
-      "source": "/reviews/district-audits/castello-1997-independent-final-recheck.json bakeCorrections[0] (fix); data/district-work/castello-arsenale-precinct.json open[galeazze-ruins-roof]; independent review of PR #298, round 1",
-      "fix": "Made with this re-check, reader only (src/pipeline-evidence.js, src/review-style.js, with roofIds and roofNote in data/district-work/castello-arsenale-precinct.json): the inspector grades the roof D with the reason, and the roof review view colours it D.",
+      "source": "/reviews/district-audits/castello-1997-independent-final-recheck.json bakeCorrections[0] (fix); research/data/district-work/castello-arsenale-precinct.json open[galeazze-ruins-roof]; independent review of PR #298, round 1",
+      "fix": "Made with this re-check, reader only (src/pipeline-evidence.js, src/review-style.js, with roofIds and roofNote in research/data/district-work/castello-arsenale-precinct.json): the inspector grades the roof D with the reason, and the roof review view colours it D.",
       "evidence": "At c7c26099 the wall and roof tiers carry roof grade C, the generic roof of the modern pipeline at the CTRN block median, and no dated photograph of the sheds in 1997 is cited for it; the only specific evidence, the ruins tag, argues against a closed roof. With the reader change the wall and roof cards read “Roof · D · Placeholder” and “Tetto · D · Segnaposto” with the reason in both languages, and the roof review view shows the sheds in the D colour while the retyped workshop beside them keeps C. The tiles keep C. test/facade-types.test.js covers both tiers in 1997 and Today.",
       "outcome": "holds",
       "decision": "With the roof graded as a placeholder, it holds as a recorded evidence limit until a dated photograph decides it."

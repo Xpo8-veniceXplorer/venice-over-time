@@ -5,7 +5,7 @@ import Pbf from 'pbf'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { districtTracingPlugin, readPublishedTracings, traceAssets } from '../scripts/district-tracings.mjs'
-import tracingRightsIt from '../data/tracing-rights-it.json' with { type: 'json' }
+import tracingRightsIt from '../research/data/tracing-rights-it.json' with { type: 'json' }
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { addDistrictTraces, findEditionTrace, loadTraceRecord, traceFromHits } from '../src/district-tracings.js'
@@ -42,7 +42,7 @@ test('tracings publish searchable date ranges, local polygons and clickable sour
 
 test('only registered, byte-checked tracing packets with geometry reuse terms can be published', () => {
   const file = 'rialto-san-polo.json'
-  const bytes = readFileSync(new URL('../data/district-work/' + file, import.meta.url), 'utf8')
+  const bytes = readFileSync(new URL('../research/data/district-work/' + file, import.meta.url), 'utf8')
   const publication = {[file]:{sha256:createHash('sha256').update(bytes).digest('hex'),geometrySources:{'rialto-ughi':'No known restrictions'}}}
   assert.deepEqual(readPublishedTracings({}, () => assert.fail('Draft read')), [])
   assert.equal(readPublishedTracings(publication, () => bytes)[0].sources['rialto-ughi'].geometryLicense, 'No known restrictions')
@@ -309,7 +309,7 @@ test('the measured areas use the same boundaries and district exports as the vie
   const read = path => readFileSync(new URL(path, import.meta.url))
   const digest = bytes => createHash('sha256').update(bytes).digest('hex')
   const report = JSON.parse(read('../public/reviews/traced-extents.json'))
-  assert.equal(digest(read('../data/production-areas.geojson')), report.productionAreasSHA256)
+  assert.equal(digest(read('../research/data/production-areas.geojson')), report.productionAreasSHA256)
   const actual = {}, kinds = new Map()
   let coverage
   districtTracingPlugin().generateBundle.call({emitFile({fileName, source}) {

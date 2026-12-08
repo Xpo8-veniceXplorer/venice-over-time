@@ -85,7 +85,7 @@ function strings(value, visit) {
 for (const path of [...files('src', path => path.endsWith('.js')), 'index.html']) cite(readFileSync(join(root, path), 'utf8'), path)
 // Data and published records cite most sources. Tiles and roof meshes carry none.
 const dataFile = path => /\.(geo)?json(\.gz)?$/.test(path) && !/^public\/(city\/tiles|roofscape)\//.test(path)
-for (const path of [...files('data', dataFile), ...files('public', dataFile)]) {
+for (const path of [...files('research/data', dataFile), ...files('public', dataFile)]) {
   const bytes = readFileSync(join(root, path))
   strings(JSON.parse((path.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString()), text => cite(text, path))
 }
@@ -221,7 +221,7 @@ writeFileSync(output, `# Source link check
 
 This page is written by \`scripts/check-links.mjs\` (\`npm run check:links\`). Run the script again rather than editing the page. It needs the network, so it is not part of \`npm test\`.
 
-The script collects every external URL in \`src/\`, \`index.html\`, \`data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows up to ten redirects. Every request, each redirect included, waits ${perHostDelay / 1000} s after the previous request to the same host, and the script checks at most ${hostsAtOnce} hosts at once. A 429, a server error or a dropped connection gets one more try after 5 s, or after the server's Retry-After if that is longer, up to two minutes. A page that answers 200 for a missing record counts as opened.
+The script collects every external URL in \`src/\`, \`index.html\`, \`research/data/\` and the published records in \`public/\`, including the URLs that modules build when they load. It opens each one with a GET request, reads only the status and follows up to ten redirects. Every request, each redirect included, waits ${perHostDelay / 1000} s after the previous request to the same host, and the script checks at most ${hostsAtOnce} hosts at once. A 429, a server error or a dropped connection gets one more try after 5 s, or after the server's Retry-After if that is longer, up to two minutes. A page that answers 200 for a missing record counts as opened.
 
 The In a browser column comes from \`scripts/link-check-browser.json\`. ${browserCheck.how}
 

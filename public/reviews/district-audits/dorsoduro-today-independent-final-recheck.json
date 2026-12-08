@@ -28,7 +28,7 @@
       ],
       "finding": "The held wall drew a 5 m placeholder with height D in Today.",
       "fix": "PR #281: heldWallEditions in src/domestic-facades.js limits the Calle Gambara hold to 1500–1913.",
-      "evidence": "In Today the wall draws 19.33 m, height_source period-city-today, height_method arpav-ctrn-edifici, height_source_id 2833869, evidence t1, grades CBCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The lower median of the eaves of the 39 CTRN records in the outline is 19.33 m, record 2833869, recomputed from data/ctrn-venice.json.gz. The card in English and Italian gives the survey value with record 2833869, grades height C with the note that the survey carried forward to Today is graded C, footprint B and position, roof, appearance and date C from the mapped outline, and a materials and façade section with the house type at C. It no longer mentions the hold.",
+      "evidence": "In Today the wall draws 19.33 m, height_source period-city-today, height_method arpav-ctrn-edifici, height_source_id 2833869, evidence t1, grades CBCCCC and a house type façade, with a roof tier to 20.28 m and ridges to 21.13 m. The lower median of the eaves of the 39 CTRN records in the outline is 19.33 m, record 2833869, recomputed from research/data/ctrn-venice.json.gz. The card in English and Italian gives the survey value with record 2833869, grades height C with the note that the survey carried forward to Today is graded C, footprint B and position, roof, appearance and date C from the mapped outline, and a materials and façade section with the house type at C. It no longer mentions the hold.",
       "outcome": "holds"
     },
     {
@@ -58,7 +58,7 @@
     "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 755 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js` passes 3 of 3."
   ],
   "sourcesOpened": [],
-  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot data/ctrn-venice.json.gz.",
+  "sourcesNote": "No external source was needed for this row beyond the shipped data: the CTRN values come from the pinned snapshot research/data/ctrn-venice.json.gz.",
   "bakeCorrections": [],
   "registryEntry": {
     "status": "passed",

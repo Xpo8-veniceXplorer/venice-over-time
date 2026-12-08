@@ -258,7 +258,7 @@
   },
   "bakeCorrections": [
     {
-      "pipeline": "Early lagoon terrain build: data/early-lagoon/landforms.py and build.py, output data/early-lagoon/geometry.json",
+      "pipeline": "Early lagoon terrain build: research/data/early-lagoon/landforms.py and build.py, output research/data/early-lagoon/geometry.json",
       "ids": [
         "c1200-lido-barrier-2",
         "c1200-lagoon-1"

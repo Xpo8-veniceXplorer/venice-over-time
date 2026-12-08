@@ -1,10 +1,10 @@
 // Ordinary buildings take their tones from the sampled palette of their edition
-// (data/period-palettes.json, made by scripts/period-palettes.py). Two hexadecimal
+// (research/data/period-palettes.json, made by scripts/period-palettes.py). Two hexadecimal
 // characters of the building ID pick the wall tone and two others the trim tone.
 // Roofs use the building's baked tone bin (0–5), which the extrusion tiles and the
 // close-up roof meshes share. Each palette's shares set how often a tone is picked.
 // Exact evidence colours never pass here.
-import palettes from '../data/period-palettes.json' with { type: 'json' }
+import palettes from '../research/data/period-palettes.json' with { type: 'json' }
 
 const hexDigits = '0123456789abcdef'
 const bins = 6

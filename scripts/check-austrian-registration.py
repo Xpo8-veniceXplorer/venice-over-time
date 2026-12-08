@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-points = Path(__file__).resolve().parents[1] / "docs/austrian-san-marco-iv-pilot.csv"
+points = Path(__file__).resolve().parents[1] / "research/notes/city/austrian-san-marco-iv-pilot.csv"
 with points.open(encoding="utf-8") as source:
     rows = list(csv.DictReader(source))
 pixels = np.array([[float(r["x_pixel"]), float(r["y_pixel"]), 1] for r in rows])

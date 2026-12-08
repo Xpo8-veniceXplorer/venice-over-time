@@ -128,8 +128,8 @@ test('the San Nicolò precinct and basilica stand on the Lido at every water lev
 })
 
 test('the published medieval terrain counts and the San Nicolò shore area match the polygon audit', () => {
-  const table = readFileSync(new URL('../docs/early-work/polygon-audit.md', import.meta.url), 'utf8').split('\n')
-  const notes = readFileSync(new URL('../docs/early-lagoon.md', import.meta.url), 'utf8')
+  const table = readFileSync(new URL('../research/notes/early/polygon-audit.md', import.meta.url), 'utf8').split('\n')
+  const notes = readFileSync(new URL('../research/notes/early/early-lagoon.md', import.meta.url), 'utf8')
   for (const eraId of ['c1200', 'c1346']) {
     const { totals, terrain } = audit.editions.find(edition => edition.eraId === eraId)
     const classes = Object.values(totals.waterClasses.working).join(' / ')

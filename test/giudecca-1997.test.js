@@ -2,12 +2,12 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
-import approved from '../data/giudecca-1997.json' with { type: 'json' }
+import approved from '../research/data/giudecca-1997.json' with { type: 'json' }
 import { areaReview } from '../src/area-review.js'
 import { coverageFor, evidenceGrade, evidenceSources, featureEvidence } from '../src/city-evidence.js'
 import { cityStyle } from '../src/city-style.js'
 import { giudeccaWaterURL } from '../src/giudecca-water.js'
-import listed from '../data/giudecca-1997-sources.json' with { type: 'json' }
+import listed from '../research/data/giudecca-1997-sources.json' with { type: 'json' }
 import { ctrnId, giudeccaSources, osmId } from '../src/giudecca-1997-sources.js'
 import { featureCard } from '../src/review-reader.js'
 

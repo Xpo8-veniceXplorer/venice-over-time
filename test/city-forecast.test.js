@@ -5,11 +5,11 @@ import { forecast, productionBaseline } from '../scripts/city-forecast.mjs'
 import { evidenceEditionIds, productionAreas } from '../src/city-evidence.js'
 
 test('district ownership data includes both boundary islands under the named area', () => {
-  const data = JSON.parse(readFileSync(new URL('../data/production-areas.geojson', import.meta.url), 'utf8'))
+  const data = JSON.parse(readFileSync(new URL('../research/data/production-areas.geojson', import.meta.url), 'utf8'))
   assert.deepEqual(new Set(data.features.map((f) => f.properties.areaId)), new Set(Object.keys(productionAreas)))
   assert.equal(data.features.find((f) => f.properties.name === 'Isola di San Giorgio Maggiore').properties.areaId, 'san-marco')
   assert.equal(data.features.find((f) => f.properties.name === 'Sacca Fisola').properties.areaId, 'giudecca')
-  const district = JSON.parse(readFileSync(new URL('../data/district-work/castello.json', import.meta.url), 'utf8'))
+  const district = JSON.parse(readFileSync(new URL('../research/data/district-work/castello.json', import.meta.url), 'utf8'))
   const santElena = data.features.find((f) => f.properties.name === 'Sant’Elena')
   const trace = district.features.find((f) => f.properties.id === santElena.properties.sourceTrace)
   assert.equal(santElena.properties.areaId, 'castello')

@@ -14,14 +14,14 @@
     "it": "Sulla revisione verificata il campione non superava 8 verifiche applicabili su 208 (3,8%): cinque elementi di terreno aperto, palude e acqua e le tre parti del passaggio ligneo scoperto di Rialto avevano un grado di copertura dove la copertura non esiste. Questa PR assegna N a quattro di quelle coperture e le PR #268 e #271 alle altre quattro, e la nuova verifica lo conferma, perciò la riga è approvata. Case, chiese, palazzi e tratti di rii seguono tutti il metodo e le fonti dichiarati."
   },
   "method": {
-    "en": "Twelve houses and open plots were drawn from the San Polo units of the block export by the same hash of area, edition, run and ID. The mandatory set adds every early site feature of the row, the parish churches and palaces of the landmark records and the reaches of canals filled after the edition. Each unit’s setting was recomputed from the parish cores and spine, and its walls, storeys, height and covering checked against the method in docs/period-city-medieval-blocks.md; the row was viewed from its fixed cameras at working water.",
-    "it": "Dodici case e lotti liberi sono stati estratti dalle unità di San Polo dell’esportazione a isolati con lo stesso hash di zona, edizione, verifica e identificativo. L’insieme obbligatorio aggiunge tutti gli elementi dei siti antichi della riga, le chiese parrocchiali e i palazzi delle schede dei monumenti e i tratti dei rii interrati dopo l’edizione. Per ogni unità sono stati ricalcolati l’ambito, dai nuclei parrocchiali e dall’asse, e verificati muri, piani, altezza e copertura rispetto al metodo di docs/period-city-medieval-blocks.md; la riga è stata osservata dalle inquadrature fisse al livello idrico di riferimento."
+    "en": "Twelve houses and open plots were drawn from the San Polo units of the block export by the same hash of area, edition, run and ID. The mandatory set adds every early site feature of the row, the parish churches and palaces of the landmark records and the reaches of canals filled after the edition. Each unit’s setting was recomputed from the parish cores and spine, and its walls, storeys, height and covering checked against the method in research/notes/city/period-city-medieval-blocks.md; the row was viewed from its fixed cameras at working water.",
+    "it": "Dodici case e lotti liberi sono stati estratti dalle unità di San Polo dell’esportazione a isolati con lo stesso hash di zona, edizione, verifica e identificativo. L’insieme obbligatorio aggiunge tutti gli elementi dei siti antichi della riga, le chiese parrocchiali e i palazzi delle schede dei monumenti e i tratti dei rii interrati dopo l’edizione. Per ogni unità sono stati ricalcolati l’ambito, dai nuclei parrocchiali e dall’asse, e verificati muri, piani, altezza e copertura rispetto al metodo di research/notes/city/period-city-medieval-blocks.md; la riga è stata osservata dalle inquadrature fisse al livello idrico di riferimento."
   },
   "sample": {
     "run": "san-polo-c1346-final-0beff464",
     "drawnAt": "0beff464057755c8d47dc1839b961dcab16b05ca",
     "population": 1588,
-    "drawMethod": "SHA-256 of [area, era, run, id] over the San Polo roof units and open plots of data/period-city/blocks-c1346.geojson.gz, ascending; the first 12 IDs.",
+    "drawMethod": "SHA-256 of [area, era, run, id] over the San Polo roof units and open plots of research/data/period-city/blocks-c1346.geojson.gz, ascending; the first 12 IDs.",
     "ordinary": [
       "c1346-epfl1808-1948-block-577cb208c5b9024e",
       "c1346-epfl1808-15472-block-7c42ae3c063bf15d",
@@ -85,7 +85,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Placeholder roof on open ground, marsh or water.",
-      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+      "resolution": "fixed in this PR (research/data/early-medieval.json); re-checked"
     },
     {
       "id": "medieval-grand-canal",
@@ -101,7 +101,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Placeholder roof on open ground, marsh or water.",
-      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+      "resolution": "fixed in this PR (research/data/early-medieval.json); re-checked"
     },
     {
       "id": "medieval-badoer-remnant",
@@ -109,7 +109,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Placeholder roof on open ground, marsh or water.",
-      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+      "resolution": "fixed in this PR (research/data/early-medieval.json); re-checked"
     },
     {
       "id": "medieval-frari-rio",
@@ -117,7 +117,7 @@
       "grade": "D",
       "supportsGrade": false,
       "record": "Placeholder roof on open ground, marsh or water.",
-      "resolution": "fixed in this PR (data/early-medieval.json); re-checked"
+      "resolution": "fixed in this PR (research/data/early-medieval.json); re-checked"
     },
     {
       "id": "medieval-rialto-timber-decks",
@@ -221,7 +221,7 @@
       "id": "medieval-rialto-west-bank",
       "result": "fails",
       "fixed": true,
-      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (research/data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
     },
     {
       "id": "medieval-grand-canal",
@@ -233,19 +233,19 @@
       "id": "medieval-rialto-market-open",
       "result": "fails",
       "fixed": true,
-      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+      "record": "Roof D failed: the feature is open ground drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (research/data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
     },
     {
       "id": "medieval-badoer-remnant",
       "result": "fails",
       "fixed": true,
-      "record": "Roof D failed: the feature is open marsh drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports. Footprint D holds: Dorigo reads the remnant from Paolino, and its shape is schematic."
+      "record": "Roof D failed: the feature is open marsh drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (research/data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports. Footprint D holds: Dorigo reads the remnant from Paolino, and its shape is schematic."
     },
     {
       "id": "medieval-frari-rio",
       "result": "fails",
       "fixed": true,
-      "record": "Roof D failed: the feature is open water drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
+      "record": "Roof D failed: the feature is open water drawn flat, and the accuracy standard reserves N for the roof of open ground, water or paving, as PRs #266 and #267 applied to the same kind of feature elsewhere. Fixed in this PR (research/data/early-medieval.json): roof N. Re-checked: holds. The other grades hold; the ground or water height stays D, which the note’s unresolved level supports."
     },
     {
       "id": "medieval-rialto-timber-decks",

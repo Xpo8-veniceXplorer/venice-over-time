@@ -6,7 +6,7 @@ import { earlySiteFeatures } from '../src/early-sites.js'
 import { earlyCoverageRows, earlyEditionIds } from '../src/early-editions.js'
 import { churchReadings, waterLevels } from '../src/state.js'
 import { auditEarlyPolygons, earlyPolygonAuditPlugin } from '../scripts/audit-early-polygons.mjs'
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
 
 test('the before-900 audit reaches each delivered polygon and preserves unresolved evidence', () => {
   const result = auditEarlyPolygons()
@@ -50,7 +50,7 @@ test('the before-900 audit reaches each delivered polygon and preserves unresolv
 
 test('the medieval terrain audit includes all Giudecca cells and their published sensitivity areas', () => {
   const report = auditEarlyPolygons()
-  const docs = readFileSync(new URL('../docs/early-lagoon.md', import.meta.url), 'utf8')
+  const docs = readFileSync(new URL('../research/notes/early/early-lagoon.md', import.meta.url), 'utf8')
   // The cells include the built ground of the dated edges, which floods at high water.
   for (const [eraId, count, changing, areaM2] of [['c1200', 6, 3, 1072489], ['c1346', 15, 11, 1049265]]) {
     const edition = report.editions.find(entry => entry.eraId === eraId)
@@ -71,7 +71,7 @@ test('the medieval terrain audit includes all Giudecca cells and their published
   }
 })
 
-// The terrain classes relative to a water level, as in data/early-lagoon/build.py.
+// The terrain classes relative to a water level, as in research/data/early-lagoon/build.py.
 function classify(surface, water) {
   const relative = Math.round((surface - water) * 10000) / 10000
   return relative >= 0.3 ? 'land' : relative >= 0 ? 'marsh' : relative >= -0.5 ? 'mudflat' : 'channel'

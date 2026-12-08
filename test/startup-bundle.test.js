@@ -5,8 +5,9 @@ import { build } from 'vite'
 test('the startup script leaves the inspector, Three.js and MapLibre to later chunks', async () => {
   const [{ output }] = [await build({ logLevel: 'silent', build: { write: false } })].flat()
   const chunks = new Map(output.filter(item => item.type === 'chunk').map(chunk => [chunk.fileName, chunk]))
-  const pages = output.filter(item => item.type === 'asset' && item.fileName.endsWith('index.html'))
-  const scripts = pages.map(page => String(page.source).match(/<script type="module"[^>]*src="(?:\.\.?\/)+(assets\/[^"]+\.js)"/)[1])
+  const pages = output.filter(item => item.type === 'asset' && ['index.html', 'it/index.html'].includes(item.fileName))
+  // Vite moves the module-preload polyfill that every page shares into a chunk loaded first, so the page's own script is last.
+  const scripts = pages.map(page => [...String(page.source).matchAll(/<script type="module"[^>]*src="(?:\.\.?\/)+(assets\/[^"]+\.js)"/g)].at(-1)[1])
   assert.equal(pages.length, 2)
   assert.equal(new Set(scripts).size, 1, 'both languages share one startup script')
 

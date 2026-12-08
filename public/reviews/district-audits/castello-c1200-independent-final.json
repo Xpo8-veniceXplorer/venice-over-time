@@ -66,9 +66,9 @@
       "c1200-rivoalto-flats-6",
       "c1200-rivoalto-flats-7"
     ],
-    "method": "Python: sort the Castello roof-unit and open-plot IDs of data/period-city/blocks-c1200.geojson.gz by hashlib.sha256(json.dumps([\"castello\", \"c1200\", run, id], ensure_ascii=False).encode()).hexdigest(), then ID; take the first 12"
+    "method": "Python: sort the Castello roof-unit and open-plot IDs of research/data/period-city/blocks-c1200.geojson.gz by hashlib.sha256(json.dumps([\"castello\", \"c1200\", run, id], ensure_ascii=False).encode()).hexdigest(), then ID; take the first 12"
   },
-  "ordinaryChecks": "Each sampled house and plot was read from data/period-city/blocks-c1200.geojson.gz and checked against docs/period-city-medieval-blocks.md: setting, wall, covering, storeys within the setting range and no more than the 1500 storeys, masonry heights from Dorigo’s domus a statio (4.45, 8.88 and 12.43 m) and 3.1 m timber storeys, and the profile reasoning and grades. Plots carry height and roof N.",
+  "ordinaryChecks": "Each sampled house and plot was read from research/data/period-city/blocks-c1200.geojson.gz and checked against research/notes/city/period-city-medieval-blocks.md: setting, wall, covering, storeys within the setting range and no more than the 1500 storeys, masonry heights from Dorigo’s domus a statio (4.45, 8.88 and 12.43 m) and 3.1 m timber storeys, and the profile reasoning and grades. Plots carry height and roof N.",
   "mandatoryChecks": "Every site feature and parish church record was read with its grades, reasoning and sources; the Arsenale features carry no D, as the detailed-site rule requires after 900.",
   "score": {
     "ordinaryAttributes": 64,
@@ -1564,7 +1564,7 @@
       "attribute": "roof",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in research/data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
     },
     {
       "type": "failure",
@@ -1572,7 +1572,7 @@
       "attribute": "roof",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in research/data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
     },
     {
       "type": "failure",
@@ -1580,7 +1580,7 @@
       "attribute": "roof",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in research/data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
     },
     {
       "type": "failure",
@@ -1588,7 +1588,7 @@
       "attribute": "roof",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in research/data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
     },
     {
       "type": "failure",
@@ -1596,7 +1596,7 @@
       "attribute": "roof",
       "supportsGrade": false,
       "fixed": true,
-      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
+      "record": "Open ground, marsh or water graded roof D. The accuracy standard grades the roof of open ground and water N, and the same patches already take N in c. 1346. Set to N in research/data/early-medieval.json; test/early-medieval.test.js checks both editions. Re-checked after the fix: passes."
     },
     {
       "type": "open-item",
@@ -1615,7 +1615,7 @@
         "c1200-church-santa-maria-formosa"
       ],
       "attribute": "footprint",
-      "record": "Dorigo’s 60 × 90-foot type probably understates the cathedral and San Zaccaria, as docs/period-city-medieval-blocks.md says. C holds with that reasoning."
+      "record": "Dorigo’s 60 × 90-foot type probably understates the cathedral and San Zaccaria, as research/notes/city/period-city-medieval-blocks.md says. C holds with that reasoning."
     }
   ],
   "bakeCorrections": []

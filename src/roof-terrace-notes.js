@@ -1,5 +1,5 @@
 import { escape as h } from './markup.js'
-import rules from '../data/roof-fitting-rules.json' with { type: 'json' }
+import rules from '../research/data/roof-fitting-rules.json' with { type: 'json' }
 
 const cecchetti27 = ['Bartolomeo Cecchetti · Archivio veneto 27, p. 27',
   'https://archive.org/details/ArchivioVeneto27/page/n34/mode/1up']

@@ -67,5 +67,5 @@ if __name__ == '__main__':
     result = dict(service=WMS, map=MAP, layer=LAYER, orthophotoLayer='OI.ORTOIMMAGINI.1994.32',
                   samples=coverage, comparison=dict(map=MAP_2012, layer=LAYER_2012,
                   orthophotoLayer='OI.ORTOIMMAGINI.2012.32', pilots=pilots))
-    (ROOT / 'data/venice-aerial-dates.json').write_text(json.dumps(result, indent=2) + '\n')
+    (ROOT / 'research/data/venice-aerial-dates.json').write_text(json.dumps(result, indent=2) + '\n')
     print(f'Checked {len(coverage)} Venice orthophoto reference points')

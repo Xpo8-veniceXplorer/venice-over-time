@@ -1,11 +1,11 @@
 """Wire the citywide building pipelines into the city bake.
 
 Editions 0–1 (1500 and c. 1729) replace the modern stock inside the six sestieri with the block-group
-roof units (data/period-city/blocks-1500.geojson.gz and blocks-c1729.geojson.gz). Editions 2–5
-(1846–1913) replace it with the EPFL 1808 parcel volumes (data/period-city/parcels-1846.geojson.gz)
+roof units (research/data/period-city/blocks-1500.geojson.gz and blocks-c1729.geojson.gz). Editions 2–5
+(1846–1913) replace it with the EPFL 1808 parcel volumes (research/data/period-city/parcels-1846.geojson.gz)
 and apply the dated events. Edition 6 takes the 17 September 1997 heights and edition 7 the Today
 height lookup. Walls with their own evidence keep their geometry and properties. Stock kept where no
-1808 parcel exists takes the storey rule of the parcel pipeline. docs/period-city.md lists every override.
+1808 parcel exists takes the storey rule of the parcel pipeline. research/notes/city/period-city.md lists every override.
 """
 
 import ast
@@ -24,7 +24,7 @@ from shapely import STRtree, box, make_valid, union_all
 from shapely.geometry import LineString, Point, Polygon, shape
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data' / 'period-city'
+DATA = ROOT / 'research' / 'data' / 'period-city'
 CACHE = ROOT / '.cache'
 EVIDENCE = DATA / 'tile-evidence.json'
 SURFACES = DATA / 'event-surfaces.json'
@@ -42,7 +42,7 @@ EVENT_SOURCE = 'period-city-event'
 TYPOLOGY_SOURCE = 'period-city-typology'
 # Modern stock kept for its listed or pilot façade in 1500–1913, with the height of the 1808 record beneath it.
 KEPT_SOURCE = 'period-city-kept'
-# The lost buildings of Piazza San Marco traced for 1500 and c. 1729 (data/period-city/san-marco-lost-buildings.json).
+# The lost buildings of Piazza San Marco traced for 1500 and c. 1729 (research/data/period-city/san-marco-lost-buildings.json).
 TRACED_SOURCE = 'period-city-traced'
 PIPELINE_SOURCES = {PARCEL_SOURCE, BLOCK_SOURCE, PERSISTED_SOURCE, EVENT_SOURCE, TYPOLOGY_SOURCE, KEPT_SOURCE, TRACED_SOURCE,
                     *MODERN_SOURCES.values()}
@@ -142,7 +142,7 @@ REFERENCES = {
     'frari-history': ('Basilica dei Frari, official site', 'Basilica dei Frari, sito ufficiale'),
 }
 ERAS = ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today')
-# A theatre hall whose shorter predecessor stood on part of the 1808 outline in an edition (data/period-city/events.json).
+# A theatre hall whose shorter predecessor stood on part of the 1808 outline in an edition (research/data/period-city/events.json).
 THEATRE_PREDECESSORS = {'teatro-san-cassiano-rebuilt': {1: {
     'en': 'In this edition a shorter theatre stood on part of this outline: the Tron theatre, first recorded in 1581 and opened for opera in 1637, was lengthened over two houses for a deeper stage in 1763, to the hall the 1808 register names. No source maps the shorter theatre, so the site is marked and no building is drawn.',
     'it': 'In questa edizione su parte di questa sagoma sorgeva un teatro più corto: il teatro Tron, documentato dal 1581 e aperto all’opera nel 1637, fu allungato su due case nel 1763 per un palcoscenico più profondo, fino alla sala registrata nel catasto del 1808. Nessuna fonte mostra la pianta del teatro più corto: si segna il sito e non si disegna alcun edificio.'}}}
@@ -194,14 +194,14 @@ DOME_NOTE = {
 
 
 # OpenStreetMap parts whose way tags their own roof, with the San Marco parts' reasoning for each edition before 1997
-# (data/period-city/tagged-roofs.json, san-marco-*-independent-final-recheck-i4.json, bakeCorrections[0]).
+# (research/data/period-city/tagged-roofs.json, san-marco-*-independent-final-recheck-i4.json, bakeCorrections[0]).
 TAGGED_ROOFS = json.loads((DATA / 'tagged-roofs.json').read_text())
 ROOF_SHAPES = {'gabled': ('gabled', 'a due falde'), 'hipped': ('hipped', 'a padiglione'),
                'skillion': ('single-pitch', 'a una falda'), 'pyramidal': ('pyramidal', 'a piramide')}
 # The roof-bake form of each tagged shape (scripts/roofscape-build.py). A pyramidal roof is a tapered cap.
 ROOF_FORMS = {'gabled': 'gable', 'hipped': 'hip', 'skillion': 'lean-to'}
 # Churches and bell towers rebuilt or built after an edition, which the present stock would otherwise draw there, and
-# what stands in each edition before their dated event (data/period-city/church-rebuilds.json;
+# what stands in each edition before their dated event (research/data/period-city/church-rebuilds.json;
 # san-marco-1500-independent-final-recheck-i5.json and i5-followups-recheck.json, bakeCorrections[0]).
 CHURCH_REBUILDS = json.loads((DATA / 'church-rebuilds.json').read_text())
 EARLIER, OMITTED = 'earlier', 'omitted'
@@ -233,7 +233,7 @@ def register_labels(qualities):
     words = [{**RELIGIOUS, **INSTITUTIONAL, **OTHER_QUALITIES}.get(q, (q.lower(), q.lower())) for q in sorted(qualities)]
     join = lambda items, conjunction: items[0] if len(items) == 1 else ', '.join(items[:-1]) + f' {conjunction} ' + items[-1]
     return {'en': join([en for en, _ in words], 'and'), 'it': join([it for _, it in words], 'e')}
-# The citywide bell-tower rule (data/period-city/bell-towers.json; the I8 bake): the 1808 bell-tower parcels with a source
+# The citywide bell-tower rule (research/data/period-city/bell-towers.json; the I8 bake): the 1808 bell-tower parcels with a source
 # of their own, the modern outlines that are bell towers, and the standing towers that no modern outline draws.
 BELL_TOWERS = json.loads((DATA / 'bell-towers.json').read_text())
 TOWERS = BELL_TOWERS['parcels']
@@ -554,7 +554,7 @@ class Context:
                        values <= TOWER_QUALITIES | TOWER_SHARED} | {gid for gid in named if not qualities.get(gid)}
         self.institutional = {gid: sorted(values & INSTITUTIONAL.keys()) for gid, values in qualities.items()
                               if values & INSTITUTIONAL.keys() and gid not in self.religious}
-        areas = json.loads((ROOT / 'data/production-areas.geojson').read_text())['features']
+        areas = json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']
         self.coverage = union_all([project(shape(item['geometry'])) for item in areas
                                    if item['properties']['name'] in SESTIERI])
         self.san_giorgio = union_all([project(shape(item['geometry'])) for item in areas
@@ -631,7 +631,7 @@ def event_surfaces(context, surface):
         surface(f'{event["id"]}-before', 'water', slots[0], slots[-1], reach, True)
         added.append(event_record(context, event['id'], f'{event["id"]}-before', 'water', slots[0], slots[-1], water_note))
     # The sacche behind the Fondamente Nove were filled from 1588. The 1500 woodcut shows the shore about 100 m behind
-    # today's quay: the band that data/period-city/medieval-edges.json removes in c. 1200 and c. 1346.
+    # today's quay: the band that research/data/period-city/medieval-edges.json removes in c. 1200 and c. 1346.
     band, = (zone for zone in json.loads((DATA / 'medieval-edges.json').read_text())['zones']
              if zone['id'] == 'fondamente-nove-band')
     slots = sorted(context.slots('fondamente-nove-sacche-filled', 'before'))
@@ -641,9 +641,9 @@ def event_surfaces(context, surface):
                                    slots[0], slots[-1], {
         'en': 'The quay and the sacche behind it were built and filled from 1588. The 1500 woodcut shows the shore about 100 m behind today’s quay, so this band is lagoon. It is the 100 m band of the atlas’s medieval edges.',
         'it': 'La fondamenta e le sacche retrostanti furono costruite e interrate dal 1588. La xilografia del 1500 mostra la riva circa 100 m dietro la fondamenta attuale: questa fascia è quindi laguna. È la fascia di 100 m dei margini medievali dell’atlante.'}),
-        footprintSourceIds=['1500'], band='data/period-city/medieval-edges.json#fondamente-nove-band'))
+        footprintSourceIds=['1500'], band='research/data/period-city/medieval-edges.json#fondamente-nove-band'))
     # The block export masks the 1808 halls of the theatres before their construction. No source maps the houses that
-    # stood there before, so each hall is a site locator, in the manner of the site before La Fenice (docs/period-city.md).
+    # stood there before, so each hall is a site locator, in the manner of the site before La Fenice (research/notes/city/period-city.md).
     for event in sorted(context.events.values(), key=lambda row: row['id']):
         if event['kind'] != 'construction' or not event['id'].startswith('teatro-'):
             continue
@@ -729,7 +729,7 @@ def retire(buildings, retired):
 
 
 class Evidence:
-    """Notes and source lists that the tiles reference by key (data/period-city/tile-evidence.json)."""
+    """Notes and source lists that the tiles reference by key (research/data/period-city/tile-evidence.json)."""
 
     def __init__(self):
         self.records = {}
@@ -905,7 +905,7 @@ def kept_reason_1997_today(identifier, edition, bespoke, reviewed, special, toda
                   if reason not in FOLLOWS_PIPELINE[0]]
     if individual:
         return 'individual:' + ','.join(individual)
-    # The 1997 pipeline supersedes the placeholder height of the signed reviews (docs/period-city.md).
+    # The 1997 pipeline supersedes the placeholder height of the signed reviews (research/notes/city/period-city.md).
     if (edition, identifier) in reviewed and edition != 6:
         return 'signed-review'
     kind = special.get(edition, {}).get(identifier)
@@ -1009,7 +1009,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 roof = record.get('roof')
             else:
                 height = round(row['height'], 2)
-                # A Today outline is the mapped standing building (docs/period-city-modern.md).
+                # A Today outline is the mapped standing building (research/notes/city/period-city-modern.md).
                 values = grades({attribute: 'C' for attribute in ATTRIBUTES}, **({'footprint': 'B'} if edition == 7 else {}))
                 en, it = TODAY_NOTES[row['source']]
                 if 'match' in row:
@@ -1021,7 +1021,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 roof = row.get('roof')
                 if roof:
                     # A part that tags its own roof stands at its eaves with the tagged roof above
-                    # (data/period-city/tagged-roofs.json).
+                    # (research/data/period-city/tagged-roofs.json).
                     note = roof_note(row)
                     en, it = note['en'], note['it']
                     if row['source'] == 'arpav-ctrn-edifici':
@@ -1089,8 +1089,8 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                                                evidence_id=key, **survey, **values), height)
     # The Arsenale precinct record leaves the use of 32 walls beside the Arsenale open and no dated photograph shows
     # whether the Galeazze sheds were roofed, so the reader grades their appearance and that roof D
-    # (data/district-work/castello-arsenale-precinct.json). The tiles carry the same grades.
-    arsenale = json.loads((ROOT / 'data/district-work/castello-arsenale-precinct.json').read_text())
+    # (research/data/district-work/castello-arsenale-precinct.json). The tiles carry the same grades.
+    arsenale = json.loads((ROOT / 'research/data/district-work/castello-arsenale-precinct.json').read_text())
     for edition in (6, 7):
         for row in arsenale['open']:
             for identifier, attribute in [*((i, 'appearance') for i in row.get('ids', [])),
@@ -1110,7 +1110,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
 GROUND = {'land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck'}
 CONSTRUCTIONS = {'macello-san-giobbe': (241097126, 492743857), 'ala-napoleonica-built': (410344936,),
                  'cotonificio-veneziano': (138843454,), 'san-vio-chapel-built': (1131683701,),
-                 # The houses built over the demolished church stand from 1846 (data/period-city/events.json).
+                 # The houses built over the demolished church stand from 1846 (research/data/period-city/events.json).
                  'santa-marina-demolished': (491800818, 491800819),
                  # Later Santa Croce landmarks that the 1500 roof units replace before their dates
                  # (public/reviews/district-audits/santa-croce-1500-independent-final.json).
@@ -1336,7 +1336,7 @@ class Carryback:
 
         A church, tower or monument carried back in its present form to an edition before its dated construction or
         rebuilding stands as the earlier church, or as a stand-in for the earlier tower, or not at all
-        (data/period-city/church-rebuilds.json). Nothing else changes in those editions or after the event."""
+        (research/data/period-city/church-rebuilds.json). Nothing else changes in those editions or after the event."""
         kind = self.stock_kind(identifier, edition, footprint, stock_height, bespoke, extra, special)
         # Off the 1808 records the storey rule keeps a church, a tower or a part of at least 20 m at its Today height.
         present = kind.startswith('persisted:') or kind in STOREY_NOTES and self.keeps_today(identifier, stock_height)
@@ -1353,7 +1353,7 @@ class Carryback:
 
     def church_site(self, identifier, edition, footprint):
         """The rebuilt church or tower whose outline holds most of a wall, if the edition comes before its dated event and
-        the wall is not a bell tower that keeps its own carry-back (data/period-city/church-rebuilds.json)."""
+        the wall is not a bell tower that keeps its own carry-back (research/data/period-city/church-rebuilds.json)."""
         site = next((event_id for event_id, geometry in self.church_sites.items()
                      if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
         if site is None or edition not in self.context.slots(site, 'before') or \
@@ -1499,7 +1499,7 @@ class Carryback:
     def earlier(self, site, identifier, edition, row, parcel=None, estimate=None):
         """Changes and height for a part of a present church or tower in an edition before its dated rebuilding: the
         earlier church at the nave eaves of the atlas church type, or the present outline standing in for the same or an
-        earlier building, with height D (data/period-city/church-rebuilds.json). The other attributes are C unless the
+        earlier building, with height D (research/data/period-city/church-rebuilds.json). The other attributes are C unless the
         entry grades them. A church parcel of the 1808 register on the site of an earlier church stands with it, and `parcel`
         gives the reason (Carryback.parcel_church, parcel_basis)."""
         evidence, event = self.evidence, self.context.events[site]
@@ -1693,7 +1693,7 @@ class Carryback:
     def tagged(self, identifier, edition, row, changes, height):
         """A part whose OpenStreetMap way tags its own roof stands at its eaves, the Today row, with the tagged roof
         above, and its record says so. The San Marco parts add their reasoning for the edition
-        (data/period-city/tagged-roofs.json)."""
+        (research/data/period-city/tagged-roofs.json)."""
         roof = row.get('roof')
         if not roof:
             return changes, height
@@ -2280,9 +2280,9 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                           if item['properties']['kind'] == 'roof-unit' or item['properties']['id'] not in roofed]
         traces[edition] = union_all([geometry for props, geometry in units[edition] if props['kind'] == 'block-group'])
     trees = {edition: STRtree([geometry for _, geometry in rows]) for edition, rows in units.items()}
-    # The traced c. 1729 Arsenale basins are approximate and do not mask the units (docs/period-city-blocks.md).
+    # The traced c. 1729 Arsenale basins are approximate and do not mask the units (research/notes/city/period-city-blocks.md).
     basins = union_all([project(shape(item['geometry'])) for item in
-                        json.loads((ROOT / 'data/district-work/castello.json').read_text())['features']
+                        json.loads((ROOT / 'research/data/district-work/castello.json').read_text())['features']
                         if item['properties']['id'] in ARSENALE_BASINS])
     basin_units = {}
 
@@ -2371,7 +2371,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                 hidden[edition]['later-construction'] += 1
                 continue
             # A church, bell-tower or chapel parcel that lies mostly inside a church or tower that the edition leaves out
-            # belongs to that later building, so none of it stands (data/period-city/church-rebuilds.json).
+            # belongs to that later building, so none of it stands (research/data/period-city/church-rebuilds.json).
             if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and not omitted_churches.is_empty and \
                     parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
@@ -2517,10 +2517,10 @@ def kept_stock(classes):
 
 def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water, omitted, held, frozen, trimmed,
                     small):
-    """Record how the bake treated each override (data/period-city/bake-overrides.json)."""
+    """Record how the bake treated each override (research/data/period-city/bake-overrides.json)."""
     eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     OVERRIDES.write_text(json.dumps(dict(
-        note='Written by scripts/city-geography.py. See docs/period-city.md.',
+        note='Written by scripts/city-geography.py. See research/notes/city/period-city.md.',
         stockClasses=stock_classes(classes),
         keptStock=kept_stock(classes),
         blockWalls={eras[int(edition)]: count for edition, count in blocks['blockWalls'].items()},
@@ -2587,7 +2587,7 @@ def freeze_draws(buildings, classes, project):
                     replacements[edition].append((props['building_id'], make_valid(project(shape(item['geometry'])))))
     trees = {edition: STRtree([geometry for _, geometry in rows]) for edition, rows in replacements.items()}
     draws = json.loads(DRAWS.read_text())
-    market = json.loads((ROOT / 'data/district-work/san-polo-market-1997.json').read_text())
+    market = json.loads((ROOT / 'research/data/district-work/san-polo-market-1997.json').read_text())
     market_row = (market['editionIndex'], market['stockId'])
     frozen = 0
     for packet in draws['packets']:

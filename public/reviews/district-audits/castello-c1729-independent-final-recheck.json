@@ -50,13 +50,13 @@
       "finding": "Open item, not counted as a failure: the eastern tip follows the 1808 register, and the convents Ughi shows there are not traced.",
       "source": "findings[1]",
       "fix": "None in I2.",
-      "evidence": "Unchanged at cd803964 and still listed as open in docs/period-city.md.",
+      "evidence": "Unchanged at cd803964 and still listed as open in research/notes/city/period-city.md.",
       "outcome": "still open, not counted"
     }
   ],
   "sameCause": {
-    "en": "bake-i2-corrections.json lists 7 Castello features under sameCause.small-structures for c. 1729, the same 7 IDs as above, and none has a wall in c. 1729. Of the 114 carried-back OpenStreetMap walls of the row that data/period-city/osm-tags.json.gz tags, none has a pier, modern-work or small-structure tag in its own outline or its container, so the cause leaves nothing standing in the row.",
-    "it": "bake-i2-corrections.json elenca 7 elementi di Castello in sameCause.small-structures per c. 1729, gli stessi 7 ID indicati sopra, e nessuno ha un muro in c. 1729. Delle 114 sagome OpenStreetMap riportate indietro nella sezione che data/period-city/osm-tags.json.gz classifica, nessuna ha un attributo di pontile, di opera moderna o di piccolo manufatto nella propria sagoma o in quella che la contiene, quindi la causa non lascia nulla in piedi nella sezione."
+    "en": "bake-i2-corrections.json lists 7 Castello features under sameCause.small-structures for c. 1729, the same 7 IDs as above, and none has a wall in c. 1729. Of the 114 carried-back OpenStreetMap walls of the row that research/data/period-city/osm-tags.json.gz tags, none has a pier, modern-work or small-structure tag in its own outline or its container, so the cause leaves nothing standing in the row.",
+    "it": "bake-i2-corrections.json elenca 7 elementi di Castello in sameCause.small-structures per c. 1729, gli stessi 7 ID indicati sopra, e nessuno ha un muro in c. 1729. Delle 114 sagome OpenStreetMap riportate indietro nella sezione che research/data/period-city/osm-tags.json.gz classifica, nessuna ha un attributo di pontile, di opera moderna o di piccolo manufatto nella propria sagoma o in quella che la contiene, quindi la causa non lascia nulla in piedi nella sezione."
   },
   "visual": {
     "cameras": [
@@ -72,8 +72,8 @@
   "checksRun": [
     "`npm test` on origin/main at cd803964 before the re-check: 755 pass, 0 fail.",
     "All features of public/city/tiles at zoom 16 decoded with @mapbox/vector-tile, and the tiles of d8076e22 (the I2 base) decoded the same way for the before state.",
-    "Row membership by footprint overlap with data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
-    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against data/period-city/parcels-1846.geojson.gz, data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
+    "Row membership by footprint overlap with research/data/production-areas.geojson, using identify_buildings() from scripts/city-audit-inventory.py on the output of scripts/city-audit-tiles.mjs, at cd803964 and at d8076e22. Castello walls at cd803964: 1500 3,028; c. 1729 3,090; 1846 3,066; c. 1863 3,085; c. 1886 3,109; 1913 3,096; 1997 1,250; Today 1,254.",
+    "Areas, widths and overlaps in UTM 33N with Shapely 2.2 and pyproj 3.8 against research/data/period-city/parcels-1846.geojson.gz, research/data/period-city/osm-tags.json.gz and public/city/revisions.geojson.",
     "scripts/review-cameras.mjs generateReviewGallery with the plan filtered to the eight Castello rows and the Arsenale detailed site, on a local release build of cd803964 in Chrome at 1280 × 800, plus closer views at zoom 17.6–18 of each re-checked site; 90 images, no capture errors."
   ],
   "sourcesOpened": [],

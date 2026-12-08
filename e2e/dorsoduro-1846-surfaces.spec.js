@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 // encloses each registered edge, so a click there opens the parcel's own record. Each pick gives
 // [x, y, bearing, owner, kind]: the enclosing parcel, a visible face or roof of the kept wall, and a neighbour.
 // The stock walls at 14822 and 12813 were kept only for those retired edges, so their parcels replace them
-// (data/domestic-facade-retirements.json) and the former roof picks open the parcel's roof.
+// (research/data/domestic-facade-retirements.json) and the former roof picks open the parcel's roof.
 const parcels = [
   {
     parcel: '11920', id: 'osm-18047380-908f3e9ca01f1eef', center: '12.32694,45.43524',

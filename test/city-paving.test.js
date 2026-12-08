@@ -6,8 +6,8 @@ import { GeoJSONVT } from '@maplibre/geojson-vt'
 import { Color, createExpression, featureFilter, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import maplibre from 'maplibre-gl'
 import Pbf from 'pbf'
-import sanMarco from '../data/district-work/san-marco.json' with { type: 'json' }
-import earlySanMarco from '../data/district-work/san-marco-1500-water-squares.json' with { type: 'json' }
+import sanMarco from '../research/data/district-work/san-marco.json' with { type: 'json' }
+import earlySanMarco from '../research/data/district-work/san-marco-1500-water-squares.json' with { type: 'json' }
 import { cityStyle } from '../src/city-style.js'
 import { earlyPiazzaId, earlyPiazzaPattern } from '../src/early-piazza.js'
 import { earlyFeatureCard } from '../src/early-reader.js'

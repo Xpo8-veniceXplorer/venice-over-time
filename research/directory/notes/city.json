@@ -1,0 +1,590 @@
+[
+  {
+    "path": "research/notes/city/austrian-cadastre-sheets.csv",
+    "title": {
+      "en": "Register of the Austrian cadastre city sheets",
+      "it": "Registro dei fogli cittadini del catasto austriaco"
+    },
+    "summary": {
+      "en": "A register of 81 Archivio di Stato di Venezia records for the Austrian cadastre's city sheets of 1838–1846, one row per record, across eight catalogue groups from the sestiere model to Giudecca and the islands. Each row gives the catalogue group, the sheet label, the archive record link and, for 80 rows, the IIIF manifest link. The atlas uses it to cite sheets and to key its held-out residuals by sheet; it holds no imagery or coordinates.",
+      "it": "Registro di 81 schede dell'Archivio di Stato di Venezia relative ai fogli cittadini del catasto austriaco del 1838–1846, una riga per scheda, distribuite in otto gruppi del catalogo, dal modello dei sestieri alla Giudecca e isole. Ogni riga riporta il gruppo, l'etichetta del foglio, il collegamento alla scheda d'archivio e, per 80 righe, il manifesto IIIF. L'atlante lo usa per citare i fogli e per ordinare per foglio gli scarti dei punti di verifica; non contiene immagini né coordinate."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/austrian-san-marco-iv-pilot.csv",
+    "title": {
+      "en": "San Marco IV registration pilot points",
+      "it": "Punti del saggio di georeferenziazione del foglio San Marco IV"
+    },
+    "summary": {
+      "en": "Eight control points for an exploratory registration of the Austrian sheet San Marco IV (ASVE_MA_003231): four fit points and four held-out checks. For each named feature it gives an estimated pixel position on the archive's 1,273-pixel IIIF image and the centroid of a named OpenStreetMap way in UTM zone 33N. The held-out offsets reach a P90 of 12.44 m, and the transform is not applied to any published geography. The pixel positions were read on an archive sheet whose reproduction clearance is still open, so the file is not public.",
+      "it": "Otto punti di controllo per un saggio di georeferenziazione del foglio austriaco San Marco IV (ASVE_MA_003231): quattro punti di adattamento e quattro di verifica indipendente. Per ogni elemento nominato riporta la posizione in pixel stimata sull'immagine IIIF d'archivio larga 1.273 pixel e il centroide di una via OpenStreetMap nominata, in UTM fuso 33N. Gli scarti di verifica arrivano a un P90 di 12,44 m e la trasformazione non è applicata ad alcuna geografia pubblicata. Le posizioni in pixel sono lette su un foglio d'archivio la cui autorizzazione alla riproduzione è ancora in sospeso, perciò il file non è pubblico."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [
+      "campanile-di-san-marco",
+      "basilica-di-san-marco",
+      "palazzo-ducale"
+    ],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/notes/city/cadastral-interior-screen.md",
+    "title": {
+      "en": "San Marco II cadastral interior screen",
+      "it": "Vaglio degli interni catastali sul foglio San Marco II"
+    },
+    "summary": {
+      "en": "A numerical colour screen of the Austrian San Marco II overview (ASVE_MA_003229) near Rialto. EPFL 1808 building polygons wholly inside the local fit hull are shrunk by 3.94 m, and their pixels are tested for the sheet's pink building fill. Of 54 polygons, five are pink-consistent and 49 stay unresolved. The note reports only IDs, counts and colour scores; the archive image, pixel masks and Austrian footprints stay out of the repository.",
+      "it": "Vaglio numerico del colore sulla tavola d'insieme austriaca San Marco II (ASVE_MA_003229), presso Rialto. I poligoni degli edifici EPFL del 1808 interamente compresi nell'inviluppo dell'adattamento locale vengono ristretti di 3,94 m e i loro pixel confrontati con il rosa con cui il foglio campisce gli edifici. Dei 54 poligoni, cinque risultano compatibili con il rosa e 49 restano irrisolti. La nota riporta solo identificativi, conteggi e valori di colore; l'immagine d'archivio, le maschere di pixel e le impronte austriache restano fuori dal repository."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/notes/city/cadastre.md",
+    "title": {
+      "en": "Cadastral references for Venice",
+      "it": "Riferimenti catastali per Venezia"
+    },
+    "summary": {
+      "en": "Describes the three cadastral sources behind the city editions: EPFL's CC BY 4.0 vectors of the 1808 Napoleonic land register, which the atlas tiles and uses as its parcel base; the 1740 Catastici transcription, which links to 1808 parcel numbers; and the Austrian city sheets of 1838–1846, which the atlas cites but does not reproduce. It records held-out residuals against a 3 m P90 target for each 1808 production area and for ten Austrian sheets, and local comparisons on San Marco IV, Santa Croce III and San Polo II.",
+      "it": "Descrive le tre fonti catastali su cui poggiano le edizioni cittadine: i vettori EPFL del catasto napoleonico del 1808, con licenza CC BY 4.0, che l'atlante converte in tasselli e usa come base particellare; la trascrizione dei Catastici del 1740, collegata ai numeri di particella del 1808; e i fogli cittadini austriaci del 1838–1846, che l'atlante cita senza riprodurli. Registra gli scarti dei punti di verifica rispetto a un obiettivo di P90 di 3 m per ciascuna area di produzione del 1808 e per dieci fogli austriaci, e i confronti locali su San Marco IV, Santa Croce III e San Polo II."
+    },
+    "editions": [
+      "c1729",
+      "1846"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-evidence.md",
+    "title": {
+      "en": "Evidence and review records",
+      "it": "Fonti e registri di revisione"
+    },
+    "summary": {
+      "en": "Sets out how an area–edition review is assembled: inventory and sampling, dated-event checks, sheet residuals, the editor's 5% sample, scoring, and the four review stages recorded in city-reviews.json. It also documents the evidence-card data format, the prepared building draws, the period tracing downloads and comparisons for ordinary housing. Two 1500 case studies close the note: the apses of San Giacomo dall'Orio and the Ca' d'Oro.",
+      "it": "Spiega come si compone la revisione di un'area–edizione: inventario e campionamento, verifica degli eventi datati, scarti dei fogli, campione del 5% per il redattore, punteggio e le quattro fasi di revisione registrate in city-reviews.json. Documenta inoltre il formato dati delle schede di evidenza, i campioni di edifici predisposti, i download dei tracciati d'epoca e i confronti per l'edilizia minore. Chiudono la nota due casi del 1500: le absidi di San Giacomo dall'Orio e la Ca' d'Oro."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [
+      "ca-d-oro"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-geography.md",
+    "title": {
+      "en": "Rebuilding the dated geography",
+      "it": "Ricostruire la geografia datata"
+    },
+    "summary": {
+      "en": "Explains how the city bake builds each edition's buildings and roofs: which ordinary fabric each date draws (block roof units carried back from 1808, 1808 parcel volumes, or modern outlines with CTRN eaves), how separately modelled sites and period water are cut out, and which commands to rerun and in what order. It records specific decisions on boarding platforms and ferry piers in 1846 and 1997, and on the Rialto fish market in c. 1886, 1913 and 1997.",
+      "it": "Spiega come la generazione della città costruisce edifici e tetti per ogni edizione: quale tessuto ordinario usa ciascuna data (unità di copertura per isolati riportate indietro dal 1808, volumi delle particelle del 1808 oppure sagome moderne con le gronde CTRN), come vengono ritagliati i siti modellati a parte e le acque d'epoca, e quali comandi rieseguire e in che ordine. Registra scelte puntuali sugli imbarcaderi e sui pontili nel 1846 e nel 1997, e sulla Pescheria di Rialto nel 1886 circa, nel 1913 e nel 1997."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-landmarks.md",
+    "title": {
+      "en": "Landmark models",
+      "it": "Modelli dei monumenti"
+    },
+    "summary": {
+      "en": "Records the dated forms and evidence behind the landmark models: the Rialto, Accademia, Guglie and Costituzione crossings, the San Marco campanile, the Salute and the Santissima Trinità before it, San Stae, the Arsenale entrance and the Redentore. A section covers the Fondaco dei Tedeschi on the Rialto waterfront. For each model the note states which source supports which form and which dimensions are inferred.",
+      "it": "Registra le forme datate e le fonti dei modelli dei monumenti: i ponti di Rialto, dell'Accademia, delle Guglie e della Costituzione, il campanile di San Marco, la Salute e la Santissima Trinità che la precedette, San Stae, l'ingresso dell'Arsenale e il Redentore. Una sezione è dedicata al Fondaco dei Tedeschi sulla riva di Rialto. Per ogni modello la nota indica quale fonte sostiene quale forma e quali misure sono dedotte."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "ponte-dell-accademia",
+      "ponte-delle-guglie",
+      "ponte-della-costituzione",
+      "campanile-di-san-marco",
+      "santa-maria-della-salute",
+      "san-stae",
+      "arsenale",
+      "il-redentore"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-production-inventory.md",
+    "title": {
+      "en": "Building inventory and remaining production",
+      "it": "Inventario degli edifici e produzione residua"
+    },
+    "summary": {
+      "en": "Describes the production areas and the inventory that counts rendered ordinary buildings by area and edition from 1500 to Today, with the current counts (107,429 assigned feature–edition entries) and the frozen release baseline. It records the fixed building draw used for audits and checks the Sant'Elena and Stazione Marittima extents against 2021 census sections and the 1997 Landsat scene. It also gives the methods for forecasting the remaining work and for measuring the extent of period tracings.",
+      "it": "Descrive le aree di produzione e l'inventario che conta gli edifici ordinari rappresentati per area ed edizione dal 1500 a Oggi, con i conteggi attuali (107.429 voci elemento–edizione assegnate) e la base congelata del rilascio. Registra il campione fisso di edifici usato per le verifiche e confronta le estensioni di Sant'Elena e della Stazione Marittima con le sezioni censuarie del 2021 e con la scena Landsat del 1997. Indica anche i metodi per stimare il lavoro residuo e per misurare l'estensione dei tracciati d'epoca."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-sources.md",
+    "title": {
+      "en": "Sources for the reconstructed city",
+      "it": "Fonti per la città ricostruita"
+    },
+    "summary": {
+      "en": "Lists the dated city plans behind each edition from c. 1729 to 1913 (Ughi, the 1846 plan, Ettling, Wagner & Debes and Baedeker) and the 1997 Landsat scene, with what each shows and its limits. It weighs changes that need more than one source, such as the 1846 railway approach, Sacca Fisola and the Arsenale basins, and records the reuse terms of each source used for the period tracings.",
+      "it": "Elenca le piante datate su cui poggia ogni edizione dal 1729 circa al 1913 (Ughi, la pianta del 1846, Ettling, Wagner & Debes e Baedeker) e la scena Landsat del 1997, con ciò che ciascuna mostra e i suoi limiti. Valuta i cambiamenti che richiedono più di una fonte, come l'accesso ferroviario del 1846, Sacca Fisola e i bacini dell'Arsenale, e registra le condizioni di riuso di ogni fonte usata per i tracciati d'epoca."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [],
+    "places": [
+      "rio-tera-san-leonardo",
+      "via-garibaldi",
+      "santa-lucia",
+      "sacca-fisola",
+      "arsenale",
+      "giardini-della-biennale"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/city-survey-evidence.md",
+    "title": {
+      "en": "Survey heights and near-1997 aerial evidence",
+      "it": "Altezze da rilievo e riprese aeree prossime al 1997"
+    },
+    "summary": {
+      "en": "Documents the ARPAV CTRN building survey that supplies Today's eaves heights: how the snapshot was extracted, why most of its outlines are unusable, the selection rules, and checks of sampled walls against the recorded eaves. For 1997 it records the August 1996 national orthophotos, the regional colour frames of 31 August 1999 and the Veneto LiDAR, and what each can and cannot confirm about 1997 outlines and heights.",
+      "it": "Documenta il rilievo degli edifici CTRN dell'ARPAV che fornisce le altezze di gronda di Oggi: come è stata estratta l'istantanea, perché gran parte delle sue sagome non è utilizzabile, le regole di selezione e il confronto dei muri campionati con le gronde registrate. Per il 1997 registra le ortofoto nazionali dell'agosto 1996, i fotogrammi regionali a colori del 31 agosto 1999 e il LiDAR del Veneto, e ciò che ciascuna fonte può o non può confermare sulle sagome e sulle altezze del 1997."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "ponte-dell-accademia"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/event-sources-audit.md",
+    "title": {
+      "en": "Source audit of the dated city events",
+      "it": "Verifica delle fonti degli eventi datati della città"
+    },
+    "summary": {
+      "en": "Audits the 97 dated city events that had no primary record, testing whether each rests on a primary record or on two independent sources, as the atlas's accuracy standard requires. Nine of the 33 single-source events were resolved, and 49 events received proposed field changes that would move the date grades of all 171 events to A 12, B 38 and C 121. The note lists the sources read, those that could not be opened, and findings that need a decision, such as the demolition date of Santa Maria Nova.",
+      "it": "Verifica i 97 eventi datati della città privi di un documento primario, accertando se ciascuno poggia su un documento primario o su due fonti indipendenti, come richiede il criterio di accuratezza dell'atlante. Nove dei 33 eventi con una sola fonte sono stati risolti e per 49 eventi sono state proposte modifiche ai campi, che porterebbero i gradi di datazione di tutti i 171 eventi ad A 12, B 38 e C 121. La nota elenca le fonti lette, quelle che non è stato possibile aprire e i punti che richiedono una decisione, come la data di demolizione di Santa Maria Nova."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "campanile-di-san-marco",
+      "piazza-san-marco",
+      "biblioteca-marciana",
+      "giardini-reali",
+      "teatro-la-fenice",
+      "palazzo-grassi",
+      "santa-maria-della-salute",
+      "punta-della-dogana",
+      "ponte-dell-accademia",
+      "ponte-degli-scalzi",
+      "ponte-della-costituzione",
+      "santa-lucia",
+      "san-giorgio-maggiore",
+      "le-zitelle",
+      "sacca-fisola",
+      "ca-pesaro",
+      "palazzo-mocenigo",
+      "arsenale",
+      "giardini-della-biennale"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/landmark-source-comparisons.md",
+    "title": {
+      "en": "Dated views and measured survey leads",
+      "it": "Vedute datate e piste per rilievi misurati"
+    },
+    "summary": {
+      "en": "Compares the landmark models with dated paintings, prints, photographs and measured surveys: Carpaccio, de' Barbari, Canaletto and Rondelet for the Rialto, Revellini for the Accademia, Donghi's 1913 section for the campanile, the 1858 Fabbriche plates for the Salute and CISA's 1961 plan for the Redentore. It states which visible forms the views support and which dimensions have been checked against the executed building.",
+      "it": "Confronta i modelli dei monumenti con dipinti, stampe, fotografie e rilievi misurati datati: Carpaccio, de' Barbari, Canaletto e Rondelet per Rialto, Revellini per l'Accademia, la sezione di Donghi del 1913 per il campanile, le tavole delle Fabbriche del 1858 per la Salute e la pianta CISA del 1961 per il Redentore. Indica quali forme visibili sono sostenute dalle vedute e quali misure sono state verificate sull'edificio costruito."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1913",
+      "1997"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "ponte-dell-accademia",
+      "ponte-delle-guglie",
+      "campanile-di-san-marco",
+      "santa-maria-della-salute",
+      "san-stae",
+      "arsenale",
+      "il-redentore"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-appearance.md",
+    "title": {
+      "en": "What Venice looked like at each date",
+      "it": "L'aspetto di Venezia a ogni data"
+    },
+    "summary": {
+      "en": "Records the evidence for walls, roofs, trim, chimneys and roof terraces at each of the 14 dates, from timber, wattle and thatch in the early lagoon to Istrian stone and plaster in the later city. It lists the sources that show colour, including Léon's October 1912 autochromes and the orthophotos used for roofs, and sets out the edition palettes, the façade-type rules for ordinary walls, forms that must not appear too early, and open questions.",
+      "it": "Raccoglie le fonti su muri, tetti, finiture, comignoli e altane a ciascuna delle 14 date, dal legno, dall'incannicciato e dalla paglia della laguna antica alla pietra d'Istria e agli intonaci della città più tarda. Elenca le fonti che mostrano il colore, tra cui gli autocromi di Léon dell'ottobre 1912 e le ortofoto usate per i tetti, e illustra le tavolozze di ogni edizione, le regole dei tipi di facciata per gli edifici ordinari, le forme che non devono comparire troppo presto e le questioni aperte."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "ponte-dell-accademia",
+      "piazza-san-marco",
+      "basilica-di-san-marco",
+      "palazzo-ducale"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city-blocks.md",
+    "title": {
+      "en": "Block groups for 1500 and c. 1729",
+      "it": "Gruppi di isolati per il 1500 e il 1729 circa"
+    },
+    "summary": {
+      "en": "Explains the two exports that give the city bake its ordinary roofscape for 1500 and c. 1729. The 1808 cadastral fabric of the six sestieri is carried back through dated events and divided into block groups and roof units, and four registered frontage traces stand in for Giudecca. Every outline is graded C. The note gives the method, local registration checks for each area and open items such as the Arsenale basins and the Fondamente Nove lots.",
+      "it": "Spiega le due esportazioni che forniscono alla generazione della città i tetti ordinari del 1500 e del 1729 circa. Il tessuto catastale del 1808 dei sei sestieri viene riportato indietro attraverso gli eventi datati e diviso in gruppi di isolati e unità di copertura, mentre per la Giudecca valgono quattro tracciati di fronti georeferenziati. Ogni sagoma ha grado C. La nota descrive il metodo, le verifiche di georeferenziazione locali per ciascuna area e le questioni aperte, come i bacini dell'Arsenale e i lotti delle Fondamente Nove."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city-events.md",
+    "title": {
+      "en": "Dated events for the citywide rebuild",
+      "it": "Eventi datati per la ricostruzione dell'intera città"
+    },
+    "summary": {
+      "en": "Explains events.json, the register of 164 dated changes to land, water, block extents and building presence. The citywide pipelines use it to carry the 1808 cadastre forward to 1913 and back to 1500, and to take 1997 back from the CTRN survey. The note describes the sources, the 1808 test for canal fills, the date fields and grades, and groups of events such as demolished churches, rebuilt churches and towers, theatres and the lost buildings of the Piazza. It ends with archive work that only a person can do.",
+      "it": "Illustra events.json, il registro di 164 cambiamenti datati di terra, acqua, estensione degli isolati e presenza degli edifici. Le procedure per l'intera città lo usano per portare il catasto del 1808 in avanti fino al 1913 e indietro fino al 1500, e per ricavare il 1997 dal rilievo CTRN. La nota descrive le fonti, la verifica degli interramenti dei rii sul 1808, i campi di data e i gradi, e gruppi di eventi come le chiese demolite, le chiese e i campanili ricostruiti, i teatri e gli edifici scomparsi della Piazza. Si chiude con il lavoro d'archivio che solo una persona può svolgere."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "piazza-san-marco"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city-medieval-blocks.md",
+    "title": {
+      "en": "Block groups for c. 1200 and c. 1346",
+      "it": "Gruppi di isolati per il 1200 circa e il 1346 circa"
+    },
+    "summary": {
+      "en": "Explains the exports that give the early renderer an ordinary city for c. 1200 and c. 1346 in the six sestieri, built back from the 1500 block groups with the medieval research layer. Every house is graded C. The note covers the method, the parish churches, campanili and palaces placed among the houses, the canal network drawn for each edition, rendering and performance, and open items.",
+      "it": "Spiega le esportazioni che forniscono alla resa delle date più antiche una città ordinaria per il 1200 circa e il 1346 circa nei sei sestieri, ricostruita a ritroso dai gruppi di isolati del 1500 con lo strato di ricerca medievale. Ogni casa ha grado C. La nota tratta il metodo, le chiese parrocchiali, i campanili e i palazzi collocati tra le case, la rete dei rii disegnata per ciascuna edizione, la resa grafica e le prestazioni, e le questioni aperte."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city-medieval.md",
+    "title": {
+      "en": "c. 1200 and c. 1346 · Edges of built ground",
+      "it": "1200 circa e 1346 circa · Margini del costruito"
+    },
+    "summary": {
+      "en": "Explains medieval-edges.json, the research layer for the c. 1200 and c. 1346 block groups. For each of the seven production areas and both dates it gives the edge of built ground, parish cores, a material mix, dated fires and other events, later land that must be water or marsh, and measured palaces. No survey of either date exists, so the edges are built from dated records located by parish, mainly from Dorigo's and Crouzet-Pavan's chapters; the note also records the contested readings.",
+      "it": "Illustra medieval-edges.json, lo strato di ricerca per i gruppi di isolati del 1200 circa e del 1346 circa. Per ciascuna delle sette aree di produzione e per entrambe le date indica il margine del costruito, i nuclei parrocchiali, la composizione dei materiali, gli incendi e gli altri eventi datati, le terre successive che devono restare acqua o barena, e i palazzi misurati. Non esiste un rilievo di nessuna delle due date: i margini sono ricavati da documenti datati e localizzati per parrocchia, soprattutto dai capitoli di Dorigo e di Crouzet-Pavan. La nota registra anche le letture controverse."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city-modern.md",
+    "title": {
+      "en": "Building heights for Today and 17 September 1997",
+      "it": "Altezze degli edifici per Oggi e per il 17 settembre 1997"
+    },
+    "summary": {
+      "en": "Explains the pipeline that gives the modern OpenStreetMap building outlines their heights for Today and 1997. In order it uses CTRN eaves where a survey record attaches, OpenStreetMap heights and storey counts, and the eaves of comparable surveyed houses, each with its grade. For 1997 it records the dated inventory of later buildings, the Giudecca mask and a spot check of 56 building envelopes against the August 1996 and July 1998 orthophotos.",
+      "it": "Spiega la procedura che assegna le altezze alle sagome moderne degli edifici OpenStreetMap per Oggi e per il 1997. In ordine usa le gronde CTRN dove un record del rilievo si aggancia, le altezze e il numero di piani di OpenStreetMap, e le gronde di case simili rilevate, ciascuna con il suo grado. Per il 1997 registra l'inventario datato degli edifici successivi, la maschera della Giudecca e una verifica a campione di 56 volumi sulle ortofoto dell'agosto 1996 e del luglio 1998."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/period-city.md",
+    "title": {
+      "en": "Building parcels for 1846–1913",
+      "it": "Particelle edilizie per il 1846–1913"
+    },
+    "summary": {
+      "en": "Explains the parcel baseline that gives the 1846, c. 1863, c. 1886 and 1913 editions their ordinary buildings: EPFL's 1808 cadastre with proposed footprints, eaves and façade types, and how persistence, heights and grades are set. Most of the note records, bake by bake, how the city bake combines these parcels, the block groups and the modern heights across all eight city editions. This includes the Giudecca period mask, the lost buildings of Piazza San Marco, the Doge's Palace, the bell towers and the known conflicts.",
+      "it": "Illustra la base particellare che fornisce gli edifici ordinari alle edizioni del 1846, del 1863 circa, del 1886 circa e del 1913: il catasto EPFL del 1808 con impronte, gronde e tipi di facciata proposti, e come si stabiliscono persistenza, altezze e gradi. La parte più ampia registra, generazione dopo generazione, come la città combina queste particelle, i gruppi di isolati e le altezze moderne nelle otto edizioni cittadine. Ne fanno parte la maschera d'epoca della Giudecca, gli edifici scomparsi di Piazza San Marco, il Palazzo Ducale, i campanili e i conflitti noti."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [
+      "piazza-san-marco",
+      "palazzo-ducale",
+      "arsenale",
+      "ponte-di-rialto",
+      "san-giorgio-maggiore"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/rialto-accademia-parcel-check.md",
+    "title": {
+      "en": "Rialto and Accademia parcel reconciliation pilot",
+      "it": "Saggio di riconciliazione particellare a Rialto e all'Accademia"
+    },
+    "summary": {
+      "en": "Nine checks compare EPFL's 1808 parcel polygons with the Austrian sheets San Marco II, San Polo III and Dorsoduro VI at the two Rialto approaches and the Dorsoduro approach to the Accademia. Two parcels match (1808 parcel 1830 with Austrian 711, and 14634 with 1942) and supply building-level candidates for the 1846 tracing layer. A local fit east of Rialto gives a held-out P90 of 3.94 m against the 1808 vectors. The note publishes measured comparisons and archive links, with no Austrian raster or redrawn footprint.",
+      "it": "Nove verifiche confrontano i poligoni particellari EPFL del 1808 con i fogli austriaci San Marco II, San Polo III e Dorsoduro VI ai due accessi di Rialto e all'accesso all'Accademia dal lato di Dorsoduro. Due particelle corrispondono (la 1830 del 1808 con la 711 austriaca, la 14634 con la 1942) e forniscono candidati a livello di edificio per lo strato dei tracciati del 1846. Un adattamento locale a est di Rialto dà un P90 di verifica di 3,94 m rispetto ai vettori del 1808. La nota pubblica confronti misurati e collegamenti d'archivio, senza raster austriaci né impronte ridisegnate."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "san-marco",
+      "san-polo",
+      "dorsoduro"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "ponte-dell-accademia"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/rialto-block-pilot.md",
+    "title": {
+      "en": "Rialto block-group candidates from Ughi",
+      "it": "Gruppi di isolati candidati a Rialto dalla pianta di Ughi"
+    },
+    "summary": {
+      "en": "Five hand-traced outlines follow the blocks that Lodovico Ughi's c. 1729 plan shows on both approaches to the Rialto Bridge, for the period tracing viewer. The perimeters are graded B as a cartographic depiction and the position C, from the plan's sheet-wide registration (P90 68 m); height, roof and appearance stay D. The note gives the tile mosaic and pixel frame used, so the traces can be recreated and checked.",
+      "it": "Cinque sagome tracciate a mano seguono gli isolati che la pianta di Lodovico Ughi del 1729 circa mostra ai due accessi del Ponte di Rialto, per il visore dei tracciati d'epoca. I perimetri hanno grado B come rappresentazione cartografica e la posizione grado C, per la georeferenziazione complessiva della pianta (P90 di 68 m); altezza, tetto e aspetto restano D. La nota indica il mosaico di tasselli e il riferimento in pixel usati, così che i tracciati si possano ricreare e verificare."
+    },
+    "editions": [
+      "c1729"
+    ],
+    "areas": [
+      "san-polo",
+      "san-marco"
+    ],
+    "places": [
+      "ponte-di-rialto"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/veneto-lidar-verification.md",
+    "title": {
+      "en": "Independent LiDAR check for Venice",
+      "it": "Verifica LiDAR indipendente per Venezia"
+    },
+    "summary": {
+      "en": "Tests whether the national PST airborne LiDAR of February 2008 can independently check the CTRN eaves heights. Only one contracted coastal tile could be downloaded. Within the atlas bounds it has 2,581 valid paired cells and no building with enough interior cells for a comparison, so the atlas keeps its CTRN carry-forward grade. The note records the service probes, the sampling method and the commands to repeat the check.",
+      "it": "Verifica se il LiDAR aereo nazionale del PST, del febbraio 2008, possa controllare in modo indipendente le altezze di gronda CTRN. È stato possibile scaricare un solo tassello costiero coperto da contratto. Entro i limiti dell'atlante ha 2.581 celle valide appaiate e nessun edificio con abbastanza celle interne per un confronto, perciò l'atlante mantiene il grado assegnato al riporto delle gronde CTRN. La nota registra le interrogazioni ai servizi, il metodo di campionamento e i comandi per ripetere la verifica."
+    },
+    "editions": [
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/woodcut-1500-alignment.md",
+    "title": {
+      "en": "Geographic checks on the 1500 woodcut",
+      "it": "Verifiche geografiche sulla xilografia del 1500"
+    },
+    "summary": {
+      "en": "Tests how far de' Barbari's 1500 woodcut can be fitted to present-day Venice, using control sites picked on the print and leave-one-out affine fits in three regions. The held-out P90 errors are 164 m in the basin, 1,567 m in the east and 665 m in the west. The atlas therefore uses the woodcut for dated forms and relative position, not for parcel-scale tracing.",
+      "it": "Verifica fino a che punto la xilografia di de' Barbari del 1500 possa essere adattata alla Venezia attuale, usando siti di controllo individuati sulla stampa e adattamenti affini che escludono a turno un punto, in tre regioni. Gli errori P90 di verifica sono di 164 m nel bacino, 1.567 m a est e 665 m a ovest. L'atlante usa quindi la xilografia per le forme datate e le posizioni relative, non per tracciare le particelle."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "arsenale",
+      "piazza-san-marco",
+      "campanile-di-san-marco",
+      "basilica-di-san-marco",
+      "palazzo-ducale",
+      "san-giorgio-maggiore",
+      "basilica-dei-frari",
+      "santi-giovanni-e-paolo",
+      "san-pietro-di-castello"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/city/woodcut-1500.md",
+    "title": {
+      "en": "1500 · View of Venice",
+      "it": "1500 · Veduta di Venezia"
+    },
+    "summary": {
+      "en": "Records the Cleveland Museum of Art impression of Jacopo de' Barbari's 1500 woodcut that the atlas shows in its print viewer: the CC0 master, its checksum and how the web tiles are built. It gives the pixel positions and readings of the seven original pins, and of two details read for detailed sites: the Santissima Trinità precinct on the future Salute site, and San Stae.",
+      "it": "Documenta l'esemplare della xilografia di Jacopo de' Barbari del 1500 conservato al Cleveland Museum of Art, che l'atlante mostra nel visore delle stampe: il file master in CC0, la sua impronta di controllo e la costruzione dei tasselli per il web. Riporta le posizioni in pixel e le letture dei sette segnaposto originali e di due dettagli letti per i siti dettagliati: il recinto della Santissima Trinità sul futuro sito della Salute e San Stae."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "arsenale",
+      "piazza-san-marco",
+      "campanile-di-san-marco",
+      "basilica-di-san-marco",
+      "palazzo-ducale",
+      "san-giorgio-maggiore",
+      "santa-maria-della-salute",
+      "san-stae"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

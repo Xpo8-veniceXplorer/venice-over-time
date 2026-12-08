@@ -1,0 +1,1009 @@
+[
+  {
+    "path": "research/data/accademia-platform-connections.json",
+    "title": {
+      "en": "Accademia boarding platform footways",
+      "it": "Passerelle degli approdi dell’Accademia"
+    },
+    "summary": {
+      "en": "Four OpenStreetMap ways, with their ids, versions and centreline coordinates, for the wooden footways that link the Dorsoduro quay at the Accademia to both boarding platforms. The city bake buffers them into a schematic deck 1.8 m wide for Today; the width is estimated and the elevation is not measured.",
+      "it": "Quattro tracciati di OpenStreetMap, con identificativo, versione e coordinate dell’asse, per le passerelle in legno che collegano la riva di Dorsoduro all’Accademia con i due approdi. L’elaborazione della città li allarga in un piano schematico largo 1,8 m per l’edizione di Oggi; la larghezza è stimata e la quota non è rilevata."
+    },
+    "editions": [
+      "today"
+    ],
+    "areas": [
+      "dorsoduro"
+    ],
+    "places": [
+      "ponte-dell-accademia"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/castello-today-ctrn.json",
+    "title": {
+      "en": "Castello Today CTRN replacements",
+      "it": "Sostituzioni CTRN per Castello oggi"
+    },
+    "summary": {
+      "en": "Three buildings at and near the Giardini whose earlier outlines the atlas replaces with ARPAV’s CTRN Edifici records. Each change keeps the CTRN footprint and eaves as returned by the regional service, with checksums of the request and response, a check against a March 2025 satellite image and a bilingual note on what remains unresolved.",
+      "it": "Tre edifici ai Giardini e nei dintorni, le cui sagome precedenti l’atlante sostituisce con i record CTRN Edifici di ARPAV. Ogni modifica conserva la sagoma e la gronda CTRN restituite dal servizio regionale, con le impronte della richiesta e della risposta, un riscontro su un’immagine satellitare del marzo 2025 e una nota bilingue su ciò che resta da verificare."
+    },
+    "editions": [
+      "today"
+    ],
+    "areas": [
+      "castello"
+    ],
+    "places": [
+      "giardini-della-biennale"
+    ],
+    "licence": "CC-BY-3.0"
+  },
+  {
+    "path": "research/data/city-reviews.json",
+    "title": {
+      "en": "Area–edition review register",
+      "it": "Registro delle revisioni per area ed edizione"
+    },
+    "summary": {
+      "en": "The register of reviews for all 86 area–editions, keyed like `giudecca/1846`. Each entry records the status, reviewer, date and a bilingual note for each review stage held: independent for every area–edition, and research, artist, editor and archaeology where they apply. An area–edition counts as accepted once its independent stage reads passed.",
+      "it": "Il registro delle revisioni delle 86 combinazioni di area ed edizione, con chiavi come `giudecca/1846`. Per ogni fase di revisione svolta la scheda riporta esito, revisore, data e una nota bilingue: la revisione indipendente per ogni area ed edizione e, dove previste, quelle di ricerca, grafica, redazione e archeologia. Un’area in un’edizione è accettata quando la fase indipendente risulta superata."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/ctrn-venice.json.gz",
+    "title": {
+      "en": "CTRN Edifici extract for Venice",
+      "it": "Estratto CTRN Edifici per Venezia"
+    },
+    "summary": {
+      "en": "A GeoJSON extract of ARPAV’s regional technical map buildings layer (CTRN Edifici) over the historic city: 30,832 building records, each with its footprint, base, eaves and height values and survey date. The atlas uses it as the measured source of modern eaves heights, which the bake also carries back to earlier editions where persistence is shown.",
+      "it": "Un estratto GeoJSON dello strato degli edifici della carta tecnica regionale di ARPAV (CTRN Edifici) sul centro storico: 30.832 record di edifici, ciascuno con sagoma, quota di base, gronda, altezza e data del rilievo. L’atlante lo usa come fonte misurata delle altezze di gronda attuali, che l’elaborazione riporta anche alle edizioni precedenti dove la continuità è documentata."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-3.0"
+  },
+  {
+    "path": "research/data/domestic-facade-retirements.json",
+    "title": {
+      "en": "Withdrawn domestic façade edges",
+      "it": "Fronti di facciate domestiche ritirati"
+    },
+    "summary": {
+      "en": "141 rows, each withdrawing one listed domestic façade edge in the editions named, because in the shipped city tiles another wall covers it, it is too narrow, or it does not face open ground. A script writes the file from the tiles; the edge records themselves stay in the period-edge register with their sources.",
+      "it": "141 righe, ciascuna delle quali ritira un fronte di facciata domestica schedato nelle edizioni indicate, perché nelle tessere della città un altro muro lo copre, è troppo stretto o non affaccia su uno spazio aperto. Il file è scritto da uno script a partire dalle tessere; i fronti restano nel registro dei margini d’epoca con le loro fonti."
+    },
+    "editions": [
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/domestic-facade-sources.json",
+    "title": {
+      "en": "Sources for domestic façades",
+      "it": "Fonti delle facciate domestiche"
+    },
+    "summary": {
+      "en": "18 bilingual source records cited by the domestic façade evidence: the 1808 land register, an Austrian cadastre sheet, the 1740 Catastici study, studies of Venetian housing, the dated city plans, aerial photographs from 1996 to 2025, OpenStreetMap use tags and records of 20th-century housing at Sant’Elena, Santa Marta and Sacca Fisola. Each states what the source supports and what it leaves open.",
+      "it": "18 schede bilingui di fonti citate dalle prove sulle facciate domestiche: il catasto del 1808, un foglio del catasto austriaco, lo studio sui Catastici del 1740, studi sull’edilizia abitativa veneziana, le piante datate della città, foto aeree dal 1996 al 2025, le classificazioni d’uso di OpenStreetMap e fonti sull’edilizia del Novecento a Sant’Elena, Santa Marta e Sacca Fisola. Ogni scheda indica che cosa la fonte sostiene e che cosa lascia aperto."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/domestic-facades.json",
+    "title": {
+      "en": "Domestic façade cohorts",
+      "it": "Gruppi di facciate domestiche"
+    },
+    "summary": {
+      "en": "255 walls of the city model that take a domestic façade, each keyed by wall id with its area, the editions it applies to, its 1808 parcel, the OpenStreetMap way and version it was matched to, and where relevant a dated housing programme. The reader uses it to decide which ordinary walls carry house façades and which source explains them.",
+      "it": "255 muri del modello della città che ricevono una facciata domestica, ciascuno indicato dal suo identificativo con area, edizioni di validità, mappale del 1808, tracciato e versione di OpenStreetMap a cui è collegato e, se pertinente, un programma edilizio datato. Il visualizzatore lo usa per stabilire quali muri ordinari portano una facciata di casa e quale fonte la giustifica."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/domestic-period-edges.json",
+    "title": {
+      "en": "Domestic façade parcel edges by period",
+      "it": "Margini particellari delle facciate domestiche per periodo"
+    },
+    "summary": {
+      "en": "For 224 walls, the 1808 parcel edges on which a period domestic façade is drawn, each given as an edition mask, the parcel number and two endpoints in the global zoom-16 tile grid. These edges place façades on the parcel fronts of the 1808 register rather than on the modern outline.",
+      "it": "Per 224 muri, i margini dei mappali del 1808 su cui si disegna una facciata domestica d’epoca, ciascuno espresso con la maschera delle edizioni, il numero di mappale e due estremi nella griglia globale delle tessere a livello 16. Questi margini collocano le facciate sui fronti particellari del catasto del 1808 anziché sulla sagoma moderna."
+    },
+    "editions": [
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-castello-c1346.json",
+    "title": {
+      "en": "Castello c. 1346 site record",
+      "it": "Scheda dei siti di Castello nel 1346 circa"
+    },
+    "summary": {
+      "en": "Corrections for Castello in c. 1346: revised notes, and in four cases revised geometry, for 13 records of the medieval site packet, among them the Arsenale basins, walls and sheds, the Olivolo precinct and channel, Santi Giovanni e Paolo and the early Riva degli Schiavoni. It adds one schematic marker for the Sant’Elena religious site.",
+      "it": "Correzioni per Castello nel 1346 circa: note riviste, e in quattro casi geometrie rivedute, per 13 schede del pacchetto dei siti medievali, tra cui darsene, mura e tettoie dell’Arsenale, il recinto e il canale di Olivolo, Santi Giovanni e Paolo e la prima Riva degli Schiavoni. Aggiunge un indicatore schematico per il sito religioso di Sant’Elena."
+    },
+    "editions": [
+      "c1346"
+    ],
+    "areas": [
+      "castello"
+    ],
+    "places": [
+      "arsenale",
+      "santi-giovanni-e-paolo",
+      "early-olivolo"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-domestic-facades.json",
+    "title": {
+      "en": "Early domestic façade groups, 1500 and c. 1729",
+      "it": "Gruppi di facciate domestiche antiche, 1500 e 1729 circa"
+    },
+    "summary": {
+      "en": "12 groups of illustrative house fronts, one per area in 1500 and c. 1729, each with the depiction that supports it (de’ Barbari, Ughi, Mansueti, Bellini, Canaletto and others), the stock it covers and what stays unresolved. Five plaster and brick colour swatches with their study complete the record.",
+      "it": "12 gruppi di fronti di case a scopo illustrativo, uno per area nel 1500 e nel 1729 circa, ciascuno con la raffigurazione che lo sostiene (de’ Barbari, Ughi, Mansueti, Bellini, Canaletto e altri), l’edificato che copre e ciò che resta da verificare. Completano la scheda cinque campioni di colore di intonaco e mattone con il relativo studio."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-ducal.json",
+    "title": {
+      "en": "Ducal centre site record, c. 840 to c. 1346",
+      "it": "Scheda del centro ducale, dall’840 circa al 1346 circa"
+    },
+    "summary": {
+      "en": "18 dated features for the ducal centre at San Marco: the castrum and its towers and hall, four alternative published readings of the first church, the basilica and its later works, the bell tower, and Ziani’s Piazzetta, basin front and towers. Each feature has a footprint, height, per-attribute grades, a bilingual note and links to 15 cited sources.",
+      "it": "18 elementi datati per il centro ducale di San Marco: il castrum con torri e sala, quattro letture alternative pubblicate della prima chiesa, la basilica e i lavori successivi, il campanile, la Piazzetta di Ziani con il fronte sul bacino e le torri. Ogni elemento ha sagoma, altezza, gradi per attributo, una nota bilingue e i rimandi a 15 fonti citate."
+    },
+    "editions": [
+      "c840",
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "san-marco"
+    ],
+    "places": [
+      "palazzo-ducale",
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "piazza-san-marco"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-medieval.json",
+    "title": {
+      "en": "Medieval site record, c. 1200 and c. 1346",
+      "it": "Scheda dei siti medievali, 1200 circa e 1346 circa"
+    },
+    "summary": {
+      "en": "85 schematic features for c. 1200 and c. 1346: land, water and marsh patches, settled blocks and dated buildings across the city, Murano, the Lido and the Brenta mouths, including the Rialto banks and crossings, the Arsenale, the Frari and the Giudecca. Each has grades, a bilingual note and source links drawn from 50 cited sources; OpenStreetMap serves only as a positional reference.",
+      "it": "85 elementi schematici per il 1200 circa e il 1346 circa: superfici di terra, acqua e barena, isolati abitati ed edifici datati in città, a Murano, al Lido e alle foci del Brenta, tra cui le rive e gli attraversamenti di Rialto, l’Arsenale, i Frari e la Giudecca. Ognuno ha gradi, una nota bilingue e rimandi a 50 fonti citate; OpenStreetMap serve solo come riferimento di posizione."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "arsenale",
+      "basilica-dei-frari",
+      "santi-giovanni-e-paolo",
+      "fondaco-dei-turchi",
+      "early-murano",
+      "early-fusina"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-north.json",
+    "title": {
+      "en": "Northern lagoon site record, 421 to c. 1346",
+      "it": "Scheda dei siti della laguna nord, dal 421 al 1346 circa"
+    },
+    "summary": {
+      "en": "32 dated features at Altinum, Torcello, San Lorenzo di Ammiana, Lio Piccolo and San Francesco del Deserto, from Altinum’s walls, forum and theatres to Torcello’s port, cathedral phases and bell tower. Each carries grades, a bilingual note and links to 64 cited sources. Some Torcello outlines are adapted from OpenStreetMap and distributed here under the ODbL.",
+      "it": "32 elementi datati ad Altino, Torcello, San Lorenzo di Ammiana, Lio Piccolo e San Francesco del Deserto, dalle mura, dal foro e dai teatri di Altino al porto, alle fasi della cattedrale e al campanile di Torcello. Ognuno ha gradi, una nota bilingue e rimandi a 64 fonti citate. Alcune sagome di Torcello sono adattate da OpenStreetMap e sono distribuite qui con licenza ODbL."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-altinum",
+      "early-torcello",
+      "early-ammiana",
+      "early-lio-piccolo",
+      "early-san-francesco-del-deserto"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/early-pact.json",
+    "title": {
+      "en": "Places of the Pactum Lotharii, 840",
+      "it": "Località del Pactum Lotharii, 840"
+    },
+    "summary": {
+      "en": "The 18 lagoon and coastal communities named in the Pactum Lotharii of 840, each with its Latin form, whether the atlas places it, a rounded label position and a bilingual note. Four, among them Metamauco and Albiola, stay unlocated. The reader uses the record for the place labels of the c. 840 edition.",
+      "it": "Le 18 comunità lagunari e costiere nominate nel Pactum Lotharii dell’840, ciascuna con la forma latina, l’indicazione se l’atlante la colloca, una posizione arrotondata dell’etichetta e una nota bilingue. Quattro, tra cui Metamauco e Albiola, restano senza collocazione. Il visualizzatore usa la scheda per le etichette dei luoghi dell’edizione dell’840 circa."
+    },
+    "editions": [
+      "c840"
+    ],
+    "areas": [
+      "northern-lagoon",
+      "rivoalto",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "early-olivolo",
+      "early-murano",
+      "early-torcello",
+      "early-ammiana",
+      "early-cittanova",
+      "early-equilo"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-rivoalto.json",
+    "title": {
+      "en": "Rivoalto and Olivolo site record, c. 700 and c. 840",
+      "it": "Scheda dei siti di Rivoalto e Olivolo, 700 circa e 840 circa"
+    },
+    "summary": {
+      "en": "15 schematic features for c. 700 and c. 840: the canal filled beneath the later San Marco, excavated reclamations at Ca’ Foscari, the Malibran, the former San Moisè cinema and San Lorenzo, the Vendramin Calergi house site, and the early churches and castle at Olivolo and San Zaccaria. Each has grades, a bilingual note and links to 21 cited sources.",
+      "it": "15 elementi schematici per il 700 circa e l’840 circa: il canale interrato sotto la futura San Marco, le bonifiche scavate a Ca’ Foscari, al Malibran, all’ex cinema di San Moisè e a San Lorenzo, il sito della casa di Vendramin Calergi, le prime chiese e il castello di Olivolo e San Zaccaria. Ognuno ha gradi, una nota bilingue e rimandi a 21 fonti citate."
+    },
+    "editions": [
+      "c700",
+      "c840"
+    ],
+    "areas": [
+      "rivoalto"
+    ],
+    "places": [
+      "early-olivolo",
+      "basilica-di-san-marco",
+      "teatro-malibran"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-santa-croce.json",
+    "title": {
+      "en": "Santa Croce medieval locators",
+      "it": "Indicatori medievali di Santa Croce"
+    },
+    "summary": {
+      "en": "Three point locators for San Giacomo dall’Orio, San Stae and San Zan Degolà in c. 1200 and c. 1346, with grades and notes, and the place record that leads the Fondaco dei Turchi pin to Ca’ Palmieri-Pesaro as Dorigo reconstructs it. The churches’ plans, heights and fabric at these dates remain unresolved.",
+      "it": "Tre indicatori puntuali per San Giacomo dall’Orio, San Stae e San Zan Degolà nel 1200 circa e nel 1346 circa, con gradi e note, e la scheda che porta il segnaposto del Fondaco dei Turchi a Ca’ Palmieri-Pesaro come la ricostruisce Dorigo. Piante, altezze e strutture delle chiese a queste date restano da verificare."
+    },
+    "editions": [
+      "c1200",
+      "c1346"
+    ],
+    "areas": [
+      "santa-croce"
+    ],
+    "places": [
+      "san-stae",
+      "san-giovanni-decollato",
+      "fondaco-dei-turchi"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-torcello-readings.json",
+    "title": {
+      "en": "Readings of the Torcello dedication stone",
+      "it": "Letture della lapide di dedicazione di Torcello"
+    },
+    "summary": {
+      "en": "Three published readings of the Torcello inscription, by Lazzarini and Pertusi, by Cessi and by Gelichi, each with the date it implies, a date grade and a note. The reader lets visitors switch between them for the first cathedral in c. 700 and c. 840; Gelichi’s reading is the default.",
+      "it": "Tre letture pubblicate dell’iscrizione di Torcello, di Lazzarini e Pertusi, di Cessi e di Gelichi, ciascuna con la data che ne deriva, un grado di datazione e una nota. Il visualizzatore permette di passare dall’una all’altra per la prima cattedrale nel 700 circa e nell’840 circa; la lettura predefinita è quella di Gelichi."
+    },
+    "editions": [
+      "c700",
+      "c840"
+    ],
+    "areas": [
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/facade-types.json",
+    "title": {
+      "en": "Façade types for ordinary walls",
+      "it": "Tipi di facciata per i muri ordinari"
+    },
+    "summary": {
+      "en": "Six grade-C façade types, from the plain house to the industrial building, with rules for each city edition from 1500 to Today: storey heights, window and door sizes and arches, rhythm, string courses and Istrian stone trim. Dimensions are illustrative metres drawn from Trincanato, Gianighian and Pavanini, Schulz, Maretto, Concina and other cited studies.",
+      "it": "Sei tipi di facciata di grado C, dalla casa semplice all’edificio industriale, con regole per ogni edizione della città dal 1500 a oggi: altezze dei piani, misure e archi di finestre e porte, ritmo, cornici marcapiano e finiture in pietra d’Istria. Le misure sono metri indicativi tratti da Trincanato, Gianighian e Pavanini, Schulz, Maretto, Concina e altri studi citati."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/ferry-pier-evidence.json",
+    "title": {
+      "en": "Ferry pier evidence, 1997 and Today",
+      "it": "Riscontri sui pontili, 1997 e oggi"
+    },
+    "summary": {
+      "en": "Five waterbus piers and landings at San Zaccaria and by the Ponte degli Scalzi, each with its area, the editions it appears in, the OpenStreetMap way version it follows and a bilingual note comparing that outline with the 1994–98 and later orthophotos. Heights and roof profiles are unmeasured.",
+      "it": "Cinque pontili e approdi dei vaporetti a San Zaccaria e presso il Ponte degli Scalzi, ciascuno con area, edizioni in cui compare, versione del tracciato di OpenStreetMap seguito e una nota bilingue che confronta quella sagoma con le ortofoto del 1994–98 e successive. Altezze e profili delle coperture non sono misurati."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "castello",
+      "cannaregio"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/giudecca-1997-notes-it.json",
+    "title": {
+      "en": "Italian notes for the Giudecca 1997 record",
+      "it": "Note in italiano della scheda della Giudecca nel 1997"
+    },
+    "summary": {
+      "en": "52 Italian renderings of the English observation notes in the Giudecca 1997 surface record, keyed by the English text. The reader shows them on the Italian side of the Giudecca evidence cards.",
+      "it": "52 versioni italiane delle note di osservazione inglesi della scheda delle superfici della Giudecca nel 1997, indicizzate dal testo inglese. Il visualizzatore le mostra nella versione italiana delle schede di riscontro della Giudecca."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/giudecca-1997-sources.json",
+    "title": {
+      "en": "Source ids for Giudecca 1997",
+      "it": "Identificativi delle fonti per la Giudecca nel 1997"
+    },
+    "summary": {
+      "en": "The pinned inputs of the Giudecca 1997 surfaces: 107 OpenStreetMap ways, each with the version and history link used, and 135 CTRN Edifici record ids. It lists identifiers only, so the build can show and check exactly which source records it read.",
+      "it": "Gli input fissati delle superfici della Giudecca nel 1997: 107 tracciati di OpenStreetMap, ciascuno con la versione e il collegamento alla cronologia usati, e 135 identificativi di record CTRN Edifici. Contiene solo identificativi, così che l’elaborazione possa mostrare e verificare quali record ha letto."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/giudecca-1997-stock-cutouts.json",
+    "title": {
+      "en": "Giudecca 1997 stock cutouts",
+      "it": "Ritagli dell’edificato della Giudecca nel 1997"
+    },
+    "summary": {
+      "en": "Eight OpenStreetMap building polygons, each with its way id, version and role, that the 1997 bake cuts out of the modern stock on the Giudecca because their 1997 state is unresolved, such as the converted ranges of the former Junghans site.",
+      "it": "Otto poligoni di edifici di OpenStreetMap, ciascuno con identificativo, versione e ruolo, che l’elaborazione del 1997 toglie dall’edificato moderno della Giudecca perché il loro stato nel 1997 resta da verificare, come i corpi riconvertiti dell’ex area Junghans."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/giudecca-1997.json",
+    "title": {
+      "en": "Giudecca 17 September 1997 surfaces",
+      "it": "Superfici della Giudecca al 17 settembre 1997"
+    },
+    "summary": {
+      "en": "119 audited land, water and building features for the Giudecca on 17 September 1997, including Sacca Fisola, the main island, its canals and rii, and the industrial sites. Each records its review status, use, observation, per-attribute grades and sources such as the AIMA orthophotos and Landsat, with geometry from OpenStreetMap and CTRN. The bake builds the 1997 water and land mask from its 21 water and land features.",
+      "it": "119 elementi verificati di terra, acqua ed edifici per la Giudecca al 17 settembre 1997, tra cui Sacca Fisola, l’isola principale con i suoi canali e rii, e le aree industriali. Ognuno riporta esito della revisione, uso, osservazione, gradi per attributo e fonti come le ortofoto AIMA e Landsat, con geometrie tratte da OpenStreetMap e dalla CTRN. Dai suoi 21 elementi di acqua e terra l’elaborazione ricava la maschera delle acque e delle terre del 1997."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [
+      "sacca-fisola"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/giudecca-early-frontages.json",
+    "title": {
+      "en": "Giudecca dated frontages",
+      "it": "Fronti datati della Giudecca"
+    },
+    "summary": {
+      "en": "Two frontages modelled from dated depictions: one face of Sant’Eufemia’s bell tower in 1500, after de’ Barbari’s woodcut, and Il Redentore in c. 1729, after Carlevarijs, Canaletto, Berardi and Palladio’s design. Each states its scope and what remains plain closure, with eight bilingual source records.",
+      "it": "Due fronti modellati su raffigurazioni datate: un lato del campanile di Sant’Eufemia nel 1500, dalla xilografia di de’ Barbari, e il Redentore nel 1729 circa, da Carlevarijs, Canaletto, Berardi e dal progetto di Palladio. Ognuno indica il proprio ambito e ciò che resta una chiusura semplice, con otto schede bilingui delle fonti."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [
+      "il-redentore"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/giudecca-roof-colour.json",
+    "title": {
+      "en": "Giudecca 1997 roof colour",
+      "it": "Colore delle coperture della Giudecca nel 1997"
+    },
+    "summary": {
+      "en": "The roof colour family for the Giudecca in 1997, sampled from the ministry’s comparison orthophoto mosaic, with per-building study records for 147 buildings and the two walls it paints directly. No reuse terms are recorded for the source mosaic.",
+      "it": "La famiglia di colori delle coperture della Giudecca nel 1997, campionata dal mosaico ortofotografico di confronto del ministero, con le schede di studio di 147 edifici e i due muri che dipinge direttamente. Per il mosaico di origine non sono registrate condizioni di riuso."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "giudecca"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-appearance.json",
+    "title": {
+      "en": "Period appearance and materials register",
+      "it": "Registro dell’aspetto e dei materiali d’epoca"
+    },
+    "summary": {
+      "en": "The atlas’s register of 35 materials with their colours and first years, six period profiles from lagoon to modern that set walls, trim, roofs and façades for each edition, 78 cited sources with their rights, and 53 per-feature overrides such as the Doge’s Palace wings and the Arsenale walls. It also records the rights of the paintings and photographs sampled for wall and trim tones.",
+      "it": "Il registro dell’atlante con 35 materiali, i loro colori e gli anni di prima attestazione, sei profili d’epoca, dalla laguna all’età moderna, che stabiliscono muri, finiture, coperture e facciate per ogni edizione, 78 fonti citate con i rispettivi diritti e 53 eccezioni per singoli elementi, come le ali di Palazzo Ducale e le mura dell’Arsenale. Registra anche i diritti dei dipinti e delle fotografie campionati per i toni di muri e finiture."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-palette-samples.json",
+    "title": {
+      "en": "Palette sampling record",
+      "it": "Scheda dei campionamenti delle tavolozze"
+    },
+    "summary": {
+      "en": "The working record behind the edition palettes: 14 painted and photographic images with their pages and renditions, 80 sample boxes with the median colour and luminance read in each, and the orthophoto flights sampled for 1997 and Today roof tones.",
+      "it": "La scheda di lavoro alla base delle tavolozze delle edizioni: 14 immagini dipinte e fotografiche con le relative pagine e riproduzioni, 80 riquadri di campionamento con il colore mediano e la luminanza letti in ciascuno, e i voli ortofotografici campionati per i toni delle coperture del 1997 e di oggi."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-palettes.json",
+    "title": {
+      "en": "Edition colour palettes",
+      "it": "Tavolozze cromatiche delle edizioni"
+    },
+    "summary": {
+      "en": "Wall, trim and roof tones for the eight city editions from 1500 to Today, each tone with its material and share and each set marked as sampled, carried from neighbouring editions or read from orthophotos, with its sources. The bake and the reader take their ordinary building colours from it.",
+      "it": "Toni di muri, finiture e coperture per le otto edizioni della città dal 1500 a oggi; ogni tono ha materiale e quota, e ogni gruppo è indicato come campionato, ripreso da edizioni vicine o letto dalle ortofoto, con le sue fonti. L’elaborazione e il visualizzatore ne traggono i colori degli edifici ordinari."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/places.json",
+    "title": {
+      "en": "Place catalogue",
+      "it": "Catalogo dei luoghi"
+    },
+    "summary": {
+      "en": "The atlas’s catalogue of 51 named places in the city, from the Ponte di Rialto to Sacca Fisola. Each has its name, aliases, district, a label coordinate with its source and dated observations in English and Italian that the reader shows across the editions.",
+      "it": "Il catalogo dell’atlante con 51 luoghi della città, dal Ponte di Rialto a Sacca Fisola. Ognuno ha nome, varianti, sestiere, una coordinata per l’etichetta con la sua fonte e osservazioni datate in inglese e in italiano che il visualizzatore mostra nelle varie edizioni."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "arsenale",
+      "piazza-san-marco",
+      "palazzo-ducale",
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "san-giorgio-maggiore",
+      "il-redentore",
+      "le-zitelle",
+      "santa-maria-della-salute",
+      "ponte-dell-accademia",
+      "ca-rezzonico",
+      "san-sebastiano",
+      "santa-maria-dei-carmini",
+      "campo-san-polo",
+      "basilica-dei-frari",
+      "scuola-grande-di-san-rocco",
+      "san-rocco",
+      "ca-pesaro",
+      "fondaco-dei-turchi",
+      "san-stae",
+      "palazzo-mocenigo",
+      "ponte-della-costituzione",
+      "ponte-degli-scalzi",
+      "santa-lucia",
+      "ghetto-novo",
+      "ponte-delle-guglie",
+      "ca-d-oro",
+      "madonna-dell-orto",
+      "gli-scalzi",
+      "san-giobbe",
+      "sant-alvise",
+      "teatro-malibran",
+      "santi-apostoli",
+      "san-pietro-di-castello",
+      "santi-giovanni-e-paolo",
+      "san-francesco-della-vigna",
+      "scuola-grande-di-san-marco",
+      "giardini-della-biennale",
+      "teatro-la-fenice",
+      "teatro-goldoni",
+      "biblioteca-marciana",
+      "palazzo-fortuny",
+      "giardini-reali",
+      "via-garibaldi",
+      "rio-tera-san-leonardo",
+      "palazzo-venier-dei-leoni",
+      "palazzo-grassi",
+      "punta-della-dogana",
+      "san-giovanni-decollato",
+      "sacca-fisola"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/production-areas.geojson",
+    "title": {
+      "en": "Production area boundaries",
+      "it": "Confini delle aree di lavoro"
+    },
+    "summary": {
+      "en": "11 polygons, one for each area the atlas is built and reviewed in, taken from OpenStreetMap boundaries with the source way named on each. Scripts use them to assign features to areas, measure traced extents and start the medieval built-ground envelopes.",
+      "it": "11 poligoni, uno per ciascuna area in cui l’atlante è costruito e revisionato, tratti dai confini di OpenStreetMap con il tracciato di origine indicato su ognuno. Gli script li usano per assegnare gli elementi alle aree, misurare le estensioni tracciate e impostare i perimetri dell’edificato medievale."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/railway-1846-approach.json",
+    "title": {
+      "en": "1846 railway approach dimensions",
+      "it": "Misure dell’accesso ferroviario del 1846"
+    },
+    "summary": {
+      "en": "Six values that set the 1846 railway bridge in the model: a reference position, the bearing, where the masonry starts, its width, where the ramp ends and the spacing of the two tracks. The dimensions come from Novi (1846) and Combatti’s 1846 plan; the line is laid on the modern causeway.",
+      "it": "Sei valori che collocano il ponte ferroviario del 1846 nel modello: una posizione di riferimento, l’orientamento, il punto d’inizio della muratura, la sua larghezza, la fine della rampa e la distanza fra i due binari. Le misure vengono da Novi (1846) e dalla pianta di Combatti del 1846; il tracciato segue il ponte translagunare attuale."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/roof-fitting-rules.json",
+    "title": {
+      "en": "Chimney and altana rules",
+      "it": "Regole per comignoli e altane"
+    },
+    "summary": {
+      "en": "The rules that place chimneys and roof terraces (altane) on ordinary roofs: four forms with dimensions and first years, which forms each edition allows, densities by façade type, and placement limits. Five chimneys read from Carpaccio’s 1496 Rialto painting are placed individually; all other placements are a stable illustrative draw.",
+      "it": "Le regole che collocano comignoli e altane sulle coperture ordinarie: quattro forme con misure e anni di prima attestazione, le forme ammesse in ogni edizione, le densità per tipo di facciata e i limiti di posizionamento. Cinque comignoli letti nel dipinto di Carpaccio del 1496 a Rialto sono collocati singolarmente; tutti gli altri derivano da un’estrazione illustrativa stabile."
+    },
+    "editions": [
+      "421",
+      "c540",
+      "c700",
+      "c840",
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/san-polo-market-c1729.json",
+    "title": {
+      "en": "Rialto market frontage, c. 1729",
+      "it": "Fronte del mercato di Rialto, 1729 circa"
+    },
+    "summary": {
+      "en": "One block feature for an 84 m sample of the Fabbriche Nuove frontage on the Grand Canal in c. 1729, placed from Ughi’s plan with EPFL control positions and scaled to the surviving range’s surveyed eaves. It lists six sources with their roles and rights, the stock outlines it replaces and the colours used. The arcade, upper storeys and roof are schematic.",
+      "it": "Un elemento d’isolato per un tratto di 84 m del fronte delle Fabbriche Nuove sul Canal Grande nel 1729 circa, collocato dalla pianta di Ughi con punti di controllo EPFL e proporzionato alla gronda rilevata del corpo superstite. Elenca sei fonti con ruoli e diritti, le sagome dell’edificato che sostituisce e i colori usati. Portico, piani superiori e copertura sono schematici."
+    },
+    "editions": [
+      "c1729"
+    ],
+    "areas": [
+      "san-polo"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/survey-residuals.json",
+    "title": {
+      "en": "Held-out residuals of the cadastral sources",
+      "it": "Scarti di controllo delle fonti catastali"
+    },
+    "summary": {
+      "en": "Sheet-by-sheet accuracy of the 1808 register and the Austrian cadastre against features unchanged since their survey, in metres, with a 3 m P90 target. It covers the seven 1808 areas and 81 Austrian sheets, nine of them registered with control-point pixel and ground coordinates read on the sheets. Withheld from publication until the Archivio di Stato di Venezia clears that use.",
+      "it": "Accuratezza, foglio per foglio, del catasto del 1808 e del catasto austriaco rispetto a elementi rimasti invariati dal rilievo, in metri, con un obiettivo di 3 m al 90° percentile. Comprende le sette aree del 1808 e 81 fogli austriaci, nove dei quali registrati con coordinate in pixel e a terra di punti di controllo letti sui fogli. Non pubblicato finché l’Archivio di Stato di Venezia non autorizza questo uso."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "restricted",
+    "public": false
+  },
+  {
+    "path": "research/data/surveys.json",
+    "title": {
+      "en": "Base map survey register",
+      "it": "Registro delle carte di base"
+    },
+    "summary": {
+      "en": "The six dated base maps behind the city editions: Ughi c. 1729, the 1846 plan, Ettling c. 1863, Wagner & Debes c. 1886, Baedeker 1913 and the Landsat 5 scene of 17 September 1997. Each has its credit, holder link, rights statement and survey and publication dates in English and Italian, which the reader shows in its credits.",
+      "it": "Le sei carte datate alla base delle edizioni della città: Ughi 1729 circa, la pianta del 1846, Ettling 1863 circa, Wagner & Debes 1886 circa, Baedeker 1913 e la scena Landsat 5 del 17 settembre 1997. Ognuna ha attribuzione, collegamento all’ente che la conserva, dichiarazione dei diritti e date di rilievo e pubblicazione in inglese e in italiano, che il visualizzatore riporta nei crediti."
+    },
+    "editions": [
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/tracing-publication.json",
+    "title": {
+      "en": "Tracing publication register",
+      "it": "Registro di pubblicazione dei tracciati"
+    },
+    "summary": {
+      "en": "The register of the 48 district tracing packets the build publishes: each packet’s SHA-256 and the licence or terms of every geometry source it uses. The build and its tests refuse any packet that is missing here or whose sources have no registered terms.",
+      "it": "Il registro dei 48 pacchetti di tracciati dei sestieri pubblicati dall’elaborazione: per ciascuno l’impronta SHA-256 e la licenza o le condizioni di ogni fonte geometrica usata. L’elaborazione e i suoi test rifiutano ogni pacchetto assente da qui o con fonti prive di condizioni registrate."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/tracing-rights-it.json",
+    "title": {
+      "en": "Italian rights statements for tracings",
+      "it": "Dichiarazioni sui diritti dei tracciati in italiano"
+    },
+    "summary": {
+      "en": "152 Italian renderings of the English rights statements used in the tracing packets, keyed by the English text, from licence credits to notes on archive clearance still pending. The reader shows them on the Italian side of the review cards.",
+      "it": "152 versioni italiane delle dichiarazioni inglesi sui diritti usate nei pacchetti di tracciati, indicizzate dal testo inglese, dai crediti di licenza alle note sulle autorizzazioni d’archivio ancora in sospeso. Il visualizzatore le mostra nella versione italiana delle schede di revisione."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/veneto-lidar-east.json",
+    "title": {
+      "en": "Eastern city LiDAR eaves test",
+      "it": "Prova delle gronde con il LiDAR della città orientale"
+    },
+    "summary": {
+      "en": "A test of the 2008 MASE coastal LiDAR tile over eastern Venice as a check on eaves heights, taking the difference between surface and terrain models in an interior eaves band. Of the eligible walls only 234 fall inside the tile and none could be sampled, so the record supplies no heights.",
+      "it": "Una prova del riquadro LiDAR costiero MASE del 2008 sulla Venezia orientale come verifica delle altezze di gronda, dalla differenza fra modello della superficie e modello del terreno in una fascia interna di gronda. Dei muri idonei solo 234 cadono nel riquadro e nessuno ha potuto essere campionato, quindi la scheda non fornisce altezze."
+    },
+    "editions": [
+      "today"
+    ],
+    "areas": [
+      "castello"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/veneto-lidar-probe.json",
+    "title": {
+      "en": "Veneto LiDAR service probe",
+      "it": "Verifica dei servizi LiDAR del Veneto"
+    },
+    "summary": {
+      "en": "The requests made to the ministry’s Veneto LiDAR services and their responses, and the tile index of 2 m and 1 m coverage over the city, recording which tiles exist and which can be retrieved. It documents why LiDAR is not yet a height source for the atlas.",
+      "it": "Le richieste inviate ai servizi LiDAR del Veneto del ministero con le relative risposte, e l’indice dei riquadri con copertura a 2 m e a 1 m sulla città, che registra quali riquadri esistono e quali si possono scaricare. Documenta perché il LiDAR non è ancora una fonte di altezze per l’atlante."
+    },
+    "editions": [],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/venice-aerial-dates.json",
+    "title": {
+      "en": "Flight dates of the 1990s orthophotos",
+      "it": "Date di volo delle ortofoto degli anni Novanta"
+    },
+    "summary": {
+      "en": "The flight dates and producers of the national black-and-white orthophoto frames over nine sample points, one or more per area, read from the ministry’s flight index, with a comparison against the 2012 colour frames at pilot sites. It shows that the imagery used for the 1997 edition was flown by AIMA in August 1996.",
+      "it": "Le date di volo e i produttori dei fotogrammi dell’ortofoto nazionale in bianco e nero su nove punti campione, uno o più per area, letti dall’indice dei voli del ministero, con un confronto con i fotogrammi a colori del 2012 in alcuni siti pilota. Mostra che le immagini usate per l’edizione del 1997 furono riprese da AIMA nell’agosto 1996."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/waterfront-landings.json",
+    "title": {
+      "en": "San Stae and Salute waterbus landings",
+      "it": "Approdi dei vaporetti di San Stae e della Salute"
+    },
+    "summary": {
+      "en": "The landing decks at San Stae and the Salute, each with the building it attaches to, its shelter and the OpenStreetMap way versions and coordinates of today’s decks, with a schematic 1997 line. The bake draws the 1997 and Today landing decks from them.",
+      "it": "I pontili di San Stae e della Salute, ciascuno con l’edificio a cui si appoggia, la pensilina e le versioni e coordinate dei tracciati di OpenStreetMap dei pontili attuali, con una linea schematica per il 1997. L’elaborazione ne ricava i pontili del 1997 e di oggi."
+    },
+    "editions": [
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "santa-croce",
+      "dorsoduro"
+    ],
+    "places": [
+      "san-stae",
+      "santa-maria-della-salute"
+    ],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/woodcut-controls.json",
+    "title": {
+      "en": "1500 woodcut control points",
+      "it": "Punti di controllo della xilografia del 1500"
+    },
+    "summary": {
+      "en": "14 landmarks identified on Jacopo de’ Barbari’s 1500 woodcut, each with its pixel position on the proof, a modern coordinate with its location source and a note, grouped into three regions. They align the woodcut with the map in the reader and are checked by the woodcut alignment test.",
+      "it": "14 punti di riferimento riconosciuti sulla xilografia di Jacopo de’ Barbari del 1500, ciascuno con la posizione in pixel sulla stampa, una coordinata moderna con la fonte della localizzazione e una nota, raggruppati in tre settori. Allineano la xilografia alla mappa nel visualizzatore e sono verificati dal test di allineamento della xilografia."
+    },
+    "editions": [
+      "1500"
+    ],
+    "areas": [],
+    "places": [
+      "ponte-di-rialto",
+      "arsenale",
+      "piazza-san-marco",
+      "campanile-di-san-marco",
+      "basilica-di-san-marco",
+      "palazzo-ducale",
+      "san-giorgio-maggiore",
+      "basilica-dei-frari",
+      "santi-giovanni-e-paolo",
+      "san-pietro-di-castello"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

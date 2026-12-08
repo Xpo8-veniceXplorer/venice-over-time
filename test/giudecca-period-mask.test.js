@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import mask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
-import east from '../data/period-city/giudecca-ughi-east-registration.json' with { type: 'json' }
-import finalReviews from '../data/period-city/giudecca-plan-retirements.json' with { type: 'json' }
+import mask from '../research/data/period-city/giudecca-period-mask.json' with { type: 'json' }
+import east from '../research/data/period-city/giudecca-ughi-east-registration.json' with { type: 'json' }
+import finalReviews from '../research/data/period-city/giudecca-plan-retirements.json' with { type: 'json' }
 import recheck1500 from '../public/reviews/district-audits/giudecca-1500-independent-final-recheck-i5.json' with { type: 'json' }
 import recheckC1729 from '../public/reviews/district-audits/giudecca-c1729-independent-final-recheck-i5.json' with { type: 'json' }
 import { sheetResiduals } from '../scripts/evidence-audit.mjs'

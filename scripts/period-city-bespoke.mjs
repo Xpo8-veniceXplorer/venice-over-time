@@ -37,7 +37,7 @@ for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
       const era = eras[edition]
       const wall = { ...properties, ...variant }
       const evidence = featureEvidence(era, id)
-      // A wall kept only for listed edges that are all retired in this edition (data/domestic-facade-retirements.json)
+      // A wall kept only for listed edges that are all retired in this edition (research/data/domestic-facade-retirements.json)
       // gives way to the 1808 parcel or block roof unit that covers them.
       const domestic = domesticFacadeFor(era, wall)
       const reasons = [

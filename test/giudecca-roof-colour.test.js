@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Color as StyleColor, createPropertyExpression, latest, validateStyleMin } from '@maplibre/maplibre-gl-style-spec'
 import { Color } from 'three'
-import data from '../data/giudecca-roof-colour.json' with { type: 'json' }
+import data from '../research/data/giudecca-roof-colour.json' with { type: 'json' }
 import { cityStyle } from '../src/city-style.js'
 import { dogesPalacePaint } from '../src/doges-palace.js'
 import { featureCard } from '../src/review-reader.js'

@@ -1,7 +1,7 @@
 // Check every listed domestic façade edge against the shipped city tiles, edition by edition.
 // An edge is exposed when the renderer's own edge test draws it from some tile copy.
 // Report: node scripts/listed-facade-exposure.mjs [--rev <git revision>]
-// Record:  node scripts/listed-facade-exposure.mjs --write  (data/domestic-facade-retirements.json)
+// Record:  node scripts/listed-facade-exposure.mjs --write  (research/data/domestic-facade-retirements.json)
 import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { log } from 'node:console'
@@ -10,7 +10,7 @@ import { URL } from 'node:url'
 import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
-import periodEdges from '../data/domestic-period-edges.json' with { type: 'json' }
+import periodEdges from '../research/data/domestic-period-edges.json' with { type: 'json' }
 import { cannaregioHouse } from '../src/cannaregio-c1863-facade.js'
 import { domesticFacadeEditions, parcel2091WallId } from '../src/domestic-facades.js'
 import { earlyDomesticGroups } from '../src/early-domestic-facades.js'
@@ -27,7 +27,7 @@ const metresPerUnit = 1 / (maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.
 const near = 0.55
 const lane = 1.35
 const tilesDir = new URL('../public/city/tiles/16/', import.meta.url)
-export const retirementsPath = new URL('../data/domestic-facade-retirements.json', import.meta.url)
+export const retirementsPath = new URL('../research/data/domestic-facade-retirements.json', import.meta.url)
 
 /** @typedef {[number, number]} Point */
 /** @typedef {import('../src/ordinary-facades.js').Footprint} Footprint */
@@ -219,7 +219,7 @@ export function retirementRecord(results) {
   }
 }
 
-const areas = JSON.parse(readFileSync(new URL('../data/production-areas.geojson', import.meta.url), 'utf8'))
+const areas = JSON.parse(readFileSync(new URL('../research/data/production-areas.geojson', import.meta.url), 'utf8'))
 
 /** @param {number[]} edge */
 function areaOf([ax, ay, bx, by]) {

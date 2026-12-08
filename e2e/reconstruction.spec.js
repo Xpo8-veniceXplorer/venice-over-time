@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import surveys from '../data/surveys.json' with { type: 'json' }
+import surveys from '../research/data/surveys.json' with { type: 'json' }
 
 test('a missing city tile reports the failure and allows recovery', async ({ page }) => {
   const tiles = '**/city/tiles/**/*.pbf'
@@ -368,7 +368,7 @@ test('foreground 1997 San Giorgio crown owns clicks through the vector and mesh 
 })
 
 test('the 1846–1913 San Giorgio crown owns clicks through the vector and mesh handoff', async ({ page }) => {
-  // The 1970 model stands from 1846, the first edition after the tower was completed in 1791 (docs/period-city.md).
+  // The 1970 model stands from 1846, the first edition after the tower was completed in 1791 (research/notes/city/period-city.md).
   const spire = 'osm-3978244592-6130e9187370a4aa'
   const belfry = 'osm-7772233822-b93d68e722cba9d2'
   const info = page.locator('#info')

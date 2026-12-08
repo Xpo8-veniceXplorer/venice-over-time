@@ -1,8 +1,8 @@
 import { eufemiaBellTowerId, giudeccaEarlyFrontage, giudeccaEarlyFrontageSources } from './giudecca-early-frontage-evidence.js'
 import { sanLorenzo1500, sanLorenzoDeck } from './san-lorenzo-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
-import sanPoloRoof from '../data/district-work/san-polo-today-roof.json' with { type: 'json' }
-import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
+import sanPoloRoof from '../research/data/district-work/san-polo-today-roof.json' with { type: 'json' }
+import ponteScuole from '../research/data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
 import { cannaregioTodayEvidence, cannaregioTodayFeatureIds } from './cannaregio-today-evidence.js'
 import { castelloTodayEvidence, castelloTodayWallIds } from './castello-today-evidence.js'
 import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today-evidence.js'
@@ -12,7 +12,7 @@ import { cityGardenEvidence } from './city-gardens.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
-import sanPoloMarket from '../data/san-polo-market-c1729.json' with { type: 'json' }
+import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
 import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
 import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'

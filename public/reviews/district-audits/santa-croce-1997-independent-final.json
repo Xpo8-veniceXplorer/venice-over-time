@@ -60,7 +60,7 @@
       ],
       "attribute": "all six (presence)",
       "result": "supported",
-      "record": "Decoded z16 tiles: each wall now has first = last = 7 (Today only), from the omit entries terminal-103 and piazzale-roma-government-building in data/period-city/post-1997.json."
+      "record": "Decoded z16 tiles: each wall now has first = last = 7 (Today only), from the omit entries terminal-103 and piazzale-roma-government-building in research/data/period-city/post-1997.json."
     },
     {
       "ids": [
@@ -120,7 +120,7 @@
         "period-city-rio-de-sant-andrea-piazzale-roma-fill"
       ],
       "attribute": "date",
-      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre.",
+      "fix": "No re-bake: find a primary record (a council resolution, works contract or dated photograph) or a second source independent of Zucchetta for the Isola San Giacomo fill (1968) and the Piazzale Roma fills of the Rio de Sant’Andrea (1933 or 1949), add it to research/data/period-city/events.json, and cite the year’s sources on the late reader cards beside the 1808 cadastre.",
       "note": {
         "en": "Outside this re-check: the Isola San Giacomo and Sant’Andrea fill events are also mandatory in 1997. The 1996 and 1998 frames place both fills before this edition, but their years still need the corroboration recorded in the 1500–1913 audits.",
         "it": "Fuori da questo ricontrollo: gli interramenti dell’Isola di San Giacomo e di Sant’Andrea sono voci obbligatorie anche nel 1997. Le riprese del 1996 e del 1998 collocano entrambi prima di questa edizione, ma i loro anni richiedono ancora la conferma annotata nelle verifiche dal 1500 al 1913."

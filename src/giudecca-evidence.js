@@ -1,5 +1,5 @@
-import approved from '../data/giudecca-1997.json' with { type: 'json' }
-import notesIt from '../data/giudecca-1997-notes-it.json' with { type: 'json' }
+import approved from '../research/data/giudecca-1997.json' with { type: 'json' }
+import notesIt from '../research/data/giudecca-1997-notes-it.json' with { type: 'json' }
 import { ctrnId, osmId } from './giudecca-1997-sources.js'
 
 const bi = (en, it) => ({ en, it })

@@ -11,13 +11,13 @@ import { earlyBlockRoofGroup, roofPitch, roofTriangles } from '../src/early-bloc
 import { earlyBlockCard, earlyReview } from '../src/early-reader.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { periodMaterials } from '../src/period-materials.js'
-import edges from '../data/period-city/medieval-edges.json' with { type: 'json' }
-import events from '../data/period-city/events.json' with { type: 'json' }
-import summary from '../data/period-city/medieval-blocks-summary.json' with { type: 'json' }
+import edges from '../research/data/period-city/medieval-edges.json' with { type: 'json' }
+import events from '../research/data/period-city/events.json' with { type: 'json' }
+import summary from '../research/data/period-city/medieval-blocks-summary.json' with { type: 'json' }
 
 const years = { c1200: 1200, c1346: 1346 }
 const eras = Object.keys(years)
-const read = era => JSON.parse(gunzipSync(readFileSync(new URL(`../data/period-city/blocks-${era}.geojson.gz`, import.meta.url))))
+const read = era => JSON.parse(gunzipSync(readFileSync(new URL(`../research/data/period-city/blocks-${era}.geojson.gz`, import.meta.url))))
 const collections = Object.fromEntries(eras.map(era => [era, read(era)]))
 const parts = era => collections[era].features.filter(({ properties }) => properties.kind !== 'block-group')
 const units = era => collections[era].features.filter(({ properties }) => properties.kind === 'roof-unit')
@@ -82,7 +82,7 @@ function centroid(ring) {
 
 test('the generated block groups are deterministic gzip files with sorted feature IDs', () => {
   for (const era of eras) {
-    const bytes = readFileSync(new URL(`../data/period-city/blocks-${era}.geojson.gz`, import.meta.url))
+    const bytes = readFileSync(new URL(`../research/data/period-city/blocks-${era}.geojson.gz`, import.meta.url))
     assert.deepEqual([...bytes.subarray(4, 8)], [0, 0, 0, 0], `${era}: zero gzip modification time`)
     assert.equal(summary[era].gzipBytes, bytes.length, era)
     const ids = collections[era].features.map(({ properties }) => properties.id)
@@ -142,7 +142,7 @@ test('no house or open plot stands outside the dated edge or on later land', () 
 })
 
 test('listed parish churches and institutional parcels never become houses or open plots', () => {
-  const source = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/blocks-1500.geojson.gz', import.meta.url))))
+  const source = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/blocks-1500.geojson.gz', import.meta.url))))
   const institutional = new Set(source.features.filter(({ properties }) => properties.type === 'institutional')
     .map(({ properties }) => properties.id.replace(/^roof-/, '')))
   assert.equal(institutional.size, 13)

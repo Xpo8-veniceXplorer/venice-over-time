@@ -37,7 +37,7 @@ test('the two 1913 stock parts leave source anchors but no overlapping extrusion
     assert.deepEqual(visible('1913', zoom, stock, { grade: 'height' }), [])
     // From 1500 the church parcel carries the components back with their Today heights: the tagged
     // 61 m crown and the outer shaft at its 55 m extract height, no longer capped at 38 m.
-    // From 1500 to c. 1886 the bell tower follows the citywide tower rule (data/period-city/bell-towers.json): the tagged
+    // From 1500 to c. 1886 the bell tower follows the citywide tower rule (research/data/period-city/bell-towers.json): the tagged
     // part stands at its eaves, 60 m, under its 1 m pyramidal cap with overview spire tiers, and the outer part ends flat
     // at 55 m. 1997 and Today keep the generated roof.
     for (const era of ['1500', 'c1886']) {

@@ -23,7 +23,7 @@ from ..ctrn_survey import SOURCE_ID as CTRN
 from ..ctrn_survey import survey_records
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data'
+DATA = ROOT / 'research' / 'data'
 OUTPUT = DATA / 'period-city'
 FILENAME = 'parcels-1846.geojson.gz'
 CACHE = ROOT / '.cache/epfl-1808.geojson'

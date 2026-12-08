@@ -124,7 +124,7 @@
     "Every ID listed in the row’s bakeCorrections checked in the tiles of its edition; the I2 changes compared with bake-i2-corrections.json.",
     "Seeded draws of 12 same-cause walls ordered by SHA-256 of [\"san-marco\", edition, run, id], as in auditPlan of scripts/evidence-audit.mjs, with run `san-marco-<edition>-recheck-cd803964`.",
     "`scripts/review-cameras.mjs` generateReviewGallery with the plan filtered to the row, on a local release build of cd803964 in Chrome at 1280×800, plus closer views listed under visual.",
-    "The c. 1729 San Geminiano, wing and granary cards rendered and compared with data/period-city/san-marco-lost-buildings.json."
+    "The c. 1729 San Geminiano, wing and granary cards rendered and compared with research/data/period-city/san-marco-lost-buildings.json."
   ],
   "sourcesOpened": [
     "https://infoscience.epfl.ch/server/api/core/bitstreams/df7202bc-5f38-4201-9ed3-42894a83cf37/content",
@@ -146,7 +146,7 @@
         "appearance",
         "date"
       ],
-      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-19269990-0a66cfcfbd881ba0 carries the San Luca frontage (src/san-luca-frontage.js), at 11 m, atlas-modern-massing, no evidence key.",
+      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of research/notes/districts/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-19269990-0a66cfcfbd881ba0 carries the San Luca frontage (src/san-luca-frontage.js), at 11 m, atlas-modern-massing, no evidence key.",
       "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
       "blocking": true
     }

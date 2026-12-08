@@ -77,11 +77,11 @@ function layerFeatures(eraId) {
 }
 
 // The 1913 Castello inspector records. The reader opens the record of a water feature it names (featureCard).
-const castello1913Inspector = readJson('data/district-work/castello-1913-inspector.json')
+const castello1913Inspector = readJson('research/data/district-work/castello-1913-inspector.json')
 
 // The published district tracings by area, as the reader loads them (src/district-tracings.js).
-const tracings = new Map([...traceAssets(readPublishedTracings(readJson('data/tracing-publication.json'),
-  file => read('data/district-work/' + file).toString()))]
+const tracings = new Map([...traceAssets(readPublishedTracings(readJson('research/data/tracing-publication.json'),
+  file => read('research/data/district-work/' + file).toString()))]
   .filter(([name]) => /^[a-z-]+\.json$/.test(name) && !['index.json', 'coverage.json'].includes(name))
   .map(([name, text]) => [name.replace('.json', ''), JSON.parse(text)]))
 
@@ -151,7 +151,7 @@ test('every city landmark, detailed site, map-layer feature, tracing, roof fitti
     }
   }
   // Chimneys and altane: each form in each edition, the chimneys Carpaccio depicts and the Dieci Savi chimney.
-  const rules = readJson('data/roof-fitting-rules.json')
+  const rules = readJson('research/data/roof-fitting-rules.json')
   const fittings = [
     ...Object.keys(rules.editions).flatMap(eraId => Object.keys(rules.forms).map(form =>
       [eraId, { featureId: 'roof-fitting', form, kind: form === 'timber-deck' ? 'altana' : 'chimney' }])),
@@ -196,8 +196,8 @@ test('every early site, terrain cell and block record resolves six grades and re
     }
   }
   for (const eraId of earlyBlockEditions) {
-    const blocks = prepareEarlyBlocks(gunzipJson(`data/period-city/blocks-${eraId}.geojson.gz`),
-      gunzipJson(`data/period-city/canals-${eraId}.geojson.gz`))
+    const blocks = prepareEarlyBlocks(gunzipJson(`research/data/period-city/blocks-${eraId}.geojson.gz`),
+      gunzipJson(`research/data/period-city/canals-${eraId}.geojson.gz`))
     // The grades and sources each block card reads (src/early-reader.js). A block group's card combines those of its houses and plots.
     for (const { properties: f } of blocks.records.values()) {
       if (f.kind === 'block-group') continue
@@ -228,7 +228,7 @@ const cardGaps = Object.freeze(Object.fromEntries([
     'Its roof and ridge open the ordinary record.'],
   ['1846 osm-19269850-2ae5f2658f045afe', 'The 1846 Dorsoduro locator for the Spirito Santo court on Calle del Zuccaro ' +
     '(dorsoduro1846Disposition in src/review-reader.js) shows the audit note and sources but no grade per attribute.'],
-  // The Giudecca period mask retires draws 4, 5, 19 and 30 in 1913 (data/period-city/giudecca-period-mask.json).
+  // The Giudecca period mask retires draws 4, 5, 19 and 30 in 1913 (research/data/period-city/giudecca-period-mask.json).
   ...giudeccaDraw(25, 'osm-1388412270-f17c4cb851aa0d92', ['wall', 'roof', 'ridge']),
   ...giudeccaDraw(29, 'osm-1388412270-223da441a639b4ab', ['wall', 'roof', 'ridge']),
 ]))

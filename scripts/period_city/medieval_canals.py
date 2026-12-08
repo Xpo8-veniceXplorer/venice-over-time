@@ -4,7 +4,7 @@ A reach is a 1808 water polygon, or the course of a canal filled after the editi
 edition's built ground: the dated edge widened by the 3 m that simplified it, as for the block
 groups. Water wider than 20 m is left to the terrain and the dated waterways, as the research edges
 leave it out, and the detailed sites keep their own footprints. A canal filled before the edition,
-such as the Rio Batario, is in neither source, so it is absent. See docs/period-city-medieval-blocks.md.
+such as the Rio Batario, is in neither source, so it is absent. See research/notes/city/period-city-medieval-blocks.md.
 """
 
 import argparse
@@ -45,7 +45,7 @@ EXCLUDED = [dict(
     sources=['associazione-piazza-san-marco', 'di-lenardo-2025'],
 )]
 
-# Where the register's dates disagree, the card says so. From the dateNote and sources of data/period-city/events.json.
+# Where the register's dates disagree, the card says so. From the dateNote and sources of research/data/period-city/events.json.
 EVENT_NOTES = {
     'rio-de-la-maddalena-fill': dict(
         en='Conoscere Venezia gives 1398 and the Wikipedia list gives 1720. The two dates conflict and come from the same '
@@ -60,8 +60,8 @@ SOURCES = {
     'epfl-1808': dict(title='Isabella di Lenardo et al. (EPFL), Venice 1808 land register, vector edition',
                       url='https://doi.org/10.5281/zenodo.16761169'),
     'medieval-edges': dict(title='Atlas research layer: edges of built ground, parish cores and material mix, c. 1200 and c. 1346',
-                           url=f'{SOURCE_PAGE}/data/period-city/medieval-edges.json'),
-    'citywide-dated-events': dict(title='Atlas register of dated changes', url=f'{SOURCE_PAGE}/data/period-city/events.json'),
+                           url=f'{SOURCE_PAGE}/research/data/period-city/medieval-edges.json'),
+    'citywide-dated-events': dict(title='Atlas register of dated changes', url=f'{SOURCE_PAGE}/research/data/period-city/events.json'),
     'osm-maddalena': dict(title='OpenStreetMap contributors, Rio Terà de la Maddalena, way 172200633 v12 (ODbL 1.0)',
                           url='https://www.openstreetmap.org/way/172200633/history/12'),
     'associazione-piazza-san-marco': dict(title='Associazione Piazza San Marco, Piazza San Marco nel XII secolo',
@@ -230,7 +230,7 @@ def build(edges, events, epfl_features, osm, repository, exported):
                               dateGrade=by_id[key]['dateGrade'], sources=cited(by_id[key]),
                               **({'note': EVENT_NOTES[key]} if key in EVENT_NOTES else {})) for key in events_used}
         collections[edition] = dict(
-            type='FeatureCollection', edition=edition, method='docs/period-city-medieval-blocks.md',
+            type='FeatureCollection', edition=edition, method='research/notes/city/period-city-medieval-blocks.md',
             sources=dict(sorted(sources.items())), profiles=PROFILES, events=register,
             excluded=EXCLUDED, unresolvedEvents=sorted(unresolved), features=rows,
             summary=dict(reaches=len(rows), areaM2=round(area),

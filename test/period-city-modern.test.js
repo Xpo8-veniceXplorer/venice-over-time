@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 
-const root = new URL('../data/period-city/', import.meta.url)
+const root = new URL('../research/data/period-city/', import.meta.url)
 const data = name => JSON.parse(readFileSync(new URL(name, root), 'utf8'))
 const artifact = name => {
   const bytes = readFileSync(new URL(name, root))
@@ -126,7 +126,7 @@ test('audited church components and small structures take non-house types and he
     const roofed = row.source === 'arpav-ctrn-edifici' && !['tower', 'church'].includes(row.type) &&
       Number(height) - row.height > 1 && Number(height) - row.height <= 5
     // A part whose way tags its own roof stands at its own CTRN eaves, or at its tag less roof:height
-    // (data/period-city/tagged-roofs.json).
+    // (research/data/period-city/tagged-roofs.json).
     const tagged = row.roof && Number(height) === row.roof.total &&
       (row.source === 'arpav-ctrn-edifici' || Math.abs(row.roof.total - row.roof.rise - row.height) < 1e-6)
     if (row.type === 'tower' || part) assert.ok(!(Number(height) >= 20) || row.source === 'osm-height' || roofed || tagged, id)

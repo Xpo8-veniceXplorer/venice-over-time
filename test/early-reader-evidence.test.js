@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import reviewRecords from '../data/city-reviews.json' with { type: 'json' }
+import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { allPlaces, editions, nearestObservation, placeForEra } from '../src/catalog.js'
 import { copy } from '../src/copy.js'

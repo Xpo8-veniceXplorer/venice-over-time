@@ -123,7 +123,7 @@
         "appearance",
         "date"
       ],
-      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of docs/district-work/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-1388006700-77e889127e35a22c carries the 1913 Ala Napoleonica relief (src/ala-napoleonica-1913.js), at 18 m, atlas-modern-massing, no evidence key, although 1846 and c. 1863 carry the same outline at 19.01 m.",
+      "finding": "osm-18041640-e2969aa41c8d605a is held at Campo San Gallo (heldWalls in src/domestic-facades.js), the 1846 fixed draw of research/notes/districts/ordinary-audit-findings.md, at 19 m, atlas-modern-massing, no evidence key; osm-1388006700-77e889127e35a22c carries the 1913 Ala Napoleonica relief (src/ala-napoleonica-1913.js), at 18 m, atlas-modern-massing, no evidence key, although 1846 and c. 1863 carry the same outline at 19.01 m.",
       "change": "Give the walls that keep their massing for a roof fitting, hold, finish record, frontage or relief an evidence key in the tiles, with six grades that follow the pipeline where their own record does not decide an attribute, as #265 and I2 did for the other kept walls. Where the kept massing contradicts the wall’s own evidence, bring the height in line or grade it D with the reason.",
       "blocking": true
     },
@@ -137,7 +137,7 @@
         "1913"
       ],
       "finding": "Not applied by I2; the tower keeps the card and frontage massing with height D.",
-      "change": "I3: bake Mazzoleni’s 1970 model into slot 5 as docs/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card from PR #286 (F-CS) applies.",
+      "change": "I3: bake Mazzoleni’s 1970 model into slot 5 as research/notes/city/period-city.md (“Arsenale workshops and the San Giorgio campanile after I2”) sets out, so that the card from PR #286 (F-CS) applies.",
       "blocking": false
     }
   ],

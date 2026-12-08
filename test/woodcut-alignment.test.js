@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import controls from '../data/woodcut-controls.json' with { type: 'json' }
-import places from '../data/places.json' with { type: 'json' }
+import controls from '../research/data/woodcut-controls.json' with { type: 'json' }
+import places from '../research/data/places.json' with { type: 'json' }
 import { heldOutErrors, woodcutAlignment } from '../scripts/woodcut-alignment.mjs'
 
 test('woodcut pin controls retain the seven original positions and resolve to atlas places', () => {

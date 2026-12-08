@@ -11,7 +11,7 @@ const assets = new URL('../public/roofscape/', import.meta.url)
 const index = JSON.parse(await readFile(new URL('index.json', assets), 'utf8'))
 // Today carries the pipeline heights, including tagged bell towers. A roof adds at most 4.4 m of rise
 // above the 0.13 m eaves offset, so no roof vertex may rise more than 5 m above the tallest wall.
-const todayHeights = JSON.parse(gunzipSync(await readFile(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+const todayHeights = JSON.parse(gunzipSync(await readFile(new URL('../research/data/period-city/today-heights.json.gz', import.meta.url))))
 const tallestWall = Math.max(38, ...Object.values(todayHeights).map(row => row.height))
 const readChunk = async id => JSON.parse(gunzipSync(await readFile(new URL(id + '.json.gz', assets))))
 

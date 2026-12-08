@@ -39,7 +39,7 @@ PERIOD_SOURCES = {
     WOODCUT: dict(title='Jacopo de’ Barbari, View of Venice (1500)', url='https://www.clevelandart.org/art/1949.565'),
     UGHI: dict(title='Lodovico Ughi, Iconografica Rappresentatione (c. 1729)', url='https://www.loc.gov/item/2006629148/'),
     CATASTICI: dict(title='Study of the 1740 land register linkage', url='https://doi.org/10.1017/chr.2025.10014'),
-    EVENTS: dict(title='Atlas register of dated changes', url=f'{SOURCE_PAGE}/data/period-city/events.json'),
+    EVENTS: dict(title='Atlas register of dated changes', url=f'{SOURCE_PAGE}/research/data/period-city/events.json'),
 }
 WOODCUT_FIT = {
     'cannaregio': ('Western regional held-out P90 665 m. The northern fringe lacks an independent fit.',

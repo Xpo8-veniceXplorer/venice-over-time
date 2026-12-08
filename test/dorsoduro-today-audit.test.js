@@ -1,4 +1,4 @@
-import reviews from '../data/city-reviews.json' with { type: 'json' }
+import reviews from '../research/data/city-reviews.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -11,7 +11,7 @@ import { featureCard, reviewPanel } from '../src/review-reader.js'
 import { escape as html } from '../src/template.js'
 import { gunzipSync } from 'node:zlib'
 
-const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../data/period-city/today-heights.json.gz', import.meta.url))))
+const todayHeights = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/today-heights.json.gz', import.meta.url))))
 
 const packet = draws.packets.find(({ area, eraId }) => area === audit.area && eraId === audit.edition)
 

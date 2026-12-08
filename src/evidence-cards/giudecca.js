@@ -1,6 +1,6 @@
 import { bilingual as bi } from '../evidence-sources.js'
-import groupEvidence from '../../data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
-import stuckyPhase from '../../data/district-work/giudecca-c1886-stucky-phase.json' with { type: 'json' }
+import groupEvidence from '../../research/data/district-work/giudecca-1500-group-evidence.json' with { type: 'json' }
+import stuckyPhase from '../../research/data/district-work/giudecca-c1886-stucky-phase.json' with { type: 'json' }
 
 /** @type {import('./index.js').EvidenceCard[]} */
 export default [

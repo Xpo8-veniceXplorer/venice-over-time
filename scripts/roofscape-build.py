@@ -19,7 +19,7 @@ from numpy import log, radians, tan
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / '.city-buildings.geojson'
 OUT = ROOT / 'public/roofscape'
-SAN_POLO_TODAY_ROOF = ROOT / 'data/district-work/san-polo-today-roof.json'
+SAN_POLO_TODAY_ROOF = ROOT / 'research/data/district-work/san-polo-today-roof.json'
 ORIGIN = (12.335, 45.435)
 METERS_PER_WORLD = 2 * math.pi * 6371008.8 * math.cos(math.radians(ORIGIN[1]))
 CHUNK_SIZE = 540
@@ -204,17 +204,17 @@ def merge_unchanged_blocks(footprints):
 
 
 def main():
-    colour = json.loads((ROOT / 'data/giudecca-roof-colour.json').read_text())
+    colour = json.loads((ROOT / 'research/data/giudecca-roof-colour.json').read_text())
     painted_ids = set(colour['paintedIds'])
     colour_edition = colour['editionIndex']
     # The Doge's Palace wings take lead roofs in every edition (src/doges-palace.js).
-    palace_wings = {identifier for identifier, piece in json.loads((ROOT / 'data/period-city/doges-palace.json').read_text())
+    palace_wings = {identifier for identifier, piece in json.loads((ROOT / 'research/data/period-city/doges-palace.json').read_text())
                     ['pieces'].items() if piece.get('roof') == 'lead'}
     chunks = defaultdict(lambda: defaultdict(list))
     bounds = {}
     footprints = merge_unchanged_blocks(json.loads(SOURCE.read_text())['features'])
     san_polo_roof = json.loads(SAN_POLO_TODAY_ROOF.read_text())['buildingId']
-    landings = json.loads((ROOT / 'data/waterfront-landings.json').read_text())['landings']
+    landings = json.loads((ROOT / 'research/data/waterfront-landings.json').read_text())['landings']
     shelter_ids = {landing['buildingId'] for landing in landings.values()}
     for item in footprints:
         props = item['properties']

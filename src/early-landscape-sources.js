@@ -1,4 +1,4 @@
-import sources from '../data/early-lagoon/sources.json' with { type: 'json' }
+import sources from '../research/data/early-lagoon/sources.json' with { type: 'json' }
 
 const fortiOlivolo = {
   title: 'Forti · Olivolo · pp. 88–89',

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { gunzipSync } from 'node:zlib'
 
-const root = new URL('../data/period-city/', import.meta.url)
+const root = new URL('../research/data/period-city/', import.meta.url)
 const read = name => readFileSync(new URL(name, root))
 const summary = JSON.parse(read('blocks-summary.json').toString())
 const { events } = JSON.parse(read('events.json').toString())

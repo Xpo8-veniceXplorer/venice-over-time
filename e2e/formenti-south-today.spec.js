@@ -27,7 +27,7 @@ for (const locale of ['en', 'it']) {
       if (visible) {
         await photos.locator('summary').click()
         await expect(photos).toContainText(locale === 'it' ? '18 dicembre 2017' : '18 December 2017')
-        await expect(photos.locator('a[href*="DSC_5898"]')).toBeVisible()
+        await expect(photos.locator('a[target="_blank"][href*="DSC_5898"]')).toBeVisible()
       }
     }
   })

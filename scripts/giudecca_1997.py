@@ -8,7 +8,7 @@ from shapely.geometry import mapping, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = 6
-APPROVED = json.loads((ROOT / 'data/giudecca-1997.json').read_text())['features']
+APPROVED = json.loads((ROOT / 'research/data/giudecca-1997.json').read_text())['features']
 # These stock IDs are single envelopes for the two ex-Fregnan lots and
 # the restored mill. The neighboring industrial roof has a different ID.
 HELD_ENVELOPES = {
@@ -19,7 +19,7 @@ HELD_ENVELOPES = {
 
 
 def trim_stock(buildings, project, geographic, features):
-    cutouts = json.loads((ROOT / 'data/giudecca-1997-stock-cutouts.json').read_text())['features']
+    cutouts = json.loads((ROOT / 'research/data/giudecca-1997-stock-cutouts.json').read_text())['features']
     footprints = [item for item in APPROVED if item['properties']['kind'] != 'land']
     # Allow for tile quantization and rounding at the edges of the flat fills.
     mask = union_all([project(shape(item['geometry'])) for item in footprints + cutouts]).buffer(0.35)
@@ -90,10 +90,10 @@ def building_heights():
 
     review = json.loads((ROOT / 'public/reviews/district-audits/giudecca-1997-independent-final.json').read_text())
     tile_walls = next(item['tileWalls'] for item in review['bakeCorrections'] if 'tileWalls' in item)
-    today = json.loads(gzip.decompress((ROOT / 'data/period-city/today-heights.json.gz').read_bytes()))
-    tags = json.loads(gzip.decompress((ROOT / 'data/period-city/osm-tags.json.gz').read_bytes()))
+    today = json.loads(gzip.decompress((ROOT / 'research/data/period-city/today-heights.json.gz').read_bytes()))
+    tags = json.loads(gzip.decompress((ROOT / 'research/data/period-city/osm-tags.json.gz').read_bytes()))
     survey = {item['id']: (shape(item['geometry']), item['properties'])
-              for item in json.loads(gzip.decompress((ROOT / 'data/ctrn-venice.json.gz').read_bytes()))['features']}
+              for item in json.loads(gzip.decompress((ROOT / 'research/data/ctrn-venice.json.gz').read_bytes()))['features']}
     churches = sorted((entry['height'], entry['sourceId']) for key, entry in today.items() if entry['source'] == 'arpav-ctrn-edifici'
                       and (tags.get(key) or {}).get('tags', {}).get('building') == 'church')
 
@@ -145,9 +145,9 @@ def building_heights():
 
 
 if __name__ == '__main__':
-    # Write the heights into data/giudecca-1997.json and the published scene, which the bake also writes
+    # Write the heights into research/data/giudecca-1997.json and the published scene, which the bake also writes
     # (scripts/city-geography.py, persist).
-    path = ROOT / 'data/giudecca-1997.json'
+    path = ROOT / 'research/data/giudecca-1997.json'
     data = json.loads(path.read_text())
     heights = building_heights()
     for item in data['features']:
@@ -162,7 +162,7 @@ if __name__ == '__main__':
     ways = {(way['way'], way['version']): way for item in data['features'] for way in item['properties'].get('osm', [])}
     surveys = {str(identifier) for item in data['features'] for identifier in
                [item['properties'].get('ctrnId')] + [record[0] for record in item['properties'].get('heightRecords', [])] if identifier}
-    (ROOT / 'data/giudecca-1997-sources.json').write_text(json.dumps(
+    (ROOT / 'research/data/giudecca-1997-sources.json').write_text(json.dumps(
         dict(osm=[ways[key] for key in sorted(ways)], ctrn=sorted(surveys)), separators=(',', ':')) + '\n')
     APPROVED[:] = data['features']
     scene = ROOT / 'public/city/giudecca-1997.geojson'

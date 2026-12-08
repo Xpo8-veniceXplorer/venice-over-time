@@ -42,16 +42,16 @@
       "id": "san-polo-c1729-fabbriche-bank-range",
       "attribute": "height",
       "failed": "D on a surviving, depicted range drawn about 5 m low.",
-      "fix": "the final review’s own PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
+      "fix": "the final review’s own PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
       "now": "C at 15.95 m.",
-      "evidence": "The note cites CTRN records 2844724, 2850051, 2850052 and 2850053 inside the surviving range’s outline, all at 15.95 m eaves; data/period-city/today-heights.json.gz gives the range’s present wall the same 15.95 m from those four records. The close canal view shows the range level with its neighbours.",
+      "evidence": "The note cites CTRN records 2844724, 2850051, 2850052 and 2850053 inside the surviving range’s outline, all at 15.95 m eaves; research/data/period-city/today-heights.json.gz gives the range’s present wall the same 15.95 m from those four records. The close canal view shows the range level with its neighbours.",
       "decision": "holds"
     },
     {
       "id": "san-polo-c1729-fabbriche-bank-range",
       "attribute": "roof",
       "failed": "D on a surviving, depicted range drawn about 5 m low.",
-      "fix": "the final review’s own PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
+      "fix": "the final review’s own PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
       "now": "C, a pitched roof with a longitudinal ridge and hipped ends.",
       "evidence": "Canaletto’s view of about 1725 shows a pitched roof along the range; the note says pitch, end forms and covering are inferred.",
       "decision": "holds"
@@ -60,7 +60,7 @@
       "id": "san-polo-c1729-fabbriche-bank-range",
       "attribute": "appearance",
       "failed": "D on a surviving, depicted range drawn about 5 m low.",
-      "fix": "the final review’s own PR (data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
+      "fix": "the final review’s own PR (research/data/san-polo-market-c1729.json, src/san-polo-market-c1729.js)",
       "now": "C, an arcade and two rows of windows in illustrative colours.",
       "evidence": "The note cites Canaletto for the composition and says the colours are not observed, so C matches the evidence.",
       "decision": "holds"
@@ -71,7 +71,7 @@
       "failed": "C, one account (Malgarotto) for the 1590 crossing.",
       "fix": "PR #282 (EV2)",
       "now": "The event is retitled to the closing of the stone arch in 1590, status corroborated (two independent sources), citing Mauro Petrecca’s Dizionario Biografico entry beside Malgarotto’s quotation of a chronicle.",
-      "evidence": "Petrecca (Dizionario Biografico degli Italiani, vol. 32, 1986) reads “Nel corso del 1590 venne completata la volta del ponte, e si iniziarono su suo progetto le botteghe”. Malgarotto (Il Gazzettino, 1925 and 1931) quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. Two independent secondary accounts that agree on the year are grade B under docs/period-city-events.md, and the card says that the month and the first crossing rest on Malgarotto alone.",
+      "evidence": "Petrecca (Dizionario Biografico degli Italiani, vol. 32, 1986) reads “Nel corso del 1590 venne completata la volta del ponte, e si iniziarono su suo progetto le botteghe”. Malgarotto (Il Gazzettino, 1925 and 1931) quotes a chronicle in which people began to walk on the bridge in August 1590, which needs a closed arch. Two independent secondary accounts that agree on the year are grade B under research/notes/city/period-city-events.md, and the card says that the month and the first crossing rest on Malgarotto alone.",
       "decision": "holds"
     },
     {
@@ -80,7 +80,7 @@
       "failed": "C, one account (Malgarotto) for the 1592 shops.",
       "fix": "PR #282 (EV2)",
       "now": "The event keeps its ID, which the review records and building draws list, and is now dated 1591, status contemporary-record, citing Morosini’s Historia Veneta, Stringa’s 1604 description and the 1591 inscription. Malgarotto’s 1592 is kept as the one dissenting account.",
-      "evidence": "Morosini’s history (Degl’istorici delle cose veneziane, vol. VII, Venice 1720, p. 144, margin 1591) records the stone bridge, decided by the Senate in 1587, brought to completion with one arch and rows of shops; the passage was read in the Internet Archive text. Stringa (1604, book VIII, f. 254), who watched the works, gives the first stone as 9 June 1588 and the work finished a little under three years later, counts 24 shops and transcribes the inscription “Anno Christi MDXCI”. data/period-city/events.json grades the stone bridge 1588–1591 A on Morosini. The grade matches the evidence.",
+      "evidence": "Morosini’s history (Degl’istorici delle cose veneziane, vol. VII, Venice 1720, p. 144, margin 1591) records the stone bridge, decided by the Senate in 1587, brought to completion with one arch and rows of shops; the passage was read in the Internet Archive text. Stringa (1604, book VIII, f. 254), who watched the works, gives the first stone as 9 June 1588 and the work finished a little under three years later, counts 24 shops and transcribes the inscription “Anno Christi MDXCI”. research/data/period-city/events.json grades the stone bridge 1588–1591 A on Morosini. The grade matches the evidence.",
       "decision": "holds"
     },
     {
@@ -88,8 +88,8 @@
       "attribute": "date",
       "failed": "C, the fill year rested on Zucchetta’s lists alone.",
       "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
-      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16682, 47% water along OSM way 175078418) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
-      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà de le Carampane (OSM way 175078418) falls on a street drawn without the dotted banks that mark the open canals beside it on the same sheet. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-le-carampane-fill-before stands in 1500 and c. 1729 only, 531 m² (688 m² before the trim of water still open today).",
+      "now": "research/data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16682, 47% water along OSM way 175078418) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà de le Carampane (OSM way 175078418) falls on a street drawn without the dotted banks that mark the open canals beside it on the same sheet. A dated survey on each side brackets the change, which is grade B under research/notes/city/period-city-events.md. The edition shows the reach as water: the surface rio-de-le-carampane-fill-before stands in 1500 and c. 1729 only, 531 m² (688 m² before the trim of water still open today).",
       "decision": "holds"
     },
     {
@@ -97,8 +97,8 @@
       "attribute": "date",
       "failed": "C, the fill year rested on Zucchetta’s lists alone.",
       "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
-      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/15521, 63% water along OSM way 173196989) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
-      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà San Silvestro (OSM way 173196989) falls on the street from Campo San Silvestro to the Grand Canal, drawn without dotted banks. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-san-silvestro-fill-before stands in 1500 and c. 1729 only, 219 m², unchanged by the trim.",
+      "now": "research/data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/15521, 63% water along OSM way 173196989) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà San Silvestro (OSM way 173196989) falls on the street from Campo San Silvestro to the Grand Canal, drawn without dotted banks. A dated survey on each side brackets the change, which is grade B under research/notes/city/period-city-events.md. The edition shows the reach as water: the surface rio-de-san-silvestro-fill-before stands in 1500 and c. 1729 only, 219 m², unchanged by the trim.",
       "decision": "holds"
     },
     {
@@ -106,8 +106,8 @@
       "attribute": "date",
       "failed": "C, the fill year rested on Zucchetta’s lists alone.",
       "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
-      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL ways/15642 and 15582, 96% water along OSM way 174928969) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
-      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà Sant’Aponal (OSM way 174928969) falls on the street from Campo Sant’Aponal to the surviving Rio di Sant’Aponal, which the plan still draws with dotted banks where the street ends. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-de-sant-aponal-fill-before stands in 1500 and c. 1729 only, 418 m², unchanged by the trim.",
+      "now": "research/data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL ways/15642 and 15582, 96% water along OSM way 174928969) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, Rio Terà Sant’Aponal (OSM way 174928969) falls on the street from Campo Sant’Aponal to the surviving Rio di Sant’Aponal, which the plan still draws with dotted banks where the street ends. A dated survey on each side brackets the change, which is grade B under research/notes/city/period-city-events.md. The edition shows the reach as water: the surface rio-de-sant-aponal-fill-before stands in 1500 and c. 1729 only, 418 m², unchanged by the trim.",
       "decision": "holds"
     },
     {
@@ -115,8 +115,8 @@
       "attribute": "date",
       "failed": "C, the fill year rested on Zucchetta’s lists alone.",
       "fix": "PR #282 (EV2) and its handoff, applied in PR #281",
-      "now": "data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16440, 64% water along OSM way 174917765) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
-      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, the Nomboli reach is labelled “Rio terà dei Nomboli” on a street, near the Rio di San Polo, which the plan draws as water between dotted banks. A dated survey on each side brackets the change, which is grade B under docs/period-city-events.md. The edition shows the reach as water: the surface rio-dei-nomboli-fill-before stands in 1500 and c. 1729 only, 469 m² (815 m² before the trim).",
+      "now": "research/data/period-city/events.json dates the fill 1808–1846 at B, between the 1808 survey (EPFL way/16440, 64% water along OSM way 174917765) and Combatti’s plan, surveyed and drawn in 1846; Zucchetta’s years stay as context. The fill card cites both.",
+      "evidence": "The Commons scan of Combatti’s sheet 2 (8025 × 5297 px) was opened and fitted to the atlas by the San Polo and San Silvestro churches (about 3.4 px/m, 1.4° rotation). Projected on it, the Nomboli reach is labelled “Rio terà dei Nomboli” on a street, near the Rio di San Polo, which the plan draws as water between dotted banks. A dated survey on each side brackets the change, which is grade B under research/notes/city/period-city-events.md. The edition shows the reach as water: the surface rio-dei-nomboli-fill-before stands in 1500 and c. 1729 only, 469 m² (815 m² before the trim).",
       "decision": "holds"
     }
   ],

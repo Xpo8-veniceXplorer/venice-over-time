@@ -1,0 +1,203 @@
+[
+  {
+    "id": "city-west-san-polo-rio-terra-san-toma",
+    "areaEditions": ["san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913"],
+    "status": "source",
+    "text": {
+      "en": "Conoscere Venezia dates the filling of the last reach of the Rielo de San Tomà, now Rio Terà San Tomà, to 1801. The exact limits and date of the works should be checked against the primary record, and the cuts at the western end vary with how legible each map is.",
+      "it": "Conoscere Venezia data al 1801 l’interramento dell’ultimo tratto del rielo de San Tomà, oggi rio terà San Tomà. I limiti esatti e la data dei lavori vanno verificati sul documento originale, e i tagli all’estremità occidentale variano con la leggibilità di ciascuna pianta."
+    },
+    "settle": {
+      "en": "The primary record of the fill, giving its limits.",
+      "it": "Il documento originale dell’interramento, con i suoi limiti."
+    },
+    "notes": ["research/notes/districts/san-polo.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-rocco-1500",
+    "areaEditions": ["san-polo/1500"],
+    "places": ["san-rocco"],
+    "status": "source",
+    "text": {
+      "en": "The church of San Rocco was under construction around 1500, and its shape could not be established securely in the woodcut crop.",
+      "it": "Attorno al 1500 la chiesa di San Rocco era in costruzione, e la sua forma non si è potuta stabilire con sicurezza nel ritaglio della xilografia."
+    },
+    "settle": {
+      "en": "A dated depiction or record of the church’s state around 1500.",
+      "it": "Una raffigurazione o un documento datati dello stato della chiesa attorno al 1500."
+    },
+    "notes": ["research/notes/districts/san-polo.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-rocco-c1729",
+    "areaEditions": ["san-polo/c1729"],
+    "places": ["san-rocco"],
+    "status": "contested",
+    "text": {
+      "en": "Ughi’s plan dates to the years when San Rocco was largely rebuilt (1726–33), so the envelope it shows may reflect an earlier observation. The church’s card says the restructuring had begun by c. 1729, but no source says how far it had gone.",
+      "it": "La pianta di Ughi risale agli anni in cui San Rocco fu in gran parte ricostruita (1726–33), per cui la sagoma che mostra potrebbe riflettere un rilievo precedente. La scheda della chiesa dice che nel 1729 circa la ristrutturazione era iniziata, ma nessuna fonte dice a che punto fosse."
+    },
+    "settle": {
+      "en": "A dated record of the progress of the 1726–33 works.",
+      "it": "Un documento datato dell’avanzamento dei lavori del 1726–33."
+    },
+    "notes": ["research/notes/districts/san-polo.md"]
+  },
+  {
+    "id": "city-west-san-polo-1846-rio-front-parcels",
+    "areaEditions": ["san-polo/1846"],
+    "status": "source",
+    "text": {
+      "en": "The exact 1846 waterfront alignment of the rio-front parcels 10409 and 10410 is open: the local registration’s held-out P90 of 8.73 m is about the width of the court in lot 1300, and placing the outlines directly would put about 94 m² inside neighbouring walls and 46 m² in mapped water. The parcel identity of 10466 and the 1846 wall lines of both cases are also open.",
+      "it": "Resta aperto l’allineamento esatto sul rio, nel 1846, dei lotti 10409 e 10410: il P90 di verifica della georeferenziazione locale, 8,73 m, è pari circa alla larghezza della corte del lotto 1300, e collocare le sagome così come sono porterebbe circa 94 m² dentro i muri vicini e 46 m² nell’acqua mappata. Restano aperte anche l’identità del lotto 10466 e le linee dei muri nel 1846 di entrambi i casi."
+    },
+    "settle": {
+      "en": "A registration of the sheet whose held-out error is well below the width of the court.",
+      "it": "Una georeferenziazione del foglio con un errore di verifica ben inferiore alla larghezza della corte."
+    },
+    "notes": ["research/notes/districts/san-polo.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/cadastre.md"]
+  },
+  {
+    "id": "city-west-san-polo-pescheria-c1886",
+    "areaEditions": ["san-polo/c1886"],
+    "status": "source",
+    "text": {
+      "en": "Around the Pescheria in c. 1886, the earlier layout under the later hall is unresolved, and no opening, arcade, trim or chimney in the dated views of 1881 to about 1900 can be assigned to a specific ordinary wall. For parcel 10070 the opening positions, finishes, storeys, eaves and roof are unresolved.",
+      "it": "Attorno alla Pescheria, nel 1886 circa, resta incerta la disposizione precedente sotto il mercato costruito in seguito, e nessuna apertura, arcata, cornice o camino delle vedute datate dal 1881 al 1900 circa si può attribuire a un muro preciso dell’edilizia corrente. Per il lotto 10070 restano incerti posizione delle aperture, finiture, piani, gronda e copertura."
+    },
+    "settle": {
+      "en": "A dated view or plan that ties the walls behind the canopy to their parcels.",
+      "it": "Una veduta o una pianta datata che colleghi ai rispettivi lotti i muri dietro la tettoia."
+    },
+    "notes": ["research/notes/districts/san-polo.md", "research/notes/city/city-geography.md"]
+  },
+  {
+    "id": "city-west-san-polo-frari-campanile-height",
+    "areaEditions": ["san-polo/1997", "san-polo/today"],
+    "places": ["basilica-dei-frari"],
+    "status": "contested",
+    "text": {
+      "en": "The basilica gives the Frari bell tower an overall height of 70 m, but the OpenStreetMap parts reach 61 m, a 55 m shaft and a 61 m crown. The 70 m remains an open measurement and is not drawn.",
+      "it": "La basilica attribuisce al campanile dei Frari un’altezza complessiva di 70 m, ma le parti in OpenStreetMap arrivano a 61 m, con un fusto di 55 m e un coronamento a 61 m. I 70 m restano una misura da verificare e non sono rappresentati."
+    },
+    "settle": {
+      "en": "A measured section or a survey height of the tower.",
+      "it": "Una sezione rilevata o una quota di rilievo del campanile."
+    },
+    "notes": ["research/notes/city/period-city.md", "research/notes/districts/san-polo.md"]
+  },
+  {
+    "id": "city-west-rialto-numeric-survey",
+    "areaEditions": ["san-polo/c1729", "san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913", "san-polo/1997", "san-polo/today"],
+    "places": ["ponte-di-rialto"],
+    "status": "source",
+    "text": {
+      "en": "Guerra and Fanello’s 2011 survey of the Rialto bridge, by pavement photogrammetry and a laser scan of the arch soffit, is known only from its abstract, and the numeric survey is not available. The stone model follows Rondelet’s measured drawing of 1841, while the landmark table still gives approximate dimensions from a tourism page.",
+      "it": "Il rilievo del ponte di Rialto di Guerra e Fanello del 2011, con fotogrammetria della pavimentazione e scansione laser dell’intradosso dell’arco, è noto solo dal riassunto, e i dati numerici non sono disponibili. Il modello in pietra segue il rilievo di Rondelet del 1841, mentre la tabella dei monumenti riporta ancora misure approssimative tratte da una pagina turistica."
+    },
+    "settle": {
+      "en": "Guerra and Fanello’s numeric survey, compared with the model.",
+      "it": "I dati numerici del rilievo di Guerra e Fanello, confrontati con il modello."
+    },
+    "holder": "IUAV",
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-stin",
+    "areaEditions": ["san-polo/1846"],
+    "status": "source",
+    "text": {
+      "en": "San Stin was closed in 1810 and demolished “a few years later”; neither Tassini nor Wikipedia gives a year, so the 1846 state is a default. The Austrian San Polo sheet would settle it.",
+      "it": "San Stin fu chiusa nel 1810 e demolita «pochi anni dopo»; né Tassini né Wikipedia indicano l’anno, per cui lo stato del 1846 è un’ipotesi di partenza. Il foglio austriaco di San Polo lo chiarirebbe."
+    },
+    "settle": {
+      "en": "A reading of the church site on the Austrian San Polo sheet.",
+      "it": "La lettura del sito della chiesa sul foglio austriaco di San Polo."
+    },
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-boldo",
+    "areaEditions": ["san-polo/1846"],
+    "status": "source",
+    "text": {
+      "en": "The demolition of San Boldo takes its year from Wikipedia, which cites Corner and Zorzi; Tassini gives no year, so the date rests on one account.",
+      "it": "La demolizione di San Boldo prende l’anno da Wikipedia, che cita Corner e Zorzi; Tassini non indica l’anno, per cui la data poggia su una sola testimonianza."
+    },
+    "settle": {
+      "en": "The demolition record, or a second independent account that gives the year.",
+      "it": "Il documento della demolizione, oppure una seconda testimonianza indipendente che ne indichi l’anno."
+    },
+    "notes": ["research/notes/city/event-sources-audit.md"]
+  },
+  {
+    "id": "city-west-san-polo-sant-agostin-demolished",
+    "areaEditions": ["san-polo/c1886"],
+    "status": "source",
+    "text": {
+      "en": "Tassini’s dated edition of 1872 fixes the start of Sant’Agostin’s demolition, but its completion in 1873 rests on Wikipedia.",
+      "it": "L’edizione datata di Tassini del 1872 fissa l’avvio della demolizione di Sant’Agostin, ma il completamento nel 1873 poggia su Wikipedia."
+    },
+    "settle": {
+      "en": "The municipal file or another independent record of the completion.",
+      "it": "Il fascicolo municipale o un altro documento indipendente del completamento."
+    },
+    "notes": ["research/notes/city/event-sources-audit.md"]
+  },
+  {
+    "id": "city-west-san-polo-sant-agostin-tower",
+    "areaEditions": ["san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913"],
+    "status": "source",
+    "text": {
+      "en": "No source read dates the end of Sant’Agostin’s bell tower. Its 1808 parcel also holds the cemetery and part of a rented house, so the parcel stays standing.",
+      "it": "Nessuna delle fonti lette data la fine del campanile di Sant’Agostin. Il suo lotto del 1808 comprende anche il cimitero e parte di una casa in affitto, per cui il lotto resta in piedi."
+    },
+    "settle": {
+      "en": "A dated record of the tower’s demolition.",
+      "it": "Un documento datato della demolizione del campanile."
+    },
+    "notes": ["research/notes/city/period-city-events.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-mattio",
+    "areaEditions": ["san-polo/1846"],
+    "status": "source",
+    "text": {
+      "en": "The demolition of San Mattio di Rialto rests on Tassini and on Wikipedia, which cites him, so its date has no independent source.",
+      "it": "La demolizione di San Mattio di Rialto poggia su Tassini e su Wikipedia, che lo cita: la data non ha una fonte indipendente."
+    },
+    "settle": {
+      "en": "The demolition order or a second independent account.",
+      "it": "L’ordine di demolizione oppure una seconda testimonianza indipendente."
+    },
+    "notes": ["research/notes/city/event-sources-audit.md"]
+  },
+  {
+    "id": "city-west-san-polo-san-nicolo-della-lattuga",
+    "areaEditions": ["san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913"],
+    "status": "source",
+    "text": {
+      "en": "San Nicolò della Lattuga (dei Frari) is held: the 1808 register folds the church into the suppressed convent and court of parcel 11728, which still stand in 1846–1913, so its outline cannot be isolated. Moschini (1815) calls the church razed, and Wikipedia gives about 1830.",
+      "it": "San Nicolò della Lattuga (dei Frari) resta in sospeso: il catasto del 1808 comprende la chiesa nel convento soppresso e nella corte del lotto 11728, ancora in piedi nel 1846–1913, per cui la sua sagoma non si può isolare. Moschini (1815) dice la chiesa rasa al suolo, e Wikipedia indica il 1830 circa."
+    },
+    "settle": {
+      "en": "A dated plan that separates the church from the convent, and a dated record of its demolition.",
+      "it": "Una pianta datata che distingua la chiesa dal convento e un documento datato della sua demolizione."
+    },
+    "notes": ["research/notes/city/period-city-events.md"]
+  },
+  {
+    "id": "city-west-san-polo-red-coat",
+    "areaEditions": ["san-polo/1500", "san-polo/c1729"],
+    "status": "source",
+    "text": {
+      "en": "At San Polo 2356–2358 a surviving red coat, comparable in technique to regalzier, is attributed to the 15th–16th century. Which elevation was sampled, whether the coat had been applied by 1500 and whether it was exposed in c. 1729 remain open.",
+      "it": "A San Polo 2356–2358 sopravvive uno strato rosso, simile per tecnica al regalzier, attribuito al XV–XVI secolo. Restano aperti quale prospetto sia stato campionato, se lo strato fosse già steso nel 1500 e se fosse a vista nel 1729 circa."
+    },
+    "settle": {
+      "en": "Survey records that locate and date the layer on the building.",
+      "it": "Documenti di rilievo che collochino e datino lo strato sull’edificio."
+    },
+    "notes": ["research/notes/city/period-appearance.md"]
+  }
+]

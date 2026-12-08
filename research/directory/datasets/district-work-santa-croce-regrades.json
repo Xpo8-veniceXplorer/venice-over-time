@@ -1,0 +1,152 @@
+[
+  {
+    "path": "research/data/district-work/final-review-regrades.json",
+    "title": {
+      "en": "Final-review regrades for published tracings",
+      "it": "Correzioni di grado della revisione finale sui tracciati pubblicati"
+    },
+    "summary": {
+      "en": "Corrections that the final independent reviews made to records in published tracing packets, whose bytes stay as published. It holds four regrades, the roofs of two Junghans components on Giudecca Today and the appearance of two 1913 fish-market buildings at Rialto, and one open-roof rule for the c. 1886 market canopy. The bake and the readers apply each row to the named record.",
+      "it": "Correzioni che le revisioni finali indipendenti hanno apportato a schede di pacchetti di tracciati già pubblicati, i cui byte restano invariati. Contiene quattro correzioni di grado, le coperture di due componenti della Junghans alla Giudecca Oggi e l’aspetto di due edifici della Pescheria di Rialto nel 1913, e una regola di copertura aperta per la tettoia del mercato del 1886 circa. L’elaborazione e i lettori applicano ogni riga alla scheda indicata."
+    },
+    "editions": ["c1886", "1913", "today"],
+    "areas": ["giudecca", "san-polo"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-1997-ordinary-review.json",
+    "title": {
+      "en": "Santa Croce 1997 ordinary-building review",
+      "it": "Revisione degli edifici ordinari di Santa Croce nel 1997"
+    },
+    "summary": {
+      "en": "The signed review of ordinary buildings in Santa Croce for 17 September 1997: six grade profiles, among them the Rio Marin housing range and the Fondaco dei Turchi courtyard ranges, and six wall dispositions. The dispositions record dated later photographs and research leads such as Insula works records. The atlas applies these grades to the 1997 city model.",
+      "it": "La revisione firmata degli edifici ordinari di Santa Croce al 17 settembre 1997: sei profili di grado, tra cui il corpo residenziale al Rio Marin e i corpi intorno alla corte del Fondaco dei Turchi, e sei disposizioni per singoli muri. Le disposizioni registrano fotografie successive datate e piste di ricerca, come le schede dei lavori di Insula. L’atlante applica questi gradi al modello urbano del 1997."
+    },
+    "editions": ["1997"],
+    "areas": ["santa-croce"],
+    "places": ["fondaco-dei-turchi"],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-1997-ordinary.json",
+    "title": {
+      "en": "Santa Croce 1997 Corte Canal frontage",
+      "it": "Fronte di Corte Canal, Santa Croce 1997"
+    },
+    "summary": {
+      "en": "One feature for the northwest frontage of Corte Canal, an arc of OpenStreetMap way 495392834 closed by a straight chord. The AIMA and 2012 AGEA orthophotos show two adjoining roof ranges, and continuity to 17 September 1997 is inferred. Height and appearance are graded D.",
+      "it": "Un unico elemento per il fronte nord-ovest di Corte Canal, un arco della way 495392834 di OpenStreetMap chiuso da una corda rettilinea. Le ortofoto AIMA e AGEA del 2012 mostrano due corpi di copertura adiacenti, e la continuità fino al 17 settembre 1997 è dedotta. Altezza e aspetto hanno grado D."
+    },
+    "editions": ["1997"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-1997-west-and-housing.json",
+    "title": {
+      "en": "Santa Croce 1997 western port and housing",
+      "it": "Porto occidentale e residenze, Santa Croce 1997"
+    },
+    "summary": {
+      "en": "Four 1997 features: the open-water core of the Marittima basin, the Piazzale Roma bus apron, the Rio Novo at Piazzale Roma and a recessed housing range west of Rio Marin. Outlines come from OpenStreetMap ways, with a Landsat trace of the western mole. Regional aerials of 1994 and 1999 and the national mosaics bracket the edition.",
+      "it": "Quattro elementi del 1997: lo specchio d’acqua centrale del bacino della Marittima, il piazzale degli autobus di Piazzale Roma, il Rio Novo a Piazzale Roma e un corpo residenziale con rientranza a ovest del Rio Marin. Le sagome derivano da way di OpenStreetMap, con un tracciato Landsat del molo occidentale. Le riprese aeree regionali del 1994 e del 1999 e i mosaici nazionali inquadrano l’edizione."
+    },
+    "editions": ["1997"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-c1729-ordinary.json",
+    "title": {
+      "en": "Santa Croce c. 1729 blocks by Rio di San Giovanni Decollato",
+      "it": "Isolati presso il Rio di San Giovanni Decollato, Santa Croce 1729 circa"
+    },
+    "summary": {
+      "en": "Three block tracings on Ughi’s plan of c. 1729 beside the Rio di San Giovanni Decollato: by Salizada di Ca Giusto, north of Ruga Vecchia and between Ruga Vecchia and Ruga Bella. The 1808 cadastre supplies control points and a later comparison; small parts of two outlines overlap water mapped in 1808.",
+      "it": "Tre tracciati di isolati nella pianta di Ughi del 1729 circa lungo il Rio di San Giovanni Decollato: presso la Salizada di Ca Giusto, a nord della Ruga Vecchia e tra la Ruga Vecchia e la Ruga Bella. Il catasto del 1808 fornisce i punti di controllo e un confronto successivo; piccole parti di due contorni si sovrappongono ad acque cartografate nel 1808."
+    },
+    "editions": ["c1729"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-giacomo.json",
+    "title": {
+      "en": "San Giacomo dall’Orio apses, 1500",
+      "it": "Absidi di San Giacomo dall’Orio, 1500"
+    },
+    "summary": {
+      "en": "One feature for the three projecting apses of San Giacomo dall’Orio facing the campo, which Chorus Venezia dates to the 15th century. The tips are arcs of the OpenStreetMap outline closed across their bases, and the 1808 plan shows three projections along this wall. Height and roof are graded D.",
+      "it": "Un unico elemento per le tre absidi sporgenti di San Giacomo dall’Orio verso il campo, che Chorus Venezia data al Quattrocento. Le estremità sono archi della sagoma di OpenStreetMap chiusi alla base, e la pianta del 1808 mostra tre sporgenze lungo questo muro. Altezza e copertura hanno grado D."
+    },
+    "editions": ["1500"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-pensieri-1846.geojson",
+    "title": {
+      "en": "Rio Terà dei Pensieri, 1846",
+      "it": "Rio Terà dei Pensieri, 1846"
+    },
+    "summary": {
+      "en": "One flat street-fill outline for 1846, following the two water reaches of the 1808 cadastre and their crossing. The Combatti survey of 1846 shows a continuous street, and a local history dates the fill to 1845. The grades and notes are kept in the atlas source.",
+      "it": "Un’unica sagoma in piano del rio interrato per il 1846, che segue i due tratti d’acqua del catasto del 1808 e il loro attraversamento. Il rilievo dei Combatti del 1846 mostra una strada continua, e una storia locale data l’interramento al 1845. Gradi e note si trovano nel codice dell’atlante."
+    },
+    "editions": ["1846"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-periods.json",
+    "title": {
+      "en": "San Zan Degolà, San Stae and the Fondaco dei Turchi",
+      "it": "San Zan Degolà, San Stae e il Fondaco dei Turchi"
+    },
+    "summary": {
+      "en": "Four features: the inferred medieval core of San Zan Degolà in 1500, the canal-side forecourt of San Stae in c. 1863, and the San Stae church and the Fondaco dei Turchi courtyard ranges in 1997. Outlines come from the 1808 cadastre, Ettling’s plan and simplified OpenStreetMap footprints, with the August 1996 orthophoto for 1997.",
+      "it": "Quattro elementi: il presunto nucleo medievale di San Zan Degolà nel 1500, il sagrato di San Stae sul Canal Grande nel 1863 circa, e la chiesa di San Stae e i corpi intorno alla corte del Fondaco dei Turchi nel 1997. Le sagome derivano dal catasto del 1808, dalla pianta di Ettling e da sagome semplificate di OpenStreetMap, con l’ortofoto dell’agosto 1996 per il 1997."
+    },
+    "editions": ["1500", "c1863", "1997"],
+    "areas": ["santa-croce"],
+    "places": ["san-giovanni-decollato", "san-stae", "fondaco-dei-turchi"],
+    "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce-rio-sant-andrea-c1863.json",
+    "title": {
+      "en": "Rio di Sant’Andrea, c. 1863",
+      "it": "Rio di Sant’Andrea, 1863 circa"
+    },
+    "summary": {
+      "en": "One water surface for the western reach of the Rio di Sant’Andrea, between the waterfront and Campo Sant’Andrea beside the tobacco works, traced on Ettling’s plan with 1808 cadastre controls. The 1846 and c. 1886 plans show the same reach.",
+      "it": "Un’unica superficie d’acqua per il tratto occidentale del Rio di Sant’Andrea, tra la riva e Campo Sant’Andrea accanto alla Manifattura Tabacchi, tracciata sulla pianta di Ettling con punti di controllo del catasto del 1808. Le piante del 1846 e del 1886 circa mostrano lo stesso tratto."
+    },
+    "editions": ["c1863"],
+    "areas": ["santa-croce"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/district-work/santa-croce.json",
+    "title": {
+      "en": "Santa Croce district packet: Santa Chiara, the port and San Stae",
+      "it": "Scheda del sestiere di Santa Croce: Santa Chiara, il porto e San Stae"
+    },
+    "summary": {
+      "en": "Sixteen dated features from c. 1729 to Today: the Santa Chiara island, Rio Marin, the San Stae forecourt, the Stazione Marittima basin and western mole, the Canale di Santa Chiara and Canale di Scomenzera, Rio Novo and Piazzale Roma. Period plans are aligned with OpenStreetMap controls, Landsat gives the 1997 mole and OpenStreetMap the Today water and terminal areas.",
+      "it": "Sedici elementi datati dal 1729 circa a Oggi: l’isola di Santa Chiara, il Rio Marin, il sagrato di San Stae, il bacino e il molo occidentale della Stazione Marittima, il Canale di Santa Chiara e il Canale di Scomenzera, il Rio Novo e Piazzale Roma. Le piante d’epoca sono allineate con punti di controllo di OpenStreetMap, Landsat fornisce il molo del 1997 e OpenStreetMap le acque e il terminal di Oggi."
+    },
+    "editions": ["c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["santa-croce"],
+    "places": ["san-stae"],
+    "licence": "ODbL-1.0"
+  }
+]

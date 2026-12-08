@@ -1,4 +1,4 @@
-// The I8 city bake: the citywide bell-tower rule (data/period-city/bell-towers.json), the church-parcel cards read against
+// The I8 city bake: the citywide bell-tower rule (research/data/period-city/bell-towers.json), the church-parcel cards read against
 // their 1808 register entries, San Severo, the Scuola Dalmata, San Maurizio's annexed rooms, San Bartolomeo's kept wall,
 // the Zitelle cards and the Ponte Longo outlines (public/reviews/district-audits/bake-i8-corrections.json).
 import assert from 'node:assert/strict'
@@ -9,9 +9,9 @@ import { VectorTile } from '@mapbox/vector-tile'
 import maplibregl from 'maplibre-gl'
 import Pbf from 'pbf'
 import roofIndex from '../public/roofscape/index.json' with { type: 'json' }
-import evidence from '../data/period-city/tile-evidence.json' with { type: 'json' }
-import towers from '../data/period-city/bell-towers.json' with { type: 'json' }
-import mask from '../data/period-city/giudecca-period-mask.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import towers from '../research/data/period-city/bell-towers.json' with { type: 'json' }
+import mask from '../research/data/period-city/giudecca-period-mask.json' with { type: 'json' }
 import { featureCard } from '../src/review-reader.js'
 
 globalThis.location ??= new URL('https://example.org')

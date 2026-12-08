@@ -6,7 +6,7 @@ channels of the early landscape, the canals filled between the edition and 1500,
 network of medieval_canals.py. Every surviving unit is placed in a parish core, on reclaimed
 ground or in the outskirts. Its walls,
 covering, storeys and any open plot are drawn deterministically from the research shares for
-that setting. See docs/period-city-medieval-blocks.md.
+that setting. See research/notes/city/period-city-medieval-blocks.md.
 """
 
 import argparse
@@ -26,7 +26,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon, mapping, 
 from .medieval_landmarks import build_landmarks, landmark_sources, palace_status
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data' / 'period-city'
+DATA = ROOT / 'research' / 'data' / 'period-city'
 BLOCKS_1500 = DATA / 'blocks-1500.geojson.gz'
 EDGES = DATA / 'medieval-edges.json'
 EVENTS = DATA / 'events.json'
@@ -551,7 +551,7 @@ def build(blocks, edges, events, exported, landmark_data, canals):
                      if geometry.intersects(land)}
         all_features = sorted(group_features + features, key=lambda f: f['properties']['id'])
         collections[edition] = dict(
-            type='FeatureCollection', edition=edition, method='docs/period-city-medieval-blocks.md',
+            type='FeatureCollection', edition=edition, method='research/notes/city/period-city-medieval-blocks.md',
             sources=dict(sorted({**source_catalogue(blocks, edges),
                                  **landmark_sources(landmark_data, edges, landmarks['records'])}.items())),
             profiles=profiles, landmarks=landmarks,
@@ -574,11 +574,11 @@ def source_catalogue(blocks, edges):
     return dict(sorted({
         **research, **period,
         'medieval-edges': dict(title='Atlas research layer: edges of built ground, parish cores and material mix, c. 1200 and c. 1346',
-                               url=f'{SOURCE_PAGE}/data/period-city/medieval-edges.json'),
+                               url=f'{SOURCE_PAGE}/research/data/period-city/medieval-edges.json'),
         'blocks-1500': dict(title='Atlas block groups and roof units for 1500',
-                            url=f'{SOURCE_PAGE}/data/period-city/blocks-1500.geojson.gz'),
+                            url=f'{SOURCE_PAGE}/research/data/period-city/blocks-1500.geojson.gz'),
         'citywide-dated-events': dict(title='Atlas register of dated changes',
-                                      url=f'{SOURCE_PAGE}/data/period-city/events.json'),
+                                      url=f'{SOURCE_PAGE}/research/data/period-city/events.json'),
         'osm-maddalena': dict(title='OpenStreetMap contributors, Rio Terà de la Maddalena, way 172200633 v12 (ODbL 1.0)',
                               url='https://www.openstreetmap.org/way/172200633/history/12'),
     }.items()))

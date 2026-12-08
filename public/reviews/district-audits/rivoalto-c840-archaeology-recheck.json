@@ -18,21 +18,21 @@
   },
   "reviewedRevision": "a24a71cbd5eb83876114d95c36a4eeb132610ec9",
   "reviewedFiles": {
-    "data/early-lagoon/sea-level-index-points.json": "6f4de05d9b200401520398a21cca14029ce0686e5cd8bf252bbae68fc2d7e343",
-    "data/early-lagoon/sea-levels.json": "a49d4b8a2f241e753cfb3f3cbcc4d06cc0676b2a76c4d12793667ab5e901a257",
+    "research/data/early-lagoon/sea-level-index-points.json": "6f4de05d9b200401520398a21cca14029ce0686e5cd8bf252bbae68fc2d7e343",
+    "research/data/early-lagoon/sea-levels.json": "a49d4b8a2f241e753cfb3f3cbcc4d06cc0676b2a76c4d12793667ab5e901a257",
     "scripts/early-sea-levels.mjs": "360d077927de27d7af9f7aa2b6be53747601cc50b36cb6a968813edbb31b18f9",
-    "data/early-lagoon/landforms.py": "6d4ae2fb27a2dbb9e03d9375a802404a4c0a2699210520cf876745e47ca112c5",
-    "data/early-lagoon/geometry.json": "b0764ae944e75679e29d40f51b9de1029cb4d4e6f69b0400213b077e3304fce5",
-    "data/early-lagoon/sources.json": "6b94f29589490b0b2b46a83848a467f99c29c3a0ff960f741e5bfd41b7eafaa3",
+    "research/data/early-lagoon/landforms.py": "6d4ae2fb27a2dbb9e03d9375a802404a4c0a2699210520cf876745e47ca112c5",
+    "research/data/early-lagoon/geometry.json": "b0764ae944e75679e29d40f51b9de1029cb4d4e6f69b0400213b077e3304fce5",
+    "research/data/early-lagoon/sources.json": "6b94f29589490b0b2b46a83848a467f99c29c3a0ff960f741e5bfd41b7eafaa3",
     "src/early-landscape.js": "776c8e152015048f47caa27cc9a6f87c78ab814a5a7f7c7cac42c7d6bbe486da",
     "src/early-reader.js": "f8c80aff3593a49a346c9f19bb0c9b4b72ece0845aa97d0f72eda10d46c7f75d",
     "src/early-editions.js": "f0da57c543194b61e3d764b41f706e2cfea3cd68e270790b5503ad3acafc211f",
     "src/copy.js": "2cd6a81f6315563ed06070f20e8b0d97304a8064a8b3cf5e6aafbeb8cb4ff14b",
-    "data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
-    "data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
-    "data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
-    "docs/early-lagoon.md": "2209b26c98f1a4d5b9d1f9c7d38d6a9bce2647865edc5386004f31fd515c7d8e",
-    "docs/early-work/north.md": "4661feadcdb33d9b340876b80461aab7da30c6c883cafd9e6d89b1b09503dedc"
+    "research/data/early-north.json": "971981df05a173273b6b42fe0c1de8c4afe4972690311693e137d13872450b20",
+    "research/data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "research/data/early-ducal.json": "6c643cdce63d2777ba50535b47988e2fc4427673d9d959ae184d2627990e8d01",
+    "research/notes/early/early-lagoon.md": "2209b26c98f1a4d5b9d1f9c7d38d6a9bce2647865edc5386004f31fd515c7d8e",
+    "research/notes/early/north.md": "4661feadcdb33d9b340876b80461aab7da30c6c883cafd9e6d89b1b09503dedc"
   },
   "previousReview": {
     "record": "/reviews/district-audits/rivoalto-c840-archaeology.json",
@@ -56,8 +56,8 @@
       "vacchi2016-row618"
     ],
     "status": "derived",
-    "source": "data/early-lagoon/sea-levels.json",
-    "derivation": "scripts/early-sea-levels.mjs over data/early-lagoon/sea-level-index-points.json (24 Vacchi et al. 2016 points, last 3,000 years)",
+    "source": "research/data/early-lagoon/sea-levels.json",
+    "derivation": "scripts/early-sea-levels.mjs over research/data/early-lagoon/sea-level-index-points.json (24 Vacchi et al. 2016 points, last 3,000 years)",
     "editorialBefore": {
       "low": -1.6,
       "working": -1.35,
@@ -68,17 +68,17 @@
     {
       "id": "derivation",
       "result": "passed",
-      "detail": "`node scripts/early-sea-levels.mjs` and `uv run --with shapely==2.2.0 python -B data/early-lagoon/build.py` regenerate sea-levels.json and geometry.json with no diff. geometry.json carries the same low, working and high levels as sea-levels.json."
+      "detail": "`node scripts/early-sea-levels.mjs` and `uv run --with shapely==2.2.0 python -B research/data/early-lagoon/build.py` regenerate sea-levels.json and geometry.json with no diff. geometry.json carries the same low, working and high levels as sea-levels.json."
     },
     {
       "id": "datum-caveat",
       "result": "fixed in this pull request",
-      "detail": "The reader’s Vacchi et al. 2016 source note said the levels are fitted to 24 points but not that the compiled heights name no benchmark. data/early-lagoon/sources.json (index2016) now says their conversion to the 1897 datum is assumed and the levels depend on it. The water panel’s datum line still calls each scenario provisional and leaves the north–centre difference unresolved. docs/early-lagoon.md states the datum groups and their ranges in full."
+      "detail": "The reader’s Vacchi et al. 2016 source note said the levels are fitted to 24 points but not that the compiled heights name no benchmark. research/data/early-lagoon/sources.json (index2016) now says their conversion to the 1897 datum is assumed and the levels depend on it. The water panel’s datum line still calls each scenario provisional and leaves the north–centre difference unresolved. research/notes/early/early-lagoon.md states the datum groups and their ranges in full."
     },
     {
       "id": "ammerman-comparison",
       "result": "fixed in this pull request",
-      "detail": "The reader listed Ammerman et al. (1999 for 421, c. 540, c. 1200 and c. 1346; 2017 for c. 700 and c. 840) among the water sources without saying their curve disagrees with the fit. The central1999 and central2017 notes now say the curve’s readings of about −2 m in the second century and −1.6 to −1.4 m by the eighth lie below the fit’s ±2σ range and stay as comparisons outside it, as docs/early-lagoon.md states."
+      "detail": "The reader listed Ammerman et al. (1999 for 421, c. 540, c. 1200 and c. 1346; 2017 for c. 700 and c. 840) among the water sources without saying their curve disagrees with the fit. The central1999 and central2017 notes now say the curve’s readings of about −2 m in the second century and −1.6 to −1.4 m by the eighth lie below the fit’s ±2σ range and stay as comparisons outside it, as research/notes/early/early-lagoon.md states."
     },
     {
       "id": "stated-counts",
@@ -255,7 +255,7 @@
     {
       "id": "excavated-heights",
       "result": "recorded",
-      "detail": "Heights as recorded in docs/early-lagoon.md (Comparisons) from Housley et al. 2004, pp. 142, 147–148, and Ammerman et al. 2017; not re-read in this re-check. The terrain does not use excavated heights: each cell is a proxy set relative to working water (height D), so the site’s class in the scene is unchanged. The comparison is stated in docs/early-lagoon.md with the note that the working tides are unknown.",
+      "detail": "Heights as recorded in research/notes/early/early-lagoon.md (Comparisons) from Housley et al. 2004, pp. 142, 147–148, and Ammerman et al. 2017; not re-read in this re-check. The terrain does not use excavated heights: each cell is a proxy set relative to working water (height D), so the site’s class in the scene is unchanged. The comparison is stated in research/notes/early/early-lagoon.md with the note that the working tides are unknown.",
       "features": [
         {
           "feature": "San Lorenzo di Castello pile tops (ninth or tenth century)",

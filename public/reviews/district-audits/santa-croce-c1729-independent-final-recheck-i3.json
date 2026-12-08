@@ -66,7 +66,7 @@
     "Reader cards: `featureCard` from src/review-reader.js in English and Italian, called with each wall’s shipped tile properties.",
     "Row membership: `node scripts/city-audit-tiles.mjs | python scripts/city-audit-inventory.py --area <area> --era <era> --run rc3west`, giving 666 walls in Dorsoduro 1997, 1,558 in Santa Croce 1500 and 1,575 in Santa Croce c. 1729, intersected with every feature ID in bake-i3-corrections.json (entries, sameCause and exempted).",
     "Cameras: `generateReviewGallery` from scripts/review-cameras.mjs with the plan filtered to the three rows of this re-check and the San Stae detailed site in 1500 and c. 1729, plus close views of each fix, on a local release build of c7c26099 in Chrome 158 at 1280×800. Images not committed.",
-    "Site measures: Shapely 2.2 over the decoded walls, each clipped to its tile bounds, against the OSM ways pinned in data/period-city/event-ways.json, data/period-city/blocks-1500.geojson.gz and data/period-city/parcels-1846.geojson.gz, in a local equirectangular frame at 45.44° N.",
+    "Site measures: Shapely 2.2 over the decoded walls, each clipped to its tile bounds, against the OSM ways pinned in research/data/period-city/event-ways.json, research/data/period-city/blocks-1500.geojson.gz and research/data/period-city/parcels-1846.geojson.gz, in a local equirectangular frame at 45.44° N.",
     "Gate on the branch with these records: `npm run lint` and `npm run typecheck` pass, `npm test` gives 764 pass and 0 fail, `npm run build` succeeds, and `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome npx playwright test e2e/formenti-south-today.spec.js e2e/santa-croce-sample-history.spec.js e2e/reconstruction.spec.js` passes 23 of 23."
   ],
   "sourcesOpened": [

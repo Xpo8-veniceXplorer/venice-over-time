@@ -8,7 +8,7 @@ import unittest
 from shapely import affinity, box, get_parts, union_all
 from shapely.geometry import LineString, Point, shape
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parents[1] / "research" / "data"
 METRES_PER_DEGREE = math.pi * 6371008.8 / 180
 METRES_PER_LONGITUDE = METRES_PER_DEGREE * math.cos(math.radians(45.445))
 SCENARIOS = ("low", "working", "high")

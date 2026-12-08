@@ -18,7 +18,7 @@
   "reviewedHead": "0beff464057755c8d47dc1839b961dcab16b05ca",
   "sample": {
     "run": "san-marco-c1346-final-0beff46",
-    "method": "The ordinary population is every selectable record of the #244, #263 and #264 pipelines that San Marco owns: roof units and open plots of `data/period-city/blocks-c1346.geojson.gz`, its church and palace records, and the canal reaches whose largest overlap is San Marco. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only late rows. The mandatory IDs are every site feature of the row from `node scripts/evidence-audit.mjs inventory --early`, the early equivalent of `mandatoryAuditIds`.",
+    "method": "The ordinary population is every selectable record of the #244, #263 and #264 pipelines that San Marco owns: roof units and open plots of `research/data/period-city/blocks-c1346.geojson.gz`, its church and palace records, and the canal reaches whose largest overlap is San Marco. They are ordered by the SHA-256 hash of [area, edition, run, id], as `auditPlan` orders an inventory, and the first 12 are drawn; `auditPlan` itself accepts only late rows. The mandatory IDs are every site feature of the row from `node scripts/evidence-audit.mjs inventory --early`, the early equivalent of `mandatoryAuditIds`.",
     "population": 2302,
     "ordinary": [
       "c1346-epfl1808-12538-block-32d7c8e9c418d5bd",
@@ -493,13 +493,13 @@
         "roof": "D"
       },
       "finding": "Ground and water have no roof, so the attribute is not applicable (N), as the c. 1200 Grand Canal and the accepted rows before 900 already grade it. Roof D states a placeholder roof.",
-      "resolution": "Fixed in PR #268 in `data/early-medieval.json` and re-checked. The Grand Canal record is shared with San Polo, which gains the same correction."
+      "resolution": "Fixed in PR #268 in `research/data/early-medieval.json` and re-checked. The Grand Canal record is shared with San Polo, which gains the same correction."
     }
   ],
   "recheck": {
     "pullRequest": 268,
     "files": [
-      "data/early-medieval.json"
+      "research/data/early-medieval.json"
     ],
     "scope": "Only the failed roof attributes and the San Marco ground and water features with the same cause.",
     "result": "The three San Marco land and water site features now grade the roof N in both editions.",

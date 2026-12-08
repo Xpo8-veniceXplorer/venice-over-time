@@ -1,6 +1,6 @@
-import castello from '../data/district-work/castello-1913-ordinary-review.json' with { type: 'json' }
-import dorsoduro from '../data/district-work/dorsoduro-1997-ordinary-review.json' with { type: 'json' }
-import santaCroce from '../data/district-work/santa-croce-1997-ordinary-review.json' with { type: 'json' }
+import castello from '../research/data/district-work/castello-1913-ordinary-review.json' with { type: 'json' }
+import dorsoduro from '../research/data/district-work/dorsoduro-1997-ordinary-review.json' with { type: 'json' }
+import santaCroce from '../research/data/district-work/santa-croce-1997-ordinary-review.json' with { type: 'json' }
 
 import { dorsoduro1846Disposition, dorsoduro1846Ordinary } from './dorsoduro-1846-ordinary.js'
 

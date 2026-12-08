@@ -1,5 +1,5 @@
-import ponteScuole from '../data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
-import torcelloInscription from '../data/early-torcello-readings.json' with { type: 'json' }
+import ponteScuole from '../research/data/district-work/giudecca-today-ponte-scuole.json' with { type: 'json' }
+import torcelloInscription from '../research/data/early-torcello-readings.json' with { type: 'json' }
 import { earlyEditionIds, placeForEra } from './catalog.js'
 import { arcadeReading } from './grand-canal-arcades.js'
 import { earlyPlaces } from './early-editions.js'
@@ -61,8 +61,10 @@ export function readState(search, eras, places) {
   const params = new URLSearchParams(search)
   const requested = params.get('view')
   const fresh = !['era', 'view', 'place', 'cam', 'split'].some((key) => params.has(key))
-  const city = fresh || requested === '3d'
-  const initialMode = city ? 'print' : 'survey'
+  // The atlas opens in the 3D city unless a link names another view. A link without a valid
+  // edition keeps the earlier fallback: 1500 for a fresh visit, otherwise the first surveyed plan.
+  const city = !requested || requested === '3d'
+  const initialMode = fresh || requested === '3d' ? 'print' : 'survey'
   const fallback = eras.find((era) => era.mode === initialMode) || eras.at(-1)
   const era = eras.find((era) => era.id === params.get('era')) || fallback
   const compareFrom = params.get('from')

@@ -43,7 +43,7 @@ function* tileProperties(directory) {
 
 /** @returns {Generator<[string, string | undefined]>} */
 function* cityCitations() {
-  const { records, references } = JSON.parse(String(read('data/period-city/tile-evidence.json')))
+  const { records, references } = JSON.parse(String(read('research/data/period-city/tile-evidence.json')))
   const url = id => evidenceSources[id]?.url ?? references[id]?.url
   const seen = new Set()
   for (const p of tileProperties(new URL('public/city/tiles/', root))) {
@@ -71,15 +71,15 @@ function* cityCitations() {
 
 /** @returns {Generator<[string, string | undefined]>} */
 function* tracingCitations() {
-  const publication = JSON.parse(String(read('data/tracing-publication.json')))
-  for (const { sources, features } of readPublishedTracings(publication, file => String(read('data/district-work/' + file))))
+  const publication = JSON.parse(String(read('research/data/tracing-publication.json')))
+  for (const { sources, features } of readPublishedTracings(publication, file => String(read('research/data/district-work/' + file))))
     for (const { properties: p } of features) for (let edition = p.first; edition <= p.last; edition++)
       for (const id of p.sourceIds) yield [evidenceEditionIds[edition], sources[id]?.url]
 }
 
 /** @returns {Generator<[string, string | undefined]>} */
 function* earlyCitations() {
-  const canals1200 = JSON.parse(String(gunzipSync(read('data/period-city/canals-c1200.geojson.gz')))).sources
+  const canals1200 = JSON.parse(String(gunzipSync(read('research/data/period-city/canals-c1200.geojson.gz')))).sources
   for (const era of earlyEditionIds) {
     // Before 900 the Rivoalto islands derive from the c. 1200 canals, so they draw on that layer's sources too.
     for (const { properties } of earlyLandscape(era).features) {
@@ -94,7 +94,7 @@ function* earlyCitations() {
     }
     if (!earlyBlockEditions.includes(era)) continue
     for (const kind of ['blocks', 'canals']) {
-      const { sources } = JSON.parse(String(gunzipSync(read(`data/period-city/${kind}-${era}.geojson.gz`))))
+      const { sources } = JSON.parse(String(gunzipSync(read(`research/data/period-city/${kind}-${era}.geojson.gz`))))
       for (const { url } of Object.values(sources)) yield [era, url]
     }
   }

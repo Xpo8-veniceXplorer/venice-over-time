@@ -82,7 +82,7 @@ export default [
     tileRoofGrade: true,
   },
   {
-    // The tower completed in 1791 stands from 1846. The bake draws the 1970 model there (docs/period-city.md).
+    // The tower completed in 1791 stands from 1846. The bake draws the 1970 model there (research/notes/city/period-city.md).
     id: 'san-giorgio-1846-1913-campanile',
     edition: ['1846', 'c1863', 'c1886', '1913'],
     slot: 'intro',

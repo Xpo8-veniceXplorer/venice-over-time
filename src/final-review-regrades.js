@@ -1,6 +1,6 @@
 // Grades and forms that the final reviews corrected for records in published tracing packets, whose bytes stay as
-// published (data/tracing-publication.json). scripts/city-geography.py applies the same rows to the tiles.
-import overlay from '../data/district-work/final-review-regrades.json' with { type: 'json' }
+// published (research/data/tracing-publication.json). scripts/city-geography.py applies the same rows to the tiles.
+import overlay from '../research/data/district-work/final-review-regrades.json' with { type: 'json' }
 
 /** The corrected grade and reasoning of a packet record's attribute, if a final review corrected it.
  * @param {string} id @param {string} attribute */

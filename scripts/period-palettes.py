@@ -3,10 +3,10 @@
 uv run --with 'Pillow==11.3.0' --with 'numpy==2.2.6' --with 'mapbox-vector-tile==2.1.0' \
   python scripts/period-palettes.py [--cache DIR]
 
-Inputs are the dated colour sources and pixel boxes in data/period-palette-samples.json
+Inputs are the dated colour sources and pixel boxes in research/data/period-palette-samples.json
 and the dated roofs in public/city/tiles/16. The script measures every box, samples the
 PCN colour orthophotos under the roofs of 1997 and Today, writes the measured values back
-to the samples file and writes the edition palettes to data/period-palettes.json.
+to the samples file and writes the edition palettes to research/data/period-palettes.json.
 """
 
 import argparse
@@ -24,8 +24,8 @@ import numpy as np
 from PIL import Image, ImageCms, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLES = ROOT / 'data/period-palette-samples.json'
-PALETTES = ROOT / 'data/period-palettes.json'
+SAMPLES = ROOT / 'research/data/period-palette-samples.json'
+PALETTES = ROOT / 'research/data/period-palettes.json'
 TILES = ROOT / 'public/city/tiles/16'
 AGENT = 'atlas-period-palettes/1.0'
 YEARS = {'1500': 1500, 'c1729': 1729, '1846': 1846, 'c1863': 1863, 'c1886': 1886, '1913': 1913, '1997': 1997, 'today': 2026}

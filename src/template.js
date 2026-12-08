@@ -1,9 +1,11 @@
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from './city-evidence.js'
+import { contributingGuide, repository } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, placesForEra } from './catalog.js'
 import { mapDatasets, noticesFile, noticesLabel } from './map-credits.js'
 import { escape, icon, illustration } from './markup.js'
 import { releasePath } from './release-path.js'
+import { researchLink } from './research-links.js'
 
 export { escape, icon, illustration, placeIcon } from './markup.js'
 
@@ -53,7 +55,7 @@ export function reader(locale, prefix = '') {
         : place.observations
       const link = era ? atlasPath + '?view=flat&amp;era=' + era.id + '&amp;place=' + place.id : ''
       return `<article id="read-${escape(place.id)}"><small>${escape(place.district)}</small><h2>${escape(place.name)}</h2>
-    ${link ? `<p><a href="${link}">${escape(t.map)} · ${escape(era.label)}</a></p>` : ''}
+    <p>${link ? `<a href="${link}">${escape(t.map)} · ${escape(era.label)}</a> · ` : ''}${researchLink('place', { place: place.id }, locale)}</p>
     ${observations.map((o) => `<section><h3>${escape(o.dateLabel?.[locale] ?? o.year)} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a>${(o.citations ?? []).map(source => ` <a href="${escape(source.url)}">${escape(source.title[locale])}</a>`).join('')}</section>`).join('')}${datedForms(place, locale, prefix)}</article>`
     }).join('')}</div>
     <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`
@@ -68,9 +70,9 @@ export function shell(locale, prefix = '', datasets = {}) {
   const tool = (id, symbol) =>
     `<button type="button" data-camera="${id}" aria-label="${t[id]}" title="${t[id]}">${shellIcon(symbol)}</button>`
   return `<div id="app"><a class="skip" href="#reader">${t.reader}</a>
-    <header class="mast"><div class="brand"><span class="brand-mark">${illustration('mini-1729', prefix)}</span><div><h1>${t.title}</h1><p>${t.releaseStatus}<span class="subtitle"> · ${eras[0].year}–${t.today}</span></p></div></div>
+    <header class="mast"><div class="brand"><a class="brand-mark" href="https://venicexplorer.com/" aria-label="VeniceXplorer">${illustration('vx-mark', prefix)}<span aria-hidden="true">enice<b>X</b>plorer</span></a><div><h1>${t.title}</h1><p>${t.releaseStatus}<span class="subtitle"> · ${eras[0].year}–${t.today}</span></p></div></div>
     <div class="segments" role="group" aria-label="${t.mode}">${modes.map((mode) => `<button data-mode="${mode}">${t[mode]}</button>`).join('')}</div>
-    <div class="mast-actions"><a id="lang" href="${prefix + (locale === 'en' ? '/it/' : '/')}" lang="${locale === 'en' ? 'it' : 'en'}" aria-label="${locale === 'en' ? 'Italiano' : 'English'}">${shellIcon('globe')}${locale === 'en' ? 'IT' : 'EN'}</a><button id="share">${shellIcon('share')}<span>${t.share}</span></button></div></header>
+    <div class="mast-actions"><a id="lang" href="${prefix + (locale === 'en' ? '/it/' : '/')}" lang="${locale === 'en' ? 'it' : 'en'}" aria-label="${locale === 'en' ? 'Italiano' : 'English'}">${shellIcon('globe')}${locale === 'en' ? 'IT' : 'EN'}</a><a class="github" href="${repository}" target="_blank" rel="noopener" aria-label="GitHub">${shellIcon('github')}<span>GitHub</span></a><button id="share">${shellIcon('share')}<span>${t.share}</span></button><a class="contribute" href="${contributingGuide}" target="_blank" rel="noopener" aria-label="${t.contribute}">${shellIcon('github')}<span>${t.contribute}</span></a></div></header>
     <main class="stage"><div id="geography" aria-label="${t.map}"></div><div id="print" hidden></div><div class="map-wash"></div>
       <div id="divider" role="slider" tabindex="0" aria-label="${t.comparison}" aria-valuemin="5" aria-valuemax="95"><span>${shellIcon('cl')}<i></i>${shellIcon('cr')}</span></div>
       <div class="map-tags"><span id="historic-tag"></span><span id="today-tag">${t.today}</span></div>
@@ -85,7 +87,7 @@ export function shell(locale, prefix = '', datasets = {}) {
       <aside id="review-key" hidden></aside>
       <p id="map-status" role="status" hidden></p>
       <button class="survey-credit" id="survey-credit" data-info></button><div class="map-credit" id="map-credit">${mapDatasets.map(({ id, url, credit, licence }) =>
-        `<span id="credit-${id}" data-credit-editions="${(datasets.model?.[id] ?? []).join(' ')}" data-tracing-editions="${(datasets.tracings?.[id] ?? []).join(' ')}" hidden><a href="${url}">${credit[locale]}</a> · <a href="${licence.url}">${licence.name}</a> · </span>`).join('')}<span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span></div>
+        `<span id="credit-${id}" data-credit-editions="${(datasets.model?.[id] ?? []).join(' ')}" data-tracing-editions="${(datasets.tracings?.[id] ?? []).join(' ')}" hidden><a href="${url}">${credit[locale]}</a> · <a href="${licence.url}">${licence.name}</a> · </span>`).join('')}<span class="map-credit-label">${t.authors}</span> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><span id="modern-credit" hidden> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></span> · <a class="open-source-credit" href="${repository}">${shellIcon('github')}${t.openSourceLink}</a></div>
     </main>
     <footer class="dock"><div class="dock-heading"><div><span class="rule"></span><h2>${t.timeline}</h2></div><label>${t.date} <select id="date">${eras.map((era) => `<option value="${escape(era.id)}">${escape(era.label)} · ${escape(era.title)}</option>`).join('')}</select></label></div>
       <div class="rail"><button id="prev" class="step" aria-label="${t.prev}">${shellIcon('cl')}</button><div id="chips">${eras.map((era) => `<button class="chip" data-era="${escape(era.id)}"><span class="chip-image">${thumbnail(era, prefix)}</span><span class="chip-type"><b>${escape(era.label)}</b><small>${escape(era.title)}</small></span></button>`).join('')}</div>

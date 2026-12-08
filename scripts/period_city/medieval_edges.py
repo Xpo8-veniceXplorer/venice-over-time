@@ -2,7 +2,7 @@
 
 Each production area starts as its modern land: the OSM district boundary minus
 the wide water in the pinned OpenFreeMap extract. Rii narrower than 20 m stay
-inside the envelope. The dated zones in data/period-city/medieval-edges.json are
+inside the envelope. The dated zones in research/data/period-city/medieval-edges.json are
 then painted in file order for each edition. Water, marsh and open ground are
 removed. Built and reclaimed ground is restored, limited to modern land. The
 script rewrites only the generated `geometry` of each zone and the `edges` block.
@@ -18,7 +18,7 @@ from shapely import make_valid, set_precision, transform, union_all
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'data' / 'period-city' / 'medieval-edges.json'
+DATA = ROOT / 'research' / 'data' / 'period-city' / 'medieval-edges.json'
 TILES = ROOT / 'public' / 'modern' / '14'
 EDITIONS = ('c1200', 'c1346')
 REMOVE = {'water', 'marsh', 'open'}
@@ -181,7 +181,7 @@ def paint(base, zones, edition):
 
 def run(path):
     document = json.loads(path.read_text())
-    areas = json.loads((ROOT / 'data' / 'production-areas.geojson').read_text())
+    areas = json.loads((ROOT / 'research' / 'data' / 'production-areas.geojson').read_text())
     builder = Builder(areas)
     water = modern_water()
     wide_water = water.buffer(-OPENING_M).buffer(OPENING_M)
