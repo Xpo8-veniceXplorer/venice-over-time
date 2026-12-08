@@ -1,0 +1,248 @@
+{
+ "area": "san-polo",
+ "edition": "1846",
+ "key": "san-polo/1846",
+ "stage": "independent",
+ "status": "corrections-required",
+ "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
+ "date": "2026-12-08",
+ "record": "/reviews/district-audits/san-polo-1846-independent-final-recheck-i8.json",
+ "note": {
+  "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
+  "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+ },
+ "method": {
+  "en": "A re-check under owner rule 4 of 28 November after the I8 city bake (PR #348, merge ec5152ca), on origin/main at 11282d1e, whose tiles and roofscape are I8’s, by a Claude agent that built neither the row nor I8 and signed none of the row’s earlier review records. Only the items the row’s latest record failed, the walls that perRow in bake-i8-corrections.json lists for the row and the coordinator’s two same-cause tower checks were re-checked; every listed wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles of the San Polo box only, compared with I8’s after values and measured in UTM 33N with Shapely 2.2.0; cards rendered with featureCard in English and Italian; the pinned 1808 register, the CTRN records, Levi (1890) and the pinned Wikipedia revisions read; and the row viewed from its two fixed cameras and from close views on a local release build.",
+  "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I8 (PR #348, merge ec5152ca), su origin/main a 11282d1e, le cui tessere e coperture sono quelle di I8, svolta da un agente Claude che non ha costruito né la sezione né I8 e non ha firmato nessuno dei record di revisione precedenti della sezione. Sono stati riverificati solo i punti non superati nell’ultimo record della sezione, i muri che perRow in bake-i8-corrections.json elenca per la sezione e le due verifiche di stessa causa del coordinatore sui campanili; ogni muro elencato è stato controllato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate del solo riquadro di San Polo, confrontati con i valori dopo di I8 e misurati in UTM 33N con Shapely 2.2.0; schede generate con featureCard in inglese e in italiano; letti il catasto del 1808 fissato, i record CTRN, Levi (1890) e le revisioni fissate di Wikipedia; e la sezione osservata dalle due inquadrature fisse e da viste ravvicinate su una build locale di rilascio."
+ },
+ "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+ "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0; public/city/tiles and public/roofscape unchanged through 11282d1e",
+ "rechecks": "/reviews/district-audits/san-polo-1846-independent-final-recheck-i7.json",
+ "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+ "checked": [
+  {
+   "ids": [
+    "epfl1808-15912"
+   ],
+   "attributes": [
+    "height",
+    "roof"
+   ],
+   "finding": {
+    "en": "The re-check after I7 failed San Polo’s surviving bell tower, drawn at the 6.2 m storey estimate of its 1808 parcel with a housing roof graded C, and asked for it to stand at the eaves of CTRN record 2841160, with the roof graded D and a card that says why Levi’s 81 m is not used (bakeCorrections[0]).",
+    "it": "La riverifica dopo I7 non ha superato il campanile superstite di San Polo, disegnato alla stima dei piani di 6,2 m della sua particella del 1808 con un tetto da abitazione di grado C, e chiedeva che stesse alla gronda del record CTRN 2841160, con la copertura di grado D e una scheda che dicesse perché non si usano gli 81 m di Levi (bakeCorrections[0])."
+   },
+   "source": "san-polo-1846-independent-final-recheck-i7.json bakeCorrections[0]; bake-i8-corrections.json entries[17]",
+   "fix": "I8 (PR #348, merge ec5152ca), entries[17], cause bell-towers, applied: research/data/period-city/bell-towers.json, parcels 15912.",
+   "evidence": {
+    "en": "The wall stands at 27.42 m, epfl-1808-parcels, CCCDDC, record w25, flat (gable_across_rise 0), as entries[17] gives. CTRN record 2841160 reads foot 2.19 m, eaves 27.42 m and height 25.23 m, and the city layer draws CTRN walls at the eaves elevation (scripts/city-geography.py), so the value is the record’s. The card, in English and Italian, says the 1808 register lists the parcel as San Polo’s bell tower, gives Levi (1890, p. 90) for its completion on 22 December 1352 and his printed 81 m, says the surveyed eaves do not support that figure so it is not used, and grades the roof D because the top is not drawn; Levi’s §146 reads ‘È di stile gotico alto m. 81’. The pinned revision 153269450 dates the tower, with its conical cusp, to 1362; both dates are long before this edition. In the close view the tower now rises well above the 12.4 m houses round the campo. The height grade is taken up below.",
+    "it": "Il muro sta a 27,42 m, epfl-1808-parcels, CCCDDC, record w25, piano (gable_across_rise 0), come dà entries[17]. Il record CTRN 2841160 dà piede 2,19 m, gronda 27,42 m e altezza 25,23 m, e lo strato della città disegna i muri CTRN alla quota di gronda (scripts/city-geography.py), perciò il valore è quello del record. La scheda, in inglese e in italiano, dice che il catasto del 1808 registra la particella come campanile di San Polo, cita Levi (1890, p. 90) per il compimento il 22 dicembre 1352 e gli 81 m che stampa, dice che la gronda rilevata non conferma quel valore e perciò non è usato, e dà grado D alla copertura perché la sommità non è disegnata; il §146 di Levi dice «È di stile gotico alto m. 81». La revisione fissata 153269450 data il campanile, con la sua cuspide conica, al 1362; entrambe le date precedono di molto questa edizione. Nella vista ravvicinata il campanile ora supera di molto le case di 12,4 m attorno al campo. Il grado dell’altezza è trattato più sotto."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "epfl1808-15951"
+   ],
+   "attributes": [
+    "height",
+    "roof",
+    "appearance"
+   ],
+   "finding": {
+    "en": "I8 lowered San Tomà’s 1808 bell-tower parcel from Levi’s 11 m, which I7 drew flat from 1846, to its 9.3 m storey estimate as a placeholder graded D, because Levi’s 11 m is an overall height.",
+    "it": "I8 ha abbassato la particella di campanile del 1808 di San Tomà dagli 11 m di Levi, che I7 disegnava piani dal 1846, alla stima dei piani di 9,3 m come sagoma provvisoria di grado D, perché gli 11 m di Levi sono un’altezza complessiva."
+   },
+   "source": "bake-i8-corrections.json entries[17] and towers.parcels 15951",
+   "fix": "I8 (PR #348, merge ec5152ca), entries[17], cause bell-towers, applied.",
+   "evidence": {
+    "en": "The wall stands at 9.3 m, epfl-1808-parcels, CCDDDC, record w26, flat. Levi’s §173 (p. 106) says the base of the earlier tower ‘sostiene ora un campanile alla romana alto m. 11 ristaurato nel 1809’; in Levi a ‘campanile alla romana’ is a bell-cote (§56, San Gallo: ‘con 2 campate e due campane s’innalza metri due dal tetto’), so 11 m is the overall height of an open structure and no source gives a height of walls to draw. A placeholder graded D, with roof and appearance D, matches that evidence and the rule. CTRN record 2840419 (eaves 11.13 m, 9.35 m above its foot), a zero-area record on the parcel, is consistent with Levi. The tower stands beside the 15.5 m house epfl1808-15950, as before. One wording point the grades do not depend on: after giving Levi’s 11 m the card says ‘No source gives the tower’s height in this edition’, where it means the height of walls to draw (followed up below, not blocking).",
+    "it": "Il muro sta a 9,3 m, epfl-1808-parcels, CCDDDC, record w26, piano. Il §173 di Levi (p. 106) dice che la base del campanile precedente «sostiene ora un campanile alla romana alto m. 11 ristaurato nel 1809»; in Levi un «campanile alla romana» è un campanile a vela (§56, San Gallo: «con 2 campate e due campane s’innalza metri due dal tetto»), perciò 11 m è l’altezza complessiva di una struttura aperta e nessuna fonte dà un’altezza dei muri da disegnare. Una sagoma provvisoria di grado D, con copertura e aspetto D, corrisponde a questo riscontro e alla regola. Il record CTRN 2840419 (gronda 11,13 m, 9,35 m sopra il piede), un record di area nulla sulla particella, concorda con Levi. Il campanile sta accanto alla casa di 15,5 m epfl1808-15950, come prima. Un punto di formulazione da cui i gradi non dipendono: dopo aver dato gli 11 m di Levi la scheda dice «Nessuna fonte dà l’altezza del campanile in questa edizione», intendendo l’altezza dei muri da disegnare (seguito più sotto, non bloccante)."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "epfl1808-14856"
+   ],
+   "attributes": [
+    "presence",
+    "height"
+   ],
+   "finding": {
+    "en": "I8 took the housing roof off parcel 14856, an 1808 bell-tower parcel it lists as a placeholder at the storey estimate, height D.",
+    "it": "I8 ha tolto il tetto da abitazione alla particella 14856, una particella di campanile del 1808 che elenca come sagoma provvisoria alla stima dei piani, altezza D."
+   },
+   "source": "bake-i8-corrections.json sweeps (bell-towers) and towers.parcels 14856",
+   "fix": "Not applied by I8.",
+   "evidence": {
+    "en": "The pinned 1808 register lists parcel 14856 as ‘Campanile della Chiesa controscritta’ of the ‘Chiesa sussidiaria di S. Giovanni Elemosinario’ at San Giovanni di Rialto, with a rented shop. That tower still stands: Levi (1890, §75, pp. 45–46) writes ‘Il campanile esistente alto m. 41 fu eretto nell’anno 1393 e compiuto nel 1410’, the pinned revision 146649144 says the church ‘conserva ancora il campanile originario del Trecento’, and CTRN record 2850027 (foot 1.37 m, eaves 35.78 m, height 34.41 m), a zero-area record like San Polo’s, lies on the parcel. Under I8’s rule a standing tower takes its CTRN eaves and is carried back with persistence evidence, and Levi’s 41 m overall agrees with eaves of 35.78 m. bell-towers.json does not list the parcel. Instead the wall stands at 6.2 m, epfl-1808-parcels, CCDDDC, record w20, among 12.4 m houses (epfl1808-14857 touches it), and in the close view no tower shows. It is the failure the re-check after I7 found at San Polo: the grades are honest, but the tower that the register, Levi and the survey give is missing from the edition.",
+    "it": "Il catasto del 1808 fissato registra la particella 14856 come «Campanile della Chiesa controscritta» della «Chiesa sussidiaria di S. Giovanni Elemosinario» a San Giovanni di Rialto, con una bottega d’affitto. Quel campanile è ancora in piedi: Levi (1890, §75, pp. 45–46) scrive «Il campanile esistente alto m. 41 fu eretto nell’anno 1393 e compiuto nel 1410», la revisione fissata 146649144 dice che la chiesa «conserva ancora il campanile originario del Trecento», e il record CTRN 2850027 (piede 1,37 m, gronda 35,78 m, altezza 34,41 m), un record di area nulla come quello di San Polo, cade sulla particella. Secondo la regola di I8 un campanile in piedi prende la gronda CTRN ed è riportato indietro con prove di permanenza, e i 41 m complessivi di Levi concordano con una gronda di 35,78 m. bell-towers.json non elenca la particella. Invece il muro sta a 6,2 m, epfl-1808-parcels, CCDDDC, record w20, fra case di 12,4 m (epfl1808-14857 lo tocca), e nella vista ravvicinata nessun campanile emerge. È il difetto che la riverifica dopo I7 ha trovato a San Polo: i gradi sono onesti, ma il campanile che il catasto, Levi e il rilievo danno manca dall’edizione."
+   },
+   "outcome": "fails"
+  },
+  {
+   "ids": [
+    "epfl1808-14856",
+    "epfl1808-15912",
+    "epfl1808-15951",
+    "osm-1575710792-f6fa751025c864d2",
+    "osm-176512880-ac545bc7724b5fd3",
+    "osm-8154422202-d4c62db875f9a624",
+    "osm-8156214902-98e771def32ff67f"
+   ],
+   "attributes": [
+    "presence",
+    "height",
+    "footprint"
+   ],
+   "finding": {
+    "en": "Every wall that perRow in bake-i8-corrections.json lists for san-polo/1846, compared with I8’s after values, and whether I8’s changes hid, doubled or exposed a neighbour.",
+    "it": "Ogni muro che perRow in bake-i8-corrections.json elenca per san-polo/1846, confrontato con i valori dopo di I8, e se le modifiche di I8 hanno nascosto, raddoppiato o scoperto un vicino."
+   },
+   "source": "bake-i8-corrections.json perRow, entries[17] and sweeps; public/city/tiles z16",
+   "fix": "I8 (PR #348, merge ec5152ca).",
+   "evidence": {
+    "en": "All 7 walls match their after values in presence, height, height source, the six grades and evidence key; footprint areas lie within 1.4 % of them (z16 quantisation). No changed wall overlaps another wall of the edition by more than 0.3 m². No 1808 bell-tower parcel is drawn under a tower outline (parcel 15898 is left out under Sant’Aponal’s two outlines), so no tower is drawn twice, and no raised wall hides a neighbour.",
+    "it": "Tutti i 7 muri corrispondono ai valori dopo per presenza, altezza, fonte dell’altezza, sei gradi e chiave delle evidenze; le aree delle sagome stanno entro l’1,4 % (quantizzazione z16). Nessun muro modificato si sovrappone a un altro muro dell’edizione per più di 0,3 m². Nessuna particella di campanile del 1808 è disegnata sotto una sagoma di campanile (la particella 15898 è esclusa sotto le due sagome di Sant’Aponal), perciò nessun campanile è disegnato due volte, e nessun muro alzato nasconde un vicino."
+   },
+   "outcome": "holds"
+  },
+  {
+   "ids": [
+    "epfl1808-15912",
+    "osm-1575710792-f6fa751025c864d2",
+    "osm-8154422202-d4c62db875f9a624",
+    "osm-8156214902-98e771def32ff67f",
+    "osm-176512880-ac545bc7724b5fd3"
+   ],
+   "attributes": [
+    "height",
+    "roof"
+   ],
+   "finding": {
+    "en": "The coordinator’s same-cause check: for each bell tower whose height is graded C, compare Levi (1890) where he prints a height. I8’s own rule grades the height D where Levi’s overall height and the modern figure disagree, and does not carry a cap back across a dated change to its top.",
+    "it": "La verifica di stessa causa del coordinatore: per ogni campanile con altezza di grado C, confrontare Levi (1890) dove stampa un’altezza. La regola stessa di I8 dà grado D all’altezza dove l’altezza complessiva di Levi e il valore moderno non concordano, e non riporta indietro una cuspide oltre un cambiamento datato della sommità."
+   },
+   "source": "recheck-i8-note, same-cause check 2; bake-i8-corrections.json holds (Levi’s overall heights) and towers; research/data/period-city/bell-towers.json (outlines osm-1388037940-0405fc2f9fe0a4f2, parcels 15970 and 15912)",
+   "fix": "Not applied by I8.",
+   "evidence": {
+    "en": "I8 applies that rule to San Canciano (Levi about 21 m against OpenStreetMap’s 30 m) and San Nicolò dei Mendicoli (about 20 m against 27 m), whose heights are D from 1500 to 1913, and its holds list San Polo among the towers the rule covers. In this edition three towers keep height C although Levi prints an overall height that disagrees. San Polo’s stands at the 27.42 m CTRN eaves where Levi prints 81 m (§146, p. 90), a figure its own card says the survey does not support; it would need a cusp of about 54 m on a shaft about 4.5 m square. The Frari’s stands at OpenStreetMap’s 61 m overall (the shaft osm-1575710792 at 55 m, roof D, and the upper part osm-8154422202 at 60 m under a 1 m cap) where Levi prints ‘alto m. ottanta circa’ (§55, p. 36). Sant’Aponal’s stands at OpenStreetMap’s 34 m overall (osm-8156214902 at 32 m under a 2 m cap, osm-176512880 at 28 m) where Levi prints ‘alto una cinquantina di metri’ (§13, p. 18). Neither the Frari’s nor Sant’Aponal’s card cites Levi. Sant’Aponal also has its own CTRN record, 2842245 (eaves 35.23 m, 33.99 m above its foot), a zero-area record lying on both outlines like San Polo’s 2841160, which the rule puts before OpenStreetMap. No dated change to a drawn cap was found: Levi and the pinned revision 153607032 give Sant’Aponal’s tower as of 1407–1430 and still Gothic, and Levi gives the Frari’s as 1361–1396 with a restoration in 1871, so carrying the caps back holds.",
+    "it": "I8 applica questa regola a San Canciano (Levi circa 21 m contro i 30 m di OpenStreetMap) e a San Nicolò dei Mendicoli (circa 20 m contro 27 m), la cui altezza è D dal 1500 al 1913, e le sue holds elencano San Polo fra i campanili a cui la regola si applica. In questa edizione tre campanili mantengono l’altezza C benché Levi stampi un’altezza complessiva che non concorda. Quello di San Polo sta alla gronda CTRN di 27,42 m dove Levi stampa 81 m (§146, p. 90), un valore che la sua stessa scheda dice non confermato dal rilievo; richiederebbe una cuspide di circa 54 m su una canna di circa 4,5 m di lato. Quello dei Frari sta ai 61 m complessivi di OpenStreetMap (la canna osm-1575710792 a 55 m, copertura D, e la parte alta osm-8154422202 a 60 m sotto una cuspide di 1 m) dove Levi stampa «alto m. ottanta circa» (§55, p. 36). Quello di Sant’Aponal sta ai 34 m complessivi di OpenStreetMap (osm-8156214902 a 32 m sotto una cuspide di 2 m, osm-176512880 a 28 m) dove Levi stampa «alto una cinquantina di metri» (§13, p. 18). Né la scheda dei Frari né quella di Sant’Aponal citano Levi. Sant’Aponal ha anche un proprio record CTRN, il 2842245 (gronda 35,23 m, 33,99 m sopra il piede), un record di area nulla che cade su entrambe le sagome come il 2841160 di San Polo, che la regola antepone a OpenStreetMap. Non si è trovato alcun cambiamento datato a una cuspide disegnata: Levi e la revisione fissata 153607032 danno il campanile di Sant’Aponal del 1407–1430 e ancora gotico, e Levi dà quello dei Frari del 1361–1396 con un restauro nel 1871, perciò riportare indietro le cuspidi regge."
+   },
+   "outcome": "fails"
+  }
+ ],
+ "sameCause": {
+  "en": "The Levi cause reaches San Polo’s tower in every edition from 1500 to 1913, the Frari’s from 1500 to c. 1886 (its 1913 model already has height D) and Sant’Aponal’s from 1500 to 1913. Outside San Polo it may reach any tower graded C for which Levi prints an overall height; this re-check did not test those. The standing-tower cause reaches San Giovanni Elemosinario’s parcel 14856 in all eight San Polo editions (nothing in 1500, c. 1729, 1997 and Today; a 6.2 m placeholder from 1846 to 1913). The 1997 and Today records give the card cause of the tower volumes.",
+  "it": "La causa di Levi raggiunge il campanile di San Polo in ogni edizione dal 1500 al 1913, quello dei Frari dal 1500 al 1886 circa (il suo modello del 1913 ha già altezza D) e quello di Sant’Aponal dal 1500 al 1913. Fuori da San Polo può raggiungere ogni campanile di grado C di cui Levi stampi un’altezza complessiva; questa riverifica non li ha controllati. La causa dei campanili in piedi raggiunge la particella 14856 di San Giovanni Elemosinario in tutte le otto edizioni di San Polo (nulla nel 1500, nel 1729 circa, nel 1997 e oggi; una sagoma provvisoria di 6,2 m dal 1846 al 1913). I record del 1997 e di oggi danno la causa della scheda dei volumi di campanile."
+ },
+ "visual": {
+  "cameras": [
+   "san-polo-1846-overview",
+   "san-polo-1846-boundary"
+  ],
+  "closerViews": "San Polo’s tower (12.32947, 45.43695, z18, pitch 57, bearing 30), San Giovanni Elemosinario (12.33450, 45.43884, z18, pitch 57, bearing 230), Sant’Aponal (12.33229, 45.43805, z18, pitch 57, bearing 30) and San Tomà (12.32744, 45.43580, z18, pitch 57, bearing 30); the Frari’s walls are the same tile features as in 1500, whose close view applies",
+  "result": {
+   "en": "San Polo’s tower now rises flat-topped well above the 12.4 m houses round the campo. San Giovanni Elemosinario’s tower does not show beside the Rialto market, a visible error. The Frari’s tower stands with its 60 m upper part beside the 55 m shaft and a small cap, and Sant’Aponal’s with its 2 m cap over the 28 m part. The fixed views show no floating, water-borne, doubled or anachronistic geometry, and #349’s quays, ripples and lagoon fade show nothing wrong.",
+   "it": "Il campanile di San Polo ora sale piano ben sopra le case di 12,4 m attorno al campo. Il campanile di San Giovanni Elemosinario non emerge accanto al mercato di Rialto, un errore visibile. Il campanile dei Frari sta con la parte alta di 60 m accanto alla canna di 55 m e una piccola cuspide, e quello di Sant’Aponal con la cuspide di 2 m sopra la parte di 28 m. Le inquadrature fisse non mostrano geometria galleggiante, sull’acqua, doppia o anacronistica, e le rive, le increspature e la dissolvenza della laguna di #349 non mostrano nulla di sbagliato."
+  },
+  "screenshotsCommitted": false
+ },
+ "visibleErrors": 1,
+ "verdict": "corrections-required",
+ "checksRun": [
+  "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass), and the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+  "`git diff --stat ec5152ca 11282d1e -- public/city/tiles public/roofscape` is empty: the shipped tiles and roofscape are I8’s.",
+  "Only the San Polo box of public/city/tiles at 11282d1e decoded at z16 with @mapbox/vector-tile (columns 35010–35015, rows 23458–23465, 148,796 features); each wall–edition unioned across tiles and measured in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0.",
+  "The 44 wall–editions that perRow in bake-i8-corrections.json lists for the eight San Polo rows compared with the after values of entries[17] and of the bell-towers and church-parcels sweeps: 0 mismatches in presence, height, height source, the six grades and evidence key; footprint areas within 1.4 % (z16 quantisation).",
+  "Overlaps of every changed wall with all other walls of its edition: none above 0.3 m²; walls over 12 m within 4 m listed; every San Polo 1808 bell-tower parcel in towers.parcels (827, 14856, 15898, 15912, 15951) checked for a doubled tower or a housing roof graded C.",
+  "Cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every wall–edition of the 13 walls that perRow lists for San Polo (110 cards), and for the other tower volumes campanile-epfl1808-15819, -15839, -15886 and -15992 (28 cards).",
+  "The pinned 1808 register entries (venice_1808_landregister_textual_entries.csv, SHA-256 846f009f…021f31, as scripts/period_city/bake.py pins it) read for parcels 14856, 15890, 15898, 15901, 15912, 15937 and 15951.",
+  "CTRN records 2841160, 2850027, 2842245, 2840419 and 2840523 and every record of at least 15 m within 3–6 m of the tower parcels and outlines read from research/data/ctrn-venice.json.gz (piede is the foot, gronda the eaves); bell-towers.json, tile-evidence.json records w4, w5, w14, w15, w20, w25, w26 and w33 and scripts/city-geography.py tower_volumes read.",
+  "Levi (1890) read in archive.org’s full text of icampanilidivene00levi on 8 December 2026: §13 p. 18 (Sant’Apollinare), §55 p. 36 (the Frari), §56 (San Gallo, for ‘campanile alla romana’), §75 pp. 45–46 (San Giovanni Elemosinario), §146 p. 90 (San Polo) and §173 p. 106 (San Tomà), page numbers checked against the running heads and Levi’s index.",
+  "Pinned it.wikipedia revisions read on 8 December 2026: Chiesa di San Polo (Venezia) 153269450, Chiesa di San Giovanni Elemosinario 146649144 and Chiesa di Sant’Aponal 153607032.",
+  "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build`, then `vite preview` on 127.0.0.1:4313 (stopped afterwards), then generateReviewGallery from scripts/review-cameras.mjs through the heavy gate in Chrome at 1280×800 with a San Polo plan: the 16 fixed district views (overview and boundary, src/review-cameras.js) and 20 close views of San Polo’s, San Giovanni Elemosinario’s, the Frari’s, Sant’Aponal’s and San Tomà’s towers.",
+  "After writing the records, on this branch: `npm run lint` exits 0, and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` reports 883 tests, 883 pass, 0 fail (run on these records before this line was added to checksRun)."
+ ],
+ "sourcesOpened": [
+  "https://archive.org/stream/icampanilidivene00levi/icampanilidivene00levi_djvu.txt",
+  "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+  "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Polo_(Venezia)&oldid=153269450",
+  "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Elemosinario&oldid=146649144",
+  "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Aponal&oldid=153607032"
+ ],
+ "bakeCorrections": [
+  {
+   "cause": "bell-towers: a standing bell tower left at a placeholder or not drawn",
+   "ids": [
+    "epfl1808-14856"
+   ],
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "attribute": "presence, height",
+   "finding": "San Giovanni Elemosinario’s bell tower of 1393–1410 still stands (Levi 1890, §75, pp. 45–46, 41 m overall; it.wikipedia revision 146649144), and CTRN record 2850027 puts its eaves at 35.78 m on the 1808 parcel 14856, yet San Polo draws nothing there in 1500, c. 1729, 1997 and Today and a 6.2 m placeholder from 1846 to 1913. bell-towers.json lists the parcel neither in parcels nor in volumes.",
+   "change": "Add parcel 14856 to bell-towers.json parcels with CTRN record 2850027 (eaves 35.78 m) and Levi’s pages 45–46, carried back as a standing tower in every edition from 1500 to 1913 at the CTRN eaves, flat with the roof graded D, and to volumes for 1997 and Today, as I8 does for San Polo. Levi’s 41 m overall agrees with the eaves, so height C holds. Re-bake, then re-check parcel 14856 in all eight editions.",
+   "blocking": true,
+   "needsRebake": true
+  },
+  {
+   "cause": "bell-towers: heights graded C where Levi’s overall height disagrees with the modern figure",
+   "ids": [
+    "epfl1808-15912",
+    "osm-1575710792-f6fa751025c864d2",
+    "osm-8154422202-d4c62db875f9a624",
+    "osm-8156214902-98e771def32ff67f",
+    "osm-176512880-ac545bc7724b5fd3"
+   ],
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "attribute": "height (and Sant’Aponal’s height value)",
+   "finding": "San Polo’s tower (Levi 81 m, p. 90, against CTRN eaves of 27.42 m), the Frari’s (about 80 m, p. 36, against OpenStreetMap’s 61 m) and Sant’Aponal’s (about 50 m, p. 18, against OpenStreetMap’s 34 m) keep height C, where I8’s own rule, applied to San Canciano and San Nicolò dei Mendicoli, grades it D. The Frari’s and Sant’Aponal’s cards do not cite Levi. Sant’Aponal stands at OpenStreetMap’s 32 m eaves although its own CTRN record 2842245 gives 35.23 m.",
+   "change": "Grade the height D, with a card that gives Levi’s figure and says it disagrees, as bell-towers.json does for San Canciano and San Nicolò dei Mendicoli: San Polo’s tower from 1500 to 1913, the Frari’s two outlines from 1500 to c. 1886 and Sant’Aponal’s two outlines from 1500 to 1913. Keep C only where a cited source settles the disagreement. Stand Sant’Aponal’s walls at the eaves of CTRN record 2842245, as the rule requires of a standing tower with a survey record, or record why OpenStreetMap’s eaves are kept. The grades are tile properties, so this needs a re-bake.",
+   "blocking": true,
+   "needsRebake": true
+  },
+  {
+   "cause": "card wording",
+   "ids": [
+    "epfl1808-15951"
+   ],
+   "editions": [
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "attribute": "height (card text)",
+   "finding": "San Tomà’s card gives Levi’s 11 m for the bell-cote restored in 1809 and then says ‘No source gives the tower’s height in this edition’.",
+   "change": "Say that no source gives the height of walls to draw, and that Levi’s ‘campanile alla romana’ is a bell-cote 11 m high overall. Text only; no grade changes; it rides with the next bake.",
+   "blocking": false,
+   "needsRebake": false
+  }
+ ],
+ "registryEntry": {
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
+  "date": "2026-12-08",
+  "note": {
+   "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
+   "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+  },
+  "record": "/reviews/district-audits/san-polo-1846-independent-final-recheck-i8.json"
+ }
+}
