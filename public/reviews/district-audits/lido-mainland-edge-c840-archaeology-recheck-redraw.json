@@ -500,12 +500,12 @@
     "Baseline cited, not re-run: on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass); the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
     "node scripts/audit-early-polygons.mjs on 11282d1e: exit 0; 421–c. 840 report no edition errors and 0 geometry errors.",
     "node scripts/audit-early-polygons.mjs on an extract of 9accdb20 (first parent of the #351 merge) for the before-and-after comparison: exit 0.",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py uv run --with shapely==2.2.0 python -B build.py on a temporary copy of research/data/early-lagoon and its inputs: exit 0, geometry.json (d8e1ef0c…) and waterway-banks.json (459cb442…) byte-identical.",
+    "heavy.py uv run --with shapely==2.2.0 python -B build.py on a temporary copy of research/data/early-lagoon and its inputs: exit 0, geometry.json (d8e1ef0c…) and waterway-banks.json (459cb442…) byte-identical.",
     "uv run --with shapely==2.2.0: site-over-terrain overlays at low, working and high water, site-to-channel distances, and straight-edge and band measurements of the 2002 channel record.",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build: exit 0; vite preview on 127.0.0.1:4318; PLAYWRIGHT_CHROMIUM_CHANNEL=chrome python3 -I ~/.t3/scratch/heavy-gate/heavy.py node with scripts/review-cameras.mjs filtered to the northern and Lido rows plus four close views: 32 images; preview stopped.",
+    "heavy.py npm run build: exit 0; vite preview on 127.0.0.1:4318; PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node with scripts/review-cameras.mjs filtered to the northern and Lido rows plus four close views: 32 images; preview stopped.",
     "earlyLandscapeCard rendered in English and Italian for the 2002 channel, salt marsh and open basin records.",
     "After writing the records: npm run lint — exit 0, no problems.",
-    "After writing the records: python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js — # tests 883, # pass 883, # fail 0 (exit 0)."
+    "After writing the records: heavy.py node --test --test-concurrency=4 test/*.test.js — # tests 883, # pass 883, # fail 0 (exit 0)."
   ],
   "sourcesOpened": [
     "Sarretta et al. (2015), Bathymetry of Lagoon of Venice, 2002, doi:10.6084/m9.figshare.1293558.v3: figshare API record and DataCite record (reference date 2002, EPSG:3004, Magistrato alle Acque data elaborated as in Sarretta et al. 2010, CC BY 4.0). The 56 MB raster was not downloaded.",

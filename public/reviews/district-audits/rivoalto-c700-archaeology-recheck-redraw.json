@@ -60,7 +60,7 @@
     {
       "id": "derivation",
       "result": "passed",
-      "detail": "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py` and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py` regenerate rivoalto-archipelago.json, geometry.json and waterway-banks.json with no diff (git status clean). `node scripts/audit-early-polygons.mjs` exits 0 with no edition error and no geometry error in 421–c. 840. bathymetry.py was not re-run: the 2002 raster is not in the checkout."
+      "detail": "`heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py` and `heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py` regenerate rivoalto-archipelago.json, geometry.json and waterway-banks.json with no diff (git status clean). `node scripts/audit-early-polygons.mjs` exits 0 with no edition error and no geometry error in 421–c. 840. bathymetry.py was not re-run: the 2002 raster is not in the checkout."
     },
     {
       "id": "terrain-records",
@@ -464,11 +464,11 @@
   "checksRun": [
     "Baseline on 11282d1e, cited and not repeated: the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
     "node scripts/audit-early-polygons.mjs (exit 0; no edition or geometry error in 421–c. 840)",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py (no diff)",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py (no diff)",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build (built; used for the local preview only)",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py node <headless Chrome script> against vite preview on 127.0.0.1:4317 (11 views)",
-    "After writing the records: npm run lint (clean) and python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js (883 of 883 pass, # fail 0). The 421 and c. 540 notes were reworded afterwards (“Nine of the 10”); JSON parse and lint re-checked."
+    "heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py (no diff)",
+    "heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py (no diff)",
+    "heavy.py npm run build (built; used for the local preview only)",
+    "heavy.py node <headless Chrome script> against vite preview on 127.0.0.1:4317 (11 views)",
+    "After writing the records: npm run lint (clean) and heavy.py node --test --test-concurrency=4 test/*.test.js (883 of 883 pass, # fail 0). The 421 and c. 540 notes were reworded afterwards (“Nine of the 10”); JSON parse and lint re-checked."
   ],
   "registryEntry": {
     "status": "corrections-required",

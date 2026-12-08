@@ -174,13 +174,13 @@
   "verdict": "corrections-required",
   "checksRun": [
     "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass), and the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
+    "heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
     "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile over columns 35009–35014 and rows 23460–23465 (51,480 wall pieces), unioned per wall and edition and measured in UTM 33N with Shapely 2.2 and pyproj 3.8: all 59 wall–row pairs that perRow lists for the eight Dorsoduro rows, and every other edition their entries give, equal I8’s after values in height, height source, grades and evidence key, with footprint areas within 1.5 per cent.",
     "Overlaps of every listed wall with every other wall of its edition measured with an STRtree; walls over 12 m within 4 m of each changed tower listed; CTRN records within 3 m matched from research/data/ctrn-venice.json.gz.",
     "Cards rendered with featureCard (src/review-reader.js) in English and Italian for every listed wall and edition, and for the other campanile-epfl1808 volumes in the tiles.",
     "Local preview of the build on 127.0.0.1:4314 (vite preview, stopped afterwards) captured in one gated Chrome run through Playwright: the district overview and boundary cameras (districtCamera) for every row and closer views at zoom 18, pitch 58, bearing 30 of each changed tower; six closer views first taken at zoom 18.3 fell back to the place camera and were retaken at zoom 18 with a check that the camera held.",
     "npm run lint after writing the records: clean (eslint src scripts test e2e *.js, no output).",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
+    "heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
   ],
   "sourcesOpened": [
     "https://archive.org/stream/icampanilidivene00levi/icampanilidivene00levi_djvu.txt",

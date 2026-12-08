@@ -270,14 +270,14 @@
   "verdict": "corrections-required",
   "checksRun": [
     "Baseline on 11282d1e, cited, not re-run: the coordinator’s `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread’s `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
-    "z16 tiles of the box 12.303–12.3427° E, 45.4318–45.4494° N (42 tiles, 132,074 features) decoded with @mapbox/vector-tile through `python3 -I ~/.t3/scratch/heavy-gate/heavy.py`; every I8 change on the 30 perRow walls of the 14 rows compared with the tiles: 103 wall–editions, 0 mismatches; overlaps measured against every wall of each edition with Shapely 2.2 in UTM 33N.",
+    "z16 tiles of the box 12.303–12.3427° E, 45.4318–45.4494° N (42 tiles, 132,074 features) decoded with @mapbox/vector-tile through `heavy.py`; every I8 change on the 30 perRow walls of the 14 rows compared with the tiles: 103 wall–editions, 0 mismatches; overlaps measured against every wall of each edition with Shapely 2.2 in UTM 33N.",
     "Roof meshes of public/roofscape probed within 2.5 m of each changed tower in every edition: caps reach their tagged tops, flat tops stop at the eaves, no tower carries a house roof.",
     "ARPAV CTRN v_edifici queried (GetFeatureInfo) around each changed tower and around San Giacomo dall’Orio’s house; OpenStreetMap ways 331813853, 138841821, 815803981, 138804232, 138802555, 819466425 and 816637284 read from the API.",
     "Pinned EPFL 1808 register files downloaded and checked against the bake’s sha256 (846f009f…, 144775c7…); entries of geometries 15825, 15824, 15839, 15841, 15845, 15929, 7989 and 11269 read.",
     "Cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every changed wall–edition and the garden.",
-    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` (one gated build for the preview), built in 4.88 s; `vite preview` on port 4316, stopped after use.",
-    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome python3 -I ~/.t3/scratch/heavy-gate/heavy.py node <scratch>/gallery.mjs http://127.0.0.1:4316/ <scratch>`: generateReviewGallery from scripts/review-cameras.mjs with the 14 rows’ fixed cameras, 23 close tower views at two bearings and the garden at two angles, 92 images in Chrome at 1280×800 (not committed).",
-    "After the 14 records were written, on 11282d1e plus these records: `npm run lint` clean; `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js`: # tests 883, # pass 883, # fail 0."
+    "`heavy.py npm run build` (one gated build for the preview), built in 4.88 s; `vite preview` on port 4316, stopped after use.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node <scratch>/gallery.mjs http://127.0.0.1:4316/ <scratch>`: generateReviewGallery from scripts/review-cameras.mjs with the 14 rows’ fixed cameras, 23 close tower views at two bearings and the garden at two angles, 92 images in Chrome at 1280×800 (not committed).",
+    "After the 14 records were written, on 11282d1e plus these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js`: # tests 883, # pass 883, # fail 0."
   ],
   "sourcesOpened": [
     "Cesare Augusto Levi, I campanili di Venezia (1890), https://archive.org/details/icampanilidivene00levi: page images n20 (p. 19, Santi Apostoli), n40 (p. 39, the Gesuiti), n41 (p. 40, San Giacomo dall’Orio), n42 (p. 41, San Giobbe) and n76 (p. 75, the Misericordia), and the OCR text for pp. 22, 27–28, 33–34, 38, 47, 81, 103 and 104, read 8 December 2026",

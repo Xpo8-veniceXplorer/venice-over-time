@@ -126,14 +126,14 @@
   "verdict": "passed",
   "checksRun": [
     "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass), and the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
+    "heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
     "research/data/early-lagoon/geometry.json compared between e2d27883 and 11282d1e cell by cell in UTM 33N with Shapely 2.2 and pyproj 3.8.",
     "The flats|basin edge sampled every 5 m against public/city/shore/1500 decoded at z14 and against research/data/period-city/blocks-1500.geojson.gz.",
     "Every feature and landmark part of research/data/period-city/blocks-c1200.geojson.gz tested against the new water and the basin cells, before and after.",
     "Cards rendered with earlyLandscapeCard in English and Italian at low, working and high water.",
     "Local preview on 127.0.0.1:4314 (stopped afterwards), one gated Chrome run through Playwright.",
     "npm run lint after writing the records: clean (eslint src scripts test e2e *.js, no output).",
-    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
+    "heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
   ],
   "sourcesOpened": [
     "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353"

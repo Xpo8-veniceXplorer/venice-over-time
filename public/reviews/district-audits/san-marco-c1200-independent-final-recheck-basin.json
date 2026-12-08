@@ -124,14 +124,14 @@
   "verdict": "passed",
   "checksRun": [
     "Coordinator’s baseline on 11282d1e, cited and not repeated (recheck-i8-note.md): `npm run lint` and `npm run typecheck` clean, `npm test` 883 of 883 pass; the status thread’s `node --test --test-concurrency=4 test/*.test.js` 883 of 883 pass and `npm run build` builds cleanly.",
-    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
+    "`heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
     "research/data/early-lagoon/geometry.json compared between e2d27883 and 11282d1e for every edition: 421 to c. 840 and 1500 unchanged; in c. 1200 and c. 1346 the changed cells measured in UTM 33N with Shapely 2.2 and pyproj 3.8 against medieval-edges.json.",
     "Class beneath every site record of earlySiteFeatures (src/early-sites.js) in low, working and high water, from the topmost cell of geometry.json before and after #353.",
     "Every block group of research/data/period-city/blocks-c1200.geojson.gz tested against the basin outside the built-ground cells.",
     "Terrain cards rendered with earlyLandscapeCard (src/early-reader.js) in English and Italian for the basin and southern Rivoalto cells in each water scenario.",
     "Local release build served with `vite preview` on 127.0.0.1:4312 and captured with Playwright (Chrome) through the heavy gate; the server was stopped afterwards.",
-    "After writing these records: `npm run lint` and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
-    "Result on 11282d1e with these records: `npm run lint` clean; `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
+    "After writing these records: `npm run lint` and `heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
+    "Result on 11282d1e with these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
   ],
   "sourcesOpened": [
     "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353"

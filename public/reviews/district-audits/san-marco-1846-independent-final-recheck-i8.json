@@ -207,7 +207,7 @@
   "verdict": "corrections-required",
   "checksRun": [
     "Coordinator’s baseline on 11282d1e, cited and not repeated (recheck-i8-note.md): `npm run lint` and `npm run typecheck` clean, `npm test` 883 of 883 pass; the status thread’s `node --test --test-concurrency=4 test/*.test.js` 883 of 883 pass and `npm run build` builds cleanly.",
-    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
+    "`heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
     "Walls of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every ID that bake-i8-corrections.json lists for San Marco under perRow and acceptedRowsTouched: presence, height, base, height_source, height_method, the six grades, evidence key and taper_rise agree at every zoom and match the after-values of entries[12], [13], [15], [16], [19], [20], [25], [27], [30] and sweeps[0], [1]. Footprints measured in UTM 33N agree with the outcome record within the z16 quantisation (0.1–0.6 m²).",
     "Every wall, roof and ridge feature in the z16 tiles covering 12.324–12.347° E, 45.426–45.441° N compared between 9f3773de (I8’s base) and 11282d1e for every edition, ignoring evidence keys renumbered only: 79 IDs differ, all listed in perRow or acceptedRowsTouched; in San Marco they are exactly the IDs perRow lists.",
     "Cards rendered with featureCard (src/review-reader.js) in Node in English and Italian from each wall’s z16 tile properties, 131 wall–editions; English and Italian notes compared for figures and doubled words.",
@@ -217,8 +217,8 @@
     "Levi (1890) read in the archive.org full text and checked against the page scans for §17, §67 (p. 42), §117, §136, §147, §158 (pp. 99–100), §171 (p. 105) and §176.",
     "Local release build served with `vite preview` on 127.0.0.1:4312 and captured with Playwright (Chrome) through the heavy gate: the san-marco overview and boundary cameras for every edition and 70 closer views; the server was stopped afterwards.",
     "The #353 garden: the registered plan tiles of the edition (public/maps/v1) cropped around the Giardinetti Reali with the outline of src/city-gardens.js drawn over them; Conoscere Venezia’s page opened; every wall of the z16 tiles tested against the outline; the card rendered with featureCard in English and Italian.",
-    "After writing these records: `npm run lint` and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
-    "Result on 11282d1e with these records: `npm run lint` clean; `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
+    "After writing these records: `npm run lint` and `heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
+    "Result on 11282d1e with these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
   ],
   "sourcesOpened": [
     "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33578%2C45.43268%2C12.33638%2C45.43328&width=256&height=256&x=128&y=128&buffer=40&format=image%2Fpng&info_format=application%2Fjson&feature_count=20",
