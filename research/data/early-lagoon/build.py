@@ -11,7 +11,8 @@ from shapely.geometry.polygon import orient
 
 from landforms import (
     ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES, CHANNELS,
-    CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET, SITES_BEFORE_900,
+    CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET, SAN_MARCO_BASIN_REACH,
+    SITES_BEFORE_900,
 )
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
@@ -224,6 +225,12 @@ def edition(era, index, levels):
             "central2017 central1999 woodcut1500 menichelli-arsenale", -.23,
             olivolo.intersection(Polygon(CASTELLO_EAST_SECTOR)),
         ))
+    if any(zone[0] == "san-marco-basin" for zone in zones):
+        # The basin reaches the dated edges of built ground. The edges and the dated Giudecca Canal keep their own ground.
+        town = unary_union([shape(EDGES["edges"][area][era]["geometry"]) for area in EDGES["areas"]])
+        giudecca = next(zone[-1] for zone in zones if zone[0] == "giudecca-channel")
+        reach = unary_union([Polygon(ring) for ring in SAN_MARCO_BASIN_REACH]).difference(town).difference(giudecca)
+        zones = [(*zone[:-1], zone[-1].union(reach)) if zone[0] == "san-marco-basin" else zone for zone in zones]
     zones.extend(
         (zone, en, it, refs, -1.35, shape(CHANNEL_OUTLINES[zone]) if smooth and zone in CHANNEL_OUTLINES
          else channel_polygon(points, width, smooth))

@@ -251,8 +251,9 @@ LAND_FORMS = [
     ("giudecca-channel", "Giudecca Canal · rivus vicanus", "Canale della Giudecca · rivus vicanus",
      "giudecca-eufemia med-paolino", (None,None,None,None,-1.35,-1.35,None),
      MEDIEVAL_SURFACES["medieval-giudecca-channel"][0]),
-    # The post-Ziani basin widens seaward of the Molo and joins the canal mouth.
-    ("san-marco-basin", "San Marco basin", "Bacino di San Marco", "palazzo-muve san-marco-phases central2017",
+    # The post-Ziani basin widens seaward of the Molo and joins the canal mouth. build.py extends it
+    # to the dated edges of built ground with SAN_MARCO_BASIN_REACH.
+    ("san-marco-basin", "San Marco basin", "Bacino di San Marco", "palazzo-muve san-marco-phases central2017 medieval-edges",
      (None,None,None,None,-1.35,-1.35,None), [
         (12.3387,45.43138),(12.3386,45.43225),(12.33905,45.43320),(12.33972,45.43334),
         (12.34093,45.43358),(12.34165,45.43336),(12.34245,45.43302),(12.3446,45.43279),
@@ -284,6 +285,37 @@ CUT_BY_CHANNELS = {
     "western-flats", "landward-marsh", "torcello-delta", "northern-margin", "treporti-flats", "murano-flats",
     "rivoalto-flats", "dorsoduro-flats",
 }
+
+# The basin's reach to the dated edges of built ground, which follow the 1500 waterfront. One ring runs
+# from the Molo along the San Marco shore to the Grand Canal mouth, round the Dogana and along the Zattere
+# to where the dated Giudecca Canal meets the shore. The other lies off the Riva degli Schiavoni from the
+# Ponte della Paglia to Ca' di Dio, east of the palace frontage. On the San Marco shore and the Riva each
+# ring reaches about 20 m inland, and build.py removes the edges and the dated Giudecca Canal from it, so
+# the edges set the waterfront. On the Dorsoduro side the ring follows the 1500 shore facing the basin and
+# the Giudecca Canal about 2 m out, since the c. 1200 edge leaves the Dogana point and the Saloni outside
+# the built ground. The Grand Canal side of the Salute and the Dogana keeps its proxy.
+SAN_MARCO_BASIN_REACH = [
+    [
+        (12.33340,45.43125),(12.33720,45.43125),(12.33724,45.43104),(12.33692,45.43101),(12.33712,45.43099),
+        (12.33713,45.43097),(12.33713,45.43093),(12.33580,45.43030),(12.33561,45.43004),(12.33452,45.42917),
+        (12.33409,45.42894),(12.33299,45.42851),(12.33291,45.42851),(12.33284,45.42847),(12.33253,45.42841),
+        (12.33199,45.42835),(12.33163,45.42835),(12.32981,45.42859),(12.32883,45.42883),(12.32875,45.42887),
+        (12.32868,45.42886),(12.32767,45.42911),(12.32725,45.42917),(12.32696,45.42924),(12.32689,45.42928),
+        (12.32629,45.42941),(12.32620,45.42939),(12.32574,45.42951),(12.32570,45.42963),(12.32562,45.42969),
+        (12.32557,45.42968),(12.32540,45.42963),(12.32362,45.43007),(12.32352,45.43004),(12.32230,45.43015),
+        (12.32206,45.43021),(12.32203,45.43024),(12.32208,45.43038),(12.32204,45.43047),(12.32168,45.43058),
+        (12.32052,45.43078),(12.32044,45.43076),(12.32038,45.43068),(12.32124,45.43046),(12.32152,45.43031),
+        (12.32120,45.43040),(12.32120,45.43000),(12.32400,45.42850),(12.33130,45.42700),(12.33810,45.42660),
+        (12.34100,45.42720),(12.34010,45.42870),(12.34070,45.43066),(12.34022,45.43125),(12.33870,45.43138),
+        (12.33860,45.43225),(12.33905,45.43320),(12.33820,45.43290),(12.33780,45.43270),(12.33620,45.43220),
+        (12.33400,45.43190),(12.33340,45.43180),
+    ],
+    [
+        (12.34120,45.43370),(12.34310,45.43395),(12.34450,45.43400),(12.34670,45.43383),(12.34780,45.43360),
+        (12.34990,45.43255),(12.35000,45.43200),(12.34750,45.43260),(12.34460,45.43270),(12.34245,45.43295),
+        (12.34165,45.43330),
+    ],
+]
 
 # Ground inside the dated edges of built ground (research/data/period-city/medieval-edges.json)
 # that the proxies above leave wet at working water. The edges take precedence, so

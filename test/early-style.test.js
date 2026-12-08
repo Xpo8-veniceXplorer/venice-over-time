@@ -7,10 +7,13 @@ import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-r
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing, torcelloHouses } from '../src/early-sites.js'
 import { earlyStyle } from '../src/early-style.js'
+import { cityStyle } from '../src/city-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
 import { appearanceFor, periodMaterials } from '../src/period-materials.js'
 import { torcelloHouseReading } from '../src/state.js'
+
+globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 
 /** Build styles as a browser with the canvas APIs the textures need would. */
 function withTextures(run) {
@@ -437,4 +440,22 @@ test('dated canals feather into the flats beside them, and the medieval rii carr
     }
     assert.ok(!withTextures(() => earlyStyle(era, { grade: 'appearance' })).layers.some(layer => layer.id === 'early-site-water-fade'))
   }
+})
+
+test('from c. 1200 the built city stands on the 1500 to Today ground; earlier settlements keep their own', () => {
+  const cityGround = cityStyle('1500').layers.find(layer => layer.id === 'city-paper').paint['background-color']
+  const colour = (style, layerId, source, id) => {
+    const { properties } = style.sources[source].data.features.find(feature => feature.properties.id === id)
+    const layer = style.layers.find(layer => layer.id === layerId)
+    return createExpression(layer.paint['fill-color']).value.evaluate({ zoom: 16 }, { type: 3, properties })
+  }
+  for (const era of ['c1200', 'c1346']) {
+    for (const water of ['low', 'working', 'high']) {
+      const style = earlyStyle(era, { water })
+      assert.equal(colour(style, 'early-ground', 'early-landscape', `${era}-rivoalto-north-1`), cityGround, `${era} ${water}`)
+      assert.equal(colour(style, 'early-site', 'early-sites', 'medieval-rialto-market-open'), cityGround, `${era} ${water}`)
+    }
+  }
+  const settlement = colour(earlyStyle('c840'), 'early-ground', 'early-landscape', 'c840-san-marco-settlement-ground-1')
+  assert.notEqual(settlement, cityGround)
 })

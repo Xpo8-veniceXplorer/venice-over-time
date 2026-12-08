@@ -34,6 +34,9 @@ const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-grou
 // The barrier islands between the lagoon and the sea read as dunes.
 const dunes = ['lido-barrier', 'east-barrier', 'san-nicolo-shore']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
+// From c. 1200 the settled ground is the built city, so it takes the 1500 to Today
+// ground colour (palettes.plain.land in city-style.js) under the same settled texture.
+const cityGround = '#c4baa9'
 
 /** Blend two hex colours. */
 function mix(from, to, share) {
@@ -141,8 +144,9 @@ export function earlyStyle(eraId, {
     ['==', ['index-of', 'built-ground-', ['get', 'zone']], 0]]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const dune = ['all', ['==', ['get', 'classification'], 'land'], ['in', ['get', 'zone'], ['literal', dunes]]]
+  const settledColor = medieval ? cityGround : colors.settled
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const groundColor = ['case', settled, colors.settled, dune, colors.dune, classColor]
+  const groundColor = ['case', settled, settledColor, dune, colors.dune, classColor]
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
   const landscapeEdge = {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
@@ -334,7 +338,7 @@ export function earlyStyle(eraId, {
   const naturalSiteColor = ['case', hasVolume, ['get', 'wall_colour'],
     siteMarker, ['coalesce', ['get', 'surfaceColour'], 'rgba(121, 94, 80, 0.16)'],
     ['match', ['get', 'kind'], 'water', channelColor, 'marsh', colors.marsh,
-      'surface', ['get', 'surfaceColour'], colors.settled]]
+      'surface', ['get', 'surfaceColour'], settledColor]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const separateBank = ['any', ['boolean', ['get', 'separateBankLine'], false],
     ['in', ['get', 'id'], ['literal', eraId === 'c1200'

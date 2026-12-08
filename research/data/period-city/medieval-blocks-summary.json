@@ -232,12 +232,12 @@
     ],
     "removedM2": {
       "arsenale-vecchio-ground": 18881,
-      "c1200-giudecca-channel-1": 2044,
+      "c1200-giudecca-channel-1": 2045,
       "c1200-lagoon-1": 1084,
       "c1200-medieval-grand-canal-1": 6870,
       "c1200-olivolo-channel-1": 2419,
       "c1200-olivolo-channel-2": 1,
-      "c1200-san-marco-basin-1": 4644,
+      "c1200-san-marco-basin-1": 9264,
       "c1200-san-marco-basin-2": 0,
       "c1200-san-marco-basin-3": 0,
       "crociferi-islet": 2763,
@@ -450,7 +450,7 @@
       "outsideOrCut": 1251,
       "sliver": 1062
     },
-    "gzipBytes": 891484,
+    "gzipBytes": 891470,
     "landmarks": {
       "campanili": [
         "san-nicolo-dei-mendicoli",
@@ -549,7 +549,7 @@
     "removedM2": {
       "arsenale-nuovo-ground": 51646,
       "bake-santa-chiara": 3538,
-      "c1346-giudecca-channel-1": 37283,
+      "c1346-giudecca-channel-1": 37282,
       "c1346-lagoon-1": 3931,
       "c1346-lagoon-2": 327,
       "c1346-medieval-grand-canal-1": 6870,
@@ -559,7 +559,7 @@
       "c1346-olivolo-channel-4": 234,
       "c1346-olivolo-channel-5": 12,
       "c1346-olivolo-channel-6": 355,
-      "c1346-san-marco-basin-1": 15983,
+      "c1346-san-marco-basin-1": 20649,
       "c1346-san-marco-basin-2": 0,
       "c1346-san-marco-basin-3": 21,
       "ducal-baptistery-works": 153,
@@ -629,7 +629,7 @@
     "blocks-1500.geojson.gz": "be4e9a620027de25c69ff0e79283fb6cacf575a6a246900b8599e306718f5b1e",
     "canals-c1200.geojson.gz": "a80a31d81e0da7976f6f0589b51a3743a306dfa5f1a2ad206b4f66a0784c9bff",
     "canals-c1346.geojson.gz": "d640aa93ce2684865d432b552bbee00af9f19dd883d0d32fc50ad2fef26cf722",
-    "earlySites": "2d530fb6271554be8ad0cc94550cc65d0771abfb3d59c8eb3658df417e974cb4",
+    "earlySites": "aa416eea3fd8b4556d15fe9097b3abe980b7fd0f7828f7463c963e8e6b8ecd3e",
     "events.json": "1c1068726df653bd9d35e0d2f3e0a29570affb23f47d9b1c8cde83963249003a",
     "medieval-edges.json": "9f52ac050341ce4c769f81173b52a5972efd3414dcd4aec0c499e01b12eadf69",
     "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd"
