@@ -1,0 +1,328 @@
+{
+  "area": "castello",
+  "edition": "1500",
+  "key": "castello/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Castello (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 settles the four failures of the re-check after I7: San Francesco della Vigna’s 1808 tower parcel is left out, so the tower is drawn once; Santa Ternita’s tower stands at the Gazzetta’s 22 m with height D; San Severo’s site is a stand-in graded D with Tassini’s card; and nothing stands on the Scuola Dalmata’s outline before the seat was built. Every wall I8 changed here matches its after-value. Two failures remain at San Pietro di Castello, both needing a re-bake: its tower is graded height C although Levi (1890, p. 94) prints 70 m against OpenStreetMap’s 46.5 m, and a 9.3 m remainder of its own 1808 bell-tower parcel (geometry 15780) stands at the tower’s foot under a house roof graded C, the cause I8 fixed at San Francesco della Vigna.",
+    "it": "I8 risolve i quattro errori della riverifica dopo I7: la particella del campanile di San Francesco della Vigna nel catasto del 1808 è esclusa, perciò il campanile è disegnato una sola volta; il campanile di Santa Ternita sta ai 22 m della Gazzetta con altezza di grado D; il sito di San Severo è una sagoma sostitutiva con gradi D e la scheda di Tassini; e sulla sagoma della Scuola Dalmata non sorge nulla prima della costruzione della sede. Ogni muro che I8 ha modificato qui corrisponde al suo valore dopo. Restano due errori a San Pietro di Castello, entrambi da correggere con una nuova elaborazione: il campanile ha altezza di grado C benché Levi (1890, p. 94) stampi 70 m contro i 46,5 m di OpenStreetMap, e un residuo di 9,3 m della sua stessa particella di campanile del 1808 (geometria 15780) sorge ai piedi del campanile sotto un tetto da casa di grado C, la causa che I8 ha corretto a San Francesco della Vigna."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8 (recheck-i8-note.md), on origin/main at 11282d1e, by a Claude agent that built neither the row, I8 (PR #348), #349–#354 nor their fixes and wrote none of the row’s earlier review records. It covers the four items still failing in castello-1500-independent-final-recheck-i7.json (bakeCorrections[0]–[3]) and its two follow-ups, each against the I8 entry that answers it (entries[3]–[6] and [22]), and the 14 walls bake-i8-corrections.json lists for castello/1500 under perRow. It also applies the two same-cause checks the coordinator raised on 8 December: the cards of tower volumes on 1808 parcels, and Levi’s (1890) printed heights against every bell tower whose height is graded C, with no cap carried back across a dated change to the top. The z16 tiles of the Castello box were decoded and measured in UTM 33N, every listed wall was compared with its I8 after-value, every changed card was rendered in English and Italian, Levi was read on the page images, and the row was viewed from its fixed cameras and close views on a local release build in Chrome, with no fresh sample.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8 (recheck-i8-note.md), su origin/main a 11282d1e, svolta da un agente Claude che non ha costruito né la sezione, né I8 (PR #348), né le #349–#354, né le loro correzioni, e non ha scritto nessuno dei documenti di revisione precedenti della sezione. Copre i quattro punti ancora non superati in castello-1500-independent-final-recheck-i7.json (bakeCorrections[0]–[3]) e i suoi due seguiti, ciascuno con la voce di I8 che vi risponde (entries[3]–[6] e [22]), e i 14 muri che bake-i8-corrections.json elenca per castello/1500 in perRow. Applica anche le due verifiche della stessa causa indicate dal coordinatore l’8 dicembre: le schede dei volumi dei campanili sulle particelle del 1808, e le altezze stampate da Levi (1890) per ogni campanile la cui altezza ha grado C, senza riportare una cuspide oltre un cambiamento datato della sommità. Le tessere allo zoom 16 del riquadro di Castello sono state decodificate e misurate in UTM 33N, ogni muro elencato è stato confrontato con il suo valore dopo I8, ogni scheda modificata è stata generata in inglese e in italiano, Levi è stato letto sulle immagini delle pagine, e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale in Chrome, senza un nuovo campione."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0 (tiles and roofscape unchanged to 11282d1e)",
+  "rechecks": "/reviews/district-audits/castello-1500-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "roof-epfl1808-15766-block-6d73611fce83f78d",
+        "osm-8148715072-00bd6c47ff5b96f4"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof"
+      ],
+      "finding": "San Francesco della Vigna’s 1808 bell-tower parcel stood as a 9.3 m second tower beside the stand-in.",
+      "source": "castello-1500-independent-final-recheck-i7.json bakeCorrections[0] and followUps[1]",
+      "fix": "I8 entries[3]: parcel 15766 left out; the outline stands at the tagged eaves of way 814871507 v1, 58 m, flat with roof D.",
+      "evidence": "The parcel draws nothing in 1500 in the decoded tiles. The outline stands at 58 m, height_source period-city-event, grades CDDDDC, record e108, 49.5 m², flat, with no other wall over 1 m² on it. Its card, in both languages, gives Levi (1890, p. 35) for the older tower struck by lightning in 1489, the present tower of 1543–1581, OpenStreetMap’s 75 m less the 17 m roof, that the way maps the part above 52 m so the outline stands for the whole tower, and that the spire is not drawn. Levi, p. 35, read on the page image, says the same. The close view shows one flat-topped tower with nothing at its foot.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15776-block-211fe7eb92271002"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Santa Ternita’s bell tower stood at 6.2 m as a placeholder.",
+      "source": "castello-1500-independent-final-recheck-i7.json bakeCorrections[1]",
+      "fix": "I8 entries[4]: the Gazzetta’s 22 m, flat, height, roof and appearance D.",
+      "evidence": "22 m, period-city-blocks, grades CCDDDC, record w0, 20.4 m². The card gives the Gazzetta di Venezia of 15 December 1880 for 22 m and walls of 80 cm, Levi (pp. 106–107, archive.org text) for the eleventh- or twelfth-century pointed tower with a pyramidal spire, halved at a date he does not give, and says the spire is not drawn; the Italian matches. Levi’s “dimezzato molti anni addietro dopo il 1810” leaves the halving undated, and D covers either reading.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-66393180-280d4d832f960219",
+        "roof-epfl1808-8824-block-636d618103a6d789",
+        "roof-epfl1808-8824-way-3782-block-636d618103a6d789"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The building on San Severo’s site, the prisons built after 1829, was carried back as the church at C.",
+      "source": "castello-1500-independent-final-recheck-i7.json bakeCorrections[2]",
+      "fix": "I8 entries[5]: a stand-in for the church, footprint, height, roof and appearance D, with Tassini’s card; the church parcel’s roof units give way.",
+      "evidence": "7.42 m, period-city-event, grades CDDDDC, record e55, 438 m²; both 8824 roof units draw nothing. The card says Tassini (1872) has the church razed in 1829 and the political prisons built on its site, so the present building stands in for it, and cites Tassini in its date row and source list; the Italian matches.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15773-block-27406854f5eaa240",
+        "roof-epfl1808-9587-block-27406854f5eaa240",
+        "roof-epfl1808-9581-block-27406854f5eaa240",
+        "roof-epfl1808-9586-block-27406854f5eaa240"
+      ],
+      "attributes": [
+        "footprint",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The Scuola Dalmata’s outline was drawn by 1808 roof units at C in 1500, before the seat of 1501–1552.",
+      "source": "castello-1500-independent-final-recheck-i7.json bakeCorrections[3]",
+      "fix": "I8 entries[6]: the outline is left out in 1500, as at the Fava.",
+      "evidence": "15773 and 9587 draw nothing in 1500; 9581 stands at 6.2 m, CCCCCC, record b11, 261.9 m², and 9586 at 6.2 m, record b12, 102.5 m², their after-values. Nothing is drawn on the 170.6 m² outline of way 314636453 (event-ways.json) in 1500, measured from the tiles; in c. 1729 the 1808 units stand on it at C, after the seat was built. The register entries for 9581, 9586 and 9587 read as I7 recorded.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "footprint",
+        "appearance"
+      ],
+      "finding": "The Pietà’s site reads as an open lot on the Riva degli Schiavoni.",
+      "source": "castello-1500-independent-final-recheck-i7.json followUps[0]",
+      "fix": "I8 entries[22]: not applied; no source read says what stood on the present church’s footprint.",
+      "evidence": "Non-blocking and unchanged.",
+      "outcome": "not applied (non-blocking)"
+    },
+    {
+      "ids": [
+        "osm-19270180-7956328ba2ef8ae9",
+        "osm-4101059602-c39ff7ebe8f23baa",
+        "osm-4308969490-7e4b023a247566f0",
+        "osm-8149363962-cec2b5c6b68a35b6"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The other bell-tower walls I8 changed in 1500.",
+      "source": "bake-i8-corrections.json perRow",
+      "fix": "I8 sweeps[0] and entries[29].",
+      "evidence": "San Zaccaria 22 m under a 2 m cap, CCCCCC, c37; San Francesco di Paola’s stand-in 22 m, CDDDDC, e104, whose card now says the spire is not drawn (entries[29]); Sant’Antonin’s stand-in 30 m, CDDDDC, e105, under the event of 1750; San Pietro di Castello’s upper part 45 m under a 1.5 m cap, CCCCCC, c44: each matches its after-value, area within quantisation. The grades of San Pietro’s part fail below.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270180-7956328ba2ef8ae9"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "San Zaccaria’s tower is drawn at height C, carried back as itself under its tagged cap.",
+      "source": "recheck-i8-note.md, same-cause check 2",
+      "fix": "I8 sweeps[0]: 22 m eaves under a 2 m pyramidal cap (way 138804526 v6, 24 m overall), roof C, record c37.",
+      "evidence": "Levi (1890, p. 109, page image): “Il campanile costrutto nel secolo XIII alto m. 26 è di stile archiacuto”. The drawn tower reaches 24 m, 2 m below Levi’s figure; both are round figures for a thirteenth-century tower that still stands, and this re-check reads a 2 m difference as agreement within their precision, as I8 kept San Giovanni Grisostomo at C (Levi 21 m against 22.1 m) while grading D the differences of 7 and 9 m at San Nicolò and San Canciano. No source dates a change to the top, so the cap carried back at C holds. The card does not cite Levi.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8149363962-cec2b5c6b68a35b6"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "San Pietro di Castello’s tower is graded height C although Levi prints 70 m against OpenStreetMap’s 46.5 m.",
+      "source": "recheck-i8-note.md, same-cause check 2",
+      "fix": "None.",
+      "evidence": "See bakeCorrections[0].",
+      "outcome": "fails (bakeCorrections[0])"
+    },
+    {
+      "ids": [
+        "osm-8149363962-cec2b5c6b68a35b6"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "finding": "San Pietro di Castello’s cap is carried back at roof C into 1500.",
+      "source": "recheck-i8-note.md, same-cause check 2 (no cap carried back across a dated change to the top)",
+      "fix": "None.",
+      "evidence": "Levi (1890, p. 95, page image) says the tower had a round cupola or calotte, seen in the Querini Stampalia paintings, “che si rifece l’anno 1670”: a dated change to the top. The 1.5 m pyramidal cap is carried back across it into 1500 at roof C, “on the assumption that it persisted”. See bakeCorrections[1].",
+      "outcome": "fails (bakeCorrections[1])"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15780-way-2183-block-c6e7a16c06f99ffd"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "A 9.3 m house-roofed remainder of San Pietro di Castello’s 1808 bell-tower parcel stands at the tower’s foot.",
+      "source": "Same cause as castello-1500-independent-final-recheck-i7.json bakeCorrections[0]",
+      "fix": "None.",
+      "evidence": "See bakeCorrections[2].",
+      "outcome": "fails (bakeCorrections[2])"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "position",
+        "footprint",
+        "height"
+      ],
+      "finding": "Tower volumes drawn on an 1808 parcel with a survey height (campanile-epfl1808-*): do their cards name the parcel and print real survey values?",
+      "source": "recheck-i8-note.md, same-cause check 1",
+      "fix": "Not applicable in Castello.",
+      "evidence": "bell-towers.json lists five volumes, 15819, 15839, 15886, 15912 and 15992; the pinned register places them in San Marco, Cannaregio, San Marco, San Polo and Dorsoduro, and no campanile-epfl1808-* wall is drawn in Castello in any edition (decoded tiles). Nothing in this row to check.",
+      "outcome": "not applicable"
+    }
+  ],
+  "sameCause": {
+    "en": "The 9.3 m remainder of San Pietro di Castello’s 1808 tower parcel is the cause of the I7 failure at San Francesco della Vigna, reaching a wall outside perRow; a scan of every 1808 geometry with a CAMPANILE entry drawn in Castello from 1500 to 1913 finds only it and Santa Ternita’s intended parcel, and other districts may hold geometries whose register entries mix a CAMPANILE with another quality. Levi’s check was applied to every bell-tower feature that bell-towers.json lists in Castello (eight outlines and the Santa Ternita parcel): San Pietro di Castello fails (70 m against 46.5 m) and, from 1846, San Giuseppe di Castello fails (22 m against 34 m); San Zaccaria (26 against 24 m) and Sant’Antonin (32 against 30 m) agree within 2 m; Santa Maria Formosa’s CTRN eaves lie below Levi’s 40 m overall with its cupola; San Francesco di Paola’s top stands about 4 m above the church, as Levi says; San Francesco della Vigna’s “over 50 m” is a lower bound; Santa Ternita is graded D. A scan of tall slender walls found one tagged bell tower outside the list, the Fava’s turret (followUps). Outside Castello and not re-checked, Levi’s text gives 14 m for the Misericordia’s turret (p. 73) and 20 m for the Gesuiti’s (in its entry), both drawn at C from OpenStreetMap’s 23 and 41 m. No campanile-epfl1808-* volume lies in Castello.",
+    "it": "Il residuo di 9,3 m della particella del campanile di San Pietro di Castello nel catasto del 1808 ha la causa dell’errore I7 a San Francesco della Vigna e raggiunge un muro fuori da perRow; una ricerca di ogni geometria del 1808 con una voce CAMPANILE disegnata a Castello dal 1500 al 1913 trova solo questa e la particella voluta di Santa Ternita, e altri sestieri possono avere geometrie le cui voci del catasto uniscono un CAMPANILE a un’altra qualità. La verifica su Levi è stata applicata a ogni campanile che bell-towers.json elenca a Castello (otto sagome e la particella di Santa Ternita): San Pietro di Castello non la supera (70 m contro 46,5 m) e, dal 1846, nemmeno San Giuseppe di Castello (22 m contro 34 m); San Zaccaria (26 contro 24 m) e Sant’Antonin (32 contro 30 m) concordano entro 2 m; la gronda CTRN di Santa Maria Formosa sta sotto i 40 m complessivi di Levi con la cupola; la sommità di San Francesco di Paola sta circa 4 m sopra la chiesa, come dice Levi; i «oltre 50 metri» di San Francesco della Vigna sono un minimo; Santa Ternita ha grado D. Una ricerca dei muri alti e snelli ha trovato un solo campanile indicato fuori dall’elenco, il campaniletto della Fava (followUps). Fuori da Castello e non riverificati, il testo di Levi dà 14 m per il campanile della Misericordia (p. 73) e 20 m per quello dei Gesuiti (nella sua voce), entrambi disegnati con grado C dai 23 e 41 m di OpenStreetMap. Nessun volume campanile-epfl1808-* si trova a Castello."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "closerViews": "Zoom 17.2–18.6, pitch 50–60: San Francesco della Vigna (12.34863, 45.43718), also under roof inspection in c. 1729; Santa Ternita (12.34858, 45.4368); San Severo (12.34346, 45.43577); the Scuola Dalmata (12.34615, 45.43587); San Pietro di Castello (12.35875, 45.43379, bearing 20, plain and under height inspection); San Zaccaria (12.34336, 45.43367); each beside the same view in c. 1729.",
+    "result": "The fixed views show no floating, water-borne, doubled or anachronistic geometry at their scale, and #349’s quay edging follows the fondamenta without detaching. Close up, San Francesco della Vigna’s tower is one flat-topped stand-in with nothing at its foot; Santa Ternita’s tower rises 22 m among the houses; the San Severo stand-in and the empty Scuola Dalmata outline show no fault; San Pietro di Castello’s tower stands as a slender 45 m shaft on half the modern footprint with the 9.3 m house-roofed remainder of its 1808 tower parcel at its foot, both C under height inspection. The page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [],
+      "en": "Unchanged from castello-1500-independent-final-recheck-i7.json followUps[0], which bake-i8-corrections.json entries[22] leaves not applied: the Pietà’s site reads as an open lot on the Riva degli Schiavoni.",
+      "it": "Invariato rispetto a castello-1500-independent-final-recheck-i7.json followUps[0], che bake-i8-corrections.json entries[22] lascia non applicato: il sito della Pietà appare come un lotto vuoto sulla Riva degli Schiavoni."
+    },
+    {
+      "blocking": false,
+      "ids": [
+        "osm-19270180-7956328ba2ef8ae9"
+      ],
+      "en": "The cards of San Zaccaria’s tower could cite Levi’s printed height (26 m, p. 109), which agrees with the drawn tower within 2 m.",
+      "it": "Le schede del campanile di San Zaccaria potrebbero citare l’altezza stampata da Levi (26 m, p. 109), che concorda con il campanile disegnato entro 2 m."
+    }
+  ],
+  "checksRun": [
+    "Baseline on 11282d1e, cited and not repeated (recheck-i8-note.md, Memory rules): the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "`git switch -C rc8-castello-c origin/main`, then `git rev-parse HEAD` printed 11282d1e4f4b7fda4165efaa77b8952adcbf1262.",
+    "The 42 z16 city tiles of the Castello box (x 35013–35019, y 23460–23465) decoded with @mapbox/vector-tile 2.0.5 in Node 22.18 into a temporary extract (deleted afterwards); pieces merged per wall, edition, record and height and measured in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0; walls assigned to Castello by research/data/production-areas.geojson. Only this box was decoded, not the whole tile set.",
+    "Every wall bake-i8-corrections.json lists for this row under perRow compared edition by edition with its after-value (entries[3]–[6], entries[29] and sweeps[0]): presence, height, height_source, the six grades, evidence key, cap (taper_rise) and footprint area, which agrees within the z16 quantisation (at most 0.9%).",
+    "Overlap of every changed wall with every other wall of its edition, 1500–1913: none above 1 m².",
+    "featureCard (src/review-reader.js) run in Node on the decoded tile properties of the 51 changed wall–editions still drawn in Castello from 1500 to 1913 and four unchanged neighbours at the Scuola Dalmata, 110 cards in English and Italian, so no sample was drawn.",
+    "The pinned 1808 register (sha256 846f009f…, as recorded) read for geometries 8824, 9581, 9586, 9587, 15766, 15773, 15774, 15776, 15780 and 15794, and scanned for every geometry with a CAMPANILE entry whose wall is drawn in Castello from 1500 to 1913, with its distance to the drawn bell-tower outlines.",
+    "Levi (1890) read on the archive.org page images for pp. 17, 35, 36, 49, 74, 94, 95 and 109, and in the archive.org text for pp. 79 and 106–107; the pinned it.wikipedia revisions read through the API; the tower outlines’ tagged heights read from research/data/period-city/bell-towers.json and today-heights.json.gz.",
+    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` (built in 5.66 s), `vite preview` on 127.0.0.1:4315 and a gated Playwright run with the installed Chrome at 1280×800: the two fixed cameras of each of the eight Castello rows and 41 close views of the changed towers, sites and the Riva, plain and under height or roof inspection (not committed); the page logged no errors. The server was stopped afterwards.",
+    "After writing the records, on rc8-castello-c at 11282d1e plus these record files: `npm run lint` clean; `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js`: 883 tests, 883 pass, # fail 0."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/details/icampanilidivene00levi/page/n18/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n36/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n110/mode/1up",
+    "https://archive.org/stream/icampanilidivene00levi/icampanilidivene00levi_djvu.txt",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Francesco_della_Vigna&oldid=150537911",
+    "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Zaccaria&oldid=144080262"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "bell-towers",
+      "ids": [
+        "osm-8149363962-cec2b5c6b68a35b6"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "San Pietro di Castello’s bell tower stands as its upper part (osm-8149363962-cec2b5c6b68a35b6, OpenStreetMap way 814936396 v1, mapped from 40 m) drawn from the ground at 45 m on its own 30.8 m² footprint for the whole tower, grades CCCCCC, record c44, with height C from OpenStreetMap’s 46.5 m overall; no survey record measures it. Levi (1890, p. 94, read on the page image) prints the tower as “Alto m. 70”, the second isolated bell tower after San Marco, an overall height that disagrees with 46.5 m by half. Under I8’s rule, as bell-towers.json applies it to San Canciano (21 against 30 m) and San Nicolò dei Mendicoli (20 against 27 m), the height is D.",
+      "change": "Grade the height D in these editions, with a card that gives Levi’s 70 m against OpenStreetMap’s 46.5 m. If the coordinator judges Levi’s figure a misprint, as with San Polo’s 81 m, record that decision on the card; the height would then rest on an OpenStreetMap tag alone, not a survey. Needs a re-bake: the grade is a tile property.",
+      "needsRebake": true,
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+        "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up",
+        "https://it.wikipedia.org/w/index.php?title=Basilica_di_San_Pietro_di_Castello&oldid=153397125"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    },
+    {
+      "cause": "bell-towers",
+      "ids": [
+        "osm-8149363962-cec2b5c6b68a35b6"
+      ],
+      "editions": [
+        "1500"
+      ],
+      "attributes": [
+        "roof"
+      ],
+      "finding": "San Pietro di Castello’s 1.5 m pyramidal cap (way 814936396 v1) is carried back into 1500 at roof C. Levi (1890, p. 95) says the tower’s round cupola or calotte “si rifece l’anno 1670”, so the top changed at a dated time after 1500 and its earlier form is not given.",
+      "change": "In 1500 draw the top flat with roof D, or keep the cap graded D, with a card that says the cupola was rebuilt in 1670 (Levi, p. 95). From c. 1729 the cap holds. Needs a re-bake.",
+      "needsRebake": true,
+      "sources": [
+        "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    },
+    {
+      "cause": "bell-towers",
+      "ids": [
+        "roof-epfl1808-15780-way-2183-block-c6e7a16c06f99ffd"
+      ],
+      "editions": [
+        "1500",
+        "c1729"
+      ],
+      "attributes": [
+        "footprint",
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1808 register lists geometry 15780 (parcel CA) as “CAMPANILE DI SAN PIETRO DI CASTELLO”, and the same geometry also as the Royal Navy’s prison. Its way 2183 polygon is the tower: the 41.3 m² left outside the drawn upper part stands at 9.3 m under a pitched house roof rising to 10.25 m, grades CCCCCC from the housing typologies (record b28 in 1500, b69 in c. 1729), touching the 45 m tower outline and covering 10.3 m² of the shaft outline osm-1388025222-2cfa74b0165dd266, which these two editions do not draw. Its own card says “The 1808 register lists this parcel as bell tower.” This breaks I8’s rules 3 (no house roof on a tower feature) and 4 (no tower drawn twice): it is the cause of castello-1500-independent-final-recheck-i7.json bakeCorrections[0], which I8 fixed for San Francesco della Vigna’s parcel 15766. I8’s self-check of 1808 bell-tower parcels within 1 m of a drawn tower outline did not catch it, probably because the geometry carries two register entries. From the close view it shows as a low house-roofed block at the foot of a half-width tower.",
+      "change": "Leave the remainder out in 1500 and c. 1729, as for parcel 15766; or draw the shaft outline osm-1388025222-2cfa74b0165dd266 in these editions, as 1846–1913 do, and leave the parcel out. Check the city for other 1808 geometries whose register entries mix a CAMPANILE with another quality. Needs a re-bake.",
+      "needsRebake": true,
+      "sources": [
+        "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+        "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up"
+      ],
+      "blocking": true,
+      "owner": "coordinator"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Castello (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 settles the four failures of the re-check after I7: San Francesco della Vigna’s 1808 tower parcel is left out, so the tower is drawn once; Santa Ternita’s tower stands at the Gazzetta’s 22 m with height D; San Severo’s site is a stand-in graded D with Tassini’s card; and nothing stands on the Scuola Dalmata’s outline before the seat was built. Every wall I8 changed here matches its after-value. Two failures remain at San Pietro di Castello, both needing a re-bake: its tower is graded height C although Levi (1890, p. 94) prints 70 m against OpenStreetMap’s 46.5 m, and a 9.3 m remainder of its own 1808 bell-tower parcel (geometry 15780) stands at the tower’s foot under a house roof graded C, the cause I8 fixed at San Francesco della Vigna.",
+      "it": "I8 risolve i quattro errori della riverifica dopo I7: la particella del campanile di San Francesco della Vigna nel catasto del 1808 è esclusa, perciò il campanile è disegnato una sola volta; il campanile di Santa Ternita sta ai 22 m della Gazzetta con altezza di grado D; il sito di San Severo è una sagoma sostitutiva con gradi D e la scheda di Tassini; e sulla sagoma della Scuola Dalmata non sorge nulla prima della costruzione della sede. Ogni muro che I8 ha modificato qui corrisponde al suo valore dopo. Restano due errori a San Pietro di Castello, entrambi da correggere con una nuova elaborazione: il campanile ha altezza di grado C benché Levi (1890, p. 94) stampi 70 m contro i 46,5 m di OpenStreetMap, e un residuo di 9,3 m della sua stessa particella di campanile del 1808 (geometria 15780) sorge ai piedi del campanile sotto un tetto da casa di grado C, la causa che I8 ha corretto a San Francesco della Vigna."
+    },
+    "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i8.json"
+  }
+}
