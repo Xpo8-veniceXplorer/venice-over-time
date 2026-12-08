@@ -104,6 +104,10 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
         const recheck = readRecord(archaeology.record)
         assert.deepEqual([recheck.key, recheck.stage], [key, 'archaeology'])
         assert.deepEqual(recheck.registryEntry, archaeology)
+        const graded = records => records.map(({ id, grades, sensitive }) => ({ id, grades, sensitive }))
+          .sort((a, b) => a.id.localeCompare(b.id))
+        const checked = recheck.checks.find(check => check.id === 'terrain-records').records
+        assert.deepEqual(graded(north(edition.terrain)), graded(checked), eraId)
       }
       const { terrainRecords, sensitiveRecords } = readRecord(redrawRecord).rows[key]
       assert.equal(north(edition.terrain).length, terrainRecords, eraId)
