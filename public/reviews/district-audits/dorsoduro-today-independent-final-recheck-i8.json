@@ -1,0 +1,145 @@
+{
+  "area": "dorsoduro",
+  "edition": "today",
+  "key": "dorsoduro/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck-i8.json",
+  "note": {
+    "en": "The only wall I8 changes in Dorsoduro Today is San Barnaba’s standing bell tower, now drawn on its 1808 parcel at CTRN record 2834962’s eaves, 25.42 m; the wall, its grades and its evidence key match I8, the tower rule holds and nothing doubles it. Its card fails: because the volume carries a CTRN height source, the reader replaces the tower’s own notes and sources for position, footprint and height with the generic survey text, which credits the footprint to the regional survey, and prints an empty survey row. A reader fix without a re-bake would settle it.",
+    "it": "L’unico muro che I8 cambia a Dorsoduro oggi è il campanile in piedi di San Barnaba, ora disegnato sulla sua particella del 1808 alla gronda del record CTRN 2834962, 25,42 m; il muro, i suoi gradi e la sua chiave delle evidenze corrispondono a I8, la regola dei campanili regge e nulla lo raddoppia. La sua scheda non regge: poiché il volume porta una fonte d’altezza CTRN, il lettore sostituisce note e fonti proprie del campanile per posizione, sagoma e altezza con il testo generico del rilievo, che attribuisce la sagoma al rilievo regionale, e stampa una riga del rilievo vuota. Una correzione del lettore senza nuova rielaborazione la risolverebbe."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I8 city bake (PR #348, merge ec5152ca), on origin/main at 11282d1e, whose city tiles and roofscape are byte-identical to I8. It was made by a Claude agent that built none of these rows, nor I8 or #353, and signed none of their earlier review records. Only what failed and what changed was re-checked: in a row left corrections-required after I7, every failed item and bakeCorrections entry of its I7 re-check, matched to the I8 entries item that answers it; in every row, each wall that perRow in bake-i8-corrections.json lists for it. Every listed wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles of public/city/tiles over Dorsoduro (columns 35009–35014, rows 23460–23465, 51,480 wall pieces) with @mapbox/vector-tile, unioned per wall and edition and measured in UTM 33N with Shapely 2.2 and pyproj 3.8; compared with the after values of entries and sweeps; checked for overlaps with every other wall of the edition; matched against the CTRN records in research/data/ctrn-venice.json.gz and the towers of research/data/period-city/bell-towers.json; and their cards rendered with featureCard in English and Italian. Levi (1890) was read in the archive.org text, and pages 23, 24, 38 and 39 on the scans; the Carmini revision the 1500 card pins was read in full. The rows were viewed on a local release build of 11282d1e from the fixed district cameras and closer views.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I8 (PR #348, merge ec5152ca), su origin/main a 11282d1e, le cui tessere della città e i cui tetti sono identici byte per byte a quelli di I8. L’ha svolta un agente Claude che non ha costruito nessuna di queste sezioni, né I8 né la #353, e non ha firmato nessuno dei loro record di revisione precedenti. È stato riverificato solo ciò che non reggeva e ciò che è cambiato: nelle sezioni rimaste da correggere dopo I7, ogni punto non superato e ogni voce di bakeCorrections della riverifica dopo I7, abbinati alla voce di entries di I8 che vi risponde; in ogni sezione, ogni muro che perRow in bake-i8-corrections.json le attribuisce. Ogni muro elencato è stato controllato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate in public/city/tiles su Dorsoduro (colonne 35009–35014, righe 23460–23465, 51.480 pezzi di muro) con @mapbox/vector-tile, uniti per muro ed edizione e misurati in UTM 33N con Shapely 2.2 e pyproj 3.8; confrontati con i valori dopo di entries e sweeps; controllati per sovrapposizioni con ogni altro muro dell’edizione; confrontati con i record CTRN in research/data/ctrn-venice.json.gz e con i campanili di research/data/period-city/bell-towers.json; e le loro schede generate con featureCard in inglese e in italiano. Levi (1890) è stato letto nel testo di archive.org, e le pagine 23, 24, 38 e 39 sulle scansioni; la revisione dei Carmini fissata dalla scheda del 1500 è stata letta per intero. Le sezioni sono state osservate su una build locale di 11282d1e dalle inquadrature fisse del sestiere e da viste più ravvicinate."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0 (tiles and roofscape unchanged at 11282d1e)",
+  "rechecks": "/reviews/district-audits/dorsoduro-today-independent-final-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "campanile-epfl1808-15992"
+      ],
+      "attributes": [
+        "presence",
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": {
+        "en": "I8 draws San Barnaba’s standing bell tower, which no modern outline draws, on its 1808 parcel at CTRN record 2834962’s eaves.",
+        "it": "I8 disegna il campanile in piedi di San Barnaba, che nessuna sagoma moderna disegna, sulla sua particella del 1808 alla gronda del record CTRN 2834962."
+      },
+      "source": "bake-i8-corrections.json sweeps[0] and acceptedRowsTouched; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), sweeps[0], cause bell-towers, applied.",
+      "evidence": {
+        "en": "It stands at 25.42 m, arpav-ctrn-edifici, CCCDDC, record w34, as the sweep gives (absent before). CTRN 2834962 gives foot 0.08 m and eaves 25.42 m and touches the parcel; Levi’s §16 (p. 20) has the Gothic tower of 1359, about 35 m overall. No other wall over 12 m stands within 4 m, so nothing doubles it, and it meets its church (osm-18047380-a8a411566ec3f090, 9.67 m) along 0.98 m². The flat top with roof D and appearance D follow the rule, and the closer view shows a single plain tower behind the church.",
+        "it": "Sta a 25,42 m, arpav-ctrn-edifici, CCCDDC, record w34, come dà la verifica (prima assente). Il CTRN 2834962 dà piede 0,08 m e gronda 25,42 m e tocca la particella; il §16 di Levi (p. 20) dà il campanile gotico del 1359, alto circa 35 m in tutto. Nessun altro muro oltre 12 m sta entro 4 m, perciò nulla lo raddoppia, e tocca la sua chiesa (osm-18047380-a8a411566ec3f090, 9,67 m) per 0,98 m². La sommità piana con copertura D e aspetto D seguono la regola, e la vista ravvicinata mostra un unico campanile semplice dietro la chiesa."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15992"
+      ],
+      "attributes": [
+        "card"
+      ],
+      "finding": {
+        "en": "The tower’s card, in English and Italian.",
+        "it": "La scheda del campanile, in inglese e in italiano."
+      },
+      "source": "featureCard in src/review-reader.js on the decoded tile properties",
+      "fix": "none yet",
+      "evidence": {
+        "en": "The card misreads its sources. Because the volume carries height_source arpav-ctrn-edifici and the atlas has no record of its own for the ID, the reader treats it as a generic CTRN survey wall (genericMeasured): the lead paragraph and the position, footprint and height rows read ‘The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric’ and cite CTRN and OpenStreetMap, whereas the footprint is the 1808 parcel, as the tower’s own record w34 (sources cadastre-1808 for position and footprint) and its roof, appearance and date rows say (‘it is drawn on its 1808 outline’). The survey row prints ‘(base / eaves / height) ·  /  / ’ with no values, since the bake writes the record number but no survey_foot_m, survey_eaves_m or survey_height_m on the volume. Both languages show the same faults.",
+        "it": "La scheda fraintende le sue fonti. Poiché il volume porta height_source arpav-ctrn-edifici e l’atlante non ha un record proprio per l’identificativo, il lettore lo tratta come un generico muro del rilievo CTRN (genericMeasured): il paragrafo iniziale e le righe di posizione, sagoma e altezza dicono ‘L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato’ e citano CTRN e OpenStreetMap, mentre la sagoma è la particella del 1808, come dicono il record proprio del campanile w34 (fonti cadastre-1808 per posizione e sagoma) e le sue righe di copertura, aspetto e data (‘è disegnato sulla sua sagoma del 1808’). La riga del rilievo stampa ‘(quota al piede / quota di gronda / altezza relativa) ·  /  / ’ senza valori, perché l’elaborazione scrive sul volume il numero del record ma non survey_foot_m, survey_eaves_m né survey_height_m. Entrambe le lingue mostrano gli stessi difetti."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15992"
+      ],
+      "attributes": [
+        "presence",
+        "footprint"
+      ],
+      "finding": {
+        "en": "Whether I8’s changes in this row hid, doubled or exposed a neighbour, or changed a wall it does not list.",
+        "it": "Se le modifiche di I8 in questa sezione hanno nascosto, raddoppiato o scoperto un edificio vicino, o cambiato un muro che non elencano."
+      },
+      "source": "perRow; overlaps measured in the shipped tiles",
+      "fix": "n/a",
+      "evidence": {
+        "en": "Each listed wall was intersected with every other wall of the edition: no overlap reaches 1 m² (the largest, 0.98 m², is San Barnaba’s volume against its church in 1997 and Today), and no wall over 12 m other than the tower itself stands within 4 m of a changed tower. Every decoded value equals I8’s after value in height, height source, the six grades and the evidence key; footprint areas agree within 1.5 per cent, the z16 quantisation.",
+        "it": "Ogni muro elencato è stato intersecato con ogni altro muro dell’edizione: nessuna sovrapposizione raggiunge 1 m² (la più grande, 0,98 m², è il volume di San Barnaba contro la sua chiesa nel 1997 e oggi), e nessun muro oltre 12 m diverso dal campanile stesso sta entro 4 m da un campanile modificato. Ogni valore decodificato è uguale al valore dopo di I8 per altezza, fonte dell’altezza, i sei gradi e la chiave delle evidenze; le aree delle sagome concordano entro l’1,5 per cento, la quantizzazione z16."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "Three causes reach walls outside perRow. (1) Levi’s printed heights: I8’s holds list six Levi towers, but not the Carmini or San Trovaso, and at least one more outline has the same gap: the Gesuiti (Cannaregio, osm-1388042320-4dca5faee7e96da0, c. 1729–1913) stand at 39 m under a 2 m cap with height C, while Levi’s §61 (p. 39, read on the same scan) gives ‘Il campanile a torretta è alto m. 20’. Every outline in bell-towers.json should be checked against its Levi entry; a screen of the archive.org text, not read on the scans and so unverified, also flags San Giobbe, San Giuseppe di Castello and Santo Stefano. (2) The card fault of San Barnaba’s volume has one cause in the bake and the reader: every campanile-epfl1808 volume is written with height_source arpav-ctrn-edifici and no survey values, and the tiles show the same for San Moisè (campanile-epfl1808-15819), San Polo (-15912) and Santa Fosca (-15839) in 1997 and Today and San Bartolomeo (-15886) from 1500 to Today. (3) Santa Margherita’s tower stands at Levi’s 14 m from 1846 to 1913 but at a 30.6 m type median, height C, in 1997 and Today, a 16.6 m rise no event explains; CTRN 2839554 (eaves 20.18 m) touches the outline. That wall is not in perRow for 1997 or Today and I8 did not change it, so it is outside this re-check, and is recorded for the coordinator. Not blocking: the materials section of every flat-topped tower card still offers ‘Roof material: clay roof tiles · C’ where the attribute grades say the top is not drawn (roof D); that section is a citywide template that I8 did not change.",
+    "it": "Tre cause raggiungono muri fuori da perRow. (1) Le altezze stampate da Levi: l’elenco holds di I8 contiene sei campanili di Levi, ma non i Carmini né San Trovaso, e almeno un’altra sagoma ha la stessa lacuna: i Gesuiti (Cannaregio, osm-1388042320-4dca5faee7e96da0, 1729 circa–1913) stanno a 39 m sotto una cuspide di 2 m con altezza C, mentre il §61 di Levi (p. 39, letto sulla stessa scansione) dice ‘Il campanile a torretta è alto m. 20’. Ogni sagoma di bell-towers.json andrebbe confrontata con la sua voce di Levi; una scorsa del testo di archive.org, non letta sulle scansioni e quindi non verificata, segnala anche San Giobbe, San Giuseppe di Castello e Santo Stefano. (2) Il difetto della scheda del volume di San Barnaba ha una sola causa nell’elaborazione e nel lettore: ogni volume campanile-epfl1808 è scritto con height_source arpav-ctrn-edifici e senza valori del rilievo, e le tessere mostrano lo stesso per San Moisè (campanile-epfl1808-15819), San Polo (-15912) e Santa Fosca (-15839) nel 1997 e oggi e per San Bartolomeo (-15886) dal 1500 a oggi. (3) Il campanile di Santa Margherita sta ai 14 m di Levi dal 1846 al 1913 ma a una mediana di tipo di 30,6 m, altezza C, nel 1997 e oggi, un aumento di 16,6 m che nessun evento spiega; il CTRN 2839554 (gronda 20,18 m) tocca la sagoma. Quel muro non è in perRow per il 1997 né per oggi e I8 non l’ha cambiato, perciò è fuori da questa riverifica ed è registrato per il coordinatore. Non bloccante: la sezione dei materiali di ogni scheda di campanile a sommità piana offre ancora ‘Materiale della copertura: coppi in cotto · C’ dove i gradi degli attributi dicono che la sommità non è disegnata (copertura D); quella sezione è un modello cittadino che I8 non ha cambiato."
+  },
+  "visual": {
+    "cameras": [
+      "dorsoduro-today-overview",
+      "dorsoduro-today-boundary"
+    ],
+    "closerViews": "Zoom 18, pitch 58, bearing 30 on San Barnaba (12.32565, 45.43328), Santa Margherita (12.32399, 45.43501).",
+    "result": {
+      "en": "The closer view shows San Barnaba’s tower once, a plain flat-topped shaft behind the church. The district views show nothing floating, doubled, standing in water or dated too early, and #349’s quay and water styling adds nothing visible beyond the shore and ripple treatment.",
+      "it": "La vista ravvicinata mostra il campanile di San Barnaba una sola volta, una canna semplice a sommità piana dietro la chiesa. Le viste del sestiere non mostrano nulla di galleggiante, raddoppiato, sull’acqua o anticipato rispetto alla sua data, e lo stile delle rive e dell’acqua della #349 non aggiunge nulla di visibile oltre al trattamento delle rive e delle increspature."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass), and the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
+    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile over columns 35009–35014 and rows 23460–23465 (51,480 wall pieces), unioned per wall and edition and measured in UTM 33N with Shapely 2.2 and pyproj 3.8: all 59 wall–row pairs that perRow lists for the eight Dorsoduro rows, and every other edition their entries give, equal I8’s after values in height, height source, grades and evidence key, with footprint areas within 1.5 per cent.",
+    "Overlaps of every listed wall with every other wall of its edition measured with an STRtree; walls over 12 m within 4 m of each changed tower listed; CTRN records within 3 m matched from research/data/ctrn-venice.json.gz.",
+    "Cards rendered with featureCard (src/review-reader.js) in English and Italian for every listed wall and edition, and for the other campanile-epfl1808 volumes in the tiles.",
+    "Local preview of the build on 127.0.0.1:4314 (vite preview, stopped afterwards) captured in one gated Chrome run through Playwright: the district overview and boundary cameras (districtCamera) for every row and closer views at zoom 18, pitch 58, bearing 30 of each changed tower; six closer views first taken at zoom 18.3 fell back to the place camera and were retaken at zoom 18 with a check that the camera held.",
+    "npm run lint after writing the records: clean (eslint src scripts test e2e *.js, no output).",
+    "python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/stream/icampanilidivene00levi/icampanilidivene00levi_djvu.txt"
+  ],
+  "otherCorrections": [
+    {
+      "cause": "card: a tower volume on its 1808 parcel read as a generic CTRN survey wall",
+      "ids": [
+        "campanile-epfl1808-15992"
+      ],
+      "editions": [
+        "1997",
+        "today"
+      ],
+      "attribute": "position, footprint and height notes; survey row",
+      "finding": "The card attributes the position and footprint to the regional survey and OpenStreetMap, although the tower is drawn on its 1808 parcel (record w34 cites cadastre-1808), and its survey row prints no values.",
+      "change": "In src/review-reader.js, do not treat a wall as genericMeasured when its evidence record is a tower record (kind tower, as w34), so the position, footprint and height rows show that record’s note and sources; and print the survey row from bell-towers.json (record 2834962, eaves 25.42 m) or omit it when the tile carries no survey values. This needs no re-bake. Writing survey_foot_m 0.08, survey_eaves_m 25.42 and survey_height_m 25.34 on the volume in scripts/city-geography.py would also fill the row, with a re-bake.",
+      "blocking": true,
+      "needsRebake": false
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "The only wall I8 changes in Dorsoduro Today is San Barnaba’s standing bell tower, now drawn on its 1808 parcel at CTRN record 2834962’s eaves, 25.42 m; the wall, its grades and its evidence key match I8, the tower rule holds and nothing doubles it. Its card fails: because the volume carries a CTRN height source, the reader replaces the tower’s own notes and sources for position, footprint and height with the generic survey text, which credits the footprint to the regional survey, and prints an empty survey row. A reader fix without a re-bake would settle it.",
+      "it": "L’unico muro che I8 cambia a Dorsoduro oggi è il campanile in piedi di San Barnaba, ora disegnato sulla sua particella del 1808 alla gronda del record CTRN 2834962, 25,42 m; il muro, i suoi gradi e la sua chiave delle evidenze corrispondono a I8, la regola dei campanili regge e nulla lo raddoppia. La sua scheda non regge: poiché il volume porta una fonte d’altezza CTRN, il lettore sostituisce note e fonti proprie del campanile per posizione, sagoma e altezza con il testo generico del rilievo, che attribuisce la sagoma al rilievo regionale, e stampa una riga del rilievo vuota. Una correzione del lettore senza nuova rielaborazione la risolverebbe."
+    },
+    "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck-i8.json"
+  }
+}
