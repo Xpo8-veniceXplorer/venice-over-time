@@ -1,0 +1,83 @@
+{
+  "area": "giudecca",
+  "edition": "1500",
+  "key": "giudecca/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 gives the four outlines that lie wholly in the Rio del Ponte Longo, as Ughi engraves it, position and footprint D in 1500 with a card that gives Ughi’s reading, and the tiles match the I8 outcome record for all four. A rerun of the mask script on the shipped tiles reproduces every decision, and the views show the four on the modern east bank with nothing new on the island. The same cause still reaches these four in 1846, which that row’s re-check records.",
+    "it": "I8 dà alle quattro sagome che cadono per intero nel rio del Ponte Longo, come lo incide Ughi, posizione e sagoma D nel 1500 con una scheda che riporta la lettura di Ughi, e le tessere corrispondono per tutte e quattro al documento di esito di I8. Una nuova esecuzione dello script della maschera sulle tessere pubblicate riproduce ogni decisione, e le viste mostrano le quattro sulla riva orientale moderna senza nulla di nuovo sull’isola. La stessa causa raggiunge ancora queste quattro nel 1846, come registra la riverifica di quella sezione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8 and the terrain redraw, of origin/main at 11282d1e, whose city tiles and roofscape are byte-identical to the I8 bake (PR #348). It was made by a Claude agent that built neither the row, I8 nor the fixes, and signed none of the row’s earlier review records. It covers every failed item of the row’s re-check after I7 and every wall bake-i8-corrections.json lists for the row in perRow, with no fresh sample. Walls were decoded with all their properties from the z16 tiles of the Giudecca box and compared with the I8 entries and with the I7 tiles; the mask script was rerun without writing; the plans were read on their registered tiles; the CTRN records and the cited pages were opened; cards were rendered in both languages from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build. #349 to #354 change no Giudecca wall, tile or card input.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8 e il ridisegno del terreno, su origin/main a 11282d1e, le cui tessere cittadine e coperture sono identiche byte per byte all’elaborazione I8 (PR #348). L’ha svolta un agente Claude che non ha costruito né la sezione, né I8, né le correzioni, e non ha firmato nessuno dei documenti di revisione precedenti della sezione. Comprende ogni voce non superata della riverifica dopo I7 e ogni muro che bake-i8-corrections.json elenca per la sezione in perRow, senza un nuovo campione. I muri sono stati decodificati con tutte le loro proprietà dalle tessere allo zoom 16 del riquadro della Giudecca e confrontati con le voci di I8 e con le tessere di I7; lo script della maschera è stato rieseguito senza scrivere; le piante sono state lette sui loro tasselli registrati; sono stati aperti i record CTRN e le pagine citate; le schede sono state generate nelle due lingue dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale. Le PR da #349 a #354 non cambiano muri, tessere o dati delle schede della Giudecca."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0; public/city/tiles and public/roofscape are byte-identical at 11282d1e",
+  "rechecks": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-19269850-89fd4452a691287d",
+        "osm-23828290-108befcf8539f3ab",
+        "osm-23828290-8b72f994b5325b2b",
+        "osm-23828290-abeec0aff2a0f53b"
+      ],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": "Four outlines lying wholly in the reach of the Rio del Ponte Longo that Ughi engraves as water, near its mouth, stood at position and footprint C with the generic card, kept only because built ground across the rio lay within the 20 m tolerance.",
+      "source": "giudecca-1500-independent-final-recheck-i7.json bakeCorrections[0]",
+      "fix": "I8 (PR #348), bake-i8-corrections.json entries[10], cause giudecca-mask, applied: IN_RIO and RIO_READINGS in scripts/giudecca-period-mask.py give an outline the tolerance keeps with at least 99% of it in a rio Ughi engraves as water position and footprint D in 1500 and c. 1729 (inRio).",
+      "evidence": "In 1500 the tiles give the four outlines 9.3 m and 6.2 m (storey rule), period-city-typology, DDCCDD, records gz5 and gz9: the after-values of entries[10]. Each lies 100% inside the mask’s WATER “ponte-longo” polygon and 0% on Ughi’s built ground, which lies 3.8–12.0 m away and only across the rio. On the registered Ughi tiles they lie in the engraved rio at its mouth, beside the semicircular parterre of the east bank. Ughi’s Ponte Longo control, at the rio’s north mouth, misses by 15.4 m (registration.c1729), the order of the card’s 15 to 20 m. On the registered 1846 tiles the same place, on the modern rio’s east bank, is garden beds, as the card says. Their cards, in English and Italian, give position and footprint D with that reading and cite Ughi and the 1846 plan; height C (storey rule), roof C, appearance D and date D are unchanged. The Italian follows the English. The mask reproduces: checks keep-graded-d in 1500 and c. 1729 and inRio lists the four.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i8-corrections.json perRow lists 4 walls for giudecca/1500; all were checked, with no sample. In this edition IN_RIO finds only the four. Testing every kept outline for at least 99% in Ughi’s open ground or water with all built ground within 20 m across a modern rio adds osm-19269850-86b0cafc196305d0 (19 m², 33% in the Croce reach, which the re-check after I7 weighed) and osm-23827960-7d638c6ffebe9e12 (27 m²), which Ughi draws at a garden’s edge beside a built strip and the 1846 plan on hatched built ground, so not this cause. The giudecca-mask cause reaches the same four outlines in 1846, where they stand at position and footprint C on what the 1846 plan shows as garden, kept by its 30 m tolerance only through built ground across the rio; giudecca-1846-independent-final-recheck-i8.json records it. The Zitelle volumes are absent in 1500, since the church was built in 1581–1588.",
+    "it": "bake-i8-corrections.json elenca in perRow 4 muri per giudecca/1500; sono stati verificati tutti, senza campione. In questa edizione IN_RIO trova solo le quattro. La prova su ogni sagoma mantenuta, almeno al 99% nel terreno aperto o nell’acqua di Ughi con tutto il costruito entro 20 m oltre un rio moderno, aggiunge osm-19269850-86b0cafc196305d0 (19 m², per il 33% nel tratto della Croce, già valutata dalla riverifica dopo I7) e osm-23827960-7d638c6ffebe9e12 (27 m²), che Ughi disegna al margine di un orto accanto a una striscia costruita e la pianta del 1846 su costruito tratteggiato, quindi non per questa causa. La causa giudecca-mask raggiunge le stesse quattro sagome nel 1846, dove stanno con posizione e sagoma C su ciò che la pianta del 1846 mostra come orto, mantenute dalla sua tolleranza di 30 m solo per il costruito oltre il rio; lo registra giudecca-1846-independent-final-recheck-i8.json. I volumi delle Zitelle sono assenti nel 1500, poiché la chiesa fu costruita nel 1581–1588."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-1500-overview",
+      "giudecca-1500-boundary",
+      "il-redentore-1500-first",
+      "il-redentore-1500-second",
+      "il-redentore-1500-third"
+    ],
+    "closerViews": "The Zitelle from the canal (12.3391, 45.4272, z18, pitch 60, bearing 170) and from above (12.3391, 45.4269, z17.9, pitch 5), the Ponte Longo mouth from the lagoon (12.3284, 45.4232, z17.8, pitch 55) and from above (12.3284, 45.4239, z17.9, pitch 5), the south shore (12.3270, 45.4234, z17.2, pitch 50), the north quay (12.3300, 45.4262, z17, pitch 50, bearing 180) and the eastern tip (12.3405, 45.4262, z17, pitch 50, bearing 200)",
+    "result": "The Zitelle is not drawn (built 1581–1588), and the Redentore cameras show its site without the church. The four Ponte Longo outlines stand grounded on the modern east bank at the rio mouth, beside open ground, as their D grades and cards describe. The overview and boundary cameras read as before: #349’s quay edges, ripples and lagoon context fade add no standing geometry, and the fade lies over the lagoon beyond the island. No floating, doubled or water-borne geometry and no missing landmark.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "Baseline cited, not re-run (coordinator’s note of 8 December): on 11282d1e the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass), and the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "The z16 tiles of public/city/tiles over the Giudecca box 12.3045–12.3475° E, 45.420–45.432° N decoded with every property (@mapbox/vector-tile, the box only) and compared with bake-i8-corrections.json entries[10] and entries[11]: presence, height, height_source, the six grades and the evidence key of every perRow wall in every edition match the after-values. Footprint areas in the bake’s local metre frame are 0.3–0.8% above the record’s, the z16 quantisation, and equal before and after.",
+    "The same box decoded from the I7 tiles (b3fd52ba) and compared wall by wall: inside the Giudecca production area only the four Ponte Longo outlines change geometry or properties, the evidence text changes only on the seven perRow walls, and every other renumbered evidence key carries unchanged text.",
+    "The Library of Congress record of Ughi’s plan refuses scripted requests (403); Ughi was read on its registered tiles.",
+    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py bash <scratch script>`: `node scripts/city-audit-tiles.mjs`, then `python3 -I scripts/giudecca-unmasked-walls.py` with the shipped mask, then main() of scripts/giudecca-period-mask.py imported without write() (uv; shapely 2.2.0, pillow 12.0.0, numpy 2.3.5, scipy 1.16.3). checks, inRio, zitelleUnsettled, registration, the edition traces, gradeRecords and all 667 retirements equal research/data/period-city/giudecca-period-mask.json, and no giudecca-zitelle- wall enters the population.",
+    "The registered c. 1729 and 1846 tiles of public/maps/v1 cropped around the Rio del Ponte Longo mouth with the outlines overlaid, through the mask’s own registration (to_pixels); every outline kept in 1846 and c. 1729 tested against the traced open ground, built ground and water and against the modern rios of research/data/giudecca-1997.json.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every perRow wall in every edition it is drawn.",
+    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` (passes), `vite preview` on 127.0.0.1:4311 (stopped afterwards), and generateReviewGallery of scripts/review-cameras.mjs under the gate with PLAYWRIGHT_CHROMIUM_CHANNEL=chrome at 1280×800: the Giudecca overview and boundary cameras and the Il Redentore first, second and third cameras in the eight city editions (40 images), plus seven close views per edition (56 images). Screenshots not committed.",
+    "After writing these records (before this line was added): `npm run lint` clean, and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, # fail 0."
+  ],
+  "sourcesOpened": [
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 gives the four outlines that lie wholly in the Rio del Ponte Longo, as Ughi engraves it, position and footprint D in 1500 with a card that gives Ughi’s reading, and the tiles match the I8 outcome record for all four. A rerun of the mask script on the shipped tiles reproduces every decision, and the views show the four on the modern east bank with nothing new on the island. The same cause still reaches these four in 1846, which that row’s re-check records.",
+      "it": "I8 dà alle quattro sagome che cadono per intero nel rio del Ponte Longo, come lo incide Ughi, posizione e sagoma D nel 1500 con una scheda che riporta la lettura di Ughi, e le tessere corrispondono per tutte e quattro al documento di esito di I8. Una nuova esecuzione dello script della maschera sulle tessere pubblicate riproduce ogni decisione, e le viste mostrano le quattro sulla riva orientale moderna senza nulla di nuovo sull’isola. La stessa causa raggiunge ancora queste quattro nel 1846, come registra la riverifica di quella sezione."
+    },
+    "record": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i8.json"
+  }
+}

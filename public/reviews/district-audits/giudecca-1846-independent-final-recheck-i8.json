@@ -1,0 +1,178 @@
+{
+  "area": "giudecca",
+  "edition": "1846",
+  "key": "giudecca/1846",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i8.json",
+  "note": {
+    "en": "The Zitelle cards now hold: they credit FAI with the central dome only, give the basis of the volumes’ appearance grade and date the church 1581–1588, and the tiles match the I8 outcome record. The cause I8 fixed in 1500 and c. 1729 reaches the same four Ponte Longo outlines here: they stand at position and footprint C with the generic card on what the 1846 plan shows as garden beds, kept by the 30 m tolerance only through built ground across the rio, while their own cards in 1500 and c. 1729 say the 1846 plan shows garden there. Grading them D with the 1846 reading, or retiring them, needs a re-bake.",
+    "it": "Le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588, e le tessere sono conformi al documento di esito di I8. La causa che I8 ha corretto nel 1500 e nel 1729 circa raggiunge qui le stesse quattro sagome del Ponte Longo: stanno con posizione e sagoma C e la scheda generica su ciò che la pianta del 1846 mostra come aiuole d’orto, mantenute dalla tolleranza di 30 m solo per il costruito oltre il rio, mentre le loro stesse schede del 1500 e del 1729 circa dicono che lì la pianta del 1846 mostra un orto. Dar loro grado D con la lettura del 1846, o ritirarle, richiede una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8 and the terrain redraw, of origin/main at 11282d1e, whose city tiles and roofscape are byte-identical to the I8 bake (PR #348). It was made by a Claude agent that built neither the row, I8 nor the fixes, and signed none of the row’s earlier review records. It covers every failed item of the row’s re-check after I7 and every wall bake-i8-corrections.json lists for the row in perRow, with no fresh sample. Walls were decoded with all their properties from the z16 tiles of the Giudecca box and compared with the I8 entries and with the I7 tiles; the mask script was rerun without writing; the plans were read on their registered tiles; the CTRN records and the cited pages were opened; cards were rendered in both languages from the shipped tile properties; and the row was viewed from its fixed cameras and close views on a local release build. #349 to #354 change no Giudecca wall, tile or card input.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8 e il ridisegno del terreno, su origin/main a 11282d1e, le cui tessere cittadine e coperture sono identiche byte per byte all’elaborazione I8 (PR #348). L’ha svolta un agente Claude che non ha costruito né la sezione, né I8, né le correzioni, e non ha firmato nessuno dei documenti di revisione precedenti della sezione. Comprende ogni voce non superata della riverifica dopo I7 e ogni muro che bake-i8-corrections.json elenca per la sezione in perRow, senza un nuovo campione. I muri sono stati decodificati con tutte le loro proprietà dalle tessere allo zoom 16 del riquadro della Giudecca e confrontati con le voci di I8 e con le tessere di I7; lo script della maschera è stato rieseguito senza scrivere; le piante sono state lette sui loro tasselli registrati; sono stati aperti i record CTRN e le pagine citate; le schede sono state generate nelle due lingue dalle proprietà pubblicate delle tessere; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate su una build locale. Le PR da #349 a #354 non cambiano muri, tessere o dati delle schede della Giudecca."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0; public/city/tiles and public/roofscape are byte-identical at 11282d1e",
+  "rechecks": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "The three walls I8 lists for this row in perRow, against the I8 entry that names them and against their sources.",
+      "source": "bake-i8-corrections.json perRow and entries[11] (cause giudecca-zitelle)",
+      "fix": "I8 (PR #348), entries[11], applied: card text only, with heights, grades and records unchanged.",
+      "evidence": "In 1846 the tiles give the church body 19.52 m, arpav-ctrn-edifici, CCCDCC, record z0; the drum 22.36 m, arpav-ctrn-edifici, CCCDCC, record z1; and the outline 16.01 m period-city-event CCCDCC gz2, height source IDs 2813309,2812329,2813310: the after-values of entries[11]. On 8 December ARPAV’s CTRN service returns 2813552 at base 1.42, height 18.10 and eaves 19.52 m and 2813380 at 1.45, 20.91 and 22.36 m, both dated 16 May 2020, and the wing records 2813309, 2812329 and 2813310 at eaves 16.67, 16.01 and 15.95 m, whose median is the outline’s 16.01 m. The volumes’ tile footprints lie within 0.07 m of the CTRN polygons (Hausdorff). Both volumes stand on the ground with flat caps (gable_across_rise 0) above the 16.01 m outline. None of the three is a bell tower, and research/data/period-city/bell-towers.json lists nothing on the Giudecca, so the I8 tower rule does not reach them.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "attributes": [
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "The roof rows of the volumes and the outline credited FAI with a lantern its page does not mention; the volumes’ Appearance rows gave no basis for their grade C and their Date rows omitted 1581–1588; their Italian note doubled a phrase and wrote decimal points; their heading read “Ordinary buildings”.",
+      "source": "giudecca-1846-independent-final-recheck-i7.json bakeCorrections[0]",
+      "fix": "I8 (PR #348), bake-i8-corrections.json entries[11], cause giudecca-zitelle, applied: zitelle_volumes in scripts/city-geography.py, the outline’s roof note in GRADES of scripts/giudecca-period-mask.py and the survey form label in src/pipeline-evidence.js.",
+      "evidence": "Rendered in 1846 in English and Italian. The heading of both volumes reads “Church volume from a survey record” (“Volume di chiesa da un record del rilievo”). The roof rows of the volumes and the outline say that FAI describes a large central dome, which the 1911 photoplan shows, and that the dome is not drawn; no card mentions a lantern in either language. FAI’s page, opened on 8 December 2026, describes “una imponente cupola centrale” and the inauguration in 1586 and never uses the word lanterna; the Palladio Museum page gives the first stone in 1581 and the consecration in 1588. The photoplan page’s web image covers the Giudecca and shows a round domed roof on the canal front toward the island’s east end, too coarse to identify more closely; the claim that the photoplan shows the dome is unchanged since I7. The volumes’ Appearance rows now give the basis of C (the period palette; FAI and the photoplan record the form, not the colours) and their Date rows give 1581–1588 from the Palladio Museum and FAI, secondary accounts, C. The records’ Italian notes (z0, z1) name the part once and write 19,52 m and 22,36 m. No grade changed, and every grade on the three cards has its reasoning. The reader shows the general CTRN text in the lead note and the position, footprint and height rows of the volumes (followUps), as it did after I7.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19269850-89fd4452a691287d",
+        "osm-23828290-108befcf8539f3ab",
+        "osm-23828290-8b72f994b5325b2b",
+        "osm-23828290-abeec0aff2a0f53b"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "date"
+      ],
+      "finding": "Same cause as giudecca-mask (bake-i8-corrections.json entries[10]), outside this edition’s perRow: the four Ponte Longo outlines in 1846.",
+      "source": "Coordinator’s note after I8, “Same cause”; giudecca-1500- and giudecca-c1729-independent-final-recheck-i7.json bakeCorrections[0]; the I8 cards of these walls in 1500 and c. 1729",
+      "fix": "None: I8 applies inRio in 1500 and c. 1729 only.",
+      "evidence": "In 1846 the tiles give osm-19269850-89fd4452a691287d and osm-23828290-8b72f994b5325b2b 12.4 m and osm-23828290-108befcf8539f3ab and osm-23828290-abeec0aff2a0f53b 9.3 m, period-city-typology, CCCCDD, records s4 and s9, whose card gives position and footprint C because “the 1808 cadastre does not map this ground, so the modern outline is kept” and never mentions the 1846 plan. Each lies 100% in the 1846 trace’s open ground and 0% on its built ground; the nearest built ground, 0.8–11.4 m away, is the Calle Longo block on the rio’s west bank, which the registered trace carries a few metres over the modern rio. On the registered 1846 tiles, through the mask’s own similarity fit, all four lie on garden beds on the east bank at the rio mouth, with no building hatching; the rio lies immediately west of them, so the reading does not rest on the plan’s 26 m registration error. Their I8 cards in 1500 and c. 1729 say “the 1846 plan shows garden” there. By c. 1863 Ettling hatches two of them as built and c. 1886 prints most of them red, so the buildings likely postdate 1846. Position and footprint C overstate this edition’s evidence.",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "The giudecca-mask cause (entries[10]) reaches the four Ponte Longo outlines in 1846, outside this edition’s perRow: the 30 m tolerance keeps them on the 1846 plan’s garden only through built ground across the rio (bakeCorrections). By the same straight-line test, eight more 1846 outlines lie at least 99% in the 1846 traced open ground with all built ground within 30 m across a modern rio: osm-1388412270-63a0eb1ea5517341, osm-1388412270-84f558935e9f0597, osm-19269850-86b0cafc196305d0, osm-23827960-92ffcb506aab043c, osm-23828290-4add6fd73e1cf4b4, osm-23828290-8ad1535eabcbd33f, osm-23828290-d58e8f23f1657a79, osm-23828290-f59a5d9f2c0374c6. On the registered 1846 tiles six of them appear to stand on garden beds and two (osm-23827960-92ffcb506aab043c at a rio’s edge, osm-23828290-d58e8f23f1657a79 on hatched ground beside the rio) may stand on built ground; they were not read further. In all, 36 drawn 1846 outlines lie at least 99% in the traced open ground; the other 24 have built ground within 30 m on their own bank, the treatment research/notes/city/period-city.md records under Tolerances. The perRow Zitelle walls were all checked.",
+    "it": "La causa giudecca-mask (entries[10]) raggiunge nel 1846 le quattro sagome del Ponte Longo, fuori dal perRow di questa edizione: la tolleranza di 30 m le mantiene sull’orto della pianta del 1846 solo per il costruito oltre il rio (bakeCorrections). Con la stessa prova in linea retta, altre otto sagome del 1846 cadono almeno al 99% nel terreno aperto tracciato del 1846 con tutto il costruito entro 30 m oltre un rio moderno: osm-1388412270-63a0eb1ea5517341, osm-1388412270-84f558935e9f0597, osm-19269850-86b0cafc196305d0, osm-23827960-92ffcb506aab043c, osm-23828290-4add6fd73e1cf4b4, osm-23828290-8ad1535eabcbd33f, osm-23828290-d58e8f23f1657a79, osm-23828290-f59a5d9f2c0374c6. Sui tasselli registrati del 1846 sei sembrano cadere su aiuole d’orto e due (osm-23827960-92ffcb506aab043c al margine di un rio, osm-23828290-d58e8f23f1657a79 su terreno tratteggiato accanto al rio) potrebbero stare su costruito; non sono state lette oltre. In tutto 36 sagome disegnate nel 1846 cadono almeno al 99% nel terreno aperto tracciato; le altre 24 hanno costruito entro 30 m sulla propria riva, il trattamento che research/notes/city/period-city.md registra alla voce Tolerances. I muri delle Zitelle del perRow sono stati verificati tutti."
+  },
+  "visual": {
+    "cameras": [
+      "giudecca-1846-overview",
+      "giudecca-1846-boundary",
+      "il-redentore-1846-first",
+      "il-redentore-1846-second",
+      "il-redentore-1846-third"
+    ],
+    "closerViews": "The Zitelle from the canal (12.3391, 45.4272, z18, pitch 60, bearing 170) and from above (12.3391, 45.4269, z17.9, pitch 5), the Ponte Longo mouth from the lagoon (12.3284, 45.4232, z17.8, pitch 55) and from above (12.3284, 45.4239, z17.9, pitch 5), the south shore (12.3270, 45.4234, z17.2, pitch 50), the north quay (12.3300, 45.4262, z17, pitch 50, bearing 180) and the eastern tip (12.3405, 45.4262, z17, pitch 50, bearing 200)",
+    "result": "From the canal the Zitelle church body rises over the hospice wings with the drum above it, both flat-capped, drawn once and grounded. The four Ponte Longo outlines stand as 12.4 m and 9.3 m blocks on the east bank at the rio mouth, where the 1846 plan shows garden beds (the failing item); nothing else on the island changed. The overview and boundary cameras read as before: #349’s quay edges, ripples and lagoon context fade add no standing geometry, and the fade lies over the lagoon beyond the island. No floating, doubled or water-borne geometry and no missing landmark.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 4,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline cited, not re-run (coordinator’s note of 8 December): on 11282d1e the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass), and the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "The z16 tiles of public/city/tiles over the Giudecca box 12.3045–12.3475° E, 45.420–45.432° N decoded with every property (@mapbox/vector-tile, the box only) and compared with bake-i8-corrections.json entries[10] and entries[11]: presence, height, height_source, the six grades and the evidence key of every perRow wall in every edition match the after-values. Footprint areas in the bake’s local metre frame are 0.3–0.8% above the record’s, the z16 quantisation, and equal before and after.",
+    "The same box decoded from the I7 tiles (b3fd52ba) and compared wall by wall: inside the Giudecca production area only the four Ponte Longo outlines change geometry or properties, the evidence text changes only on the seven perRow walls, and every other renumbered evidence key carries unchanged text.",
+    "The Library of Congress record of Ughi’s plan refuses scripted requests (403); Ughi was read on its registered tiles.",
+    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py bash <scratch script>`: `node scripts/city-audit-tiles.mjs`, then `python3 -I scripts/giudecca-unmasked-walls.py` with the shipped mask, then main() of scripts/giudecca-period-mask.py imported without write() (uv; shapely 2.2.0, pillow 12.0.0, numpy 2.3.5, scipy 1.16.3). checks, inRio, zitelleUnsettled, registration, the edition traces, gradeRecords and all 667 retirements equal research/data/period-city/giudecca-period-mask.json, and no giudecca-zitelle- wall enters the population.",
+    "The registered c. 1729 and 1846 tiles of public/maps/v1 cropped around the Rio del Ponte Longo mouth with the outlines overlaid, through the mask’s own registration (to_pixels); every outline kept in 1846 and c. 1729 tested against the traced open ground, built ground and water and against the modern rios of research/data/giudecca-1997.json.",
+    "Reader cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every perRow wall in every edition it is drawn.",
+    "`python3 -I ~/.t3/scratch/heavy-gate/heavy.py npm run build` (passes), `vite preview` on 127.0.0.1:4311 (stopped afterwards), and generateReviewGallery of scripts/review-cameras.mjs under the gate with PLAYWRIGHT_CHROMIUM_CHANNEL=chrome at 1280×800: the Giudecca overview and boundary cameras and the Il Redentore first, second and third cameras in the eight city editions (40 images), plus seven close views per edition (56 images). Screenshots not committed.",
+    "ARPAV CTRN v_edifici queried on 8 December 2026 with the request of research/data/period-city/zitelle-ctrn.json; footprints compared with the tiles in Shapely.",
+    "FAI and Palladio Museum pages and the conoscerevenezia.it photoplan page opened; the page’s 2560 × 1500 photoplan image inspected at the eastern Giudecca.",
+    "After writing these records (before this line was added): `npm run lint` clean, and `python3 -I ~/.t3/scratch/heavy-gate/heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, # fail 0."
+  ],
+  "sourcesOpened": [
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33830%2C45.42620%2C12.34000%2C45.42740&width=256&height=256&x=128&y=128&buffer=60&format=image%2Fpng&info_format=application%2Fjson&feature_count=60",
+    "https://fondoambiente.it/luoghi/chiesa-di-santa-maria-della-presentazione-detta-delle-zitelle",
+    "https://mediateca.palladiomuseum.org/palladio/opera.php?id=10",
+    "https://www.conoscerevenezia.it/?p=123301",
+    "https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911-scaled.jpg",
+    "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636"
+  ],
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380"
+      ],
+      "en": "The volumes’ own record notes (z0, z1), which name the part, its CTRN record, its eaves and the persistence assumption, now appear nowhere on their cards. featureCard (src/review-reader.js) treats a wall whose height_source is arpav-ctrn-edifici and which carries a survey ID as a generic CTRN wall, so its lead note and position, footprint and height rows show the general CTRN text, and after I8 the roof, appearance and date rows carry their own notes. The general text is accurate and supports grade C, so no grade is wrong. Letting a survey record’s own note lead its card would name the part.",
+      "it": "Le note dei record dei volumi (z0, z1), che nominano la parte, il suo record CTRN, la gronda e l’ipotesi di permanenza, non compaiono più nelle loro schede. featureCard (src/review-reader.js) tratta un muro con height_source arpav-ctrn-edifici e un identificativo del rilievo come un muro CTRN generico, perciò la nota iniziale e le righe di posizione, sagoma e altezza mostrano il testo CTRN generale, e dopo I8 le righe di copertura, aspetto e data hanno note proprie. Il testo generale è corretto e sostiene il grado C, quindi nessun grado è sbagliato. Far precedere la nota propria di un record del rilievo ne nominerebbe la parte."
+    },
+    {
+      "blocking": false,
+      "ids": [
+        "giudecca-zitelle-church-body-ctrn-2813552",
+        "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "osm-19269850-175f98d4d669b13d"
+      ],
+      "en": "The line of survey values on every CTRN card (“1.42 / 19.52 / 18.1”) joins the raw numbers, so the Italian card prints decimal points there. The line is shared by every CTRN wall in the city, not this cause.",
+      "it": "La riga dei valori del rilievo in ogni scheda CTRN («1.42 / 19.52 / 18.1») unisce i numeri grezzi, perciò la scheda italiana vi stampa il punto decimale. La riga è comune a tutti i muri CTRN della città, non a questa causa."
+    }
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "giudecca-mask-1846-rio-tolerance",
+      "ids": [
+        "osm-19269850-89fd4452a691287d",
+        "osm-23828290-108befcf8539f3ab",
+        "osm-23828290-8b72f994b5325b2b",
+        "osm-23828290-abeec0aff2a0f53b"
+      ],
+      "editions": [
+        "1846"
+      ],
+      "attribute": "position, footprint",
+      "finding": "In 1846 the four Ponte Longo outlines stand at position and footprint C with the generic card (records s4 and s9) although each lies 100% in the 1846 trace’s open ground, where the registered plan shows garden beds on the east bank at the rio mouth. The 30 m tolerance keeps them only because built ground lies across the rio, the cause I8 fixed on Ughi, and their own 1500 and c. 1729 cards say the 1846 plan shows garden there.",
+      "change": "In scripts/giudecca-period-mask.py extend the inRio treatment to 1846: an outline that the 30 m tolerance keeps although at least 99% of it lies in the traced open ground, with all built ground within the tolerance across a rio, keeps position and footprint D in 1846 with the 1846 reading (garden beds on the east bank of the Rio del Ponte Longo at its mouth), or retires where that reading settles garden. Read the eight further outlines the same test finds (candidates) on the plan and treat them the same way where it holds. Re-bake, then re-check these walls in 1846 and the c. 1863 bracketed decision for osm-23828290-108befcf8539f3ab, which reads 1846.",
+      "candidates": [
+        "osm-1388412270-63a0eb1ea5517341",
+        "osm-1388412270-84f558935e9f0597",
+        "osm-19269850-86b0cafc196305d0",
+        "osm-23827960-92ffcb506aab043c",
+        "osm-23828290-4add6fd73e1cf4b4",
+        "osm-23828290-8ad1535eabcbd33f",
+        "osm-23828290-d58e8f23f1657a79",
+        "osm-23828290-f59a5d9f2c0374c6"
+      ],
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "F-GIU (next bake)"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "The Zitelle cards now hold: they credit FAI with the central dome only, give the basis of the volumes’ appearance grade and date the church 1581–1588, and the tiles match the I8 outcome record. The cause I8 fixed in 1500 and c. 1729 reaches the same four Ponte Longo outlines here: they stand at position and footprint C with the generic card on what the 1846 plan shows as garden beds, kept by the 30 m tolerance only through built ground across the rio, while their own cards in 1500 and c. 1729 say the 1846 plan shows garden there. Grading them D with the 1846 reading, or retiring them, needs a re-bake.",
+      "it": "Le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588, e le tessere sono conformi al documento di esito di I8. La causa che I8 ha corretto nel 1500 e nel 1729 circa raggiunge qui le stesse quattro sagome del Ponte Longo: stanno con posizione e sagoma C e la scheda generica su ciò che la pianta del 1846 mostra come aiuole d’orto, mantenute dalla tolleranza di 30 m solo per il costruito oltre il rio, mentre le loro stesse schede del 1500 e del 1729 circa dicono che lì la pianta del 1846 mostra un orto. Dar loro grado D con la lettura del 1846, o ritirarle, richiede una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i8.json"
+  }
+}
