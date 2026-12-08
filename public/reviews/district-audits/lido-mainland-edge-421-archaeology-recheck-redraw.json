@@ -1,0 +1,510 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "421",
+  "key": "lido-mainland-edge/421",
+  "stage": "archaeology",
+  "status": "corrections-required",
+  "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck-redraw.json",
+  "note": {
+    "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s two sensitive records covering 46.6 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
+    "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le due schede sensibili indicate nel testo, per 46,6 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+  },
+  "scope": "Re-check of the terrain redraw before 900 (PR #351, merge faa3cb89) and the early styling of #350 and #353, under the owner’s rule of 28 November and the recheck list of early-terrain-redraw-recheck.json: the grades, notes and sources of every terrain record in the row, checked against the published report or dataset each cites; the terrain class beneath each site record at low, working and high water; the reader’s counts and areas of water-sensitive records against the polygon audit and the flag record; and whether the 2002 channels and salt marshes and the c. 1200 rii are acceptable proxies for this edition. The sites did not change, so their earlier archaeology records stand apart from the class beneath them.",
+  "provenance": {
+    "en": "Run by a Claude agent (RC8-NLE) that did not build the terrain redraw (#351), #350 or #353 and signed none of this row’s earlier review records. Record only: it changes no data, code or registry entry.",
+    "it": "Eseguita da un agente Claude (RC8-NLE) che non ha realizzato il ridisegno del terreno (#351) né le #350 e #353 e non ha firmato alcuna delle precedenti revisioni di questa sezione. Solo registrazione: non modifica dati, codice o voci del registro."
+  },
+  "reviewedRevision": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "reviewedFiles": {
+    "research/data/early-lagoon/build.py": "e0f472afb175274f93ca486fa910c76717caff5db72e14ef27c03a95ea3c50b3",
+    "research/data/early-lagoon/landforms.py": "ad667cd324a30c569e0a4d98d6ae8824c9fa9a7a764f2e05f7a4a1443b8b26e1",
+    "research/data/early-lagoon/bathymetry.py": "dbb1a2bb16525d8118f5b24b2d71bfdaa916aae413f611d1bcd745aea1121777",
+    "research/data/early-lagoon/bathymetry-2002.json": "4499a29a14d69d5ed096d81e2dce88da666598e8f0594c9f7e3a63ac457f3383",
+    "research/data/early-lagoon/geometry.json": "d8e1ef0cee18e6d1fc33f6467b2ecfa018ee59185f6ce00e5af14960fe1c636b",
+    "research/data/early-lagoon/waterway-banks.json": "459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03",
+    "research/data/early-lagoon/sources.json": "9b8304090391ef392da75702a7ca99b7b3b222bcbb2b97d499cb5669dc28461b",
+    "research/data/early-lagoon/README.md": "d179ce124b1f2da6c5c8ccb0b2dc7e540c56527a12efd08879fce264b7d9fbb5",
+    "src/early-landscape.js": "5d440c9bf6101ce3baa2af5cc2059716ff1b776098f1d71df91c198b612c52f5",
+    "src/early-reader.js": "8b22c968c8fdc59e8574ea9a54d292da68ae29a9bbc87da91d42ddf15f0a9fd8",
+    "src/early-editions.js": "4b97875bdd54614b1fcfd539144ff113e274fbb223e03b326d836f8d50e77655",
+    "src/early-style.js": "a4cf4566a9cbf92304b6a4f41e47740718d3b5ba1f66fe7f980d32790d48d5ec",
+    "src/early-sites.js": "d12b62129b0a6f75ebbc154eda5004d6b480e489fa662cf542408b52dececf9c",
+    "scripts/audit-early-polygons.mjs": "64a8b0ae2194707951a302aff60c77b372d9d9373b974ca4582fd96947213556",
+    "research/notes/early/early-lagoon.md": "dd859730e9e53aeca28d67cc1bac7dfae21da980b51bde1ba62373b8e502944c",
+    "research/notes/early/polygon-audit.md": "694ce9a1c473f126537877145fd12fd6a79bdb4e9160f29f94cab8d62071f833",
+    "research/data/early-north.json": "ef61ebf86e531e39a97c40196eeff3793b8b621fac02795cc4f203b9a28252e5",
+    "public/reviews/district-audits/early-terrain-redraw-recheck.json": "fb0e78f1db29a150f1189b80f7f2c716f4b53a10ae95f2b80f7b6499a5dbce0f"
+  },
+  "previousReview": {
+    "record": "/reviews/district-audits/early-terrain-redraw-recheck.json",
+    "status": "corrections-required",
+    "flagged": "On 7 December 2026 PR #351 redrew the terrain before 900 and withdrew this row’s archaeology acceptance until the redrawn records are re-checked.",
+    "standing": [
+      "/reviews/district-audits/lido-mainland-edge-421-archaeology.json",
+      "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck.json"
+    ]
+  },
+  "waterLevels": {
+    "low": -1.14,
+    "working": -0.95,
+    "high": -0.76
+  },
+  "checks": [
+    {
+      "id": "terrain-records",
+      "result": "failed",
+      "detail": "11 terrain records (21 cells before #351). Compared with the polygon audit run on 9accdb20, the merge’s first parent, every zone that existed before keeps its six grades, its sources, its surface and its low, working and high classes; only its outline is rounded and its former parts merged into one multipolygon record. Footprint was already D on every record, so rounding changes no grade. Of the changed or new records, 421-lagoon-1 holds, 421-lagoon-marshes-1 holds with an advisory and 421-lagoon-channels-1 fails (checks below). Ids ending in -1 now name whole zones, so the per-cell findings in the frozen editor and artist records no longer map one to one.",
+      "mergedZones": [
+        {
+          "zone": "lagoon",
+          "formerIds": [
+            "421-lagoon-1",
+            "421-lagoon-2",
+            "421-lagoon-3",
+            "421-lagoon-4",
+            "421-lagoon-5"
+          ]
+        },
+        {
+          "zone": "landward-marsh",
+          "formerIds": [
+            "421-landward-marsh-1",
+            "421-landward-marsh-2",
+            "421-landward-marsh-3"
+          ]
+        },
+        {
+          "zone": "lido-barrier",
+          "formerIds": [
+            "421-lido-barrier-1",
+            "421-lido-barrier-2"
+          ]
+        },
+        {
+          "zone": "western-flats",
+          "formerIds": [
+            "421-western-flats-1",
+            "421-western-flats-2",
+            "421-western-flats-3",
+            "421-western-flats-4",
+            "421-western-flats-5",
+            "421-western-flats-6"
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "421-adriatic-1",
+          "zone": "adriatic",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "works"
+          ],
+          "surfaceM": -3.95,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 166.473,
+          "redraw": "outline rounded; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-east-barrier-1",
+          "zone": "east-barrier",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "north2017"
+          ],
+          "surfaceM": 0.3,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 3,
+          "areaKm2": 4.806,
+          "redraw": "outline rounded; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lagoon-1",
+          "zone": "lagoon",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "bathymetry2002"
+          ],
+          "surfaceM": -1.2,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 59,
+          "areaKm2": 63.55,
+          "redraw": "class channel/channel/channel → mudflat/mudflat/mudflat; surface −2.55 → −1.2 m ZMPS; source landscape/bathymetry2002 added; outline rounded",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lagoon-channels-1",
+          "zone": "lagoon-channels",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "bathymetry2002",
+            "basins"
+          ],
+          "surfaceM": -2.55,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 27,
+          "areaKm2": 17.752,
+          "redraw": "new record from the 2002 survey",
+          "outcome": "fails"
+        },
+        {
+          "id": "421-lagoon-marshes-1",
+          "zone": "lagoon-marshes",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "bathymetry2002",
+            "north2017"
+          ],
+          "surfaceM": -0.83,
+          "classesLowWorkingHigh": "land/marsh/mudflat",
+          "sensitive": true,
+          "parts": 31,
+          "areaKm2": 1.715,
+          "redraw": "new record from the 2002 survey",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-landward-marsh-1",
+          "zone": "landward-marsh",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "north2017",
+            "north1983",
+            "rivers"
+          ],
+          "surfaceM": -0.53,
+          "classesLowWorkingHigh": "land/land/marsh",
+          "sensitive": true,
+          "parts": 7,
+          "areaKm2": 44.883,
+          "redraw": "outline rounded; 3 former cells merged; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-lido-barrier-1",
+          "zone": "lido-barrier",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "works"
+          ],
+          "surfaceM": 0.5,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 2,
+          "areaKm2": 16.108,
+          "redraw": "outline rounded; 2 former cells merged; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-mainland-1",
+          "zone": "mainland",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "rivers",
+            "altinum"
+          ],
+          "surfaceM": 0.85,
+          "classesLowWorkingHigh": "land/land/land",
+          "sensitive": false,
+          "parts": 3,
+          "areaKm2": 132.475,
+          "redraw": "outline rounded; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-malamocco-inlet-1",
+          "zone": "malamocco-inlet",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "works"
+          ],
+          "surfaceM": -2.2,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 2.372,
+          "redraw": "outline rounded; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-san-nicolo-inlet-1",
+          "zone": "san-nicolo-inlet",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "works"
+          ],
+          "surfaceM": -2.25,
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "parts": 1,
+          "areaKm2": 4.363,
+          "redraw": "outline rounded; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        },
+        {
+          "id": "421-western-flats-1",
+          "zone": "western-flats",
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sourceIds": [
+            "basins",
+            "rivers"
+          ],
+          "surfaceM": -1.17,
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "parts": 64,
+          "areaKm2": 51.956,
+          "redraw": "outline rounded; 6 former cells merged; grades, sources, surface and classes unchanged",
+          "outcome": "holds"
+        }
+      ]
+    },
+    {
+      "id": "open-basin",
+      "result": "passed",
+      "record": "421-lagoon-1",
+      "detail": "Drawn 0.25 m below working water (−2.55 → −1.2 m ZMPS), so it is tidal flat at all three levels; before #351 it was channel at 1.6 m below working water. Its note says the 2002 basin depths are not used because the lagoon has deepened since 1927, most of all south of Venice. Sarretta et al. (2010, abstract) report the modal depth going from −0.62 m in 1927 to −0.88 m in 2002, with the deepening concentrated in the sub-basins south of Venice. Outline, depth and date are D and position C, as the note and the edition text say. The Italian matches the English."
+    },
+    {
+      "id": "dredged-remnants",
+      "result": "failed",
+      "record": "421-lagoon-channels-1",
+      "detail": "The record’s note and the bathymetry2002 source note both say the 2002 natural channels are taken “leaving out those dredged since the nineteenth century”. research/data/early-lagoon/bathymetry.py removes only fixed-width bands around five cut lines and the Porto Marghera box, so the channel ground beside those bands and the harbour basins west of the town remain, drawn as natural channels in 421–c. 840. Sarretta et al. (2010) date the breakwaters to 1808–1927 and the dredging of navigation channels to 1926 and 1970. The pieces lie in the south-western lagoon covered by this row and beside the town; the c. 540 and c. 840 close views show the same geometry.",
+      "remnants": [
+        {
+          "work": "Malamocco–Marghera ship canal (1960s) and its northern branch",
+          "where": "12.24–12.31° E, 45.335–45.355° N, and 12.255–12.262° E, 45.35–45.43° N",
+          "evidence": "Channel edges run ruler-straight for 2,826 m and 1,670 m parallel to the removed 360 m band, and for 1,275 m along the northern branch. 0.77 km² of channel lies within 150 m outside the removed band of the main canal and 0.27 km² along the branch (both figures include natural channels that cross the band).",
+          "removedBand": "DREDGED malamocco-marghera, half-width 180 m; malamocco-marghera-north, 150 m"
+        },
+        {
+          "work": "Vittorio Emanuele III canal (1920s) and the straight cut beside the Ponte della Libertà",
+          "where": "12.25–12.32° E, 45.43–45.46° N",
+          "evidence": "0.20 km² and 0.06 km² of channel within 150 m outside their removed bands, drawn as long straight wedges along the cut lines.",
+          "removedBand": "DREDGED vittorio-emanuele, half-width 110 m; liberta, 60 m"
+        },
+        {
+          "work": "Straight-sided port basins west of the town, consistent with the Stazione Marittima and Tronchetto harbour works",
+          "where": "12.303–12.320° E, 45.430–45.442° N",
+          "evidence": "Rectangular basins and straight cuts, about 0.55 km² of channel in the box; they are not in the DREDGED list and lie outside the 30 m margin around the archipelago.",
+          "removedBand": "none"
+        }
+      ]
+    },
+    {
+      "id": "channel-position-grade",
+      "result": "failed",
+      "record": "421-lagoon-channels-1",
+      "detail": "Position C rests on the note’s claim that “main lagoon channels can keep their broad course for centuries, so their position stands in for the channels of this edition”. Neither cited source supports it: the Sarretta et al. dataset shows the bed in 2002 only, and Bondesan (2017) is a paywalled chapter whose abstract lists tidal channels among the landforms and says nothing about their persistence. research/notes/early/early-lagoon.md calls the modern bed “a poor proxy for the medieval one”, and in this atlas’s northern lagoon the 2002 channel runs over the excavated ground at Sparesera, which is why the derived channels keep about 50 m clear of each site. The note does not say that the persistence claim is unsourced, so the grade overstates the cited evidence. The 2002 marshes and every named channel and inlet of the northern lagoon and Lido rows carry position D."
+    },
+    {
+      "id": "salt-marshes",
+      "result": "passed",
+      "record": "421-lagoon-marshes-1",
+      "detail": "0.12 m above working water, so land, marsh and mudflat at low, working and high water. Sarretta et al. (2010, §2 and abstract) class salt marsh as ground above mean sea level and report its loss from 68 km² in 1927 to 32 km² in 2002, more than half, as the note says. Position, footprint, height, appearance and date are D and roof N, which the evidence supports. The Italian matches the English.",
+      "advisory": "Sarretta et al. (2010, §3.1–3.2) say the 2002 survey mapped natural and artificial salt marshes alike, and their rasters give every marsh a constant 0.24 m. The note’s “these are a minimum” could say that the layer may include artificial marsh. It does not change a grade."
+    },
+    {
+      "id": "sites-terrain-class",
+      "result": "passed",
+      "detail": "The row has no site records; the polygon audit’s absence check for the Lido and mainland edge passes in this edition.",
+      "sites": []
+    },
+    {
+      "id": "stated-counts",
+      "result": "passed",
+      "statedIn": "src/early-editions.js (edgeLimits['421'])",
+      "stated": {
+        "en": "Two of the 11 terrain cells, covering about 46.6 km², change class between the low and high modelled mean sea levels.",
+        "it": "Due delle 11 unità di terreno, per circa 46,6 km², cambiano classe tra lo scenario basso e quello alto del livello medio del mare nel modello."
+      },
+      "audit": {
+        "terrainRecords": 11,
+        "sensitiveRecords": 2,
+        "sensitiveAreaM2": 46597362,
+        "sensitiveRecordIds": [
+          "421-lagoon-marshes-1",
+          "421-landward-marsh-1"
+        ]
+      },
+      "flagRecord": {
+        "terrainRecords": 11,
+        "sensitiveRecords": 2,
+        "sensitiveAreaKm2": 46.6
+      },
+      "lagoonWide": {
+        "uncertaintyAreaM2": 71692340,
+        "auditSensitivityErrorM2": 0.12,
+        "auditAreaErrorM2": 0,
+        "editionErrors": [],
+        "geometryErrors": 0
+      },
+      "detail": "The reader’s count and area match the polygon audit and the flag record’s rows figures; the Italian gives the same numbers."
+    },
+    {
+      "id": "proxies",
+      "result": "failed",
+      "detail": "2002 channels: not acceptable as shipped for this edition, because of the dredged remnants and the unsupported position grade above; once both are fixed they serve as a labelled proxy for the broad channel network. 2002 salt marshes: acceptable as a schematic minimum graded D throughout, with the advisory above. c. 1200 rii: not used in this row; they shape only the Rivoalto archipelago, and the 2002 channels stop about 30 m short of it."
+    },
+    {
+      "id": "regeneration",
+      "result": "passed",
+      "detail": "build.py, run with Shapely 2.2.0 on a temporary copy of the early-lagoon inputs, rewrote geometry.json and waterway-banks.json byte-identical to the shipped files. bathymetry.py was not re-run because the 2002 raster is not in the repository; bathymetry-2002.json is taken as shipped. The water levels and the model extent are the same as before #351."
+    },
+    {
+      "id": "early-styling",
+      "result": "passed",
+      "detail": "#350 and #353 changed early styling only; in the views listed under visual the shores read softly and no class, site or outline is altered by them."
+    }
+  ],
+  "visual": {
+    "build": "npm run build at 11282d1e, served with vite preview on 127.0.0.1:4318, captured with scripts/review-cameras.mjs in Chrome, working water",
+    "views": [
+      "lido-mainland-edge-421-overview",
+      "lido-mainland-edge-421-boundary"
+    ],
+    "result": "failed",
+    "detail": "The barrier, the conjectural inlets and the western flats read as before. The 2002 channels show as branching creeks across the flats, but close views in c. 540 and c. 840 (same geometry in 421 and c. 700) show a ruler-straight 360 m band along the Malamocco–Marghera line with straight channel edges on both sides, and straight-sided basins and cuts west of the town. Nothing floats or doubles, and no site is drawn in this row."
+  },
+  "visibleErrors": [
+    "421-lagoon-channels-1: straight remnants of twentieth-century ship canals and harbour basins drawn as natural channels in the 421 Lido and mainland edge terrain (the same geometry as in the c. 540 and c. 840 close views)"
+  ],
+  "sameCause": "421-lagoon-channels-1 is one record shared by the Rivoalto, northern lagoon and Lido rows, so both failures reach rivoalto/421, whose views include the port basins and the Vittorio Emanuele III and Libertà remnants just west of the archipelago. The bathymetry2002 source note in research/data/early-lagoon/sources.json, shown on every early card that cites it, repeats the sentence about dredged channels. The editions from c. 1200 do not use the 2002 layer. Related, for the Rivoalto reviewer: the other channel proxy, rivoalto-creeks (the widened c. 1200 rii), carries position D in 421 and c. 540 but C in c. 700 and c. 840.",
+  "corrections": [
+    {
+      "id": "dredged-remnants",
+      "record": "421-lagoon-channels-1",
+      "what": "Channel ground beside the removed Malamocco–Marghera, Vittorio Emanuele III and Libertà bands and in the port basins west of the town is drawn as natural channel.",
+      "why": "The record and its source note say channels dredged since the nineteenth century are left out; these are nineteenth- and twentieth-century works shown in 421–c. 840.",
+      "fix": "In research/data/early-lagoon/bathymetry.py widen the removal to the full dredged width of the Malamocco–Marghera canal and its northern branch, the Vittorio Emanuele III canal and the Libertà cut, and add the port basins and the Fusina cut to DREDGED; re-run bathymetry.py and build.py, then update the reader’s counts and areas, the flag figures and the polygon-audit note if they move.",
+      "reBake": "No city re-bake: public/city/tiles and public/roofscape are untouched because the terrain from c. 1200 onwards does not use the 2002 layer. It regenerates bathymetry-2002.json and geometry.json only."
+    },
+    {
+      "id": "channel-position-grade",
+      "record": "421-lagoon-channels-1",
+      "what": "Position C on the 2002 channel record.",
+      "why": "The persistence claim behind it has no checkable source in the record, and the atlas’s own notes and the Sparesera excavation point the other way.",
+      "fix": "Either cite a checkable source for the inference and state its scale in the note, for example McClennen and Housley (2006, Journal of Coastal Research 22(4): 930–945), whose abstract gives lateral channel migration of roughly 10 to 20 m per century in the lagoon, so a persisting channel may lie a few hundred metres from its 2002 course; or lower position to D, as on the 2002 marshes. The grade and note are bathymetryGrades and bathymetryNotes in src/early-landscape.js.",
+      "reBake": "No re-bake: a grade and reader text only."
+    }
+  ],
+  "checksRun": [
+    "Baseline cited, not re-run: on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass); the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
+    "node scripts/audit-early-polygons.mjs on 11282d1e: exit 0; 421–c. 840 report no edition errors and 0 geometry errors.",
+    "node scripts/audit-early-polygons.mjs on an extract of 9accdb20 (first parent of the #351 merge) for the before-and-after comparison: exit 0.",
+    "heavy.py uv run --with shapely==2.2.0 python -B build.py on a temporary copy of research/data/early-lagoon and its inputs: exit 0, geometry.json (d8e1ef0c…) and waterway-banks.json (459cb442…) byte-identical.",
+    "uv run --with shapely==2.2.0: site-over-terrain overlays at low, working and high water, site-to-channel distances, and straight-edge and band measurements of the 2002 channel record.",
+    "heavy.py npm run build: exit 0; vite preview on 127.0.0.1:4318; PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node with scripts/review-cameras.mjs filtered to the northern and Lido rows plus four close views: 32 images; preview stopped.",
+    "earlyLandscapeCard rendered in English and Italian for the 2002 channel, salt marsh and open basin records.",
+    "After writing the records: npm run lint — exit 0, no problems.",
+    "After writing the records: heavy.py node --test --test-concurrency=4 test/*.test.js — # tests 883, # pass 883, # fail 0 (exit 0)."
+  ],
+  "sourcesOpened": [
+    "Sarretta et al. (2015), Bathymetry of Lagoon of Venice, 2002, doi:10.6084/m9.figshare.1293558.v3: figshare API record and DataCite record (reference date 2002, EPSG:3004, Magistrato alle Acque data elaborated as in Sarretta et al. 2010, CC BY 4.0). The 56 MB raster was not downloaded.",
+    "Sarretta et al. (2010), Sediment budget in the Lagoon of Venice, Continental Shelf Research 30: 934–949, accepted manuscript at doi:10.6084/m9.figshare.810481: abstract (marsh 68 → 32 km², modal depth −0.62 → −0.88 m, deepening mostly south of Venice), §2 (salt marsh above mean sea level; breakwaters 1808–1927, channel dredging 1926 and 1970), §3.1 (natural and artificial salt marshes surveyed from aerial photographs), §3.2 (IGM42 23.56 cm above the 1897 zero; 10 m cells; marshes set to a constant 0.24 m).",
+    "Bondesan (2017), Geomorphological Processes and Landscape Evolution of the Lagoon of Venice, in Landscapes and Landforms of Italy, pp. 181–191, doi:10.1007/978-3-319-26194-2_15: publisher page and abstract only; the chapter is paywalled.",
+    "McClennen and Housley (2006), Late-Holocene Channel Meander Migration and Mudflat Accumulation Rates, Lagoon of Venice, Italy, Journal of Coastal Research 22(4): 930–945, doi:10.2112/03-0113.1: Crossref metadata; the abstract’s “roughly 10 to 20 meters per century” was read in search excerpts, because the publisher page did not load here."
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s two sensitive records covering 46.6 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
+      "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le due schede sensibili indicate nel testo, per 46,6 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck-redraw.json"
+  }
+}

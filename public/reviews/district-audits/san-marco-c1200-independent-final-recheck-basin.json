@@ -1,0 +1,167 @@
+{
+  "area": "san-marco",
+  "edition": "c1200",
+  "key": "san-marco/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after the basin fix · San Marco (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-basin.json",
+  "note": {
+    "en": "#353 extends the San Marco basin to the dated edge of built ground, which follows the 1500 waterfront: the basin cell gains 33.4 ha and the southern Rivoalto islands lose 5.5 ha, so the proxy ground in front of the Piazzetta and San Moisè is gone and the water meets the edge. Grades, notes and sources hold, the basin now cites the dated edges, no San Marco site record changes class in any water scenario and no block group stands on the new water. The row’s final review stands.",
+    "it": "#353 estende il bacino di San Marco fino al limite datato del suolo edificato, che segue la riva del 1500: la cella del bacino guadagna 33,4 ha e le isole meridionali di Rivoalto ne perdono 5,5, perciò il suolo sostitutivo davanti alla Piazzetta e a San Moisè scompare e l’acqua raggiunge il limite. Gradi, note e fonti reggono, il bacino cita ora i limiti datati, nessun sito di San Marco cambia classe in alcuno scenario dell’acqua e nessun gruppo di isolati sorge sulla nuova acqua. La revisione finale della sezione resta valida."
+  },
+  "method": {
+    "en": "A re-check of #353’s basin change only (recheck-i8-note.md, “What to re-check in the c. 1200 and c. 1346 rows”), on origin/main at 11282d1e, by a Claude agent that built neither the row nor #353 and wrote none of the row’s earlier review records. research/data/early-lagoon/geometry.json at 11282d1e was compared cell by cell with the same file at e2d27883, the first parent of #353’s merge; changed cells were measured in UTM 33N with Shapely 2.2 against the dated edges of research/data/period-city/medieval-edges.json; the class beneath every site record of earlySiteFeatures was computed in each water scenario before and after; the block groups were tested against the new water; the cards were rendered with earlyLandscapeCard in English and Italian; and the row was viewed on a local release build. The rest of the row’s final review (san-marco-c1200-independent-final.json) stands.",
+    "it": "Una riverifica della sola modifica del bacino di #353 (recheck-i8-note.md, “What to re-check in the c. 1200 and c. 1346 rows”), su origin/main a 11282d1e, svolta da un agente Claude che non ha costruito né la sezione né #353 e non ha scritto alcuna delle schede di revisione precedenti della sezione. research/data/early-lagoon/geometry.json a 11282d1e è stato confrontato cella per cella con lo stesso file a e2d27883, primo genitore della fusione di #353; le celle cambiate sono state misurate in UTM 33N con Shapely 2.2 rispetto ai limiti datati di research/data/period-city/medieval-edges.json; la classe sotto ogni scheda di sito di earlySiteFeatures è stata calcolata in ogni scenario dell’acqua prima e dopo; i gruppi di isolati sono stati verificati rispetto alla nuova acqua; le schede sono state generate con earlyLandscapeCard in inglese e in italiano; e la sezione è stata osservata su una build di rilascio locale. Il resto della revisione finale della sezione (san-marco-c1200-independent-final.json) resta valido."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "change": "PR #353, merge 11282d1e: research/data/early-lagoon/build.py and landforms.py (SAN_MARCO_BASIN_REACH), geometry.json",
+  "rechecks": "/reviews/district-audits/san-marco-c1200-independent-final.json",
+  "checked": [
+    {
+      "ids": [
+        "c1200-san-marco-basin-1"
+      ],
+      "attributes": [
+        "geometry",
+        "grades",
+        "notes",
+        "sources"
+      ],
+      "finding": "#353 extends the San Marco basin to the dated edges of built ground, which follow the 1500 waterfront.",
+      "source": "recheck-i8-note.md; PR #353; research/data/early-lagoon/build.py (SAN_MARCO_BASIN_REACH)",
+      "fix": "Not a correction: new in #353.",
+      "evidence": "The cell grows from 51.10 to 84.46 ha (+33.36 ha) in UTM 33N. Along the San Marco front (12.3343–12.3400° E, 45.4305–45.4328° N) it now meets the dated San Marco edge of research/data/period-city/medieval-edges.json, overlapping it by 3 m²; before #353, 1.83 ha of rivoalto-south-1 and 0.29 ha of rivoalto-south-2 lay between the edge and the basin there, in front of the Piazzetta and San Moisè. Nothing but the basin, the edge and the Grand Canal mouth remains on that front. Its grades (position C, footprint D, height D, roof N, appearance D, date C) are unchanged, and its sources gain medieval-edges, which the card lists as the atlas research layer of the dated edges, appropriate now that the basin reaches them. The card renders in English and Italian in each water scenario as a channel, with the model sensitivity area 133.36 km², which matches uncertaintyAreaM2 in research/data/early-lagoon/geometry.json and research/notes/early/polygon-audit.md.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1200-rivoalto-south-1"
+      ],
+      "attributes": [
+        "geometry",
+        "grades",
+        "notes",
+        "sources"
+      ],
+      "finding": "The southern Rivoalto islands lose the ground that lay seaward of the dated edges.",
+      "source": "PR #353",
+      "fix": "Not a correction.",
+      "evidence": "The cell shrinks from 63.57 to 58.03 ha (−5.54 ha), along the San Marco front and the Riva; it keeps land in all three scenarios, its grades (C, D, D, N, D, C), its sources and, in c. 1200, its note on the broad date of the cells. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1200-rivoalto-south-2",
+        "c1200-rivoalto-flats-25"
+      ],
+      "attributes": [
+        "presence"
+      ],
+      "finding": "#353 removes a 0.37 ha island cell off the Piazzetta and empties a 1.71 ha flats cell in the basin south of it.",
+      "source": "PR #353; polygon-audit.md",
+      "fix": "Not a correction.",
+      "evidence": "Both now lie in the basin. The cell count of the edition is 121, as polygon-audit.md gives. No San Marco review record, registry entry, reader text, note or test cites either ID, or any other cell whose ID changed.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "ducal-basilica, ducal-basilica-west, ducal-campanile, ducal-ziani-piazzetta, ducal-ziani-basin, ducal-ziani-towers, medieval-rialto-east-bank, medieval-ca-farsetti, medieval-ca-loredan and medieval-riva-del-carbon-timber"
+      ],
+      "attributes": [
+        "terrain class beneath"
+      ],
+      "finding": "The class beneath each site record may change where the basin grew.",
+      "source": "recheck-i8-note.md",
+      "fix": "Not a correction.",
+      "evidence": "For each San Marco site record of earlySiteFeatures('c1200') the class of the topmost terrain cell beneath it was measured in low, working and high water with the geometry before and after #353. None changes class, and none stands on the basin; the only differences are slivers of 3 m² or less under the Grand Canal and Giudecca channel water records.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "research/data/period-city/blocks-c1200.geojson.gz"
+      ],
+      "attributes": [
+        "presence"
+      ],
+      "finding": "No block group may stand on the new water.",
+      "source": "recheck-i8-note.md; PR #353",
+      "fix": "Not a correction.",
+      "evidence": "No block group of blocks-c1200.geojson.gz overlaps the basin outside the built-ground cells.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "san-marco-c1200-overview",
+        "san-marco-c1200-boundary",
+        "san-marco-c1200-ducal"
+      ],
+      "attributes": [
+        "visual"
+      ],
+      "finding": "The basin change should be visible and introduce nothing wrong.",
+      "source": "recheck-i8-note.md",
+      "fix": "Not a correction.",
+      "evidence": "On a local release build of 11282d1e, the fixed cameras and front views (12.3365, 45.4300, z16.3, pitch 50, bearing 350, at low, working and high water) show the water reaching the dated edge in front of the Piazzetta and San Moisè, with no sand strip beyond it; at high water the edge reads as marsh, as its classes say. No building stands in water.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The basin reach also changes the Dorsoduro shore (dorsoduro-flats-1 and -2) and Castello’s built ground off the Riva (built-ground-castello-1 and -3), which those rows’ re-checks cover. No site record of another row stands on the new water in c. 1200.",
+    "it": "L’estensione del bacino cambia anche la riva di Dorsoduro (dorsoduro-flats-1 e -2) e il suolo edificato di Castello davanti alla Riva (built-ground-castello-1 e -3), di cui si occupano le riverifiche di quelle sezioni. Nel 1200 circa nessun sito di un’altra sezione sorge sulla nuova acqua."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1200-overview",
+      "san-marco-c1200-boundary",
+      "san-marco-c1200-ducal"
+    ],
+    "closerViews": "The San Marco front from the basin (12.3365, 45.4300, z16.3, pitch 50, bearing 350) at low, working and high water, and the Riva (12.3430, 45.4318, z16.8, pitch 50, bearing 350) at working water, on a local release build of 11282d1e",
+    "result": "The water meets the dated edge along the Piazzetta and San Moisè; no proxy sand lies beyond it, and no building stands in water."
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "Coordinator’s baseline on 11282d1e, cited and not repeated (recheck-i8-note.md): `npm run lint` and `npm run typecheck` clean, `npm test` 883 of 883 pass; the status thread’s `node --test --test-concurrency=4 test/*.test.js` 883 of 883 pass and `npm run build` builds cleanly.",
+    "`heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
+    "research/data/early-lagoon/geometry.json compared between e2d27883 and 11282d1e for every edition: 421 to c. 840 and 1500 unchanged; in c. 1200 and c. 1346 the changed cells measured in UTM 33N with Shapely 2.2 and pyproj 3.8 against medieval-edges.json.",
+    "Class beneath every site record of earlySiteFeatures (src/early-sites.js) in low, working and high water, from the topmost cell of geometry.json before and after #353.",
+    "Every block group of research/data/period-city/blocks-c1200.geojson.gz tested against the basin outside the built-ground cells.",
+    "Terrain cards rendered with earlyLandscapeCard (src/early-reader.js) in English and Italian for the basin and southern Rivoalto cells in each water scenario.",
+    "Local release build served with `vite preview` on 127.0.0.1:4312 and captured with Playwright (Chrome) through the heavy gate; the server was stopped afterwards.",
+    "After writing these records: `npm run lint` and `heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
+    "Result on 11282d1e with these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
+  ],
+  "sourcesOpened": [
+    "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353"
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "research/data/early-lagoon/README.md"
+      ],
+      "finding": "#353 adds a “Basin reach” link to ../../docs/early-lagoon.md#built-ground-of-the-dated-edges, a file that does not exist; the section is in research/notes/early/early-lagoon.md, which the README’s other links reach as ../../notes/early/early-lagoon.md.",
+      "blocking": false,
+      "note": "A documentation link; no re-bake."
+    },
+    {
+      "ids": [
+        "c1200-san-marco-basin-1"
+      ],
+      "finding": "The Italian card lists the source “Atlas research layer: edges of built ground, c. 1200 and c. 1346” with its English title.",
+      "blocking": false,
+      "note": "Not changed by #353, which only adds the source to the basin; the title is the atlas’s own and could be translated."
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check after the basin fix · San Marco (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "#353 extends the San Marco basin to the dated edge of built ground, which follows the 1500 waterfront: the basin cell gains 33.4 ha and the southern Rivoalto islands lose 5.5 ha, so the proxy ground in front of the Piazzetta and San Moisè is gone and the water meets the edge. Grades, notes and sources hold, the basin now cites the dated edges, no San Marco site record changes class in any water scenario and no block group stands on the new water. The row’s final review stands.",
+      "it": "#353 estende il bacino di San Marco fino al limite datato del suolo edificato, che segue la riva del 1500: la cella del bacino guadagna 33,4 ha e le isole meridionali di Rivoalto ne perdono 5,5, perciò il suolo sostitutivo davanti alla Piazzetta e a San Moisè scompare e l’acqua raggiunge il limite. Gradi, note e fonti reggono, il bacino cita ora i limiti datati, nessun sito di San Marco cambia classe in alcuno scenario dell’acqua e nessun gruppo di isolati sorge sulla nuova acqua. La revisione finale della sezione resta valida."
+    },
+    "record": "/reviews/district-audits/san-marco-c1200-independent-final-recheck-basin.json"
+  }
+}

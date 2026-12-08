@@ -1,0 +1,153 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1346",
+  "key": "dorsoduro/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after the basin fix · Dorsoduro (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/dorsoduro-c1346-independent-final-recheck-basin.json",
+  "note": {
+    "en": "#353 trims the Dorsoduro shore cells c1346-dorsoduro-flats-1 and -2 by 23.89 and 0.41 ha, which join the San Marco basin; their grades, notes and sources are unchanged and still hold. The new edge follows the 1500 shoreline (median 2.5 m, 86 per cent of it within 5 m), no block group, house, open plot or church stands on the new water, and the class beneath each Dorsoduro church is unchanged in all three water scenarios.",
+    "it": "La #353 riduce le celle della riva di Dorsoduro c1346-dorsoduro-flats-1 e -2 di 23,89 e 0,41 ha, che passano al bacino di San Marco; i loro gradi, note e fonti sono invariati e reggono ancora. Il nuovo margine segue la linea di riva del 1500 (mediana 2,5 m, l’86 per cento entro 5 m), nessun gruppo di isolati, casa, lotto libero o chiesa sta sulla nuova acqua, e la classe sotto ogni chiesa di Dorsoduro è invariata in tutti e tre gli scenari dell’acqua."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of #353’s basin change only (merge 11282d1e), by a Claude agent that built neither the row nor #353 and signed none of the row’s earlier review records; the rest of the row’s final review stands. The early-lagoon geometry of research/data/early-lagoon/geometry.json at e2d27883 (main before #353) and 11282d1e was compared cell by cell in UTM 33N with Shapely 2.2; the new flats edge measured against the 1500 shoreline decoded from public/city/shore/1500 at z14 and against the 1500 block export; every feature and church part of the row’s block export (research/data/period-city/blocks-<era>.geojson.gz) tested against the new water and the basin cells; the class beneath each church read in the low, working and high scenarios; the cells’ cards rendered with earlyLandscapeCard in English and Italian; and the shore viewed on a local release build in all three scenarios.",
+    "it": "Una riverifica secondo la regola 4 del proprietario della sola modifica del bacino della #353 (merge 11282d1e), svolta da un agente Claude che non ha costruito né la sezione né la #353 e non ha firmato nessuno dei record di revisione precedenti della sezione; il resto della revisione finale della sezione resta valido. La geometria della laguna antica di research/data/early-lagoon/geometry.json a e2d27883 (main prima della #353) e a 11282d1e è stata confrontata cella per cella in UTM 33N con Shapely 2.2; il nuovo margine dei bassifondi misurato rispetto alla linea di riva del 1500 decodificata da public/city/shore/1500 a z14 e rispetto all’esportazione degli isolati del 1500; ogni elemento e ogni parte di chiesa dell’esportazione degli isolati della sezione (research/data/period-city/blocks-<era>.geojson.gz) confrontato con la nuova acqua e con le celle del bacino; la classe sotto ogni chiesa letta negli scenari basso, di riferimento e alto; le schede delle celle generate con earlyLandscapeCard in inglese e in italiano; e la riva osservata su una build locale nei tre scenari."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "change": "PR #353 (San Marco basin), merge 11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "rechecks": "/reviews/district-audits/dorsoduro-c1346-independent-final.json",
+  "outcomeRecord": "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353",
+  "checked": [
+    {
+      "ids": [
+        "c1346-dorsoduro-flats-1",
+        "c1346-dorsoduro-flats-2",
+        "c1346-san-marco-basin-1"
+      ],
+      "attributes": [
+        "footprint"
+      ],
+      "finding": {
+        "en": "#353 extends the San Marco basin to the dated edges of built ground (build.py, SAN_MARCO_BASIN_REACH), taking ground from the two Dorsoduro shore cells.",
+        "it": "La #353 estende il bacino di San Marco fino ai margini datati del costruito (build.py, SAN_MARCO_BASIN_REACH), togliendo terreno alle due celle della riva di Dorsoduro."
+      },
+      "source": "PR #353 body; research/data/early-lagoon/geometry.json at e2d27883 and 11282d1e",
+      "fix": "PR #353, merge 11282d1e.",
+      "evidence": {
+        "en": "flats-1 goes from 89.00 to 65.11 ha and flats-2 from 5.18 to 4.76 ha, gaining nothing; basin-1 goes from 50.28 to 83.63 ha. All but 0.7 m² of the 24.30 ha the flats lose now lies in the basin; the 0.7 m² sliver lies in rivoalto-south-1. The flats keep every property: zone, label, sources central2017 and central1999, surface −0.23 m and classes land, land, land.",
+        "it": "flats-1 passa da 89,00 a 65,11 ha e flats-2 da 5,18 a 4,76 ha, senza guadagnare nulla; basin-1 passa da 50,28 a 83,63 ha. Tutti i 24,30 ha persi dai bassifondi, tranne 0,7 m², stanno ora nel bacino; la scheggia di 0,7 m² sta in rivoalto-south-1. I bassifondi mantengono ogni proprietà: zona, etichetta, fonti central2017 e central1999, quota −0,23 m e classi terra, terra, terra."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1346-dorsoduro-flats-1",
+        "c1346-dorsoduro-flats-2"
+      ],
+      "attributes": [
+        "grades",
+        "note",
+        "sources"
+      ],
+      "finding": {
+        "en": "The cells’ grades, notes and sources after the trim.",
+        "it": "Gradi, note e fonti delle celle dopo il taglio."
+      },
+      "source": "earlyLandscapeCard (src/early-reader.js) in English and Italian, low, working and high water",
+      "fix": "n/a",
+      "evidence": {
+        "en": "Both cards grade position C, footprint D, height D, roof not applicable, appearance D and date C, and cite Ammerman et al. 2017 and 1999, as the final review accepted. They make no claim about the shore’s extent that the trim would contradict, and footprint D already says the outline is schematic. The Italian matches the English. The basin cell now also cites the atlas’s edges of built ground (medieval-edges), which its card lists.",
+        "it": "Entrambe le schede danno posizione C, sagoma D, altezza D, tetto non applicabile, aspetto D e data C, e citano Ammerman et al. 2017 e 1999, come accettato dalla revisione finale. Non affermano nulla sull’estensione della riva che il taglio contraddica, e la sagoma D dice già che il contorno è schematico. L’italiano corrisponde all’inglese. La cella del bacino ora cita anche i margini del costruito dell’atlante (medieval-edges), che la sua scheda elenca."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1346-dorsoduro-flats-1",
+        "c1346-san-marco-basin-1"
+      ],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": {
+        "en": "The new edge against the 1500 shore it follows.",
+        "it": "Il nuovo margine rispetto alla riva del 1500 che segue."
+      },
+      "source": "public/city/shore/1500 (z14); research/data/period-city/blocks-1500.geojson.gz",
+      "fix": "n/a",
+      "evidence": {
+        "en": "Sampled every 5 m along the 1,972 m where the flats meet the basin, the edge lies a median 2.5 m from the 1500 shoreline, 86 per cent of it within 5 m and 88 per cent within 10 m. The rest, up to 31.4 m, is the straight proxy line at 45.43125° N off the Dogana point, where #353 keeps the Grand Canal side’s proxy on purpose. No sample falls inside a 1500 block, and 1500 blocks cover 0.4 m² of the new water.",
+        "it": "Campionato ogni 5 m lungo i 1.972 m in cui i bassifondi incontrano il bacino, il margine sta a una mediana di 2,5 m dalla linea di riva del 1500, per l’86 per cento entro 5 m e per l’88 per cento entro 10 m. Il resto, fino a 31,4 m, è la linea retta sostitutiva a 45,43125° N davanti alla punta della Dogana, dove la #353 mantiene di proposito il sostituto del lato del Canal Grande. Nessun campione cade dentro un isolato del 1500, e gli isolati del 1500 coprono 0,4 m² della nuova acqua."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1346-church-angelo-raffaele",
+        "c1346-church-san-gregorio",
+        "c1346-church-san-nicolo-dei-mendicoli",
+        "c1346-church-san-pantalon",
+        "c1346-church-santa-maria-della-carita"
+      ],
+      "attributes": [
+        "presence",
+        "terrain class"
+      ],
+      "finding": {
+        "en": "No block group or site on the new water, and the class beneath each site.",
+        "it": "Nessun gruppo di isolati o sito sulla nuova acqua, e la classe sotto ogni sito."
+      },
+      "source": "research/data/period-city/blocks-c1346.geojson.gz (features and landmarks)",
+      "fix": "n/a",
+      "evidence": {
+        "en": "None of the 14,445 block groups, houses, open plots and church parts stands on a basin cell in Dorsoduro; the nearest Dorsoduro feature lies 2.2 m from the new water. Each Dorsoduro church (angelo-raffaele, san-gregorio, san-nicolo-dei-mendicoli, san-pantalon, santa-maria-della-carita) lies wholly on the same cell with the same low, working and high classes before and after #353. The detailed-site states of the row (Ponte dell’Accademia and Santa Maria della Salute, both absent) are unchanged.",
+        "it": "Nessuno dei 14.445 gruppi di isolati, case, lotti liberi e parti di chiesa sta su una cella del bacino a Dorsoduro; l’elemento di Dorsoduro più vicino sta a 2,2 m dalla nuova acqua. Ogni chiesa di Dorsoduro (angelo-raffaele, san-gregorio, san-nicolo-dei-mendicoli, san-pantalon, santa-maria-della-carita) sta interamente sulla stessa cella con le stesse classi bassa, di riferimento e alta prima e dopo la #353. Gli stati dei siti di dettaglio della sezione (Ponte dell’Accademia e Santa Maria della Salute, entrambi assenti) sono invariati."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The same reach changes San Marco’s and Castello’s cells, which their own re-checks cover. Two Castello features of c. 1346 touch the basin by 0.05 and 0.12 m², exactly as before #353.",
+    "it": "Lo stesso ampliamento cambia le celle di San Marco e di Castello, di cui si occupano le loro riverifiche. Due elementi di Castello del 1346 circa toccano il bacino per 0,05 e 0,12 m², esattamente come prima della #353."
+  },
+  "visual": {
+    "cameras": [
+      "dorsoduro-c1346-overview",
+      "dorsoduro-c1346-boundary"
+    ],
+    "closerViews": "The Zattere shore (12.3285, 45.4300; zoom 16, pitch 45, bearing 0) at low, working and high water, and the Dogana point (12.3340, 45.4308; zoom 16.8, pitch 50, bearing 330) at working water.",
+    "result": {
+      "en": "Basin water now reaches the Zattere and the Dogana point along the 1500 line, with no sand beyond it; the flats stay dry land in all three scenarios, as their classes say. Nothing stands in the new water.",
+      "it": "L’acqua del bacino raggiunge ora le Zattere e la punta della Dogana lungo la linea del 1500, senza sabbia oltre; i bassifondi restano terra emersa in tutti e tre gli scenari, come dicono le loro classi. Nulla sta nella nuova acqua."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass), and the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
+    "heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
+    "research/data/early-lagoon/geometry.json compared between e2d27883 and 11282d1e cell by cell in UTM 33N with Shapely 2.2 and pyproj 3.8.",
+    "The flats|basin edge sampled every 5 m against public/city/shore/1500 decoded at z14 and against research/data/period-city/blocks-1500.geojson.gz.",
+    "Every feature and landmark part of research/data/period-city/blocks-c1346.geojson.gz tested against the new water and the basin cells, before and after.",
+    "Cards rendered with earlyLandscapeCard in English and Italian at low, working and high water.",
+    "Local preview on 127.0.0.1:4314 (stopped afterwards), one gated Chrome run through Playwright.",
+    "npm run lint after writing the records: clean (eslint src scripts test e2e *.js, no output).",
+    "heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
+  ],
+  "sourcesOpened": [
+    "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check after the basin fix · Dorsoduro (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "#353 trims the Dorsoduro shore cells c1346-dorsoduro-flats-1 and -2 by 23.89 and 0.41 ha, which join the San Marco basin; their grades, notes and sources are unchanged and still hold. The new edge follows the 1500 shoreline (median 2.5 m, 86 per cent of it within 5 m), no block group, house, open plot or church stands on the new water, and the class beneath each Dorsoduro church is unchanged in all three water scenarios.",
+      "it": "La #353 riduce le celle della riva di Dorsoduro c1346-dorsoduro-flats-1 e -2 di 23,89 e 0,41 ha, che passano al bacino di San Marco; i loro gradi, note e fonti sono invariati e reggono ancora. Il nuovo margine segue la linea di riva del 1500 (mediana 2,5 m, l’86 per cento entro 5 m), nessun gruppo di isolati, casa, lotto libero o chiesa sta sulla nuova acqua, e la classe sotto ogni chiesa di Dorsoduro è invariata in tutti e tre gli scenari dell’acqua."
+    },
+    "record": "/reviews/district-audits/dorsoduro-c1346-independent-final-recheck-basin.json"
+  }
+}

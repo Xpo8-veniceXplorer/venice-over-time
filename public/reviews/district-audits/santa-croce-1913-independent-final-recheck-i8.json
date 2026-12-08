@@ -1,0 +1,278 @@
+{
+  "area": "santa-croce",
+  "edition": "1913",
+  "key": "santa-croce/1913",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 changed four tower walls in Santa Croce 1913; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
+    "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1913; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8, at origin/main 11282d1e (the I8 bake, PR #348, merge ec5152ca; tiles and roofscape unchanged since), by a Claude agent that built none of these rows, I8 or #353 and signed none of their earlier review records. It covers the Giardino Papadopoli of #353, every wall that perRow in bake-i8-corrections.json lists for the row, with no sample, and the coordinator’s two same-cause checks, judging Levi’s heights by the coordinator’s ruling of 8 December (agreement within one storey, about 3 m, between Levi’s printed height and the drawn top). Walls were decoded from the shipped z16 tiles of the Cannaregio–Santa Croce box and compared with I8’s after-values; roof meshes were probed in public/roofscape; CTRN records were queried from ARPAV’s service and OpenStreetMap ways from its API; Levi (1890) was read in its page images, and the pinned register entries and Wikipedia revisions in full; cards were rendered with featureCard in English and Italian; and the row was viewed from its fixed cameras and close views on a local build of 11282d1e.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8, su origin/main 11282d1e (elaborazione I8, PR #348, merge ec5152ca; tessere e tetti da allora invariati), svolta da un agente Claude che non ha costruito né queste sezioni né I8 né #353 e non ha firmato nessuno dei loro record di revisione precedenti. Comprende il Giardino Papadopoli di #353, ogni muro che perRow in bake-i8-corrections.json elenca per la sezione, senza campione, e le due verifiche della stessa causa del coordinatore, giudicando le altezze di Levi secondo la decisione del coordinatore dell’8 dicembre (accordo entro un piano, circa 3 m, tra l’altezza stampata da Levi e la sommità disegnata). I muri sono stati decodificati dalle tessere z16 pubblicate del riquadro Cannaregio–Santa Croce e confrontati con i valori dopo di I8; le mesh dei tetti sondate in public/roofscape; i record CTRN interrogati dal servizio di ARPAV e le way di OpenStreetMap dalla sua API; Levi (1890) letto nelle immagini delle pagine, e le voci del catasto e le revisioni di Wikipedia fissate per intero; le schede generate con featureCard in inglese e in italiano; e la sezione osservata dalle inquadrature fisse e da viste ravvicinate su una build locale di 11282d1e."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152ca; public/city/tiles and public/roofscape unchanged through 11282d1e",
+  "rechecks": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "epfl1808-15929",
+        "osm-18047380-826c20879b56eb0f",
+        "osm-4500894290-dcb88ae348b76441",
+        "osm-66393180-0394c13b690598e2"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "height source",
+        "grades",
+        "evidence key",
+        "footprint"
+      ],
+      "finding": "bake-i8-corrections.json perRow lists 4 changed walls for santa-croce/1913.",
+      "source": "bake-i8-corrections.json perRow, entries and sweeps",
+      "fix": "I8 (PR #348, merge ec5152ca); tiles and roofscape unchanged through 11282d1e.",
+      "evidence": "Each of the 4 walls, decoded from the shipped z16 tiles in 1913, matches I8’s after-value exactly in presence, height, height source, the six grades and evidence key, with its footprint within 1% (z16 quantisation); walls I8 leaves out are absent. Across the 14 rows of this re-check, 103 wall–editions were compared with no mismatch. No tower feature carries a house-roof tier from 1500 to 1913, and the roof meshes in public/roofscape reach the tagged cap where the roof is graded C and stop flat at the eaves where it is graded D. Each changed wall overlaps the other walls of its edition by less than 1 m².",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-15929"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "presence"
+      ],
+      "finding": "I8 leaves out San Simeon Profeta’s 1808 tower parcel 15929, since the outline beside it is the same tower (entries[8]).",
+      "source": "bake-i8-corrections.json entries[8]",
+      "fix": "I8 entries[8], cause bell-towers, applied.",
+      "evidence": "The register lists geometry 15929 (parcel SQ) as “Campanile della Chiesa Suddetta”. The parcel (27.5 m²) lies 0.14 m from the outline osm-18047380-826c20879b56eb0f (25.4 m²), 6.4 m between centroids, within the 1808 sheet’s offset, so it is the same tower; it is absent from the 1913 tiles and nothing else is drawn twice.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-18047380-826c20879b56eb0f"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "I8 grades San Simeon Profeta’s measured height D up to 1846 and C from c. 1863, and its roof D (entries[28]).",
+      "source": "bake-i8-corrections.json entries[28]",
+      "fix": "I8 entries[28], cause bell-towers, applied.",
+      "evidence": "In 1913 the wall stands at 22.59 m, CTRN 2842265’s eaves (service: base 1.19 m, eaves 22.59 m), flat (mesh 22.8 m), grades C, C, C, D, C, C, record c58. Levi (1890, p. 103) gives “Il campanile a torretta con feral … ebbe varie rifabbriche ed è alto circa m. 23”, within a storey. In 1913, after Levi’s account of 1890, height C holds. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4500894290-dcb88ae348b76441"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "I8 lowers San Giacomo dall’Orio’s tower part, way 815803981 v1 (32 m with a 2 m pyramidal roof), to 30 m under its cap, height C (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "In 1913 the wall stands at 30 m under its cap (mesh to 32.0 m), grades C throughout, record c42. Levi (1890, p. 40, page image read) gives “L’attuale ha m. 44 di altezza”: a 12 m gap, so under the coordinator’s ruling the height is D (bakeCorrections, levi-height). CTRN 2839384 (base 1.19 m, eaves 31.76 m, 42.2 m²) is this tower’s own record (bakeCorrections, tower-rule-ctrn).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-66393180-0394c13b690598e2"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "identity",
+        "height",
+        "roof"
+      ],
+      "finding": "I8 lists osm-66393180-0394c13b690598e2 as San Giacomo dall’Orio’s bell tower and grades its roof D at 31.76 m (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]; bell-towers.json outlines",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "In 1913 the wall stands at 31.76 m, flat, grades C, C, C, D, C, C, record c36, and its card calls it a slender outline carried back as a tower. It is a two-storey house (bakeCorrections, house-drawn-as-tower).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "santa-croce-giardino-papadopoli"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "#353 draws the Giardino Papadopoli in the modern garden tone from 1846 to 1913, graded position B, footprint C, height N, roof N, appearance C and date B (src/city-gardens.js).",
+      "source": "PR #353; src/city-gardens.js",
+      "fix": "PR #353 (merge 11282d1e).",
+      "evidence": "the 1913 plan draws planted ground on the site, labelled “Giardino Papadopoli”; overlaid on the plan tiles of public/maps/v1, the plan sits about 30–40 m off the atlas’s own walls here, so the outline follows the modern map, as the card says. The outline (12,110 m²) overlaps the edition’s walls by 1.4 m² in all and lies on land; in the close views it draws on ground between the houses, clear of the Grand Canal and the rio. The cited article (en.wikipedia, Giardini Papadopoli, current revision 1362586667) gives Bagnara’s garden of 1834, Quignon’s enlargement of 1863 and the loss of a third of its area to the Rio Novo in 1933, as the card says; the grades match what is drawn: B for a position the plan depicts, C for an outline taken from the modern map with its uncertainties stated, N for height and roof, C for a planted tone without the layout, B for a date the plan shows. The card renders in English and Italian with aligned text.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "rio-novo-cut-before"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attributes": [
+        "water before its date"
+      ],
+      "finding": "Visual check: teal patches on land beside the Giardino Papadopoli and along the line of the 1933 Rio Novo.",
+      "source": "close views; public/city/revisions.geojson; public/modern water",
+      "fix": "Not addressed by I8, #349 or #353.",
+      "evidence": "Four pieces of modern Rio Novo water (187, 75, 65 and 47 m²) are not covered by rio-novo-cut-before in this edition (bakeCorrections, rio-novo-slivers).",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "Every wall perRow lists for the row was checked. The CTRN cause lies in today-heights.json.gz, where an OpenStreetMap height tag outranks the CTRN match, and in bell-towers.json, whose outlines carry no ctrn: it reaches every outline there with an osm entry (among them San Salvador, San Zaccaria, San Giorgio Maggiore, San Francesco di Paola, Sant’Antonin, San Nicolò dei Mendicoli, Santo Stefano, San Vidal, San Francesco della Vigna, San Pietro di Castello, the Frari, Sant’Aponal, the Carmini, San Trovaso and San Giuseppe di Castello), and 1997 and Today draw the same tagged heights; each needs its own CTRN record checked. The Levi check applies to every tower graded C citywide. The house drawn as San Giacomo dall’Orio’s tower comes from the CTRN match in today-heights.json.gz, which also draws it at 31.76 m in santa-croce/today; the Rio Novo slivers come from rio-novo-cut-before alone.",
+    "it": "Ogni muro elencato da perRow per la sezione è stato verificato. La causa CTRN sta in today-heights.json.gz, dove un’altezza indicata in OpenStreetMap prevale sull’abbinamento CTRN, e in bell-towers.json, le cui sagome non hanno ctrn: riguarda ogni sagoma con una voce osm (fra cui San Salvador, San Zaccaria, San Giorgio Maggiore, San Francesco di Paola, Sant’Antonin, San Nicolò dei Mendicoli, Santo Stefano, San Vidal, San Francesco della Vigna, San Pietro di Castello, i Frari, Sant’Aponal, i Carmini, San Trovaso e San Giuseppe di Castello), e il 1997 e oggi disegnano le stesse altezze indicate; per ciascuna va verificato il proprio record CTRN. La verifica di Levi vale per ogni campanile di grado C in tutta la città. La casa disegnata come campanile di San Giacomo dall’Orio deriva dall’abbinamento CTRN in today-heights.json.gz, che la disegna a 31,76 m anche in santa-croce/today; i ritagli del Rio Novo derivano dal solo rio-novo-cut-before."
+  },
+  "visual": {
+    "cameras": [
+      "santa-croce-1913-overview",
+      "santa-croce-1913-boundary"
+    ],
+    "closerViews": "At zoom 17.6 and pitch 58, bearings 0 and 180, on San Giacomo dall’Orio and San Simeon Profeta; the Giardino Papadopoli from above (12.3204, 45.4382, z17.2, pitch 0) and from the south-west (z17.4, pitch 50, bearing 200).",
+    "result": {
+      "en": "San Giacomo dall’Orio’s tower reads as one block about 11 × 10 m, its tower part beside the house drawn at the same height (seen in 1500, 1913 and Today; the walls are the same in every edition from 1500 to 1913). The four Rio Novo pieces are drawn as water on land in this edition, and two of them show in the garden views as teal patches outlined by #349’s quay bands; the garden itself draws on land in the garden tone, clear of the canal. Nothing else floats, doubles or appears before its date.",
+      "it": "Il campanile di San Giacomo dall’Orio appare come un unico blocco di circa 11 × 10 m, con la parte del campanile accanto alla casa disegnata alla stessa altezza (visto nel 1500, nel 1913 e oggi; i muri sono gli stessi in ogni edizione dal 1500 al 1913). I quattro ritagli del Rio Novo sono disegnati come acqua sulla terraferma in questa edizione, e due di essi compaiono nelle viste del giardino come macchie verdazzurre bordate dalle fasce di riva di #349; il giardino stesso è disegnato sulla terraferma nel tono dei giardini, lontano dal canale. Nient’altro galleggia, si raddoppia o compare prima della sua data."
+    },
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 2,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline on 11282d1e, cited, not re-run: the coordinator’s `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread’s `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "z16 tiles of the box 12.303–12.3427° E, 45.4318–45.4494° N (42 tiles, 132,074 features) decoded with @mapbox/vector-tile through `heavy.py`; every I8 change on the 30 perRow walls of the 14 rows compared with the tiles: 103 wall–editions, 0 mismatches; overlaps measured against every wall of each edition with Shapely 2.2 in UTM 33N.",
+    "Roof meshes of public/roofscape probed within 2.5 m of each changed tower in every edition: caps reach their tagged tops, flat tops stop at the eaves, no tower carries a house roof.",
+    "ARPAV CTRN v_edifici queried (GetFeatureInfo) around each changed tower and around San Giacomo dall’Orio’s house; OpenStreetMap ways 331813853, 138841821, 815803981, 138804232, 138802555, 819466425 and 816637284 read from the API.",
+    "Pinned EPFL 1808 register files downloaded and checked against the bake’s sha256 (846f009f…, 144775c7…); entries of geometries 15825, 15824, 15839, 15841, 15845, 15929, 7989 and 11269 read.",
+    "Cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every changed wall–edition and the garden.",
+    "`heavy.py npm run build` (one gated build for the preview), built in 4.88 s; `vite preview` on port 4316, stopped after use.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node <scratch>/gallery.mjs http://127.0.0.1:4316/ <scratch>`: generateReviewGallery from scripts/review-cameras.mjs with the 14 rows’ fixed cameras, 23 close tower views at two bearings and the garden at two angles, 92 images in Chrome at 1280×800 (not committed).",
+    "After the 14 records were written, on 11282d1e plus these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js`: # tests 883, # pass 883, # fail 0."
+  ],
+  "sourcesOpened": [
+    "Cesare Augusto Levi, I campanili di Venezia (1890), https://archive.org/details/icampanilidivene00levi: page images n20 (p. 19, Santi Apostoli), n40 (p. 39, the Gesuiti), n41 (p. 40, San Giacomo dall’Orio), n42 (p. 41, San Giobbe) and n76 (p. 75, the Misericordia), and the OCR text for pp. 22, 27–28, 33–34, 38, 47, 81, 103 and 104, read 8 December 2026",
+    "Wikipedia (it), Chiesa di Santa Sofia (Venezia), oldid 133753512; Chiesa di Santa Fosca (Venezia, Cannaregio), oldid 125265108; Chiesa di San Giovanni Grisostomo, oldid 153271867 (action=raw), read 8 December 2026",
+    "Wikipedia (it), Chiesa dei Santi Apostoli (Venezia), current revision 141219490, and Chiesa di San Giobbe (current), read 8 December 2026",
+    "Wikipedia (en), Giardini Papadopoli, https://en.wikipedia.org/wiki/Giardini_Papadopoli, revision 1362586667, read 8 December 2026",
+    "ARPAV CTRN v_edifici (GetFeatureInfo, https://gaia.arpa.veneto.it/geoserver/wms, layer geonode:v_edifici), queried 8 December 2026: records 2827724, 2828962, 2832049, 2832593, 2832632, 2832774, 2839375, 2839384, 2842265, 2850405, 2850893, 2851222, 2851383 and 2859816",
+    "OpenStreetMap API, https://api.openstreetmap.org/api/0.6/way/{331813853,138841821,815803981,138804232,138802555,819466425,816637284}, read 8 December 2026",
+    "EPFL, Venice 1808 land register, textual entries and geometries at commit 15dafe2f (https://github.com/epfl-timemachine/venice-1808-landregister)",
+    "Registered plan tiles in public/maps/v1 for 1846, c. 1863, c. 1886 and 1913 around the Giardino Papadopoli"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "house-drawn-as-tower",
+      "ids": [
+        "osm-66393180-0394c13b690598e2"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attribute": "identity, height, roof, appearance",
+      "finding": "bell-towers.json outlines lists osm-66393180-0394c13b690598e2 as San Giacomo dall’Orio’s bell tower, and it stands at 31.76 m, CTRN 2839384’s eaves, with height C from 1500 to 1913. It is not the tower: osm-tags.json.gz matches it to OpenStreetMap way 331813853 (building=yes, building:levels=2, house numbers Santa Croce 1457a, 1458 and 1458a), an L-shaped house of 47.7 m² wrapped round two sides of the tower part osm-4500894290-dcb88ae348b76441, which lies inside the bell-tower way 138841821.",
+      "evidence": "ARPAV’s service returns 2839384 (eaves 31.76 m, 42.2 m²) on the tower part (IoU 0.96 once the service’s 2.6 m offset is removed), while the house’s ground lies in 2839375 (base 1.19 m, eaves 6.8 m, height 5.61 m). The 1997 edition draws the same outline at 7.42 m from its two OpenStreetMap levels. In the close views of 1500, 1913 and Today the tower reads as a single block about 11 × 10 m.",
+      "change": "Drop the outline from bell-towers.json outlines; match it to CTRN 2839375 (6.8 m) in today-heights.json.gz and carry it back as an ordinary house under the storey rule; match 2839384 to the tower part. Same cause outside this re-check: santa-croce/today draws the house at 31.76 m (record t1).",
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    },
+    {
+      "cause": "tower-rule-ctrn",
+      "ids": [
+        "osm-4500894290-dcb88ae348b76441"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attribute": "height (source and value)",
+      "finding": "The tower rule (bell-towers.json note; .worktrees i8-list rule 1) has a standing tower take its walls from its own CTRN eaves record, and OpenStreetMap only where it has none. These outlines draw OpenStreetMap’s tagged eaves although ARPAV’s CTRN service returns a record of their own: San Giacomo dall’Orio, tower part (osm-4500894290-dcb88ae348b76441), drawn at 30 m, CTRN 2839384 eaves 31.76 m.",
+      "evidence": "Queried on 8 December 2026 with GetFeatureInfo on geonode:v_edifici, a box of ±0.0002° around each outline. The service’s geometry sits 2.2–2.9 m off the OpenStreetMap outlines at every tower, the records the bake does use included (San Geremia 2828962, San Simeon Profeta 2842265); aligned on their centroids, each record named here overlaps its outline at IoU 0.87–0.96 (Grisostomo 0.64, the Madonna dell’Orto’s shaft 0.70) with a matching area, and Santi Apostoli’s 58.2 m² record contains 97% of its 20 m² outline. research/data/period-city/today-heights.json.gz gives these outlines source osm-height, so an OpenStreetMap height tag outranked the CTRN match, and bell-towers.json lists no ctrn for them.",
+      "change": "Give each bell-tower outline its own CTRN record in bell-towers.json, as parcels carries ctrn, and have the bake take its eaves before OpenStreetMap’s tag, with the tagged cap above where the tower is carried back as itself. Then compare each new top with Levi under the coordinator’s ruling (Grisostomo at 25.26 m would be more than a storey from Levi’s 21 m, so its height would become D). For Santi Apostoli, draw the shaft from CTRN 2851222 under the shaft rule, or keep the stand-in with height D, which the levi-height item requires anyway.",
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    },
+    {
+      "cause": "levi-height",
+      "ids": [
+        "osm-4500894290-dcb88ae348b76441"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attribute": "height",
+      "finding": "Under I8’s own rule (holds, “Levi’s overall heights”) and the coordinator’s ruling of 8 December, a tower’s height is D where Levi’s printed height and the drawn height differ by more than one storey, about 3 m, unless a source settles it. These walls keep height C: San Giacomo dall’Orio, tower part (osm-4500894290-dcb88ae348b76441), drawn top 32 m, Levi p. 40, “L’attuale ha m. 44 di altezza”.",
+      "evidence": "Levi (1890) read in the archive.org page images, not only the OCR. No source cited on the cards gives these towers’ heights; the cards cite only the OpenStreetMap tags.",
+      "change": "Grade the height D in these editions with an edition note that names Levi’s figure, as San Canciano’s note does (bell-towers.json outlines.editions); no geometry changes. The grade is a tile property, so it needs the re-bake.",
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    },
+    {
+      "cause": "rio-novo-slivers",
+      "ids": [
+        "rio-novo-cut-before"
+      ],
+      "editions": [
+        "1913"
+      ],
+      "attribute": "water before its date",
+      "finding": "Four pieces of the modern Rio Novo, dug in 1933, are drawn as water on land in Santa Croce from 1500 to 1913, because the dated ground rio-novo-cut-before (public/city/revisions.geojson, editions 0–5) does not cover them: 187 m² at 12.31971, 45.43703; 75 m² at 12.31988, 45.43746; 65 m² at 12.31970, 45.43821; and 47 m² at 12.32002, 45.43702. Each is cut off from the canal network. #349’s quay bands now outline them, and the two northern pieces show in the close views of the #353 garden as teal patches south and west of it.",
+      "evidence": "The modern water layer of public/modern z14, less every land, reclaimed, garden, rail, road, canopy and deck revision of the edition, leaves these four pieces in each edition from 1500 to 1913 and none in 1997. revisions.geojson has not changed since the I3 bake (3fadcca1), so the pieces predate I8, #349 and #353.",
+      "change": "Extend rio-novo-cut-before over the four pieces, or over the whole 1933 cut, and re-bake revisions.geojson.",
+      "blocking": true,
+      "preExisting": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "santa-croce-giardino-papadopoli"
+      ],
+      "finding": "The garden card cites the English Wikipedia article without a revision; the atlas pins revisions elsewhere. The revision read is 1362586667 (4 July 2026).",
+      "blocking": false,
+      "reason": "Nit; the text matches the article."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 changed four tower walls in Santa Croce 1913; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
+      "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1913; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i8.json"
+  }
+}

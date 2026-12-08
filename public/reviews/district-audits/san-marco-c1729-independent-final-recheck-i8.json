@@ -1,0 +1,343 @@
+{
+  "area": "san-marco",
+  "edition": "c1729",
+  "key": "san-marco/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 answers the row’s I7 failures: San Moisè’s tower stands at its surveyed eaves under Levi’s spire, San Maurizio’s stand-in grades its footprint D and says the present outline follows San Geminiano’s plan, its annexed rooms are drawn again, and San Bartolomeo’s kept wall grades its footprint D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; the annexed rooms’ card ends by calling them a church; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
+    "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata sotto la cuspide di Levi, la sostituzione di San Maurizio dà grado D alla sagoma e dice che la sagoma attuale segue la pianta di San Geminiano, i suoi locali annessi sono di nuovo disegnati, e il muro mantenuto di San Bartolomeo ha la sagoma di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; la scheda dei locali annessi finisce chiamandoli chiesa; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and recheck-i8-note.md, after the I8 city bake (PR #348, merge ec5152ca) and the merges after it (#349 to #354), on origin/main at 11282d1e, by a Claude agent that built neither the row, I8 nor #353 and wrote none of the row’s earlier review records. Every item still open in the row’s latest record was matched to the I8 entry that answers it, and every wall that bake-i8-corrections.json lists for the row under perRow was re-checked, so no sample was drawn. Walls were decoded from the shipped tiles at z12–z16 and compared with the I8 after-values; the walls, roofs and ridges of the z16 tiles covering 12.324–12.347° E, 45.426–45.441° N were compared with the same tiles at I8’s base 9f3773de; cards were rendered with featureCard in English and Italian from each wall’s tile properties; footprints and overlaps were measured with Shapely 2.2 in UTM 33N. The cited sources were opened on 8 December 2026: ARPAV’s CTRN service at close scale, Levi (1890) in the archive.org scans, the pinned Italian Wikipedia revisions through the MediaWiki API, the pinned OpenStreetMap way versions through the OSM API and the 1808 register at the EPFL commit the bake pins, whose checksum matches. The coordinator’s note of 8 December added two checks: the cards of the tower volumes drawn on 1808 parcels, and every bell tower with a height graded C against the height Levi prints. The row was viewed from its fixed district cameras and closer views on a local release build of 11282d1e.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e recheck-i8-note.md, dopo l’elaborazione della città I8 (PR #348, merge ec5152ca) e le fusioni successive (da #349 a #354), su origin/main a 11282d1e, svolta da un agente Claude che non ha costruito né la sezione, né I8, né #353 e non ha scritto alcuna delle schede di revisione precedenti della sezione. Ogni punto ancora aperto nell’ultima scheda della sezione è stato abbinato alla voce di I8 che vi risponde, e ogni muro che bake-i8-corrections.json elenca per la sezione in perRow è stato riverificato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere pubblicate a z12–z16 e confrontati con i valori dopo I8; muri, tetti e colmi delle tessere z16 che coprono 12,324–12,347° E e 45,426–45,441° N sono stati confrontati con le stesse tessere alla base di I8, 9f3773de; le schede sono state generate con featureCard in inglese e in italiano dalle proprietà di ciascun muro; sagome e sovrapposizioni sono state misurate con Shapely 2.2 in UTM 33N. Le fonti citate sono state aperte l’8 dicembre 2026: il servizio CTRN di ARPAV a scala ravvicinata, Levi (1890) nelle scansioni di archive.org, le revisioni fissate di Wikipedia in italiano tramite l’API di MediaWiki, le versioni fissate delle way di OpenStreetMap tramite l’API di OSM e il catasto del 1808 al commit EPFL che l’elaborazione fissa, il cui checksum coincide. La nota del coordinatore dell’8 dicembre ha aggiunto due verifiche: le schede dei volumi dei campanili disegnati sulle particelle del 1808, e ogni campanile con l’altezza di grado C confrontato con l’altezza che Levi stampa. La sezione è stata osservata dalle sue inquadrature fisse di quartiere e da viste ravvicinate su una build di rilascio locale di 11282d1e."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0; public/city/tiles and public/roofscape are byte-identical at 11282d1e",
+  "rechecks": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "roof-epfl1808-15819-block-1424cec24b39d104"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "San Moisè’s bell tower stood as a flat-topped volume at Levi’s 47 m overall height, which the I7 re-check found to be the height of a pointed tower while the CTRN survey puts the eaves at 31.3 m.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[0]; bake-i8-corrections.json entries[12]",
+      "fix": "I8 (PR #348), entries[12], cause bell-towers, applied: roof-epfl1808-15819-block-1424cec24b39d104 in c. 1729 at 31.3 m, period-city-blocks, CCCCDC, with a pyramidal spire of 15.7 m, evidence w12.",
+      "evidence": "At z12–z16 the wall stands at 31.3 m on base 0 with height_source period-city-blocks, grades CCCCDC and evidence w12, taper_rise 15.7 m (apex 47 m) and no house roof; its footprint measures 21.46 m² (21.33 m² in the outcome record, the difference being z16 quantisation) and it does not overlap the church’s 1808 unit. ARPAV’s CTRN service returns record 2842338 (piede 1.15 m, gronda 31.3 m, altezza 30.15 m, 16 May 2020) over 82% of the 1808 parcel. Levi (1890, §136, p. 86) gives the tower as twelfth-century Gothic, “a punta”, 47 m; the pinned revision 150720917 says it was raised during the sixteenth century and spared by the rebuilding of 1632. The card says the height is the surveyed eaves carried back (C) and the spire is Levi’s pointed top drawn to his 47 m with its form inferred (roof C). Levi’s 47 m overall agrees with the eaves and spire as drawn. In the close views the tower shows its spire above the church.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-4316137040-3c3efe51cfcd3574",
+        "osm-4486533400-7e6c3c16e35cc83e",
+        "osm-4486533400-a563454ad451509a",
+        "osm-8134722440-14b47a711451e20b"
+      ],
+      "attributes": [
+        "footprint",
+        "card"
+      ],
+      "finding": "San Maurizio’s stand-in graded the footprint of the church of 1590 C on the present outline.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[1]; bake-i8-corrections.json entries[15]",
+      "fix": "I8 entries[15], cause before-state-grades, applied: CDDDDC, e51 → e52 (and e52 → e53).",
+      "evidence": "At z12–z16 the four parts keep their heights (10.96, 15, 12.78 and 15.27 m) with CDDDDC and e52/e53. The card says the present church was rebuilt from 1807 on the plan of Sansovino’s San Geminiano, which the present outline follows, so it does not describe the church of 1590; the pinned revision 148059138 says “dal 1807 venne riedificata esemplando la pianta di San Geminiano”. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "card"
+      ],
+      "finding": "San Maurizio’s annexed rooms with their courtyard, drawn in 1500 and 1846–1913, were not drawn in c. 1729.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[2]; bake-i8-corrections.json entries[16]",
+      "fix": "I8 entries[16], cause coverage-gap, applied: the 1808 roof unit drawn at its storey estimate, 9.3 m, CCCCCC, b75.",
+      "evidence": "At z12–z16: 9.3 m, period-city-blocks, CCCCCC, b75, 88.22 m² (87.75 m² in the outcome record), 0.98 m from San Maurizio’s stand-in and overlapping nothing; the church parcel 15822 stays out, so the church is drawn once. In the pinned register, geometry 15824 holds San Maurizio’s parcel H, “Locali Sacri annessi con Cortile” (rooms and courtyard), and also Santi Apostoli’s parcel H (a church, in Cannaregio) and two gardens. The card says so: “The register lists this polygon as San Maurizio’s parcel H, the sacred rooms annexed to the church with a courtyard … the geometry ID it shares also holds Santi Apostoli’s parcel H and two gardens.” It then ends with the generic sentence “The 1808 register lists this parcel as church.” (“Il catasto del 1808 registra questa particella come chiesa.”), read from Santi Apostoli’s entry, which contradicts the sentence before it. Presence, height and grades hold; the card misreads its register link.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-19269990-7cb61851d9704e0f"
+      ],
+      "attributes": [
+        "footprint",
+        "card"
+      ],
+      "finding": "This kept wall carried San Bartolomeo’s card although 59% of it lies outside the church and two thirds on shops the 1808 register lists on the campo.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json bakeCorrections[3]; bake-i8-corrections.json entries[13]",
+      "fix": "I8 entries[13], cause church-parcels, applied: CCCCCC → CDCCCC, e8 → e64.",
+      "evidence": "At z12–z16: 9 m, period-city-kept, CDCCCC, e64, 32.15 m² (31.67 m² in the outcome record). The card adds: “Only 41% of this kept wall lies on the church or its 1808 parcel; the rest lies on parcels the register lists as shop. It stands at the earlier church’s height as an approximation, and its footprint is graded D.” The share is against the union of the church outline and its 1808 parcels, as Carryback.off_church computes it. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15886"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "footprint",
+        "roof"
+      ],
+      "finding": "San Bartolomeo’s bell tower was not drawn; in c. 1729 the lower medieval tower with its spire stood here.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json followUps[0]; bake-i8-corrections.json entries[19]",
+      "fix": "I8 entries[19], cause bell-towers, applied: campanile-epfl1808-15886 at 32.48 m, arpav-ctrn-edifici, CDDDDC, evidence w30, flat.",
+      "evidence": "At z12–z16 the volume stands at 32.48 m, base 0, CDDDDC, w30, flat, on the 1808 parcel (15.36 m²; 15.22 m² in the outcome record). The register lists geometry 15886 as parcel PP, “Campanile della suddetta Chiesa [di S. Bartolameo di Rialto]”, with no quality. ARPAV’s CTRN service returns 2842512 (piede 1.18 m, gronda 32.48 m) and, inside the same surveyed square of about 27 m², a second record at gronda 39.66 m (15.75 m²) that research/data/ctrn-venice.json.gz lacks: the tower’s upper stage. The 1808 parcel lies about 2.5 m from that square, half of it inside it, within the position grade C. Levi (1890, §17, p. 20) gives the tower erected in 1747 as about 50 m after Moschini, its overall height, compatible with eaves at 32.48 m, an upper stage at 39.66 m and the cusp; the flat top with roof D says the top is not drawn. The pinned revision 152659218 says the present tower rose on the site of the lower medieval tower with its spire, so the present outline and eaves stand in for it with footprint, height, roof and appearance D, as the note says. The geometry and grades hold; the card fails separately (the tower-volume card item).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15802-block-8b99c0d696818a9e",
+        "roof-epfl1808-2971-block-1ea0a1666c51d345"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance",
+        "card"
+      ],
+      "finding": "The bell-tower parcels graded their appearance C on the housing typology; Santa Maria Zobenigo’s tower parcel, which the register names only in its owner column, was not treated as a tower.",
+      "source": "san-marco-c1729-independent-final-recheck-i7.json followUps[1]; bake-i8-corrections.json entries[20]",
+      "fix": "I8 entries[20], cause bell-towers, applied: placeholders at the storey estimate with height, roof and appearance D.",
+      "evidence": "At z12–z16 Santa Maria Zobenigo’s parcel 15802 (register parcel D, “Campanile della Chiesa Parochiale di S. Maria Zobenigo”) stands at 9.3 m, CCDDDC, and San Paternian’s 2971 (parcel 1267, “Campanile della Chiesa di S. Paterniano”) at 6.2 m, CCDDDC; both flat, with cards that call them placeholders, say the top is not drawn and grade the appearance D. Levi (1890, §147) describes San Paternian’s pentagonal tower without a height. For Santa Maria Zobenigo, Levi (1890, §117) gives no height for the old pointed tower that stood until 1775–95, so the 9.3 m placeholder graded D holds.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1661389262-86318e5dd1a6d2c5"
+      ],
+      "attributes": [
+        "height",
+        "card"
+      ],
+      "finding": "I8 draws San Salvador’s bell tower in c. 1729 as a stand-in at its present eaves, 42 m (OpenStreetMap way 166138926 v4, 44 m less a 2 m roof), flat, with height and roof D, and the card says that no source gives its height for this edition.",
+      "source": "bake-i8-corrections.json sweeps[0] (bell-towers), evidence e100",
+      "fix": "I8 sweeps[0], applied: 44 m → 42 m, CCDDDC, e26 → e100.",
+      "evidence": "At z12–z16 the wall stands at 42 m, period-city-event, CCDDDC, e100, flat, on 59.85 m². OpenStreetMap way 166138926 v4 tags 44 m with a 2 m pyramidal roof, as the card says. The pinned revision 148264495 says the great twelfth-century tower remained unfinished until it was completed in 1895. Levi (1890, §158, pp. 99–100), five years before the completion, prints its height: “Il campanile alto m. 14 sorge da canto la sagrestia … e non sovrasta le case circostanti. È del secolo XIV ed è sormontato da un rozzo tetto sovra le campane. Fu alquanto ristaurato circa l’anno 1881.” The stand-in therefore draws the unfinished tower three times the printed height and well above the houses it did not overtop, and the card’s “which no source gives for this edition” is wrong. The tower rule lets an earlier form stand in at height D only where no printed height exists, and the I7 re-check of San Moisè set the stand-in no higher than what is known. In the close views at c. 1886 the tower rises as a flat-topped shaft above San Salvador’s roofs and every neighbour.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-8128696272-66a6348f946c8a96",
+        "osm-8132287572-820383332f505224"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "I8 draws Santo Stefano’s upper tower part from the ground at OpenStreetMap’s 48 m eaves with its tagged 2 m pyramidal cap (height and roof C, evidence k15) beside a shaft at the CTRN eaves of 49.73 m, flat with roof D (k16).",
+      "source": "bake-i8-corrections.json sweeps[0] (bell-towers) and entries[31] (review round 2, finding 9)",
+      "fix": "I8 sweeps[0], applied: upper part 50 m → 48 m with a 2 m cap, k8 → k15; shaft roof C → D, k10 → k16.",
+      "evidence": "The shaft outline is a ring (25.43 m²) whose 33.07 m² hole holds the upper part, itself an octagonal ring of 27.18 m² around a 5.88 m² hole; the two do not overlap. CTRN record 2836384 (piede 0.37 m, gronda 49.73 m, 57.39 m²) covers both. The upper part’s walls at 48 m stand 1.73 m below the shaft that encloses it, so they are hidden and only the top 0.27 m of its cap shows: the top-down view shows the octagon set below the square top, and the side views a flat-topped tower; the card’s “the outline beside it … draws the tower’s shaft” misdescribes an outline that encloses it. It is the only one of the six upper-part and shaft pairs in bell-towers.json whose upper part stands below its shaft (San Geremia’s clears its shaft by 0.61 m, the others by 4 m or more). Levi (1890, §171, p. 105): “Il campanile attuale, di stile archiacuto, incominciato nel 1544 e compiuto due anni dopo è alto m. 65 circa e un poco pendente con feral sopra la cella delle campane.” The pinned revision 148023366 gives 66 m, a belfry of three arches “sovrastato da un tamburo ottagonale”, and the spire not rebuilt after the lightning of 7 August 1585. OpenStreetMap’s 50 m overall (48 m eaves and a 2 m pyramid) disagrees with Levi’s 65 m and the revision’s 66 m by 15 m, so under I8’s rule, as the coordinator reads it, the height of the upper part is D, and its roof C carries back a 2 m pyramid where both sources describe a drum or lantern above the belfry. Height and roof C overstate the evidence. The shaft’s height C at the CTRN eaves is compatible with both sources and holds; its roof D says the top is not drawn.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-3978244592-6130e9187370a4aa",
+        "osm-7772233822-b93d68e722cba9d2"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "I8 draws San Giorgio Maggiore’s two tower parts in c. 1729 as stand-ins for the earlier pointed tower, flat at 57 m and 51 m with roof D.",
+      "source": "bake-i8-corrections.json entries[27] (review round 1, finding 5)",
+      "fix": "I8 entries[27], applied: the upper part 71 m → 57 m (way 397824459 v7 less its 14 m roof), k9 → k12; the shaft 51 m, k9 → k14.",
+      "evidence": "At z12–z16 both parts stand from the ground, CDDDDC, flat. OpenStreetMap way 397824459 v7 tags 71 m, min_height 51 m and a 14 m pyramidal roof. The upper part fills the 29.16 m² hole of the shaft ring and rises 6 m above it, so the stand-in reads as one stepped tower. Levi (1890, §67, p. 42) describes the tower that fell in 1774 as “eccelsa torre a punta con quattro campate” and gives no height for it; the cards say the earlier spire is not drawn and that the present parts stand in with flat tops, with footprint, height, roof and appearance D.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15886"
+      ],
+      "attributes": [
+        "card: position, footprint and height rows, survey row"
+      ],
+      "finding": "The coordinator’s note of 8 December asks whether the cards of the tower volumes drawn on an 1808 parcel with a survey height name the right source for the outline and print real survey values.",
+      "source": "Coordinator’s note of 8 December 2026, item 1; bake-i8-corrections.json entries[12] and [19]",
+      "fix": "None yet.",
+      "evidence": "Rendered in English and Italian, the card of campanile-epfl1808-15886 in c. 1729 opens with the generic survey paragraph (“The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric…”) and repeats it in the position, footprint and height rows, which cite CTRN · Edifici and OpenStreetMap / OpenFreeMap. The outline is the 1808 parcel: the volume’s own record (w30) cites the cadastre for position and footprint, but its note appears only from the roof row on. The survey row prints “Values from the regional survey in metres (base / eaves / height) ·  /  / ” with no values. The volume carries height_source arpav-ctrn-edifici and height_source_id but no survey_foot_m, survey_eaves_m or survey_height_m, so featureCard takes its generic measured branch (src/review-reader.js, measured and genericMeasured). In this edition the footprint and height rows grade D while their text claims the regional footprint survey.",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "bell towers with a height graded C, c. 1729"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "The coordinator’s note of 8 December asks that each bell tower whose height is graded C be compared with the height Levi (1890) prints.",
+      "source": "Coordinator’s note of 8 December 2026, item 2",
+      "fix": "Not a correction.",
+      "evidence": "San Moisè (C): Levi’s 47 m “a punta” equals the drawn eaves of 31.3 m and spire of 15.7 m; holds. Santo Stefano’s upper part (C): OpenStreetMap’s 50 m overall against Levi’s 65 m; fails (above). Santo Stefano’s shaft (C at the CTRN eaves of 49.73 m): compatible with Levi’s 65 m overall with a lantern above the belfry; holds. The other towers grade their height D; San Salvador’s 42 m stand-in contradicts Levi’s 14 m (fails, above).",
+      "outcome": "checked"
+    },
+    {
+      "ids": [
+        "san-marco area, c. 1729"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "grades",
+        "geometry"
+      ],
+      "finding": "I8 should change nothing in San Marco beyond the walls its perRow and acceptedRowsTouched list.",
+      "source": "recheck-i8-note.md",
+      "fix": "Not a correction.",
+      "evidence": "Every wall, roof and ridge feature of the z16 tiles covering 12.324–12.347° E, 45.426–45.441° N was compared between 9f3773de and 11282d1e, ignoring renumbered evidence keys: 79 IDs differ, all listed in perRow or acceptedRowsTouched, and in San Marco exactly the IDs perRow lists. The close views and district cameras show nothing floating, doubled, early or in water, and #349’s ground and water styling adds nothing visible in this row.",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "bake-i8-corrections.json lists 15 walls for san-marco/c1729 and all were checked, so no sample was drawn. Four causes reach further. Every campanile-epfl1808-* volume citywide prints the same generic survey text and empty survey row. Any tower outline that stands in at its present height where Levi prints a lower earlier height has San Salvador’s cause; in San Marco it is the only one. Of the six upper-part and shaft pairs in bell-towers.json only Santo Stefano’s upper part stands below its shaft; the same comparison with Levi applies to every outline that carries an OpenStreetMap cap back with roof C. The bake’s register sentence lists every entry the dataset links to a geometry ID, including other parishes’ entries: in San Marco 15818 and 15824, and citywide 9 geometry IDs whose entries name more than one district, 6 of them with a church entry (15824, 15894, 15899, 15900, 15901 and 15904).",
+    "it": "bake-i8-corrections.json elenca 15 muri per san-marco/c1729 e sono stati verificati tutti, perciò non si è estratto alcun campione. Quattro cause vanno oltre. Ogni volume campanile-epfl1808-* della città stampa lo stesso testo generico del rilievo e la stessa riga del rilievo vuota. Ogni sagoma di campanile che ne fa le veci all’altezza attuale dove Levi stampa un’altezza precedente minore ha la causa di San Salvador; a San Marco è l’unica. Delle sei coppie di parte superiore e canna di bell-towers.json solo la parte superiore di Santo Stefano sta sotto la propria canna; lo stesso confronto con Levi vale per ogni sagoma che riporta indietro una cuspide di OpenStreetMap con copertura di grado C. La frase dell’elaborazione sul catasto elenca ogni voce che il dataset lega a un identificativo di geometria, comprese le voci di altre parrocchie: a San Marco 15818 e 15824, e in tutta la città 9 identificativi di geometria le cui voci nominano più di un sestiere, 6 con una voce di chiesa (15824, 15894, 15899, 15900, 15901 e 15904)."
+  },
+  "visual": {
+    "cameras": [
+      "san-marco-c1729-overview",
+      "san-marco-c1729-boundary"
+    ],
+    "closerViews": "San Moisè (12.33607, 45.43298, z17.6, pitch 50, bearings 20 and 200; z18, pitch 55, bearing 40); San Bartolomeo (12.33636, 45.43764, z17.8, pitch 55, bearings 30 and 210; z18, pitch 55, bearing 220); Santo Stefano (12.33195, 45.43330, z17.8, pitch 55, bearing 30; z18, pitch 55, bearing 210; z18, pitch 20, from above); San Salvador (12.33669, 45.43641, z17.8, pitch 55, bearing 30; z18, pitch 55, bearing 40); San Maurizio (12.33161, 45.43311, z18, pitch 55, bearing 200); San Giorgio Maggiore (12.34381, 45.42948, z17.2 and z18, pitch 55, bearing 330); on a local release build of 11282d1e",
+    "result": "San Moisè’s tower shows its spire above the church; San Maurizio’s annexed rooms stand beside the stand-in, which is drawn once; San Bartolomeo’s and San Giorgio’s stand-ins read as flat-topped towers. San Salvador’s tower rises far above every neighbour, which Levi’s 14 m contradicts: the visible error. Santo Stefano reads as a flat-topped tower with its upper part and cap hidden inside the shaft. Nothing floats, doubles or stands in water."
+  },
+  "visibleErrors": 1,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Coordinator’s baseline on 11282d1e, cited and not repeated (recheck-i8-note.md): `npm run lint` and `npm run typecheck` clean, `npm test` 883 of 883 pass; the status thread’s `node --test --test-concurrency=4 test/*.test.js` 883 of 883 pass and `npm run build` builds cleanly.",
+    "`heavy.py npm run build` on 11282d1e for the local preview: built in 5.22 s.",
+    "Walls of public/city/tiles decoded at z12–z16 with @mapbox/vector-tile for every ID that bake-i8-corrections.json lists for San Marco under perRow and acceptedRowsTouched: presence, height, base, height_source, height_method, the six grades, evidence key and taper_rise agree at every zoom and match the after-values of entries[12], [13], [15], [16], [19], [20], [25], [27], [30] and sweeps[0], [1]. Footprints measured in UTM 33N agree with the outcome record within the z16 quantisation (0.1–0.6 m²).",
+    "Every wall, roof and ridge feature in the z16 tiles covering 12.324–12.347° E, 45.426–45.441° N compared between 9f3773de (I8’s base) and 11282d1e for every edition, ignoring evidence keys renumbered only: 79 IDs differ, all listed in perRow or acceptedRowsTouched; in San Marco they are exactly the IDs perRow lists.",
+    "Cards rendered with featureCard (src/review-reader.js) in Node in English and Italian from each wall’s z16 tile properties, 131 wall–editions; English and Italian notes compared for figures and doubled words.",
+    "Tower parts and outlines measured with Shapely 2.2 and pyproj 3.8: rings, holes, overlaps with church parcels and with CTRN records, and the six upper-part and shaft pairs of research/data/period-city/bell-towers.json decoded citywide from the z12 tiles.",
+    "ARPAV CTRN v_edifici queried at close scale (GetFeatureInfo, 0.0006° boxes) at San Moisè, San Bartolomeo and Santo Stefano; compared with research/data/ctrn-venice.json.gz.",
+    "The 1808 register read from venice_1808_landregister_textual_entries.csv at EPFL commit 15dafe2f, SHA-256 846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31, the value scripts/period_city/bake.py pins.",
+    "Levi (1890) read in the archive.org full text and checked against the page scans for §17, §67 (p. 42), §117, §136, §147, §158 (pp. 99–100), §171 (p. 105) and §176.",
+    "Local release build served with `vite preview` on 127.0.0.1:4312 and captured with Playwright (Chrome) through the heavy gate: the san-marco overview and boundary cameras for every edition and 70 closer views; the server was stopped afterwards.",
+    "After writing these records: `npm run lint` and `heavy.py node --test --test-concurrency=4 test/*.test.js` (results in the next entry).",
+    "Result on 11282d1e with these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js` 883 tests, 883 pass, 0 fail."
+  ],
+  "sourcesOpened": [
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33578%2C45.43268%2C12.33638%2C45.43328&width=256&height=256&x=128&y=128&buffer=40&format=image%2Fpng&info_format=application%2Fjson&feature_count=20",
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33607%2C45.43737%2C12.33667%2C45.43797&width=256&height=256&x=128&y=128&buffer=40&format=image%2Fpng&info_format=application%2Fjson&feature_count=20",
+    "https://gaia.arpa.veneto.it/geoserver/wms?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=geonode%3Av_edifici&query_layers=geonode%3Av_edifici&srs=EPSG%3A4326&bbox=12.33168%2C45.43303%2C12.33228%2C45.43363&width=256&height=256&x=128&y=128&buffer=40&format=image%2Fpng&info_format=application%2Fjson&feature_count=20",
+    "https://archive.org/download/icampanilidivene00levi/icampanilidivene00levi_djvu.txt",
+    "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n100/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n101/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n106/mode/1up",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Mois%C3%A8&oldid=150720917",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Bartolomeo_(Venezia)&oldid=152659218",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Maurizio_(Venezia)&oldid=148059138",
+    "https://www.openstreetmap.org/way/166138926/history/4",
+    "https://www.openstreetmap.org/way/812869627/history/1",
+    "https://www.openstreetmap.org/way/813228757/history/1",
+    "https://www.openstreetmap.org/way/813478300/history/4",
+    "https://www.openstreetmap.org/way/397824459/history/7",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "stand-in drawn above a printed earlier height",
+      "ids": [
+        "osm-1661389262-86318e5dd1a6d2c5"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height and card",
+      "finding": "San Salvador’s unfinished tower stands in at the present 42 m eaves, although Levi (1890, §158, pp. 99–100) gives it as 14 m high under a rough roof, not overtopping the surrounding houses, before its completion in 1895; the card says no source gives its height.",
+      "change": "Before 1895 draw the tower no higher than Levi’s 14 m (flat, height and roof D as a placeholder, or height C from Levi’s overall figure with the walls below it), and cite Levi §158 and the 1895 completion on the card. Needs a re-bake.",
+      "blocking": true,
+      "needsRebake": true
+    },
+    {
+      "cause": "upper tower part graded above its sources and hidden by its shaft",
+      "ids": [
+        "osm-8128696272-66a6348f946c8a96",
+        "osm-8132287572-820383332f505224"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height, roof and card",
+      "finding": "Santo Stefano’s upper part takes OpenStreetMap’s 48 m eaves and 2 m pyramid with height and roof C, although Levi (1890, §171, p. 105) gives the tower as about 65 m with a lantern above the belfry and the pinned revision as 66 m with an octagonal drum; at 48 m it is hidden inside the shaft drawn to the CTRN eaves of 49.73 m, and its card calls that enclosing shaft “beside it”.",
+      "change": "Grade the upper part’s height and roof D and say on both cards that the drum or lantern above the belfry, about 65–66 m overall by Levi and the pinned revision, is not drawn, and that the shaft encloses the part; or leave out the hidden part, whose footprint the CTRN volume already covers. Needs a re-bake.",
+      "blocking": true,
+      "needsRebake": true
+    },
+    {
+      "cause": "card that misreads its register link",
+      "ids": [
+        "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "card",
+      "finding": "The card of San Maurizio’s annexed rooms ends “The 1808 register lists this parcel as church”, read from Santi Apostoli’s parcel H on the shared geometry, after saying the parcel is San Maurizio’s rooms with a courtyard.",
+      "change": "Drop the generic register-quality sentence where the card names the unit’s own register entry, or make it say rooms and courtyard. Needs a re-bake of the evidence table.",
+      "blocking": true,
+      "needsRebake": true
+    },
+    {
+      "cause": "tower volume card read as a survey volume",
+      "ids": [
+        "campanile-epfl1808-15886"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "card (position, footprint and height rows; survey row)",
+      "finding": "The card of campanile-epfl1808-15886 gives the generic regional-survey text and cites CTRN and OpenStreetMap for the position, footprint and height of an outline that is the 1808 parcel, and its survey row prints no values.",
+      "change": "In the reader, a wall whose evidence record is of kind tower keeps its own note and sources in every row, and the survey row is printed only with values: no re-bake. Alternatively the bake writes survey_foot_m, survey_eaves_m and survey_height_m from the CTRN record into each campanile-epfl1808-* volume: a re-bake.",
+      "blocking": true,
+      "needsRebake": false
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "every bell-tower wall of the row"
+      ],
+      "finding": "The materials section of a tower card gives wall material, roof material and wall colour graded C from the edition’s house palette (for example “Lime plaster · C”, “Clay roof tiles · C”), beside an appearance row graded D because the housing typologies do not describe a bell tower.",
+      "blocking": false,
+      "note": "Not changed by I8: the reader adds the section to every ordinary-building wall except vessels (src/review-reader.js). It reaches every tower wall citywide. The section can be left off tower walls, as it is for vessels."
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15886"
+      ],
+      "finding": "ARPAV’s CTRN service returns two records over San Bartolomeo’s tower: 2842512 (gronda 32.48 m, the value drawn) and a record at gronda 39.66 m (15.75 m²) inside the same surveyed square, which research/data/ctrn-venice.json.gz lacks. The upper stage is not drawn; the roof D already says the top is not drawn.",
+      "blocking": false,
+      "note": "Recorded for the next tower bake: the card could name the upper stage at 39.66 m."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 answers the row’s I7 failures: San Moisè’s tower stands at its surveyed eaves under Levi’s spire, San Maurizio’s stand-in grades its footprint D and says the present outline follows San Geminiano’s plan, its annexed rooms are drawn again, and San Bartolomeo’s kept wall grades its footprint D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; the annexed rooms’ card ends by calling them a church; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
+      "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata sotto la cuspide di Levi, la sostituzione di San Maurizio dà grado D alla sagoma e dice che la sagoma attuale segue la pianta di San Geminiano, i suoi locali annessi sono di nuovo disegnati, e il muro mantenuto di San Bartolomeo ha la sagoma di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; la scheda dei locali annessi finisce chiamandoli chiesa; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i8.json"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1886",
+  "key": "dorsoduro/c1886",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 fixes both failures I7 left in Dorsoduro c. 1886: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the Carmini outline; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. The carried-back Carmini and San Trovaso outlines fail: they stand at OpenStreetMap’s eaves under 2 m caps with height and roof C, while Levi (1890) gives 66 m for the Carmini (p. 23) and 56 m for San Trovaso, whose cupola he says was removed shortly before 1890 (p. 39), so by I8’s own rule their heights, and San Trovaso’s roof, are D. The fixes need a re-bake.",
+    "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1886 circa: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro la sagoma dei Carmini; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. Le sagome riportate dei Carmini e di San Trovaso non reggono: stanno alla gronda di OpenStreetMap sotto cuspidi di 2 m con altezza e copertura C, mentre Levi (1890) dà 66 m per i Carmini (p. 23) e 56 m per San Trovaso, la cui cupola, dice, fu tolta poco prima del 1890 (p. 39), perciò secondo la regola stessa di I8 le loro altezze, e la copertura di San Trovaso, sono D. Le correzioni richiedono una nuova rielaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 of 28 November, after the I8 city bake (PR #348, merge ec5152ca), on origin/main at 11282d1e, whose city tiles and roofscape are byte-identical to I8. It was made by a Claude agent that built none of these rows, nor I8 or #353, and signed none of their earlier review records. Only what failed and what changed was re-checked: in a row left corrections-required after I7, every failed item and bakeCorrections entry of its I7 re-check, matched to the I8 entries item that answers it; in every row, each wall that perRow in bake-i8-corrections.json lists for it. Every listed wall was checked, so no sample was drawn. Walls were decoded from the shipped z16 tiles of public/city/tiles over Dorsoduro (columns 35009–35014, rows 23460–23465, 51,480 wall pieces) with @mapbox/vector-tile, unioned per wall and edition and measured in UTM 33N with Shapely 2.2 and pyproj 3.8; compared with the after values of entries and sweeps; checked for overlaps with every other wall of the edition; matched against the CTRN records in research/data/ctrn-venice.json.gz and the towers of research/data/period-city/bell-towers.json; and their cards rendered with featureCard in English and Italian. Levi (1890) was read in the archive.org text, and pages 23, 24, 38 and 39 on the scans; the Carmini revision the 1500 card pins was read in full. The rows were viewed on a local release build of 11282d1e from the fixed district cameras and closer views.",
+    "it": "Una riverifica secondo la regola 4 del proprietario del 28 novembre, dopo la rielaborazione della città I8 (PR #348, merge ec5152ca), su origin/main a 11282d1e, le cui tessere della città e i cui tetti sono identici byte per byte a quelli di I8. L’ha svolta un agente Claude che non ha costruito nessuna di queste sezioni, né I8 né la #353, e non ha firmato nessuno dei loro record di revisione precedenti. È stato riverificato solo ciò che non reggeva e ciò che è cambiato: nelle sezioni rimaste da correggere dopo I7, ogni punto non superato e ogni voce di bakeCorrections della riverifica dopo I7, abbinati alla voce di entries di I8 che vi risponde; in ogni sezione, ogni muro che perRow in bake-i8-corrections.json le attribuisce. Ogni muro elencato è stato controllato, perciò non si è estratto alcun campione. I muri sono stati decodificati dalle tessere z16 pubblicate in public/city/tiles su Dorsoduro (colonne 35009–35014, righe 23460–23465, 51.480 pezzi di muro) con @mapbox/vector-tile, uniti per muro ed edizione e misurati in UTM 33N con Shapely 2.2 e pyproj 3.8; confrontati con i valori dopo di entries e sweeps; controllati per sovrapposizioni con ogni altro muro dell’edizione; confrontati con i record CTRN in research/data/ctrn-venice.json.gz e con i campanili di research/data/period-city/bell-towers.json; e le loro schede generate con featureCard in inglese e in italiano. Levi (1890) è stato letto nel testo di archive.org, e le pagine 23, 24, 38 e 39 sulle scansioni; la revisione dei Carmini fissata dalla scheda del 1500 è stata letta per intero. Le sezioni sono state osservate su una build locale di 11282d1e dalle inquadrature fisse del sestiere e da viste più ravvicinate."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152caa9b6184a6ae7aa9129a627c8210bdca0 (tiles and roofscape unchanged at 11282d1e)",
+  "rechecks": "/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "epfl1808-15970",
+        "osm-4381631090-1756d37f46364c4a"
+      ],
+      "attributes": [
+        "presence",
+        "height"
+      ],
+      "finding": {
+        "en": "The re-check after I7 failed San Nicolò dei Mendicoli’s 1808 tower parcel, trimmed to a strip at Levi’s 20 m against the carried-back 27 m outline of the same tower, so the tower was drawn twice.",
+        "it": "La riverifica dopo I7 non ha superato la particella del campanile del 1808 di San Nicolò dei Mendicoli, ritagliata in una striscia ai 20 m di Levi contro la sagoma riportata di 27 m dello stesso campanile, che risultava così disegnato due volte."
+      },
+      "source": "dorsoduro-c1886-independent-final-recheck-i7.json bakeCorrections[0]; bake-i8-corrections.json entries[8]",
+      "fix": "I8 (PR #348, merge ec5152ca), entries[8], cause bell-towers, applied.",
+      "evidence": {
+        "en": "The strip epfl1808-15970 draws no wall. The outline stands at 26 m, period-city-persisted, CCDCCC, record c61, under the tagged 1 m pyramidal cap (overview tiers to 27 m), and no other wall over 12 m stands within 4 m. Levi’s §138 reads ‘alta m. 20 circa’ (p. 87), an overall height that disagrees with OpenStreetMap’s 27 m, and the card says so and grades the height D. The I7 re-check proposed Levi’s 20 m only for the parcel in 1500 and c. 1729; holding both editions and the outline at the tagged eaves with height D is equally supported. The closer view shows a single tower.",
+        "it": "La striscia epfl1808-15970 non disegna alcun muro. La sagoma sta a 26 m, period-city-persisted, CCDCCC, record c61, sotto la cuspide piramidale di 1 m indicata (gradini di panoramica fino a 27 m), e nessun altro muro oltre 12 m sta entro 4 m. Il §138 di Levi dice ‘alta m. 20 circa’ (p. 87), un’altezza complessiva che non concorda con i 27 m di OpenStreetMap, e la scheda lo dice e dà grado D all’altezza. La riverifica dopo I7 proponeva i 20 m di Levi solo per la particella nel 1500 e nel 1729 circa; tenere entrambe le edizioni e la sagoma alla gronda indicata con altezza D è altrettanto fondato. La vista ravvicinata mostra un solo campanile."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-16008",
+        "epfl1808-15987",
+        "osm-8180401322-029202a202400220"
+      ],
+      "attributes": [
+        "roof",
+        "appearance",
+        "presence"
+      ],
+      "finding": {
+        "en": "The re-check after I7 failed the placeholder bell-tower parcels 15983, 15987 and 16008 for a housing roof graded C, and parcel 15987 for drawing the Carmini tower a second time beside its outline or, in 1846, the atlas’s model.",
+        "it": "La riverifica dopo I7 non ha superato le particelle provvisorie di campanile 15983, 15987 e 16008 per un tetto da abitazione di grado C, e la particella 15987 perché disegnava una seconda volta il campanile dei Carmini accanto alla sua sagoma o, nel 1846, al modello dell’atlante."
+      },
+      "source": "dorsoduro-c1886-independent-final-recheck-i7.json bakeCorrections[1]; bake-i8-corrections.json entries[7]",
+      "fix": "I8 (PR #348, merge ec5152ca), entries[7], cause bell-towers, applied.",
+      "evidence": {
+        "en": "Parcel 16008 stands at 6.2 m, epfl-1808-parcels, CCDDDC, record w20, as entries[7] gives, with no ridge or roof piece; parcel 15983 draws no wall in this edition. Their cards say, in English and Italian, that the tower’s top is not drawn, the walls end flat and the roof is graded D, and that the housing typologies do not describe a bell tower, so the appearance is graded D. Parcel 15987 draws no wall in any edition. The Carmini outline osm-8180401322-029202a202400220 is the only wall over 12 m within 4 m of the tower (0.04 m² of contact with its church parcel).",
+        "it": "La particella 16008 sta a 6,2 m, epfl-1808-parcels, CCDDDC, record w20, come dà entries[7], senza colmo né pezzo di tetto; la particella 15983 non disegna alcun muro in questa edizione. Le loro schede dicono, in inglese e in italiano, che la sommità del campanile non è disegnata, i muri finiscono piani e la copertura ha grado D, e che le tipologie abitative non descrivono un campanile, perciò l’aspetto ha grado D. La particella 15987 non disegna alcun muro in nessuna edizione. La sagoma dei Carmini osm-8180401322-029202a202400220 è l’unico muro oltre 12 m entro 4 m dal campanile (0,04 m² di contatto con la particella della chiesa)."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-23758210-03849a2de467bf7d",
+        "osm-23758210-8fcc7be92bcb35df"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": {
+        "en": "The citywide tower rule ends the Angelo Raffaele’s two towers flat with roof D.",
+        "it": "La regola cittadina dei campanili fa finire piani i due campanili dell’Angelo Raffaele, con copertura D."
+      },
+      "source": "bake-i8-corrections.json sweeps[0]; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), sweeps[0], cause bell-towers, applied.",
+      "evidence": {
+        "en": "They stand at 28.82 m, CCCDCC, record c39, and 13.68 m, CCDDCC, record c40, period-city-persisted, as the sweep gives. CTRN record 2832213 (eaves 28.82 m) lies inside the taller outline. Levi’s §9 (p. 16) gives the bell tower of the 1618 rebuilding ‘alto circa m. 31’, an overall height consistent with those eaves. The cards say the cap or spire is not drawn and the roof is graded D, in both languages.",
+        "it": "Stanno a 28,82 m, CCCDCC, record c39, e 13,68 m, CCDDCC, record c40, period-city-persisted, come dà la verifica. Il record CTRN 2832213 (gronda 28,82 m) cade dentro la sagoma più alta. Il §9 di Levi (p. 16) dà il campanile della ricostruzione del 1618 ‘alto circa m. 31’, un’altezza complessiva coerente con quella gronda. Le schede dicono che la cuspide non è disegnata e che la copertura ha grado D, in entrambe le lingue."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "epfl1808-15992"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": {
+        "en": "I8 lowers San Barnaba’s 1808 tower parcel from Levi’s overall 35 m to the standing tower’s CTRN eaves, 25.42 m, flat-topped with roof and appearance D.",
+        "it": "I8 abbassa la particella del campanile del 1808 di San Barnaba dai 35 m complessivi di Levi alla gronda CTRN del campanile in piedi, 25,42 m, a sommità piana con copertura e aspetto D."
+      },
+      "source": "bake-i8-corrections.json sweeps[0]; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), sweeps[0], cause bell-towers, applied.",
+      "evidence": {
+        "en": "It stands at 25.42 m, epfl-1808-parcels, CCCDDC, record w27, as the sweep gives. CTRN record 2834962 (foot 0.08 m, eaves 25.42 m) touches the parcel, and no other wall over 12 m stands within 4 m. Levi’s §16 (p. 20) reads ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’, so the tower stood and 35 m is its overall height, which the rule never draws as a full-width shaft. The card says all of this in both languages.",
+        "it": "Sta a 25,42 m, epfl-1808-parcels, CCCDDC, record w27, come dà la verifica. Il record CTRN 2834962 (piede 0,08 m, gronda 25,42 m) tocca la particella, e nessun altro muro oltre 12 m sta entro 4 m. Il §16 di Levi (p. 20) dice ‘Il campanile gotico, alto m. 35 circa, fu innalzato nel 1359’, perciò il campanile c’era e 35 m è la sua altezza complessiva, che la regola non disegna mai come canna a piena larghezza. La scheda dice tutto questo in entrambe le lingue."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1388423982-c5d66f61fa2e476d"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": {
+        "en": "I8 lowers Santa Margherita’s tower from a 30.6 m median to Levi’s 14 m, the stump left by the demolition of 1808, flat with roof D.",
+        "it": "I8 abbassa il campanile di Santa Margherita da una mediana di 30,6 m ai 14 m di Levi, il moncone lasciato dalla demolizione del 1808, piano con copertura D."
+      },
+      "source": "bake-i8-corrections.json entries[26]; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), entries[26], cause bell-towers, applied.",
+      "evidence": {
+        "en": "It stands at 14 m, period-city-persisted, CCCDCC, record c56, as entries[26] gives. Levi’s §95 (p. 70) reads ‘demolito in parte nel 1808, cosicché ora è alto soltanto m. 14, circa l’altezza della contigua chiesa’, so the 1808 stump is itself the tower’s overall height and height C holds; the card gives the tower of 1305–1647, the demolition and the earlier pointed top with four corner turrets, in both languages.",
+        "it": "Sta a 14 m, period-city-persisted, CCCDCC, record c56, come dà entries[26]. Il §95 di Levi (p. 70) dice ‘demolito in parte nel 1808, cosicché ora è alto soltanto m. 14, circa l’altezza della contigua chiesa’, perciò il moncone del 1808 è esso stesso l’altezza complessiva del campanile e l’altezza C regge; la scheda dà il campanile del 1305–1647, la demolizione e la cuspide precedente con quattro campaniletti angolari, in entrambe le lingue."
+      },
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8180401322-029202a202400220"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": {
+        "en": "I8 lowers the carried-back Carmini outline from 46 m to the tagged eaves, 44 m, under the tagged 2 m pyramidal cap, and keeps every grade C.",
+        "it": "I8 abbassa la sagoma riportata dei Carmini da 46 m alla gronda indicata, 44 m, sotto la cuspide piramidale di 2 m indicata, e mantiene ogni grado C."
+      },
+      "source": "bake-i8-corrections.json entries[7] and rule; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), entries[7], cause bell-towers, applied.",
+      "evidence": {
+        "en": "The wall matches entries[7]: 44 m, period-city-persisted, CCCCCC, record c48, with overview tiers to 46 m. But Levi’s §26 (p. 23, scan leaf n24) reads ‘Il campanile è a torre col finimento a torretta architettonica alto m. 66’, 20 m above the tag, and the card cites only OpenStreetMap way 818040132 v1, which maps the tower from 40 m up. I8’s rule grades the height D where Levi’s overall height disagrees with the tag, as at San Nicolò (20 against 27 m), and the atlas’s own 1846 model (src/carmini-1846-evidence.js) grades this tower’s height D for exactly this 20 m gap, so the grade flips from D in 1846 to C in the neighbouring editions with the same sources. CTRN records 2829596 (eaves 45.8 m) and 2829595 (41.04 m) touch the outline, so the modern sources agree near 46 m and Levi may be the outlier, but the card must say so and the grade must follow the rule.",
+        "it": "Il muro corrisponde a entries[7]: 44 m, period-city-persisted, CCCCCC, record c48, con gradini di panoramica fino a 46 m. Ma il §26 di Levi (p. 23, foglio scansionato n24) dice ‘Il campanile è a torre col finimento a torretta architettonica alto m. 66’, 20 m sopra il valore indicato, e la scheda cita solo la way 818040132 v1 di OpenStreetMap, che mappa il campanile da 40 m in su. La regola di I8 dà grado D all’altezza dove l’altezza complessiva di Levi non concorda con quella indicata, come a San Nicolò (20 contro 27 m), e il modello dell’atlante del 1846 (src/carmini-1846-evidence.js) dà grado D all’altezza di questo campanile proprio per questo scarto di 20 m, perciò il grado passa da D nel 1846 a C nelle edizioni vicine con le stesse fonti. I record CTRN 2829596 (gronda 45,8 m) e 2829595 (41,04 m) toccano la sagoma, perciò le fonti moderne concordano intorno ai 46 m e Levi può essere il dato anomalo, ma la scheda deve dirlo e il grado deve seguire la regola."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-8183839752-b69c2c595f5e1506"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": {
+        "en": "I8 lowers the carried-back San Trovaso outline from 36 m to the tagged eaves, 34 m, under the tagged 2 m pyramidal cap, and keeps every grade C.",
+        "it": "I8 abbassa la sagoma riportata di San Trovaso da 36 m alla gronda indicata, 34 m, sotto la cuspide piramidale di 2 m indicata, e mantiene ogni grado C."
+      },
+      "source": "bake-i8-corrections.json entries[25] and rule; perRow",
+      "fix": "I8 (PR #348, merge ec5152ca), entries[25], cause bell-towers, applied.",
+      "evidence": {
+        "en": "The wall matches entries[25]: 34 m, period-city-persisted, CCCCCC, record c66, with overview tiers to 36 m, and nothing doubles it. But Levi’s §59 (p. 39, scan leaf n40) reads ‘Campanile a torretta alto m. 56, ma tolta la cupola, non da molto, vi si collocò il telegrafo’ (the 5 has the flat-topped old-style form, unlike the 3 lower on the page), and the card cites only way 818383975 v1, which maps the tower from 31 m up. Levi’s overall 56 m disagrees with the drawn 36 m, so under I8’s rule the height is D. And Levi records that the tower ended in a cupola until shortly before 1890, when the telegraph replaced it: the tagged cap is carried back with roof C ‘on the assumption that it persisted’ across a change the source dates, and no source shows the present cap by 1913. CTRN records 2833083 (eaves 35.77 m) and 2833082 (32.48 m) overlap the outline.",
+        "it": "Il muro corrisponde a entries[25]: 34 m, period-city-persisted, CCCCCC, record c66, con gradini di panoramica fino a 36 m, e nulla lo raddoppia. Ma il §59 di Levi (p. 39, foglio scansionato n40) dice ‘Campanile a torretta alto m. 56, ma tolta la cupola, non da molto, vi si collocò il telegrafo’ (il 5 ha la forma antica a testa piatta, diversa dal 3 più in basso nella pagina), e la scheda cita solo la way 818383975 v1, che mappa il campanile da 31 m in su. I 56 m complessivi di Levi non concordano con i 36 m disegnati, perciò secondo la regola di I8 l’altezza ha grado D. E Levi registra che il campanile finiva con una cupola fino a poco prima del 1890, quando il telegrafo la sostituì: la cuspide indicata è riportata con copertura C ‘nell’ipotesi che sia rimasta’ attraverso un cambiamento che la fonte data, e nessuna fonte mostra la cuspide attuale entro il 1913. I record CTRN 2833083 (gronda 35,77 m) e 2833082 (32,48 m) si sovrappongono alla sagoma."
+      },
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "epfl1808-15970",
+        "epfl1808-15987",
+        "epfl1808-15992",
+        "epfl1808-16008",
+        "osm-1388423982-c5d66f61fa2e476d",
+        "osm-23758210-03849a2de467bf7d",
+        "osm-23758210-8fcc7be92bcb35df",
+        "osm-4381631090-1756d37f46364c4a",
+        "osm-8180401322-029202a202400220",
+        "osm-8183839752-b69c2c595f5e1506"
+      ],
+      "attributes": [
+        "presence",
+        "footprint"
+      ],
+      "finding": {
+        "en": "Whether I8’s changes in this row hid, doubled or exposed a neighbour, or changed a wall it does not list.",
+        "it": "Se le modifiche di I8 in questa sezione hanno nascosto, raddoppiato o scoperto un edificio vicino, o cambiato un muro che non elencano."
+      },
+      "source": "perRow; overlaps measured in the shipped tiles",
+      "fix": "n/a",
+      "evidence": {
+        "en": "Each listed wall was intersected with every other wall of the edition: no overlap reaches 1 m² (the largest, 0.98 m², is San Barnaba’s volume against its church in 1997 and Today), and no wall over 12 m other than the tower itself stands within 4 m of a changed tower. Every decoded value equals I8’s after value in height, height source, the six grades and the evidence key; footprint areas agree within 1.5 per cent, the z16 quantisation.",
+        "it": "Ogni muro elencato è stato intersecato con ogni altro muro dell’edizione: nessuna sovrapposizione raggiunge 1 m² (la più grande, 0,98 m², è il volume di San Barnaba contro la sua chiesa nel 1997 e oggi), e nessun muro oltre 12 m diverso dal campanile stesso sta entro 4 m da un campanile modificato. Ogni valore decodificato è uguale al valore dopo di I8 per altezza, fonte dell’altezza, i sei gradi e la chiave delle evidenze; le aree delle sagome concordano entro l’1,5 per cento, la quantizzazione z16."
+      },
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "Three causes reach walls outside perRow. (1) Levi’s printed heights: I8’s holds list six Levi towers, but not the Carmini or San Trovaso, and at least one more outline has the same gap: the Gesuiti (Cannaregio, osm-1388042320-4dca5faee7e96da0, c. 1729–1913) stand at 39 m under a 2 m cap with height C, while Levi’s §61 (p. 39, read on the same scan) gives ‘Il campanile a torretta è alto m. 20’. Every outline in bell-towers.json should be checked against its Levi entry; a screen of the archive.org text, not read on the scans and so unverified, also flags San Giobbe, San Giuseppe di Castello and Santo Stefano. (2) The card fault of San Barnaba’s volume has one cause in the bake and the reader: every campanile-epfl1808 volume is written with height_source arpav-ctrn-edifici and no survey values, and the tiles show the same for San Moisè (campanile-epfl1808-15819), San Polo (-15912) and Santa Fosca (-15839) in 1997 and Today and San Bartolomeo (-15886) from 1500 to Today. (3) Santa Margherita’s tower stands at Levi’s 14 m from 1846 to 1913 but at a 30.6 m type median, height C, in 1997 and Today, a 16.6 m rise no event explains; CTRN 2839554 (eaves 20.18 m) touches the outline. That wall is not in perRow for 1997 or Today and I8 did not change it, so it is outside this re-check, and is recorded for the coordinator. Not blocking: the materials section of every flat-topped tower card still offers ‘Roof material: clay roof tiles · C’ where the attribute grades say the top is not drawn (roof D); that section is a citywide template that I8 did not change.",
+    "it": "Tre cause raggiungono muri fuori da perRow. (1) Le altezze stampate da Levi: l’elenco holds di I8 contiene sei campanili di Levi, ma non i Carmini né San Trovaso, e almeno un’altra sagoma ha la stessa lacuna: i Gesuiti (Cannaregio, osm-1388042320-4dca5faee7e96da0, 1729 circa–1913) stanno a 39 m sotto una cuspide di 2 m con altezza C, mentre il §61 di Levi (p. 39, letto sulla stessa scansione) dice ‘Il campanile a torretta è alto m. 20’. Ogni sagoma di bell-towers.json andrebbe confrontata con la sua voce di Levi; una scorsa del testo di archive.org, non letta sulle scansioni e quindi non verificata, segnala anche San Giobbe, San Giuseppe di Castello e Santo Stefano. (2) Il difetto della scheda del volume di San Barnaba ha una sola causa nell’elaborazione e nel lettore: ogni volume campanile-epfl1808 è scritto con height_source arpav-ctrn-edifici e senza valori del rilievo, e le tessere mostrano lo stesso per San Moisè (campanile-epfl1808-15819), San Polo (-15912) e Santa Fosca (-15839) nel 1997 e oggi e per San Bartolomeo (-15886) dal 1500 a oggi. (3) Il campanile di Santa Margherita sta ai 14 m di Levi dal 1846 al 1913 ma a una mediana di tipo di 30,6 m, altezza C, nel 1997 e oggi, un aumento di 16,6 m che nessun evento spiega; il CTRN 2839554 (gronda 20,18 m) tocca la sagoma. Quel muro non è in perRow per il 1997 né per oggi e I8 non l’ha cambiato, perciò è fuori da questa riverifica ed è registrato per il coordinatore. Non bloccante: la sezione dei materiali di ogni scheda di campanile a sommità piana offre ancora ‘Materiale della copertura: coppi in cotto · C’ dove i gradi degli attributi dicono che la sommità non è disegnata (copertura D); quella sezione è un modello cittadino che I8 non ha cambiato."
+  },
+  "visual": {
+    "cameras": [
+      "dorsoduro-c1886-overview",
+      "dorsoduro-c1886-boundary"
+    ],
+    "closerViews": "Zoom 18, pitch 58, bearing 30 on San Nicolò dei Mendicoli (12.31567, 45.43238), the Carmini (12.32221, 45.43304), San Trovaso (12.32622, 45.43083), San Barnaba (12.32565, 45.43328), the Angelo Raffaele (12.31912, 45.43237).",
+    "result": {
+      "en": "The closer views show San Nicolò’s outline as one tower with no slab against it, the Carmini outline as one shaft, and San Trovaso as one slender tower. The district views show nothing floating, doubled, standing in water or dated too early, and #349’s quay and water styling adds nothing visible beyond the shore and ripple treatment.",
+      "it": "Le viste ravvicinate mostrano la sagoma di San Nicolò come un solo campanile senza lastra addossata, la sagoma dei Carmini come un’unica canna, e San Trovaso come un solo campanile snello. Le viste del sestiere non mostrano nulla di galleggiante, raddoppiato, sull’acqua o anticipato rispetto alla sua data, e lo stile delle rive e dell’acqua della #349 non aggiunge nulla di visibile oltre al trattamento delle rive e delle increspature."
+    }
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline cited, not re-run (recheck-i8-note, Memory rules): on 11282d1e the coordinator ran npm run lint and npm run typecheck (clean) and npm test (883 of 883 pass), and the status thread ran node --test --test-concurrency=4 test/*.test.js (883 of 883 pass) and npm run build (builds cleanly).",
+    "heavy.py npm run build on 11282d1e for the local preview: built in 5.46 s, with the chunk-size warning already present.",
+    "Walls of public/city/tiles decoded at z16 with @mapbox/vector-tile over columns 35009–35014 and rows 23460–23465 (51,480 wall pieces), unioned per wall and edition and measured in UTM 33N with Shapely 2.2 and pyproj 3.8: all 59 wall–row pairs that perRow lists for the eight Dorsoduro rows, and every other edition their entries give, equal I8’s after values in height, height source, grades and evidence key, with footprint areas within 1.5 per cent.",
+    "Overlaps of every listed wall with every other wall of its edition measured with an STRtree; walls over 12 m within 4 m of each changed tower listed; CTRN records within 3 m matched from research/data/ctrn-venice.json.gz.",
+    "Cards rendered with featureCard (src/review-reader.js) in English and Italian for every listed wall and edition, and for the other campanile-epfl1808 volumes in the tiles.",
+    "Local preview of the build on 127.0.0.1:4314 (vite preview, stopped afterwards) captured in one gated Chrome run through Playwright: the district overview and boundary cameras (districtCamera) for every row and closer views at zoom 18, pitch 58, bearing 30 of each changed tower; six closer views first taken at zoom 18.3 fell back to the place camera and were retaken at zoom 18 with a check that the camera held.",
+    "npm run lint after writing the records: clean (eslint src scripts test e2e *.js, no output).",
+    "heavy.py node --test --test-concurrency=4 test/*.test.js with the records in place: # tests 883, # pass 883, # fail 0, duration 30.1 s. No test reads these record files, so the final text edits to checksRun and one Italian note leave it valid."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/stream/icampanilidivene00levi/icampanilidivene00levi_djvu.txt",
+    "https://archive.org/details/icampanilidivene00levi/page/n24/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n25/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n39/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "bell-towers: a carried-back tower outline graded C where Levi’s overall height disagrees with the tag by 20 m, and a cap carried back across a dated rebuilding of the top",
+      "ids": [
+        "osm-8180401322-029202a202400220"
+      ],
+      "editions": [
+        "c1729",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": "height and roof",
+      "finding": "The Carmini outline stands at OpenStreetMap’s 44 m eaves under a 2 m cap with height C and cites only way 818040132 v1, while Levi (1890, §26, p. 23) gives the tower 66 m; I8’s rule grades the height D where Levi’s overall height disagrees with the tag, and the atlas’s own 1846 model of this tower grades it D for the same gap. In c. 1729 the cap also stands with roof C on the assumption that it persisted, although the revision the 1500 card cites (146654390) dates the destruction of the bell chamber and cusp by lightning to 1756 and their immediate rebuilding.",
+      "change": "In bell-towers.json, give outlines.osm-8180401322-029202a202400220 editions c1729, c1863, c1886 and 1913 with height D and a note citing Levi §26 p. 23 (66 m) against way 818040132 (46 m) and CTRN 2829596 (eaves 45.8 m). In c1729, end the tower flat at the eaves with roof D and a note on the rebuilding of 1756, as the rule treats a tower whose earlier form differed. Cards in English and Italian.",
+      "blocking": true,
+      "needsRebake": true
+    },
+    {
+      "cause": "bell-towers: a carried-back tower outline graded C where Levi’s overall height disagrees with the tag by 20 m, and a cap carried back across a change of the top that the source dates",
+      "ids": [
+        "osm-8183839752-b69c2c595f5e1506"
+      ],
+      "editions": [
+        "1846",
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "attribute": "height and roof",
+      "finding": "The San Trovaso outline stands at OpenStreetMap’s 34 m eaves under a 2 m cap with height and roof C and cites only way 818383975 v1, while Levi (1890, §59, p. 39) gives the turret tower 56 m and says its cupola had been removed not long before 1890 to place the telegraph. The heights disagree by 20 m, and the top of 1846 and c. 1863 was the cupola; no source shows the present cap by 1913.",
+      "change": "In bell-towers.json, give outlines.osm-8183839752-b69c2c595f5e1506 editions 1846, c1863, c1886 and 1913 with height D, and end the tower flat at the eaves with roof D, with a note citing Levi §59 p. 39 (56 m; cupola removed for the telegraph shortly before 1890). Cards in English and Italian.",
+      "blocking": true,
+      "needsRebake": true
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 fixes both failures I7 left in Dorsoduro c. 1886: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the Carmini outline; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. The carried-back Carmini and San Trovaso outlines fail: they stand at OpenStreetMap’s eaves under 2 m caps with height and roof C, while Levi (1890) gives 66 m for the Carmini (p. 23) and 56 m for San Trovaso, whose cupola he says was removed shortly before 1890 (p. 39), so by I8’s own rule their heights, and San Trovaso’s roof, are D. The fixes need a re-bake.",
+      "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1886 circa: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro la sagoma dei Carmini; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. Le sagome riportate dei Carmini e di San Trovaso non reggono: stanno alla gronda di OpenStreetMap sotto cuspidi di 2 m con altezza e copertura C, mentre Levi (1890) dà 66 m per i Carmini (p. 23) e 56 m per San Trovaso, la cui cupola, dice, fu tolta poco prima del 1890 (p. 39), perciò secondo la regola stessa di I8 le loro altezze, e la copertura di San Trovaso, sono D. Le correzioni richiedono una nuova rielaborazione."
+    },
+    "record": "/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i8.json"
+  }
+}

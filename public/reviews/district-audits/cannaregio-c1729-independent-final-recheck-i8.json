@@ -1,0 +1,355 @@
+{
+  "area": "cannaregio",
+  "edition": "c1729",
+  "key": "cannaregio/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I7’s failure in Cannaregio c. 1729 now holds: the cards of parcels 15841 and 15845 name the register’s chapel with part of a house and the Oratorio del Cristo, 15841 keeps its 6.2 m estimate, and Santa Fosca’s card cites Levi’s renewal and the consecration of 1733. The tower rule still fails: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s eaves although each has its own CTRN record, and the Misericordia, the Gesuiti (Levi 20 m against 41 m drawn) and San Giobbe keep height C against Levi’s printed heights. Both fixes need a re-bake.",
+    "it": "La mancanza di I7 a Cannaregio 1729 circa ora regge: le schede delle particelle 15841 e 15845 nominano la cappella con la porzione di casa e l’Oratorio del Cristo registrati dal catasto, la 15841 mantiene la stima di 6,2 m, e la scheda di Santa Fosca cita il rinnovamento indicato da Levi e la consacrazione del 1733. La regola dei campanili non regge ancora: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia e San Giobbe stanno alla gronda di OpenStreetMap benché ciascuno abbia un proprio record CTRN, e la Misericordia, i Gesuiti (Levi 20 m contro 41 m disegnati) e San Giobbe mantengono l’altezza C contro le altezze stampate da Levi. Entrambe le correzioni richiedono una nuova elaborazione."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8, at origin/main 11282d1e (the I8 bake, PR #348, merge ec5152ca; tiles and roofscape unchanged since), by a Claude agent that built none of these rows, I8 or #353 and signed none of their earlier review records. It covers the failed item and the follow-up of its I7 re-check, every wall that perRow in bake-i8-corrections.json lists for the row, with no sample, and the coordinator’s two same-cause checks, judging Levi’s heights by the coordinator’s ruling of 8 December (agreement within one storey, about 3 m, between Levi’s printed height and the drawn top). Walls were decoded from the shipped z16 tiles of the Cannaregio–Santa Croce box and compared with I8’s after-values; roof meshes were probed in public/roofscape; CTRN records were queried from ARPAV’s service and OpenStreetMap ways from its API; Levi (1890) was read in its page images, and the pinned register entries and Wikipedia revisions in full; cards were rendered with featureCard in English and Italian; and the row was viewed from its fixed cameras and close views on a local build of 11282d1e.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8, su origin/main 11282d1e (elaborazione I8, PR #348, merge ec5152ca; tessere e tetti da allora invariati), svolta da un agente Claude che non ha costruito né queste sezioni né I8 né #353 e non ha firmato nessuno dei loro record di revisione precedenti. Comprende la voce non riuscita e il seguito della sua riverifica dopo I7, ogni muro che perRow in bake-i8-corrections.json elenca per la sezione, senza campione, e le due verifiche della stessa causa del coordinatore, giudicando le altezze di Levi secondo la decisione del coordinatore dell’8 dicembre (accordo entro un piano, circa 3 m, tra l’altezza stampata da Levi e la sommità disegnata). I muri sono stati decodificati dalle tessere z16 pubblicate del riquadro Cannaregio–Santa Croce e confrontati con i valori dopo di I8; le mesh dei tetti sondate in public/roofscape; i record CTRN interrogati dal servizio di ARPAV e le way di OpenStreetMap dalla sua API; Levi (1890) letto nelle immagini delle pagine, e le voci del catasto e le revisioni di Wikipedia fissate per intero; le schede generate con featureCard in inglese e in italiano; e la sezione osservata dalle inquadrature fisse e da viste ravvicinate su una build locale di 11282d1e."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152ca; public/city/tiles and public/roofscape unchanged through 11282d1e",
+  "rechecks": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i7.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "osm-1388025550-eb44047d57b25085",
+        "osm-1388037940-0405fc2f9fe0a4f2",
+        "osm-1388042320-4dca5faee7e96da0",
+        "osm-1388432942-13e83a38078f3014",
+        "osm-1629510362-14bba8ce62308626",
+        "osm-19270230-c1337699f15b621a",
+        "osm-20658830-2f13b6c0f723ed73",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69",
+        "osm-8166372842-9cd9f51fe56ae781",
+        "roof-epfl1808-15738-block-d32f8aaf950cf98d",
+        "roof-epfl1808-15839-block-aaea983d124a5bf0",
+        "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "roof-epfl1808-15845-block-b0993cf24b8fd902",
+        "roof-epfl1808-7989-block-5f1088822ccaeedd"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "height source",
+        "grades",
+        "evidence key",
+        "footprint"
+      ],
+      "finding": "bake-i8-corrections.json perRow lists 15 changed walls for cannaregio/c1729.",
+      "source": "bake-i8-corrections.json perRow, entries and sweeps",
+      "fix": "I8 (PR #348, merge ec5152ca); tiles and roofscape unchanged through 11282d1e.",
+      "evidence": "Each of the 15 walls, decoded from the shipped z16 tiles in c. 1729, matches I8’s after-value exactly in presence, height, height source, the six grades and evidence key, with its footprint within 1% (z16 quantisation); walls I8 leaves out are absent. Across the 14 rows of this re-check, 103 wall–editions were compared with no mismatch. No tower feature carries a house-roof tier from 1500 to 1913, and the roof meshes in public/roofscape reach the tagged cap where the roof is graded C and stop flat at the eaves where it is graded D. Each changed wall overlaps the other walls of its edition by less than 1 m².",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "roof-epfl1808-15845-block-b0993cf24b8fd902"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "footprint",
+        "height (card)"
+      ],
+      "finding": "I7 re-check bakeCorrections[1]: the cards of parcels 15841 and 15845 called each the register’s church parcel, and 15841 had been raised to the 9 m church type.",
+      "source": "cannaregio-c1729-independent-final-recheck-i7.json bakeCorrections; bake-i8-corrections.json entries[1]",
+      "fix": "I8 entries[1], cause church-parcels, applied.",
+      "evidence": "The pinned register (venice_1808_landregister_textual_entries.csv, sha256 846f009f…, checked) lists geometry 15841 as parcel HR: “Cappella aperta al pubblico culto sotto il titolo di S. Gerardo” and “Porzione di casa d’affitto in due piani”, and 15845 as HZ, “Oratorio del Cristo, altre volte dell’Arciconfraternita della Morte”. The cards now say exactly this and why each stands with the earlier church; 15841 stands at its 1808 estimate, 6.2 m (epfl-1808-estimate), and 15845 at 9 m, records e97 and e86. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-19270230-c1337699f15b621a",
+        "osm-23733090-7343bc12bf7fc1d0",
+        "osm-3321261780-67d0a36116ca0a69"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "date (card)"
+      ],
+      "finding": "I7 re-check followUps[0]: Santa Fosca’s c. 1729 card could cite Levi’s renewal and the last consecration of 1733.",
+      "source": "cannaregio-c1729-independent-final-recheck-i7.json followUps[0]; bake-i8-corrections.json entries[18]",
+      "fix": "I8 entries[18], cause card-span, applied.",
+      "evidence": "The card cites Levi (1890, p. 33) for a renewal at the end of the seventeenth century and the pinned revision 125265108, whose infobox reads “AnnoConsacr = 1733 (ultima)” and whose text dates the façade works to 1733–41; the three walls are unchanged at 9 m, record e41. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-20658830-2f13b6c0f723ed73"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Same cause as the I7 re-check of 1500 (bakeCorrections[0]): the generic carry-back of Santa Sofia’s tower before Levi’s account of 1890 kept height C.",
+      "source": "cannaregio-1500-independent-final-recheck-i7.json bakeCorrections[0]; bake-i8-corrections.json entries[0]",
+      "fix": "I8 entries[0], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 18 m with grades C, C, D, D, D, C, record c38, flat at the eaves (mesh 18.1 m). The card quotes the pinned revision 133753512, which reads “Prima di tale ridimensionamento aveva due ordini di lesene, una cella a trionfale e il coronamento a cuspide”, and Levi’s turret “alto poco più di 18 metri” (p. 104), and says that before Levi’s account the height, top and appearance are unknown; the Italian matches. The I7 failure holds; the wall’s height source fails separately (bakeCorrections, tower-rule-ctrn: CTRN 2850405 measures its eaves at 19.21 m, 18.10 m above the ground).",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-15839-block-aaea983d124a5bf0"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "I8 lowers Santa Fosca’s tower parcel from Levi’s overall 31 m to CTRN 2832049’s eaves, 28.73 m, flat, with roof and appearance D (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]; bell-towers.json parcels 15839",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "The register lists geometry 15839 (parcel HP) only as “Campanile della Chiesa di S. Fosca”. ARPAV’s service returns 2832049 (base 0.90 m, eaves 28.73 m) and 2832632 (eaves 31.15 m) on the parcel; the walls take the lower, flat (mesh 28.9 m), grades C, C, C, D, D, C, record w13. Levi (1890, p. 34) gives “È alto m. 31” with four squat pinnacles: within a storey of the drawn height, so it agrees under the coordinator’s ruling, and the card says the pinnacles are not drawn. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "roof-epfl1808-7989-block-5f1088822ccaeedd"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "I8 keeps Santa Maria Nova’s tower parcel as a 6.2 m placeholder and grades its roof and appearance D (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "The register lists geometry 7989 (parcel 3037) as “Campanile della sopressa Chiesa di S. Maria Nova”. Levi (1890, p. 81) prints no height and says church and tower were demolished in January 1839, so a placeholder at height D, flat (mesh 6.3 m), is what the rule allows, and the parcel is absent from 1846. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-1629510362-14bba8ce62308626",
+        "roof-epfl1808-15738-block-d32f8aaf950cf98d"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "roof",
+        "date"
+      ],
+      "finding": "I8 draws San Giovanni Grisostomo’s tower from c. 1729 as itself at its tagged eaves, 20.5 m, under its 1.6 m cap (entries[24]).",
+      "source": "bake-i8-corrections.json entries[24]",
+      "fix": "I8 entries[24], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 20.5 m (way 162951036 v5: 22.1 m with a 1.6 m pyramidal roof) under its cap (mesh to 22.1 m), grades C throughout, record c34, dated by the 1590 event; the c. 1729 block 15738 beside it (12.4 m, b57) does not overlap it. Levi (1890, p. 47) gives “È alto metri 21”, within a storey of the drawn 22.1 m. The completion date holds; the height source fails the tower rule (bakeCorrections, tower-rule-ctrn: CTRN 2850893 measures its eaves at 25.26 m).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388037940-0405fc2f9fe0a4f2"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "roof"
+      ],
+      "finding": "I8 draws San Canciano’s tower, which Levi dates to the fourteenth century, at its tagged eaves, 28 m, under its 2 m cap, with height D against Levi’s 21 m (entries[24]).",
+      "source": "bake-i8-corrections.json entries[24]",
+      "fix": "I8 entries[24], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 28 m (way 162951037 v4) under its cap (mesh to 30.0 m), grades C, C, D, C, C, C, record c30. Levi (1890, p. 22) gives “Il campanile a torre, eretto nel secolo XIV, è alto m. 21 circa”: the 9 m gap makes the height D, as the card says in English and Italian. The height source fails the tower rule (bakeCorrections, tower-rule-ctrn: CTRN 2851383 measures its eaves at 30.52 m).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388042320-4dca5faee7e96da0"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "I8 draws the Gesuiti’s tower at the eaves of the pinned way 138804232 v2, 39 m, under its 2 m cap, height C (entries[25]).",
+      "source": "bake-i8-corrections.json entries[25]",
+      "fix": "I8 entries[25], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 39 m under its cap (mesh to 41.0 m), grades C throughout, record c31; the way’s tags (height 41, roof:height 2, pyramidal, tower:type bell_tower) were read from the OpenStreetMap API. Levi (1890, p. 39, page image read) gives “Il campanile a torretta è alto m. 20”: a 21 m gap, so under the coordinator’s ruling the height is D (bakeCorrections, levi-height). CTRN 2859816 measures the tower’s eaves at 40.26 m (bakeCorrections, tower-rule-ctrn).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388025550-eb44047d57b25085"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "I8 lowers the Misericordia’s tower from 23 m to the eaves of way 138802555 v2, 21 m, under its 2 m cap, height C (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 21 m under its cap (mesh to 23.0 m), grades C throughout, record c29; ARPAV’s service returns no CTRN record within 15 m, so OpenStreetMap is the right source. Levi (1890, p. 75, page image read) gives “Il campanile a torretta alto m. 14, di stile gotico archiacuto, eretto nel secolo XIV, è isolato”: a 9 m gap, so under the coordinator’s ruling the height is D (bakeCorrections, levi-height).",
+      "outcome": "fails"
+    },
+    {
+      "ids": [
+        "osm-1388432942-13e83a38078f3014"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "I8 grades the roof of San Geremia’s shaft D, flat at its CTRN eaves (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]; bell-towers.json outlines (shaft)",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the shaft stands at 45.39 m, CTRN 2828962’s eaves (service: base 1.17 m, eaves 45.39 m), flat (mesh 45.5 m), grades C, C, C, D, C, C, record c32. Levi (1890, p. 38) gives the tower “alto sopra i 50 metri”. Here only the shaft is drawn, to its measured eaves with the top not drawn (roof D, as the card says); the tower’s overall height today, 48 m (the upper part’s tag, drawn from 1846), lies within a storey of Levi’s figure, so the height agrees under the coordinator’s ruling. English and Italian agree.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "osm-8166372842-9cd9f51fe56ae781"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attributes": [
+        "height"
+      ],
+      "finding": "I8 lowers San Giobbe’s tower from 30 m to the eaves of way 816637284 v2, 28 m, under its 2 m cap, height C (sweeps[0]).",
+      "source": "bake-i8-corrections.json sweeps[0]",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "In c. 1729 the wall stands at 28 m under its cap (mesh to 30.0 m), grades C throughout, record c47. Levi (1890, p. 41, page image read) gives “Il campanile a torretta alto m. 46 è di stile archiacuto”: a 16 m gap, so under the coordinator’s ruling the height is D (bakeCorrections, levi-height). CTRN 2827724 measures the tower’s eaves at 29.37 m (bakeCorrections, tower-rule-ctrn).",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "Every wall perRow lists for the row was checked. The CTRN cause lies in today-heights.json.gz, where an OpenStreetMap height tag outranks the CTRN match, and in bell-towers.json, whose outlines carry no ctrn: it reaches every outline there with an osm entry (among them San Salvador, San Zaccaria, San Giorgio Maggiore, San Francesco di Paola, Sant’Antonin, San Nicolò dei Mendicoli, Santo Stefano, San Vidal, San Francesco della Vigna, San Pietro di Castello, the Frari, Sant’Aponal, the Carmini, San Trovaso and San Giuseppe di Castello), and 1997 and Today draw the same tagged heights; each needs its own CTRN record checked. The Levi check applies to every tower graded C citywide.",
+    "it": "Ogni muro elencato da perRow per la sezione è stato verificato. La causa CTRN sta in today-heights.json.gz, dove un’altezza indicata in OpenStreetMap prevale sull’abbinamento CTRN, e in bell-towers.json, le cui sagome non hanno ctrn: riguarda ogni sagoma con una voce osm (fra cui San Salvador, San Zaccaria, San Giorgio Maggiore, San Francesco di Paola, Sant’Antonin, San Nicolò dei Mendicoli, Santo Stefano, San Vidal, San Francesco della Vigna, San Pietro di Castello, i Frari, Sant’Aponal, i Carmini, San Trovaso e San Giuseppe di Castello), e il 1997 e oggi disegnano le stesse altezze indicate; per ciascuna va verificato il proprio record CTRN. La verifica di Levi vale per ogni campanile di grado C in tutta la città."
+  },
+  "visual": {
+    "cameras": [
+      "cannaregio-c1729-overview",
+      "cannaregio-c1729-boundary"
+    ],
+    "closerViews": "At zoom 17.6 and pitch 58, bearings 0 and 180, on the Gesuiti, Santa Fosca, the Madonna dell’Orto and the Santi Apostoli–San Canciano block.",
+    "result": {
+      "en": "The changed towers read as their records say: flat tops on Santa Fosca, San Geremia’s shaft, Santa Sofia and Santa Maria Nova, caps on the others. Nothing floats, doubles, appears before its date or stands in water, and #349’s quays and ripples introduce nothing visible; the failing items are heights and grades, not shapes.",
+      "it": "I campanili cambiati appaiono come dicono i loro record: sommità piane su Santa Fosca, la canna di San Geremia, Santa Sofia e Santa Maria Nova, cuspidi sugli altri. Nulla galleggia, si raddoppia, compare prima della sua data o sta sull’acqua, e le rive e le increspature di #349 non introducono nulla di visibile; le voci non riuscite sono altezze e gradi, non forme."
+    },
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline on 11282d1e, cited, not re-run: the coordinator’s `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread’s `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "z16 tiles of the box 12.303–12.3427° E, 45.4318–45.4494° N (42 tiles, 132,074 features) decoded with @mapbox/vector-tile through `heavy.py`; every I8 change on the 30 perRow walls of the 14 rows compared with the tiles: 103 wall–editions, 0 mismatches; overlaps measured against every wall of each edition with Shapely 2.2 in UTM 33N.",
+    "Roof meshes of public/roofscape probed within 2.5 m of each changed tower in every edition: caps reach their tagged tops, flat tops stop at the eaves, no tower carries a house roof.",
+    "ARPAV CTRN v_edifici queried (GetFeatureInfo) around each changed tower and around San Giacomo dall’Orio’s house; OpenStreetMap ways 331813853, 138841821, 815803981, 138804232, 138802555, 819466425 and 816637284 read from the API.",
+    "Pinned EPFL 1808 register files downloaded and checked against the bake’s sha256 (846f009f…, 144775c7…); entries of geometries 15825, 15824, 15839, 15841, 15845, 15929, 7989 and 11269 read.",
+    "Cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every changed wall–edition and the garden.",
+    "`heavy.py npm run build` (one gated build for the preview), built in 4.88 s; `vite preview` on port 4316, stopped after use.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node <scratch>/gallery.mjs http://127.0.0.1:4316/ <scratch>`: generateReviewGallery from scripts/review-cameras.mjs with the 14 rows’ fixed cameras, 23 close tower views at two bearings and the garden at two angles, 92 images in Chrome at 1280×800 (not committed).",
+    "After the 14 records were written, on 11282d1e plus these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js`: # tests 883, # pass 883, # fail 0."
+  ],
+  "sourcesOpened": [
+    "Cesare Augusto Levi, I campanili di Venezia (1890), https://archive.org/details/icampanilidivene00levi: page images n20 (p. 19, Santi Apostoli), n40 (p. 39, the Gesuiti), n41 (p. 40, San Giacomo dall’Orio), n42 (p. 41, San Giobbe) and n76 (p. 75, the Misericordia), and the OCR text for pp. 22, 27–28, 33–34, 38, 47, 81, 103 and 104, read 8 December 2026",
+    "Wikipedia (it), Chiesa di Santa Sofia (Venezia), oldid 133753512; Chiesa di Santa Fosca (Venezia, Cannaregio), oldid 125265108; Chiesa di San Giovanni Grisostomo, oldid 153271867 (action=raw), read 8 December 2026",
+    "Wikipedia (it), Chiesa dei Santi Apostoli (Venezia), current revision 141219490, and Chiesa di San Giobbe (current), read 8 December 2026",
+    "Wikipedia (en), Giardini Papadopoli, https://en.wikipedia.org/wiki/Giardini_Papadopoli, revision 1362586667, read 8 December 2026",
+    "ARPAV CTRN v_edifici (GetFeatureInfo, https://gaia.arpa.veneto.it/geoserver/wms, layer geonode:v_edifici), queried 8 December 2026: records 2827724, 2828962, 2832049, 2832593, 2832632, 2832774, 2839375, 2839384, 2842265, 2850405, 2850893, 2851222, 2851383 and 2859816",
+    "OpenStreetMap API, https://api.openstreetmap.org/api/0.6/way/{331813853,138841821,815803981,138804232,138802555,819466425,816637284}, read 8 December 2026",
+    "EPFL, Venice 1808 land register, textual entries and geometries at commit 15dafe2f (https://github.com/epfl-timemachine/venice-1808-landregister)",
+    "Registered plan tiles in public/maps/v1 for 1846, c. 1863, c. 1886 and 1913 around the Giardino Papadopoli"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "tower-rule-ctrn",
+      "ids": [
+        "osm-1388042320-4dca5faee7e96da0",
+        "osm-1629510362-14bba8ce62308626",
+        "osm-1388037940-0405fc2f9fe0a4f2",
+        "osm-20658830-2f13b6c0f723ed73",
+        "osm-8166372842-9cd9f51fe56ae781"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height (source and value)",
+      "finding": "The tower rule (bell-towers.json note; .worktrees i8-list rule 1) has a standing tower take its walls from its own CTRN eaves record, and OpenStreetMap only where it has none. These outlines draw OpenStreetMap’s tagged eaves although ARPAV’s CTRN service returns a record of their own: the Gesuiti (osm-1388042320-4dca5faee7e96da0), drawn at 39 m, CTRN 2859816 eaves 40.26 m; San Giovanni Grisostomo (osm-1629510362-14bba8ce62308626), drawn at 20.5 m, CTRN 2850893 eaves 25.26 m; San Canciano (osm-1388037940-0405fc2f9fe0a4f2), drawn at 28 m, CTRN 2851383 eaves 30.52 m; Santa Sofia (osm-20658830-2f13b6c0f723ed73), drawn at 18 m, CTRN 2850405 eaves 19.21 m; San Giobbe (osm-8166372842-9cd9f51fe56ae781), drawn at 28 m, CTRN 2827724 eaves 29.37 m.",
+      "evidence": "Queried on 8 December 2026 with GetFeatureInfo on geonode:v_edifici, a box of ±0.0002° around each outline. The service’s geometry sits 2.2–2.9 m off the OpenStreetMap outlines at every tower, the records the bake does use included (San Geremia 2828962, San Simeon Profeta 2842265); aligned on their centroids, each record named here overlaps its outline at IoU 0.87–0.96 (Grisostomo 0.64, the Madonna dell’Orto’s shaft 0.70) with a matching area, and Santi Apostoli’s 58.2 m² record contains 97% of its 20 m² outline. research/data/period-city/today-heights.json.gz gives these outlines source osm-height, so an OpenStreetMap height tag outranked the CTRN match, and bell-towers.json lists no ctrn for them.",
+      "change": "Give each bell-tower outline its own CTRN record in bell-towers.json, as parcels carries ctrn, and have the bake take its eaves before OpenStreetMap’s tag, with the tagged cap above where the tower is carried back as itself. Then compare each new top with Levi under the coordinator’s ruling (Grisostomo at 25.26 m would be more than a storey from Levi’s 21 m, so its height would become D). For Santi Apostoli, draw the shaft from CTRN 2851222 under the shaft rule, or keep the stand-in with height D, which the levi-height item requires anyway.",
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    },
+    {
+      "cause": "levi-height",
+      "ids": [
+        "osm-1388025550-eb44047d57b25085",
+        "osm-1388042320-4dca5faee7e96da0",
+        "osm-8166372842-9cd9f51fe56ae781"
+      ],
+      "editions": [
+        "c1729"
+      ],
+      "attribute": "height",
+      "finding": "Under I8’s own rule (holds, “Levi’s overall heights”) and the coordinator’s ruling of 8 December, a tower’s height is D where Levi’s printed height and the drawn height differ by more than one storey, about 3 m, unless a source settles it. These walls keep height C: the Misericordia (osm-1388025550-eb44047d57b25085), drawn top 23 m, Levi p. 75, “Il campanile a torretta alto m. 14 … eretto nel secolo XIV, è isolato”; the Gesuiti (osm-1388042320-4dca5faee7e96da0), drawn top 41 m, Levi p. 39, “Il campanile a torretta è alto m. 20”; San Giobbe (osm-8166372842-9cd9f51fe56ae781), drawn top 30 m, Levi p. 41, “Il campanile a torretta alto m. 46”.",
+      "evidence": "Levi (1890) read in the archive.org page images, not only the OCR. No source cited on the cards gives these towers’ heights; the cards cite only the OpenStreetMap tags.",
+      "change": "Grade the height D in these editions with an edition note that names Levi’s figure, as San Canciano’s note does (bell-towers.json outlines.editions); no geometry changes. The grade is a tile property, so it needs the re-bake.",
+      "blocking": true,
+      "needsRebake": true,
+      "owner": "coordinator (next bake)"
+    }
+  ],
+  "followUps": [
+    {
+      "ids": [
+        "osm-1625090162-dab9100e2c3cfa51",
+        "osm-8159542892-625d829f779bb33b",
+        "osm-8194664252-4d567bdc86541b55",
+        "osm-8158546582-c18749b537517295"
+      ],
+      "finding": "The Madonna dell’Orto’s tower, Santi Apostoli’s tower and San Geremia’s upper part are not drawn in 1500 and c. 1729, and I8’s towers list gives no outcome for those editions. Levi dates the Madonna dell’Orto’s great bell to 1424 and its completion perhaps to 1503 (pp. 27–28), and the raising of Santi Apostoli’s bell chamber to 1672 (p. 19), so both stood by c. 1729. At the Madonna dell’Orto’s shaft the 1808 block roof-epfl1808-15843-block-69ed67561dbe8503 stands at 12.4 m; at the others nothing is drawn.",
+      "blocking": false,
+      "reason": "Not changed by I8; recorded for the tower rule’s missing-tower clause (i8-list rule 5)."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I7’s failure in Cannaregio c. 1729 now holds: the cards of parcels 15841 and 15845 name the register’s chapel with part of a house and the Oratorio del Cristo, 15841 keeps its 6.2 m estimate, and Santa Fosca’s card cites Levi’s renewal and the consecration of 1733. The tower rule still fails: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s eaves although each has its own CTRN record, and the Misericordia, the Gesuiti (Levi 20 m against 41 m drawn) and San Giobbe keep height C against Levi’s printed heights. Both fixes need a re-bake.",
+      "it": "La mancanza di I7 a Cannaregio 1729 circa ora regge: le schede delle particelle 15841 e 15845 nominano la cappella con la porzione di casa e l’Oratorio del Cristo registrati dal catasto, la 15841 mantiene la stima di 6,2 m, e la scheda di Santa Fosca cita il rinnovamento indicato da Levi e la consacrazione del 1733. La regola dei campanili non regge ancora: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia e San Giobbe stanno alla gronda di OpenStreetMap benché ciascuno abbia un proprio record CTRN, e la Misericordia, i Gesuiti (Levi 20 m contro 41 m disegnati) e San Giobbe mantengono l’altezza C contro le altezze stampate da Levi. Entrambe le correzioni richiedono una nuova elaborazione."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i8.json"
+  }
+}

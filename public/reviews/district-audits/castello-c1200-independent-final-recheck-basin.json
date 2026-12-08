@@ -1,0 +1,116 @@
+{
+  "area": "castello",
+  "edition": "c1200",
+  "key": "castello/c1200",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check after the basin fix · Castello (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/castello-c1200-independent-final-recheck-basin.json",
+  "note": {
+    "en": "#353 extends the San Marco basin to the dated edges of built ground; in Castello it takes 827 m² and 257 m² off built-ground-castello-1 and -3, all of it seaward of the 1500 block groups, and leaves both cells’ class, grades, note and sources unchanged and accurate. No Castello block feature, landmark part or site record stands on the new water except the Arsenale Vecchio’s own water, and the fixed cameras show a clean waterfront, so the row stays passed.",
+    "it": "La #353 estende il bacino di San Marco fino ai limiti datati del suolo edificato; a Castello toglie 827 m² e 257 m² a built-ground-castello-1 e -3, tutti verso il mare rispetto agli isolati del 1500, e lascia invariati ed esatti classe, gradi, nota e fonti di entrambe le unità. Nessun elemento degli isolati, parte dei monumenti o scheda di sito di Castello sorge sulla nuova acqua, salvo l’acqua stessa dell’Arsenale Vecchio, e le inquadrature fisse mostrano una riva pulita, perciò la sezione resta approvata."
+  },
+  "method": {
+    "en": "A re-check of #353’s basin change only (recheck-i8-note.md, “What to re-check in the c. 1200 and c. 1346 rows”), on origin/main at 11282d1e, by a Claude agent that built neither the row nor #353 and wrote none of the row’s earlier review records; the rest of the row’s final review stands. The c. 1200 cells of research/data/early-lagoon/geometry.json were compared with those of #353’s first parent, e2d27883, in UTM 33N with Shapely 2.2.0 and pyproj 3.8.0; every Castello block feature, landmark part and site record of the edition was measured against the new basin water; the changed cells and the basin were rendered with earlyLandscapeCard (src/early-reader.js) in English and Italian and their classes read in the low, working and high scenarios; and the row was viewed from its fixed cameras and close views of the Riva on a local release build in Chrome.",
+    "it": "Una riverifica della sola modifica del bacino della #353 (recheck-i8-note.md, «What to re-check in the c. 1200 and c. 1346 rows»), su origin/main a 11282d1e, svolta da un agente Claude che non ha costruito né la sezione né la #353 e non ha scritto nessuno dei documenti di revisione precedenti della sezione; il resto della revisione finale della sezione resta valido. Le unità del 1200 circa di research/data/early-lagoon/geometry.json sono state confrontate con quelle del primo genitore della #353, e2d27883, in UTM 33N con Shapely 2.2.0 e pyproj 3.8.0; ogni elemento degli isolati, parte dei monumenti e scheda di sito di Castello dell’edizione è stato misurato rispetto alla nuova acqua del bacino; le unità modificate e il bacino sono stati generati con earlyLandscapeCard (src/early-reader.js) in inglese e in italiano e le loro classi lette negli scenari basso, di riferimento e alto; e la sezione è stata osservata dalle inquadrature fisse e da viste ravvicinate della Riva su una build locale, in Chrome."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "change": "PR #353 (merge 11282d1e4f4b7fda4165efaa77b8952adcbf1262): research/data/early-lagoon/landforms.py SAN_MARCO_BASIN_REACH and build.py extend the San Marco basin to the dated edges of built ground in c. 1200 and c. 1346; seven c. 1346 block features re-exported.",
+  "rechecks": "/reviews/district-audits/castello-c1200-independent-final.json",
+  "outcomeRecord": "PR #353 body (gh pr view 353)",
+  "checked": [
+    {
+      "ids": [
+        "c1200-built-ground-castello-1",
+        "c1200-built-ground-castello-3"
+      ],
+      "attributes": [
+        "position",
+        "footprint",
+        "height",
+        "roof",
+        "appearance",
+        "date"
+      ],
+      "finding": "#353 changed the geometry of two Castello cells of built ground.",
+      "source": "PR #353 body; recheck-i8-note.md",
+      "fix": "The basin now reaches the dated edges of built ground (SAN_MARCO_BASIN_REACH less the edges and the dated Giudecca Canal).",
+      "evidence": "built-ground-castello-1 loses 827 m² (gains 1 m²) and -3 loses 257 m² (gains 5–6 m²), all of it now basin water: an 827 m² strip about 4.8 m wide off the Riva by Ca’ di Dio (12.34836, 45.43303), 28 m from the nearest 1500 block group, and a 256 m² strip about 3.3 m wide by the mouth of the Rio dell’Arsenale (12.34951, 45.43250), 1.2 m from it. Only 0.1 m² lies on a 1500 block group; the larger strip lies on what the 1500 terrain reference draws as land, the smaller one not. Neither cell’s class (land, land, marsh at low, working and high water), surface level, grades (C, D, D, N, D, C), note or sources changed, and the note, “The outline follows the edge and the proxy cells it replaces. Outline and height are schematic (D)”, describes the new outline; the Italian matches. The basin cell now cites the edges layer as well, and its card gives it in both languages.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": "No block group or site stands on the new water; the class beneath each site record.",
+      "source": "recheck-i8-note.md",
+      "fix": "None needed.",
+      "evidence": "None of the 2,114 Castello features of blocks-c1200.geojson.gz and none of the 12 landmark parts in Castello touches the new basin water (above 0.01 m²). Of the 14 Castello site records, only medieval-arsenale-vecchio, kind water, touches it, 568 m² of its 13,915 m² at the mouth of the Rio dell’Arsenale: water over water. No site record lies on the lost ground, so no class beneath a site record changed. The new basin in the Castello area covers 1,102 m², none of it inside the dated edges.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "c1200-san-marco-basin-1"
+      ],
+      "attributes": [
+        "position",
+        "footprint"
+      ],
+      "finding": "The basin’s landward edge against the 1500 shore along the Castello Riva.",
+      "source": "recheck-i8-note.md (“geometry against the 1500 shore it follows”)",
+      "fix": "None needed.",
+      "evidence": "Along the Riva the basin follows the dated edge, which in c. 1200 lies inside the 1500 terrain reference: within 60 m of the line of the later Riva access (c. 1346), 41,345 m² of new water lies on what the 1500 reference draws as land, at least 58 m wide at that line’s east end (12.3472, 45.4330). #353’s body says the reach runs about 20 m inland. The basin and the built-ground cells grade their footprint D and call the outline schematic, and no c. 1200 feature stands there, so the grades hold; the PR text understates the gap (followUps).",
+      "outcome": "holds"
+    }
+  ],
+  "sameCause": {
+    "en": "The c. 1346 Riva access record, which this edition does not draw, now lies on the basin water (see castello-c1346-independent-final-recheck-basin.json); in c. 1200 nothing of that cause reaches Castello. Outside Castello, the c. 1346 timber-drying marker at the Zattere (Dorsoduro) touches the new water by 10 m².",
+    "it": "La scheda del primo passaggio sulla Riva del 1346 circa, che questa edizione non disegna, ora sta sull’acqua del bacino (vedi castello-c1346-independent-final-recheck-basin.json); nel 1200 circa nulla di quella causa raggiunge Castello. Fuori da Castello, il segno della stagionatura del legname alle Zattere del 1346 circa (Dorsoduro) tocca la nuova acqua per 10 m²."
+  },
+  "visual": {
+    "cameras": [
+      "Castello district overview (12.3528, 45.4355, zoom 14.3, pitch 35, bearing 88)",
+      "Castello boundary approach (12.3414, 45.43433, zoom 16.6, pitch 52, bearing 5)"
+    ],
+    "closerViews": "The Riva degli Schiavoni from the basin at 12.3445, 45.4326 and 12.3488, 45.4322 (zoom 17.2, pitch 50, bearing 0) and in plan at 12.3455, 45.4334 (zoom 16.8), working water, beside the same views in c. 1346.",
+    "result": "The fixed views show the basin meeting a clean waterfront of built ground from the Molo to Ca’ di Dio, with no sand seaward of it and no house, landmark or site in the water. The page logged no errors.",
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "followUps": [
+    {
+      "blocking": false,
+      "ids": [
+        "c1200-san-marco-basin-1"
+      ],
+      "en": "#353’s body says the reach runs about 20 m inland of the shore along the Riva; along the Castello Riva the dated c. 1200 edge lies up to about 58 m inside the 1500 terrain reference, so the basin now covers ground that 1500 draws as land. The grades call the outline schematic (D); the research note on the edges could say how far they sit inside the 1500 Riva.",
+      "it": "La descrizione della #353 dice che il raggio arriva circa 20 m dentro la riva lungo la Riva; lungo la Riva di Castello il limite datato del 1200 circa sta fino a circa 58 m dentro il riferimento del terreno del 1500, perciò il bacino ora copre suolo che il 1500 disegna come terra. I gradi dicono schematico il perimetro (D); la nota di ricerca sui limiti potrebbe dire quanto stanno dentro la Riva del 1500."
+    }
+  ],
+  "checksRun": [
+    "Baseline on 11282d1e, cited and not repeated (recheck-i8-note.md, Memory rules): the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "`git switch -C rc8-castello-c origin/main`, then `git rev-parse HEAD` printed 11282d1e4f4b7fda4165efaa77b8952adcbf1262.",
+    "research/data/early-lagoon/geometry.json at 11282d1e against e2d27883 (git show), cell by cell: area, lost and gained ground, properties; the changed Castello cells measured against the 1500 block groups (blocks-1500.geojson.gz), the 1500 terrain reference cells and the dated edges (medieval-edges.json).",
+    "Every Castello feature of blocks-c1200.geojson.gz (block groups, roof units, open plots and the landmark parts) and every Castello site record of research/data/early-medieval.json intersected with the new basin water and the lost ground.",
+    "earlyLandscapeCard and earlyLandscape (src/early-reader.js, src/early-landscape.js) run in Node for c1200-built-ground-castello-1 and -3, c1200-san-marco-basin-1 and c1200-rivoalto-south-1 in the low, working and high scenarios, the cards in English and Italian.",
+    "`heavy.py npm run build` (built in 5.66 s), `vite preview` on 127.0.0.1:4315 and a gated Playwright run with the installed Chrome at 1280×800: the two fixed cameras of each of the eight Castello rows and 41 close views of the changed towers, sites and the Riva, plain and under height or roof inspection (not committed); the page logged no errors. The server was stopped afterwards.",
+    "After writing the records, on rc8-castello-c at 11282d1e plus these record files: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js`: 883 tests, 883 pass, # fail 0."
+  ],
+  "sourcesOpened": [
+    "https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/353"
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check after the basin fix · Castello (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "#353 extends the San Marco basin to the dated edges of built ground; in Castello it takes 827 m² and 257 m² off built-ground-castello-1 and -3, all of it seaward of the 1500 block groups, and leaves both cells’ class, grades, note and sources unchanged and accurate. No Castello block feature, landmark part or site record stands on the new water except the Arsenale Vecchio’s own water, and the fixed cameras show a clean waterfront, so the row stays passed.",
+      "it": "La #353 estende il bacino di San Marco fino ai limiti datati del suolo edificato; a Castello toglie 827 m² e 257 m² a built-ground-castello-1 e -3, tutti verso il mare rispetto agli isolati del 1500, e lascia invariati ed esatti classe, gradi, nota e fonti di entrambe le unità. Nessun elemento degli isolati, parte dei monumenti o scheda di sito di Castello sorge sulla nuova acqua, salvo l’acqua stessa dell’Arsenale Vecchio, e le inquadrature fisse mostrano una riva pulita, perciò la sezione resta approvata."
+    },
+    "record": "/reviews/district-audits/castello-c1200-independent-final-recheck-basin.json"
+  }
+}

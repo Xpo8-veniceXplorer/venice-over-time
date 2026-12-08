@@ -1,0 +1,421 @@
+{
+  "area": "rivoalto",
+  "edition": "c540",
+  "key": "rivoalto/c540",
+  "stage": "archaeology",
+  "status": "corrections-required",
+  "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-redraw.json",
+  "note": {
+    "en": "Corrections required after the terrain redraw. Nine of the 10 terrain records hold in their grades, sources and Italian notes, the row matches the flag record’s 5 sensitive records and 6.69 km², the reader gives no local count, and the row has no site. The shared c540-lagoon-channels-1 record still draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel, port works of 1869–1880 and 1958–62, as natural channels at position C, against its own note; removing them needs a terrain regeneration, not a city re-bake.",
+    "it": "Correzioni necessarie dopo il ridisegno del terreno. Nove delle 10 schede di terreno reggono per gradi, fonti e note italiane, la sezione coincide con le 5 schede sensibili e i 6,69 km² della segnalazione, il testo non indica conteggi locali e la sezione non ha siti. La scheda condivisa c540-lagoon-channels-1 disegna però ancora come canali naturali, con posizione C e contro la sua stessa nota, circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto, opere portuali del 1869–1880 e del 1958–62; per toglierli serve rigenerare il terreno, non rielaborare la città."
+  },
+  "scope": "Re-check of the archaeology stage after the terrain redraw before 900 (PR #351, merge faa3cb89), under the owner’s rule of 28 November: the four items of the flag record’s recheck list for this row (grades, notes and sources of every terrain record; the class beneath each site in each water scenario; the stated counts and areas against the polygon audit and the flag figures; whether the 2002 channels and the c. 1200 rii are acceptable proxies), each terrain record’s reading against the dataset or report it cites, the Italian against the English, and the consistency of the rivoalto-creeks grades across 421–c. 840. The shared lagoon-channels record is checked here for this row. The sites did not change; their earlier archaeology records stand except for the terrain class beneath them.",
+  "provenance": {
+    "en": "Run by a Claude agent (RC8-RIV) that did not build the terrain redraw (#351), #350 or #353 and signed none of this row’s earlier review records. Record only: nothing was fixed.",
+    "it": "Eseguita da un agente Claude (RC8-RIV) che non ha realizzato il ridisegno del terreno (#351), la #350 o la #353 e non ha firmato alcuna revisione precedente di questa sezione. Solo registrazione: non è stato corretto nulla."
+  },
+  "reviewedRevision": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "reviewedFiles": {
+    "research/data/early-lagoon/build.py": "e0f472afb175274f93ca486fa910c76717caff5db72e14ef27c03a95ea3c50b3",
+    "research/data/early-lagoon/landforms.py": "ad667cd324a30c569e0a4d98d6ae8824c9fa9a7a764f2e05f7a4a1443b8b26e1",
+    "research/data/early-lagoon/archipelago.py": "1cb8ea512c7d655b969c84bdc3c3978886cf9c89dac98ba3b3514a5ae20d5a97",
+    "research/data/early-lagoon/bathymetry.py": "dbb1a2bb16525d8118f5b24b2d71bfdaa916aae413f611d1bcd745aea1121777",
+    "research/data/early-lagoon/bathymetry-2002.json": "4499a29a14d69d5ed096d81e2dce88da666598e8f0594c9f7e3a63ac457f3383",
+    "research/data/early-lagoon/rivoalto-archipelago.json": "0a362837ef4ec6538d59e7cc393cf13a3bef73aaddc367c1a65db8d1e8b0adac",
+    "research/data/early-lagoon/geometry.json": "d8e1ef0cee18e6d1fc33f6467b2ecfa018ee59185f6ce00e5af14960fe1c636b",
+    "research/data/early-lagoon/sources.json": "9b8304090391ef392da75702a7ca99b7b3b222bcbb2b97d499cb5669dc28461b",
+    "research/data/early-lagoon/waterway-banks.json": "459cb442b4f992db9a083385b687abace23cea8b95cadd24e6d4529d54d7aa03",
+    "research/data/early-lagoon/README.md": "d179ce124b1f2da6c5c8ccb0b2dc7e540c56527a12efd08879fce264b7d9fbb5",
+    "research/data/early-lagoon/sea-levels.json": "a49d4b8a2f241e753cfb3f3cbcc4d06cc0676b2a76c4d12793667ab5e901a257",
+    "src/early-landscape.js": "5d440c9bf6101ce3baa2af5cc2059716ff1b776098f1d71df91c198b612c52f5",
+    "src/early-landscape-sources.js": "0f1246388c0ae824762b933c0c787709339d0c27086383891698357b8eaa51d4",
+    "src/early-reader.js": "8b22c968c8fdc59e8574ea9a54d292da68ae29a9bbc87da91d42ddf15f0a9fd8",
+    "src/early-editions.js": "4b97875bdd54614b1fcfd539144ff113e274fbb223e03b326d836f8d50e77655",
+    "src/early-style.js": "a4cf4566a9cbf92304b6a4f41e47740718d3b5ba1f66fe7f980d32790d48d5ec",
+    "src/copy.js": "32780ca71922a55a932066f8c856270a1cde977faf39674260cd6b58f6c3c891",
+    "scripts/audit-early-polygons.mjs": "64a8b0ae2194707951a302aff60c77b372d9d9373b974ca4582fd96947213556",
+    "scripts/early-coverage.mjs": "1f338ac69347e8977360808d022a77e1fc052877d3918508e1bbd67d723875bf",
+    "research/notes/early/early-lagoon.md": "dd859730e9e53aeca28d67cc1bac7dfae21da980b51bde1ba62373b8e502944c",
+    "research/notes/early/polygon-audit.md": "694ce9a1c473f126537877145fd12fd6a79bdb4e9160f29f94cab8d62071f833",
+    "research/notes/early/early-700-840.md": "6ddd810b873e3f9eac1356710889b8818207a3530242a2e253a50996a6afec64",
+    "research/data/early-rivoalto.json": "2923826dfd504872a92a62aada2c1453c678d6c66f64c3c15c9da9d1aba6e5da",
+    "research/data/early-ducal.json": "4bc5ae27d825e16060efddab938ac7e100ea6783a5f2dc975d0a60fc8ebf390e",
+    "research/data/early-medieval.json": "9fc548888cce9a8aa9434b503f2740fff4736cce4e9e1517e91c5d4bcb8d8c8e",
+    "research/data/period-city/medieval-edges.json": "9f52ac050341ce4c769f81173b52a5972efd3414dcd4aec0c499e01b12eadf69",
+    "research/data/period-city/canals-c1200.geojson.gz": "a80a31d81e0da7976f6f0589b51a3743a306dfa5f1a2ad206b4f66a0784c9bff",
+    "public/reviews/district-audits/early-terrain-redraw-recheck.json": "fb0e78f1db29a150f1189b80f7f2c716f4b53a10ae95f2b80f7b6499a5dbce0f"
+  },
+  "previousReview": {
+    "record": "/reviews/district-audits/early-terrain-redraw-recheck.json",
+    "status": "corrections-required",
+    "held": "The terrain redraw before 900 withdrew this row’s archaeology acceptance on 7 December 2026 until the stage is re-run on the redrawn cells.",
+    "standing": [
+      "/reviews/district-audits/rivoalto-c540-archaeology.json",
+      "/reviews/district-audits/rivoalto-c540-archaeology-recheck.json"
+    ]
+  },
+  "checks": [
+    {
+      "id": "derivation",
+      "result": "passed",
+      "detail": "`heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py` and `heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py` regenerate rivoalto-archipelago.json, geometry.json and waterway-banks.json with no diff (git status clean). `node scripts/audit-early-polygons.mjs` exits 0 with no edition error and no geometry error in 421–c. 840. bathymetry.py was not re-run: the 2002 raster is not in the checkout."
+    },
+    {
+      "id": "terrain-records",
+      "result": "failed",
+      "detail": "All 10 terrain records of the row, read from the polygon audit and the cards (src/early-landscape.js) in English and Italian. Every record carries the c. 540 limit note (rivoalto540Limit), after its own archipelago or 2002 note where it has one. Every record carries a grade for each attribute with roof N and resolvable sources; the audit finds no engineering error. One record fails: the shared lagoon-channels record.",
+      "records": [
+        {
+          "id": "c540-dorsoduro-flats-1",
+          "label": "Dorsoduro shore",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/central1999"
+          ],
+          "classesLowWorkingHigh": "mudflat/mudflat/mudflat",
+          "sensitive": false,
+          "areaM2": 1275891,
+          "parts": 9,
+          "reading": "Rounded outline, cut by the 2002 channels and marshes, and kept in priority over the archipelago because John the Deacon dates the reclamation of the island he calls Dorsoduro to the third quarter of the ninth century (Gelichi, Ferri & Moine 2017, p. 98, cited in research/notes/early/early-700-840.md). Position C for the broad zone; footprint, height, appearance and date D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-lagoon-channels-1",
+          "label": "Natural lagoon channels",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/bathymetry2002",
+            "landscape/basins"
+          ],
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "areaM2": 20408708,
+          "parts": 32,
+          "reading": "The natural channels of the 2002 survey, kept about 50 m off each site and 30 m off the archipelago. Position C, outline, width and date D, roof N. Its note says the channels dredged since the nineteenth century are left out; that fails for the Stazione Marittima basins and the Tronchetto channel (see corrections).",
+          "outcome": "fails"
+        },
+        {
+          "id": "c540-olivolo-1",
+          "label": "Olivolo low island",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/central1999",
+            "landscape/fortiOlivolo540",
+            "landscape/gliozzoOlivolo"
+          ],
+          "classesLowWorkingHigh": "land/marsh/marsh",
+          "sensitive": true,
+          "areaM2": 759805,
+          "parts": 1,
+          "reading": "Outline rounded only; the 2002 channels keep 50 m clear of the Olivolo sites. Position C, the rest D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-olivolo-channel-1",
+          "label": "Illustrative Olivolo tidal channel",
+          "grades": "DDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/palaeochannels"
+          ],
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "areaM2": 977519,
+          "parts": 1,
+          "reading": "Centre line smoothed only. Position and date D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-channel-1",
+          "label": "Illustrative Rivoalto tidal channel",
+          "grades": "DDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/palaeochannels",
+            "landscape/med-dorigo",
+            "landscape/med-paolino"
+          ],
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "areaM2": 275637,
+          "parts": 1,
+          "reading": "Now the outline of the dated c. 1200 Grand Canal widened by 18 m on each bank (rivoalto-archipelago.json grandCanal), replacing the 115 m drawn channel. Position and date D, which the derived outline supports; the card has no note naming the derivation (see observations).",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-creeks-1",
+          "label": "Illustrative tidal channels between the Rivoalto islands",
+          "grades": "DDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/canals1200"
+          ],
+          "classesLowWorkingHigh": "channel/channel/channel",
+          "sensitive": false,
+          "areaM2": 486321,
+          "parts": 35,
+          "reading": "The c. 1200 rii widened by 7 m on each bank, inside the c. 1200 ground and 10 m clear of each site. See the consistency check.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-flats-1",
+          "label": "Rivoalto tidal flats",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central1999",
+            "landscape/central2017",
+            "landscape/cassiodorus540"
+          ],
+          "classesLowWorkingHigh": "marsh/mudflat/mudflat",
+          "sensitive": true,
+          "areaM2": 3908200,
+          "parts": 451,
+          "reading": "Rounded, and cut by the archipelago, the 2002 channels and marshes. Position C for the broad zone, the rest D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-marsh-islands-1",
+          "label": "Rivoalto marsh islands",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/medieval-edges",
+            "landscape/canals1200"
+          ],
+          "classesLowWorkingHigh": "land/marsh/mudflat",
+          "sensitive": true,
+          "areaM2": 878058,
+          "parts": 49,
+          "reading": "The c. 1200 ground reaching 18 m beyond its edges, split by the widened rii and the Grand Canal, outside the drawn northern and southern islands and the Dorsoduro flats. Position C for the broad zone, which Ammerman et al. 2017 support (“archipelago of small marsh islands”); outlines, level and date D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-north-1",
+          "label": "Northern Rivoalto islands",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/central1999",
+            "landscape/medieval-edges",
+            "landscape/canals1200"
+          ],
+          "classesLowWorkingHigh": "land/marsh/marsh",
+          "sensitive": true,
+          "areaM2": 676207,
+          "parts": 39,
+          "reading": "Cut to the archipelago islands, so only the c. 1200 ground stays; sources add medieval-edges and canals1200. Position C, the rest D.",
+          "outcome": "holds"
+        },
+        {
+          "id": "c540-rivoalto-south-1",
+          "label": "Southern Rivoalto islands",
+          "grades": "CDDNDD",
+          "sourceIds": [
+            "landscape/central2017",
+            "landscape/central1999",
+            "landscape/medieval-edges",
+            "landscape/canals1200"
+          ],
+          "classesLowWorkingHigh": "land/marsh/mudflat",
+          "sensitive": true,
+          "areaM2": 465748,
+          "parts": 23,
+          "reading": "Cut to the archipelago islands, so only the c. 1200 ground stays; sources add medieval-edges and canals1200. Position C, the rest D.",
+          "outcome": "holds"
+        }
+      ]
+    },
+    {
+      "id": "rivoalto-creeks-consistency",
+      "detail": "The same derived geometry (0.486 km² in 421–c. 700, 0.479 km² in c. 840, where more sites keep it 10 m clear) carries different position grades and labels. In 421 and c. 540 src/early-landscape.js treats the creeks as an illustrative channel (rivoaltoEarlyChannelLabels), so position is D and the label reads “Illustrative tidal channels between the Rivoalto islands”. In c. 700 and c. 840 the record falls to the default terrain grades with only date D added (rivoaltoTerrainGrades), so position is C and the label drops “Illustrative”. PR #351 added both entries. D is the supported grade: the canals-c1200 layer itself gives its reaches position C at c. 1200 only by persistence from the 1808 cadastre; the Grand Canal channel, the best-attested waterway, is D in all four editions; and Ammerman et al. 2017 describe early canals under San Marco that meandered and were filled, which no c. 1200 rio follows. The card note grades widths, beds and date D and claims no position grade.",
+      "grades": {
+        "421-rivoalto-creeks-1": "DDDNDD",
+        "c540-rivoalto-creeks-1": "DDDNDD",
+        "c700-rivoalto-creeks-1": "CDDNDD",
+        "c840-rivoalto-creeks-1": "CDDNDD"
+      },
+      "labels": {
+        "421": "Illustrative tidal channels between the Rivoalto islands",
+        "c540": "Illustrative tidal channels between the Rivoalto islands",
+        "c700": "Tidal channels between the Rivoalto islands",
+        "c840": "Tidal channels between the Rivoalto islands"
+      },
+      "result": "passed",
+      "thisRow": "c540-rivoalto-creeks-1 is D: it holds; the mismatch fails in c. 700 and c. 840."
+    },
+    {
+      "id": "lagoon-channels-dredged",
+      "result": "failed",
+      "detail": "The shared record keeps about 445,772 m² (0.45 km²) of straight-sided port water west of the city in every edition: the basins between the piers of the Stazione Marittima, the strip between the Marittima and Santa Chiara and the channel along the Tronchetto. Measured inside a box drawn round the Marittima and Tronchetto on the atlas’s 1997 buildings (12.2985–12.3185 E, 45.4316–45.4445 N, Giudecca Canal excluded); the same area appears in 421, c. 540, c. 700 and c. 840. In the shipped c. 840 view at 12.3090, 45.4370, zoom 15.2, two straight rectangular basins read as natural channels. The Marittima was built in 1869–1880 at the western mouth of the Giudecca Canal (Porto di Venezia, it.wikipedia, history section, giving 45.4342 N, 12.3083 E) and the Tronchetto in 1958–62 (Tronchetto (isola), it.wikipedia). bathymetry.py removes the Vittorio Emanuele III channel only up to 12.3075, 45.4307, the Libertà cut, the southern-basin cut, the Malamocco–Marghera channel and Porto Marghera. The card says the record leaves out the channels dredged since the nineteenth century, and grades position C, so these parts are overstated. A straight strip west of Cannaregio, parallel to the Ponte della Libertà about 170 m south-west of the removed Libertà cut, is probably also artificial; unverified.",
+      "portAreaM2": 445772,
+      "box": [
+        [
+          12.2985,
+          45.4335
+        ],
+        [
+          12.303,
+          45.444
+        ],
+        [
+          12.311,
+          45.4445
+        ],
+        [
+          12.3185,
+          45.4395
+        ],
+        [
+          12.315,
+          45.433
+        ],
+        [
+          12.31,
+          45.4316
+        ],
+        [
+          12.304,
+          45.4316
+        ]
+      ],
+      "freedGroundFallsTo": "Mostly the Rivoalto tidal flats (about two thirds of the box), the Dorsoduro shore (about a tenth) and the western flats, which are scenario-sensitive in some editions, so the sensitive areas change with the fix."
+    },
+    {
+      "id": "sites",
+      "result": "passed",
+      "detail": "The row has no site record; the audit’s absence check passes, and the Rialto anchor (12.33594, 45.43805) falls in c540-rivoalto-channel-1, a channel, as before.",
+      "sites": []
+    },
+    {
+      "id": "stated-counts",
+      "result": "passed",
+      "flagRecord": {
+        "terrainRecords": 10,
+        "sensitiveRecords": 5,
+        "sensitiveAreaKm2": 6.69
+      },
+      "audit": {
+        "terrainRecords": 10,
+        "sensitiveRecords": 5,
+        "sensitiveAreaM2": 6688018,
+        "sensitiveRecordIds": [
+          "c540-olivolo-1",
+          "c540-rivoalto-flats-1",
+          "c540-rivoalto-marsh-islands-1",
+          "c540-rivoalto-north-1",
+          "c540-rivoalto-south-1"
+        ]
+      },
+      "reader": "The reader states no local count or area for this row (rivoalto540Limit).",
+      "lagoonWide": {
+        "sensitivityAreaM2": 124927098.56,
+        "sensitivityErrorM2": -0.44,
+        "areaErrorM2": 0,
+        "geometryErrors": 0
+      }
+    },
+    {
+      "id": "proxies",
+      "result": "failed",
+      "detail": {
+        "channels2002": "Acceptable in all four editions as a position-C proxy for the main natural channels, with outline, width, bed and date D: Sarretta et al. 2010 build the 2002 grid, and Bondesan 2017 notes that main lagoon channels can inherit older courses. Not acceptable for the Stazione Marittima basins and the Tronchetto channel, which are port works of 1869–1880 and 1958–62. The 2002 salt marshes lie outside this row.",
+        "rii1200": "Acceptable in all four editions as an illustrative proxy for the channels between the islands at position D. Not at position C (c. 700 and c. 840): see the consistency check.",
+        "archipelago": "The islands as the c. 1200 ground plus an 18 m marsh reach are acceptable for the broad zone (position C) with outlines, level and date D. Ammerman et al. 2017 describe the early town on an “archipelago of small marsh islands”. The Dorsoduro exception is sourced."
+      }
+    },
+    {
+      "id": "italian",
+      "result": "passed",
+      "detail": "The Italian labels and notes of every terrain record in the row say what the English says: the 2002 channels note (C for position, D for outlines, widths, beds and date), the archipelago, creeks and island notes, the “Illustrative” labels of 421 and c. 540 (“schematico”), and the c. 540 limit note."
+    },
+    {
+      "id": "visual",
+      "result": "failed",
+      "detail": "One gated headless Chrome run against `vite preview` on 127.0.0.1:4317 (build of 11282d1e), at the Rivoalto overview camera (12.3433, 45.4348, zoom 14.5, pitch 29) in 421, c. 540, c. 700 and c. 840, c. 840 also at low and high water and at the Rialto boundary camera, with close views at Ca’ Foscari, Malibran (c. 700, high water) and the Marittima. The archipelago, the Grand Canal and Olivolo read as drawn, nothing floats, and no site stands in water beyond the classes listed. The Stazione Marittima basins show as two straight rectangular channels west of the city. Screenshots were not kept."
+    }
+  ],
+  "verdict": "corrections-required",
+  "corrections": [
+    {
+      "id": "c540-lagoon-channels-1",
+      "what": "About 0.45 km² of the Stazione Marittima basins (1869–1880), the strip between the Marittima and Santa Chiara and the Tronchetto channel (1958–62) are drawn as natural lagoon channels at position C, while the card says the channels dredged since the nineteenth century are left out.",
+      "fix": "Add the Marittima basins, the strip between the Marittima and Santa Chiara and the Tronchetto channel to DREDGED, or mask them as Porto Marghera is masked, in research/data/early-lagoon/bathymetry.py; regenerate bathymetry-2002.json with the 2002 raster and geometry.json with build.py; then re-run scripts/audit-early-polygons.mjs and update every stated sensitivity figure that changes (the freed water falls mostly to the Rivoalto and Dorsoduro flats; the 421 reader states 4.06 km², and the flag figures and lagoon-wide areas follow the audit). Check the straight strip west of Cannaregio, parallel to the Ponte della Libertà, in the same pass.",
+      "rebake": "No city tile or roofscape re-bake. It needs a terrain regeneration (bathymetry.py, then build.py); the fix touches the shared record of the northern lagoon and Lido rows too."
+    }
+  ],
+  "observations": [
+    "Non-blocking. rivoalto-channel-1 has no card note in any edition saying that its outline is now the c. 1200 Grand Canal widened by 18 m on each bank. Its grades (position and date D) and sources (med-dorigo, med-paolino with central2017 and palaeochannels) fit that derivation; a one-sentence note in English and Italian would name it.",
+    "Non-blocking. rivoalto-creeks-1 lists central2017 and canals1200 but not medieval-edges, although archipelago.py clips the creeks to the c. 1200 ground.",
+    "Non-blocking. dorsoduro-flats-1 keeps priority over the archipelago on John the Deacon’s date for the reclamation of Dorsoduro (Gelichi, Ferri & Moine 2017, p. 98). The README and the flag record say so; the card and its sources do not.",
+    "Nit. sources.json titles the basins source “Bondesan (2017), The Lagoon of Venice”; the chapter is “Geomorphological Processes and Landscape Evolution of the Lagoon of Venice”. bathymetry-2002.json’s source line dates the dataset 2010; the DataCite record and sources.json give 2015.",
+    "Cosmetic. rivoalto-flats-1 holds about 380–390 needle slivers (vertex angles under 1.5°, arms up to about 160 m) where archipelago parts narrower than 16 m or smaller than 1,500 m² were dropped. At close zoom they read as dark wedges at channel junctions. Not an evidence error.",
+    "Out of scope, before the redraw. The c. 840 Ca’ Vendramin Calergi note says the marker “remains visible when the high-water model shows marsh in the vicinity”. No marsh lies within 200 m at high water, before or after the redraw; the wording dates from PR #234."
+  ],
+  "sourcesOpened": [
+    {
+      "id": "bathymetry2002",
+      "opened": "DataCite record of doi:10.6084/m9.figshare.1293558.v3 and the figshare API",
+      "reading": "Title “Bathymetry of Lagoon of Venice, 2002”, Sarretta, Pillon, Molinaroli, Guerzoni, Fontolan, 2015, Creative Commons Attribution 4.0, one file lagoonVe_2002_GBe.tif (figshare file 2288070), elaborated from Magistrato alle Acque data as described in Sarretta et al. 2010. Matches sources.json and the README. bathymetry-2002.json’s own source line says “Sarretta et al. (2010)” for the dataset (see observations).",
+      "result": "holds"
+    },
+    {
+      "id": "sarretta2010",
+      "opened": "Accepted manuscript, figshare 810481 (Sarretta_SedimentBudget_CSR_2009_AccManu_OA.pdf), linked from research/notes/early/early-lagoon.md",
+      "reading": "Salt marshes “decreased by more than 50%, from 68 km2 in 1927 to 32 km2 in 2002”; the deepening “affected mostly the lagoonal sub-basins south of the town of Venice”; salt marshes are “areas within the lagoon above mean sea level”; IGM42 “was found to be 23.56 cm higher than the NANZ”, the 1897 zero transferred to Punta della Salute. All support the card, sources.json and bathymetry.py as written.",
+      "result": "holds"
+    },
+    {
+      "id": "central2017",
+      "opened": "Crossref record of doi:10.15184/aqy.2017.164",
+      "reading": "Ammerman, Pearson, Kuniholm, Selleck and Vio, “Beneath the Basilica of San Marco: new light on the origins of Venice”, Antiquity, 2017, pp. 1620–1629. The quotations used for the archipelago (“archipelago of small marsh islands”, “canals that once meandered through the area”) are those in research/notes/early/early-lagoon.md; the article text was not re-read here.",
+      "result": "holds"
+    },
+    {
+      "id": "basins",
+      "opened": "Crossref record of doi:10.1007/978-3-319-26194-2_15",
+      "reading": "Bondesan 2017, chapter “Geomorphological Processes and Landscape Evolution of the Lagoon of Venice” in Landscapes and Landforms of Italy. sources.json titles it “The Lagoon of Venice” (see observations).",
+      "result": "holds"
+    },
+    {
+      "id": "canals1200",
+      "opened": "research/data/period-city/canals-c1200.geojson.gz",
+      "reading": "239 reaches: the 1808 cadastre water inside the c. 1200 edge plus 32 fills restored from the dated register; the Rio Batario excluded. Each reach is graded position C on the persistence of the canal from 1808.",
+      "result": "holds"
+    },
+    {
+      "id": "medieval-edges",
+      "opened": "research/data/period-city/medieval-edges.json",
+      "reading": "The c. 1200 edges of the six sestieri feed archipelago.py, which leaves out Giudecca; the regenerated archipelago matches the checked-in file.",
+      "result": "holds"
+    },
+    {
+      "id": "port-history",
+      "opened": "it.wikipedia.org/wiki/Porto_di_Venezia and it.wikipedia.org/wiki/Tronchetto_(isola), raw text",
+      "reading": "The Nuova Stazione Marittima was begun in 1869 at the western mouth of the Giudecca Canal and inaugurated on 1 March 1880; the Tronchetto is an artificial island begun in 1958 and built in the 1960s. Secondary sources, used only to date the port works the 1997 layer shows.",
+      "result": "supports the failure"
+    }
+  ],
+  "checksRun": [
+    "Baseline on 11282d1e, cited and not repeated: the coordinator ran `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread ran `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "node scripts/audit-early-polygons.mjs (exit 0; no edition or geometry error in 421–c. 840)",
+    "heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/archipelago.py (no diff)",
+    "heavy.py uv run --with 'shapely==2.1.2' python -B research/data/early-lagoon/build.py (no diff)",
+    "heavy.py npm run build (built; used for the local preview only)",
+    "heavy.py node <headless Chrome script> against vite preview on 127.0.0.1:4317 (11 views)",
+    "After writing the records: npm run lint (clean) and heavy.py node --test --test-concurrency=4 test/*.test.js (883 of 883 pass, # fail 0). The 421 and c. 540 notes were reworded afterwards (“Nine of the 10”); JSON parse and lint re-checked."
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "Corrections required after the terrain redraw. Nine of the 10 terrain records hold in their grades, sources and Italian notes, the row matches the flag record’s 5 sensitive records and 6.69 km², the reader gives no local count, and the row has no site. The shared c540-lagoon-channels-1 record still draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel, port works of 1869–1880 and 1958–62, as natural channels at position C, against its own note; removing them needs a terrain regeneration, not a city re-bake.",
+      "it": "Correzioni necessarie dopo il ridisegno del terreno. Nove delle 10 schede di terreno reggono per gradi, fonti e note italiane, la sezione coincide con le 5 schede sensibili e i 6,69 km² della segnalazione, il testo non indica conteggi locali e la sezione non ha siti. La scheda condivisa c540-lagoon-channels-1 disegna però ancora come canali naturali, con posizione C e contro la sua stessa nota, circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto, opere portuali del 1869–1880 e del 1958–62; per toglierli serve rigenerare il terreno, non rielaborare la città."
+    },
+    "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-redraw.json"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "area": "cannaregio",
+  "edition": "today",
+  "key": "cannaregio/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
+  "date": "2026-12-08",
+  "record": "/reviews/district-audits/cannaregio-today-independent-final-recheck-i8.json",
+  "note": {
+    "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio Today on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
+    "it": "I8 aggiunge a Cannaregio oggi il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+  },
+  "method": {
+    "en": "A re-check under owner rule 4 and the coordinator’s note after I8, at origin/main 11282d1e (the I8 bake, PR #348, merge ec5152ca; tiles and roofscape unchanged since), by a Claude agent that built none of these rows, I8 or #353 and signed none of their earlier review records. It covers every wall that perRow in bake-i8-corrections.json lists for the row, with no sample, and the coordinator’s two same-cause checks, judging Levi’s heights by the coordinator’s ruling of 8 December (agreement within one storey, about 3 m, between Levi’s printed height and the drawn top). Walls were decoded from the shipped z16 tiles of the Cannaregio–Santa Croce box and compared with I8’s after-values; roof meshes were probed in public/roofscape; CTRN records were queried from ARPAV’s service and OpenStreetMap ways from its API; Levi (1890) was read in its page images, and the pinned register entries and Wikipedia revisions in full; cards were rendered with featureCard in English and Italian; and the row was viewed from its fixed cameras and close views on a local build of 11282d1e.",
+    "it": "Una riverifica secondo la regola 4 del proprietario e la nota del coordinatore dopo I8, su origin/main 11282d1e (elaborazione I8, PR #348, merge ec5152ca; tessere e tetti da allora invariati), svolta da un agente Claude che non ha costruito né queste sezioni né I8 né #353 e non ha firmato nessuno dei loro record di revisione precedenti. Comprende ogni muro che perRow in bake-i8-corrections.json elenca per la sezione, senza campione, e le due verifiche della stessa causa del coordinatore, giudicando le altezze di Levi secondo la decisione del coordinatore dell’8 dicembre (accordo entro un piano, circa 3 m, tra l’altezza stampata da Levi e la sommità disegnata). I muri sono stati decodificati dalle tessere z16 pubblicate del riquadro Cannaregio–Santa Croce e confrontati con i valori dopo di I8; le mesh dei tetti sondate in public/roofscape; i record CTRN interrogati dal servizio di ARPAV e le way di OpenStreetMap dalla sua API; Levi (1890) letto nelle immagini delle pagine, e le voci del catasto e le revisioni di Wikipedia fissate per intero; le schede generate con featureCard in inglese e in italiano; e la sezione osservata dalle inquadrature fisse e da viste ravvicinate su una build locale di 11282d1e."
+  },
+  "reviewedHead": "11282d1e4f4b7fda4165efaa77b8952adcbf1262",
+  "bake": "I8, PR #348, merge ec5152ca; public/city/tiles and public/roofscape unchanged through 11282d1e",
+  "rechecks": "/reviews/district-audits/cannaregio-today-independent-final-recheck.json",
+  "outcomeRecord": "/reviews/district-audits/bake-i8-corrections.json",
+  "checked": [
+    {
+      "ids": [
+        "campanile-epfl1808-15839"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "height source",
+        "grades",
+        "evidence key",
+        "footprint"
+      ],
+      "finding": "bake-i8-corrections.json perRow lists 1 changed walls for cannaregio/today.",
+      "source": "bake-i8-corrections.json perRow, entries and sweeps",
+      "fix": "I8 (PR #348, merge ec5152ca); tiles and roofscape unchanged through 11282d1e.",
+      "evidence": "Each of the 1 walls, decoded from the shipped z16 tiles in Today, matches I8’s after-value exactly in presence, height, height source, the six grades and evidence key, with its footprint within 1% (z16 quantisation); walls I8 leaves out are absent. Across the 14 rows of this re-check, 103 wall–editions were compared with no mismatch. No tower feature carries a house-roof tier from 1500 to 1913, and the roof meshes in public/roofscape reach the tagged cap where the roof is graded C and stop flat at the eaves where it is graded D. The volume overlaps no tower; it takes in 5.9 and 1.3 m² of two lower houses, which do not hide it.",
+      "outcome": "holds"
+    },
+    {
+      "ids": [
+        "campanile-epfl1808-15839"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attributes": [
+        "presence",
+        "height",
+        "roof",
+        "card"
+      ],
+      "finding": "I8 draws Santa Fosca’s standing tower in 1997 and Today on its 1808 parcel at CTRN 2832049’s eaves (sweeps[0]; bell-towers.json volumes). Same-cause check 1: render the card in both languages.",
+      "source": "bake-i8-corrections.json sweeps[0]; recheck-i8 note, same-cause check 1",
+      "fix": "I8 sweeps[0], cause bell-towers, applied.",
+      "evidence": "Today the volume stands at 28.73 m (CTRN 2832049: base 0.90 m, eaves 28.73 m), flat (mesh 28.9 m), grades C, C, C, D, D, C, record w29, on the 30.4 m² parcel; no modern outline draws the tower, so nothing doubles, and it takes in 5.9 and 1.3 m² of two lower houses. The wall holds. Its card does not: the position, footprint and height rows name CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints “ /  / ARPAV · 2832049” with no values (bakeCorrections, volume-card).",
+      "outcome": "fails"
+    }
+  ],
+  "sameCause": {
+    "en": "perRow lists one wall for this row, campanile-epfl1808-15839, and it was checked. The card’s cause reaches every volume that bell-towers.json draws on an 1808 parcel in 1997 and Today (15819, 15912, 15992 and 15886, outside this re-check).",
+    "it": "perRow elenca un muro per questa sezione, campanile-epfl1808-15839, ed è stato verificato. La causa della scheda riguarda ogni volume che bell-towers.json disegna su una particella del 1808 nel 1997 e oggi (15819, 15912, 15992 e 15886, fuori da questa riverifica)."
+  },
+  "visual": {
+    "cameras": [
+      "cannaregio-today-overview",
+      "cannaregio-today-boundary"
+    ],
+    "closerViews": "At zoom 17.6 and pitch 58, bearings 0 and 180, on Santa Fosca.",
+    "result": {
+      "en": "Santa Fosca’s tower stands flat-topped on its parcel beside the church; nothing floats, doubles or stands in water, and the district views read as before I8, with #349’s quays.",
+      "it": "Il campanile di Santa Fosca sta a sommità piana sulla sua particella accanto alla chiesa; nulla galleggia, si raddoppia o sta sull’acqua, e le viste del sestiere appaiono come prima di I8, con le rive di #349."
+    },
+    "screenshotsCommitted": false
+  },
+  "visibleErrors": 0,
+  "verdict": "corrections-required",
+  "checksRun": [
+    "Baseline on 11282d1e, cited, not re-run: the coordinator’s `npm run lint` and `npm run typecheck` (clean) and `npm test` (883 of 883 pass); the status thread’s `node --test --test-concurrency=4 test/*.test.js` (883 of 883 pass) and `npm run build` (builds cleanly).",
+    "z16 tiles of the box 12.303–12.3427° E, 45.4318–45.4494° N (42 tiles, 132,074 features) decoded with @mapbox/vector-tile through `heavy.py`; every I8 change on the 30 perRow walls of the 14 rows compared with the tiles: 103 wall–editions, 0 mismatches; overlaps measured against every wall of each edition with Shapely 2.2 in UTM 33N.",
+    "Roof meshes of public/roofscape probed within 2.5 m of each changed tower in every edition: caps reach their tagged tops, flat tops stop at the eaves, no tower carries a house roof.",
+    "ARPAV CTRN v_edifici queried (GetFeatureInfo) around each changed tower and around San Giacomo dall’Orio’s house; OpenStreetMap ways 331813853, 138841821, 815803981, 138804232, 138802555, 819466425 and 816637284 read from the API.",
+    "Pinned EPFL 1808 register files downloaded and checked against the bake’s sha256 (846f009f…, 144775c7…); entries of geometries 15825, 15824, 15839, 15841, 15845, 15929, 7989 and 11269 read.",
+    "Cards rendered with featureCard (src/review-reader.js) in Node from the shipped tile properties, in English and Italian, for every changed wall–edition and the garden.",
+    "`heavy.py npm run build` (one gated build for the preview), built in 4.88 s; `vite preview` on port 4316, stopped after use.",
+    "`PLAYWRIGHT_CHROMIUM_CHANNEL=chrome heavy.py node <scratch>/gallery.mjs http://127.0.0.1:4316/ <scratch>`: generateReviewGallery from scripts/review-cameras.mjs with the 14 rows’ fixed cameras, 23 close tower views at two bearings and the garden at two angles, 92 images in Chrome at 1280×800 (not committed).",
+    "After the 14 records were written, on 11282d1e plus these records: `npm run lint` clean; `heavy.py node --test --test-concurrency=4 test/*.test.js`: # tests 883, # pass 883, # fail 0."
+  ],
+  "sourcesOpened": [
+    "Cesare Augusto Levi, I campanili di Venezia (1890), https://archive.org/details/icampanilidivene00levi: page images n20 (p. 19, Santi Apostoli), n40 (p. 39, the Gesuiti), n41 (p. 40, San Giacomo dall’Orio), n42 (p. 41, San Giobbe) and n76 (p. 75, the Misericordia), and the OCR text for pp. 22, 27–28, 33–34, 38, 47, 81, 103 and 104, read 8 December 2026",
+    "Wikipedia (it), Chiesa di Santa Sofia (Venezia), oldid 133753512; Chiesa di Santa Fosca (Venezia, Cannaregio), oldid 125265108; Chiesa di San Giovanni Grisostomo, oldid 153271867 (action=raw), read 8 December 2026",
+    "Wikipedia (it), Chiesa dei Santi Apostoli (Venezia), current revision 141219490, and Chiesa di San Giobbe (current), read 8 December 2026",
+    "Wikipedia (en), Giardini Papadopoli, https://en.wikipedia.org/wiki/Giardini_Papadopoli, revision 1362586667, read 8 December 2026",
+    "ARPAV CTRN v_edifici (GetFeatureInfo, https://gaia.arpa.veneto.it/geoserver/wms, layer geonode:v_edifici), queried 8 December 2026: records 2827724, 2828962, 2832049, 2832593, 2832632, 2832774, 2839375, 2839384, 2842265, 2850405, 2850893, 2851222, 2851383 and 2859816",
+    "OpenStreetMap API, https://api.openstreetmap.org/api/0.6/way/{331813853,138841821,815803981,138804232,138802555,819466425,816637284}, read 8 December 2026",
+    "EPFL, Venice 1808 land register, textual entries and geometries at commit 15dafe2f (https://github.com/epfl-timemachine/venice-1808-landregister)",
+    "Registered plan tiles in public/maps/v1 for 1846, c. 1863, c. 1886 and 1913 around the Giardino Papadopoli"
+  ],
+  "bakeCorrections": [
+    {
+      "cause": "volume-card",
+      "ids": [
+        "campanile-epfl1808-15839"
+      ],
+      "editions": [
+        "today"
+      ],
+      "attribute": "position, footprint, height (card)",
+      "finding": "Santa Fosca’s standing tower is drawn on its 1808 parcel (bell-towers.json volumes) at CTRN 2832049’s eaves, but the reader treats it as a CTRN survey volume (height_source arpav-ctrn-edifici with a height_source_id). The lead and the position, footprint and height rows give the generic survey text (“The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric …”) and cite CTRN · Edifici and OpenStreetMap, not the Catasto napoleonico parcel; the survey row prints “Values from the regional survey in metres (base / eaves / height) ·  /  / ARPAV · 2832049” with no values, because the tile carries no survey_eaves_m; and record w29’s own text appears only under roof, appearance and date. The Italian card is the same.",
+      "evidence": "featureCard rendered in Node from the shipped tile properties in English and Italian; CTRN 2832049 gives base 0.90 m, eaves 28.73 m and height 27.83 m.",
+      "change": "Have the bake write the survey values on the volume (survey_eaves_m 28.73 with CTRN 2832049’s base and height) and give the volume a reader path, or a height_method, that leads with record w29 and cites the 1808 parcel for position and footprint and CTRN 2832049 for height. Same cause: the other volumes of bell-towers.json (campanile-epfl1808-15819, -15912, -15992 and -15886) in 1997 and Today.",
+      "blocking": true,
+      "needsRebake": true,
+      "needsRebakeNote": "A re-bake if the survey values are written by the bake; a reader-only fix in src/review-reader.js is possible.",
+      "owner": "coordinator (next bake)"
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
+    "date": "2026-12-08",
+    "note": {
+      "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio Today on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
+      "it": "I8 aggiunge a Cannaregio oggi il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+    },
+    "record": "/reviews/district-audits/cannaregio-today-independent-final-recheck-i8.json"
+  }
+}
