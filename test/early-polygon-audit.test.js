@@ -82,6 +82,7 @@ function classify(surface, water) {
 // redrawn cells) cover the terrain; the frozen editor findings cover only the sites.
 const redrawRecord = '/reviews/district-audits/early-terrain-redraw-recheck.json'
 const redrawDate = '2026-12-07'
+const readRecord = path => JSON.parse(readFileSync(new URL(`../public${path}`, import.meta.url), 'utf8'))
 
 test('the northern stage audits record every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
@@ -91,10 +92,23 @@ test('the northern stage audits record every current grade from 421 to c. 840', 
     const edition = report.editions.find(edition => edition.eraId === eraId)
     const north = records => records.filter(record => record.areaIds.includes('northern-lagoon'))
     // Since the redraw, the frozen editor findings still cover the unchanged sites.
-    const archaeology = reviewRecords[`northern-lagoon/${eraId}`].archaeology
+    const key = `northern-lagoon/${eraId}`
+    const archaeology = reviewRecords[key].archaeology
     const redrawn = archaeology.date >= redrawDate
     assert.equal(north(edition.sites).length, sites)
     if (!redrawn) assert.equal(north(edition.terrain).length, cells)
+    if (redrawn) {
+      // The registered decision is the linked re-check's own, and the redrawn
+      // terrain still has the counts the flag recorded and the re-check confirmed.
+      if (archaeology.record !== redrawRecord) {
+        const recheck = readRecord(archaeology.record)
+        assert.deepEqual([recheck.key, recheck.stage], [key, 'archaeology'])
+        assert.deepEqual(recheck.registryEntry, archaeology)
+      }
+      const { terrainRecords, sensitiveRecords } = readRecord(redrawRecord).rows[key]
+      assert.equal(north(edition.terrain).length, terrainRecords, eraId)
+      assert.equal(north(edition.terrain).filter(record => record.sensitive).length, sensitiveRecords, eraId)
+    }
     const records = new Map([...north(edition.sites), ...(redrawn ? [] : north(edition.terrain))].map(record => [record.id, record]))
     const findings = editor.findings.filter(({ layer }) => !redrawn || layer !== 'terrain')
     assert.deepEqual(findings.map(({ id }) => id).sort(), [...records.keys()].sort(), eraId)
