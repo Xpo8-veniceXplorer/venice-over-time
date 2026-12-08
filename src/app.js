@@ -464,11 +464,6 @@ function renderReviewKey() {
   const early = findEra().mode === 'early'
   const inspect = (city || early) && !state.terrainReference && state.inspection
   const waterKey = city && !early && inspect === 'appearance' ? `<span>${h(rt.waterAppearance)}</span>` : ''
-  // Only the city model, the tracings and the early views draw these datasets. The parcel inspector names its own source.
-  for (const credit of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-credit-editions]'))) {
-    const editions = inspect === 'tracings' ? credit.dataset.tracingEditions : credit.dataset.creditEditions
-    credit.hidden = !(city || early) || inspect === 'cadastre' || !editions.split(' ').includes(state.era)
-  }
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
@@ -524,9 +519,6 @@ function refresh() {
   const city = state.view === '3d'
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
-  $('map-credit').hidden = state.terrainReference
-  $('modern-credit').hidden = era.mode === 'early'
-  $('map-credit').querySelector('.map-credit-label').textContent = era.mode === 'early' ? t.landmarkLocations : t.authors
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainCredit : era.credit) + '</span>'
