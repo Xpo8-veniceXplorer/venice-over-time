@@ -540,7 +540,8 @@ function noteUniformGrade() {
   if (!line || $('review-key').hidden || !evidenceAttributes.includes(attribute)) return
   const early = findEra().mode === 'early'
   const prevailing = $('geography').getAttribute('aria-busy') === 'false' && (early || inspector)
-    ? uniformGrade(map?.renderedPieces?.(ordinaryBuildingLayers) ?? [], early ? [] : inspector.inspectedBuildingIds(state.era))
+    ? uniformGrade(map?.renderedPieces?.(ordinaryBuildingLayers) ?? [],
+      early ? [] : [...inspector.inspectedBuildingIds(state.era), ...inspector.giudecca1997ChurchIds])
     : undefined
   line.hidden = !prevailing
   if (!prevailing) return

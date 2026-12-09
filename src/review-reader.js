@@ -51,6 +51,7 @@ export function ordinaryGrade(eraId, attribute, locale) {
 
 // The walls in the building tiles with a record of their own, which the legend does not count as ordinary buildings.
 export { inspectedBuildingIds }
+export { giudecca1997ChurchIds } from './giudecca-evidence.js'
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')

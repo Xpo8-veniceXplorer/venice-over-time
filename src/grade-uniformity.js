@@ -19,11 +19,11 @@ export function gradeOfColour(colour) {
 export const ordinaryBuildingLayers = ['city-buildings', 'city-giudecca-building-walls', 'city-giudecca-building',
   'early-block-volume', 'early-block-footprint']
 
-/** The ordinary building a rendered piece belongs to, or '' for a landmark part, a landmark's anchor wall
- * or a wall with a record of its own. */
+/** The ordinary building a rendered piece belongs to, or '' for a landmark part, a landmark's anchor wall,
+ * a wall with a record of its own or one of the 1997 Giudecca churches, which the caller lists with them. */
 function ordinaryId({ layer, properties }, recorded) {
   if (layer.startsWith('early-block')) return properties.kind === 'roof-unit' ? properties.id : ''
-  if (layer !== 'city-buildings') return properties.id
+  if (layer !== 'city-buildings') return recorded.has(properties.id) ? '' : properties.id
   return properties.landmark_anchor || recorded.has(properties.building_id) ? '' : properties.building_id
 }
 
@@ -33,7 +33,7 @@ function ordinaryId({ layer, properties }, recorded) {
  * Undefined when no grade prevails or no ordinary building is in view. A lone tower in another grade leaves
  * the map one colour, so the legend still explains it.
  * @param {{layer: string, properties: Record<string, any>, colour: unknown}[]} pieces
- * @param {string[]} recorded ids of the edition's walls with a record of their own */
+ * @param {string[]} recorded ids of the edition's walls with a record of their own, and of the Giudecca churches */
 export function uniformGrade(pieces, recorded = [], share = 0.95) {
   const skip = new Set(recorded)
   const buildings = new Map()

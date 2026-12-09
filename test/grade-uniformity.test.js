@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { gradeColors } from '../src/grade-colors.js'
 import { gradeOfColour, ordinaryBuildingLayers, uniformGrade } from '../src/grade-uniformity.js'
+import { giudecca1997ChurchIds } from '../src/giudecca-evidence.js'
 
 // MapLibre reports an evaluated colour as channels from 0 to 1, premultiplied by alpha.
 const rendered = (hex, a = 1) => {
@@ -78,4 +79,12 @@ test('a lone building in another grade leaves the grade prevailing, but not for 
   assert.deepEqual(uniformGrade([...walls(99, 'C'), wall('tower', 'D')]), { grade: 'C', all: false })
   assert.deepEqual(uniformGrade([...walls(3, 'C'), wall('tower', 'D')], [], 0.75), { grade: 'C', all: false })
   assert.equal(uniformGrade([...walls(90, 'C'), ...walls(10, 'D')]), undefined)
+})
+
+test('the 1997 Giudecca churches are not ordinary buildings', () => {
+  const santEufemia = 'giudecca-building-osm-410344929'
+  assert.ok(giudecca1997ChurchIds.includes(santEufemia))
+  // Sant’Eufemia’s 1997 wall alone in view: no ordinary building, so no line.
+  const piece = { layer: 'city-giudecca-building-walls', properties: { id: santEufemia }, colour: rendered(gradeColors.B) }
+  assert.equal(uniformGrade([piece], giudecca1997ChurchIds), undefined)
 })

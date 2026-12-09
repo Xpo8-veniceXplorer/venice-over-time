@@ -5,6 +5,9 @@ import { ctrnId, osmId } from './giudecca-1997-sources.js'
 const bi = (en, it) => ({ en, it })
 const features = new Map(approved.features.map(({ id, properties }) => [id, properties]))
 export const giudecca1997FeatureIds = [...features.keys()]
+// The two churches the 1997 layer draws as volumes, Sant’Eufemia and San Gerardo Sagredo, are not ordinary buildings.
+export const giudecca1997ChurchIds = approved.features.filter(({ properties }) => properties.name?.startsWith('Chiesa '))
+  .map(({ id }) => id)
 const labelsIt = {
   'Giudecca building': 'Edificio della Giudecca',
   'Sacca Fisola housing': 'Edificio residenziale di Sacca Fisola',
