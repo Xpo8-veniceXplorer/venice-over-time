@@ -151,6 +151,8 @@ export function buildIndex(root = repoRoot) {
     }
   }
   for (const entry of [...notes, ...datasets]) entry.rendered = entry.path.endsWith('.md') && entry.public !== false
+  // A question tied only to places has no area–editions; the page reads an empty list for it.
+  for (const gap of directory.gaps) gap.areaEditions ??= []
   return {
     github: githubBase,
     editions: english.map((era, i) => ({ id: era.id, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
