@@ -15,6 +15,7 @@ import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
+import { attachGroundShadows } from './ground-relief.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -27,6 +28,12 @@ import { santaLuciaFrontage } from './santa-lucia-frontage.js'
 import { pietaFrontageFor } from './pieta-1913-frontage.js'
 
 export { cityStyle } from './city-style.js'
+
+/** @type {import('./ground-relief.js').Caster[]} */
+const cityShadowCasters = [
+  { layer: 'city-buildings', source: 'buildings', sourceLayer: 'buildings' },
+  { layer: 'city-giudecca-building-walls', source: 'giudecca-surfaces' },
+]
 
 export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   const landmarks = landmarkDefinitions(eraId).map(model => ({ ...model, pickable: true }))
@@ -58,7 +65,9 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removePontePiccolo = attachPontePiccoloFrontage(map, scene, eraId, origin, scale)
       const removeGhettoNuovo = attachGhettoNuovoFrontage(map, scene, eraId, origin, scale)
       const removeGradenigo = attachGradenigoFrontage(map, scene, eraId, origin, scale)
+      const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
       return () => {
+        removeShadows()
         removeGradenigo?.()
         removeGhettoNuovo?.()
         removePontePiccolo?.()
