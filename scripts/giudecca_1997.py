@@ -6,6 +6,8 @@ from pathlib import Path
 from shapely import make_valid, transform, union_all
 from shapely.geometry import mapping, shape
 
+from period_city.slots import following, preceding
+
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = 6
 APPROVED = json.loads((ROOT / 'research/data/giudecca-1997.json').read_text())['features']
@@ -38,7 +40,7 @@ def trim_stock(buildings, project, geographic, features):
 
         # Keep the exact original geometry and order in the other dated scenes.
         if p['first'] < EDITION:
-            revised.append(dict(item, properties=dict(p, last=EDITION - 1)))
+            revised.append(dict(item, properties=dict(p, last=preceding(EDITION))))
         if not held:
             for part in features(make_valid(geometry).difference(mask), 'Polygon'):
                 clipped = dict(item, geometry=mapping(transform(part, geographic, interleaved=False)),
@@ -47,7 +49,7 @@ def trim_stock(buildings, project, geographic, features):
                     clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
                 revised.append(clipped)
         if p['last'] > EDITION:
-            revised.append(dict(item, properties=dict(p, first=EDITION + 1)))
+            revised.append(dict(item, properties=dict(p, first=following(EDITION))))
     buildings[:] = revised
 
 

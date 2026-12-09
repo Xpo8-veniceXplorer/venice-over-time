@@ -15,6 +15,8 @@ from shapely import constrained_delaunay_triangles, make_valid, orient_polygons,
 from shapely.geometry import LineString, Polygon, shape
 from numpy import log, radians, tan
 
+from period_city.slots import between
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / '.city-buildings.geojson'
@@ -185,9 +187,10 @@ ROOF_KEYS = ('taper_rise', 'gable_across_rise', 'roof_form', 'roof_rise', 'roof_
 
 
 def merge_unchanged_blocks(footprints):
-    """Join the 1500 and c. 1729 runs of a block roof unit whose wall, height, tone, ridge and roof form are unchanged.
-    The tiles keep both runs for their edition evidence. One roof mesh serves both editions. A unit whose roof differs
-    between them, such as San Moisè's bell tower, flat in 1500 and with its spire from c. 1729, keeps both meshes."""
+    """Join the runs of a block roof unit in consecutive editions (1500 and c. 1729) whose wall, height, tone, ridge
+    and roof form are unchanged. The tiles keep each run for its edition evidence. One roof mesh serves those editions.
+    A unit whose roof differs between them, such as San Moisè's bell tower, flat in 1500 and with its spire from
+    c. 1729, keeps both meshes."""
     runs = defaultdict(list)
     for item in footprints:
         props = item['properties']
@@ -196,10 +199,12 @@ def merge_unchanged_blocks(footprints):
                              props.get('base', 0), *(props.get(key) for key in ROOF_KEYS)])].append(item)
     merged = set()
     for items in runs.values():
-        if sorted(item['properties']['first'] for item in items) == [0, 1]:
-            early, late = sorted(items, key=lambda item: item['properties']['first'])
-            early['properties'] = dict(early['properties'], last=1)
-            merged.add(id(late))
+        items = sorted(items, key=lambda item: item['properties']['first'])
+        slots = [item['properties']['first'] for item in items]
+        # A unit missing from an edition between two runs keeps both, so no roof stands in that edition.
+        if len(items) > 1 and slots == between(slots[0], slots[-1]):
+            items[0]['properties'] = dict(items[0]['properties'], last=slots[-1])
+            merged.update(id(item) for item in items[1:])
     return [item for item in footprints if id(item) not in merged]
 
 

@@ -12,17 +12,21 @@ mask the tiles were baked with.
 """
 
 import json
+from pathlib import Path
+from runpy import run_path
 import sys
 from collections import defaultdict
 
-EDITIONS = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
+# Loaded by path, since python3 -I leaves the script's directory off the import path.
+TABLE = run_path(str(Path(__file__).with_name('period_city') / 'slots.py'))
+SLOT, ERA = TABLE['SLOT'], TABLE['ERA']
 
 
 def main(walls_path, mask_path, out_path):
     retired = defaultdict(set)
     for row in json.load(open(mask_path))['retirements']:
         for identifier in row['ids']:
-            retired[identifier].add(EDITIONS.index(row['edition']))
+            retired[identifier].add(SLOT[row['edition']])
     runs = defaultdict(lambda: defaultdict(list))
     with open(walls_path) as source, open(out_path, 'w') as out:
         for line in source:
@@ -38,7 +42,7 @@ def main(walls_path, mask_path, out_path):
                 continue
             for slot in sorted(slots):
                 if any(first <= slot <= last for first, last in drawn):
-                    raise ValueError(f'{identifier} is still drawn in {EDITIONS[slot]}')
+                    raise ValueError(f'{identifier} is still drawn in {ERA[slot]}')
                 period = [run for run in drawn if run[0] <= 5]
                 run = (min(period, key=lambda run: min(abs(run[0] - slot), abs(run[1] - slot))) if period
                        else next(run for run in drawn if run[0] <= 7 <= run[1]))

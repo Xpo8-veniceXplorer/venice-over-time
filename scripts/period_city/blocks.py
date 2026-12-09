@@ -19,6 +19,7 @@ from .parcels_1846 import (
     ATTRIBUTES, CACHE, DATA, EPFL, FILENAME, OSM, OUTPUT, ROOT, STOREY, TO_GEOGRAPHIC, TYPOLOGY,
     area_owner, frontage, parcel_ids, polygon_parts, polygonal, production_areas, project, read_epfl, records,
 )
+from .slots import SLOT
 
 EDITIONS = ('1500', 'c1729')
 GRID = 0.01  # Metres in UTM zone 33N.
@@ -320,7 +321,8 @@ def build(epfl_features, parcel_features, sources, catastici):
     events = read(OUTPUT / 'events.json')['events']
     event_kinds = {row['id']: row['kind'] for row in events}
     summary, collections = {}, {}
-    for slot, edition in enumerate(EDITIONS):
+    for edition in EDITIONS:
+        slot = SLOT[edition]
         active = [(area, props, geom, ids) for area, props, geom, ids in traces if props['first'] <= slot <= props['last']]
         active_ids = {f'block-{props["id"]}' for _, props, _, _ in active}
         trace_tree = STRtree([geom for _, _, geom, _ in active])
