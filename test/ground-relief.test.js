@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import maplibregl from 'maplibre-gl'
-import { Mesh, Scene, Vector3 } from 'three'
+import { Color, Mesh, Scene, Vector3 } from 'three'
 import {
   attachBridgeDecks, attachGroundShadows, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands, quayDepth,
   quayWall, shadowFade,
@@ -48,6 +48,16 @@ test('a courtyard is shaded by its own walls', () => {
   assert.ok(covered(positions, [11, 12]), 'the courtyard behind its south-west walls')
   assert.ok(covered(positions, [19.5, 11]), 'along the courtyard’s south wall')
   assert.ok(!covered(positions, [17, 17]), 'the sunlit north-east of the courtyard')
+})
+
+test('a raised tier such as a belfry casts from its base, not from the ground', () => {
+  const positions = []
+  prismShadow([[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]], 24, positions, 20)
+  const at = height => [5 + shadowStep[0] * height, 5 + shadowStep[1] * height]
+  assert.ok(covered(positions, at(20)), 'the underside of the tier')
+  assert.ok(covered(positions, at(22)), 'the sweep up to its top')
+  assert.ok(covered(positions, at(24)), 'its top')
+  assert.ok(!covered(positions, at(10)), 'the ground below a raised tier')
 })
 
 test('repeated points add no triangles', () => {
@@ -169,6 +179,26 @@ test('the parts of a bridge cut by tiles share one flight of steps', () => {
   for (const x of [1, 5.5, 6, 6.5, 11]) assert.deepEqual([...new Set(heightAt(joined, x))], [...new Set(heightAt(whole, x))], `at ${x} m`)
 })
 
+test('a bridge cut by tiles has no fascia across its opening where the parts overlap', () => {
+  const colours = []
+  const positions = []
+  bridgeDeck([[[0, 0], [7, 0], [7, 3], [0, 3]], [[5, 0], [12, 0], [12, 3], [5, 3]]], positions, colours)
+  const fascia = new Color('#e4ded2').toArray()
+  for (let i = 0; i < positions.length; i += 9) {
+    const isFascia = colours.slice(i, i + 3).every((value, channel) => Math.abs(value - fascia[channel]) < 1e-6)
+    const x = (positions[i] + positions[i + 3] + positions[i + 6]) / 3
+    const y = (positions[i + 1] + positions[i + 4] + positions[i + 7]) / 3
+    if (isFascia) assert.ok(y < 0.01 || y > 2.99 || x < 0.5 || x > 11.5, `fascia at ${x.toFixed(2)}, ${y.toFixed(2)}`)
+  }
+})
+
+test('a causeway longer than a footbridge lies flat', () => {
+  const positions = []
+  bridgeDeck([[[0, 0], [120, 0], [120, 8], [0, 8]]], positions, [])
+  assert.ok(treads(positions).length * 9 === positions.length)
+  assert.ok(positions.every((value, index) => index % 3 !== 2 || value < 0.1))
+})
+
 test('the crown rises with the span within the illustrative limits', () => {
   assert.equal(bridgeRise(3), 0.8)
   assert.equal(bridgeRise(10), 1.5)
@@ -194,6 +224,24 @@ const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
 const scale = origin.meterInMercatorCoordinateUnits()
 const settle = () => new Promise(resolve => setTimeout(resolve, 5))
 const square = (lng, lat, size = 0.0001) => ({ type: 'Polygon', coordinates: [[[lng, lat], [lng + size, lat], [lng + size, lat + size], [lng, lat + size], [lng, lat]]] })
+
+test('crossing a tier’s zoom swaps its shadow without waiting for the move to end', async () => {
+  const map = new FakeMap({
+    zoom: 14.95,
+    layers: { 'city-buildings': {}, 'city-spire-overview': { maxzoom: 15 }, 'city-belfry-detail': { minzoom: 15 }, 'city-roof-detail': { minzoom: 15 } },
+    features: [{ source: 'buildings', tile: { z: 16, x: 1, y: 1 }, geometry: square(12.335, 45.435), properties: { height: 40 } }],
+  })
+  const scene = new Scene()
+  const casters = Object.keys(map.layers).map(layer => ({ layer, source: 'buildings' }))
+  const dispose = attachGroundShadows(/** @type {any} */ (map), scene, origin, scale, casters)
+  await settle()
+  assert.equal(scene.children.length, 2, 'the walls and the overview spire')
+  map.zoom = 15.2
+  map.listeners.get('zoom')()
+  await settle()
+  assert.equal(scene.children.length, 3, 'the walls and the two detailed tiers')
+  dispose()
+})
 
 test('a tower tier casts only over the zooms its layer draws', async () => {
   const tile = { z: 16, x: 1, y: 1 }
@@ -235,4 +283,21 @@ test('Today builds the bridges in view as one mesh and skips those outside the c
   assert.ok(Math.max(...xs) - Math.min(...xs) < 15)
   dispose()
   assert.equal(scene.children.length, 0)
+})
+
+test('a bridge across the edge of the city model is cut at the edge', async () => {
+  const map = new FakeMap({
+    zoom: 16,
+    layers: { 'city-present-bridges': {} },
+    features: [{ source: 'venice', id: 1, tile: { z: 14, x: 1, y: 1 }, properties: { class: 'bridge' },
+      geometry: { type: 'Polygon', coordinates: [[[12.3055, 45.435], [12.3063, 45.435], [12.3063, 45.43503], [12.3055, 45.43503], [12.3055, 45.435]]] } }],
+  })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [])
+  await settle()
+  const [deck] = scene.children.filter(child => child instanceof Mesh)
+  const xs = [...deck.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 0)
+  const edge = (maplibregl.MercatorCoordinate.fromLngLat([12.306, 45.435]).x - origin.x) / scale
+  assert.ok(Math.min(...xs) > edge - 0.01)
+  dispose()
 })

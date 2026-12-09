@@ -10,24 +10,33 @@ import { shadowStep } from './key-light.js'
 const shadowLift = 0.03
 
 /**
- * Triangles covering the ground shadow of a prism standing on the ground to `top` metres.
- * The shadow is the footprint swept along the sun's ground direction. The footprint itself is
- * under the building, so the sweep of each edge covers everything a viewer can see.
+ * Triangles covering the ground shadow of a prism from `base` to `top` metres.
+ * The shadow is the footprint swept along the sun's ground direction. A prism on the ground
+ * hides its own footprint, so the sweep of each edge covers everything a viewer can see.
+ * A raised prism, such as a belfry, also casts its underside.
  * @param {number[][][]} rings Outer ring and holes, each as [x, y] points in metres.
  * @param {number} top
  * @param {number[]} out Flat x, y, z positions, three per vertex.
+ * @param {number} [base]
  */
-export function prismShadow(rings, top, out) {
-  const dx = shadowStep[0] * top
-  const dy = shadowStep[1] * top
+export function prismShadow(rings, top, out, base = 0) {
+  const [lowX, lowY] = shadowStep.map(step => step * base)
+  const [highX, highY] = shadowStep.map(step => step * top)
   for (const ring of rings) {
     for (let i = 1; i < ring.length; i++) {
       const [ax, ay] = ring[i - 1]
       const [bx, by] = ring[i]
       if (ax === bx && ay === by) continue
-      out.push(ax, ay, shadowLift, bx, by, shadowLift, bx + dx, by + dy, shadowLift,
-        ax, ay, shadowLift, bx + dx, by + dy, shadowLift, ax + dx, ay + dy, shadowLift)
+      out.push(ax + lowX, ay + lowY, shadowLift, bx + lowX, by + lowY, shadowLift, bx + highX, by + highY, shadowLift,
+        ax + lowX, ay + lowY, shadowLift, bx + highX, by + highY, shadowLift, ax + highX, ay + highY, shadowLift)
     }
+  }
+  if (!(base > 0)) return
+  const open = rings.map(ring => (ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
+    ? ring.slice(0, -1) : ring).map(([x, y]) => new Vector2(x + lowX, y + lowY)))
+  const points = open.flat()
+  for (const triangle of ShapeUtils.triangulateShape(open[0], open.slice(1))) {
+    for (const index of triangle) out.push(points[index].x, points[index].y, shadowLift)
   }
 }
 
@@ -172,7 +181,8 @@ export function bridgeDeck(parts, positions, colours) {
   const spans = points.map(along)
   const start = Math.min(...spans)
   const length = Math.max(...spans) - start
-  const stepped = length >= 3
+  // Causeways longer than a footbridge, such as the road and rail bridges, lie flat.
+  const stepped = length >= 3 && length <= 40
   const rise = stepped ? bridgeRise(length) : 0
   const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
   const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
@@ -200,14 +210,36 @@ export function bridgeDeck(parts, positions, colours) {
       const b = piece[(i + 1) % piece.length]
       const onCut = [from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6)
       if (!onCut) {
-        if (stepped) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+        if (stepped && !continues(ring, a, b)) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
       // The riser up to the next tread stands on the shared cut.
       } else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
     }
   }
+
+  /** Whether another part of the bridge carries on past this edge of a part, where a tile cut it. */
+  function continues(ring, a, b) {
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+    if (rings.length < 2 || !length) return false
+    const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+    const step = [(a[1] - b[1]) / length * 0.05, (b[0] - a[0]) / length * 0.05]
+    const outside = [[mid[0] + step[0], mid[1] + step[1]], [mid[0] - step[0], mid[1] - step[1]]]
+      .find(point => !inside(point, ring))
+    return Boolean(outside) && rings.some(other => other !== ring && inside(outside, other))
+  }
 }
 // A bridge too short to step lies just above the street and the water.
 const flatDeck = 0.03
+
+/** @param {number[]} point @param {number[][]} ring */
+function inside([x, y], ring) {
+  let result = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) result = !result
+  }
+  return result
+}
 
 /**
  * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks.
@@ -245,12 +277,12 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
       const near = 12
       const anchors = landmarks.map(toLocal)
       for (const parts of bridges.values()) {
-        const points = parts.flat()
-        const lng = points.reduce((sum, [x]) => sum + x, 0) / points.length
-        const lat = points.reduce((sum, [, y]) => sum + y, 0) / points.length
         // Outside the city model the lagoon context masks the map's bridges.
-        if (lng < west || lng > east || lat < south || lat > north) continue
-        const local = parts.map(ring => ring.map(toLocal))
+        const clipped = parts.map(ring => [
+          ([lng]) => lng - west, ([lng]) => east - lng, ([, lat]) => lat - south, ([, lat]) => north - lat,
+        ].reduce(clipPolygon, ring)).filter(ring => ring.length >= 3)
+        if (!clipped.length) continue
+        const local = clipped.map(ring => ring.map(toLocal))
         const xs = local.flat().map(([x]) => x)
         const ys = local.flat().map(([, y]) => y)
         if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
@@ -285,9 +317,10 @@ export function attachGroundShadows(map, scene, origin, scale, casters) {
     build(features, toLocal, positions) {
       for (const { geometry, properties } of features) {
         const top = Number(properties.height)
-        if (!(top > 0) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
+        const base = Number(properties.base) || 0
+        if (!(top > base) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
         for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
-          prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions)
+          prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions, base)
         }
       }
     },
@@ -396,10 +429,21 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
     if (!frame) frame = setTimeout(update)
   }
 
+  /** The casters whose layers draw at this zoom. */
+  const drawn = (/** @type {number} */ zoom) => casters.map(({ layer }) => {
+    const style = map.getLayer(layer)
+    return Boolean(style) && zoom >= (style.minzoom ?? 0) && zoom < (style.maxzoom ?? Infinity)
+  }).join()
+  let tiers = ''
+
   function onZoom() {
     const wasShown = shown
-    shown = active(map.getZoom())
-    if (shown !== wasShown) schedule()
+    const zoom = map.getZoom()
+    shown = active(zoom)
+    // A tier such as the detailed belfry swaps in at its layer's zoom, so its shadow follows at once.
+    const next = drawn(zoom)
+    if (shown !== wasShown || next !== tiers) schedule()
+    tiers = next
   }
 
   /** @param {import('maplibre-gl').MapSourceDataEvent} event */
