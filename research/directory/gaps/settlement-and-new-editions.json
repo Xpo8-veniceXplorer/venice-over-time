@@ -1,0 +1,288 @@
+[
+  {
+    "id": "settlement-ca-vendramin-plan-scale",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 9th-century timber house at Ca’ Vendramin Calergi has a published plan with a scale bar, but its dimensions have not been read, and it is dated only to the 9th century, so its c. 840 cluster is off by default.",
+      "it": "La casa lignea del IX secolo di Ca’ Vendramin Calergi ha una pianta pubblicata con scala grafica, ma le sue dimensioni non sono state lette, ed è datata solo al IX secolo, perciò il suo gruppo dell’840 circa è disattivato per impostazione predefinita."
+    },
+    "settle": {
+      "en": "Read Gobbo’s plan in Fozzati (ed.), Ca’ Vendramin Calergi (2005), p. 44, measure the house against its scale bar, and read the phase date of the house in the same chapter (pp. 41–57).",
+      "it": "Leggere la pianta di Gobbo in Fozzati (a cura di), Ca’ Vendramin Calergi (2005), p. 44, misurare la casa sulla scala grafica e leggere la datazione della fase della casa nello stesso capitolo (pp. 41–57)."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md"
+    ]
+  },
+  {
+    "id": "settlement-roof-covering",
+    "areaEditions": [
+      "rivoalto/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c700",
+      "northern-lagoon/c840"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "No early roof has been excavated in the lagoon. Dorigo cites straw and shingle roofs in deeds; Calaon draws thatch. The share of each is unknown.",
+      "it": "Nessun tetto antico è stato scavato in laguna. Dorigo cita negli atti tetti di paglia e di scandole; Calaon disegna tetti di paglia. La quota di ciascuno è ignota."
+    },
+    "settle": {
+      "en": "An excavated roof deposit, or a deed of the 9th to 11th century that names the covering of a dated house.",
+      "it": "Un deposito di copertura scavato, o un atto del IX–XI secolo che indichi la copertura di una casa datata."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md",
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "settlement-gemine-luprio",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Gemine and Luprio, island groups of the Rialto settlement, are not located closely enough to carry massing.",
+      "it": "Gemine e Luprio, gruppi insulari dell’insediamento realtino, non sono localizzati con precisione sufficiente per i volumi."
+    },
+    "settle": {
+      "en": "Dorigo’s maps in Venezia origini (1983) and the deeds they cite.",
+      "it": "Le carte di Dorigo in Venezia origini (1983) e gli atti che citano."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md"
+    ]
+  },
+  {
+    "id": "settlement-house-counts",
+    "areaEditions": [
+      "rivoalto/c700",
+      "rivoalto/c840",
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The houses per nucleus are placeholders. No source gives a population for c. 700 or c. 840.",
+      "it": "Il numero di case per nucleo è provvisorio. Nessuna fonte indica una popolazione per il 700 o l’840 circa."
+    },
+    "settle": {
+      "en": "A published estimate of households or population for a lagoon settlement of the 8th or 9th century.",
+      "it": "Una stima pubblicata di nuclei familiari o popolazione per un insediamento lagunare dell’VIII o IX secolo."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md"
+    ]
+  },
+  {
+    "id": "c1000-campanile-height",
+    "places": [
+      "campanile-di-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The height of the campanile shaft between its 10th-century completion and the raising to 60 m in 1148–1156, and what covered it, are unknown. The proposed c. 1000 and c. 1100 editions leave both unresolved, below 60 m, with no bell chamber.",
+      "it": "L’altezza del fusto del campanile tra il completamento del X secolo e la sopraelevazione a 60 m del 1148–1156, e la sua copertura, sono ignote. Le edizioni proposte del 1000 e del 1100 circa le lasciano irrisolte, sotto i 60 m, senza cella campanaria."
+    },
+    "settle": {
+      "en": "A measured record of the medieval shaft from the 1902 collapse or the 1903–1912 rebuilding, or a chronicle giving the earlier height.",
+      "it": "Un rilievo del fusto medievale dal crollo del 1902 o dalla ricostruzione del 1903–1912, o una cronaca che indichi l’altezza precedente."
+    },
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "c1000-parish-first-records",
+    "areaEditions": [
+      "san-marco/c1200",
+      "san-polo/c1200",
+      "castello/c1200",
+      "cannaregio/c1200",
+      "santa-croce/c1200",
+      "dorsoduro/c1200"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "About twenty parishes of the c. 1200 edition have no record before 1100 in the sources read, so the proposed c. 1000 and c. 1100 editions leave them out.",
+      "it": "Una ventina di parrocchie dell’edizione del 1200 circa non hanno attestazioni prima del 1100 nelle fonti lette, perciò le edizioni proposte del 1000 e del 1100 circa le escludono."
+    },
+    "settle": {
+      "en": "A search of the Codice diplomatico veneziano and the parish cartularies for records before 1100.",
+      "it": "Una ricerca nel Codice diplomatico veneziano e nei cartulari parrocchiali di attestazioni anteriori al 1100."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "c1000-rialto-first-bridge",
+    "places": [
+      "ponte-di-rialto"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Dorigo dates the first Rialto bridge to about 1180 from chronicles; Agazzi reads the documents as placing it in the 13th century, before 1264.",
+      "it": "Dorigo data il primo ponte di Rialto intorno al 1180 in base alle cronache; Agazzi legge i documenti come collocandolo nel XIII secolo, prima del 1264."
+    },
+    "settle": {
+      "en": "The documents cited by Cessi and Alberti (1934), pp. 163–164, read against the chronicle dates.",
+      "it": "I documenti citati da Cessi e Alberti (1934), pp. 163–164, confrontati con le date delle cronache."
+    },
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "c1000-murano-999",
+    "places": [
+      "early-murano"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 999 record of the church of Santa Maria di Murano was read only through Wikipedia.",
+      "it": "L’attestazione del 999 della chiesa di Santa Maria di Murano è stata letta solo tramite Wikipedia."
+    },
+    "settle": {
+      "en": "Lanfranchi and Zille (1958), p. 33, or the document itself.",
+      "it": "Lanfranchi e Zille (1958), p. 33, o il documento stesso."
+    },
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "c1600-source-plate",
+    "places": [
+      "ponte-di-rialto",
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The recommended c. 1600 source, Scolari’s plan in the Rijksmuseum, is dated only 1603–1655, and its relation to Salvioni’s plan of 1597 is unsettled. No open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the anonymous copy after Franco was found; the dealer’s impression of that copy dates from 1640–1660.",
+      "it": "La fonte raccomandata per il 1600 circa, la pianta di Scolari al Rijksmuseum, è datata solo al 1603–1655 e il suo rapporto con la pianta di Salvioni del 1597 non è chiarito. Non è stata trovata una copia libera della pianta di Salvioni (1597), di quella di Franco (1597) o di uno stato antico della copia anonima da Franco; l’esemplare in vendita di quella copia risale al 1640–1660."
+    },
+    "settle": {
+      "en": "Schulz, The printed plans and panoramic views of Venice (1970), nn. 60–63, and an open digitisation of the 1597 plans.",
+      "it": "Schulz, The printed plans and panoramic views of Venice (1970), nn. 60–63, e una digitalizzazione libera delle piante del 1597."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-procuratie-nuove-bays",
+    "places": [
+      "piazza-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ten arcades of the Procuratie Nuove stood by 1597 and twenty by 1611. How many beyond the first ten stood in 1600 is not dated.",
+      "it": "Dieci arcate delle Procuratie Nuove erano realizzate entro il 1597 e venti entro il 1611. Non è datato quante, oltre alle prime dieci, fossero già realizzate entro il 1600."
+    },
+    "settle": {
+      "en": "The procurators’ building accounts cited by Morolli (1994), or a dated view of about 1600.",
+      "it": "I conti di fabbrica dei procuratori citati da Morolli (1994), o una veduta datata intorno al 1600."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-bridge-of-sighs",
+    "places": [
+      "palazzo-ducale"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The Bridge of Sighs is dated 1600–1603 by Italian Wikipedia and 1614 by MUVE.",
+      "it": "Il ponte dei Sospiri è datato al 1600–1603 da Wikipedia in italiano e al 1614 da MUVE."
+    },
+    "settle": {
+      "en": "The building record of the Prigioni Nuove or a dated view.",
+      "it": "Il documento di fabbrica delle Prigioni Nuove o una veduta datata."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-quays-extent",
+    "areaEditions": [
+      "dorsoduro/c1729",
+      "cannaregio/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The extent of the Zattere and Fondamente Nove quays in 1600 is unknown.",
+      "it": "L’estensione delle fondamenta delle Zattere e delle Fondamente Nove nel 1600 è ignota."
+    },
+    "settle": {
+      "en": "The Savi ed esecutori alle acque records already cited for both quays, read for works dated before 1600.",
+      "it": "Gli atti dei Savi ed esecutori alle acque già citati per le due fondamenta, letti per i lavori anteriori al 1600."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "c1600-san-giorgio-facade",
+    "places": [
+      "san-giorgio-maggiore"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Whether the façade of San Giorgio Maggiore was begun by 1600 is open: the event register gives 1597–1610 and 1607–1611.",
+      "it": "Resta aperto se la facciata di San Giorgio Maggiore fosse iniziata entro il 1600: il registro degli eventi indica 1597–1610 e 1607–1611."
+    },
+    "settle": {
+      "en": "A building record of the façade or a view dated about 1600.",
+      "it": "Un documento di fabbrica della facciata o una veduta datata intorno al 1600."
+    },
+    "notes": [
+      "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "settlement-murano-burano-nuclei",
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 840 pact names the inhabitants of Murano and Burano but places no settlement within either island group, so both are labels in c. 840.",
+      "it": "Il patto dell’840 nomina gli abitanti di Murano e di Burano ma non colloca alcun abitato entro i due gruppi di isole, perciò entrambe sono etichette nell’840 circa."
+    },
+    "settle": {
+      "en": "A dated excavation or document of the 9th century that locates a settlement on Murano or Burano.",
+      "it": "Uno scavo o un documento datato del IX secolo che localizzi un abitato a Murano o a Burano."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md"
+    ]
+  },
+  {
+    "id": "c1000-civitas-extent",
+    "places": [
+      "palazzo-ducale",
+      "arsenale"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Pietro Tribuno’s wall of 897 ran from the head of the rio di Castello to Santa Maria Zobenigo. Lorenzoni and Dorigo read the rio as the ducal castle’s; Lorenzoni reports that almost all historians since Monticolo read it as Olivolo’s, giving a wall from the area of today’s Arsenale. The proposed c. 1000 edition follows the first reading as a conjectural extent.",
+      "it": "Il muro di Pietro Tribuno dell’897 andava dal capo del rio di Castello a Santa Maria Zobenigo. Lorenzoni e Dorigo leggono il rio come quello del castello ducale; Lorenzoni riferisce che quasi tutti gli storici da Monticolo in poi lo leggono come quello di Olivolo, con un muro dalla zona dell’attuale Arsenale. L’edizione proposta del 1000 circa segue la prima lettura come estensione congetturale."
+    },
+    "settle": {
+      "en": "Remains of the wall, or a document that locates the caput rivuli de Castello.",
+      "it": "Resti del muro, o un documento che localizzi il caput rivuli de Castello."
+    },
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
+    ]
+  }
+]

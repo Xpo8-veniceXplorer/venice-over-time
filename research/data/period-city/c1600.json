@@ -1,0 +1,1119 @@
+{
+  "id": "c1600",
+  "title": {
+    "en": "Venice c. 1600",
+    "it": "Venezia intorno al 1600"
+  },
+  "status": "research",
+  "method": "research/notes/city/period-city-1600.md",
+  "proposedEdition": "c1600",
+  "editionIdNote": "scripts/research-directory.mjs does not list c1600 yet; the id is a proposal.",
+  "buildRule": {
+    "en": "Build back from c. 1729: revert every change dated after 1600, add back buildings standing in 1600 and gone by 1729, then check against a plan or view of 1597–1630.",
+    "it": "Costruire a ritroso dal 1729 circa: annullare ogni cambiamento datato dopo il 1600, ripristinare gli edifici esistenti nel 1600 e scomparsi entro il 1729, quindi verificare su una pianta o veduta del 1597–1630."
+  },
+  "stateLegend": {
+    "complete": "Standing in 1600.",
+    "under-construction": "Begun but not finished in 1600.",
+    "absent": "Not yet begun in 1600.",
+    "standing": "An earlier building still standing in 1600 that the c. 1729 geometry has replaced.",
+    "unknown-extent": "Begun before 1600; the extent in 1600 is not known.",
+    "partly-filled": "Reclamation begun before 1600 and not finished."
+  },
+  "sources": {
+    "procuratoria-campanile": {
+      "title": "Procuratoria di San Marco, ‘Campanile’",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/"
+    },
+    "procuratoria-loggetta": {
+      "title": "Procuratoria di San Marco, ‘La Loggetta’",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/la-loggetta/"
+    },
+    "itwiki-orologio": {
+      "title": "Italian Wikipedia, ‘Torre dell’Orologio (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Torre_dell'Orologio_(Venezia)"
+    },
+    "muve-palace": {
+      "title": "MUVE, Palazzo Ducale, ‘Building and history’",
+      "url": "https://palazzoducale.visitmuve.it/en/building-and-history/"
+    },
+    "muve-prigioni": {
+      "title": "MUVE, Palazzo Ducale, ‘Le Prigioni’",
+      "url": "https://palazzoducale.visitmuve.it/percorsi-e-collezioni/le-prigioni/"
+    },
+    "mic-prigioni": {
+      "title": "Ministero della cultura, ‘Palazzo delle prigioni’",
+      "url": "https://cultura.gov.it/luogo/palazzo-delle-prigioni"
+    },
+    "itwiki-sospiri": {
+      "title": "Italian Wikipedia, ‘Ponte dei Sospiri’",
+      "url": "https://it.wikipedia.org/wiki/Ponte_dei_Sospiri"
+    },
+    "cgv-fabbriche-vecchie": {
+      "title": "Canal Grande di Venezia, catalogue, ‘Fabbriche Vecchie di Rialto’",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/57-fabbriche-vecchie"
+    },
+    "cgv-fabbriche-nuove": {
+      "title": "Canal Grande di Venezia, catalogue, ‘Fabbriche Nuove di Rialto’",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove"
+    },
+    "cgv-grimani": {
+      "title": "Canal Grande di Venezia, catalogue, ‘Palazzo Grimani di San Luca’",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/152-palazzo-grimani-di-san-luca"
+    },
+    "wga-grimani": {
+      "title": "Web Gallery of Art, Rusconi, Palazzo Grimani exterior",
+      "url": "https://www.wga.hu/html/r/rusconi1/grimani.html"
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi, ‘The Medieval Rialto’ (2023)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
+    },
+    "itwiki-vendramin": {
+      "title": "Italian Wikipedia, ‘Ca’ Vendramin Calergi’",
+      "url": "https://it.wikipedia.org/wiki/Ca%27_Vendramin_Calergi"
+    },
+    "itwiki-corner": {
+      "title": "Italian Wikipedia, ‘Palazzo Corner della Ca’ Granda’",
+      "url": "https://it.wikipedia.org/wiki/Palazzo_Corner_della_Ca%27_Granda"
+    },
+    "vm-novissimo": {
+      "title": "veneziamuseo.it, ‘Arsenal novissimo’",
+      "url": "http://www.veneziamuseo.it/ARSENAL/schede_arsenal/arsenal_novissimo.htm"
+    },
+    "vm-novissimetta": {
+      "title": "veneziamuseo.it, ‘Tesoni de novissimetta’",
+      "url": "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/novissimetta.htm"
+    },
+    "vm-tana": {
+      "title": "veneziamuseo.it, ‘Tana e tanetta’",
+      "url": "https://www.veneziamuseo.it/ARSENAL/schede_arsenal/tana_tanetta.htm"
+    },
+    "vtf-arsenale": {
+      "title": "Venice the Future, ‘L’Arsenale di Venezia’",
+      "url": "https://www.venicethefuture.com/schede/it/316-aliusid=316.htm"
+    },
+    "itwiki-procuratie-nuove": {
+      "title": "Italian Wikipedia, ‘Procuratie’ (Procuratie Nuove)",
+      "url": "https://it.wikipedia.org/wiki/Procuratie_Nuove"
+    },
+    "events": {
+      "title": "Dated events for the citywide rebuild",
+      "url": "research/data/period-city/events.json"
+    },
+    "city-landmarks": {
+      "title": "City landmarks",
+      "url": "research/notes/city/city-landmarks.md"
+    }
+  },
+  "sourceImages": [
+    {
+      "id": "scolari-venetia",
+      "recommended": true,
+      "title": "Venetia",
+      "creator": "Anonymous engraver; Stefano Scolari, publisher",
+      "date": "1603–1655 (museum)",
+      "institution": "Rijksmuseum, RP-P-1952-235",
+      "url": "https://www.rijksmuseum.nl/en/collection/object/Plattegrond-van-Venetie--dd80e1521e14c3b3480a11d587384621",
+      "fileUrl": "https://commons.wikimedia.org/wiki/File:Plattegrond_van_Venetië_Venetia_(titel_op_object),_RP-P-1952-235.jpg",
+      "pixels": [
+        7874,
+        4686
+      ],
+      "licence": "Public domain (Rijksmuseum)",
+      "shows": {
+        "en": "Bird’s-eye plan of the whole city with buildings in elevation, north up, engraved from two plates on four sheets, 578 × 982 mm.",
+        "it": "Pianta a volo d’uccello di tutta la città con edifici in alzato, nord in alto, incisa da due lastre su quattro fogli, 578 × 982 mm."
+      },
+      "grades": {
+        "presence": "B",
+        "form": "B",
+        "footprint": "none",
+        "appliesTo": "The state the plate depicts, dated 1603–1655 by the museum."
+      },
+      "editionUse": {
+        "en": "Source link and comparison for c. 1600. An attribute of the edition is graded B from this plan only where feature-level evidence, such as a dated record, shows that the depicted state already stood in 1600. Otherwise the plan supports C.",
+        "it": "Collegamento alla fonte e termine di confronto per il 1600 circa. Un attributo dell’edizione riceve grado B da questa pianta solo dove prove relative al singolo elemento, come un documento datato, mostrano che lo stato raffigurato esisteva già nel 1600. Altrimenti la pianta sostiene il grado C."
+      },
+      "caveat": {
+        "en": "Wide date window; relation to Salvioni’s plan of 1597 unsettled.",
+        "it": "Finestra di datazione ampia; rapporto con la pianta di Salvioni del 1597 non chiarito."
+      }
+    },
+    {
+      "id": "arzenti-view",
+      "recommended": false,
+      "title": "View of Venice",
+      "creator": "Gian Battista Arzenti",
+      "date": "1620–1630",
+      "institution": "Museo Correr, Cl. XVI n. 0020",
+      "url": "https://commons.wikimedia.org/wiki/File:(Venice)_Veduta_di_Venezia_-_Gian_Battista_Arzenti_-_Museo_Correr.jpg",
+      "pixels": [
+        9625,
+        3640
+      ],
+      "licence": "Public-domain painting; photograph released on Commons",
+      "shows": {
+        "en": "Colour bird’s-eye view; the stone Rialto bridge, the Piazza and the Arsenale are legible.",
+        "it": "Veduta a colori a volo d’uccello; sono leggibili il ponte di Rialto in pietra, la Piazza e l’Arsenale."
+      },
+      "grades": {
+        "presence": "B",
+        "colour": "B",
+        "footprint": "none",
+        "appliesTo": "The state the painting depicts, 1620–1630."
+      },
+      "editionUse": {
+        "en": "Colour comparison for c. 1600. A colour it shows is graded B for the edition only where feature-level evidence shows the surface was unchanged between 1600 and the painting. Otherwise it supports C.",
+        "it": "Termine di confronto per i colori del 1600 circa. Un colore che mostra riceve grado B per l’edizione solo dove prove relative al singolo elemento mostrano che la superficie non era cambiata tra il 1600 e il dipinto. Altrimenti sostiene il grado C."
+      },
+      "caveat": {
+        "en": "20–30 years after 1600 and schematic.",
+        "it": "20–30 anni dopo il 1600 e schematica."
+      }
+    },
+    {
+      "id": "franco-venetia",
+      "recommended": false,
+      "title": "Venetia",
+      "creator": "Anonymous copy after Giacomo Franco; this impression with the address of Stefano Mozzi Scolari",
+      "date": "Impression 1640–1660 (fifth of seven states); prototype 1597",
+      "prototype": {
+        "en": "Giacomo Franco’s engraved plan of 1597. The copy’s first state is undated and later than 1597; Valegio and Doino reprinted it around 1611.",
+        "it": "La pianta incisa da Giacomo Franco nel 1597. Il primo stato della copia non è datato ed è posteriore al 1597; Valegio e Doino la ristamparono intorno al 1611."
+      },
+      "institution": "Dealer record only",
+      "url": "https://www.antiquarius.it/it/cartografia-rara/9928-venetia.html",
+      "licence": "No open copy found",
+      "caveat": {
+        "en": "The linked impression is a 17th-century state of a copy, not Franco’s plan of 1597. The dealer cites Schulz (1970), p. 61, nn. 60–63, as Swaen does for the plan it attributes to Scolari after Salvioni, so both records appear to describe the same plate.",
+        "it": "L’esemplare collegato è uno stato seicentesco di una copia, non la pianta di Franco del 1597. Il venditore cita Schulz (1970), p. 61, nn. 60–63, come Swaen per la pianta che attribuisce a Scolari da Salvioni, perciò le due schede sembrano descrivere la stessa lastra."
+      }
+    },
+    {
+      "id": "salvioni-1597",
+      "recommended": false,
+      "title": "Plan of Venice",
+      "creator": "Bernardo Salvioni",
+      "date": "1597",
+      "institution": "Not found in an open collection",
+      "url": "https://www.swaen.com/listing/venetia/23189",
+      "licence": "No open copy found"
+    },
+    {
+      "id": "merian-1636",
+      "recommended": false,
+      "title": "Bird’s-eye view of Venice",
+      "creator": "Matthäus Merian",
+      "date": "1636",
+      "institution": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:1636_bird%27s_eye_view_of_Venice_by_Matth%C3%A4us_Merian.jpg",
+      "licence": "Public domain",
+      "caveat": {
+        "en": "Too late for c. 1600.",
+        "it": "Troppo tarda per il 1600 circa."
+      }
+    }
+  ],
+  "changes": [
+    {
+      "id": "campanile-spire-1513",
+      "name": {
+        "en": "Campanile belfry and gilded spire rebuilt; angel set on 6 July 1513",
+        "it": "Cella campanaria e cuspide dorata ricostruite; angelo posto il 6 luglio 1513"
+      },
+      "area": "san-marco",
+      "earliest": 1511,
+      "latest": 1513,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "procuratoria-campanile",
+        "city-landmarks"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "1500 shows the plank roof; later editions show the spire.",
+        "it": "Il 1500 mostra il tetto di tavole; le edizioni successive mostrano la cuspide."
+      }
+    },
+    {
+      "id": "procuratie-vecchie",
+      "name": {
+        "en": "Procuratie Vecchie rebuilt",
+        "it": "Ricostruzione delle Procuratie Vecchie"
+      },
+      "area": "san-marco",
+      "earliest": 1514,
+      "latest": 1538,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "procuratie-vecchie-rebuilt"
+      ]
+    },
+    {
+      "id": "san-geminiano",
+      "name": {
+        "en": "San Geminiano rebuilt",
+        "it": "Ricostruzione di San Geminiano"
+      },
+      "area": "san-marco",
+      "earliest": 1505,
+      "latest": 1557,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "san-geminiano-rebuilt"
+      ]
+    },
+    {
+      "id": "zecca",
+      "name": {
+        "en": "Zecca rebuilt by Sansovino",
+        "it": "Zecca di Sansovino"
+      },
+      "area": "san-marco",
+      "earliest": 1536,
+      "latest": 1545,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "zecca-rebuilt"
+      ]
+    },
+    {
+      "id": "libreria",
+      "name": {
+        "en": "Libreria Sansoviniana",
+        "it": "Libreria Sansoviniana"
+      },
+      "area": "san-marco",
+      "earliest": 1537,
+      "latest": 1588,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "libreria-sansoviniana-built"
+      ]
+    },
+    {
+      "id": "loggetta",
+      "name": {
+        "en": "Loggetta",
+        "it": "Loggetta"
+      },
+      "area": "san-marco",
+      "earliest": 1537,
+      "latest": 1549,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "procuratoria-loggetta",
+        "procuratoria-campanile"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      },
+      "note": {
+        "en": "The campanile page dates its placing to July 1542.",
+        "it": "La pagina del campanile ne data la collocazione al luglio 1542."
+      }
+    },
+    {
+      "id": "procuratie-nuove-site",
+      "name": {
+        "en": "Old south side demolished",
+        "it": "Demolizione del vecchio lato sud"
+      },
+      "area": "san-marco",
+      "earliest": 1581,
+      "latest": 1591,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "procuratie-nuove-site-cleared"
+      ]
+    },
+    {
+      "id": "procuratie-nuove",
+      "name": {
+        "en": "Procuratie Nuove",
+        "it": "Procuratie Nuove"
+      },
+      "area": "san-marco",
+      "earliest": 1583,
+      "latest": 1660,
+      "stateAt1600": "under-construction",
+      "partialState": {
+        "arcadesToModelAt1600": 10,
+        "from": "the Library end",
+        "grade": "C",
+        "text": {
+          "en": "The first ten arcades, at the Library end, stood when Scamozzi was dismissed in 1597. Twenty stood by 1611. Progress between 1597 and 1611 is open.",
+          "it": "Le prime dieci arcate, dal lato della Libreria, erano realizzate al licenziamento di Scamozzi nel 1597. Entro il 1611 se ne contavano venti. L’avanzamento tra il 1597 e il 1611 resta aperto."
+        }
+      },
+      "sourceIds": [
+        "events",
+        "itwiki-procuratie-nuove"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Cut the c. 1729 form back to the first ten arcades at the Library end (C). The register calls them bays.",
+        "it": "Ridurre la forma del 1729 circa alle prime dieci arcate dal lato della Libreria (C). Il registro le chiama campate."
+      },
+      "eventIds": [
+        "procuratie-nuove-built"
+      ]
+    },
+    {
+      "id": "torre-orologio",
+      "name": {
+        "en": "Torre dell’Orologio with the 1506 wings",
+        "it": "Torre dell’Orologio con le ali del 1506"
+      },
+      "area": "san-marco",
+      "earliest": 1496,
+      "latest": 1506,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "itwiki-orologio"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Show without the additions of 1757.",
+        "it": "Rappresentare senza le aggiunte del 1757."
+      }
+    },
+    {
+      "id": "doges-palace-canal-wing",
+      "name": {
+        "en": "Doge’s Palace canal wing",
+        "it": "Ala del Palazzo Ducale sul rio"
+      },
+      "area": "san-marco",
+      "earliest": 1483,
+      "latest": 1565,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "muve-palace"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by doges-palace.json. The 1574 and 1577 fires changed rooms, not the outside.",
+        "it": "Coperto da doges-palace.json. Gli incendi del 1574 e del 1577 colpirono le sale, non l’esterno."
+      }
+    },
+    {
+      "id": "prigioni-nuove",
+      "name": {
+        "en": "Prigioni Nuove",
+        "it": "Prigioni Nuove"
+      },
+      "area": "castello",
+      "earliest": 1589,
+      "latest": 1614,
+      "stateAt1600": "under-construction",
+      "sourceIds": [
+        "mic-prigioni"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      },
+      "note": {
+        "en": "Designed 1563 by Rusconi; resumed 1589 by Antonio da Ponte; finished 1614 by Antonio and Tommaso Contin.",
+        "it": "Progettate nel 1563 da Rusconi; riprese nel 1589 da Antonio da Ponte; ultimate nel 1614 da Antonio e Tommaso Contin."
+      }
+    },
+    {
+      "id": "ponte-dei-sospiri",
+      "name": {
+        "en": "Ponte dei Sospiri",
+        "it": "Ponte dei Sospiri"
+      },
+      "area": "san-marco",
+      "earliest": 1600,
+      "latest": 1614,
+      "stateAt1600": "absent",
+      "sourceIds": [
+        "itwiki-sospiri",
+        "muve-prigioni"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Leave out of c. 1600.",
+        "it": "Escludere dal 1600 circa."
+      },
+      "note": {
+        "en": "1600–1603 against 1614.",
+        "it": "1600–1603 contro 1614."
+      }
+    },
+    {
+      "id": "fabbriche-vecchie",
+      "name": {
+        "en": "Fabbriche Vecchie di Rialto",
+        "it": "Fabbriche Vecchie di Rialto"
+      },
+      "area": "san-polo",
+      "earliest": 1520,
+      "latest": 1522,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "cgv-fabbriche-vecchie"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      }
+    },
+    {
+      "id": "camerlenghi",
+      "name": {
+        "en": "Palazzo dei Camerlenghi rebuilt and enlarged",
+        "it": "Ricostruzione e ampliamento del Palazzo dei Camerlenghi"
+      },
+      "area": "san-polo",
+      "earliest": 1520,
+      "latest": 1529,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "agazzi-2023"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "c. 1729 frontage exists in src/camerlenghi-frontage.js.",
+        "it": "La facciata del 1729 circa esiste in src/camerlenghi-frontage.js."
+      }
+    },
+    {
+      "id": "fabbriche-nuove",
+      "name": {
+        "en": "Fabbriche Nuove di Rialto",
+        "it": "Fabbriche Nuove di Rialto"
+      },
+      "area": "san-polo",
+      "earliest": 1554,
+      "latest": 1556,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "cgv-fabbriche-nuove"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      }
+    },
+    {
+      "id": "rialto-stone-bridge",
+      "name": {
+        "en": "Stone Rialto bridge",
+        "it": "Ponte di Rialto in pietra"
+      },
+      "area": "san-polo",
+      "earliest": 1588,
+      "latest": 1591,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "A",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "rialto-stone-bridge"
+      ]
+    },
+    {
+      "id": "san-giacomo-di-rialto",
+      "name": {
+        "en": "San Giacomo di Rialto replanned",
+        "it": "Trasformazione di San Giacomo di Rialto"
+      },
+      "area": "san-polo",
+      "earliest": 1601,
+      "latest": 1601,
+      "stateAt1600": "absent",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Revert to the earlier form.",
+        "it": "Ripristinare la forma precedente."
+      },
+      "eventIds": [
+        "san-giacomo-di-rialto-replanned"
+      ]
+    },
+    {
+      "id": "fondaco-dei-tedeschi",
+      "name": {
+        "en": "Fondaco dei Tedeschi rebuilt after the fire of 1505",
+        "it": "Fondaco dei Tedeschi ricostruito dopo l’incendio del 1505"
+      },
+      "area": "san-marco",
+      "earliest": 1505,
+      "latest": null,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "city-landmarks"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the Fondaco model. Completion year not checked.",
+        "it": "Coperto dal modello del Fondaco. Anno di completamento non verificato."
+      }
+    },
+    {
+      "id": "ca-vendramin",
+      "name": {
+        "en": "Ca’ Vendramin Calergi",
+        "it": "Ca’ Vendramin Calergi"
+      },
+      "area": "cannaregio",
+      "earliest": 1481,
+      "latest": 1509,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "itwiki-vendramin"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      },
+      "note": {
+        "en": "Without Scamozzi’s wing of 1614.",
+        "it": "Senza l’ala di Scamozzi del 1614."
+      }
+    },
+    {
+      "id": "ca-corner",
+      "name": {
+        "en": "Ca’ Corner della Ca’ Granda",
+        "it": "Ca’ Corner della Ca’ Granda"
+      },
+      "area": "san-marco",
+      "earliest": 1532,
+      "latest": null,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "itwiki-corner"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "c. 1729 stock. Completion year open.",
+        "it": "Patrimonio del 1729 circa. Anno di completamento aperto."
+      },
+      "note": {
+        "en": "Authorised after 1532; Sansovino engaged 1537; estimate filed 1543 (Morresi 2000, via Wikipedia).",
+        "it": "Autorizzato dopo il 1532; Sansovino incaricato nel 1537; stima depositata nel 1543 (Morresi 2000, tramite Wikipedia)."
+      }
+    },
+    {
+      "id": "palazzo-grimani",
+      "name": {
+        "en": "Palazzo Grimani di San Luca",
+        "it": "Palazzo Grimani di San Luca"
+      },
+      "area": "san-marco",
+      "earliest": 1556,
+      "latest": 1575,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "cgv-grimani",
+        "wga-grimani"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "c. 1729 stock.",
+        "it": "Patrimonio del 1729 circa."
+      },
+      "note": {
+        "en": "Start 1556–1557 or 1561.",
+        "it": "Inizio 1556–1557 o 1561."
+      }
+    },
+    {
+      "id": "redentore",
+      "name": {
+        "en": "Il Redentore",
+        "it": "Il Redentore"
+      },
+      "area": "giudecca",
+      "earliest": 1577,
+      "latest": 1592,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "redentore-built"
+      ]
+    },
+    {
+      "id": "zitelle",
+      "name": {
+        "en": "Le Zitelle",
+        "it": "Le Zitelle"
+      },
+      "area": "giudecca",
+      "earliest": 1581,
+      "latest": 1588,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "zitelle-built",
+        "zitelle-church-built"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": {
+        "en": "San Giorgio Maggiore by Palladio",
+        "it": "San Giorgio Maggiore di Palladio"
+      },
+      "area": "san-marco",
+      "earliest": 1565,
+      "latest": 1611,
+      "stateAt1600": "under-construction",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Body complete; façade under way or not begun. The old campanile stands.",
+        "it": "Corpo completato; facciata in corso o non iniziata. Resta il vecchio campanile."
+      },
+      "eventIds": [
+        "san-giorgio-maggiore-church",
+        "san-giorgio-campanile-rebuilt"
+      ]
+    },
+    {
+      "id": "trinita",
+      "name": {
+        "en": "Santissima Trinità at the Dogana point",
+        "it": "Santissima Trinità alla punta della Dogana"
+      },
+      "area": "dorsoduro",
+      "earliest": null,
+      "latest": 1631,
+      "stateAt1600": "standing",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Restore it; the Salute is absent.",
+        "it": "Ripristinarla; la Salute è assente."
+      },
+      "eventIds": [
+        "trinita-cleared-for-salute",
+        "salute-built"
+      ]
+    },
+    {
+      "id": "dogana-earlier",
+      "name": {
+        "en": "Earlier Dogana da Mar",
+        "it": "Dogana da Mar precedente"
+      },
+      "area": "dorsoduro",
+      "earliest": null,
+      "latest": 1676,
+      "stateAt1600": "standing",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Revert to the earlier building.",
+        "it": "Ripristinare l’edificio precedente."
+      },
+      "eventIds": [
+        "dogana-da-mar-built"
+      ]
+    },
+    {
+      "id": "arsenale-novissimo",
+      "name": {
+        "en": "Arsenale Novissimo slips (San Cristoforo 1527, Novissima Granda and Loreto 1544, Novissimetta from 1545)",
+        "it": "Tezoni dell’Arsenale Novissimo (San Cristoforo 1527, Novissima Granda e Loreto 1544, Novissimetta dal 1545)"
+      },
+      "area": "castello",
+      "earliest": 1527,
+      "latest": null,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "vm-novissimo",
+        "vm-novissimetta"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Not in events.json. The c. 1729 stock carries the later form; an event row is needed.",
+        "it": "Assente da events.json. Il patrimonio del 1729 circa ha la forma successiva; serve una riga di evento."
+      }
+    },
+    {
+      "id": "gaggiandre",
+      "name": {
+        "en": "Gaggiandre",
+        "it": "Gaggiandre"
+      },
+      "area": "castello",
+      "earliest": 1568,
+      "latest": 1573,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "vtf-arsenale"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "c. 1729 Arsenale.",
+        "it": "Arsenale del 1729 circa."
+      },
+      "note": {
+        "en": "Secondary only.",
+        "it": "Solo fonte secondaria."
+      }
+    },
+    {
+      "id": "corderie",
+      "name": {
+        "en": "Corderie (Tana) rebuilt, 315 m",
+        "it": "Ricostruzione delle Corderie (Tana), 315 m"
+      },
+      "area": "castello",
+      "earliest": 1579,
+      "latest": 1583,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "vm-tana"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "c. 1729 Arsenale.",
+        "it": "Arsenale del 1729 circa."
+      }
+    },
+    {
+      "id": "san-francesco-della-vigna",
+      "name": {
+        "en": "San Francesco della Vigna and its campanile",
+        "it": "San Francesco della Vigna e il suo campanile"
+      },
+      "area": "castello",
+      "earliest": 1534,
+      "latest": 1582,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "san-francesco-della-vigna-rebuilt",
+        "san-francesco-della-vigna-campanile-built"
+      ]
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "name": {
+        "en": "San Pietro di Castello rebuilt",
+        "it": "Ricostruzione di San Pietro di Castello"
+      },
+      "area": "castello",
+      "earliest": 1596,
+      "latest": 1619,
+      "stateAt1600": "under-construction",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Mark as a site.",
+        "it": "Indicare come cantiere."
+      },
+      "eventIds": [
+        "san-pietro-di-castello-rebuilt"
+      ]
+    },
+    {
+      "id": "san-lorenzo",
+      "name": {
+        "en": "San Lorenzo rebuilt",
+        "it": "Ricostruzione di San Lorenzo"
+      },
+      "area": "castello",
+      "earliest": 1592,
+      "latest": 1602,
+      "stateAt1600": "under-construction",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Mark as a site.",
+        "it": "Indicare come cantiere."
+      },
+      "eventIds": [
+        "san-lorenzo-rebuilt"
+      ]
+    },
+    {
+      "id": "san-giorgio-dei-greci",
+      "name": {
+        "en": "San Giorgio dei Greci",
+        "it": "San Giorgio dei Greci"
+      },
+      "area": "castello",
+      "earliest": 1539,
+      "latest": 1577,
+      "stateAt1600": "complete",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "C",
+      "atlasCoverage": {
+        "en": "Covered by the event: 1500 shows the earlier state, c. 1729 the later one.",
+        "it": "Coperto dall’evento: il 1500 mostra lo stato precedente, il 1729 circa quello successivo."
+      },
+      "eventIds": [
+        "san-giorgio-dei-greci-built"
+      ]
+    },
+    {
+      "id": "zattere-quay",
+      "name": {
+        "en": "Zattere stone quay",
+        "it": "Fondamenta delle Zattere"
+      },
+      "area": "dorsoduro",
+      "earliest": 1520,
+      "latest": 1729,
+      "stateAt1600": "unknown-extent",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Show a partial quay marked uncertain.",
+        "it": "Rappresentare una fondamenta parziale segnata come incerta."
+      },
+      "eventIds": [
+        "zattere-quay"
+      ]
+    },
+    {
+      "id": "fondamente-nove-quay",
+      "name": {
+        "en": "Fondamente Nove quay",
+        "it": "Fondamente Nove"
+      },
+      "area": "cannaregio",
+      "earliest": 1588,
+      "latest": 1607,
+      "stateAt1600": "under-construction",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Partial; extent in 1600 open.",
+        "it": "Parziale; estensione nel 1600 aperta."
+      },
+      "eventIds": [
+        "fondamente-nove-quay"
+      ]
+    },
+    {
+      "id": "fondamente-nove-sacche",
+      "name": {
+        "en": "Sacche behind the Fondamente Nove",
+        "it": "Sacche dietro le Fondamente Nove"
+      },
+      "area": "cannaregio",
+      "earliest": 1588,
+      "latest": 1641,
+      "stateAt1600": "partly-filled",
+      "sourceIds": [
+        "events"
+      ],
+      "dateGrade": "B",
+      "atlasCoverage": {
+        "en": "Reclaimed ground with few buildings.",
+        "it": "Terreno bonificato con pochi edifici."
+      },
+      "eventIds": [
+        "fondamente-nove-sacche-filled"
+      ]
+    }
+  ],
+  "otherCompleteEventIds": [
+    "san-salvador-rebuilt",
+    "san-sebastiano-rebuilt",
+    "san-zulian-rebuilt",
+    "san-fantin-rebuilt",
+    "santi-apostoli-rebuilt",
+    "san-trovaso-rebuilt",
+    "san-felice-rebuilt",
+    "san-giuseppe-di-castello-built",
+    "san-martino-castello-rebuilt",
+    "san-giovanni-di-malta-rebuilt",
+    "san-gallo-church-built",
+    "san-francesco-di-paola-rebuilt",
+    "ospedaletto-church-built",
+    "san-giovanni-grisostomo-campanile-built",
+    "santo-stefano-campanile-restored",
+    "carmini-chancel-rebuilt",
+    "san-rocco-dome-completed",
+    "scuola-dalmata-seat-built",
+    "san-giovanni-in-bragora-rebuilt",
+    "palazzo-soranzo-cappello-built"
+  ],
+  "underWayEventIds": [
+    "san-nicola-da-tolentino-built",
+    "san-luca-rebuilt",
+    "teatro-san-luca-built"
+  ],
+  "revertFromC1729EventIds": [
+    "santa-maria-formosa-campanile-built",
+    "angelo-raffaele-rebuilt",
+    "san-beneto-rebuilt",
+    "teatro-san-moise-built",
+    "ca-pesaro-built",
+    "trinita-cleared-for-salute",
+    "salute-built",
+    "san-moise-rebuilt",
+    "ghetto-novissimo",
+    "sant-antonin-rebuilt",
+    "teatro-san-samuele-built",
+    "santa-maria-di-nazareth-built",
+    "teatro-sant-angelo-built",
+    "dogana-da-mar-built",
+    "carmini-campanile-rebuilt",
+    "teatro-san-giovanni-grisostomo-built",
+    "santa-maria-del-giglio-restored",
+    "san-vidal-rebuilt",
+    "san-samuele-restructured",
+    "santa-sofia-restructured",
+    "eremite-church-built",
+    "san-marziale-rebuilt",
+    "santa-maria-della-fava-rebuilt",
+    "san-giacomo-di-rialto-replanned",
+    "palazzo-mocenigo-san-stae-enlarged"
+  ],
+  "editionNote": {
+    "title": {
+      "en": "c. 1600 · Palladio and the stone Rialto",
+      "it": "1600 circa · Palladio e il Rialto di pietra"
+    },
+    "note": {
+      "en": "By 1600 the stone Rialto bridge of 1588–1591 spans the Grand Canal, and Palladio’s Redentore and San Giorgio Maggiore face the basin. Sansovino’s Library, Mint and Loggetta frame the Piazzetta, while the Procuratie Nuove and the new prisons are still rising. Built back from the c. 1729 plan with dated records and checked against plans of 1597–1630.",
+      "it": "Nel 1600 il ponte di Rialto in pietra, costruito nel 1588–1591, scavalca il Canal Grande, e il Redentore e San Giorgio Maggiore di Palladio guardano il bacino. La Libreria, la Zecca e la Loggetta di Sansovino incorniciano la Piazzetta, mentre le Procuratie Nuove e le nuove prigioni sono ancora in costruzione. Ricostruzione a ritroso dalla pianta del 1729 circa con documenti datati, verificata su piante del 1597–1630."
+    }
+  },
+  "openItems": [
+    {
+      "id": "procuratie-nuove-bays-1600",
+      "text": {
+        "en": "How many Procuratie Nuove arcades beyond the ten of 1597 stood in 1600.",
+        "it": "Quante arcate delle Procuratie Nuove, oltre alle dieci del 1597, fossero già realizzate entro il 1600."
+      }
+    },
+    {
+      "id": "quays-1600",
+      "text": {
+        "en": "Extent of the Zattere and Fondamente Nove quays in 1600.",
+        "it": "Estensione delle fondamenta delle Zattere e delle Fondamente Nove nel 1600."
+      }
+    },
+    {
+      "id": "san-giorgio-facade-1600",
+      "text": {
+        "en": "Whether San Giorgio’s façade was begun by 1600.",
+        "it": "Se la facciata di San Giorgio fosse iniziata entro il 1600."
+      }
+    },
+    {
+      "id": "scolari-plate",
+      "text": {
+        "en": "Date and model of the Scolari plate; an open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the copy after Franco.",
+        "it": "Data e modello della lastra di Scolari; una copia libera della pianta di Salvioni (1597), di quella di Franco (1597) o di uno stato antico della copia da Franco."
+      }
+    },
+    {
+      "id": "bridge-of-sighs",
+      "text": {
+        "en": "Bridge of Sighs: 1600–1603 or 1614.",
+        "it": "Ponte dei Sospiri: 1600–1603 o 1614."
+      }
+    },
+    {
+      "id": "event-rows",
+      "text": {
+        "en": "Event rows for the Loggetta, Prigioni, Fabbriche Vecchie and Nuove, Ca’ Vendramin and the Arsenale slips.",
+        "it": "Righe di evento per la Loggetta, le Prigioni, le Fabbriche Vecchie e Nuove, Ca’ Vendramin e i tezoni dell’Arsenale."
+      }
+    }
+  ]
+}

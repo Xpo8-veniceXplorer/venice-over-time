@@ -1,0 +1,2070 @@
+{
+  "id": "early-settlement",
+  "title": {
+    "en": "Settlement at Rivoalto and in the lagoon, c. 700 and c. 840",
+    "it": "Insediamenti a Rivoalto e in laguna, 700 circa e 840 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-700-840.md",
+  "editions": [
+    "c700",
+    "c840"
+  ],
+  "conjecturalRule": {
+    "en": "Before 1500 conjectural settlement massing may show a documented settlement at grade D for footprint, height and roof, in a distinct conjectural style that can be switched off. Its position is grade C or better where a document or excavation locates the nucleus. Unlocated places are labels.",
+    "it": "Prima del 1500 un volume insediativo congetturale può rappresentare un insediamento documentato con grado D per sagoma, altezza e copertura, in uno stile congetturale distinto e disattivabile. La posizione ha grado C o migliore dove un documento o uno scavo localizza il nucleo. I luoghi non localizzati sono etichette."
+  },
+  "massingStates": {
+    "default-on": "Drawn by default in the conjectural style.",
+    "optional-off": "Available but off by default, because no house of the edition’s date was excavated there.",
+    "label": "Name only, no geometry."
+  },
+  "detailedSiteNote": "A record with detailedSite carries no conjectural massing. Its geometry and its footprint, height and roof grades are those of the named features in the named file. Conjectural houses at every nucleus stay outside the footprints of the detailed sites in early-ducal.json, early-rivoalto.json and early-north.json, such as the churches of San Zaccaria, San Lorenzo and Olivolo.",
+  "coordinateNote": "Coordinates are WGS84 [lng, lat]. radiusM is the uncertainty of the nucleus centre, not its size.",
+  "sources": {
+    "pactum-lotharii-840": {
+      "title": "Josip Banić (ed.), Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "Edition read online, 9 December 2026. The pact names the inhabitants (habitatoribus) of Rivoalto, the castle of Olivolo, Amoriani (Murano), Torcello, Ammiana and Burano, but places no settlement within any of them."
+    },
+    "early-ducal": {
+      "title": "Ducal centre, detailed site",
+      "url": "research/data/early-ducal.json",
+      "access": "Repository file. The c. 840 castrum, towers and hall, and the readings of the first San Marco."
+    },
+    "early-north": {
+      "title": "Northern lagoon, detailed sites",
+      "url": "research/data/early-north.json",
+      "access": "Repository file. Torcello excavation geometry, including the Area 5000 housing evidence and the first cathedral and baptistery."
+    },
+    "early-pact": {
+      "title": "Places of the Pactum Lotharii, c. 840",
+      "url": "research/data/early-pact.json",
+      "access": "Repository file. Island-group label positions for the places named in the pact."
+    },
+    "early-rivoalto": {
+      "title": "Rivoalto, excavations and early churches",
+      "url": "research/data/early-rivoalto.json",
+      "access": "Repository file. Excavation and church geometry for c. 700 and c. 840, including the canal fill under San Marco."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Full text read online, 9 December 2026. The online edition gives no page numbers."
+    },
+    "dorigo-1995": {
+      "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 9 December 2026."
+    },
+    "lorenzoni-1992": {
+      "title": "Giovanni Lorenzoni, ‘Espressioni d’arte: i principali monumenti architettonici’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "Full text read online, 9 December 2026."
+    },
+    "torcello-scavata-2": {
+      "title": "Diego Calaon, Camilla Sainati and Anita Granzo, ‘La sequenza e le fasi archeologiche dello scavo’, in Calaon, Zendri and Biscontin (eds), Torcello scavata 2 (2014)",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "Full chapter read online, 9 December 2026. Pages 59–60 (Area 5000), 72–75 (Area 1000) and 87–89 (Area 6000)."
+    },
+    "gelichi-calaon-comacchio": {
+      "title": "Sauro Gelichi, Diego Calaon, Claudio Negrelli and Elena Grandi, ‘The Mediterranean emporium of Comacchio and early medieval European trade’, Vita Antiqua",
+      "url": "https://vitaantiqua.org.ua/wp-content/uploads/2017/03/15VABYZGelichi-1.pdf",
+      "access": "Full text read online, 9 December 2026."
+    },
+    "gelichi-2008": {
+      "title": "Sauro Gelichi, ‘The future of Venice’s past and the archaeology of the north-eastern Adriatic emporia’ (Brepols, 2008)",
+      "url": "https://iris.unive.it/bitstream/10278/3823/1/Brepols_05_Gelichi1.pdf",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "gelichi-2010": {
+      "title": "Sauro Gelichi, ‘L’archeologia nella laguna veneziana e la nascita di una nuova città’, Reti Medievali Rivista 11 (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "gliozzo-2025": {
+      "title": "Elisabetta Gliozzo, Margherita Ferri and Elisa Braschi, Archaeological and Anthropological Sciences (2025)",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "cadamuro-2015": {
+      "title": "Cadamuro, Cianciosi and Negrelli, ‘Nuove comunità lagunari tra l’età di transizione e l’alto medioevo’, Reti Medievali Rivista 16 (2015)",
+      "url": "http://www.rmoa.unina.it/3167/1/472-1645-2-PB.pdf",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "saame-venezia-4": {
+      "title": "SAAME, Documenti veneziani, Venezia 4 (will of Giustiniano Particiaco)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "saame-venezia-5": {
+      "title": "SAAME, Documenti veneziani, Venezia 5 (will of Bishop Orso, 853)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "Cited through research/notes/early/early-700-840.md."
+    },
+    "svbrg-roof-coverings": {
+      "title": "Somerset Vernacular Building Research Group, ‘Roof coverings for vernacular buildings’",
+      "url": "https://svbrg.org.uk/roofcoverings.php",
+      "access": "Read online, 9 December 2026. Thatch: recommended pitch 50°, minimum 45°, maximum 60°."
+    },
+    "itwiki-murano-duomo": {
+      "title": "Italian Wikipedia, ‘Duomo di Murano’",
+      "url": "https://it.wikipedia.org/wiki/Duomo_di_Murano",
+      "access": "Read online, 9 December 2026. Coordinates and the 999 promissione, citing Lanfranchi and Zille (1958) and Ramelli (2000)."
+    },
+    "itwiki-burano": {
+      "title": "Italian Wikipedia, ‘Burano’",
+      "url": "https://it.wikipedia.org/wiki/Burano",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
+    "itwiki-mazzorbo": {
+      "title": "Italian Wikipedia, ‘Mazzorbo’",
+      "url": "https://it.wikipedia.org/wiki/Mazzorbo",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
+    "itwiki-poveglia": {
+      "title": "Italian Wikipedia, ‘Poveglia’",
+      "url": "https://it.wikipedia.org/wiki/Poveglia",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
+    "itwiki-san-servolo": {
+      "title": "Italian Wikipedia, ‘San Servolo’",
+      "url": "https://it.wikipedia.org/wiki/San_Servolo",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
+    "itwiki-san-lorenzo": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Lorenzo (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia)",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
+    "itwiki-san-teodoro": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Teodoro (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Teodoro_(Venezia)",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026. They locate the present church, not the early one."
+    },
+    "places": {
+      "title": "Atlas place register",
+      "url": "research/data/places.json",
+      "access": "Repository file. Coordinates from OpenStreetMap ways."
+    },
+    "medieval-edges": {
+      "title": "Edges of built ground, c. 1200 and c. 1346",
+      "url": "research/data/period-city/medieval-edges.json",
+      "access": "Repository file. Parish core coordinates from the OpenStreetMap extract."
+    },
+    "early-700-840": {
+      "title": "c. 700 and c. 840 · From scattered islands to Rivoalto",
+      "url": "research/notes/early/early-700-840.md",
+      "access": "Repository note. Excavation positions and dates."
+    },
+    "early-editions": {
+      "title": "Early place register",
+      "url": "src/early-editions.js",
+      "access": "Repository file. Early place coordinates."
+    }
+  },
+  "nuclei": [
+    {
+      "id": "ducal-centre",
+      "name": {
+        "en": "Ducal castrum and palace (detailed site)",
+        "it": "Castrum e palazzo ducale (sito di dettaglio)"
+      },
+      "kind": "ducal-seat",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "The seat is at Malamocco or earlier sites.",
+            "it": "La sede è a Malamocco o in sedi precedenti."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Seat at Rivoalto since about 811. The towered enclosure and the palace with its upper room are the detailed site, not conjectural massing.",
+            "it": "Sede a Rivoalto dall’811 circa. Il recinto turrito e il palazzo con la sala al piano superiore sono il sito di dettaglio, non volumi congetturali."
+          }
+        }
+      },
+      "detailedSite": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-castrum",
+          "ducal-castrum-towers",
+          "ducal-castrum-hall"
+        ]
+      },
+      "coordinate": [
+        12.34034,
+        45.43421
+      ],
+      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915. Label anchor only; the geometry is the detailed site.",
+      "coordinateSourceId": "places",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 810,
+        "latest": 811,
+        "text": {
+          "en": "Transfer of the seat to Rivoalto after Pepin’s attack, reported by Castagnetti. No primary record of the transfer was read.",
+          "it": "Trasferimento della sede a Rivoalto dopo l’attacco di Pipino, riferito da Castagnetti. Non è stato letto alcun documento primario del trasferimento."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "lorenzoni-1992",
+        "early-ducal",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ducal-centre-houses",
+      "name": {
+        "en": "Houses around the ducal centre",
+        "it": "Case attorno al centro ducale"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "The seat is not yet at Rivoalto.",
+            "it": "La sede non è ancora a Rivoalto."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Conjectural timber houses of the Rivoalto community around the ducal enclosure and the first San Marco, outside their footprints.",
+            "it": "Case lignee congetturali della comunità di Rivoalto attorno al recinto ducale e al primo San Marco, fuori dalle loro sagome."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.34034,
+        45.43421
+      ],
+      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915. Houses stand within the c. 840 nucleus extent and outside the excluded detailed-site footprints.",
+      "coordinateSourceId": "places",
+      "radiusM": 60,
+      "excludeFootprints": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-castrum",
+          "ducal-castrum-towers",
+          "ducal-castrum-hall",
+          "ducal-first-cattaneo",
+          "ducal-first-forlati",
+          "ducal-first-dorigo",
+          "ducal-first-dorigo-atrium",
+          "ducal-first-herzner"
+        ]
+      },
+      "firstSecureDate": {
+        "earliest": 840,
+        "latest": 840,
+        "text": {
+          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them.",
+          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale."
+        }
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "early-ducal"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "first-san-marco",
+      "name": {
+        "en": "First San Marco",
+        "it": "Primo San Marco"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not yet built.",
+            "it": "Non ancora costruito."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Church begun by Justinian and finished by Giovanni. Its plan is disputed; see the detailed site.",
+            "it": "Chiesa iniziata da Giustiniano e conclusa da Giovanni. La pianta è discussa; si veda il sito di dettaglio."
+          }
+        }
+      },
+      "detailedSite": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-first-cattaneo",
+          "ducal-first-forlati",
+          "ducal-first-dorigo",
+          "ducal-first-dorigo-atrium",
+          "ducal-first-herzner"
+        ]
+      },
+      "coordinate": [
+        12.33984,
+        45.43456
+      ],
+      "coordinateMethod": "Present basilica, OpenStreetMap way 138800932",
+      "coordinateSourceId": "places",
+      "radiusM": 40,
+      "firstSecureDate": {
+        "earliest": 829,
+        "latest": 832,
+        "text": {
+          "en": "Will of [829]; consecration 832 by the Procuratoria’s tradition.",
+          "it": "Testamento del [829]; consacrazione nell’832 secondo la tradizione della Procuratoria."
+        }
+      },
+      "sourceIds": [
+        "saame-venezia-4",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-teodoro",
+      "name": {
+        "en": "San Teodoro",
+        "it": "San Teodoro"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "contested",
+          "text": {
+            "en": "Attested only from the 10th century; burned in 976. Optional.",
+            "it": "Attestato solo dal X secolo; bruciato nel 976. Facoltativo."
+          }
+        }
+      },
+      "coordinate": [
+        12.340367,
+        45.43495
+      ],
+      "coordinateMethod": "Present church of San Teodoro beside the basilica; the early site is disputed",
+      "coordinateSourceId": "itwiki-san-teodoro",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": 976,
+        "latest": 976,
+        "text": {
+          "en": "Burned in the revolt of 976 (John the Deacon, via Lorenzoni).",
+          "it": "Bruciato nella rivolta del 976 (Giovanni diacono, tramite Lorenzoni)."
+        }
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "dorigo-1995"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "san-zaccaria",
+      "name": {
+        "en": "San Zaccaria",
+        "it": "San Zaccaria"
+      },
+      "kind": "monastery",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Monastery church in the will of [829]. Houses of its dependants around it.",
+            "it": "Chiesa monastica nel testamento del [829]. Case dei dipendenti attorno."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.34357,
+        45.43471
+      ],
+      "coordinateMethod": "Parish core of medieval-edges.json (OpenStreetMap extract)",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 829,
+        "latest": 829,
+        "text": {
+          "en": "Named in the will of Giustiniano Particiaco, which SAAME dates to [829] and calls very uncertain. The detailed site grades the date C for the same reason.",
+          "it": "Nominato nel testamento di Giustiniano Particiaco, che SAAME data al [829] definendo la datazione assai incerta. Il sito di dettaglio dà alla data grado C per lo stesso motivo."
+        }
+      },
+      "sourceIds": [
+        "saame-venezia-4",
+        "early-rivoalto",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "san-lorenzo",
+      "name": {
+        "en": "San Lorenzo",
+        "it": "San Lorenzo"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "reclamation",
+          "text": {
+            "en": "Settlement and reclamation from the 7th century; the church is disputed.",
+            "it": "Insediamento e bonifiche dal VII secolo; la chiesa è discussa."
+          },
+          "massing": "optional-off"
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Church with a house and vineyards enclosed by walls in Orso’s will of 853.",
+            "it": "Chiesa con una casa e vigne cinte da muri nel testamento di Orso dell’853."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.345497,
+        45.437292
+      ],
+      "coordinateMethod": "Present church",
+      "coordinateSourceId": "itwiki-san-lorenzo",
+      "radiusM": 50,
+      "firstSecureDate": {
+        "earliest": 600,
+        "latest": 853,
+        "text": {
+          "en": "Radiocarbon-dated settlement from the 7th century; church in the will of 853.",
+          "it": "Insediamento datato al radiocarbonio dal VII secolo; chiesa nel testamento dell’853."
+        }
+      },
+      "sourceIds": [
+        "saame-venezia-5",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "olivolo",
+      "name": {
+        "en": "Olivolo (San Pietro di Castello)",
+        "it": "Olivolo (San Pietro di Castello)"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "present",
+          "text": {
+            "en": "Excavated building linked to the lagoon by roads, replaced in the early 8th century.",
+            "it": "Edificio scavato collegato alla laguna da strade, sostituito all’inizio dell’VIII secolo."
+          },
+          "massing": "default-on"
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Bishop’s seat with Orso’s cathedral and the castle named in the 840 pact.",
+            "it": "Sede vescovile con la cattedrale di Orso e il castello nominato nel patto dell’840."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.35986,
+        45.43454
+      ],
+      "coordinateMethod": "Present church, OpenStreetMap way 138800730",
+      "coordinateSourceId": "places",
+      "radiusM": 200,
+      "firstSecureDate": {
+        "earliest": 840,
+        "latest": 840,
+        "text": {
+          "en": "Castle named in the Pactum Lotharii; excavated phases are earlier.",
+          "it": "Castello nominato nel Pactum Lotharii; le fasi di scavo sono precedenti."
+        }
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "gliozzo-2025",
+        "early-700-840",
+        "castagnetti-1992"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "ca-foscari",
+      "name": {
+        "en": "Ca’ Foscari reclamation",
+        "it": "Bonifica di Ca’ Foscari"
+      },
+      "kind": "excavation",
+      "editions": {
+        "c700": {
+          "state": "works",
+          "text": {
+            "en": "Wattle reclamation boxes advance the bank into the Grand Canal.",
+            "it": "Casse di colmata in graticcio avanzano la riva nel Canal Grande."
+          },
+          "massing": "optional-off"
+        },
+        "c840": {
+          "state": "land",
+          "text": {
+            "en": "Reclaimed ground, still shown as land.",
+            "it": "Terreno bonificato, ancora rappresentato come terra."
+          },
+          "massing": "optional-off"
+        }
+      },
+      "coordinate": [
+        12.3266,
+        45.4345
+      ],
+      "coordinateMethod": "Palace locator in early-700-840.md",
+      "coordinateSourceId": "early-700-840",
+      "radiusM": 40,
+      "firstSecureDate": {
+        "earliest": 610,
+        "latest": 665,
+        "text": {
+          "en": "First structure cal AD 610–665 (Meadows et al. 2012).",
+          "it": "Prima struttura cal AD 610–665 (Meadows et al. 2012)."
+        }
+      },
+      "sourceIds": [
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A"
+      }
+    },
+    {
+      "id": "malibran",
+      "name": {
+        "en": "Teatro Malibran, San Giovanni Grisostomo",
+        "it": "Teatro Malibran, San Giovanni Grisostomo"
+      },
+      "kind": "excavation",
+      "editions": {
+        "c700": {
+          "state": "works",
+          "text": {
+            "en": "Cross-matched timber structure, mid-7th century.",
+            "it": "Struttura lignea datata per sincronizzazione, metà del VII secolo."
+          },
+          "massing": "optional-off"
+        },
+        "c840": {
+          "state": "land",
+          "text": {
+            "en": "Reclaimed ground.",
+            "it": "Terreno bonificato."
+          },
+          "massing": "optional-off"
+        }
+      },
+      "coordinate": [
+        12.3378,
+        45.439
+      ],
+      "coordinateMethod": "Theatre locator in early-700-840.md",
+      "coordinateSourceId": "early-700-840",
+      "radiusM": 50,
+      "firstSecureDate": {
+        "earliest": 640,
+        "latest": 700,
+        "text": {
+          "en": "Structure E, year 212 of the floating oak chronology.",
+          "it": "Struttura E, anno 212 della cronologia flottante della quercia."
+        }
+      },
+      "sourceIds": [
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A"
+      }
+    },
+    {
+      "id": "san-moise-ex-cinema",
+      "name": {
+        "en": "San Moisè and ex-Cinema San Marco",
+        "it": "San Moisè ed ex Cinema San Marco"
+      },
+      "kind": "excavation",
+      "editions": {
+        "c700": {
+          "state": "works",
+          "text": {
+            "en": "Embankments and pile foundations near the later San Moisè.",
+            "it": "Argini e fondazioni su pali presso il futuro San Moisè."
+          },
+          "massing": "optional-off"
+        },
+        "c840": {
+          "state": "land",
+          "text": {
+            "en": "Reclaimed ground. San Moisè is attested by the 9th century in a secondary summary.",
+            "it": "Terreno bonificato. San Moisè risulta attestato entro il IX secolo in una sintesi secondaria."
+          },
+          "massing": "optional-off"
+        }
+      },
+      "coordinate": [
+        12.33617,
+        45.43309
+      ],
+      "coordinateMethod": "San Moisè parish core; the trench position is unverified",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 100,
+      "firstSecureDate": {
+        "earliest": 650,
+        "latest": 700,
+        "text": {
+          "en": "Modelled start near AD 670 (plot reading).",
+          "it": "Inizio modellato intorno al 670 (lettura del grafico)."
+        }
+      },
+      "sourceIds": [
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ca-vendramin",
+      "name": {
+        "en": "Ca’ Vendramin Calergi timber house",
+        "it": "Casa lignea di Ca’ Vendramin Calergi"
+      },
+      "kind": "excavation",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No feature in c. 700.",
+            "it": "Nessun elemento nel 700 circa."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Locator for a timber house with hearths, dated only to the 9th century. Occupation around 840 is uncertain, so the conjectural cluster is off by default until a tighter date is read.",
+            "it": "Localizzatore di una casa lignea con focolari, datata solo al IX secolo. L’occupazione intorno all’840 è incerta, perciò il gruppo congetturale è disattivato per impostazione predefinita finché non si leggerà una datazione più precisa."
+          },
+          "massing": "optional-off"
+        }
+      },
+      "coordinate": [
+        12.32948,
+        45.44254
+      ],
+      "coordinateMethod": "Authored west-garden locator",
+      "coordinateSourceId": "early-700-840",
+      "radiusM": 30,
+      "firstSecureDate": {
+        "earliest": 800,
+        "latest": 899,
+        "text": {
+          "en": "Plan captioned as the 9th-century timber house (Gelichi 2015).",
+          "it": "Pianta indicata come la casa lignea del IX secolo (Gelichi 2015)."
+        }
+      },
+      "sourceIds": [
+        "gelichi-2010",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": {
+        "en": "San Giorgio Maggiore",
+        "it": "San Giorgio Maggiore"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "contested",
+          "text": {
+            "en": "A monasterium beati Georgii appears in 819; its identification with the island is contested.",
+            "it": "Un monasterium beati Georgii compare nell’819; l’identificazione con l’isola è discussa."
+          }
+        }
+      },
+      "coordinate": [
+        12.34331,
+        45.42937
+      ],
+      "coordinateMethod": "Present church, OpenStreetMap way 138804537",
+      "coordinateSourceId": "places",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": 819,
+        "latest": 982,
+        "text": {
+          "en": "Contested 819 mention; secure grant to the monk Giovanni Morosini on 20 December 982.",
+          "it": "Menzione dell’819 discussa; concessione certa al monaco Giovanni Morosini il 20 dicembre 982."
+        }
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "gemine",
+      "name": {
+        "en": "Gemine",
+        "it": "Gemine"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Island group absorbed by Rialto with Olivolo. Not located.",
+            "it": "Gruppo insulare assorbito da Rialto insieme a Olivolo. Non localizzato."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not located. Dorigo places Gemino in Castello.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Tithe payers of Gemine in the lists of the late 10th and early 11th centuries.",
+          "it": "Contribuenti di Gemine negli elenchi delle decime di fine X e inizio XI secolo."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "dorigo-1995"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "luprio",
+      "name": {
+        "en": "Luprio",
+        "it": "Luprio"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "The other half of the Rialto group, across the Grand Canal in its bend. Not located.",
+            "it": "L’altra metà del gruppo realtino, oltre il Canal Grande nella sua ansa. Non localizzata."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not located. Later Santa Croce.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Named in the Rialto group by Castagnetti and Dorigo.",
+          "it": "Indicata nel gruppo realtino da Castagnetti e Dorigo."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "dorigo-1995"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "dorsoduro",
+      "name": {
+        "en": "Dorsoduro",
+        "it": "Dorsoduro"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not reclaimed.",
+            "it": "Non bonificato."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Reclaimed only c. 850–875 by John the Deacon’s account.",
+            "it": "Bonificato solo nell’850–875 circa secondo Giovanni diacono."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not placed.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": 850,
+        "latest": 875,
+        "text": {
+          "en": "Reclamation recorded for the third quarter of the 9th century.",
+          "it": "Bonifica registrata nel terzo quarto del IX secolo."
+        }
+      },
+      "sourceIds": [
+        "early-700-840",
+        "dorigo-1995"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "canaleclo",
+      "name": {
+        "en": "Canaleclo (Cannaregio)",
+        "it": "Canaleclo (Cannaregio)"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Named among the colonised areas. Not located.",
+            "it": "Indicato tra le aree colonizzate. Non localizzato."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not located.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Dorigo lists it among the agricultural colonisations outside the civitas.",
+          "it": "Dorigo lo elenca tra le colonizzazioni agricole esterne alla civitas."
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "spinalunga",
+      "name": {
+        "en": "Spinalunga (Giudecca)",
+        "it": "Spinalunga (Giudecca)"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "No source read places settlement here before the 12th century.",
+            "it": "Nessuna fonte letta colloca qui un insediamento prima del XII secolo."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not placed.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": 1188,
+        "latest": 1188,
+        "text": {
+          "en": "Santi Biagio e Cataldo consecrated in 1188 (medieval-edges.json).",
+          "it": "Santi Biagio e Cataldo consacrata nel 1188 (medieval-edges.json)."
+        }
+      },
+      "sourceIds": [
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "sant-ilario",
+      "name": {
+        "en": "Sant’Ilario",
+        "it": "Sant’Ilario"
+      },
+      "kind": "monastery",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Monastery on the mainland edge; chapel given in 819, works unfinished in [829].",
+            "it": "Monastero sul margine di terraferma; cappella donata nell’819, lavori incompiuti nel [829]."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.198,
+        45.417
+      ],
+      "coordinateMethod": "early-sant-ilario",
+      "coordinateSourceId": "early-editions",
+      "radiusM": 300,
+      "firstSecureDate": {
+        "earliest": 819,
+        "latest": 829,
+        "text": {
+          "en": "Agnello’s donation of 819, read through Castagnetti; stone for its works in the will of [829], whose dating SAAME calls very uncertain.",
+          "it": "Donazione di Agnello dell’819, letta tramite Castagnetti; pietra per i lavori nel testamento del [829], la cui datazione SAAME definisce assai incerta."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "saame-venezia-4"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "san-servolo",
+      "name": {
+        "en": "San Servolo",
+        "it": "San Servolo"
+      },
+      "kind": "monastery",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Monks of San Servolo in the donation of 819. Their house on the island is not located.",
+            "it": "Monaci di San Servolo nella donazione dell’819. La loro sede sull’isola non è localizzata."
+          }
+        }
+      },
+      "coordinate": [
+        12.357473,
+        45.418516
+      ],
+      "coordinateMethod": "Island centre",
+      "coordinateSourceId": "itwiki-san-servolo",
+      "radiusM": 150,
+      "firstSecureDate": {
+        "earliest": 819,
+        "latest": 819,
+        "text": {
+          "en": "Agnello’s donation of 819 to the monastery of San Servolo, read through Castagnetti.",
+          "it": "Donazione di Agnello dell’819 al monastero di San Servolo, letta tramite Castagnetti."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "torcello",
+      "name": {
+        "en": "Torcello houses",
+        "it": "Case di Torcello"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "present",
+          "text": {
+            "en": "Early timber housing in Area 5000 beside the quay.",
+            "it": "Prime case lignee nell’Area 5000 accanto al molo."
+          },
+          "massing": "default-on"
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Houses on clay make-up with canal access.",
+            "it": "Case su riporti d’argilla con accesso dal canale."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.41935,
+        45.49858
+      ],
+      "coordinateMethod": "Centroid of the Area 5000 housing evidence, feature torcello-canal-housing-evidence in early-north.json (position C there). The early-torcello marker of src/early-editions.js lies about 270 m to the south-west and is not used.",
+      "coordinateSourceId": "early-north",
+      "radiusM": 50,
+      "excludeFootprints": {
+        "file": "research/data/early-north.json",
+        "featureIds": [
+          "torcello-cathedral-first",
+          "torcello-baptistery-first"
+        ]
+      },
+      "firstSecureDate": {
+        "earliest": 700,
+        "latest": 720,
+        "text": {
+          "en": "First timber house at the beginning of the 8th century (excavation matrix).",
+          "it": "Prima casa lignea all’inizio dell’VIII secolo (matrice di scavo)."
+        }
+      },
+      "sourceIds": [
+        "torcello-scavata-2",
+        "early-north",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "torcello-church",
+      "name": {
+        "en": "Torcello church and baptistery (detailed site)",
+        "it": "Chiesa e battistero di Torcello (sito di dettaglio)"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "present",
+          "text": {
+            "en": "First church and baptistery, shown as tentative by the detailed site.",
+            "it": "Prima chiesa e battistero, rappresentati come ipotetici dal sito di dettaglio."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Episcopal church and baptistery, drawn by the detailed site, not conjectural massing.",
+            "it": "Chiesa episcopale e battistero, disegnati dal sito di dettaglio, non come volumi congetturali."
+          }
+        }
+      },
+      "detailedSite": {
+        "file": "research/data/early-north.json",
+        "featureIds": [
+          "torcello-cathedral-first",
+          "torcello-baptistery-first"
+        ]
+      },
+      "coordinate": [
+        12.41927,
+        45.49834
+      ],
+      "coordinateMethod": "Centroid of torcello-cathedral-first in early-north.json. Label anchor only; the geometry is the detailed site.",
+      "coordinateSourceId": "early-north",
+      "radiusM": 25,
+      "firstSecureDate": {
+        "earliest": 650,
+        "latest": 750,
+        "text": {
+          "en": "Calaon places the early church and first baptistery in the late 7th or early 8th century.",
+          "it": "Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo."
+        }
+      },
+      "sourceIds": [
+        "early-north",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "murano",
+      "name": {
+        "en": "Murano",
+        "it": "Murano"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "unknown",
+          "text": {
+            "en": "No dated settlement evidence read.",
+            "it": "Nessuna prova datata di insediamento letta."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Third place of the 840 pact (Amoriani); wood-cutting rights. The pact names the inhabitants but places no settlement within the islands, so Murano is a label.",
+            "it": "Terzo luogo del patto dell’840 (Amoriani); diritti di taglio del legname. Il patto nomina gli abitanti ma non colloca alcun abitato entro le isole, perciò Murano è un’etichetta."
+          }
+        }
+      },
+      "coordinate": [
+        12.3536,
+        45.4575
+      ],
+      "coordinateMethod": "Island-group label of early-pact.json (Wikidata). The church of Santi Maria e Donato is first recorded in 999, through a secondary source, and does not locate a c. 840 settlement.",
+      "coordinateSourceId": "early-pact",
+      "radiusM": 300,
+      "firstSecureDate": {
+        "earliest": 840,
+        "latest": 840,
+        "text": {
+          "en": "Pactum Lotharii.",
+          "it": "Pactum Lotharii."
+        }
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "itwiki-murano-duomo"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A"
+      }
+    },
+    {
+      "id": "burano",
+      "name": {
+        "en": "Burano",
+        "it": "Burano"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "unknown",
+          "text": {
+            "en": "No dated settlement evidence read.",
+            "it": "Nessuna prova datata di insediamento letta."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Named in the 840 pact, which places no settlement within the island group. A label.",
+            "it": "Nominata nel patto dell’840, che non colloca alcun abitato entro il gruppo di isole. Un’etichetta."
+          }
+        }
+      },
+      "coordinate": [
+        12.4175,
+        45.4856
+      ],
+      "coordinateMethod": "Island-group label of early-pact.json (Wikidata).",
+      "coordinateSourceId": "early-pact",
+      "radiusM": 300,
+      "firstSecureDate": {
+        "earliest": 840,
+        "latest": 840,
+        "text": {
+          "en": "Pactum Lotharii.",
+          "it": "Pactum Lotharii."
+        }
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "itwiki-burano"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A"
+      }
+    },
+    {
+      "id": "mazzorbo",
+      "name": {
+        "en": "Mazzorbo",
+        "it": "Mazzorbo"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "unknown",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "unknown",
+          "text": {
+            "en": "Not in the 840 pact.",
+            "it": "Assente dal patto dell’840."
+          }
+        }
+      },
+      "coordinate": [
+        12.40889,
+        45.48694
+      ],
+      "coordinateMethod": "Island centre",
+      "coordinateSourceId": "itwiki-mazzorbo",
+      "radiusM": 300,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Castagnetti lists it among the main Torcello islands without a date.",
+          "it": "Castagnetti la elenca tra le isole maggiori torcellane senza data."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "D"
+      }
+    },
+    {
+      "id": "ammiana",
+      "name": {
+        "en": "San Lorenzo di Ammiana",
+        "it": "San Lorenzo di Ammiana"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "present",
+          "text": {
+            "en": "Burials after late antique occupation.",
+            "it": "Sepolture dopo la frequentazione tardoantica."
+          },
+          "massing": "optional-off"
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Named in the 840 pact.",
+            "it": "Nominata nel patto dell’840."
+          },
+          "massing": "default-on"
+        }
+      },
+      "coordinate": [
+        12.46167,
+        45.50336
+      ],
+      "coordinateMethod": "early-ammiana",
+      "coordinateSourceId": "early-editions",
+      "radiusM": 100,
+      "firstSecureDate": {
+        "earliest": 840,
+        "latest": 840,
+        "text": {
+          "en": "Pactum Lotharii; earlier phases from excavation.",
+          "it": "Pactum Lotharii; fasi precedenti dallo scavo."
+        }
+      },
+      "sourceIds": [
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "A",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      }
+    },
+    {
+      "id": "malamocco",
+      "name": {
+        "en": "Malamocco (Metamauco)",
+        "it": "Malamocco (Metamauco)"
+      },
+      "kind": "ducal-seat",
+      "editions": {
+        "c700": {
+          "state": "label",
+          "text": {
+            "en": "Not located.",
+            "it": "Non localizzata."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Former seat, burned c. 829. Not located.",
+            "it": "Antica sede, incendiata intorno all’829. Non localizzata."
+          }
+        }
+      },
+      "coordinate": null,
+      "coordinateMethod": "Not located.",
+      "coordinateSourceId": null,
+      "radiusM": null,
+      "firstSecureDate": {
+        "earliest": 742,
+        "latest": 811,
+        "text": {
+          "en": "Seat by tradition from 742 to 811.",
+          "it": "Sede per tradizione dal 742 all’811."
+        }
+      },
+      "sourceIds": [
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "unlocated",
+        "date": "C"
+      }
+    },
+    {
+      "id": "poveglia",
+      "name": {
+        "en": "Poveglia",
+        "it": "Poveglia"
+      },
+      "kind": "island-group",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "No record.",
+            "it": "Nessuna attestazione."
+          }
+        },
+        "c840": {
+          "state": "label",
+          "text": {
+            "en": "Dorigo cites 9th-century land grants here.",
+            "it": "Dorigo cita assegnazioni di terre del IX secolo."
+          }
+        }
+      },
+      "coordinate": [
+        12.33167,
+        45.38167
+      ],
+      "coordinateMethod": "Island centre",
+      "coordinateSourceId": "itwiki-poveglia",
+      "radiusM": 200,
+      "firstSecureDate": {
+        "earliest": 800,
+        "latest": 899,
+        "text": {
+          "en": "9th-century grants (Dorigo); named by John the Deacon c. 1000.",
+          "it": "Assegnazioni del IX secolo (Dorigo); nominata da Giovanni diacono intorno al 1000."
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "castagnetti-1992"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    }
+  ],
+  "references": {
+    "note": "Sites the settlement note mentions that are drawn elsewhere. They carry no settlement record or massing here; position, date and grades are those of the referenced geometry.",
+    "items": [
+      {
+        "id": "san-marco-canal-fill",
+        "name": {
+          "en": "Canal fill under San Marco (core BS4)",
+          "it": "Riempimento del canale sotto San Marco (carotaggio BS4)"
+        },
+        "file": "research/data/early-rivoalto.json",
+        "featureId": "san-marco-canal-fill"
+      },
+      {
+        "id": "early-equilo",
+        "name": {
+          "en": "Equilo (Jesolo)",
+          "it": "Equilo (Jesolo)"
+        },
+        "file": "src/early-editions.js",
+        "placeId": "early-equilo"
+      },
+      {
+        "id": "early-cittanova",
+        "name": {
+          "en": "Cittanova",
+          "it": "Cittanova"
+        },
+        "file": "src/early-editions.js",
+        "placeId": "early-cittanova"
+      }
+    ]
+  },
+  "houseEvidence": [
+    {
+      "id": "torcello-area-5000",
+      "date": {
+        "earliest": 700,
+        "latest": 820
+      },
+      "text": {
+        "en": "Post-framed house on a clay floor with a central hearth of reused stone and brick, 1.1 m a side. Short side a little under 3 m.",
+        "it": "Casa a telaio di pali su piano d’argilla con focolare centrale di pietre e laterizi di reimpiego, lato 1,1 m. Lato corto poco meno di 3 m."
+      },
+      "dimensionsM": {
+        "shortSideMax": 3.0,
+        "hearthSide": 1.1
+      },
+      "sourceIds": [
+        "torcello-scavata-2"
+      ],
+      "pages": "59–60",
+      "grade": "A for the excavated part"
+    },
+    {
+      "id": "torcello-area-1000-period-vii",
+      "date": {
+        "earliest": 800,
+        "latest": 1100
+      },
+      "text": {
+        "en": "Two-room house of 9 × 5 m on raised clay fill, rooms 4.5 × 5 m. Six posts 30–40 cm across at the corners and mid-sides suggest an upper floor. Post walls with reed matting and plaster. Plank floor over clay. Faces a canal, entered from a boat. At least five or six houses share a well-cistern of about 25 × 40 m. Plots marked by small ditches and upright reused stones; yards as courts.",
+        "it": "Casa di due vani di 9 × 5 m su riporto d’argilla, vani di 4,5 × 5 m. Sei pali di 30–40 cm agli angoli e a metà dei lati lunghi fanno ipotizzare un primo piano. Pareti di pali con incannucciato e intonaco. Assito sopra l’argilla. Affaccio sul canale, accesso dalla barca. Almeno cinque o sei case condividono un pozzo-cisterna di circa 25 × 40 m. Lotti segnati da canalini di scolo e pietre di reimpiego infisse; aree esterne a cortile."
+      },
+      "dimensionsM": {
+        "length": 9,
+        "width": 5,
+        "postDiameter": [
+          0.3,
+          0.4
+        ],
+        "cistern": [
+          25,
+          40
+        ]
+      },
+      "sourceIds": [
+        "torcello-scavata-2"
+      ],
+      "pages": "72–75",
+      "grade": "A for the excavated plan; C for the upper floor"
+    },
+    {
+      "id": "torcello-area-6000",
+      "date": {
+        "earliest": 700,
+        "latest": 1000
+      },
+      "text": {
+        "en": "Timber dwelling on compact clay with hearths that moved between phases; the oldest hearth a reused limestone slab 50 cm a side. The excavators read dense habitation.",
+        "it": "Abitazione lignea su argilla compatta con focolari spostati tra le fasi; il focolare più antico è una lastra calcarea di reimpiego di 50 cm di lato. Gli scavatori leggono un abitato denso."
+      },
+      "sourceIds": [
+        "torcello-scavata-2"
+      ],
+      "pages": "87–89",
+      "grade": "A for the excavated part"
+    },
+    {
+      "id": "ca-vendramin-house",
+      "date": {
+        "earliest": 800,
+        "latest": 899
+      },
+      "text": {
+        "en": "Timber house with horizontal timbers and built hearths. Dimensions not read.",
+        "it": "Casa lignea con travi orizzontali e focolari costruiti. Dimensioni non lette."
+      },
+      "sourceIds": [
+        "gelichi-2010",
+        "early-700-840"
+      ],
+      "grade": "C"
+    },
+    {
+      "id": "olivolo-period-3",
+      "date": {
+        "earliest": 700,
+        "latest": 820
+      },
+      "text": {
+        "en": "Building with brick, roof tile and reused stone in its foundations, clay floors and a probable timber superstructure.",
+        "it": "Edificio con laterizi, tegole e pietra di reimpiego nelle fondazioni, pavimenti in argilla e probabile alzato ligneo."
+      },
+      "sourceIds": [
+        "gliozzo-2025"
+      ],
+      "grade": "C"
+    },
+    {
+      "id": "cittanova-canal-houses",
+      "date": {
+        "earliest": 600,
+        "latest": 799
+      },
+      "text": {
+        "en": "Timber houses with entrances on the canal.",
+        "it": "Case lignee con ingresso sul canale."
+      },
+      "sourceIds": [
+        "gelichi-2008"
+      ],
+      "grade": "C"
+    },
+    {
+      "id": "comacchio-islands",
+      "date": {
+        "earliest": 700,
+        "latest": 799
+      },
+      "text": {
+        "en": "Islands of sandy dunes between canals; open ground used in turn for houses, orchards and vegetable gardens; houses entirely of timber.",
+        "it": "Isole di dune sabbiose tra canali; spazi aperti usati alternativamente per case, frutteti e orti; case interamente lignee."
+      },
+      "sourceIds": [
+        "gelichi-calaon-comacchio"
+      ],
+      "grade": "C (comparison)"
+    },
+    {
+      "id": "dorigo-ninth-century",
+      "date": {
+        "earliest": 800,
+        "latest": 899
+      },
+      "text": {
+        "en": "Timber buildings roofed with straw or shingles; churches once of timber; houses on large farm plots reached by private calli, with courts, gardens and vineyards.",
+        "it": "Edifici lignei coperti di paglia o scandole; chiese un tempo lignee; case su vasti fondi agricoli raggiunti da calli private, con corti, orti e vigne."
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "C"
+    }
+  ],
+  "parameters": {
+    "c700": {
+      "houseFootprintM": {
+        "min": [
+          3,
+          5
+        ],
+        "max": [
+          5,
+          8
+        ],
+        "type": [
+          4,
+          6
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "Area 5000 short side under 3 m sets the lower end; the later Area 1000 house of 9 × 5 m is above the range.",
+          "it": "Il lato corto sotto i 3 m dell’Area 5000 fissa il minimo; la casa più tarda dell’Area 1000 di 9 × 5 m supera l’intervallo."
+        }
+      },
+      "storeys": {
+        "value": 1,
+        "eavesM": [
+          2.5,
+          3.0
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "No wall height survives.",
+          "it": "Nessuna altezza di parete conservata."
+        }
+      },
+      "roof": {
+        "form": "gable",
+        "materials": [
+          "reed-thatch",
+          "straw-thatch",
+          "shingle"
+        ],
+        "shingleSharePct": [
+          0,
+          20
+        ],
+        "pitchDeg": {
+          "thatch": 50,
+          "thatchRange": [
+            45,
+            60
+          ],
+          "shingle": 40
+        },
+        "grade": {
+          "form": "C",
+          "material": "C",
+          "pitchThatch": "C",
+          "pitchShingle": "D",
+          "shingleShare": "D"
+        },
+        "reason": {
+          "en": "Dorigo’s deeds name straw and shingle; Calaon draws gabled thatch; thatch pitch from the vernacular range.",
+          "it": "Gli atti citati da Dorigo nominano paglia e scandole; Calaon disegna tetti a due falde in paglia; la pendenza della paglia dall’intervallo vernacolare."
+        }
+      },
+      "orientation": {
+        "text": {
+          "en": "Gable end to the water, 1–3 m behind the bank, with a timber landing.",
+          "it": "Testata verso l’acqua, 1–3 m dietro la riva, con approdo ligneo."
+        },
+        "grade": "C"
+      },
+      "housesPerNucleus": {
+        "torcello": [
+          8,
+          15
+        ],
+        "olivolo": [
+          4,
+          8
+        ],
+        "reclamationClusters": [
+          3,
+          6
+        ],
+        "grade": "D"
+      },
+      "densityPerHa": {
+        "value": [
+          5,
+          10
+        ],
+        "grade": "D"
+      },
+      "nucleusRadiusM": {
+        "value": [
+          40,
+          80
+        ],
+        "grade": "D"
+      },
+      "plot": {
+        "frontageM": [
+          8,
+          15
+        ],
+        "depthM": [
+          20,
+          60
+        ],
+        "grade": "D"
+      },
+      "elite": {
+        "value": null
+      }
+    },
+    "c840": {
+      "houseFootprintM": {
+        "min": [
+          3,
+          5
+        ],
+        "max": [
+          5,
+          9
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "Area 1000 house of 9 × 5 m sets the upper end; it belongs mostly to later centuries.",
+          "it": "La casa dell’Area 1000 di 9 × 5 m fissa il massimo; appartiene in gran parte ai secoli successivi."
+        }
+      },
+      "storeys": {
+        "value": 1,
+        "eavesM": [
+          2.5,
+          3.0
+        ],
+        "grade": "D"
+      },
+      "elite": {
+        "where": [
+          "olivolo",
+          "torcello"
+        ],
+        "perNucleus": 1,
+        "footprintM": [
+          6,
+          12
+        ],
+        "storeys": 2,
+        "eavesM": [
+          5.0,
+          6.0
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The house of Theophylact of Torcello with stone in [829]; heavy posts at Torcello from the 9th century. The ducal palace, with the upper room of the Translatio, is the detailed site, not an elite house.",
+          "it": "La casa di Teofilatto di Torcello con pietra nel [829]; pali robusti a Torcello dal IX secolo. Il palazzo ducale, con la sala superiore della Translatio, è il sito di dettaglio, non una casa eminente."
+        }
+      },
+      "roof": {
+        "form": "gable",
+        "materials": [
+          "reed-thatch",
+          "straw-thatch",
+          "shingle"
+        ],
+        "shingleSharePct": [
+          0,
+          25
+        ],
+        "pitchDeg": {
+          "thatch": 50,
+          "thatchRange": [
+            45,
+            60
+          ],
+          "shingle": 40
+        },
+        "grade": {
+          "form": "C",
+          "material": "C",
+          "pitchThatch": "C",
+          "pitchShingle": "D",
+          "shingleShare": "D"
+        }
+      },
+      "orientation": {
+        "text": {
+          "en": "Gable end to the water, 1–3 m behind the bank, with a timber landing.",
+          "it": "Testata verso l’acqua, 1–3 m dietro la riva, con approdo ligneo."
+        },
+        "grade": "C"
+      },
+      "housesPerNucleus": {
+        "ducal-centre-houses": [
+          20,
+          40
+        ],
+        "olivolo": [
+          10,
+          20
+        ],
+        "san-zaccaria": [
+          8,
+          15
+        ],
+        "san-lorenzo": [
+          8,
+          15
+        ],
+        "ca-vendramin": [
+          3,
+          6
+        ],
+        "torcello": [
+          15,
+          30
+        ],
+        "ammiana": [
+          10,
+          25
+        ],
+        "sant-ilario": [
+          3,
+          8
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "Scaled from five or six houses around one Torcello cistern; the 840 pact lists Rialto, Olivolo and Murano first. The Ca’ Vendramin count applies only when its optional cluster is switched on. Murano and Burano are labels and have no houses.",
+          "it": "Scalato dalle cinque o sei case attorno a un pozzo di Torcello; il patto dell’840 elenca per primi Rialto, Olivolo e Murano. Il numero di Ca’ Vendramin vale solo quando il suo gruppo facoltativo è attivato. Murano e Burano sono etichette e non hanno case."
+        }
+      },
+      "densityPerHa": {
+        "value": [
+          8,
+          15
+        ],
+        "grade": "D"
+      },
+      "nucleusRadiusM": {
+        "value": [
+          60,
+          120
+        ],
+        "grade": "D"
+      },
+      "plot": {
+        "frontageM": [
+          8,
+          15
+        ],
+        "depthM": [
+          20,
+          60
+        ],
+        "grade": "D"
+      }
+    }
+  },
+  "materials": [
+    {
+      "part": "wall",
+      "materialId": "wattle-and-daub",
+      "altMaterialId": "plastered-timber",
+      "colour": "#b99a75",
+      "altColour": "#b4a28a",
+      "grade": "C",
+      "reason": {
+        "en": "Reed matting and plaster fragments at Torcello. No colour source.",
+        "it": "Incannucciato e frammenti di intonaco a Torcello. Nessuna fonte di colore."
+      }
+    },
+    {
+      "part": "wall",
+      "materialId": "timber",
+      "colour": "#8a684b",
+      "grade": "C",
+      "reason": {
+        "en": "Weathered timber, by type.",
+        "it": "Legno invecchiato, per tipo."
+      }
+    },
+    {
+      "part": "roof",
+      "materialId": "reed-thatch",
+      "colour": "#a28a54",
+      "grade": "C",
+      "reason": {
+        "en": "Lagoon reed is the local material. Colour by type.",
+        "it": "La canna di palude è il materiale locale. Colore per tipo."
+      }
+    },
+    {
+      "part": "roof",
+      "materialId": "straw-thatch",
+      "colour": "#aa8c57",
+      "grade": "C",
+      "reason": {
+        "en": "Dorigo’s paglia.",
+        "it": "La paglia citata da Dorigo."
+      }
+    },
+    {
+      "part": "roof",
+      "materialId": "shingle",
+      "colour": "#78634e",
+      "grade": "C",
+      "reason": {
+        "en": "Dorigo’s scandole.",
+        "it": "Le scandole citate da Dorigo."
+      }
+    },
+    {
+      "part": "ground",
+      "materialId": "compacted-clay",
+      "colour": "#a0774e",
+      "grade": "C",
+      "reason": {
+        "en": "Excavated make-up. Colour by type.",
+        "it": "Riporti di scavo. Colore per tipo."
+      }
+    },
+    {
+      "part": "footing",
+      "materialId": "reused-roman-brick",
+      "colour": "#a1654f",
+      "grade": "C",
+      "reason": {
+        "en": "Olivolo Period 3 and the Torcello warehouse.",
+        "it": "Periodo 3 di Olivolo e magazzino di Torcello."
+      }
+    }
+  ],
+  "notShown": {
+    "en": [
+      "Tiled roofscapes and masonry houses, except reused brick footings and the elite houses named in the parameters.",
+      "Continuous street fronts and Venetian well-heads in Rialto in c. 840.",
+      "Massing at Dorsoduro, Spinalunga, north Cannaregio, Gemine, Luprio, Canaleclo and Metamauco.",
+      "Massing at Murano and Burano in c. 840, which are labels."
+    ],
+    "it": [
+      "Coperture in coppi e case in muratura, salvo fondazioni in laterizio di reimpiego e le case eminenti indicate nei parametri.",
+      "Fronti stradali continui e vere da pozzo veneziane a Rialto nell’840 circa.",
+      "Volumi a Dorsoduro, Spinalunga, Cannaregio settentrionale, Gemine, Luprio, Canaleclo e Metamauco.",
+      "Volumi a Murano e Burano nell’840 circa, che sono etichette."
+    ]
+  },
+  "openItems": [
+    {
+      "id": "ca-vendramin-plan-scale",
+      "text": {
+        "en": "Read the scale bar of Gobbo’s plan in Fozzati (ed.) 2005, p. 44, and the house’s phase date in the same chapter. A date that places it around 840 would switch its cluster on by default.",
+        "it": "Leggere la scala grafica della pianta di Gobbo in Fozzati (a cura di) 2005, p. 44, e la datazione della fase della casa nello stesso capitolo. Una datazione intorno all’840 attiverebbe il suo gruppo per impostazione predefinita."
+      }
+    },
+    {
+      "id": "murano-burano-nuclei",
+      "text": {
+        "en": "Locate a settlement of c. 840 within Murano or Burano from a dated excavation or document. Until then both are labels.",
+        "it": "Localizzare un abitato dell’840 circa entro Murano o Burano da uno scavo o un documento datato. Fino ad allora entrambe sono etichette."
+      }
+    },
+    {
+      "id": "roof-covering",
+      "text": {
+        "en": "No excavated roof. Thatch against shingle stays open.",
+        "it": "Nessuna copertura scavata. Paglia o scandole resta aperto."
+      }
+    },
+    {
+      "id": "gemine-luprio",
+      "text": {
+        "en": "Locate Gemine and Luprio from Dorigo, Venezia origini (1983).",
+        "it": "Localizzare Gemine e Luprio da Dorigo, Venezia origini (1983)."
+      }
+    },
+    {
+      "id": "house-counts",
+      "text": {
+        "en": "House counts are placeholders; no population is known for either date.",
+        "it": "I numeri di case sono provvisori; nessuna popolazione è nota per le due date."
+      }
+    }
+  ]
+}
