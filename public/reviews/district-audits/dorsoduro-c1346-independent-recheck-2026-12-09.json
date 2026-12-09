@@ -72,7 +72,29 @@
       "/?view=3d&era=c1346&cam=12.32894%2C45.43169%2C16.4%2C52%2C305",
       "/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C44%2C10"
     ],
-    "readerClicks": []
+    "readerClicks": [
+      {
+        "id": "c1346-epfl1808-2137-block-8fb0071023fc89a4",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
   },
   "sources": [
     "research/data/period-city/blocks-c1346.geojson.gz",
