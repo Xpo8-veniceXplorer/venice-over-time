@@ -153,6 +153,7 @@ export function checkEntries(directory, { areaEditionKeys, placeIds }) {
     if (!isText(entry.holder)) problems.push(name + ': holder is missing')
     if (!sourceTypes.includes(entry.type)) problems.push(name + ': type must be one of ' + sourceTypes.join(', '))
     if (!sourceRights.includes(entry.rights)) problems.push(name + ': rights must be one of ' + sourceRights.join(', '))
+    if (entry.reuse !== undefined && !bilingual(entry.reuse)) problems.push(name + ': reuse needs en and it')
     if (!bilingual(entry.note)) problems.push(name + ': note needs en and it')
     for (const field of ['creator', 'date']) if (entry[field] !== undefined && !isText(entry[field])) problems.push(name + ': ' + field + ' must be text')
   }

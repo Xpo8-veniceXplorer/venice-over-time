@@ -18,6 +18,15 @@ for (const [path, detail, withheld] of [
     await gap.locator('a[href*="santa-maria-nova-1846"]').click()
     await expect(page.locator('[data-note]')).toContainText('3031')
 
+    await page.goto(path + '?q=121225973&district=castello&era=1500')
+    await expect(page.locator('a.result')).toHaveCount(0)
+    await page.goto(path + '?q=121225973&district=cannaregio&era=1846')
+    await page.locator('a.result').filter({ hasText: 'Nuova planimetria' }).click()
+    const panel = page.locator('article.panel')
+    await expect(panel.locator('dl')).toContainText(path === '/research/' ? 'public domain' : 'pubblico dominio')
+    await expect(panel.locator('details').filter({ hasText: 'epfl1808-7983' }).locator('summary')).toContainText('1846')
+    await expect(panel.locator('a[href*="period-city%2Fevents.json"]')).toHaveCount(1)
+
     const restricted = 'research/notes/city/san-vidal-register-check.md'
     await page.goto(path + '?note=' + encodeURIComponent(restricted))
     await expect(page.locator('.reader__body')).toContainText(withheld)

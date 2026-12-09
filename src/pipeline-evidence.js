@@ -1,6 +1,7 @@
 // Evidence for walls baked from the citywide pipelines (scripts/period_city/bake.py).
 // Each wall carries its six attribute grades and an evidence key into research/data/period-city/tile-evidence.json.
 import table from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import citySourceChecks from '../research/directory/sources/city-source-checks.json' with { type: 'json' }
 import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import { evidenceAttributes } from './evidence-editions.js'
 import { corroborationIds, eventCorroboration } from './event-corroboration.js'
@@ -44,7 +45,8 @@ const datedBy = new Map([['period-city-event-santa-maria-della-fava-rebuilt', [a
 /** @param {string[]} ids */
 const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? []), ...(datedBy.get(id) ?? [])])
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
-  const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url)
+  const reuse = citySourceChecks.find(source => source.url === event.source.url)?.reuse
+  const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url, reuse ? { rights: reuse } : {})
   const range = event.earliest === event.latest ? String(event.earliest) : `${event.earliest}–${event.latest}`
   const corroboration = corroborated.get(sourceId) ?? []
   return [id, {

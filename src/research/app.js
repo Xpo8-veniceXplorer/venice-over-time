@@ -125,7 +125,7 @@ function sourcePanel(i) {
     <section class="panel__section"><h3 class="h4">${h(t.record)}</h3><dl class="meta">
       ${source.creator ? `<dt>${h(t.creator)}</dt><dd>${h(source.creator)}</dd>` : ''}${source.date ? `<dt>${h(t.date)}</dt><dd>${h(source.date)}</dd>` : ''}
       <dt>${h(t.holder)}</dt><dd>${h(source.holder)}</dd><dt>${h(t.type)}</dt><dd>${h(t.typeOne[source.type])}</dd>
-      <dt>${h(t.reuse)}</dt><dd>${rights(source.rights)}</dd><dt>${h(t.link)}</dt><dd><a class="url" href="${h(source.url)}">${h(source.url)}</a></dd></dl></section>
+      <dt>${h(t.reuse)}</dt><dd>${source.reuse ? h(local(source.reuse)) : rights(source.rights)}</dd><dt>${h(t.link)}</dt><dd><a class="url" href="${h(source.url)}">${h(source.url)}</a></dd></dl></section>
     ${use.editions.length || use.areas.length ? `<section class="panel__section"><h3 class="h4">${h(t.usedFor)}</h3><div class="result__tags">${editionTags(use.editions)}${use.areas.map(id => tag(area(id), 'district')).join('')}</div></section>` : ''}
     ${sourceEvidence(source)}
     <section class="panel__section"><h3 class="h4">${h(t.citedIn(source.citedBy.length))}</h3><ul class="links">${cited.join('')}</ul></section>

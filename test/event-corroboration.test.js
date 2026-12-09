@@ -91,7 +91,9 @@ test('Santa Maria Nova’s 1846 card distinguishes the depicted shell from the d
   const record = byId['santa-maria-nova-demolished']
   for (const locale of ['en', 'it']) {
     const html = featureCard('1846', 'ordinary-building', locale, wall)
-    assert.ok(html.includes(record.primaryRecord.url))
+    const citation = html.split('<li>').find(row => row.split('</li>')[0].includes('href="' + record.primaryRecord.url + '"'))
+    assert.ok(citation)
+    assert.match(citation.split('</li>')[0], locale === 'en' ? /public domain/i : /pubblico dominio/i)
     assert.ok(html.includes(record.dateNote[locale]))
     assert.ok(html.includes(record.secondarySources[0].url) && html.includes(record.secondarySources[2].url))
   }
