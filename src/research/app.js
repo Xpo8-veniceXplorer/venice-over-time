@@ -288,7 +288,13 @@ function areaPage(key) {
   document.title = aeLabel(key) + ' · ' + t.research + ' · ' + t.brand
   const { local: files, citywide } = coveringFiles(index, key)
   const gaps = index.gaps.filter(gap => gap.areaEditions.includes(key))
-  const sources = filterSources(index, { district: areaId, era })
+  const scoped = filterSources(index, { district: areaId, era })
+  // Only three sources per holder are shown. Keep district bibliography order, then
+  // show other sources on local features before citations from multi-district files.
+  const districtIds = files.filter(({ entry }) => entry.areas.length === 1).flatMap(({ entry }) => entry.sources)
+  const featureIds = scoped.filter(({ source }) => source.uses?.some(use => use.area === areaId && use.editions.includes(era))).map(({ i }) => i)
+  const byId = new Map(scoped.map(item => [item.i, item]))
+  const sources = [...new Set([...districtIds, ...featureIds, ...byId.keys()])].map(i => byId.get(i)).filter(Boolean)
   const groups = byHolder(sources)
   const siblings = index.areaEditions.filter(entry => entry.key.startsWith(areaId + '/')).map(entry => entry.key)
     .sort((a, b) => index.editions.findIndex(e => e.id === a.split('/')[1]) - index.editions.findIndex(e => e.id === b.split('/')[1]))

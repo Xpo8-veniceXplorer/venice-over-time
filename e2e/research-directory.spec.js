@@ -27,6 +27,11 @@ for (const [path, detail, withheld] of [
     await expect(panel.locator('details').filter({ hasText: 'epfl1808-7983' }).locator('summary')).toContainText('1846')
     await expect(panel.locator('a[href*="period-city%2Fevents.json"]')).toHaveCount(1)
 
+    await page.goto(path + '?ae=cannaregio%2F1846')
+    const sidebar = page.locator('aside.rail')
+    await expect(sidebar.getByRole('link', { name: /Cannaregio sheet XIII/ })).toBeVisible()
+    await expect(sidebar.getByRole('link', { name: /Dorsoduro sheet VI/ })).toHaveCount(0)
+
     const restricted = 'research/notes/city/san-vidal-register-check.md'
     await page.goto(path + '?note=' + encodeURIComponent(restricted))
     await expect(page.locator('.reader__body')).toContainText(withheld)
