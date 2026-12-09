@@ -562,15 +562,21 @@ body:has(#reader:target) #app {
   border-radius: 8px;
   padding: 2px 7px;
 }
+.search-row {
+  display: flex;
+  gap: 6px;
+  margin: 0 12px 6px;
+}
 .search {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
-  gap: 8px;
-  margin: 0 12px 6px;
+  gap: 7px;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 0 11px;
+  padding: 0 9px;
 }
 .search:focus-within {
   outline: 3px solid #126baf;
@@ -601,6 +607,40 @@ body:has(#reader:target) #app {
 }
 .reader-link .icon {
   width: 16px;
+}
+#places-expand {
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--dark);
+}
+#places-expand .icon {
+  width: 16px;
+}
+#places-expand .icon:last-child {
+  width: 11px;
+  transition: transform 0.15s;
+}
+#places-expand[aria-expanded='true'] {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+#places-expand[aria-expanded='true'] .icon:last-child {
+  transform: rotate(180deg);
+}
+@media (min-width: 761px) {
+  /* Folded, the panel is just its search row. */
+  #app:not(.places-open) #places {
+    padding-top: 10px;
+  }
+  #app:not(.places-open) #places :is(header, #place-list, .reader-link) {
+    display: none;
+  }
+  #app:not(.places-open) #places .search-row {
+    margin-bottom: 10px;
+  }
 }
 #place-list {
   overflow: auto;
@@ -707,9 +747,63 @@ body:has(#reader:target) #app {
     padding: 17px 17px 8px;
     background: #fff;
   }
+  #story > header:has(> [data-review]) .detail-hide {
+    top: 15px;
+    right: 15px;
+  }
 }
 #story > header > [data-review] {
   margin-top: 9px;
+}
+.detail-hide {
+  display: none;
+}
+@media (min-width: 761px) {
+  #story > header {
+    position: relative;
+  }
+  #story > header h2 {
+    padding-right: 38px;
+  }
+  .detail-hide {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--pale);
+    color: var(--dark);
+  }
+  .detail-hide .icon {
+    width: 16px;
+  }
+  .detail-min #detail {
+    width: auto;
+    max-width: var(--right);
+    overflow: hidden;
+  }
+  .detail-min #detail::after,
+  .detail-min #story,
+  .detail-min #peek .grab {
+    display: none;
+  }
+  .detail-min #peek {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 52px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  .detail-min #peek > .icon {
+    width: 18px;
+    margin-left: 6px;
+  }
 }
 .story-card {
   border-radius: 12px;
@@ -785,6 +879,38 @@ body:has(#reader:target) #app {
   margin-left: auto;
   color: var(--brick);
 }
+.story-actions {
+  margin-top: 12px;
+}
+.story-copy .read-more p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin-top: 7px;
+}
+.read-more > summary {
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--brick);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.readings {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.readings > summary {
+  padding: 11px 2px 2px;
+  color: var(--dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.readings[open] > summary {
+  padding-bottom: 8px;
+}
+.readings > .model-note:first-of-type,
+.readings > .model-note + .model-note {
+  border-top: 0;
+}
 .across {
   margin: 17px 2px 11px;
 }
@@ -822,7 +948,7 @@ body:has(#reader:target) #app {
   gap: 6px;
   z-index: 4;
 }
-#camera-menu,
+.camera-group,
 #camera-toggle,
 .compass {
   box-shadow: var(--shadow);
@@ -830,9 +956,17 @@ body:has(#reader:target) #app {
   background: white;
 }
 #camera-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.camera-group {
   overflow: hidden;
   display: grid;
   grid-template-columns: repeat(2, 34px);
+}
+.camera-group [data-camera='flat'] {
+  grid-column: 1 / -1;
 }
 #tools button {
   display: grid;
@@ -892,7 +1026,8 @@ body:has(#reader:target) #app {
   color: var(--dark);
 }
 .dock {
-  padding: 15px clamp(16px, 2vw, 32px) 8px;
+  /* The era bands' 14px row comes out of the padding, so the map keeps its frame. */
+  padding: 9px clamp(16px, 2vw, 32px) 4px;
   background: #fff;
   border-top: 1px solid var(--line);
   z-index: 5;
@@ -900,7 +1035,7 @@ body:has(#reader:target) #app {
 .dock-heading {
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 .dock-heading > div {
   gap: 8px;
@@ -921,7 +1056,7 @@ body:has(#reader:target) #app {
   gap: 2px;
   min-width: 0;
   font-size: 0.7rem;
-  font-weight: 650;
+  font-weight: 500;
   color: var(--muted);
 }
 #date {
@@ -935,8 +1070,8 @@ body:has(#reader:target) #app {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5l3-3' fill='none' stroke='%2314314f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat right 7px center / 12px;
   font-size: 0.72rem;
-  color: var(--dark);
-  font-weight: 750;
+  color: var(--muted);
+  font-weight: 500;
 }
 #date:hover {
   background-color: #14314f0f;
@@ -1076,6 +1211,45 @@ body:has(#reader:target) #app {
   height: 12px;
   cursor: pointer;
 }
+/* The era bands share the slider's year scale. A stop's centre sits half a thumb in from each end. */
+.era-bands {
+  --thumb: 16px;
+  position: relative;
+  height: 14px;
+  margin: 0 42px;
+}
+.era-bands i,
+.era-bands span {
+  position: absolute;
+}
+.era-bands i {
+  top: 0;
+  left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+  width: 1px;
+  height: 3px;
+  background: #9ca3af;
+}
+.era-bands span {
+  top: 3px;
+  left: calc(var(--thumb) / 2 + var(--from) * (100% - var(--thumb)));
+  width: calc((var(--to) - var(--from)) * (100% - var(--thumb)));
+  padding: 0 4px;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  line-height: 12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.era-bands span:first-of-type {
+  border-left: 0;
+}
+.era-bands b {
+  color: var(--dark);
+  font-weight: 650;
+}
 .mobile-close,
 #peek,
 #places-toggle {
@@ -1151,10 +1325,15 @@ dialog input {
   .segments button {
     padding: 0 13px;
   }
-  .search {
+  .search-row {
     margin-inline: 10px;
+  }
+  .search {
     padding-inline: 9px;
     gap: 6px;
+  }
+  #places-expand .icon:first-child {
+    display: none;
   }
   .search input {
     font-size: 0.72rem;
@@ -1186,7 +1365,7 @@ dialog input {
     top: 60px;
     right: calc(var(--right) + 32px);
   }
-  #camera-menu {
+  .camera-group {
     grid-template-columns: repeat(2, 32px);
   }
 }
@@ -1280,6 +1459,9 @@ dialog input {
   }
   .list-open #places {
     display: flex;
+  }
+  #places-expand {
+    display: none;
   }
   .mobile-close {
     display: grid;
@@ -1387,12 +1569,23 @@ dialog input {
     display: none;
   }
   #tools.open #camera-menu {
-    display: grid;
+    display: flex;
     position: absolute;
     right: 46px;
     top: 0;
-    /* Two rows keep the angle readout below in view. */
-    grid-template-columns: repeat(4, 40px);
+    /* Two rows keep the angle readout below in view: zoom and turn, then tilt and view. */
+    flex-flow: row wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    width: 204px;
+  }
+  .camera-group {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 40px;
+  }
+  .camera-group [data-camera='flat'] {
+    grid-column: auto;
   }
   /* The open menu reaches below the map tags, so they and the edge labels move under it. */
   .stage:has(#tools.open) .map-tags {
@@ -1474,6 +1667,10 @@ dialog input {
   }
   .scrub {
     margin: 2px 35px 0;
+  }
+  /* A phone keeps its map frame and the chips name each edition. */
+  .era-bands {
+    display: none;
   }
   .pictorial #places-toggle {
     min-height: 31px;
@@ -1987,14 +2184,7 @@ dialog input {
   }
 }
 
-/* Open source: the header links, the correction prompt on each place card and the credit line. */
-.mast-actions .contribute {
-  border-color: var(--navy);
-  border-radius: 4px;
-  background: var(--navy);
-  color: #fff;
-  font-weight: 700;
-}
+/* Open source: the correction prompt on each place card and the credit line. */
 .fix {
   margin: 16px 2px 4px;
   padding: 14px;
@@ -2013,26 +2203,6 @@ dialog input {
 .fix .notes {
   border: 1px solid var(--line);
   background: #fff;
-}
-/* Narrower headers drop the separate GitHub link; the guide stays one tap away. */
-.mast-actions .contribute .icon {
-  display: none;
-}
-@media (max-width: 1040px) {
-  .mast-actions .github {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .mast-actions .contribute {
-    padding: 0 9px;
-  }
-  .mast-actions .contribute .icon {
-    display: block;
-  }
-  .mast-actions .contribute span {
-    display: none;
-  }
 }
 
 /* The research menu: the research directory, the reader and the project's documents. */

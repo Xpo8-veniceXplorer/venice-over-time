@@ -709,6 +709,13 @@ export function mountMap(
         userAgent: navigator.userAgent }
     },
     applySplit,
+    // The building pieces in view with their evaluated colour, for the inspector legend (src/grade-uniformity.js).
+    renderedPieces(layers) {
+      const present = layers.filter(id => primary.getLayer(id))
+      if (sceneLoading || primaryContextLost || !present.length) return []
+      return primary.queryRenderedFeatures(undefined, { layers: present }).map(({ layer, properties }) =>
+        ({ layer: layer.id, properties, colour: layer.paint?.['fill-extrusion-color'] ?? layer.paint?.['fill-color'] }))
+    },
     destroy() {
       lifetime.abort()
       observer.disconnect()

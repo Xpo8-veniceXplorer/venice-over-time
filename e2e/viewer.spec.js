@@ -145,6 +145,7 @@ test('the tall woodcut locator stays visible and clickable below the full Places
   const places = page.locator('#places')
   const list = places.locator('#place-list')
   const locator = page.locator('.woodcut-locator')
+  await page.locator('#places-expand').click()
   await expect(places).toBeVisible()
   await expect(list.locator('button').first()).toBeVisible()
   await expect(locator).toHaveAttribute('open', '')
@@ -231,6 +232,8 @@ test('woodcut pins behind the cards leave the tab order', async ({ page }) => {
   await page.setViewportSize({ width: 761, height: 900 })
   await page.goto('/?era=1500&view=print&place=san-pietro-di-castello')
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toBeVisible()
+  // The open list makes the Places card tall enough to cover pins.
+  await page.locator('#places-expand').click()
   // Pins under a card leave the tab order; pins in the open window stay in it.
   const covered = async () => page.evaluate(() => {
     const within = (/** @type {DOMRect | undefined} */ box, /** @type {number} */ x, /** @type {number} */ y) =>
@@ -467,6 +470,8 @@ test('keyboard place selection keeps focus in the desktop list and opens the mob
 }) => {
   await page.goto('/?era=1500&view=3d')
   const result = page.locator('#place-list [data-place="arsenale"]')
+  // The desktop list folds to its search box until the Places toggle opens it.
+  await page.locator('#places-expand').press('Enter')
   await result.press('Enter')
   await expect(result).toBeFocused()
   await page.setViewportSize({ width: 390, height: 844 })

@@ -18,7 +18,7 @@ import { fregnanWallId, giudeccaFacadeEvidence } from './giudecca-domestic-facad
 import { giudeccaRoofColour, giudeccaRoofColourEvidence } from './giudecca-roof-colour.js'
 import { escape as h } from './template.js'
 import { areaReviewNotes, attributeName, cadastreCredit, gradeLegend, gradeRow, layerChips, words } from './review-common.js'
-import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceSources, featureEvidence, giudeccaC1729TraceNotes } from './city-evidence.js'
+import { botera1500Appearance, coverageRows, evidenceAttributes, evidenceSources, featureEvidence, giudeccaC1729TraceNotes, inspectedBuildingIds } from './city-evidence.js'
 import { evidenceCardsFor } from './evidence-cards/index.js'
 import { evidenceEditionIds } from './evidence-editions.js'
 import { sites } from './evidence-landmarks.js'
@@ -42,6 +42,16 @@ export { reviewWords } from './review-common.js'
 export function fixedSampleDisposition(eraId, id) {
   return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
 }
+
+/** The edition's grade for its ordinary buildings in one attribute, with the reason in words. */
+export function ordinaryGrade(eraId, attribute, locale) {
+  const record = featureEvidence(eraId, 'ordinary-building').attributes[attribute]
+  return record && { grade: record.grade, note: record.note[locale] }
+}
+
+// The walls in the building tiles with a record of their own, which the legend does not count as ordinary buildings.
+export { inspectedBuildingIds }
+export { giudecca1997ChurchIds } from './giudecca-evidence.js'
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')

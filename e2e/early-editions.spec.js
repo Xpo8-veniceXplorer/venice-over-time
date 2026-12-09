@@ -1,9 +1,13 @@
 import { createHash } from 'node:crypto'
 import { expect, test } from '@playwright/test'
+import { editions } from '../src/catalog.js'
+import { timelinePositions } from '../src/timeline.js'
 
 const earlyIds = ['421', 'c540', 'c700', 'c840', 'c1200', 'c1346']
 const editionIds = [...earlyIds, '1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 const churchReadings = ['cattaneo', 'forlati', 'dorigo', 'herzner']
+// The slider places each edition by its year on a 0–1000 track.
+const stops = timelinePositions(editions('en').map(era => era.year)).map(stop => String(Math.round(stop * 1000)))
 const torcello = 'early-torcello'
 const printSource = 'https://www.clevelandart.org/art/1949.565'
 const torcelloSource = 'https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf'
@@ -127,7 +131,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await expect(date.locator('option[value="421"]')).toHaveText(t.legend)
       await expect(date.locator('option[value="today"]')).toContainText(t.today)
       await expect(page.locator('#prev')).toBeDisabled()
-      await expect(page.locator('#scrub')).toHaveAttribute('max', '13')
+      await expect(page.locator('#scrub')).toHaveAttribute('max', '1000')
       await expectScene(page)
 
       for (const [index, id] of editionIds.entries()) {
@@ -135,7 +139,7 @@ for (const [locale, t] of Object.entries(locales)) {
           await date.selectOption(id)
           await expect(date).toHaveValue(id)
           await expect(page.locator(`[data-era="${id}"]`)).toHaveAttribute('aria-pressed', 'true')
-          await expect(page.locator('#scrub')).toHaveValue(String(index))
+          await expect(page.locator('#scrub')).toHaveValue(stops[index])
           expect(params(page).get('era')).toBe(id)
           expect(params(page).get('view')).toBe('3d')
           await expectScene(page)
@@ -146,6 +150,8 @@ for (const [locale, t] of Object.entries(locales)) {
         })
       }
       await expect(page.locator('#next')).toBeDisabled()
+      // The list folds to its search box on desktop until the Places toggle opens it.
+      await page.locator('#places-expand').click()
       await expect(page.locator('#place-list [data-place="ponte-della-costituzione"]')).toBeVisible()
       expect(lateAssets.some((path) => path.includes('/city/tiles/'))).toBe(true)
       expect(lateAssets.some((path) => path.includes('/roofscape/'))).toBe(true)
@@ -182,6 +188,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await expect(page.locator('#angles')).toHaveText('0° / 0°')
       const camera = params(page).get('cam')
       const water = page.getByRole('combobox', { name: t.water, exact: true })
+      await page.locator('#story details.readings > summary').click()
       await expect(water).toHaveValue('working')
 
       const images = new Map()
@@ -209,6 +216,7 @@ for (const [locale, t] of Object.entries(locales)) {
       await page.goto(`${t.path}?era=c840&view=3d&place=basilica-di-san-marco&cam=12.33984,45.43456,17.70,45,22`)
       await expectScene(page)
       const reading = page.getByRole('combobox', { name: t.reading, exact: true })
+      await page.locator('#story details.readings > summary').click()
       await expect(reading).toHaveValue('dorigo')
       expect((await reading.locator('option').evaluateAll((options) =>
         options.map((option) => option.value))).sort()).toEqual([...churchReadings].sort())
