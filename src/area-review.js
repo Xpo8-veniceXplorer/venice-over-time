@@ -1,11 +1,9 @@
+import { reviewStatus } from './review-status.js'
 import reviewRecords from '../research/data/city-reviews.json' with { type: 'json' }
 
 // AGENTS.md: one final review accepts an area–edition. Research, artist and
 // editor records stay displayable but no longer gate acceptance.
-const required = ['independent']
-// AGENTS.md: from 421 to c. 840 an area–edition also needs a passed archaeology stage.
-const archaeologyEras = new Set(['421', 'c540', 'c700', 'c840'])
-export const reviewStages = ['research', 'artist', 'editor', ...required, 'specialist', 'italian']
+export const reviewStages = ['research', 'artist', 'editor', 'independent', 'specialist', 'italian']
 
 function documentedReview(record) {
   if (record === undefined) return pendingReview()
@@ -29,6 +27,5 @@ export function areaReview(areaId, eraId, recorded = reviewRecords[`${areaId}/${
       throw new Error('The independent reviewer must be different from the batch researcher, artist and editor')
     }
   }
-  const needed = early && archaeologyEras.has(eraId) ? [...required, 'archaeology'] : required
-  return { review, status: needed.every(stage => review[stage].status === 'passed') ? 'reviewed' : 'open' }
+  return { review, status: reviewStatus(review, eraId) === 'passed' ? 'reviewed' : 'open' }
 }

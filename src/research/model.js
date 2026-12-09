@@ -91,11 +91,7 @@ export function filterPlaces(index, route) {
     ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])], route.q))
 }
 
-/** passed, corrections or pending: the independent review stage of an area–edition. */
-export function reviewStatus(stages) {
-  const status = stages?.independent?.status
-  return status === 'passed' ? 'passed' : status === 'corrections-required' ? 'corrections' : 'pending'
-}
+export { reviewStatus } from '../review-status.js'
 
 /** Notes and data files about one area at one date, and the citywide ones for that date. */
 export function coveringFiles(index, key) {

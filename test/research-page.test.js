@@ -48,7 +48,13 @@ test('an area–edition gathers its own files and the citywide files for its dat
   assert.deepEqual(fileCovers(fixture, fixture.datasets[0]), ['giudecca/1846', 'giudecca/1500'])
 })
 
-test('review status follows the independent stage', () => {
+test('review status follows every stage required by the edition', () => {
+  const passed = { status: 'passed' }
+  const corrections = { status: 'corrections-required' }
+  assert.equal(reviewStatus({ independent: passed, archaeology: corrections }, '421'), 'corrections')
+  assert.equal(reviewStatus({ independent: passed }, 'c700'), 'pending')
+  assert.equal(reviewStatus({ independent: passed, archaeology: passed }, 'c840'), 'passed')
+  assert.equal(reviewStatus({ independent: passed }, 'c1200'), 'passed')
   assert.equal(reviewStatus({ independent: { status: 'passed' } }), 'passed')
   assert.equal(reviewStatus({ independent: { status: 'corrections-required' }, research: { status: 'passed' } }), 'corrections')
   assert.equal(reviewStatus({ research: { status: 'passed' } }), 'pending')

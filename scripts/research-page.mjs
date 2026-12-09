@@ -6,6 +6,7 @@ import { Marked } from 'marked'
 import { allPlaces, editions, placesForEra } from '../src/catalog.js'
 import { detailedSiteIds, evidenceEditionIds, featureEvidence } from '../src/city-evidence.js'
 import { earlyCoverageRows } from '../src/early-editions.js'
+import { reviewStatus } from '../src/review-status.js'
 import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
@@ -147,7 +148,7 @@ export function buildIndex(root = repoRoot) {
     github: githubBase,
     editions: english.map((era, i) => ({ id: era.id, label: { en: era.label, it: italian[i].label }, title: { en: era.title, it: italian[i].title } })),
     areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
-    areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages })),
+    areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages, status: reviewStatus(stages, key.split('/')[1]) })),
     notes, datasets, sources,
     gaps: directory.gaps.map(strip).sort((a, b) => a.id.localeCompare(b.id)),
     places: allPlaces.map(placeRecord),

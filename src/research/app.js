@@ -5,7 +5,7 @@ import './research.css'
 import { copy } from './copy.js'
 import { evidenceAttributes } from '../evidence-editions.js'
 import {
-  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
+  areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, routeHref, sourceUse, tabs,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -24,7 +24,7 @@ const local = value => (value && typeof value === 'object' ? value[locale] ?? va
 const edition = id => local(index.editions.find(era => era.id === id)?.label) || id
 const area = id => local(index.areas.find(item => item.id === id)?.name) || id
 const aeLabel = key => area(key.split('/')[0]) + ' · ' + edition(key.split('/')[1])
-const stages = key => index.areaEditions.find(item => item.key === key)?.stages
+const statusFor = key => index.areaEditions.find(item => item.key === key)?.status ?? 'pending'
 const noteHref = path => routeHref({ note: path })
 const datasetHref = path => routeHref({ dataset: path })
 const fileHref = (kind, path) => kind === 'note' ? noteHref(path) : datasetHref(path)
@@ -34,7 +34,7 @@ const sourceIndex = url => index.sources.findIndex(source => source.url === url)
 const tag = (text, kind = '') => `<span class="tag${kind ? ' tag--' + kind : ''}">${h(text)}</span>`
 const rights = value => `<span class="rights rights--${h(value)}">${h(t.rights[value])}</span>`
 const licence = value => `<span class="rights rights--${value === 'restricted' ? 'restricted' : 'cleared'}">${h(t.licences[value] ?? value)}</span>`
-const review = key => { const status = reviewStatus(stages(key)); return `<span class="status status--${status}">${h(t.review[status])}</span>` }
+const review = key => { const status = statusFor(key); return `<span class="status status--${status}">${h(t.review[status])}</span>` }
 const gapStatus = value => `<span class="status status--gap-${h(value)}">${h(t.gapStatus[value])}</span>`
 const editionTags = ids => ids.map(id => tag(edition(id), 'date')).join('')
 const copyButton = (label, text) => { const id = String(copyTexts.size); copyTexts.set(id, text); return `<button type="button" class="btn btn--ghost" data-copy="${id}">${h(label)}</button>` }
@@ -165,7 +165,7 @@ function matrix(eras, caption) {
     <tbody>${rows.map(row => `<tr><th scope="row">${h(local(row.name))}</th>${eras.map(era => {
       const key = row.id + '/' + era
       if (!keys.has(key)) return '<td><span class="cell cell--none">—</span></td>'
-      const status = reviewStatus(stages(key))
+      const status = statusFor(key)
       return `<td><a class="cell cell--${status}" href="${h(routeHref({ ae: key }))}" title="${h(aeLabel(key) + ' · ' + t.review[status])}">${open(key)}<small>${h(t.review[status])}</small></a></td>`
     }).join('')}</tr>`).join('')}</tbody></table></div></section>`
 }
@@ -198,7 +198,9 @@ function browse(route) {
       <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}
       <aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>`
   } else {
-    body = `<p class="lede">${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
+    const accepted = index.areaEditions.filter(item => item.status === 'passed').length
+    const latest = index.areaEditions.flatMap(item => Object.values(item.stages).map(stage => stage.date)).filter(Boolean).sort().at(-1)
+    body = `<p class="lede"><strong>${h(t.accepted(accepted, index.areaEditions.length))}</strong> · <a href="${h(datasetHref('research/data/city-reviews.json'))}">${h(t.reviewAsOf(latest))}</a></p><p>${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
   }
   const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', route)
@@ -291,7 +293,7 @@ function areaPage(key) {
   return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.areas, routeHref({ tab: 'areas' })], [aeLabel(key)]])}
     <p class="eyebrow">${h(t.areaEdition)}</p><h1 class="title">${h(aeLabel(key))} ${review(key)}</h1>
     <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
-    <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${reviewStatus(stages(other))}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
+    <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${statusFor(other)}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
     <div class="switcher"><span class="dates__label">${h(t.otherAreas)}</span><div class="dates__row">${neighbours.map(other => `<a class="pill" href="${h(routeHref({ ae: other }))}">${h(area(other.split('/')[0]))}</a>`).join('')}</div></div>
     <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${sourceIds.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
     <div class="two-col"><div>
