@@ -1,8 +1,10 @@
 import {
   BufferGeometry, Color, DoubleSide, Float32BufferAttribute, KeepStencilOp, Matrix4, Mesh, MeshBasicMaterial,
-  MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp,
+  MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
+import { bridgeDeckZoom } from './city-ground.js'
 import { shadowStep } from './key-light.js'
+
 // Shadows lie just above the map's ground fills.
 const shadowLift = 0.03
 
@@ -106,6 +108,125 @@ export function attachQuayWalls(map, scene, origin, scale) {
   })
 }
 
+// The present-day bridges step up over the water from both quays. Their outlines come from the
+// map. The rise, tread depth and fascia are illustrative.
+export const bridgeTread = 0.45
+const fasciaDepth = 0.6
+const [deckColour, riserColour, fasciaColour] = ['#aaa398', '#d9d2c4', '#e4ded2'].map(colour => new Color(colour).toArray())
+
+/** The height of a bridge's crown above its landings, from its length in metres. */
+export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
+
+/**
+ * Keep the part of a polygon where `distance` is at least zero.
+ * @param {number[][]} polygon @param {(point: number[]) => number} distance
+ */
+function clipPolygon(polygon, distance) {
+  const out = []
+  for (let i = 0; i < polygon.length; i++) {
+    const a = polygon[i]
+    const b = polygon[(i + 1) % polygon.length]
+    const da = distance(a)
+    const db = distance(b)
+    if (da >= 0) out.push(a)
+    if ((da >= 0) !== (db >= 0)) {
+      const t = da / (da - db)
+      out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])
+    }
+  }
+  return out
+}
+
+/**
+ * A stepped deck over a bridge outline: flat treads that rise to a crown along the outline's
+ * long axis, risers between them and a stone fascia below each edge, which opens the span over the water.
+ * @param {number[][]} ring The outline in metres, closed or open.
+ * @param {number[]} positions
+ * @param {number[]} colours
+ * @returns {number} The length spanned, or 0 for an outline too small to step.
+ */
+export function bridgeDeck(ring, positions, colours) {
+  const points = ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? ring.slice(0, -1) : ring
+  if (points.length < 3) return 0
+  // The long axis of the outline, from its second moments.
+  const cx = points.reduce((sum, [x]) => sum + x, 0) / points.length
+  const cy = points.reduce((sum, [, y]) => sum + y, 0) / points.length
+  let xx = 0
+  let xy = 0
+  let yy = 0
+  for (const [x, y] of points) {
+    xx += (x - cx) ** 2
+    xy += (x - cx) * (y - cy)
+    yy += (y - cy) ** 2
+  }
+  const angle = Math.atan2(2 * xy, xx - yy) / 2
+  const axis = [Math.cos(angle), Math.sin(angle)]
+  const along = (/** @type {number[]} */ [x, y]) => (x - cx) * axis[0] + (y - cy) * axis[1]
+  const spans = points.map(along)
+  const start = Math.min(...spans)
+  const length = Math.max(...spans) - start
+  if (length < 3) return 0
+  const rise = bridgeRise(length)
+  const treads = Math.max(4, Math.round(length / bridgeTread))
+  const height = (/** @type {number} */ tread) => rise * Math.sin(Math.PI * (tread + 0.5) / treads)
+  const quad = (a, b, za, zb, colour) => {
+    positions.push(a[0], a[1], za, b[0], b[1], za, b[0], b[1], zb, a[0], a[1], za, b[0], b[1], zb, a[0], a[1], zb)
+    for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
+  }
+  for (let tread = 0; tread < treads; tread++) {
+    const from = start + length * tread / treads
+    const to = start + length * (tread + 1) / treads
+    const piece = clipPolygon(clipPolygon(points, point => along(point) - from), point => to - along(point))
+    if (piece.length < 3) continue
+    const z = height(tread)
+    for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
+      for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], z)
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...deckColour)
+    }
+    for (let i = 0; i < piece.length; i++) {
+      const a = piece[i]
+      const b = piece[(i + 1) % piece.length]
+      const onCut = [from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6)
+      if (!onCut) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+      // The riser up to the next tread stands on the shared cut.
+      else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
+    }
+  }
+  return length
+}
+
+/**
+ * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks.
+ * @param {import('maplibre-gl').Map} map
+ * @param {import('three').Scene} scene
+ * @param {import('maplibre-gl').MercatorCoordinate} origin
+ * @param {number} scale
+ * @param {number[][]} landmarks The anchors of the bridges modeled as landmarks.
+ */
+export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
+  const shadow = shadowMaterial()
+  return attachTiles(map, scene, origin, scale, {
+    casters: [{ layer: 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
+    material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
+    colours: true,
+    shadow,
+    active(zoom) {
+      shadow.opacity = shadowOpacity * shadowFade(zoom)
+      return zoom >= bridgeDeckZoom
+    },
+    build({ geometry, properties }, toLocal, positions, colours) {
+      if (properties.class !== 'bridge' || geometry.type !== 'Polygon') return
+      const ring = geometry.coordinates[0].map(toLocal)
+      const xs = ring.map(([x]) => x)
+      const ys = ring.map(([, y]) => y)
+      const near = 12
+      if (landmarks.map(toLocal).some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
+        y > Math.min(...ys) - near && y < Math.max(...ys) + near)) return
+      bridgeDeck(ring, positions, colours)
+    },
+  })
+}
+
 /**
  * An extrusion or line layer whose source features become ground meshes.
  * @typedef {{layer: string, source: string, sourceLayer?: string}} Caster
@@ -145,12 +266,15 @@ export function attachGroundShadows(map, scene, origin, scale, casters) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {{casters: Caster[], material: import('three').Material, renderOrder?: number, colours?: boolean,
+ *   shadow?: import('three').Material,
  *   active: (zoom: number) => boolean,
  *   build: (feature: import('maplibre-gl').GeoJSONFeature, toLocal: (point: number[]) => number[], positions: number[], colours: number[]) => void}} options
  */
-function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, active, build }) {
+function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, active, build }) {
   /** @type {Map<string, Mesh>} */
   const tiles = new Map()
+  /** @type {Map<string, Mesh>} */
+  const shadows = new Map()
   const toLocal = localFrame(origin, scale)
   /** @type {ReturnType<typeof setTimeout> | 0} */
   let frame = 0
@@ -162,12 +286,14 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
     scene.remove(mesh)
     mesh.geometry.dispose()
     tiles.delete(key)
+    if (shadows.has(key)) scene.remove(shadows.get(key))
+    shadows.delete(key)
   }
 
   function update() {
     frame = 0
     shown = active(map.getZoom())
-    for (const mesh of tiles.values()) mesh.visible = shown
+    for (const mesh of [...tiles.values(), ...shadows.values()]) mesh.visible = shown
     if (!shown) return
     const seen = new Set()
     for (const { layer, source, sourceLayer } of casters) {
@@ -198,6 +324,16 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
         mesh.raycast = () => {}
         tiles.set(key, mesh)
         scene.add(mesh)
+        if (shadow) {
+          // The same geometry, flattened onto the ground along the key light.
+          const flat = new Mesh(geometry, shadow)
+          flat.matrixAutoUpdate = false
+          flat.matrix.copy(planarShadow)
+          flat.renderOrder = -10
+          flat.raycast = () => {}
+          shadows.set(key, flat)
+          scene.add(flat)
+        }
       }
     }
     for (const key of [...tiles.keys()]) {
@@ -239,6 +375,7 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
     map.off('sourcedata', sourceData)
     for (const key of [...tiles.keys()]) remove(key)
     material.dispose()
+    shadow?.dispose()
   }
 }
 

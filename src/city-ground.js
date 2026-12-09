@@ -5,6 +5,10 @@
 // From 1846 the model paves them in trachyte. Material C; scale, colour and joints illustrative.
 // https://it.wikipedia.org/wiki/Masegno#Storia
 
+// From this zoom the period scene steps each present-day bridge up over the water,
+// in place of its flat fill.
+export const bridgeDeckZoom = 15
+
 /** @param {string} eraId @returns {'brick' | 'trachyte'} */
 export function cityGroundMaterial(eraId) {
   return ['1500', 'c1729'].includes(eraId) ? 'brick' : 'trachyte'

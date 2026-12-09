@@ -15,7 +15,7 @@ import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
-import { attachGroundShadows, attachQuayWalls } from './ground-relief.js'
+import { attachBridgeDecks, attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -67,7 +67,10 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeGradenigo = attachGradenigoFrontage(map, scene, eraId, origin, scale)
       const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
       const removeQuays = attachQuayWalls(map, scene, origin, scale)
+      const removeBridges = eraId === 'today' ? attachBridgeDecks(map, scene, origin, scale,
+        landmarks.filter(({ id }) => id.startsWith('ponte-')).map(({ coordinate }) => coordinate)) : undefined
       return () => {
+        removeBridges?.()
         removeQuays()
         removeShadows()
         removeGradenigo?.()

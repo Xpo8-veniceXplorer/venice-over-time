@@ -2,7 +2,7 @@ import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens } from './city-gardens.js'
-import { cityGroundPattern } from './city-ground.js'
+import { bridgeDeckZoom, cityGroundPattern } from './city-ground.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -628,6 +628,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
         'fill-outline-color': '#9d9384',
+        // Closer in, the period scene steps each bridge up over the water.
+        'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, ['match', ['get', 'class'], 'bridge', 0, 1]],
       },
     })] : []
     const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)

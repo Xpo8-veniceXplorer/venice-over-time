@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Vector3 } from 'three'
-import { planarShadow, prismShadow, quayBands, quayDepth, quayWall, shadowFade } from '../src/ground-relief.js'
+import { bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands, quayDepth, quayWall, shadowFade } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
 /** Whether a ground point lies inside any of the flat triangles. */
@@ -93,4 +93,64 @@ test('the quay bands run without gaps from the kerb to the tide line', () => {
   assert.equal(quayBands[0].top, 0)
   assert.equal(quayBands.at(-1).bottom, quayDepth)
   for (let i = 1; i < quayBands.length; i++) assert.equal(quayBands[i].top, quayBands[i - 1].bottom)
+})
+
+/** The horizontal triangles of a deck: its treads. */
+function treads(positions) {
+  const flat = []
+  for (let i = 0; i < positions.length; i += 9) {
+    const [, , az, , , bz, , , cz] = positions.slice(i, i + 9)
+    if (az === bz && bz === cz) flat.push(positions.slice(i, i + 9))
+  }
+  return flat
+}
+const area = ([ax, ay, , bx, by, , cx, cy]) => Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+
+test('a bridge steps up from both quays to a crown over the middle of the span', () => {
+  // A 12 m by 3 m bridge running north-east, as an open ring.
+  const [c, s] = [Math.cos(0.6), Math.sin(0.6)]
+  const corner = (u, v) => [100 + u * c - v * s, 50 + u * s + v * c]
+  const ring = [corner(0, 0), corner(12, 0), corner(12, 3), corner(0, 3)]
+  const positions = []
+  const colours = []
+  assert.ok(Math.abs(bridgeDeck(ring, positions, colours) - 12) < 1e-9)
+  assert.equal(colours.length, positions.length)
+  const tops = treads(positions)
+  // The treads tile the outline without gaps or overlaps.
+  assert.ok(Math.abs(tops.reduce((sum, triangle) => sum + area(triangle), 0) - 36) < 1e-6)
+  const heights = [...new Set(tops.map(triangle => Number(triangle[2].toFixed(9))))].sort((a, b) => a - b)
+  assert.equal(heights.length, Math.ceil(Math.round(12 / bridgeTread) / 2), 'symmetric treads share their heights')
+  assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 0.05, 'the crown')
+  assert.ok(heights[0] > 0 && heights[0] < 0.2, 'the first step off the quay')
+  // The tread at each end is low and the middle is the crown.
+  const along = triangle => ((triangle[0] + triangle[3] + triangle[6]) / 3 - 100) * c + ((triangle[1] + triangle[4] + triangle[7]) / 3 - 50) * s
+  const end = tops.filter(triangle => along(triangle) < 0.5)
+  const middle = tops.filter(triangle => Math.abs(along(triangle) - 6) < 0.3)
+  assert.ok(end.every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
+  assert.ok(middle.every(triangle => Math.abs(triangle[2] - heights.at(-1)) < 1e-6))
+  // Nothing dips below the street, where the map's flat ground would not hide it.
+  for (let i = 2; i < positions.length; i += 3) assert.ok(positions[i] >= 0)
+})
+
+test('a deck takes the shape of an irregular outline, closed or open', () => {
+  const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
+  const positions = []
+  bridgeDeck(ring, positions, [])
+  const outline = Math.abs(ring.slice(0, -1).reduce((sum, [x, y], i, points) => {
+    const [nx, ny] = points[(i + 1) % points.length]
+    return sum + x * ny - nx * y
+  }, 0)) / 2
+  assert.ok(Math.abs(treads(positions).reduce((sum, triangle) => sum + area(triangle), 0) - outline) < 1e-6)
+})
+
+test('a sliver too short to step adds nothing', () => {
+  const positions = []
+  assert.equal(bridgeDeck([[0, 0], [2, 0], [2, 1], [0, 1]], positions, []), 0)
+  assert.equal(positions.length, 0)
+})
+
+test('the crown rises with the span within the illustrative limits', () => {
+  assert.equal(bridgeRise(3), 0.8)
+  assert.equal(bridgeRise(10), 1.5)
+  assert.equal(bridgeRise(40), 2.4)
 })
