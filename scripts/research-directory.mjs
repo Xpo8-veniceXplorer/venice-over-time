@@ -157,6 +157,7 @@ export function checkEntries(directory, { areaEditionKeys, placeIds }) {
     for (const field of ['creator', 'date']) if (entry[field] !== undefined && !isText(entry[field])) problems.push(name + ': ' + field + ' must be text')
   }
   const ids = new Set()
+  const priorities = new Set()
   for (const gap of directory.gaps) {
     const name = 'gap ' + (gap.id ?? '(no id)')
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gap.id ?? '')) problems.push(name + ': id must be a lower-case slug')
@@ -169,6 +170,15 @@ export function checkEntries(directory, { areaEditionKeys, placeIds }) {
     for (const key of gap.areaEditions ?? []) if (!keys.has(key)) problems.push(name + ': unknown area–edition ' + key)
     for (const id of gap.places ?? []) if (!places.has(id)) problems.push(name + ': unknown place ' + id)
     for (const path of gap.notes ?? []) if (!notePaths.has(path)) problems.push(name + ': no note entry for ' + path)
+    if (gap.work) {
+      const { priority, checked, result, next, request } = gap.work
+      if (!Number.isInteger(priority) || priority < 1 || priorities.has(priority)) problems.push(name + ': work priority must be a unique positive integer')
+      priorities.add(priority)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(checked ?? '') || !Number.isFinite(Date.parse(checked)) ||
+        new Date(checked).toISOString().slice(0, 10) !== checked) problems.push(name + ': work needs a valid check date')
+      if (!bilingual(result) || !bilingual(next)) problems.push(name + ': work needs a result and next source in en and it')
+      if (request !== undefined && !/^\d+-[a-z0-9-]+$/.test(request)) problems.push(name + ': invalid archive request anchor')
+    }
     if (gap.holder !== undefined && !isText(gap.holder)) problems.push(name + ': holder must be text')
   }
   return problems

@@ -293,6 +293,19 @@
       "cannaregio/1846"
     ],
     "status": "contested",
+    "work": {
+      "priority": 1,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Levi §124 gives January 1839 for church and tower. Tassini gives 1853 for the church; the encyclopaedia follows Tassini.",
+        "it": "Levi (§124) indica gennaio 1839 per chiesa e campanile. Tassini data al 1853 la demolizione della chiesa; l’enciclopedia riprende Tassini."
+      },
+      "next": {
+        "en": "Check the church parcel and adjoining premises on the Cannaregio sheet against the survey and correction dates. Seek the demolition order if the sheet cannot distinguish them.",
+        "it": "Verificare la particella della chiesa e i locali annessi sul foglio di Cannaregio, con le date di rilievo e rettifica. Se il foglio non li distingue, cercare l’ordine di demolizione."
+      },
+      "request": "1-asve-austrian-cadastre-sheets"
+    },
     "text": {
       "en": "Was the Santa Maria Nova church demolished with its bell tower in January 1839, as Levi (1890) says, or in 1852–53, as Tassini and Wikipedia say? The atlas keeps 1852–53, but the conflict decides whether the church stands in 1846.",
       "it": "La chiesa di Santa Maria Nova fu demolita con il campanile nel gennaio 1839, come scrive Levi (1890), o nel 1852–53, come riportano Tassini e Wikipedia? L’atlante mantiene il 1852–53, ma il conflitto decide se la chiesa sia in piedi nel 1846."

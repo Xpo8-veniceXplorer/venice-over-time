@@ -150,7 +150,7 @@ export function buildIndex(root = repoRoot) {
     areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
     areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages, status: reviewStatus(stages, key.split('/')[1]) })),
     notes, datasets, sources,
-    gaps: directory.gaps.map(strip).sort((a, b) => a.id.localeCompare(b.id)),
+    gaps: directory.gaps.map(strip).sort((a, b) => (a.work?.priority ?? Infinity) - (b.work?.priority ?? Infinity) || a.id.localeCompare(b.id)),
     places: allPlaces.map(placeRecord),
   }
 }

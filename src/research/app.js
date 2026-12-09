@@ -146,10 +146,14 @@ function gapCard(gap) {
   const shown = keys.slice(0, 4).map(key => `<a class="tag tag--date" href="${h(routeHref({ ae: key }))}">${h(aeLabel(key))}</a>`).join('')
   const places = (gap.places ?? []).map(id => index.places.find(place => place.id === id)).filter(Boolean)
     .map(place => `<a class="tag" href="${h(routeHref({ place: place.id }))}">${h(place.name)}</a>`).join('')
+  const work = gap.work
   return `<article class="gap gap--${h(gap.status)}">
-    <div class="gap__head">${gapStatus(gap.status)}${shown}${keys.length > 4 ? tag('+' + (keys.length - 4)) : ''}${places}</div>
+    <div class="gap__head">${work ? tag(t.priority(work.priority)) : ''}${gapStatus(gap.status)}${shown}${keys.length > 4 ? tag('+' + (keys.length - 4)) : ''}${places}</div>
     <p class="gap__text">${h(local(gap.text))}</p>
     <p class="gap__settle"><b>${h(t.settle)}:</b> ${h(local(gap.settle))}</p>
+    ${work ? `<dl class="meta"><dt>${h(t.checked)} · <time>${h(work.checked)}</time></dt><dd>${h(local(work.result))}</dd>
+      <dt>${h(t.nextSource)}</dt><dd>${h(local(work.next))}</dd></dl>
+      ${work.request ? `<a href="${h(github('docs/human-actions.md#' + work.request))}">${h(t.archiveEnquiry)}</a>` : ''}` : ''}
     <p class="gap__foot">${gap.holder ? `<span>${h(t.holder)}: ${h(gap.holder)}</span>` : ''}${(gap.notes ?? []).map(path => {
       const note = index.notes.find(entry => entry.path === path)
       return note ? `<a href="${h(noteHref(path))}">${h(local(note.title))}</a>` : ''

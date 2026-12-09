@@ -195,6 +195,19 @@
       "santa-croce/1846"
     ],
     "status": "source",
+    "work": {
+      "priority": 4,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The five-sheet manual comparison and the San Marco colour screen together examined 70 of 15,246 EPFL building polygons.",
+        "it": "Il confronto manuale su cinque fogli e il controllo cromatico a San Marco hanno esaminato complessivamente 70 dei 15.246 poligoni edilizi dell’EPFL."
+      },
+      "next": {
+        "en": "At Campo San Stae, extend the Santa Croce III comparison outwards from parcel 10912. Record each changed division, courtyard or loss, with the local registration error.",
+        "it": "A Campo San Stae estendere il confronto sul foglio Santa Croce III a partire dalla particella 10912. Registrare divisioni, corti e demolizioni con l’errore locale di registrazione."
+      },
+      "request": "1-asve-austrian-cadastre-sheets"
+    },
     "text": {
       "en": "From 1846 to 1913 ordinary buildings are the 1808 parcel walls carried forward, but they have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets. The Cannaregio 1846 coverage note says that the Austrian sheets and local height checks remain to be reconciled.",
       "it": "Dal 1846 al 1913 gli edifici ordinari sono i muri delle particelle del 1808 riportati in avanti, ma non sono stati confrontati foglio per foglio con le mappe austriache: la verifica delle particelle ha riguardato 21 casi manuali su cinque fogli. La nota di copertura di Cannaregio 1846 indica che fogli austriaci e verifiche locali delle altezze restano da conciliare."
@@ -303,6 +316,19 @@
       "santa-croce/c1729"
     ],
     "status": "source",
+    "work": {
+      "priority": 5,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The 1740 register links to original 1808 parcel numbers. Those parcels also helped locate the register entries, so a coordinate match alone cannot date a façade.",
+        "it": "Il registro del 1740 rimanda ai numeri originali delle particelle del 1808, usate anche per localizzare le voci. La coincidenza delle coordinate da sola non data una facciata."
+      },
+      "next": {
+        "en": "Identify an ordinary frontage in a dated view and check its openings and neighbouring properties against the register entry and parcel. Confirm reuse terms before publishing linked records.",
+        "it": "Identificare un prospetto ordinario in una veduta datata e confrontarne le aperture e gli immobili confinanti con la voce di registro e la particella. Verificare le condizioni di riuso prima di pubblicare le voci collegate."
+      },
+      "request": "20-epfl-1740-catastici-reuse-terms"
+    },
     "text": {
       "en": "The 1500 and c. 1729 block groups give grade-C massing, typological eaves and frontage-aligned roofs. Grading individual ordinary frontages higher needs dated views aligned to a Catastico entry and an 1808 parcel, and building divisions, roof pitches, colours and materials still need local checks.",
       "it": "Nel 1500 e nel 1729 circa i gruppi di isolati forniscono volumi di grado C, gronde tipologiche e tetti allineati ai fronti. Per dare un grado più alto ai singoli fronti ordinari servono vedute datate allineate a una voce dei Catastici e a una particella del 1808, e partizioni, pendenze dei tetti, colori e materiali richiedono ancora verifiche locali."
@@ -499,6 +525,19 @@
       "santa-croce/1997"
     ],
     "status": "archive",
+    "work": {
+      "priority": 6,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Of 56 roof envelopes checked against August 1996 and 9 July 1998, 39 were consistent across the two images and 17 were inconclusive.",
+        "it": "Su 56 sagome di tetti confrontate nelle riprese dell’agosto 1996 e del 9 luglio 1998, 39 risultavano coerenti e per 17 il confronto non era conclusivo."
+      },
+      "next": {
+        "en": "Start with the 17 inconclusive building IDs. Check a dated oblique or street photograph at each anchor for visible storeys and the extent of works on 17 September 1997.",
+        "it": "Partire dai 17 edifici dal confronto inconcludente. Cercare per ogni posizione una fotografia obliqua o da terra datata, verificando piani visibili e stato dei lavori al 17 settembre 1997."
+      },
+      "request": "17-iuav-circe-original-aerial-frames"
+    },
     "text": {
       "en": "No aerial image from 1997 has been used to check buildings: Landsat’s 30 m pixels show only broad land and water, and the August 1996 orthophoto is available only through a viewing service. Full-resolution colour frames 1284–1286 of the flight of 31 August 1999, and any regional frames nearer 17 September 1997, have not been obtained.",
       "it": "Nessuna immagine aerea del 1997 è servita a verificare gli edifici: i pixel di 30 m di Landsat mostrano solo terra e acqua alla grande scala, e l’ortofoto dell’agosto 1996 è disponibile solo attraverso un servizio di consultazione. Non sono stati ottenuti i fotogrammi a colori 1284–1286 a piena risoluzione del volo del 31 agosto 1999, né eventuali fotogrammi regionali più vicini al 17 settembre 1997."
@@ -678,6 +717,19 @@
       "santa-croce/today"
     ],
     "status": "source",
+    "work": {
+      "priority": 7,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The sampled-wall check follows each surviving wall to its named CTRN eaves record. Agreement measures transfer into the map. Historical persistence and independent vertical accuracy require separate observations.",
+        "it": "Il controllo dei muri campionati risale per ciascun muro rimasto alla gronda CTRN identificata. La concordanza misura il trasferimento nella mappa. La persistenza storica e la precisione altimetrica indipendente richiedono osservazioni distinte."
+      },
+      "next": {
+        "en": "For walls without a link, obtain the original survey unit or a dated measured elevation. For 1997, verify persistence before carrying a later elevation back.",
+        "it": "Per i muri senza collegamento, reperire l’unità di rilievo originaria o una quota misurata e datata. Per il 1997 verificare la persistenza prima di retrodatare una quota successiva."
+      },
+      "request": "23-mase-pst-lidar-cells"
+    },
     "text": {
       "en": "In the current fixed draw, 286 of the 670 sampled Today walls have no linked CTRN eaves, and none of the 322 sampled 1997 walls has a linked survey height. Their heights remain estimates until each is linked to a survey or graded to what the evidence supports.",
       "it": "Nell’estrazione fissa attuale, 286 dei 670 muri di Oggi campionati non hanno una gronda CTRN collegata, e nessuno dei 322 muri campionati del 1997 ha un’altezza di rilievo collegata. Le loro altezze restano stime finché ciascuna non viene collegata a un rilievo o graduata secondo quanto le fonti sostengono."
@@ -796,6 +848,19 @@
       "santa-croce/1846"
     ],
     "status": "source",
+    "work": {
+      "priority": 8,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Romanelli’s 1818 plan covers Guglie–Anconetta. It leaves the Cristo and Drio la Chiesa reaches open between the proposed 1818 and 1850 dates.",
+        "it": "La pianta di Romanelli del 1818 riguarda il tratto Guglie–Anconetta. Per i tratti del Cristo e di Drio la Chiesa restano possibili le date del 1818 e del 1850."
+      },
+      "next": {
+        "en": "Read each of the two reaches on the plan revised through 1846, then compare the dated Austrian sheet. Seek municipal works files for the actual fill date.",
+        "it": "Leggere separatamente i due tratti sulla pianta aggiornata al 1846 e confrontarli con il foglio austriaco datato. Cercare negli atti municipali la data dei lavori."
+      },
+      "request": "1-asve-austrian-cadastre-sheets"
+    },
     "text": {
       "en": "Several fills fall close to 1846 on either side. The Lista di Spagna and Pensieri fills take the majority date by default, and the Rio Terà del Cristo and Drio la Chiesa reaches of the Do Ponti are unresolved between 1818 and 1850, because Romanelli’s 1818 plan covers only the Guglie–Anconetta reach.",
       "it": "Diversi interramenti cadono a ridosso del 1846, prima o dopo. Per la Lista di Spagna e i Pensieri si adotta la data prevalente, e i tratti del Rio Terà del Cristo e di Drio la Chiesa dei Do Ponti restano incerti tra il 1818 e il 1850, perché la pianta di Romanelli del 1818 copre solo il tratto tra le Guglie e l’Anconetta."

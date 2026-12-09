@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
 import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
@@ -139,4 +140,17 @@ test('an area page opens the map on that area, not on Rialto', async () => {
     assert.notDeepEqual(state.camera.center, rialto, key)
   }
   assert.match(areaMapQuery(index, 'lido-mainland-edge/c540', true), /area=lido-mainland-edge/)
+})
+
+test('priority questions appear first and point to the existing enquiry', () => {
+  const index = buildIndex()
+  const priorities = index.gaps.filter(gap => gap.work)
+  assert.ok(priorities.length)
+  assert.deepEqual(index.gaps.slice(0, priorities.length), priorities)
+  const actions = readFileSync(new URL('../docs/human-actions.md', import.meta.url), 'utf8')
+  const headings = new Set(renderNote('docs/human-actions.md', actions).headings.map(heading => heading.id))
+  for (const gap of priorities) {
+    assert.ok(filterGaps(index, { ...parseRoute(''), q: gap.id }).includes(gap))
+    if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
+  }
 })
