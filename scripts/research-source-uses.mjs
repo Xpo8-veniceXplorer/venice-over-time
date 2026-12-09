@@ -37,10 +37,10 @@ export function indexSourceUses(sources) {
 
   for (const card of evidenceCards) {
     add({ feature: card.id, title: card.title ?? card.heading, area: card.area, editions: [card.edition].flat() },
-      card.sources ?? [], (card.blocks ?? []).flatMap(block => block.findings ?? []))
+      card.sources ?? [], (card.blocks ?? []).flatMap(block => 'findings' in block ? block.findings : []))
   }
 
-  for (const [edition, inspector] of [['1500', castello1500], ['1913', castello1913]]) {
+  for (const [edition, inspector] of Object.entries({ '1500': castello1500, '1913': castello1913 })) {
     for (const row of inspector.records) {
       add({ feature: row.id, title: row.label, area: 'castello', editions: [edition] },
         row.sourceIds.map(id => inspector.sources[id]))
