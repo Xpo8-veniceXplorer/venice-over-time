@@ -15,7 +15,7 @@ import { attachMostoFrontage } from './mosto-1913-frontage.js'
 import { attachParadisoFrontage } from './paradiso-frontage.js'
 import { attachQueriniFrontage } from './querini-frontage.js'
 import { attachRoofscape } from './roofscape.js'
-import { attachGroundShadows } from './ground-relief.js'
+import { attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
 import { doganaC1729 } from './dogana-c1729.js'
 import { doganaEvidence } from './dogana-c1729-evidence.js'
@@ -66,7 +66,9 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
       const removeGhettoNuovo = attachGhettoNuovoFrontage(map, scene, eraId, origin, scale)
       const removeGradenigo = attachGradenigoFrontage(map, scene, eraId, origin, scale)
       const removeShadows = attachGroundShadows(map, scene, origin, scale, cityShadowCasters)
+      const removeQuays = attachQuayWalls(map, scene, origin, scale)
       return () => {
+        removeQuays()
         removeShadows()
         removeGradenigo?.()
         removeGhettoNuovo?.()

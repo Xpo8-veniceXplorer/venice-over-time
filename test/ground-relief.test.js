@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Vector3 } from 'three'
-import { keyLight, planarShadow, prismShadow, shadowFade, shadowStep } from '../src/ground-relief.js'
+import { keyLight, planarShadow, prismShadow, quayBands, quayDepth, quayWall, shadowFade, shadowStep } from '../src/ground-relief.js'
 
 /** Whether a ground point lies inside any of the flat triangles. */
 function covered(positions, [x, y]) {
@@ -64,4 +64,32 @@ test('shadows fade in as they grow past a few pixels', () => {
   assert.equal(shadowFade(15.5), 1)
   assert.equal(shadowFade(18), 1)
   assert.ok(shadowFade(15.1) > 0 && shadowFade(15.1) < 1)
+})
+
+test('a quay wall drops from the street to the water and faces the water on the right of the shore line', () => {
+  const positions = []
+  const colours = []
+  // Heading east, so the water lies to the south.
+  quayWall([[0, 0], [10, 0], [10, 0], [20, 5]], positions, colours)
+  assert.equal(positions.length, 2 * quayBands.length * 18, 'two segments, one quad per band')
+  assert.equal(colours.length, positions.length)
+  const zs = positions.filter((_, index) => index % 3 === 2)
+  assert.equal(Math.max(...zs) + 0, 0)
+  assert.equal(Math.min(...zs), -quayDepth)
+  for (let i = 0; i < positions.length; i += 9) {
+    const [ax, ay, az, bx, by, bz, cx, cy, cz] = positions.slice(i, i + 9)
+    const u = [bx - ax, by - ay, bz - az]
+    const v = [cx - ax, cy - ay, cz - az]
+    const normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+    const segment = i < positions.length / 2 ? [10, 0] : [10, 5]
+    // The front face turns to the right of the direction of travel.
+    assert.ok(normal[0] * segment[1] - normal[1] * segment[0] > 0, `triangle ${i / 9}`)
+    assert.equal(normal[2] + 0, 0)
+  }
+})
+
+test('the quay bands run without gaps from the kerb to the tide line', () => {
+  assert.equal(quayBands[0].top, 0)
+  assert.equal(quayBands.at(-1).bottom, quayDepth)
+  for (let i = 1; i < quayBands.length; i++) assert.equal(quayBands[i].top, quayBands[i - 1].bottom)
 })
