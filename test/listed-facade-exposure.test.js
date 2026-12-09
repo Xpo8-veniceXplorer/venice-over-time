@@ -75,7 +75,9 @@ test('a wall kept only for retired listed edges gives way to its 1808 parcel', (
   const input = join(directory, 'walls.json')
   writeFileSync(input, JSON.stringify([...walls.values()]))
   const script = fileURLToPath(new URL('../scripts/period-city-bespoke.mjs', import.meta.url))
-  const keep = JSON.parse(execFileSync(process.execPath, [script, input], { encoding: 'utf8' }))
+  // The bake passes its edition table (scripts/period_city/slots.py) as [edition, slot] pairs.
+  const table = JSON.stringify(domesticFacadeEditions.map((edition, slot) => [edition, slot]))
+  const keep = JSON.parse(execFileSync(process.execPath, [script, input, table], { encoding: 'utf8' }))
   rmSync(directory, { recursive: true })
   let replaced = 0
   for (const { wall, edge, editions, reason } of retirements.retired) {
