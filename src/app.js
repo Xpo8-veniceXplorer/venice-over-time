@@ -33,6 +33,7 @@ const $ = (id) => document.getElementById(id)
 const nextControl = /** @type {HTMLButtonElement} */ ($('next'))
 const prevControl = /** @type {HTMLButtonElement} */ ($('prev'))
 const infoControl = /** @type {HTMLDialogElement} */ ($('info'))
+const docsMenu = /** @type {HTMLDetailsElement} */ ($('docs-menu'))
 const queryControl = /** @type {HTMLInputElement} */ ($('query'))
 const scrubControl = /** @type {HTMLInputElement} */ ($('scrub'))
 const dateControl = /** @type {HTMLSelectElement} */ ($('date'))
@@ -464,11 +465,6 @@ function renderReviewKey() {
   const early = findEra().mode === 'early'
   const inspect = (city || early) && !state.terrainReference && state.inspection
   const waterKey = city && !early && inspect === 'appearance' ? `<span>${h(rt.waterAppearance)}</span>` : ''
-  // Only the city model, the tracings and the early views draw these datasets. The parcel inspector names its own source.
-  for (const credit of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-credit-editions]'))) {
-    const editions = inspect === 'tracings' ? credit.dataset.tracingEditions : credit.dataset.creditEditions
-    credit.hidden = !(city || early) || inspect === 'cadastre' || !editions.split(' ').includes(state.era)
-  }
   $('review-key').hidden = !inspect
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
@@ -524,9 +520,6 @@ function refresh() {
   const city = state.view === '3d'
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
-  $('map-credit').hidden = state.terrainReference
-  $('modern-credit').hidden = era.mode === 'early'
-  $('map-credit').querySelector('.map-credit-label').textContent = era.mode === 'early' ? t.landmarkLocations : t.authors
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainCredit : era.credit) + '</span>'
@@ -667,6 +660,21 @@ document.addEventListener('change', (event) => {
 })
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return
+  // The research menu closes on a click outside it or on one of its links.
+  if (docsMenu.open && (event.target.closest('#docs-menu a') || !event.target.closest('#docs-menu'))) docsMenu.open = false
+  // A grade strip segment opens its attribute's row in the list that follows the strip.
+  const jump = event.target.closest('[data-grade-jump]')
+  if (jump) {
+    let list = jump.parentElement?.nextElementSibling
+    while (list && !list.matches('dl.attribute-grades')) list = list.nextElementSibling
+    const row = list?.querySelector(`[data-grade-attr="${jump.getAttribute('data-grade-jump')}"] details`)
+    if (row instanceof HTMLDetailsElement) {
+      row.open = true
+      row.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      row.querySelector('summary')?.focus({ preventScroll: true })
+    }
+    return
+  }
   if (event.target.closest('#info [data-reader-fallback]')) infoControl.close()
   const terrain = event.target.closest('[data-early-reference]')
   if (terrain && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -910,7 +918,8 @@ infoControl.addEventListener('submit', async (event) => {
   const form = event.target
   if (!(form instanceof HTMLFormElement)) return
   event.preventDefault()
-  const fields = new FormData(form)
+  // A layer chip submits its own value, so the clicked button joins the fields.
+  const fields = new FormData(form, event.submitter)
   if (form.id === 'sample-form') {
     const option = form.querySelector('option:checked')
     if (!(option instanceof HTMLOptionElement)) return
@@ -1059,6 +1068,10 @@ window.addEventListener('popstate', () => {
   record(false)
 })
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && docsMenu.open) {
+    docsMenu.open = false
+    docsMenu.querySelector('summary')?.focus()
+  }
   if (event.key === 'Escape' && listOpen) {
     setList(false)
     $('places-toggle').focus()

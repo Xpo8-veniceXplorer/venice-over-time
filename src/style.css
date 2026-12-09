@@ -245,26 +245,15 @@ body:has(#reader:target) #app {
 /* The VeniceXplorer wordmark: the pin is the V. */
 .brand-mark {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   flex: none;
   padding-right: 14px;
   border-right: 1px solid var(--line);
-  color: var(--dark);
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-decoration: none;
 }
-.brand-mark .illustration {
-  width: 21px;
-  height: 25px;
-  margin-right: -2px;
-}
-.brand-mark b {
-  color: var(--brick);
-  font-size: 1.4em;
-  line-height: 0.75;
+.brand-mark img {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 .brand h1,
 .brand p {
@@ -312,6 +301,7 @@ body:has(#reader:target) #app {
 }
 .mast-actions a,
 .mast-actions button,
+.mast-actions summary,
 .notes,
 #places-toggle,
 .reader-link {
@@ -327,7 +317,8 @@ body:has(#reader:target) #app {
   text-decoration: none;
 }
 .mast-actions a,
-.mast-actions button {
+.mast-actions button,
+.mast-actions summary {
   border: 1px solid var(--line);
   background: #fff;
   color: var(--dark);
@@ -880,27 +871,6 @@ body:has(#reader:target) #app {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
-.map-credit {
-  position: absolute;
-  left: 12px;
-  bottom: 6px;
-  background: #ffffffeb;
-  border-radius: 9px;
-  padding: 4px 9px;
-  z-index: 4;
-  font-size: 9px;
-  color: #4b5563;
-}
-.map-credit a {
-  color: inherit;
-}
-.map-credit-label,
-[data-credit-editions] {
-  font-weight: 700;
-}
-.pictorial .map-credit {
-  display: none;
-}
 #map-status {
   position: absolute;
   bottom: 27px;
@@ -1181,9 +1151,6 @@ dialog input {
   .segments button {
     padding: 0 13px;
   }
-  .brand-mark span {
-    display: none;
-  }
   .search {
     margin-inline: 10px;
     padding-inline: 9px;
@@ -1224,6 +1191,10 @@ dialog input {
   }
 }
 @media (max-width: 1040px) {
+  /* Narrower headers show only the logo's pin (vx-pin.svg). */
+  .brand-mark img {
+    height: 34px;
+  }
   .chip-type {
     min-width: 0;
   }
@@ -1249,9 +1220,6 @@ dialog input {
   .brand-mark {
     padding-right: 8px;
   }
-  .brand-mark span {
-    display: none;
-  }
   .brand h1 {
     font-size: 1.16rem;
   }
@@ -1263,7 +1231,8 @@ dialog input {
     gap: 5px;
   }
   .mast-actions a,
-  .mast-actions button {
+  .mast-actions button,
+  .mast-actions summary {
     min-height: 36px;
     padding: 0 9px;
     font-size: 0.72rem;
@@ -1379,17 +1348,6 @@ dialog input {
   #geography,
   #print {
     inset: 0 0 60px;
-  }
-  .map-credit {
-    bottom: 62px;
-    left: 3px;
-    font-size: 8px;
-    max-width: 100%;
-    border-radius: 4px;
-    padding: 2px 4px;
-  }
-  .map-credit-label {
-    display: none;
   }
   #divider {
     bottom: 60px;
@@ -1688,15 +1646,8 @@ dialog input {
   #divider {
     bottom: 0;
   }
-  .map-credit {
-    bottom: 1px;
-  }
-  /* The dataset credits can wrap the credit line to a second 10px row. */
-  .stage:has([data-credit-editions]:not([hidden])) {
-    --credit-lift: 10px;
-  }
   .survey-credit {
-    bottom: calc(18px + var(--credit-lift, 0px));
+    bottom: 18px;
   }
   /* The inspection legend sits just above a one-line credit. */
   .stage:has(#review-key:not([hidden])) .survey-credit span {
@@ -1733,7 +1684,17 @@ dialog input {
 .review-panel select { max-width: 100%; min-height: 38px; padding: .4rem .5rem; border: 1px solid #7d8c89; border-radius: 9px; background: #fff; color: inherit; }
 .attribute-grades { font-size: .82rem; }
 .attribute-grades div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .25rem 0; }
-.record-id { overflow-wrap: anywhere; font-family: monospace; }
+.record-id {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--pale);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
 .grade-legend { display: flex; flex-wrap: wrap; gap: .3rem .6rem; }
 .grade-key { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
 .grade-key i { display: block; width: .72em; height: .72em; border-radius: 50%; }
@@ -1753,12 +1714,194 @@ dialog input {
 }
 #review-key b, #review-key small, #review-key > span { display: block; }
 @media (max-width: 760px) {
-  /* Clear the one-line source credit: its 18px offset, 0.54rem × 1.35 line, 6px padding and a 4px gap,
-     and any second row of the credit line below it. */
-  #review-key { left: 5px; bottom: calc(28px + 0.73rem + var(--credit-lift, 0px)); }
+  /* Clear the one-line source credit: its 18px offset, 0.54rem × 1.35 line, 6px padding and a 4px gap. */
+  #review-key { left: 5px; bottom: calc(28px + 0.73rem); }
 }
 .attribute-grades dd { margin: 0; max-width: 75%; }
 .attribute-grades dd details { border: 0; padding: 0; }
+
+/* The reconstruction inspector: layer chips, grade badges and strip, its disclosures and its review tools. */
+/* The title and close button stay pinned. The dialog's top padding moves into the title, so the
+   sticky offsets do not depend on how a browser counts the scroller's padding. */
+#info:has(.review-panel) {
+  padding-top: 0;
+}
+#info .review-panel > h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -24px;
+  padding: 24px 64px 10px 24px;
+  background: #fff;
+}
+#info:has(.review-panel) .dismiss {
+  position: sticky;
+  top: 20px;
+  z-index: 2;
+  margin-top: 20px;
+}
+.review-subtitle {
+  color: var(--muted);
+}
+.review-panel .layer-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.layer-chips legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.layer-chips button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.layer-chips button:hover {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.layer-chips button[aria-pressed="true"] {
+  border-color: var(--brick);
+  background: var(--brick);
+  color: #fff;
+}
+.grade-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 12px;
+}
+.grade-strip button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px 5px;
+  border-top: 3px solid var(--grade);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--grade) 10%, #fff);
+  font-size: 0.64rem;
+  font-weight: 500;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.grade-strip button:hover {
+  background: color-mix(in srgb, var(--grade) 20%, #fff);
+  transform: translateY(-1px);
+}
+.grade-strip span {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grade-strip b {
+  color: var(--grade);
+  font-size: 1rem;
+}
+.review-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  transition: color 0.15s;
+}
+.review-panel summary::-webkit-details-marker {
+  display: none;
+}
+.review-panel summary::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  opacity: 0.55;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+.review-panel details[open] > summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.review-panel summary:hover {
+  color: var(--brick);
+}
+.review-panel details[open] > :not(summary) {
+  animation: reveal 0.2s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* A graded row's letter becomes a badge in its map colour. The text still reads "C · Inferred". */
+.attribute-grades [data-grade] summary {
+  display: block;
+  text-align: right;
+}
+.attribute-grades [data-grade] summary::after {
+  margin-left: 8px;
+}
+.attribute-grades [data-grade] summary::first-letter,
+.attribute-grades [data-grade] > dd:not(:has(> details))::first-letter {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--grade);
+  color: #fff;
+  font-weight: 700;
+}
+.review-tools {
+  margin-top: 18px;
+  padding: 14px 14px 4px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+.review-tools > h3 {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.review-tools > details:first-of-type {
+  border-top: 0;
+}
+.review-tools .notes {
+  background: #fff;
+}
+@media (max-width: 760px) {
+  /* Phone dialogs have 20px padding. */
+  #info .review-panel > h2 {
+    margin: 0 -20px;
+    padding: 20px 56px 10px 20px;
+  }
+  #info:has(.review-panel) .dismiss {
+    top: 16px;
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-panel details[open] > :not(summary) {
+    animation: none;
+  }
+}
 #orbit-result { font-size: .76rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (min-width: 761px) {
   #review-key { left: 50%; transform: translateX(-50%); }
@@ -1852,16 +1995,6 @@ dialog input {
   color: #fff;
   font-weight: 700;
 }
-.open-source-credit {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-weight: 700;
-}
-.open-source-credit .icon {
-  width: 10px;
-  height: 10px;
-}
 .fix {
   margin: 16px 2px 4px;
   padding: 14px;
@@ -1898,6 +2031,79 @@ dialog input {
     display: block;
   }
   .mast-actions .contribute span {
+    display: none;
+  }
+}
+
+/* The research menu: the research directory, the reader and the project's documents. */
+.docs-menu {
+  position: relative;
+}
+.docs-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.docs-menu summary::-webkit-details-marker {
+  display: none;
+}
+.docs-menu summary .icon:last-child {
+  width: 12px;
+  transition: transform 0.15s;
+}
+.docs-menu[open] summary {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.docs-menu[open] summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.docs-menu nav {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 8;
+  display: grid;
+  width: 280px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.mast-actions .docs-menu nav a {
+  display: grid;
+  justify-content: stretch;
+  gap: 2px;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  text-align: left;
+}
+.mast-actions .docs-menu nav a:hover,
+.mast-actions .docs-menu nav a:focus-visible {
+  background: var(--pale);
+}
+.docs-menu nav b {
+  font-weight: 650;
+}
+.docs-menu nav small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+@media (max-width: 760px) {
+  /* On a phone the menu spans the header instead of hanging off the button. */
+  .docs-menu {
+    position: static;
+  }
+  .docs-menu nav {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+  .docs-menu summary span,
+  .docs-menu summary .icon:last-child {
     display: none;
   }
 }
