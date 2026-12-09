@@ -1,6 +1,7 @@
 // List the modern stock walls that carry their own treatment in 1500–Today.
-// Run from scripts/period_city/bake.py: node scripts/period-city-bespoke.mjs <walls.json>
-// The input holds wall properties before the pipeline integration. The output maps each
+// Run from scripts/period_city/bake.py: node scripts/period-city-bespoke.mjs <walls.json> <editions.json>
+// The input holds wall properties before the pipeline integration, and the bake's edition table
+// (scripts/period_city/slots.py) as [edition, slot] pairs. The output maps each
 // edition to the wall IDs and the reasons the atlas treats them individually.
 import { readFileSync } from 'node:fs'
 import { log } from 'node:console'
@@ -16,7 +17,8 @@ import { dieciSaviChimney } from '../src/dieci-savi-chimney.js'
 import { carpaccioChimneys } from '../src/roof-fitting-evidence.js'
 import { featureCard } from '../src/review-reader.js'
 
-const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+/** @type {[string, number][]} */
+const editions = JSON.parse(argv[3])
 // Bulk review profiles cover whole districts of placeholder massing. Named profiles are individual.
 const bulkProfiles = new Set(['unlocated', 'block', 'group', 'unverified'])
 const cards = new Set(evidenceCards.flatMap(({ edition, match }) => [edition].flat().flatMap(era =>
@@ -33,8 +35,8 @@ const keep = {}
 for (const properties of JSON.parse(readFileSync(argv[2], 'utf8'))) {
   const id = properties.building_id
   for (const variant of properties.ordinary_variants ?? [{ first: properties.first, last: properties.last }]) {
-    for (let edition = Math.max(0, variant.first); edition <= Math.min(7, variant.last); edition++) {
-      const era = eras[edition]
+    for (const [era, slot] of editions) {
+      if (slot < variant.first || slot > variant.last) continue
       const wall = { ...properties, ...variant }
       const evidence = featureEvidence(era, id)
       // A wall kept only for listed edges that are all retired in this edition (research/data/domestic-facade-retirements.json)

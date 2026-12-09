@@ -1038,9 +1038,9 @@ def san_polo_market_stock():
             omitted_footprints[1].append(project(make_valid(shape(item['geometry']))))
         # Split every wall, roof and ridge run around the one affected edition.
         if props['first'] < 1:
-            revised.append(dict(item, properties=dict(props, last=0)))
+            revised.append(dict(item, properties=dict(props, last=preceding(1))))
         if props['last'] > 1:
-            revised.append(dict(item, properties=dict(props, first=2)))
+            revised.append(dict(item, properties=dict(props, first=following(1))))
     buildings[:] = revised
 
 
