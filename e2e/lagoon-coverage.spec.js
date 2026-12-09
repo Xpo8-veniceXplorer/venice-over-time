@@ -80,6 +80,8 @@ test('keeps the Torcello camera across model dates, restores the URL and labels 
   await expect(status).toBeHidden()
   await expect(page.locator('#story h2')).toHaveText('Torcello')
 
+  const readings = page.locator('#story details.readings')
+  if (!(await readings.evaluate(el => /** @type {HTMLDetailsElement} */ (el).open))) await readings.locator('summary').click()
   await page.locator('[data-early-reference]').click()
   await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
   const terrainCredit = page.locator('#survey-credit')

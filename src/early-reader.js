@@ -86,6 +86,12 @@ const sourceList = (sources, locale) =>
     return `<li>${sourceLink(source, locale)}${openCopy}${source.note ? `<p>${h(localized(source.note, locale))}</p>` : ''}
       ${rights ? `<small>${rights}</small>` : ''} <small>${researchLink('source', { source: source.url }, locale)}</small></li>`
   }).join('')}</ul>`
+// A place card leads with what the map shows. Longer notes wait behind Read more, and the
+// alternative readings, sea levels and terrain reference behind Evidence and readings.
+const readMore = (markup, locale) => markup.trim()
+  ? `<details class="read-more"><summary>${h(copy[locale].readMore)}</summary>${markup}</details>` : ''
+const readings = (markup, locale) =>
+  `<details class="readings"><summary>${h(copy[locale].readings)}</summary>${markup}</details>`
 const option = (key, label, current) =>
   `<option value="${h(key)}"${key === current ? ' selected' : ''}>${h(label)}</option>`
 const readingLabel = reading => reading[0].toUpperCase() + reading.slice(1)
@@ -300,25 +306,25 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
   }</a>`
   if (state.terrainReference) return `<section class="model-note">
     <p>${h(t.early.terrainNote)}</p>
-    ${earlyControls(era, state, locale)}
     <div class="model-actions">
       ${terrainLink}
       <button class="notes" data-info>${icon('info')}${h(t.early.terrainSources)}</button>
-    </div></section>`
+    </div></section>
+    ${readings(earlyControls(era, state, locale), locale)}`
   const rt = reviewWords(locale)
   const arcades = era.id === 'c1200' && place?.id === 'ponte-di-rialto' ? arcadeControls(state, locale)
     : era.id === 'c540' && place?.id === 'early-torcello' ? torcelloHouseControls(state, locale) : ''
-  if (area) return `<section class="story-card"><div class="story-copy">
+  if (area) {
+    const [first = '', ...rest] = area.gaps.map(note => `<p>${h(note[locale])}</p>`)
+    return `<section class="story-card"><div class="story-copy">
     <p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
-    ${area.gaps.map(note => `<p>${h(note[locale])}</p>`).join('')}
+    ${first}${readMore(rest.join(''), locale)}
     ${sourceList(area.citations, locale)}
     </div></section>
-    <section class="model-note">${earlyControls(era, state, locale)}
-      <div class="model-actions">
-        <button class="notes" data-review>${h(rt.title)}</button>
-        ${terrainLink}
-      </div>
-    </section>`
+    <div class="model-actions story-actions"><button class="notes" data-review>${h(rt.title)}</button></div>
+    ${readings(`<section class="model-note">${earlyControls(era, state, locale)}
+      <div class="model-actions">${terrainLink}</div></section>`, locale)}`
+  }
   const exact = observation.year === era.year && !observation.dateLabel
   const evidenceDate = observation.dateLabel?.[locale] ?? observation.year
   const northernLocator = era.id === 'c840' && ['early-altinum', 'early-ammiana'].includes(place.id)
@@ -352,24 +358,24 @@ export function earlyStory(era, place, observation, state, locale, terrainHref, 
     ? `<button class="notes" data-review-feature="altinum-campo-rialto-late">${h(campoRialto540.properties.label[locale])}</button>` : ''
   const sceneNote = `<p class="evidence"><span>${h(era.label)}</span>${h(t.early.landscape)}</p>
     ${legend || `<p>${h((locale === 'it' && era.depictionIt) || era.depiction)}</p>`}`
-  return `${inscription}${arcades}<section class="story-card"><div class="story-copy">
+  const more = `${legend && !showScene ? legend : ''}${campoRialtoNote}
+    ${rivoalto421 ? rivoalto421Notes(locale) : ''}
+    ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}`
+  return `<section class="story-card"><div class="story-copy">
     ${showScene ? sceneNote : ''}
     ${!showScene || apostoli1200 ? `<p class="evidence"><span>${h(evidenceDate)}</span>${h(evidenceLabel)}</p>${note}` : ''}
-    ${campoRialtoNote}${campoRialtoLink}
-    ${rivoalto421 ? rivoalto421Notes(locale) : ''}
-    ${era.id === 'c540' && rivoaltoAnchor ? `<p>${h(rivoalto540Limit[locale])}</p>${sourceList([earlyLandscapeSources.fortiOlivolo540], locale)}` : ''}
+    ${campoRialtoLink}
     ${place.type === 'edge' ? `<p>${h(t.early.outsidePlace)}</p>` : ''}
+    ${readMore(more, locale)}
     </div></section>
-    ${legend && !showScene ? `<section class="model-note">${legend}</section>` : ''}
-    <section class="model-note">${earlyControls(era, state, locale)}
-      <div class="model-actions">
-        <button class="notes" data-review>${h(rt.title)}</button>
-        <button class="notes" data-info>${icon('info')}${h(t.notes)}</button>
-        <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(era.id === '421' ? t.source : t.openSource)}</a>
-        ${terrainLink}
-        <button class="notes" data-compare-today>${icon('swap')}${h(t.compareToday)}</button>
-      </div>
-    </section>
+    <div class="model-actions story-actions">
+      <button class="notes" data-review>${h(rt.title)}</button>
+      <button class="notes" data-info>${icon('info')}${h(t.notes)}</button>
+      <a class="notes" href="${h(era.url)}" target="_blank" rel="noopener">${icon('book')}${h(era.id === '421' ? t.source : t.openSource)}</a>
+      <button class="notes" data-compare-today>${icon('swap')}${h(t.compareToday)}</button>
+    </div>
+    ${readings(`${inscription}${arcades}<section class="model-note">${earlyControls(era, state, locale)}
+      <div class="model-actions">${terrainLink}</div></section>`, locale)}
     ${oldAnchor ? `<section class="across"><details>
       <summary><b>${h(evidenceDate)}</b> ${h(t.nearest)}</summary>${note}</details></section>` : ''}`
 }

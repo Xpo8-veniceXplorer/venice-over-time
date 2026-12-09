@@ -12,7 +12,7 @@ import { bovolo } from './bovolo.js'
 import { giudecca1913Disposition, giudecca1913DispositionLabel, giudecca1913Target } from './giudecca-1913-audit.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from './district-tracings.js'
-import { evidenceEditionIds } from './evidence-editions.js'
+import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
 import { earlyCoverageRows } from './early-editions.js'
@@ -23,6 +23,8 @@ import { grandCanalMouthView, hasGrandCanalMouthView } from './grand-canal-mouth
 import { rialtoComparisonView } from './rialto-comparison-views.js'
 import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { researchLink } from './research-links.js'
+import { nearestStop, timelinePositions } from './timeline.js'
+import { gradeOfColour, prevailingGrade } from './grade-uniformity.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -87,8 +89,24 @@ let traceDialog = false
 let measuring
 let listOpen = false,
   expanded = false,
-  scrubbing = false
+  scrubbing = false,
+  detailOpen = true
 const small = matchMedia('(max-width: 760px)')
+// The slider places each edition by its year (src/timeline.js), on a 0–1000 track.
+const stops = timelinePositions(eras.map(era => era.year)).map(stop => Math.round(stop * 1000))
+// On desktop the place list folds to its search box. Focus in the search opens it for the moment,
+// and the Places toggle opens or closes it for later visits too.
+const placesKey = 'vx-places-open'
+let placesPinned = false,
+  placesPeek = false
+try {
+  placesPinned = localStorage.getItem(placesKey) === '1'
+} catch {
+  // Without storage the list starts folded.
+}
+// A link that sets a reading or sea level opens Evidence and readings. Opening or closing it holds across editions.
+let readingsOpen = ['water', 'reading', 'arcades', 'houses', 'inscription', 'terrain']
+  .some(key => new URLSearchParams(location.search).has(key))
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
   const comparison = hasGrandCanalMouthView(state.era, state.place)
@@ -134,10 +152,21 @@ function setList(open) {
   $('places-toggle').setAttribute('aria-expanded', String(open))
   if (open) queryControl.focus()
 }
+function showPlaces() {
+  const open = placesPinned || placesPeek
+  $('app').classList.toggle('places-open', open)
+  $('places-expand').setAttribute('aria-expanded', String(open))
+}
 function setSheet(open) {
   expanded = open
   $('app').classList.toggle('sheet-open', open)
-  $('peek').setAttribute('aria-expanded', String(!small.matches || open))
+  $('peek').setAttribute('aria-expanded', String(small.matches ? open : detailOpen))
+}
+// On desktop the place card folds to its name, and opens again when a place is chosen.
+function setDetail(open) {
+  detailOpen = open
+  $('app').classList.toggle('detail-min', !open)
+  setSheet(expanded)
 }
 function placeList() {
   const term = normalized(queryControl.value.trim())
@@ -172,12 +201,15 @@ function fixSection() {
 function positionReviewButton() {
   const story = $('story')
   const review = story.querySelector('[data-review]')
-  const source = story.querySelector('.model-note [data-source]')
+  const source = story.querySelector('.story-actions [data-source]')
   if (!review || !source) return
   if (small.matches) source.before(review)
   else story.querySelector('header').append(review)
 }
 function renderStory() {
+  // Read the section's state before the card is replaced: its toggle event can arrive after a re-render.
+  const shown = /** @type {HTMLDetailsElement | null} */ ($('story').querySelector('details.readings'))
+  if (shown) readingsOpen = Boolean(shown.open)
   const p = findPlace(),
     era = findEra()
   const area = state.area ? earlyCoverageRows.find(row => row.eraId === era.id && row.areaId === state.area) : undefined
@@ -185,12 +217,13 @@ function renderStory() {
   const title = state.terrainReference ? t.early.terrainReference : area?.name[locale] ?? p.name
   const context = state.terrainReference || area ? era.label : p.district
   $('peek').innerHTML =
-    `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : area ? 'cols' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded ? 'cd' : 'cu')}`
-  const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2></header>`
+    `<span class="grab"></span><span class="place-icon">${icon(state.terrainReference ? 'swap' : area ? 'cols' : placeIcon(p))}</span><span><b>${h(title)}</b><small>${h(context)}</small></span>${icon(expanded || !small.matches ? 'cd' : 'cu')}`
+  const header = `<header><p>${h(context)}</p><h2>${h(title)}</h2><button class="detail-hide" data-detail-hide aria-label="${h(t.hideDetails)}" title="${h(t.hideDetails)}">${icon('cu')}</button></header>`
   if (era.mode === 'early') {
     $('story').innerHTML = header + (earlyReader
       ? earlyReader.earlyStory(era, p, closest, state, locale, terrainLink(), area) + (p ? fixSection() : '')
       : earlyReader === null ? earlyReaderFallback() : '')
+    keepReadings()
     if (!earlyReaderLoad) loadEarlyReader().then(() => {
       if (findEra().mode === 'early') renderStory()
     })
@@ -213,7 +246,7 @@ function renderStory() {
     ? `<button class="notes" data-approach="grand-canal-mouth">${h(grandCanalMouthView.label[locale])}</button>` : ''
   const rialtoView = model && rialtoComparisonView(era.id, p.id)
   const rialto = rialtoView ? `<section class="model-note">
-    <button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>
+    <h3>${h(rialtoView.label[locale])}</h3>
     ${rialtoView.sources.map(source => `<p><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])} · ${h(source.credit[locale])}</a></p>`).join('')}
     <p>${h(rialtoView.note[locale])}</p>
     </section>` : ''
@@ -227,16 +260,22 @@ function renderStory() {
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
       : ''
+  // The dated observation leads, then the actions. The reconstruction's notes and alternative views wait in Evidence and readings.
   $('story').innerHTML =
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>${rialto}
-    ${model ? `<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
-      <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div>
-      <div class="model-actions">${mouthView}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div></section>` : ''}
-    ${camerlenghi}<section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
+    ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>
+    <details class="readings"><summary>${h(t.readings)}</summary>${rialto}<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
+      <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}</details>` : ''}
+    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
     <p class="research-place">${researchLink('place', { place: p.id }, locale)}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
+  keepReadings()
   positionReviewButton()
+}
+function keepReadings() {
+  const readings = /** @type {HTMLDetailsElement | null} */ ($('story').querySelector('details.readings'))
+  if (readings) readings.open = readingsOpen
 }
 function divider(value) {
   state.split = Math.max(5, Math.min(95, value))
@@ -469,7 +508,8 @@ function renderReviewKey() {
   if (inspect) $('review-key').innerHTML = inspect === 'cadastre'
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
-    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}`
+    : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}<span data-uniform-grade hidden></span>`
+  if (evidenceAttributes.includes(inspect) && $('geography').getAttribute('aria-busy') === 'false') noteUniformGrade()
   if (inspect && state.building && !early && !inspector) loadInspector().then(renderReviewKey, error => console.error(error))
   else if (inspect && state.building && !early) {
     const disposition = sampleOmission(state.era, state.building)
@@ -482,6 +522,20 @@ function renderReviewKey() {
   }
   if (inspect === 'tracings' && state.trace && pendingTrace !== state) $('review-key').insertAdjacentHTML('beforeend',
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
+}
+// When (nearly) every ordinary building in view shows one grade, the legend says why, so a single colour does not read as a fault.
+const gradeLayers = ['city-buildings', 'early-block-volume']
+function noteUniformGrade() {
+  const attribute = state.inspection
+  const line = /** @type {HTMLElement | null} */ ($('review-key').querySelector('[data-uniform-grade]'))
+  if (!line || $('review-key').hidden || !evidenceAttributes.includes(attribute)) return
+  const prevailing = prevailingGrade((map?.renderedColours?.(gradeLayers) ?? []).map(gradeOfColour))
+  line.hidden = !prevailing
+  if (!prevailing) return
+  const { grade, all } = prevailing
+  const ordinary = findEra().mode === 'early' ? undefined : inspector?.ordinaryGrade(state.era, attribute, locale)
+  line.textContent = t.uniformGrade(attributeName(attribute, locale), grade, rt.grades['ABCD'.indexOf(grade)], all) +
+    (ordinary?.grade === grade ? ' ' + ordinary.note : '')
 }
 function refresh() {
   if (measuring) {
@@ -513,7 +567,7 @@ function refresh() {
     strip.offsetLeft -
     (strip.clientWidth - chip.offsetWidth) / 2
   dateControl.value = era.id
-  scrubControl.value = String(i)
+  scrubControl.value = String(stops[i])
   scrubControl.setAttribute('aria-valuetext', era.label)
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
@@ -591,6 +645,7 @@ function selectPlace(id) {
   ignoreMove = false
   setList(false)
   setSheet(false)
+  setDetail(true)
   refresh()
 }
 async function showEarlyReader(render, focusSelector = undefined) {
@@ -713,6 +768,18 @@ document.addEventListener('click', (event) => {
     record(true)
     refresh()
     return
+  }
+  if (button.hasAttribute('data-detail-hide')) {
+    setDetail(false)
+    $('peek').focus()
+    return
+  }
+  // Reset view returns to the camera a link to this place and edition opens on.
+  if (button.dataset.camera === 'reset') {
+    const link = url()
+    link.searchParams.delete('cam')
+    const opening = readState(link.search, eras, allPlaces).camera
+    return map?.move(opening, state.frame)
   }
   if (button.dataset.camera === 'fit') {
     if (state.frame) return map?.move(northernLagoonOverview, state.frame)
@@ -911,6 +978,7 @@ function showApproach(place, approach, fixedCamera = reviewCamera(place, approac
   map?.move(state.camera, state.frame)
   ignoreMove = false
   setSheet(false)
+  setDetail(true)
   record(true)
   return refresh()
 }
@@ -968,8 +1036,40 @@ infoControl.addEventListener('submit', async (event) => {
   }
 })
 $('places-toggle').onclick = () => setList(!listOpen)
+$('places-expand').onclick = () => {
+  placesPinned = !(placesPinned || placesPeek)
+  placesPeek = false
+  try {
+    localStorage.setItem(placesKey, placesPinned ? '1' : '0')
+  } catch {
+    // The choice lasts for this visit.
+  }
+  showPlaces()
+}
+queryControl.onfocus = () => {
+  placesPeek = true
+  showPlaces()
+}
+// A press outside the panel, or Tab out of it, folds a list that the search opened.
+document.addEventListener('pointerdown', (event) => {
+  if (!placesPeek || (event.target instanceof Element && event.target.closest('#places'))) return
+  placesPeek = false
+  showPlaces()
+}, true)
+$('places').addEventListener('focusout', (event) => {
+  const next = event.relatedTarget
+  if (!placesPeek || !(next instanceof Element) || $('places').contains(next)) return
+  placesPeek = false
+  showPlaces()
+})
 queryControl.oninput = placeList
 $('peek').onclick = () => {
+  if (!small.matches) {
+    setDetail(true)
+    const hide = $('story').querySelector('[data-detail-hide]')
+    if (hide instanceof HTMLElement) hide.focus()
+    return
+  }
   setSheet(!expanded)
   renderStory()
 }
@@ -979,7 +1079,7 @@ $('peek').onpointerdown = (e) => {
   $('peek').setPointerCapture(e.pointerId)
 }
 $('peek').onpointerup = (e) => {
-  if (Math.abs(e.clientY - startY) < 25) return
+  if (!small.matches || Math.abs(e.clientY - startY) < 25) return
   setSheet(e.clientY < startY)
   renderStory()
   $('peek').addEventListener('click', (e) => e.stopImmediatePropagation(), {
@@ -996,7 +1096,18 @@ nextControl.onclick = () => chooseEra(eras[eras.indexOf(findEra()) + 1]?.id)
 dateControl.onchange = () => chooseEra(dateControl.value)
 scrubControl.oninput = () => {
   scrubbing = true
-  chooseEra(eras[Number(scrubControl.value)].id, true)
+  const i = nearestStop(stops, Number(scrubControl.value))
+  scrubControl.value = String(stops[i])
+  if (eras[i].id !== state.era) chooseEra(eras[i].id, true)
+}
+// The track is scaled by year, so the keys step from edition to edition instead of along the track.
+scrubControl.onkeydown = (event) => {
+  const i = eras.indexOf(findEra())
+  const next = { ArrowLeft: i - 1, ArrowDown: i - 1, PageDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, PageUp: i + 1,
+    Home: 0, End: eras.length - 1 }[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  if (eras[next] && next !== i) chooseEra(eras[next].id)
 }
 scrubControl.onchange = () => {
   scrubbing = false
@@ -1076,6 +1187,10 @@ document.addEventListener('keydown', (event) => {
     setList(false)
     $('places-toggle').focus()
   }
+  if (event.key === 'Escape' && placesPeek && !small.matches) {
+    placesPeek = false
+    showPlaces()
+  }
 })
 function positionSheet() {
   const host = small.matches
@@ -1087,8 +1202,16 @@ small.addEventListener('change', () => {
   positionSheet()
   positionReviewButton()
   setList(false)
+  placesPeek = false
+  showPlaces()
   setSheet(false)
+  renderStory()
 })
+// The scene reports busy until it has drawn, so the uniform-grade line reads the finished view.
+new MutationObserver(() => {
+  if ($('geography').getAttribute('aria-busy') === 'false') noteUniformGrade()
+}).observe($('geography'), { attributes: true, attributeFilter: ['aria-busy'] })
+showPlaces()
 positionSheet()
 restoreTrace()
 record(false)

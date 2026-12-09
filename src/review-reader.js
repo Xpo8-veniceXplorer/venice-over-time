@@ -43,6 +43,12 @@ export function fixedSampleDisposition(eraId, id) {
   return grassiGardenDisposition(eraId, id) ?? dorsoduro1846Disposition(eraId, id)
 }
 
+/** The edition's grade for its ordinary buildings in one attribute, with the reason in words. */
+export function ordinaryGrade(eraId, attribute, locale) {
+  const record = featureEvidence(eraId, 'ordinary-building').attributes[attribute]
+  return record && { grade: record.grade, note: record.note[locale] }
+}
+
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
   return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
 }

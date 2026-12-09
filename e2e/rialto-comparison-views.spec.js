@@ -19,6 +19,9 @@ for (const [locale, path] of [['en', '/'], ['it', '/it/']]) {
       await page.goto(`${path}?era=${era}&place=${place}&view=3d`)
       await expect(button).toBeVisible()
       await expect(page.getByRole('button', { name: labels[locale][otherEra], exact: true })).toHaveCount(0)
+      // The view's sources sit in Evidence and readings, which stays open once opened.
+      const readings = page.locator('#story details.readings')
+      if (!(await readings.evaluate(el => /** @type {HTMLDetailsElement} */ (el).open))) await readings.locator('summary').click()
       for (const source of sources) {
         await expect(page.locator('#story').getByRole('link', { name: source.title[locale], exact: false }))
           .toHaveAttribute('href', source.url)

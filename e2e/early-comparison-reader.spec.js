@@ -78,6 +78,7 @@ test('a failed reader chunk leaves the current date readable and retry restores 
 for (const path of ['/', '/it/']) {
   test(`Back closes the optional Ca’ Loredan evidence at ${path}`, async ({ page }) => {
     await page.goto(`${path}?era=c1200&view=3d&place=ponte-di-rialto`)
+    await page.locator('#story details.readings > summary').click()
     await page.locator('[data-arcade-reading]').selectOption('possible-loredan')
     const palace = page.locator('[data-review-feature="medieval-ca-loredan"]')
     await palace.click()

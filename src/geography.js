@@ -709,6 +709,13 @@ export function mountMap(
         userAgent: navigator.userAgent }
     },
     applySplit,
+    // The evaluated wall colours in view, for the inspector legend (src/grade-uniformity.js).
+    renderedColours(layers) {
+      const present = layers.filter(id => primary.getLayer(id))
+      if (sceneLoading || primaryContextLost || !present.length) return []
+      return primary.queryRenderedFeatures(undefined, { layers: present })
+        .map(feature => feature.layer.paint?.['fill-extrusion-color'])
+    },
     destroy() {
       lifetime.abort()
       observer.disconnect()

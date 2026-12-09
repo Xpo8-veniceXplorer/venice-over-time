@@ -14,6 +14,7 @@ for (const [path, era, label, defaultDate, dedication] of [
     const story = page.locator('#story')
     const reading = story.getByRole('combobox', { name: label })
     const note = story.locator('#early-inscription-note')
+    await story.locator('details.readings > summary').click()
     await expect(reading).toHaveValue('gelichi')
     await expect(note).toContainText(`${defaultDate} · C`)
 
