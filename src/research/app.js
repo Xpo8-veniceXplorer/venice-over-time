@@ -301,7 +301,8 @@ function areaPage(key) {
     .sort((a, b) => index.editions.findIndex(e => e.id === a.split('/')[1]) - index.editions.findIndex(e => e.id === b.split('/')[1]))
   const neighbours = index.areaEditions.filter(entry => entry.key.endsWith('/' + era) && entry.key !== key).map(entry => entry.key)
   const stageRows = Object.entries(item.stages).map(([stage, record]) => `<tr><th scope="row">${h(t.stages[stage] ?? stage)}</th><td><span class="status status--${record.status === 'passed' ? 'passed' : 'corrections'}">${h(record.status === 'passed' ? t.review.passed : t.review.corrections)}</span></td>
-    <td>${h(record.date ?? '')}</td><td>${h(local(record.note) || '')}</td></tr>`).join('')
+    <td>${h(record.date ?? '')}</td><td>${h(local(record.note) || '')}
+      ${record.record ? `<a href="${h(root + record.record)}">${h(t.reviewRecord)}</a>` : ''}</td></tr>`).join('')
   const mapHref = mapPath + '?' + areaMapQuery(index, key, early.includes(era))
   return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.areas, routeHref({ tab: 'areas' })], [aeLabel(key)]])}
     <p class="eyebrow">${h(t.areaEdition)}</p><h1 class="title">${h(aeLabel(key))} ${review(key)}</h1>

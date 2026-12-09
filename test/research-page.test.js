@@ -100,6 +100,16 @@ test('the built index links every source to the files that cite it and withholds
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
   assert.equal(index.areaEditions.length, 86)
+  for (const { key, stages } of index.areaEditions) {
+    for (const stage of ['independent', 'archaeology']) {
+      const decision = stages[stage]
+      if (!decision) continue
+      const report = JSON.parse(readFileSync(new URL('../public' + decision.record, import.meta.url), 'utf8'))
+      assert.equal(report.key, key)
+      assert.equal(report.stage, stage)
+      for (const [field, value] of Object.entries(decision)) assert.deepEqual(report[field], value, key + ' ' + field)
+    }
+  }
   const report = checkSampledEaves()
   assert.equal(index.sampledEaves.run, report.run)
   for (const [era, counts] of Object.entries(index.sampledEaves.editions)) {
