@@ -6,12 +6,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 9th-century timber house at Ca’ Vendramin Calergi has a published plan with a scale bar, but its dimensions have not been read.",
-      "it": "La casa lignea del IX secolo di Ca’ Vendramin Calergi ha una pianta pubblicata con scala grafica, ma le sue dimensioni non sono state lette."
+      "en": "The 9th-century timber house at Ca’ Vendramin Calergi has a published plan with a scale bar, but its dimensions have not been read, and it is dated only to the 9th century, so its c. 840 cluster is off by default.",
+      "it": "La casa lignea del IX secolo di Ca’ Vendramin Calergi ha una pianta pubblicata con scala grafica, ma le sue dimensioni non sono state lette, ed è datata solo al IX secolo, perciò il suo gruppo dell’840 circa è disattivato per impostazione predefinita."
     },
     "settle": {
-      "en": "Read Gobbo’s plan in Fozzati (ed.), Ca’ Vendramin Calergi (2005), p. 44, and measure the house against its scale bar.",
-      "it": "Leggere la pianta di Gobbo in Fozzati (a cura di), Ca’ Vendramin Calergi (2005), p. 44, e misurare la casa sulla scala grafica."
+      "en": "Read Gobbo’s plan in Fozzati (ed.), Ca’ Vendramin Calergi (2005), p. 44, measure the house against its scale bar, and read the phase date of the house in the same chapter (pp. 41–57).",
+      "it": "Leggere la pianta di Gobbo in Fozzati (a cura di), Ca’ Vendramin Calergi (2005), p. 44, misurare la casa sulla scala grafica e leggere la datazione della fase della casa nello stesso capitolo (pp. 41–57)."
     },
     "notes": [
       "research/notes/early/settlement-700-840.md"
@@ -84,8 +84,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The height of the campanile between its 10th-century completion and the raising to 60 m in 1148–1156 is unknown, which affects the proposed c. 1000 and c. 1100 editions.",
-      "it": "L’altezza del campanile tra il completamento del X secolo e la sopraelevazione a 60 m del 1148–1156 è ignota, il che riguarda le edizioni proposte del 1000 e del 1100 circa."
+      "en": "The height of the campanile shaft between its 10th-century completion and the raising to 60 m in 1148–1156, and what covered it, are unknown. The proposed c. 1000 and c. 1100 editions leave both unresolved, below 60 m, with no bell chamber.",
+      "it": "L’altezza del fusto del campanile tra il completamento del X secolo e la sopraelevazione a 60 m del 1148–1156, e la sua copertura, sono ignote. Le edizioni proposte del 1000 e del 1100 circa le lasciano irrisolte, sotto i 60 m, senza cella campanaria."
     },
     "settle": {
       "en": "A measured record of the medieval shaft from the 1902 collapse or the 1903–1912 rebuilding, or a chronicle giving the earlier height.",
@@ -163,8 +163,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "The recommended c. 1600 source, Scolari’s plan in the Rijksmuseum, is dated only 1603–1655, and its relation to Salvioni’s plan of 1597 is unsettled. No open copy of Salvioni (1597) or Franco (1597–1598) was found.",
-      "it": "La fonte raccomandata per il 1600 circa, la pianta di Scolari al Rijksmuseum, è datata solo al 1603–1655 e il suo rapporto con la pianta di Salvioni del 1597 non è chiarito. Non è stata trovata una copia libera di Salvioni (1597) o di Franco (1597–1598)."
+      "en": "The recommended c. 1600 source, Scolari’s plan in the Rijksmuseum, is dated only 1603–1655, and its relation to Salvioni’s plan of 1597 is unsettled. No open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the anonymous copy after Franco was found; the dealer’s impression of that copy dates from 1640–1660.",
+      "it": "La fonte raccomandata per il 1600 circa, la pianta di Scolari al Rijksmuseum, è datata solo al 1603–1655 e il suo rapporto con la pianta di Salvioni del 1597 non è chiarito. Non è stata trovata una copia libera della pianta di Salvioni (1597), di quella di Franco (1597) o di uno stato antico della copia anonima da Franco; l’esemplare in vendita di quella copia risale al 1640–1660."
     },
     "settle": {
       "en": "Schulz, The printed plans and panoramic views of Venice (1970), nn. 60–63, and an open digitisation of the 1597 plans.",
@@ -181,8 +181,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "How many bays of the Procuratie Nuove stood in 1600 is not dated.",
-      "it": "Non è datato quante campate delle Procuratie Nuove fossero erette nel 1600."
+      "en": "Ten arcades of the Procuratie Nuove stood by 1597 and twenty by 1611. How many beyond the first ten stood in 1600 is not dated.",
+      "it": "Dieci arcate delle Procuratie Nuove erano realizzate entro il 1597 e venti entro il 1611. Non è datato quante, oltre alle prime dieci, fossero già realizzate entro il 1600."
     },
     "settle": {
       "en": "The procurators’ building accounts cited by Morolli (1994), or a dated view of about 1600.",
@@ -246,6 +246,43 @@
     },
     "notes": [
       "research/notes/city/period-city-1600.md"
+    ]
+  },
+  {
+    "id": "settlement-murano-burano-nuclei",
+    "areaEditions": [
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The 840 pact names the inhabitants of Murano and Burano but places no settlement within either island group, so both are labels in c. 840.",
+      "it": "Il patto dell’840 nomina gli abitanti di Murano e di Burano ma non colloca alcun abitato entro i due gruppi di isole, perciò entrambe sono etichette nell’840 circa."
+    },
+    "settle": {
+      "en": "A dated excavation or document of the 9th century that locates a settlement on Murano or Burano.",
+      "it": "Uno scavo o un documento datato del IX secolo che localizzi un abitato a Murano o a Burano."
+    },
+    "notes": [
+      "research/notes/early/settlement-700-840.md"
+    ]
+  },
+  {
+    "id": "c1000-civitas-extent",
+    "places": [
+      "palazzo-ducale",
+      "arsenale"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Pietro Tribuno’s wall of 897 ran from the head of the rio di Castello to Santa Maria Zobenigo. Lorenzoni and Dorigo read the rio as the ducal castle’s; Lorenzoni reports that almost all historians since Monticolo read it as Olivolo’s, giving a wall from the area of today’s Arsenale. The proposed c. 1000 edition follows the first reading as a conjectural extent.",
+      "it": "Il muro di Pietro Tribuno dell’897 andava dal capo del rio di Castello a Santa Maria Zobenigo. Lorenzoni e Dorigo leggono il rio come quello del castello ducale; Lorenzoni riferisce che quasi tutti gli storici da Monticolo in poi lo leggono come quello di Olivolo, con un muro dalla zona dell’attuale Arsenale. L’edizione proposta del 1000 circa segue la prima lettura come estensione congetturale."
+    },
+    "settle": {
+      "en": "Remains of the wall, or a document that locates the caput rivuli de Castello.",
+      "it": "Resti del muro, o un documento che localizzi il caput rivuli de Castello."
+    },
+    "notes": [
+      "research/notes/early/early-1000-1100.md"
     ]
   }
 ]

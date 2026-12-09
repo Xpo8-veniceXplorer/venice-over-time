@@ -93,6 +93,10 @@
       "title": "Venice the Future, ‘L’Arsenale di Venezia’",
       "url": "https://www.venicethefuture.com/schede/it/316-aliusid=316.htm"
     },
+    "itwiki-procuratie-nuove": {
+      "title": "Italian Wikipedia, ‘Procuratie’ (Procuratie Nuove)",
+      "url": "https://it.wikipedia.org/wiki/Procuratie_Nuove"
+    },
     "events": {
       "title": "Dated events for the citywide rebuild",
       "url": "research/data/period-city/events.json"
@@ -124,7 +128,12 @@
       "grades": {
         "presence": "B",
         "form": "B",
-        "footprint": "none"
+        "footprint": "none",
+        "appliesTo": "The state the plate depicts, dated 1603–1655 by the museum."
+      },
+      "editionUse": {
+        "en": "Source link and comparison for c. 1600. An attribute of the edition is graded B from this plan only where feature-level evidence, such as a dated record, shows that the depicted state already stood in 1600. Otherwise the plan supports C.",
+        "it": "Collegamento alla fonte e termine di confronto per il 1600 circa. Un attributo dell’edizione riceve grado B da questa pianta solo dove prove relative al singolo elemento, come un documento datato, mostrano che lo stato raffigurato esisteva già nel 1600. Altrimenti la pianta sostiene il grado C."
       },
       "caveat": {
         "en": "Wide date window; relation to Salvioni’s plan of 1597 unsettled.",
@@ -151,7 +160,12 @@
       "grades": {
         "presence": "B",
         "colour": "B",
-        "footprint": "none"
+        "footprint": "none",
+        "appliesTo": "The state the painting depicts, 1620–1630."
+      },
+      "editionUse": {
+        "en": "Colour comparison for c. 1600. A colour it shows is graded B for the edition only where feature-level evidence shows the surface was unchanged between 1600 and the painting. Otherwise it supports C.",
+        "it": "Termine di confronto per i colori del 1600 circa. Un colore che mostra riceve grado B per l’edizione solo dove prove relative al singolo elemento mostrano che la superficie non era cambiata tra il 1600 e il dipinto. Altrimenti sostiene il grado C."
       },
       "caveat": {
         "en": "20–30 years after 1600 and schematic.",
@@ -162,11 +176,19 @@
       "id": "franco-venetia",
       "recommended": false,
       "title": "Venetia",
-      "creator": "Giacomo Franco",
-      "date": "c. 1597–1598",
-      "institution": "Dealer records only",
+      "creator": "Anonymous copy after Giacomo Franco; this impression with the address of Stefano Mozzi Scolari",
+      "date": "Impression 1640–1660 (fifth of seven states); prototype 1597",
+      "prototype": {
+        "en": "Giacomo Franco’s engraved plan of 1597. The copy’s first state is undated and later than 1597; Valegio and Doino reprinted it around 1611.",
+        "it": "La pianta incisa da Giacomo Franco nel 1597. Il primo stato della copia non è datato ed è posteriore al 1597; Valegio e Doino la ristamparono intorno al 1611."
+      },
+      "institution": "Dealer record only",
       "url": "https://www.antiquarius.it/it/cartografia-rara/9928-venetia.html",
-      "licence": "No open copy found"
+      "licence": "No open copy found",
+      "caveat": {
+        "en": "The linked impression is a 17th-century state of a copy, not Franco’s plan of 1597. The dealer cites Schulz (1970), p. 61, nn. 60–63, as Swaen does for the plan it attributes to Scolari after Salvioni, so both records appear to describe the same plate.",
+        "it": "L’esemplare collegato è uno stato seicentesco di una copia, non la pianta di Franco del 1597. Il venditore cita Schulz (1970), p. 61, nn. 60–63, come Swaen per la pianta che attribuisce a Scolari da Salvioni, perciò le due schede sembrano descrivere la stessa lastra."
+      }
     },
     {
       "id": "salvioni-1597",
@@ -358,13 +380,23 @@
       "earliest": 1583,
       "latest": 1660,
       "stateAt1600": "under-construction",
+      "partialState": {
+        "arcadesAt1600": 10,
+        "from": "the Library end",
+        "grade": "C",
+        "text": {
+          "en": "The first ten arcades, at the Library end, stood when Scamozzi was dismissed in 1597. Twenty stood by 1611. Progress between 1597 and 1611 is open.",
+          "it": "Le prime dieci arcate, dal lato della Libreria, erano realizzate al licenziamento di Scamozzi nel 1597. Entro il 1611 se ne contavano venti. L’avanzamento tra il 1597 e il 1611 resta aperto."
+        }
+      },
       "sourceIds": [
-        "events"
+        "events",
+        "itwiki-procuratie-nuove"
       ],
       "dateGrade": "C",
       "atlasCoverage": {
-        "en": "The c. 1729 form must be cut back; the bays standing in 1600 are not dated.",
-        "it": "La forma del 1729 circa va ridotta; le campate erette nel 1600 non sono datate."
+        "en": "Cut the c. 1729 form back to the first ten arcades at the Library end (C). The register calls them bays.",
+        "it": "Ridurre la forma del 1729 circa alle prime dieci arcate dal lato della Libreria (C). Il registro le chiama campate."
       },
       "eventIds": [
         "procuratie-nuove-built"
@@ -1044,8 +1076,8 @@
     {
       "id": "procuratie-nuove-bays-1600",
       "text": {
-        "en": "Number of Procuratie Nuove bays standing in 1600.",
-        "it": "Numero delle campate delle Procuratie Nuove erette nel 1600."
+        "en": "How many Procuratie Nuove arcades beyond the ten of 1597 stood in 1600.",
+        "it": "Quante arcate delle Procuratie Nuove, oltre alle dieci del 1597, fossero già realizzate entro il 1600."
       }
     },
     {
@@ -1065,8 +1097,8 @@
     {
       "id": "scolari-plate",
       "text": {
-        "en": "Date and model of the Scolari plate; an open copy of Salvioni (1597) or Franco (1597–1598).",
-        "it": "Data e modello della lastra di Scolari; una copia libera di Salvioni (1597) o Franco (1597–1598)."
+        "en": "Date and model of the Scolari plate; an open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the copy after Franco.",
+        "it": "Data e modello della lastra di Scolari; una copia libera della pianta di Salvioni (1597), di quella di Franco (1597) o di uno stato antico della copia da Franco."
       }
     },
     {

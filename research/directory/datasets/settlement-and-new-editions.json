@@ -6,8 +6,8 @@
       "it": "Nuclei insediativi e parametri delle case, 700 e 840 circa"
     },
     "summary": {
-      "en": "Machine-readable packet for the settlement note: 25 nuclei with state per edition, massing default, coordinate, radius of uncertainty, first secure date and grades; the excavated house evidence; per-edition parameters for house footprint, storeys, roof material and pitch, houses per nucleus, density and plots; and material colours keyed to the atlas palette.",
-      "it": "Pacchetto leggibile dalla macchina per la nota sugli insediamenti: 25 nuclei con stato per edizione, attivazione predefinita dei volumi, coordinate, raggio di incertezza, prima data certa e gradi; le prove di scavo sulle case; i parametri per edizione su sagoma, piani, materiale e pendenza dei tetti, case per nucleo, densità e lotti; e i colori dei materiali collegati alla tavolozza dell’atlante."
+      "en": "Machine-readable packet for the settlement note: 27 settlement records with state per edition, massing default, coordinate, radius of uncertainty, first secure date and grades, with pointers to the detailed-site geometry they must not duplicate; references to three sites drawn elsewhere; the excavated house evidence; per-edition parameters for house footprint, storeys, roof material and pitch, houses per nucleus, density and plots; and material colours keyed to the atlas palette.",
+      "it": "Pacchetto leggibile dalla macchina per la nota sugli insediamenti: 27 schede insediative con stato per edizione, attivazione predefinita dei volumi, coordinate, raggio di incertezza, prima data certa e gradi, con rinvii alle geometrie dei siti di dettaglio da non duplicare; i rinvii a tre siti disegnati altrove; le prove di scavo sulle case; i parametri per edizione su sagoma, piani, materiale e pendenza dei tetti, case per nucleo, densità e lotti; e i colori dei materiali collegati alla tavolozza dell’atlante."
     },
     "editions": [
       "c700",
@@ -35,8 +35,8 @@
       "it": "Venezia intorno al 1000 e al 1100"
     },
     "summary": {
-      "en": "Machine-readable packet for the proposed c1000 and c1100 editions: dated written anchors with primary records and grades, landmark states, a status for 51 parishes and churches at each date, rules for built ground derived from the c. 1200 edges, house parameters, bilingual edition titles and notes, and the recommendation on further editions.",
-      "it": "Pacchetto leggibile dalla macchina per le edizioni proposte c1000 e c1100: riferimenti scritti datati con documenti primari e gradi, stato dei monumenti, stato di 51 parrocchie e chiese a ciascuna data, regole per l’area edificata ricavate dai margini del 1200 circa, parametri delle case, titoli e note bilingui delle edizioni e la raccomandazione su ulteriori edizioni."
+      "en": "Machine-readable packet for the proposed c1000 and c1100 editions: dated written anchors with primary records and grades, landmark states, a status for 51 parishes and churches at each date, with a locator for each church the built-ground rules select, rules for built ground derived from the c. 1200 edges with the eligible statuses for each edition and both readings of Tribuno’s wall, house parameters, bilingual edition titles and notes, and the recommendation on further editions.",
+      "it": "Pacchetto leggibile dalla macchina per le edizioni proposte c1000 e c1100: riferimenti scritti datati con documenti primari e gradi, stato dei monumenti, stato di 51 parrocchie e chiese a ciascuna data, con un localizzatore per ogni chiesa selezionata dalle regole sull’area edificata, regole per l’area edificata ricavate dai margini del 1200 circa con gli stati ammessi per ciascuna edizione e le due letture del muro di Tribuno, parametri delle case, titoli e note bilingui delle edizioni e la raccomandazione su ulteriori edizioni."
     },
     "editions": [
       "c840",
@@ -68,8 +68,8 @@
       "it": "Venezia intorno al 1600"
     },
     "summary": {
-      "en": "Machine-readable packet for the proposed c1600 edition: 36 dated changes between 1500 and 1600 with their state in 1600, sources and atlas coverage, the event ids to revert from c. 1729, the candidate source images with rights and resolution, and the bilingual edition note.",
-      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1600: 36 cambiamenti datati tra il 1500 e il 1600 con stato nel 1600, fonti e copertura nell’atlante, gli identificativi degli eventi da annullare rispetto al 1729 circa, le immagini di riferimento candidate con diritti e risoluzione, e la nota bilingue dell’edizione."
+      "en": "Machine-readable packet for the proposed c1600 edition: 36 dated changes between 1500 and 1600 with their state in 1600, sources and atlas coverage, the event ids to revert from c. 1729, the candidate source images with rights, resolution and the dates to which their grades apply, and the bilingual edition note.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1600: 36 cambiamenti datati tra il 1500 e il 1600 con stato nel 1600, fonti e copertura nell’atlante, gli identificativi degli eventi da annullare rispetto al 1729 circa, le immagini di riferimento candidate con diritti, risoluzione e date a cui si applicano i loro gradi, e la nota bilingue dell’edizione."
     },
     "editions": [
       "1500",

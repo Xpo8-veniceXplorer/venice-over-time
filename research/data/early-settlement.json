@@ -16,11 +16,37 @@
   },
   "massingStates": {
     "default-on": "Drawn by default in the conjectural style.",
-    "optional-off": "Available but off by default, because no house was excavated there.",
+    "optional-off": "Available but off by default, because no house of the edition’s date was excavated there.",
     "label": "Name only, no geometry."
   },
+  "detailedSiteNote": "A record with detailedSite carries no conjectural massing. Its geometry and its footprint, height and roof grades are those of the named features in the named file. Conjectural houses at every nucleus stay outside the footprints of the detailed sites in early-ducal.json, early-rivoalto.json and early-north.json, such as the churches of San Zaccaria, San Lorenzo and Olivolo.",
   "coordinateNote": "Coordinates are WGS84 [lng, lat]. radiusM is the uncertainty of the nucleus centre, not its size.",
   "sources": {
+    "pactum-lotharii-840": {
+      "title": "Josip Banić (ed.), Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "Edition read online, 9 December 2026. The pact names the inhabitants (habitatoribus) of Rivoalto, the castle of Olivolo, Amoriani (Murano), Torcello, Ammiana and Burano, but places no settlement within any of them."
+    },
+    "early-ducal": {
+      "title": "Ducal centre, detailed site",
+      "url": "research/data/early-ducal.json",
+      "access": "Repository file. The c. 840 castrum, towers and hall, and the readings of the first San Marco."
+    },
+    "early-north": {
+      "title": "Northern lagoon, detailed sites",
+      "url": "research/data/early-north.json",
+      "access": "Repository file. Torcello excavation geometry, including the Area 5000 housing evidence and the first cathedral and baptistery."
+    },
+    "early-pact": {
+      "title": "Places of the Pactum Lotharii, c. 840",
+      "url": "research/data/early-pact.json",
+      "access": "Repository file. Island-group label positions for the places named in the pact."
+    },
+    "early-rivoalto": {
+      "title": "Rivoalto, excavations and early churches",
+      "url": "research/data/early-rivoalto.json",
+      "access": "Repository file. Excavation and church geometry for c. 700 and c. 840, including the canal fill under San Marco."
+    },
     "castagnetti-1992": {
       "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
       "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
@@ -141,8 +167,8 @@
     {
       "id": "ducal-centre",
       "name": {
-        "en": "Ducal centre (castrum and palace)",
-        "it": "Centro ducale (castrum e palazzo)"
+        "en": "Ducal castrum and palace (detailed site)",
+        "it": "Castrum e palazzo ducale (sito di dettaglio)"
       },
       "kind": "ducal-seat",
       "editions": {
@@ -156,8 +182,65 @@
         "c840": {
           "state": "present",
           "text": {
-            "en": "Seat at Rivoalto since about 811. A towered enclosure with a palace that had an upper room.",
-            "it": "Sede a Rivoalto dall’811 circa. Un recinto turrito con un palazzo dotato di una sala al piano superiore."
+            "en": "Seat at Rivoalto since about 811. The towered enclosure and the palace with its upper room are the detailed site, not conjectural massing.",
+            "it": "Sede a Rivoalto dall’811 circa. Il recinto turrito e il palazzo con la sala al piano superiore sono il sito di dettaglio, non volumi congetturali."
+          }
+        }
+      },
+      "detailedSite": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-castrum",
+          "ducal-castrum-towers",
+          "ducal-castrum-hall"
+        ]
+      },
+      "coordinate": [
+        12.34034,
+        45.43421
+      ],
+      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915. Label anchor only; the geometry is the detailed site.",
+      "coordinateSourceId": "places",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 810,
+        "latest": 811,
+        "text": {
+          "en": "Transfer of the seat to Rivoalto after Pepin’s attack, reported by Castagnetti. No primary record of the transfer was read.",
+          "it": "Trasferimento della sede a Rivoalto dopo l’attacco di Pipino, riferito da Castagnetti. Non è stato letto alcun documento primario del trasferimento."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "lorenzoni-1992",
+        "early-ducal",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
+      }
+    },
+    {
+      "id": "ducal-centre-houses",
+      "name": {
+        "en": "Houses around the ducal centre",
+        "it": "Case attorno al centro ducale"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "The seat is not yet at Rivoalto.",
+            "it": "La sede non è ancora a Rivoalto."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Conjectural timber houses of the Rivoalto community around the ducal enclosure and the first San Marco, outside their footprints.",
+            "it": "Case lignee congetturali della comunità di Rivoalto attorno al recinto ducale e al primo San Marco, fuori dalle loro sagome."
           },
           "massing": "default-on"
         }
@@ -166,25 +249,38 @@
         12.34034,
         45.43421
       ],
-      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915",
+      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915. Houses stand within the c. 840 nucleus extent and outside the excluded detailed-site footprints.",
       "coordinateSourceId": "places",
       "radiusM": 60,
+      "excludeFootprints": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-castrum",
+          "ducal-castrum-towers",
+          "ducal-castrum-hall",
+          "ducal-first-cattaneo",
+          "ducal-first-forlati",
+          "ducal-first-dorigo",
+          "ducal-first-dorigo-atrium",
+          "ducal-first-herzner"
+        ]
+      },
       "firstSecureDate": {
-        "earliest": 810,
-        "latest": 811,
+        "earliest": 840,
+        "latest": 840,
         "text": {
-          "en": "Transfer of the seat to Rivoalto after Pepin’s attack.",
-          "it": "Trasferimento della sede a Rivoalto dopo l’attacco di Pipino."
+          "en": "The Pactum Lotharii names the inhabitants of Rivoalto. It does not place their houses; the ducal seat anchors them.",
+          "it": "Il Pactum Lotharii nomina gli abitanti di Rivoalto. Non ne colloca le case; le ancora la sede ducale."
         }
       },
       "sourceIds": [
+        "pactum-lotharii-840",
         "castagnetti-1992",
-        "lorenzoni-1992",
-        "early-700-840"
+        "early-ducal"
       ],
       "grades": {
         "position": "C",
-        "date": "B",
+        "date": "A",
         "footprint": "D",
         "height": "D",
         "roof": "D"
@@ -212,6 +308,16 @@
             "it": "Chiesa iniziata da Giustiniano e conclusa da Giovanni. La pianta è discussa; si veda il sito di dettaglio."
           }
         }
+      },
+      "detailedSite": {
+        "file": "research/data/early-ducal.json",
+        "featureIds": [
+          "ducal-first-cattaneo",
+          "ducal-first-forlati",
+          "ducal-first-dorigo",
+          "ducal-first-dorigo-atrium",
+          "ducal-first-herzner"
+        ]
       },
       "coordinate": [
         12.33984,
@@ -319,17 +425,18 @@
         "earliest": 829,
         "latest": 829,
         "text": {
-          "en": "Named in the will of Giustiniano Particiaco.",
-          "it": "Nominato nel testamento di Giustiniano Particiaco."
+          "en": "Named in the will of Giustiniano Particiaco, which SAAME dates to [829] and calls very uncertain. The detailed site grades the date C for the same reason.",
+          "it": "Nominato nel testamento di Giustiniano Particiaco, che SAAME data al [829] definendo la datazione assai incerta. Il sito di dettaglio dà alla data grado C per lo stesso motivo."
         }
       },
       "sourceIds": [
         "saame-venezia-4",
+        "early-rivoalto",
         "early-700-840"
       ],
       "grades": {
         "position": "C",
-        "date": "B",
+        "date": "C",
         "footprint": "D",
         "height": "D",
         "roof": "D"
@@ -428,6 +535,7 @@
         }
       },
       "sourceIds": [
+        "pactum-lotharii-840",
         "gliozzo-2025",
         "early-700-840",
         "castagnetti-1992"
@@ -602,10 +710,10 @@
         "c840": {
           "state": "present",
           "text": {
-            "en": "Locator for a 9th-century timber house with hearths.",
-            "it": "Localizzatore di una casa lignea del IX secolo con focolari."
+            "en": "Locator for a timber house with hearths, dated only to the 9th century. Occupation around 840 is uncertain, so the conjectural cluster is off by default until a tighter date is read.",
+            "it": "Localizzatore di una casa lignea con focolari, datata solo al IX secolo. L’occupazione intorno all’840 è incerta, perciò il gruppo congetturale è disattivato per impostazione predefinita finché non si leggerà una datazione più precisa."
           },
-          "massing": "default-on"
+          "massing": "optional-off"
         }
       },
       "coordinate": [
@@ -934,8 +1042,8 @@
         "earliest": 819,
         "latest": 829,
         "text": {
-          "en": "Agnello’s donation of 819; stone for its works in the will of [829].",
-          "it": "Donazione di Agnello dell’819; pietra per i lavori nel testamento del [829]."
+          "en": "Agnello’s donation of 819, read through Castagnetti; stone for its works in the will of [829], whose dating SAAME calls very uncertain.",
+          "it": "Donazione di Agnello dell’819, letta tramite Castagnetti; pietra per i lavori nel testamento del [829], la cui datazione SAAME definisce assai incerta."
         }
       },
       "sourceIds": [
@@ -944,7 +1052,7 @@
       ],
       "grades": {
         "position": "C",
-        "date": "B",
+        "date": "C",
         "footprint": "D",
         "height": "D",
         "roof": "D"
@@ -984,8 +1092,8 @@
         "earliest": 819,
         "latest": 819,
         "text": {
-          "en": "Agnello’s donation of 819 to the monastery of San Servolo.",
-          "it": "Donazione di Agnello dell’819 al monastero di San Servolo."
+          "en": "Agnello’s donation of 819 to the monastery of San Servolo, read through Castagnetti.",
+          "it": "Donazione di Agnello dell’819 al monastero di San Servolo, letta tramite Castagnetti."
         }
       },
       "sourceIds": [
@@ -993,41 +1101,48 @@
       ],
       "grades": {
         "position": "C",
-        "date": "B"
+        "date": "C"
       }
     },
     {
       "id": "torcello",
       "name": {
-        "en": "Torcello",
-        "it": "Torcello"
+        "en": "Torcello houses",
+        "it": "Case di Torcello"
       },
-      "kind": "island-group",
+      "kind": "house-cluster",
       "editions": {
         "c700": {
           "state": "present",
           "text": {
-            "en": "Quay and early timber housing in Area 5000; first church and baptistery tentative.",
-            "it": "Molo e prime case lignee nell’Area 5000; prima chiesa e battistero ipotetici."
+            "en": "Early timber housing in Area 5000 beside the quay.",
+            "it": "Prime case lignee nell’Area 5000 accanto al molo."
           },
           "massing": "default-on"
         },
         "c840": {
           "state": "present",
           "text": {
-            "en": "Episcopal church and baptistery; houses on clay make-up with canal access.",
-            "it": "Chiesa episcopale e battistero; case su riporti d’argilla con accesso dal canale."
+            "en": "Houses on clay make-up with canal access.",
+            "it": "Case su riporti d’argilla con accesso dal canale."
           },
           "massing": "default-on"
         }
       },
       "coordinate": [
-        12.4173,
-        45.4966
+        12.41932,
+        45.49859
       ],
-      "coordinateMethod": "early-torcello; cathedral 12.4193, 45.4982",
-      "coordinateSourceId": "early-editions",
+      "coordinateMethod": "Centroid of the Area 5000 housing evidence, feature torcello-canal-housing-evidence in early-north.json (position C there). The early-torcello marker of src/early-editions.js lies about 270 m to the south-west and is not used.",
+      "coordinateSourceId": "early-north",
       "radiusM": 50,
+      "excludeFootprints": {
+        "file": "research/data/early-north.json",
+        "featureIds": [
+          "torcello-cathedral-first",
+          "torcello-baptistery-first"
+        ]
+      },
       "firstSecureDate": {
         "earliest": 700,
         "latest": 720,
@@ -1038,6 +1153,7 @@
       },
       "sourceIds": [
         "torcello-scavata-2",
+        "early-north",
         "early-700-840"
       ],
       "grades": {
@@ -1046,6 +1162,60 @@
         "footprint": "D",
         "height": "D",
         "roof": "D"
+      }
+    },
+    {
+      "id": "torcello-church",
+      "name": {
+        "en": "Torcello church and baptistery (detailed site)",
+        "it": "Chiesa e battistero di Torcello (sito di dettaglio)"
+      },
+      "kind": "church",
+      "editions": {
+        "c700": {
+          "state": "present",
+          "text": {
+            "en": "First church and baptistery, shown as tentative by the detailed site.",
+            "it": "Prima chiesa e battistero, rappresentati come ipotetici dal sito di dettaglio."
+          }
+        },
+        "c840": {
+          "state": "present",
+          "text": {
+            "en": "Episcopal church and baptistery, drawn by the detailed site, not conjectural massing.",
+            "it": "Chiesa episcopale e battistero, disegnati dal sito di dettaglio, non come volumi congetturali."
+          }
+        }
+      },
+      "detailedSite": {
+        "file": "research/data/early-north.json",
+        "featureIds": [
+          "torcello-cathedral-first",
+          "torcello-baptistery-first"
+        ]
+      },
+      "coordinate": [
+        12.41924,
+        45.49837
+      ],
+      "coordinateMethod": "Centroid of torcello-cathedral-first in early-north.json. Label anchor only; the geometry is the detailed site.",
+      "coordinateSourceId": "early-north",
+      "radiusM": 25,
+      "firstSecureDate": {
+        "earliest": 650,
+        "latest": 750,
+        "text": {
+          "en": "Calaon places the early church and first baptistery in the late 7th or early 8th century.",
+          "it": "Calaon colloca la prima chiesa e il primo battistero tra la fine del VII e l’inizio dell’VIII secolo."
+        }
+      },
+      "sourceIds": [
+        "early-north",
+        "early-700-840"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C"
       }
     },
     {
@@ -1064,20 +1234,19 @@
           }
         },
         "c840": {
-          "state": "present",
+          "state": "label",
           "text": {
-            "en": "Third place of the 840 pact (Amoriani); wood-cutting rights.",
-            "it": "Terzo luogo del patto dell’840 (Amoriani); diritti di taglio del legname."
-          },
-          "massing": "default-on"
+            "en": "Third place of the 840 pact (Amoriani); wood-cutting rights. The pact names the inhabitants but places no settlement within the islands, so Murano is a label.",
+            "it": "Terzo luogo del patto dell’840 (Amoriani); diritti di taglio del legname. Il patto nomina gli abitanti ma non colloca alcun abitato entro le isole, perciò Murano è un’etichetta."
+          }
         }
       },
       "coordinate": [
-        12.35718,
+        12.3536,
         45.4575
       ],
-      "coordinateMethod": "Santi Maria e Donato",
-      "coordinateSourceId": "itwiki-murano-duomo",
+      "coordinateMethod": "Island-group label of early-pact.json (Wikidata). The church of Santi Maria e Donato is first recorded in 999, through a secondary source, and does not locate a c. 840 settlement.",
+      "coordinateSourceId": "early-pact",
       "radiusM": 300,
       "firstSecureDate": {
         "earliest": 840,
@@ -1088,15 +1257,13 @@
         }
       },
       "sourceIds": [
+        "pactum-lotharii-840",
         "castagnetti-1992",
-        "early-700-840"
+        "itwiki-murano-duomo"
       ],
       "grades": {
         "position": "C",
-        "date": "A",
-        "footprint": "D",
-        "height": "D",
-        "roof": "D"
+        "date": "A"
       }
     },
     {
@@ -1115,20 +1282,19 @@
           }
         },
         "c840": {
-          "state": "present",
+          "state": "label",
           "text": {
-            "en": "Named in the 840 pact.",
-            "it": "Nominata nel patto dell’840."
-          },
-          "massing": "default-on"
+            "en": "Named in the 840 pact, which places no settlement within the island group. A label.",
+            "it": "Nominata nel patto dell’840, che non colloca alcun abitato entro il gruppo di isole. Un’etichetta."
+          }
         }
       },
       "coordinate": [
-        12.41833,
-        45.48417
+        12.4175,
+        45.4856
       ],
-      "coordinateMethod": "Island centre",
-      "coordinateSourceId": "itwiki-burano",
+      "coordinateMethod": "Island-group label of early-pact.json (Wikidata).",
+      "coordinateSourceId": "early-pact",
       "radiusM": 300,
       "firstSecureDate": {
         "earliest": 840,
@@ -1139,14 +1305,13 @@
         }
       },
       "sourceIds": [
-        "castagnetti-1992"
+        "pactum-lotharii-840",
+        "castagnetti-1992",
+        "itwiki-burano"
       ],
       "grades": {
         "position": "C",
-        "date": "A",
-        "footprint": "D",
-        "height": "D",
-        "roof": "D"
+        "date": "A"
       }
     },
     {
@@ -1236,6 +1401,7 @@
         }
       },
       "sourceIds": [
+        "pactum-lotharii-840",
         "castagnetti-1992",
         "early-700-840"
       ],
@@ -1338,6 +1504,38 @@
       }
     }
   ],
+  "references": {
+    "note": "Sites the settlement note mentions that are drawn elsewhere. They carry no settlement record or massing here; position, date and grades are those of the referenced geometry.",
+    "items": [
+      {
+        "id": "san-marco-canal-fill",
+        "name": {
+          "en": "Canal fill under San Marco (core BS4)",
+          "it": "Riempimento del canale sotto San Marco (carotaggio BS4)"
+        },
+        "file": "research/data/early-rivoalto.json",
+        "featureId": "san-marco-canal-fill"
+      },
+      {
+        "id": "early-equilo",
+        "name": {
+          "en": "Equilo (Jesolo)",
+          "it": "Equilo (Jesolo)"
+        },
+        "file": "src/early-editions.js",
+        "placeId": "early-equilo"
+      },
+      {
+        "id": "early-cittanova",
+        "name": {
+          "en": "Cittanova",
+          "it": "Cittanova"
+        },
+        "file": "src/early-editions.js",
+        "placeId": "early-cittanova"
+      }
+    ]
+  },
   "houseEvidence": [
     {
       "id": "torcello-area-5000",
@@ -1625,7 +1823,6 @@
       },
       "elite": {
         "where": [
-          "ducal-centre",
           "olivolo",
           "torcello"
         ],
@@ -1641,8 +1838,8 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "An upper room in the ducal palace (Translatio); the house of Theophylact of Torcello with stone in [829]; heavy posts at Torcello from the 9th century.",
-          "it": "Una sala superiore nel palazzo ducale (Translatio); la casa di Teofilatto di Torcello con pietra nel [829]; pali robusti a Torcello dal IX secolo."
+          "en": "The house of Theophylact of Torcello with stone in [829]; heavy posts at Torcello from the 9th century. The ducal palace, with the upper room of the Translatio, is the detailed site, not an elite house.",
+          "it": "La casa di Teofilatto di Torcello con pietra nel [829]; pali robusti a Torcello dal IX secolo. Il palazzo ducale, con la sala superiore della Translatio, è il sito di dettaglio, non una casa eminente."
         }
       },
       "roof": {
@@ -1680,7 +1877,7 @@
         "grade": "C"
       },
       "housesPerNucleus": {
-        "ducal-centre": [
+        "ducal-centre-houses": [
           20,
           40
         ],
@@ -1704,14 +1901,6 @@
           15,
           30
         ],
-        "murano": [
-          10,
-          25
-        ],
-        "burano": [
-          10,
-          25
-        ],
         "ammiana": [
           10,
           25
@@ -1722,8 +1911,8 @@
         ],
         "grade": "D",
         "reason": {
-          "en": "Scaled from five or six houses around one Torcello cistern; the 840 pact lists Rialto, Olivolo and Murano first.",
-          "it": "Scalato dalle cinque o sei case attorno a un pozzo di Torcello; il patto dell’840 elenca per primi Rialto, Olivolo e Murano."
+          "en": "Scaled from five or six houses around one Torcello cistern; the 840 pact lists Rialto, Olivolo and Murano first. The Ca’ Vendramin count applies only when its optional cluster is switched on. Murano and Burano are labels and have no houses.",
+          "it": "Scalato dalle cinque o sei case attorno a un pozzo di Torcello; il patto dell’840 elenca per primi Rialto, Olivolo e Murano. Il numero di Ca’ Vendramin vale solo quando il suo gruppo facoltativo è attivato. Murano e Burano sono etichette e non hanno case."
         }
       },
       "densityPerHa": {
@@ -1831,20 +2020,29 @@
     "en": [
       "Tiled roofscapes and masonry houses, except reused brick footings and the elite houses named in the parameters.",
       "Continuous street fronts and Venetian well-heads in Rialto in c. 840.",
-      "Massing at Dorsoduro, Spinalunga, north Cannaregio, Gemine, Luprio, Canaleclo and Metamauco."
+      "Massing at Dorsoduro, Spinalunga, north Cannaregio, Gemine, Luprio, Canaleclo and Metamauco.",
+      "Massing at Murano and Burano in c. 840, which are labels."
     ],
     "it": [
       "Coperture in coppi e case in muratura, salvo fondazioni in laterizio di reimpiego e le case eminenti indicate nei parametri.",
       "Fronti stradali continui e vere da pozzo veneziane a Rialto nell’840 circa.",
-      "Volumi a Dorsoduro, Spinalunga, Cannaregio settentrionale, Gemine, Luprio, Canaleclo e Metamauco."
+      "Volumi a Dorsoduro, Spinalunga, Cannaregio settentrionale, Gemine, Luprio, Canaleclo e Metamauco.",
+      "Volumi a Murano e Burano nell’840 circa, che sono etichette."
     ]
   },
   "openItems": [
     {
       "id": "ca-vendramin-plan-scale",
       "text": {
-        "en": "Read the scale bar of Gobbo’s plan in Fozzati (ed.) 2005, p. 44.",
-        "it": "Leggere la scala grafica della pianta di Gobbo in Fozzati (a cura di) 2005, p. 44."
+        "en": "Read the scale bar of Gobbo’s plan in Fozzati (ed.) 2005, p. 44, and the house’s phase date in the same chapter. A date that places it around 840 would switch its cluster on by default.",
+        "it": "Leggere la scala grafica della pianta di Gobbo in Fozzati (a cura di) 2005, p. 44, e la datazione della fase della casa nello stesso capitolo. Una datazione intorno all’840 attiverebbe il suo gruppo per impostazione predefinita."
+      }
+    },
+    {
+      "id": "murano-burano-nuclei",
+      "text": {
+        "en": "Locate a settlement of c. 840 within Murano or Burano from a dated excavation or document. Until then both are labels.",
+        "it": "Localizzare un abitato dell’840 circa entro Murano o Burano da uno scavo o un documento datato. Fino ad allora entrambe sono etichette."
       }
     },
     {

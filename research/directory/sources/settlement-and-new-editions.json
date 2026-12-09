@@ -8,8 +8,8 @@
     "type": "map",
     "rights": "cleared",
     "note": {
-      "en": "Bird’s-eye plan of Venice published by Stefano Scolari, engraved from two plates on four sheets and dated 1603–1655 by the museum. Recommended as the source image for a c. 1600 edition.",
-      "it": "Pianta a volo d’uccello di Venezia pubblicata da Stefano Scolari, incisa da due lastre su quattro fogli e datata dal museo al 1603–1655. Raccomandata come immagine di riferimento per un’edizione del 1600 circa."
+      "en": "Bird’s-eye plan of Venice published by Stefano Scolari, engraved from two plates on four sheets and dated 1603–1655 by the museum. Recommended as the source link and comparison for a c. 1600 edition; its B grades apply to the state it depicts, not to 1600 unless a feature’s own evidence shows that state stood then.",
+      "it": "Pianta a volo d’uccello di Venezia pubblicata da Stefano Scolari, incisa da due lastre su quattro fogli e datata dal museo al 1603–1655. Raccomandata come collegamento alla fonte e termine di confronto per un’edizione del 1600 circa; i suoi gradi B valgono per lo stato raffigurato, non per il 1600, salvo che le prove del singolo elemento mostrino che quello stato esisteva allora."
     }
   },
   {
@@ -34,21 +34,21 @@
     "type": "view",
     "rights": "cleared",
     "note": {
-      "en": "Photograph of Arzenti’s oil view of Venice, 205 × 475 cm, Museo Correr, dated 1620–1630. The colour source suggested for a c. 1600 edition.",
-      "it": "Fotografia della veduta a olio di Venezia di Arzenti, 205 × 475 cm, Museo Correr, datata 1620–1630. La fonte di colore suggerita per un’edizione del 1600 circa."
+      "en": "Photograph of Arzenti’s oil view of Venice, 205 × 475 cm, Museo Correr, dated 1620–1630. A colour comparison for a c. 1600 edition: its colours are B for 1620–1630, not for 1600.",
+      "it": "Fotografia della veduta a olio di Venezia di Arzenti, 205 × 475 cm, Museo Correr, datata 1620–1630. Termine di confronto per i colori di un’edizione del 1600 circa: i suoi colori hanno grado B per il 1620–1630, non per il 1600."
     }
   },
   {
     "url": "https://www.antiquarius.it/it/cartografia-rara/9928-venetia.html",
-    "title": "Giacomo Franco, Venetia",
-    "creator": "Giacomo Franco",
-    "date": "c. 1598",
+    "title": "Venetia, anonymous copy after Giacomo Franco’s plan of 1597",
+    "creator": "Anonymous, after Giacomo Franco; Stefano Mozzi Scolari (publisher of this state)",
+    "date": "1640–1660",
     "holder": "Antiquarius (dealer)",
     "type": "web",
     "rights": "unverified",
     "note": {
-      "en": "Dealer description of Franco’s plan of about 1598, with insets of the Piazzetta and the Rialto bridge. No open copy was found.",
-      "it": "Scheda di vendita della pianta di Franco del 1598 circa, con riquadri della Piazzetta e del ponte di Rialto. Non è stata trovata una copia libera."
+      "en": "Dealer description of an impression of 1640–1660, the fifth of seven states with Stefano Mozzi Scolari’s address, of an anonymous copy of Giacomo Franco’s plan of 1597. The copy’s first state is undated and later than 1597. It has views of the Piazzetta and the Rialto bridge. No open copy was found.",
+      "it": "Scheda di vendita di un esemplare del 1640–1660, quinto di sette stati con l’indirizzo di Stefano Mozzi Scolari, di una copia anonima della pianta di Giacomo Franco del 1597. Il primo stato della copia non è datato ed è posteriore al 1597. Ha vedute della Piazzetta e del ponte di Rialto. Non è stata trovata una copia libera."
     }
   },
   {
@@ -403,6 +403,17 @@
     "note": {
       "en": "Gives a recommended thatch pitch of 50°, a minimum of 45° and a maximum of 60°, used for the early roof parameters.",
       "it": "Indica per la paglia una pendenza consigliata di 50°, minima di 45° e massima di 60°, usata per i parametri dei tetti antichi."
+    }
+  },
+  {
+    "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario",
+    "title": "Chiesa di San Giovanni Elemosinario",
+    "holder": "Wikipedia",
+    "type": "encyclopedia",
+    "rights": "cleared",
+    "note": {
+      "en": "Coordinates of the church of San Giovanni Elemosinario, used to place its c. 1100 disc of built ground.",
+      "it": "Coordinate della chiesa di San Giovanni Elemosinario, usate per collocare il suo disco di area edificata del 1100 circa."
     }
   }
 ]

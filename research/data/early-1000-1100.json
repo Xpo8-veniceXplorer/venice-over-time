@@ -74,6 +74,36 @@
       "url": "research/data/period-city/medieval-edges.json",
       "access": "Repository file."
     },
+    "early-north": {
+      "title": "Northern lagoon, detailed sites",
+      "url": "research/data/early-north.json",
+      "access": "Repository file. Torcello cathedral geometry before and after 1008."
+    },
+    "early-rivoalto": {
+      "title": "Rivoalto, excavations and early churches",
+      "url": "research/data/early-rivoalto.json",
+      "access": "Repository file. Geometry of the early church of San Lorenzo."
+    },
+    "early-medieval": {
+      "title": "Medieval detailed sites",
+      "url": "research/data/early-medieval.json",
+      "access": "Repository file. The San Nicolò al Lido precinct."
+    },
+    "events": {
+      "title": "Dated events for the citywide rebuild",
+      "url": "research/data/period-city/events.json",
+      "access": "Repository file. The 1808 parcels of the demolished churches of San Severo and San Boldo."
+    },
+    "itwiki-san-teodoro": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Teodoro (Venezia)’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Teodoro_(Venezia)",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026. They locate the present church, not the early one."
+    },
+    "itwiki-san-giovanni-elemosinario": {
+      "title": "Italian Wikipedia, ‘Chiesa di San Giovanni Elemosinario’",
+      "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giovanni_Elemosinario",
+      "access": "Coordinates read through the Wikipedia API, 9 December 2026."
+    },
     "arsenale-note": {
       "title": "Arsenale · c. 1200 and c. 1346",
       "url": "research/notes/early/arsenale.md",
@@ -101,7 +131,7 @@
       ],
       "grade": "B",
       "secondaryOnly": false,
-      "note": "Never located."
+      "note": "Never located. The wall’s east end is read two ways; see builtGround.c1000."
     },
     {
       "id": "campanile-begun",
@@ -121,8 +151,8 @@
     {
       "id": "campanile-bell-chamber",
       "label": {
-        "en": "Campanile raised to the bell chamber",
-        "it": "Campanile innalzato fino alla cella campanaria"
+        "en": "Campanile shaft raised to the level of the later bell chamber",
+        "it": "Fusto del campanile innalzato fino al livello della futura cella campanaria"
       },
       "earliest": 939,
       "latest": 991,
@@ -133,7 +163,7 @@
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Walls from 939–942; bell chamber 979–991. Dorigo dates the foundation block to the 10th century."
+      "note": "Walls from 939–942; the shaft reached the level of the bell chamber in 979–991. The Procuratoria dates the raising to 60 m to 1148–1156 and the building of the bell chamber to 1156–1172, so neither edition has one. Dorigo dates the foundation block to the 10th century."
     },
     {
       "id": "rivoaltum-forum",
@@ -577,19 +607,24 @@
         "it": "Campanile"
       },
       "c1000": {
-        "en": "Standing to the bell chamber.",
-        "it": "Eretto fino alla cella campanaria."
+        "en": "Shaft only, raised by 979–991 to the level where the bell chamber was later built. No bell chamber.",
+        "it": "Solo il fusto, innalzato entro il 979–991 fino al livello dove sarà poi costruita la cella campanaria. Nessuna cella campanaria."
       },
       "c1100": {
-        "en": "Unchanged; raised to 60 m only in 1148–1156.",
-        "it": "Invariato; innalzato a 60 m solo nel 1148–1156."
+        "en": "The same shaft, without a bell chamber. It was raised to 60 m only in 1148–1156, and the bell chamber was built in 1156–1172.",
+        "it": "Lo stesso fusto, senza cella campanaria. Fu innalzato a 60 m solo nel 1148–1156 e la cella campanaria fu costruita nel 1156–1172."
       },
       "grades": {
         "position": "C",
         "footprint": "C",
-        "height": "C",
-        "roof": "C",
+        "height": "unresolved",
+        "roof": "unresolved",
         "date": "C"
+      },
+      "heightUpperBoundM": 60,
+      "unresolved": {
+        "en": "No source gives the shaft’s height or what covered it before 1148. The height is below 60 m (C, Procuratoria). No value is modelled until a source supports one; grade D is not available because the shaft dates from 939–991.",
+        "it": "Nessuna fonte indica l’altezza del fusto né la sua copertura prima del 1148. L’altezza è inferiore a 60 m (C, Procuratoria). Nessun valore viene modellato finché una fonte non lo sostenga; il grado D non è ammesso perché il fusto risale al 939–991."
       },
       "sourceIds": [
         "procuratoria-campanile",
@@ -764,9 +799,24 @@
         "date": "B"
       },
       "sourceIds": [
-        "lorenzoni-1992"
+        "lorenzoni-1992",
+        "early-north"
       ],
-      "placeId": "early-torcello"
+      "coordinate": [
+        12.41924,
+        45.49837
+      ],
+      "coordinateMethod": "Centroid of torcello-cathedral-first in early-north.json. The early-torcello marker lies about 250 m to the south-west and is not used.",
+      "geometryRefs": {
+        "c1000": {
+          "file": "research/data/early-north.json",
+          "featureId": "torcello-cathedral-first"
+        },
+        "c1100": {
+          "file": "research/data/early-north.json",
+          "featureId": "torcello-cathedral-orseolo"
+        }
+      }
     },
     {
       "id": "san-nicolo-lido",
@@ -854,6 +904,14 @@
       "c1000": "yes",
       "c1100": "yes",
       "evidence": "Burned 976.",
+      "locator": {
+        "coordinate": [
+          12.340367,
+          45.43495
+        ],
+        "method": "Present church beside the basilica; the early site is disputed.",
+        "sourceId": "itwiki-san-teodoro"
+      },
       "sourceIds": [
         "lorenzoni-1992"
       ]
@@ -916,6 +974,15 @@
       "c1000": "yes",
       "c1100": "yes",
       "evidence": "Will of 853.",
+      "locator": {
+        "coordinate": [
+          12.34547,
+          45.43729
+        ],
+        "method": "Centroid of san-lorenzo-early-church in early-rivoalto.json.",
+        "sourceId": "early-rivoalto",
+        "featureId": "san-lorenzo-early-church"
+      },
       "sourceIds": [
         "dorigo-1995"
       ]
@@ -926,6 +993,14 @@
       "c1000": "probable",
       "c1100": "probable",
       "evidence": "853 will clause, possibly a 12th-century addition.",
+      "locator": {
+        "method": "1808 parcels of the demolished church, EPFL way/4147 and way/3782, as cited by the event san-severo-demolished in events.json.",
+        "sourceId": "events",
+        "epfl1808Ids": [
+          "way/4147",
+          "way/3782"
+        ]
+      },
       "sourceIds": [
         "dorigo-1995"
       ]
@@ -989,6 +1064,14 @@
       "c1000": "yes-c",
       "c1100": "yes-c",
       "evidence": "999, secondary.",
+      "locator": {
+        "coordinate": [
+          12.35718,
+          45.4575
+        ],
+        "method": "Present church of Santi Maria e Donato.",
+        "sourceId": "itwiki-murano-duomo"
+      },
       "sourceIds": [
         "itwiki-murano-duomo"
       ]
@@ -1010,6 +1093,14 @@
       "c1000": "unknown",
       "c1100": "yes",
       "evidence": "1051 Gradenigo division.",
+      "locator": {
+        "coordinate": [
+          12.334528,
+          45.438694
+        ],
+        "method": "Present church.",
+        "sourceId": "itwiki-san-giovanni-elemosinario"
+      },
       "sourceIds": [
         "agazzi-2023"
       ]
@@ -1020,6 +1111,15 @@
       "c1000": "no",
       "c1100": "yes",
       "evidence": "1053–1063.",
+      "locator": {
+        "coordinate": [
+          12.38075,
+          45.42778
+        ],
+        "method": "Centroid of medieval-lido-san-nicolo-precinct in early-medieval.json.",
+        "sourceId": "early-medieval",
+        "featureId": "medieval-lido-san-nicolo-precinct"
+      },
       "sourceIds": [
         "san-nicolo-note"
       ]
@@ -1103,6 +1203,13 @@
       "c1000": "unknown",
       "c1100": "probable",
       "evidence": "Burned 1106.",
+      "locator": {
+        "method": "1808 parcel of the demolished church, EPFL way/16907, as cited by the event san-boldo-demolished in events.json.",
+        "sourceId": "events",
+        "epfl1808Ids": [
+          "way/16907"
+        ]
+      },
       "sourceIds": [
         "medieval-edges"
       ]
@@ -1364,14 +1471,44 @@
       "en": "Each edge is derived from the c. 1200 edges in medieval-edges.json. Position is C where a church anchors it; footprint is D.",
       "it": "Ogni margine deriva dai margini del 1200 circa in medieval-edges.json. La posizione è C dove una chiesa la ancora; la sagoma è D."
     },
+    "parishLocator": {
+      "en": "A church disc is centred on the parish core with the same id in medieval-edges.json or, where none exists, on the locator given on the parish row.",
+      "it": "Il disco di una chiesa è centrato sul nucleo parrocchiale con lo stesso identificativo in medieval-edges.json o, dove manca, sul localizzatore indicato nella riga della parrocchia."
+    },
     "c1000": {
       "parts": [
         {
           "id": "tribuno-civitas",
           "text": {
-            "en": "Strip from the ducal castle to Santa Maria Zobenigo, about 600 m long and 150–250 m deep behind the bank.",
-            "it": "Fascia dal castello ducale a Santa Maria Zobenigo, lunga circa 600 m e profonda 150–250 m dietro la riva."
+            "en": "Conjectural strip from the ducal castle to Santa Maria Zobenigo, about 600 m long and 150–250 m deep behind the bank. This follows the selected reading of the wall’s east end.",
+            "it": "Fascia congetturale dal castello ducale a Santa Maria Zobenigo, lunga circa 600 m e profonda 150–250 m dietro la riva. Segue la lettura scelta per l’estremità orientale del muro."
           },
+          "extent": "conjectural",
+          "readings": [
+            {
+              "id": "ducal-castle",
+              "selected": true,
+              "text": {
+                "en": "The rio di Castello is the ducal castle’s, so the wall ran from the castle to Santa Maria Zobenigo (Lorenzoni). Dorigo reads the same bounds and places the 300 houses burned in 976 between the ducal chapels and Santa Maria Zobenigo.",
+                "it": "Il rio di Castello è quello del castello ducale, perciò il muro andava dal castello a Santa Maria Zobenigo (Lorenzoni). Dorigo legge gli stessi limiti e colloca le trecento case bruciate nel 976 tra le cappelle ducali e Santa Maria Zobenigo."
+              },
+              "sourceIds": [
+                "lorenzoni-1992",
+                "dorigo-1995"
+              ]
+            },
+            {
+              "id": "olivolo",
+              "selected": false,
+              "text": {
+                "en": "The rio di Castello is Olivolo’s, so the wall ran from the area of today’s Arsenale to Santa Maria Zobenigo. Lorenzoni reports this as the reading of almost all historians since Monticolo.",
+                "it": "Il rio di Castello è quello di Olivolo, perciò il muro andava dalla zona dell’attuale Arsenale a Santa Maria Zobenigo. Lorenzoni la riferisce come la lettura di quasi tutti gli storici da Monticolo in poi."
+              },
+              "sourceIds": [
+                "lorenzoni-1992"
+              ]
+            }
+          ],
           "anchors": [
             [
               12.34034,
@@ -1394,9 +1531,13 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 60 m around each church marked yes for c. 1000.",
-            "it": "Disco di 60 m attorno a ogni chiesa indicata come certa per il 1000 circa."
+            "en": "Disc of 60 m around each church whose c. 1000 status is yes or yes-c.",
+            "it": "Disco di 60 m attorno a ogni chiesa con stato yes o yes-c per il 1000 circa."
           },
+          "eligibleStatuses": [
+            "yes",
+            "yes-c"
+          ],
           "radiusM": 60,
           "grades": {
             "position": "C",
@@ -1443,9 +1584,14 @@
         {
           "id": "church-discs",
           "text": {
-            "en": "Disc of 80 m around each church marked yes or probable for c. 1100.",
-            "it": "Disco di 80 m attorno a ogni chiesa indicata come certa o probabile per il 1100 circa."
+            "en": "Disc of 80 m around each church whose c. 1100 status is yes, yes-c or probable.",
+            "it": "Disco di 80 m attorno a ogni chiesa con stato yes, yes-c o probable per il 1100 circa."
           },
+          "eligibleStatuses": [
+            "yes",
+            "yes-c",
+            "probable"
+          ],
           "radiusM": 80,
           "grades": {
             "position": "C",
@@ -1511,10 +1657,11 @@
     },
     "densityInference": {
       "text": {
-        "en": "300 houses burned in 976 in a strip about 600 m long; at 150–250 m deep that is 9–15 ha, or 20–35 houses per ha.",
-        "it": "Trecento case bruciate nel 976 in una fascia lunga circa 600 m; con 150–250 m di profondità sono 9–15 ha, cioè 20–35 case per ettaro."
+        "en": "Conditional: if the 300 houses burned in 976 stood in the selected strip, about 600 m long and 150–250 m deep (9–15 ha), the density was 20–35 houses per ha. The chronicle gives neither the boundary nor the depth of the burned ground.",
+        "it": "Condizionale: se le trecento case bruciate nel 976 sorgevano nella fascia scelta, lunga circa 600 m e profonda 150–250 m (9–15 ha), la densità era di 20–35 case per ettaro. La cronaca non indica né il limite né la profondità dell’area bruciata."
       },
-      "grade": "C (count and distance); D (depth)"
+      "conditionalOn": "builtGround.c1000.parts.tribuno-civitas",
+      "grade": "C (the count of 300); D (the extent, which is conjectural, and the depth). The derived density is D."
     },
     "parameters": {
       "c1000": {
@@ -1604,9 +1751,10 @@
             15
           ],
           "grade": {
-            "civitas": "C",
+            "civitas": "D",
             "hamlets": "D"
-          }
+          },
+          "civitasConditionalOn": "houses.densityInference"
         }
       },
       "c1100": {
@@ -1696,9 +1844,10 @@
             20
           ],
           "grade": {
-            "civitas": "C",
+            "civitas": "D",
             "hamlets": "D"
-          }
+          },
+          "civitasConditionalOn": "houses.densityInference"
         },
         "marketStallsM": {
           "width": [
@@ -1773,8 +1922,8 @@
     {
       "id": "campanile-height-pre-1148",
       "text": {
-        "en": "No source gives the campanile’s height before 1148; the model uses 45 ± 15 m as an inference.",
-        "it": "Nessuna fonte indica l’altezza del campanile prima del 1148; il modello usa 45 ± 15 m come inferenza."
+        "en": "No source gives the campanile’s height or covering before 1148. Both stay unresolved; the height is below 60 m.",
+        "it": "Nessuna fonte indica l’altezza o la copertura del campanile prima del 1148. Entrambe restano irrisolte; l’altezza è inferiore a 60 m."
       }
     },
     {
