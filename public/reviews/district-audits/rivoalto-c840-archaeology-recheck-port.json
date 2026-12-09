@@ -13,13 +13,13 @@
   "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json",
   "scope": "Focused re-check of the failed shared channel and its effects on coverage, water sensitivity and the affected sites. Includes the position grade of the Rivoalto creeks. Other decisions in the preceding archaeology review stand.",
   "provenance": "An independent reviewer measured the final terrain against the previous review polygon and inspected the reader output in both languages. The reviewer did not build the terrain or sign earlier decisions.",
-  "reviewedRevision": "50da0cbbb10f7a2944f9725c1b1625bf4ee1a733",
+  "reviewedRevision": "a70ab616cf2c8efb465fbb024f553d3f0009b2a1",
   "reviewedFiles": {
     "research/data/early-lagoon/geometry.json": "85372663af52596470a890a2472b37b593c5ee0497dd5ff8171b7b95973aa236",
     "research/data/early-lagoon/bathymetry-2002.json": "55df5e1dc752ceb6d3ab6c7a42b73a07b600ceab9b4010e9a252a8cb71dc9f30",
     "research/data/early-lagoon/sources.json": "e85e7bf467d3ecaf0586bd7fa8fefc202c32b5200f14fb29cd405ee63a9ddbbe",
     "src/early-landscape.js": "796d15d6ba075e08d3300236e23f3f05ddb317e08349a77d76cbe4b7f7fefb40",
-    "src/copy.js": "bd1a89745230360a4e3b46611608aa5b75462c603b8f9ec2ee44c221c2676cd9"
+    "src/copy.js": "b9ce037e083eaa35553621e8929492b523cd9456ad1dc75b0aaeca4f3d7b7344"
   },
   "previousReview": {
     "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-redraw.json",
