@@ -1,0 +1,1795 @@
+{
+  "id": "early-1000-1100",
+  "title": {
+    "en": "Venice c. 1000 and c. 1100",
+    "it": "Venezia intorno al 1000 e al 1100"
+  },
+  "status": "research",
+  "method": "research/notes/early/early-1000-1100.md",
+  "proposedEditions": [
+    "c1000",
+    "c1100"
+  ],
+  "editionIdNote": "scripts/research-directory.mjs does not list c1000 or c1100 yet; the ids here are proposals.",
+  "statusLegend": {
+    "yes": "A record or contemporary chronicle dated at or before the edition.",
+    "yes-c": "As yes, but the record is known only through a secondary summary.",
+    "probable": "A record shortly after the edition implies an older church.",
+    "unknown": "First record later; earlier dates are tradition only.",
+    "no": "Founded after the edition."
+  },
+  "sources": {
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti, ‘Insediamenti e “populi”’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "Full text read online, 9 December 2026."
+    },
+    "dorigo-1995": {
+      "title": "Wladimiro Dorigo, ‘Le espressioni d’arte: gli edifici’, in Storia di Venezia II (Treccani, 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "Full text and notes read online, 9 December 2026."
+    },
+    "lorenzoni-1992": {
+      "title": "Giovanni Lorenzoni, ‘Espressioni d’arte: i principali monumenti architettonici’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "Full text read online, 9 December 2026."
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi, ‘The Medieval Rialto: The Transformation of an Area in the Developing City’, in Layers of Venice (Edizioni Ca’ Foscari, 2023), pp. 3–16",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "access": "Full text read online, 9 December 2026. Texts CC BY 4.0."
+    },
+    "procuratoria-campanile": {
+      "title": "Procuratoria di San Marco, ‘Campanile’",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "access": "Read online, 9 December 2026."
+    },
+    "procuratoria-chronology": {
+      "title": "Procuratoria di San Marco, ‘Essential chronology’",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "access": "Read online, 9 December 2026."
+    },
+    "muve-palace": {
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale, ‘Building and history’",
+      "url": "https://palazzoducale.visitmuve.it/en/building-and-history/",
+      "access": "Read online, 9 December 2026."
+    },
+    "torcello-scavata-2": {
+      "title": "Calaon, Sainati and Granzo, in Torcello scavata 2 (2014)",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "Full chapter read online, 9 December 2026."
+    },
+    "itwiki-murano-duomo": {
+      "title": "Italian Wikipedia, ‘Duomo di Murano’",
+      "url": "https://it.wikipedia.org/wiki/Duomo_di_Murano",
+      "access": "Read online, 9 December 2026. Secondary."
+    },
+    "tour-venezia-san-zaccaria": {
+      "title": "Comune di Venezia tourism site, ‘Chiesa di San Zaccaria’",
+      "url": "https://tour.venezia.it/it/venezia/cosa-vedere/dettagli/chiesa-di-san-zaccaria",
+      "access": "Read online, 9 December 2026. Secondary."
+    },
+    "medieval-edges": {
+      "title": "Edges of built ground, c. 1200 and c. 1346",
+      "url": "research/data/period-city/medieval-edges.json",
+      "access": "Repository file."
+    },
+    "arsenale-note": {
+      "title": "Arsenale · c. 1200 and c. 1346",
+      "url": "research/notes/early/arsenale.md",
+      "access": "Repository note."
+    },
+    "san-nicolo-note": {
+      "title": "San Nicolò al Lido · c. 1200 and c. 1346",
+      "url": "research/notes/early/san-nicolo.md",
+      "access": "Repository note."
+    }
+  },
+  "anchors": [
+    {
+      "id": "tribuno-civitas",
+      "label": {
+        "en": "Pietro Tribuno’s civitas: wall from the rio di Castello to Santa Maria Zobenigo, chain to San Gregorio",
+        "it": "La civitas di Pietro Tribuno: muro dal rio di Castello a Santa Maria Zobenigo, catena fino a San Gregorio"
+      },
+      "earliest": 897,
+      "latest": 897,
+      "primaryRecord": "John the Deacon, ed. Monticolo, p. 131",
+      "sourceIds": [
+        "dorigo-1995",
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Never located."
+    },
+    {
+      "id": "campanile-begun",
+      "label": {
+        "en": "Campanile begun as a watchtower",
+        "it": "Inizio del campanile come torre di guardia"
+      },
+      "earliest": 888,
+      "latest": 912,
+      "primaryRecord": null,
+      "sourceIds": [
+        "procuratoria-campanile"
+      ],
+      "grade": "C",
+      "secondaryOnly": true
+    },
+    {
+      "id": "campanile-bell-chamber",
+      "label": {
+        "en": "Campanile raised to the bell chamber",
+        "it": "Campanile innalzato fino alla cella campanaria"
+      },
+      "earliest": 939,
+      "latest": 991,
+      "primaryRecord": null,
+      "sourceIds": [
+        "procuratoria-campanile",
+        "dorigo-1995"
+      ],
+      "grade": "C",
+      "secondaryOnly": true,
+      "note": "Walls from 939–942; bell chamber 979–991. Dorigo dates the foundation block to the 10th century."
+    },
+    {
+      "id": "rivoaltum-forum",
+      "label": {
+        "en": "Rivoaltum forum between San Demetrio and Santi Apostoli",
+        "it": "Foro di Rivoalto tra San Demetrio e i Santi Apostoli"
+      },
+      "earliest": 942,
+      "latest": 959,
+      "primaryRecord": "John the Deacon, p. 137",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "otto-i-967",
+      "label": {
+        "en": "Pact of Otto I lists fifteen places",
+        "it": "Il patto di Ottone I elenca quindici località"
+      },
+      "earliest": 967,
+      "latest": 967,
+      "primaryRecord": "Diploma of Otto I",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "revolt-fire-976",
+      "label": {
+        "en": "Revolt against Pietro IV Candiano; fire burns the palace, San Marco, San Teodoro, Santa Maria Zobenigo and 300 houses",
+        "it": "Rivolta contro Pietro IV Candiano; l’incendio colpisce il palazzo, San Marco, San Teodoro, Santa Maria Zobenigo e trecento case"
+      },
+      "earliest": 976,
+      "latest": 976,
+      "primaryRecord": "John the Deacon, pp. 139–140",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "orseolo-repair",
+      "label": {
+        "en": "Pietro I Orseolo repairs the palace and San Marco",
+        "it": "Pietro I Orseolo restaura il palazzo e San Marco"
+      },
+      "earliest": 976,
+      "latest": 978,
+      "primaryRecord": "John the Deacon (redintegrare studuit)",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "procuratoria-chronology"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "tithe-lists",
+      "label": {
+        "en": "Tithe lists of the Orseolo and Memmo dogates",
+        "it": "Elenchi delle decime dei dogati Orseolo e Memmo"
+      },
+      "earliest": 976,
+      "latest": 1008,
+      "primaryRecord": "Documenti relativi, II, nrr. 57–70",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "5 payers (976–978); 73 (979–991); over a hundred (994–1008)."
+    },
+    {
+      "id": "san-giorgio-982",
+      "label": {
+        "en": "San Giorgio granted to Giovanni Morosini",
+        "it": "San Giorgio concesso a Giovanni Morosini"
+      },
+      "earliest": 982,
+      "latest": 982,
+      "primaryRecord": "Deed of Tribuno Memmo, 20 December 982",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "otto-ii-983",
+      "label": {
+        "en": "Pact of Otto II lists fifteen places; Olivolo counted with Rialto",
+        "it": "Il patto di Ottone II elenca quindici località; Olivolo è compresa in Rialto"
+      },
+      "earliest": 983,
+      "latest": 983,
+      "primaryRecord": "Diploma of Otto II",
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "murano-999",
+      "label": {
+        "en": "Promise of the pievano of Santa Maria di Murano",
+        "it": "Promissione del pievano di Santa Maria di Murano"
+      },
+      "earliest": 999,
+      "latest": 999,
+      "primaryRecord": null,
+      "sourceIds": [
+        "itwiki-murano-duomo"
+      ],
+      "grade": "C",
+      "secondaryOnly": true
+    },
+    {
+      "id": "john-the-deacon",
+      "label": {
+        "en": "John the Deacon writes the Istoria Veneticorum",
+        "it": "Giovanni diacono scrive l’Istoria Veneticorum"
+      },
+      "earliest": 1000,
+      "latest": 1008,
+      "primaryRecord": "The chronicle",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "torcello-1008",
+      "label": {
+        "en": "Torcello cathedral rebuilding begun for Orso Orseolo",
+        "it": "Avvio della ricostruzione della cattedrale di Torcello per Orso Orseolo"
+      },
+      "earliest": 1008,
+      "latest": 1008,
+      "primaryRecord": "John the Deacon, last chapter",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Raised in a second phase under Bishop Vitale, inferred c. 1020s–1040s."
+    },
+    {
+      "id": "deed-1013",
+      "label": {
+        "en": "First deed with a house with an upper floor",
+        "it": "Primo atto con una casa solariata"
+      },
+      "earliest": 1013,
+      "latest": 1013,
+      "primaryRecord": "ASVe, Codice diplomatico veneziano, nr. 15",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "san-stin-1038",
+      "label": {
+        "en": "Badoer division at San Stin with stone corner markers and a public rio",
+        "it": "Divisione Badoer a San Stin con termini in pietra e un rio pubblico"
+      },
+      "earliest": 1038,
+      "latest": 1038,
+      "primaryRecord": "CDV nr. 83",
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "gradenigo-1051",
+      "label": {
+        "en": "Gradenigo division of the Rialto market ground",
+        "it": "Divisione Gradenigo del terreno del mercato di Rialto"
+      },
+      "earliest": 1051,
+      "latest": 1051,
+      "primaryRecord": "CDV nr. 114",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "san-nicolo-lido",
+      "label": {
+        "en": "San Nicolò al Lido founded",
+        "it": "Fondazione di San Nicolò al Lido"
+      },
+      "earliest": 1053,
+      "latest": 1063,
+      "primaryRecord": null,
+      "sourceIds": [
+        "san-nicolo-note",
+        "lorenzoni-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": false
+    },
+    {
+      "id": "contarini-begun",
+      "label": {
+        "en": "Contarini basilica begun",
+        "it": "Inizio della basilica contariniana"
+      },
+      "earliest": 1063,
+      "latest": 1063,
+      "primaryRecord": "Tradition",
+      "sourceIds": [
+        "procuratoria-chronology",
+        "lorenzoni-1992"
+      ],
+      "grade": "C",
+      "secondaryOnly": false
+    },
+    {
+      "id": "patriarch-domus-1070",
+      "label": {
+        "en": "Patriarch’s domus maior at San Silvestro with heated rooms on several floors",
+        "it": "Domus maior del patriarca a San Silvestro con stanze riscaldate su più piani"
+      },
+      "earliest": 1070,
+      "latest": 1070,
+      "primaryRecord": "Concession of a vineyard, 1070",
+      "sourceIds": [
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "mosaics-begin",
+      "label": {
+        "en": "Mosaic decoration of San Marco begins",
+        "it": "Inizio della decorazione musiva di San Marco"
+      },
+      "earliest": 1071,
+      "latest": 1084,
+      "primaryRecord": null,
+      "sourceIds": [
+        "procuratoria-chronology"
+      ],
+      "grade": "C",
+      "secondaryOnly": false
+    },
+    {
+      "id": "selvo-san-giacomo",
+      "label": {
+        "en": "San Giacomo di Rialto built by Domenico Selvo",
+        "it": "San Giacomo di Rialto costruito da Domenico Selvo"
+      },
+      "earliest": 1071,
+      "latest": 1084,
+      "primaryRecord": "Chronicle of Giovanni Dolfin (15th century)",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "grade": "C",
+      "secondaryOnly": true
+    },
+    {
+      "id": "confinia-1077",
+      "label": {
+        "en": "First mention of confinia",
+        "it": "Prima menzione dei confinia"
+      },
+      "earliest": 1077,
+      "latest": 1084,
+      "primaryRecord": "CDV nr. 204, 8 June 1077",
+      "sourceIds": [
+        "dorigo-1995",
+        "castagnetti-1992"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "consecration-1094",
+      "label": {
+        "en": "Contarini basilica consecrated",
+        "it": "Consacrazione della basilica contariniana"
+      },
+      "earliest": 1094,
+      "latest": 1094,
+      "primaryRecord": null,
+      "sourceIds": [
+        "procuratoria-chronology"
+      ],
+      "grade": "C",
+      "secondaryOnly": false
+    },
+    {
+      "id": "aurio-1097",
+      "label": {
+        "en": "Aurio brothers give a row of shops in the Rialto market to the doge and people",
+        "it": "I fratelli Aurio donano una fila di botteghe del mercato di Rialto al doge e al popolo"
+      },
+      "earliest": 1097,
+      "latest": 1097,
+      "primaryRecord": "CDV nr. 354, May 1097",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "A gift to an existing market, not its foundation."
+    },
+    {
+      "id": "san-silvestro-1098",
+      "label": {
+        "en": "San Silvestro vineyard parcelled but unbuilt; rent reserved for the church and belfry",
+        "it": "Vigna di San Silvestro lottizzata ma non edificata; rendita destinata alla chiesa e al campanile"
+      },
+      "earliest": 1098,
+      "latest": 1098,
+      "primaryRecord": null,
+      "sourceIds": [
+        "agazzi-2023"
+      ],
+      "grade": "B",
+      "secondaryOnly": false
+    },
+    {
+      "id": "arsenale-1104",
+      "label": {
+        "en": "Arsenale founded (tradition)",
+        "it": "Fondazione dell’Arsenale (tradizione)"
+      },
+      "earliest": 1104,
+      "latest": 1104,
+      "primaryRecord": null,
+      "sourceIds": [
+        "arsenale-note"
+      ],
+      "grade": "D",
+      "secondaryOnly": true,
+      "note": "Rests on an 1825 plaque. Dorigo argues for a 12th-century yard."
+    },
+    {
+      "id": "fires-1106",
+      "label": {
+        "en": "Fires of 28 January and 5 April 1106",
+        "it": "Incendi del 28 gennaio e del 5 aprile 1106"
+      },
+      "earliest": 1106,
+      "latest": 1106,
+      "primaryRecord": "Andrea Dandolo; Annales Venetici breves",
+      "sourceIds": [
+        "dorigo-1995",
+        "tour-venezia-san-zaccaria"
+      ],
+      "grade": "B",
+      "secondaryOnly": false,
+      "note": "Sanudo writes January 1105. The San Zaccaria nuns’ deaths in 1105 are secondary only."
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "san-marco",
+      "name": {
+        "en": "Basilica di San Marco",
+        "it": "Basilica di San Marco"
+      },
+      "c1000": {
+        "en": "First church as repaired after 976; plan per the four c. 840 readings.",
+        "it": "Prima chiesa restaurata dopo il 976; pianta secondo le quattro letture dell’840 circa."
+      },
+      "c1100": {
+        "en": "Contarini church, 1063–1094: low brick domes, bare brick walls; no marble skin, raised domes or horses.",
+        "it": "Chiesa contariniana, 1063–1094: basse cupole in laterizio, muri a mattoni a vista; senza rivestimento marmoreo, cupole rialzate né cavalli."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "procuratoria-chronology"
+      ],
+      "placeId": "basilica-di-san-marco"
+    },
+    {
+      "id": "ducal-castle",
+      "name": {
+        "en": "Ducal castle",
+        "it": "Castello ducale"
+      },
+      "c1000": {
+        "en": "Walls and towers towards the brolo; repaired by Orseolo.",
+        "it": "Mura e torri verso il brolo; restaurato da Orseolo."
+      },
+      "c1100": {
+        "en": "The same old castle.",
+        "it": "Lo stesso castello antico."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "muve-palace",
+        "lorenzoni-1992"
+      ],
+      "placeId": "palazzo-ducale"
+    },
+    {
+      "id": "campanile",
+      "name": {
+        "en": "Campanile",
+        "it": "Campanile"
+      },
+      "c1000": {
+        "en": "Standing to the bell chamber.",
+        "it": "Eretto fino alla cella campanaria."
+      },
+      "c1100": {
+        "en": "Unchanged; raised to 60 m only in 1148–1156.",
+        "it": "Invariato; innalzato a 60 m solo nel 1148–1156."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "procuratoria-campanile",
+        "dorigo-1995"
+      ],
+      "placeId": "campanile-di-san-marco"
+    },
+    {
+      "id": "rialto-crossing",
+      "name": {
+        "en": "Rialto crossing",
+        "it": "Attraversamento di Rialto"
+      },
+      "c1000": {
+        "en": "None; ferries.",
+        "it": "Nessuno; traghetti."
+      },
+      "c1100": {
+        "en": "None.",
+        "it": "Nessuno."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ],
+      "placeId": "ponte-di-rialto"
+    },
+    {
+      "id": "rialto-market",
+      "name": {
+        "en": "Rialto market",
+        "it": "Mercato di Rialto"
+      },
+      "c1000": {
+        "en": "Forum on the San Bartolomeo side; slaughter market across the canal.",
+        "it": "Foro sul lato di San Bartolomeo; macello oltre il canale."
+      },
+      "c1100": {
+        "en": "Rows of timber shops on Gradenigo and Aurio land; San Giovanni Elemosinario.",
+        "it": "File di botteghe lignee su terre Gradenigo e Aurio; San Giovanni Elemosinario."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ]
+    },
+    {
+      "id": "arsenale",
+      "name": {
+        "en": "Arsenale",
+        "it": "Arsenale"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1100": {
+        "en": "Absent; the 1104 date is tradition.",
+        "it": "Assente; la data del 1104 è tradizione."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "arsenale-note",
+        "dorigo-1995"
+      ],
+      "placeId": "arsenale"
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": {
+        "en": "San Giorgio Maggiore",
+        "it": "San Giorgio Maggiore"
+      },
+      "c1000": {
+        "en": "Benedictine monastery from 982; form unknown.",
+        "it": "Monastero benedettino dal 982; forma ignota."
+      },
+      "c1100": {
+        "en": "Same.",
+        "it": "Uguale."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "placeId": "san-giorgio-maggiore"
+    },
+    {
+      "id": "san-zaccaria",
+      "name": {
+        "en": "San Zaccaria",
+        "it": "San Zaccaria"
+      },
+      "c1000": {
+        "en": "9th-century church and convent.",
+        "it": "Chiesa e monastero del IX secolo."
+      },
+      "c1100": {
+        "en": "Same, before the fire of 1105 or 1106.",
+        "it": "Uguale, prima dell’incendio del 1105 o 1106."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "coordinate": [
+        12.34357,
+        45.43471
+      ]
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "name": {
+        "en": "San Pietro di Castello",
+        "it": "San Pietro di Castello"
+      },
+      "c1000": {
+        "en": "Orso’s cathedral and the bishop’s palace.",
+        "it": "Cattedrale di Orso e palazzo vescovile."
+      },
+      "c1100": {
+        "en": "Same; the palace burned in 1120.",
+        "it": "Uguale; il palazzo bruciò nel 1120."
+      },
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "medieval-edges"
+      ],
+      "placeId": "san-pietro-di-castello"
+    },
+    {
+      "id": "torcello-cathedral",
+      "name": {
+        "en": "Torcello cathedral",
+        "it": "Cattedrale di Torcello"
+      },
+      "c1000": {
+        "en": "The 9th-century church.",
+        "it": "La chiesa del IX secolo."
+      },
+      "c1100": {
+        "en": "The Orseolo church begun in 1008 and raised, with side apses and a finished crypt.",
+        "it": "La chiesa orseoliana iniziata nel 1008 e sopraelevata, con absidi laterali e cripta completata."
+      },
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ],
+      "placeId": "early-torcello"
+    },
+    {
+      "id": "san-nicolo-lido",
+      "name": {
+        "en": "San Nicolò al Lido",
+        "it": "San Nicolò al Lido"
+      },
+      "c1000": {
+        "en": "Absent.",
+        "it": "Assente."
+      },
+      "c1100": {
+        "en": "The basilica of 1053–1063.",
+        "it": "La basilica del 1053–1063."
+      },
+      "grades": {
+        "position": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "san-nicolo-note"
+      ]
+    },
+    {
+      "id": "murano-santa-maria",
+      "name": {
+        "en": "Santa Maria di Murano",
+        "it": "Santa Maria di Murano"
+      },
+      "c1000": {
+        "en": "Church attested 999 (secondary).",
+        "it": "Chiesa attestata nel 999 (fonte secondaria)."
+      },
+      "c1100": {
+        "en": "Same church, before the 12th-century rebuilding.",
+        "it": "La stessa chiesa, prima della ricostruzione del XII secolo."
+      },
+      "grades": {
+        "position": "C",
+        "date": "C"
+      },
+      "sourceIds": [
+        "itwiki-murano-duomo"
+      ],
+      "placeId": "early-murano"
+    },
+    {
+      "id": "malamocco",
+      "name": {
+        "en": "Malamocco (Metamauco)",
+        "it": "Malamocco (Metamauco)"
+      },
+      "c1000": {
+        "en": "Inhabited; label only.",
+        "it": "Abitata; solo etichetta."
+      },
+      "c1100": {
+        "en": "Inhabited; label only.",
+        "it": "Abitata; solo etichetta."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "castagnetti-1992"
+      ],
+      "placeId": "early-malamocco"
+    }
+  ],
+  "parishes": [
+    {
+      "id": "basilica-di-san-marco",
+      "name": "Basilica di San Marco",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "832 tradition; burned 976.",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-teodoro",
+      "name": "San Teodoro",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Burned 976.",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    {
+      "id": "santa-maria-zobenigo",
+      "name": "Santa Maria Zobenigo",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "End of Tribuno’s wall, 897; burned 976.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-gregorio",
+      "name": "San Gregorio",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "End of Tribuno’s chain, 897.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-moise",
+      "name": "San Moisè",
+      "c1000": "yes-c",
+      "c1100": "yes",
+      "evidence": "Attested by the 9th century in a secondary summary (Gelichi, Ferri and Moine 2017).",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-zulian",
+      "name": "San Zulian",
+      "c1000": "yes-c",
+      "c1100": "yes",
+      "evidence": "Same summary; stone house with a solario, 1115.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-zaccaria",
+      "name": "San Zaccaria",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Will of [829].",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-lorenzo",
+      "name": "San Lorenzo",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Will of 853.",
+      "sourceIds": [
+        "dorigo-1995"
+      ]
+    },
+    {
+      "id": "san-severo",
+      "name": "San Severo",
+      "c1000": "probable",
+      "c1100": "probable",
+      "evidence": "853 will clause, possibly a 12th-century addition.",
+      "sourceIds": [
+        "dorigo-1995"
+      ]
+    },
+    {
+      "id": "san-pietro-di-castello",
+      "name": "San Pietro di Castello",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "853 will; conspirators of 976 met there.",
+      "sourceIds": [
+        "lorenzoni-1992",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-bartolomeo",
+      "name": "San Bartolomeo (San Demetrio)",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Forum of 942–959.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-apostoli",
+      "name": "Santi Apostoli",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Forum of 942–959; burned 1106.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giorgio-maggiore",
+      "name": "San Giorgio Maggiore",
+      "c1000": "yes",
+      "c1100": "yes",
+      "evidence": "Grant of 982.",
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    {
+      "id": "san-zan-degola",
+      "name": "San Zan Degolà",
+      "c1000": "probable",
+      "c1100": "yes-c",
+      "evidence": "Records from 1007, secondary.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "murano-santa-maria",
+      "name": "Santa Maria di Murano",
+      "c1000": "yes-c",
+      "c1100": "yes-c",
+      "evidence": "999, secondary.",
+      "sourceIds": [
+        "itwiki-murano-duomo"
+      ]
+    },
+    {
+      "id": "san-stin",
+      "name": "San Stin",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "1038 division.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giovanni-elemosinario",
+      "name": "San Giovanni Elemosinario",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "1051 Gradenigo division.",
+      "sourceIds": [
+        "agazzi-2023"
+      ]
+    },
+    {
+      "id": "san-nicolo-al-lido",
+      "name": "San Nicolò al Lido",
+      "c1000": "no",
+      "c1100": "yes",
+      "evidence": "1053–1063.",
+      "sourceIds": [
+        "san-nicolo-note"
+      ]
+    },
+    {
+      "id": "san-benetto",
+      "name": "San Benetto",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "Two-storey timber house on monastery ground, 1069.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-silvestro",
+      "name": "San Silvestro",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "Patriarch’s house 1070; church and belfry 1098.",
+      "sourceIds": [
+        "agazzi-2023",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-agostin",
+      "name": "Sant’Agostin",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "1088.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-formosa",
+      "name": "Santa Maria Formosa",
+      "c1000": "unknown",
+      "c1100": "yes",
+      "evidence": "Calle given to the church, 1088; archive edition begins 1060.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giacomo-di-rialto",
+      "name": "San Giacomo di Rialto",
+      "c1000": "unknown",
+      "c1100": "probable",
+      "evidence": "Selvo tradition 1071–1084; first record 1152.",
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023"
+      ]
+    },
+    {
+      "id": "san-cassiano",
+      "name": "San Cassiano",
+      "c1000": "unknown",
+      "c1100": "probable",
+      "evidence": "Burned 1106.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-mater-domini",
+      "name": "Santa Maria Mater Domini",
+      "c1000": "unknown",
+      "c1100": "probable",
+      "evidence": "Burned 1106.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-agata-san-boldo",
+      "name": "Sant’Agata (San Boldo)",
+      "c1000": "unknown",
+      "c1100": "probable",
+      "evidence": "Burned 1106.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-nicolo-dei-mendicoli",
+      "name": "San Nicolò dei Mendicoli",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "Dorigo counts the Mendicoli among the 8th–9th-century colonisations; first verified record 1316.",
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giovanni-in-bragora",
+      "name": "san-giovanni-in-bragora",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-polo",
+      "name": "san-polo",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-salvador",
+      "name": "san-salvador",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-samuele",
+      "name": "san-samuele",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-ternita",
+      "name": "santa-ternita",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-marina",
+      "name": "santa-marina",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-biagio",
+      "name": "san-biagio",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-sofia",
+      "name": "santa-sofia",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-marziale",
+      "name": "san-marziale",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-marcuola",
+      "name": "san-marcuola",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-lucia",
+      "name": "santa-lucia",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-toma",
+      "name": "san-toma",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-stae",
+      "name": "san-stae",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-giacomo-dall-orio",
+      "name": "san-giacomo-dall-orio",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-simeone-profeta",
+      "name": "san-simeone-profeta",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-simone-e-giuda",
+      "name": "santi-simone-e-giuda",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "angelo-raffaele",
+      "name": "angelo-raffaele",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-pantalon",
+      "name": "san-pantalon",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "san-trovaso",
+      "name": "san-trovaso",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "sant-eufemia",
+      "name": "sant-eufemia",
+      "c1000": "unknown",
+      "c1100": "unknown",
+      "evidence": "First record in medieval-edges.json is after 1100; earlier dates are tradition.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-maria-della-carita",
+      "name": "santa-maria-della-carita",
+      "c1000": "no",
+      "c1100": "no",
+      "evidence": "Founded 1109.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santi-biagio-e-cataldo",
+      "name": "santi-biagio-e-cataldo",
+      "c1000": "no",
+      "c1100": "no",
+      "evidence": "Consecrated 1188.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santa-croce-della-giudecca",
+      "name": "santa-croce-della-giudecca",
+      "c1000": "no",
+      "c1100": "no",
+      "evidence": "First named 1254.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    },
+    {
+      "id": "santo-stefano",
+      "name": "santo-stefano",
+      "c1000": "no",
+      "c1100": "no",
+      "evidence": "Late 13th century.",
+      "sourceIds": [
+        "medieval-edges"
+      ]
+    }
+  ],
+  "builtGround": {
+    "method": {
+      "en": "Each edge is derived from the c. 1200 edges in medieval-edges.json. Position is C where a church anchors it; footprint is D.",
+      "it": "Ogni margine deriva dai margini del 1200 circa in medieval-edges.json. La posizione è C dove una chiesa la ancora; la sagoma è D."
+    },
+    "c1000": {
+      "parts": [
+        {
+          "id": "tribuno-civitas",
+          "text": {
+            "en": "Strip from the ducal castle to Santa Maria Zobenigo, about 600 m long and 150–250 m deep behind the bank.",
+            "it": "Fascia dal castello ducale a Santa Maria Zobenigo, lunga circa 600 m e profonda 150–250 m dietro la riva."
+          },
+          "anchors": [
+            [
+              12.34034,
+              45.43421
+            ],
+            [
+              12.3328,
+              45.43262
+            ]
+          ],
+          "depthM": [
+            150,
+            250
+          ],
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          }
+        },
+        {
+          "id": "church-discs",
+          "text": {
+            "en": "Disc of 60 m around each church marked yes for c. 1000.",
+            "it": "Disco di 60 m attorno a ogni chiesa indicata come certa per il 1000 circa."
+          },
+          "radiusM": 60,
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          }
+        },
+        {
+          "id": "rialto-forum",
+          "text": {
+            "en": "Forum between San Bartolomeo and Santi Apostoli; unbuilt slaughter ground across the canal.",
+            "it": "Foro tra San Bartolomeo e i Santi Apostoli; area del macello non edificata oltre il canale."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          }
+        },
+        {
+          "id": "eastern-hamlets",
+          "text": {
+            "en": "Olivolo, San Zaccaria and San Lorenzo as separate hamlets.",
+            "it": "Olivolo, San Zaccaria e San Lorenzo come abitati separati."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          }
+        }
+      ],
+      "rest": {
+        "en": "Everything else inside the c. 1200 edges is open ground, gardens, vineyards, ponds, salt pans or marsh.",
+        "it": "Tutto il resto entro i margini del 1200 circa è terreno aperto, orti, vigne, peschiere, saline o palude."
+      }
+    },
+    "c1100": {
+      "parts": [
+        {
+          "id": "c1000-ground",
+          "text": {
+            "en": "All c. 1000 ground.",
+            "it": "Tutto il terreno del 1000 circa."
+          }
+        },
+        {
+          "id": "church-discs",
+          "text": {
+            "en": "Disc of 80 m around each church marked yes or probable for c. 1100.",
+            "it": "Disco di 80 m attorno a ogni chiesa indicata come certa o probabile per il 1100 circa."
+          },
+          "radiusM": 80,
+          "grades": {
+            "position": "C",
+            "footprint": "D"
+          }
+        },
+        {
+          "id": "rialto-market-block",
+          "text": {
+            "en": "Market block of about 89 × 71 m (300 × 240 Roman feet) at San Giovanni Elemosinario.",
+            "it": "Isolato del mercato di circa 89 × 71 m (300 × 240 piedi romani) a San Giovanni Elemosinario."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "C"
+          }
+        }
+      ],
+      "rest": {
+        "en": "The San Silvestro vineyard stays open. No continuous strip from Rialto to San Marco.",
+        "it": "La vigna di San Silvestro resta aperta. Nessuna fascia continua da Rialto a San Marco."
+      }
+    },
+    "absentAtBoth": {
+      "en": "North Cannaregio beyond the Misericordia, Giudecca, the San Gregorio marsh, west Dorsoduro beyond the Mendicoli hamlet, east Castello beyond Olivolo, and every later-land zone in medieval-edges.json.",
+      "it": "Cannaregio settentrionale oltre la Misericordia, la Giudecca, la palude di San Gregorio, Dorsoduro occidentale oltre l’abitato dei Mendicoli, Castello orientale oltre Olivolo e tutte le zone di terra successiva in medieval-edges.json."
+    }
+  },
+  "houses": {
+    "deeds": {
+      "total": 57,
+      "upperFloor": {
+        "count": 4,
+        "years": [
+          1013,
+          1038,
+          1069,
+          1070
+        ]
+      },
+      "masonry": {
+        "count": 3,
+        "years": [
+          1038,
+          1048,
+          1086
+        ]
+      },
+      "sourceIds": [
+        "dorigo-1995"
+      ],
+      "grade": "B"
+    },
+    "typeHouse": {
+      "text": {
+        "en": "Torcello Area 1000, 9th to 11th century: 9 × 5 m, two rooms, post walls with reed matting and plaster, plank floor on clay, probably two storeys, facing a canal, five or six around a shared cistern.",
+        "it": "Torcello Area 1000, IX–XI secolo: 9 × 5 m, due vani, pareti di pali con incannucciato e intonaco, assito su argilla, probabilmente due piani, affaccio sul canale, cinque o sei attorno a un pozzo comune."
+      },
+      "sourceIds": [
+        "torcello-scavata-2"
+      ],
+      "grade": "A for the plan"
+    },
+    "densityInference": {
+      "text": {
+        "en": "300 houses burned in 976 in a strip about 600 m long; at 150–250 m deep that is 9–15 ha, or 20–35 houses per ha.",
+        "it": "Trecento case bruciate nel 976 in una fascia lunga circa 600 m; con 150–250 m di profondità sono 9–15 ha, cioè 20–35 case per ettaro."
+      },
+      "grade": "C (count and distance); D (depth)"
+    },
+    "parameters": {
+      "c1000": {
+        "ordinaryFootprintM": {
+          "min": [
+            4,
+            6
+          ],
+          "max": [
+            5,
+            10
+          ],
+          "type": [
+            5,
+            9
+          ],
+          "grade": "D"
+        },
+        "domusMaiorFootprintM": {
+          "min": [
+            8,
+            15
+          ],
+          "max": [
+            12,
+            20
+          ],
+          "storeys": 2,
+          "grade": "D"
+        },
+        "upperFloorSharePct": {
+          "value": [
+            5,
+            10
+          ],
+          "grade": "D",
+          "directionGrade": "C"
+        },
+        "masonrySharePct": {
+          "value": [
+            2,
+            5
+          ],
+          "grade": "D",
+          "directionGrade": "C",
+          "note": "Plus churches and the castle."
+        },
+        "eavesM": {
+          "oneStorey": [
+            2.5,
+            3.2
+          ],
+          "twoStorey": [
+            5.0,
+            6.5
+          ],
+          "grade": "D"
+        },
+        "roof": {
+          "materials": [
+            "straw-thatch",
+            "reed-thatch",
+            "shingle"
+          ],
+          "tilesOnHouses": false,
+          "pitchDeg": {
+            "thatch": 50,
+            "thatchRange": [
+              45,
+              60
+            ],
+            "shingle": 40
+          },
+          "grade": {
+            "material": "C",
+            "pitchThatch": "C",
+            "pitchShingle": "D"
+          }
+        },
+        "densityPerHa": {
+          "civitas": [
+            20,
+            35
+          ],
+          "hamlets": [
+            5,
+            15
+          ],
+          "grade": {
+            "civitas": "C",
+            "hamlets": "D"
+          }
+        }
+      },
+      "c1100": {
+        "ordinaryFootprintM": {
+          "min": [
+            4,
+            6
+          ],
+          "max": [
+            5,
+            10
+          ],
+          "type": [
+            5,
+            9
+          ],
+          "grade": "D"
+        },
+        "domusMaiorFootprintM": {
+          "min": [
+            8,
+            15
+          ],
+          "max": [
+            12,
+            20
+          ],
+          "storeys": 2,
+          "grade": "D"
+        },
+        "upperFloorSharePct": {
+          "value": [
+            5,
+            15
+          ],
+          "grade": "D",
+          "directionGrade": "C"
+        },
+        "masonrySharePct": {
+          "value": [
+            3,
+            8
+          ],
+          "grade": "D",
+          "directionGrade": "C"
+        },
+        "eavesM": {
+          "oneStorey": [
+            2.5,
+            3.2
+          ],
+          "twoStorey": [
+            5.0,
+            6.5
+          ],
+          "grade": "D"
+        },
+        "roof": {
+          "materials": [
+            "straw-thatch",
+            "reed-thatch",
+            "shingle"
+          ],
+          "tilesOnHouses": false,
+          "shinglesOnMasonry": true,
+          "pitchDeg": {
+            "thatch": 50,
+            "thatchRange": [
+              45,
+              60
+            ],
+            "shingle": 40
+          },
+          "grade": {
+            "material": "C",
+            "pitchThatch": "C",
+            "pitchShingle": "D"
+          }
+        },
+        "densityPerHa": {
+          "civitas": [
+            25,
+            40
+          ],
+          "hamletsAndRialto": [
+            8,
+            20
+          ],
+          "grade": {
+            "civitas": "C",
+            "hamlets": "D"
+          }
+        },
+        "marketStallsM": {
+          "width": [
+            2.4,
+            2.8
+          ],
+          "length": [
+            3.5,
+            4.2
+          ],
+          "storeys": 1,
+          "grade": "C"
+        }
+      }
+    },
+    "materials": {
+      "en": "As for c. 840 (research/data/early-settlement.json), with reused-roman-brick and altinella-brick on a few masonry houses in c. 1100. altinella-brick starts in 1100 in research/data/period-appearance.json.",
+      "it": "Come per l’840 circa (research/data/early-settlement.json), con reused-roman-brick e altinella-brick su poche case in muratura nel 1100 circa. In research/data/period-appearance.json altinella-brick inizia nel 1100."
+    }
+  },
+  "editionNotes": {
+    "c1000": {
+      "id": "c1000",
+      "title": {
+        "en": "c. 1000 · The Orseolo city",
+        "it": "1000 circa · La città degli Orseolo"
+      },
+      "note": {
+        "en": "Around the year 1000 the doge’s castle stands on the basin, repaired with San Marco after the fire of 976. Pietro Tribuno’s walled civitas runs west to Santa Maria Zobenigo, and timber parish hamlets lie among gardens, vineyards and marsh. Reconstructed from documents and excavation; no picture or survey survives.",
+        "it": "Intorno al Mille il castello del doge sorge sul bacino, restaurato con San Marco dopo l’incendio del 976. La civitas murata di Pietro Tribuno si allunga verso Santa Maria Zobenigo, e piccoli abitati lignei raccolti attorno alle parrocchie sorgono tra orti, vigne e paludi. Ricostruzione da documenti e scavi; non sopravvive alcuna immagine né rilievo."
+      }
+    },
+    "c1100": {
+      "id": "c1100",
+      "title": {
+        "en": "c. 1100 · The Contarini basilica",
+        "it": "1100 circa · La basilica dei Contarini"
+      },
+      "note": {
+        "en": "The new San Marco, consecrated in 1094, rises with low brick domes beside the old ducal castle. Parishes now divide the city into confinia, and since 1097 a row of public shops has stood in the Rialto market. Most houses are still timber, a few years before the fires of 1106; no picture or survey survives.",
+        "it": "Il nuovo San Marco, consacrato nel 1094, si innalza con basse cupole in laterizio accanto al vecchio castello ducale. Le parrocchie dividono ormai la città in confinia, e dal 1097 una fila di botteghe pubbliche sorge nel mercato di Rialto. Quasi tutte le case sono ancora di legno, pochi anni prima degli incendi del 1106; non sopravvive alcuna immagine né rilievo."
+      }
+    }
+  },
+  "otherYears": [
+    {
+      "candidate": "c. 600–640",
+      "recommend": "no",
+      "reason": {
+        "en": "Contested 639 inscription; excavated 6th–7th-century phases already fall in c. 540 and c. 700; little datable visual change.",
+        "it": "Epigrafe del 639 discussa; le fasi di scavo del VI–VII secolo rientrano già nel 540 e nel 700 circa; poco cambiamento visibile databile."
+      }
+    },
+    {
+      "candidate": "c. 1420–1450",
+      "recommend": "no",
+      "reason": {
+        "en": "Real changes (Piazzetta wing from 1424, Rialto bridge 1431–1432) but no survey or view before 1483; the edition would be the 1500 woodcut minus a few features.",
+        "it": "Cambiamenti reali (ala sulla Piazzetta dal 1424, ponte di Rialto 1431–1432) ma nessun rilievo né veduta prima del 1483; l’edizione sarebbe la xilografia del 1500 meno pochi elementi."
+      }
+    },
+    {
+      "candidate": "c. 1933",
+      "recommend": "yes-later",
+      "reason": {
+        "en": "Eleven dated changes in events.json between 1920 and 1941, including the road bridge, Piazzale Roma, the Rio Novo and the timber Accademia bridge; strong records and photographs; splits the 1913–1997 gap.",
+        "it": "Undici cambiamenti datati in events.json tra il 1920 e il 1941, tra cui il ponte stradale, piazzale Roma, il Rio Novo e il ponte dell’Accademia in legno; documentazione e fotografie solide; divide l’intervallo 1913–1997."
+      }
+    }
+  ],
+  "openItems": [
+    {
+      "id": "campanile-height-pre-1148",
+      "text": {
+        "en": "No source gives the campanile’s height before 1148; the model uses 45 ± 15 m as an inference.",
+        "it": "Nessuna fonte indica l’altezza del campanile prima del 1148; il modello usa 45 ± 15 m come inferenza."
+      }
+    },
+    {
+      "id": "population",
+      "text": {
+        "en": "No population estimate for c. 1000 or c. 1100 was found.",
+        "it": "Non è stata trovata alcuna stima di popolazione per il 1000 o il 1100 circa."
+      }
+    },
+    {
+      "id": "parish-first-records",
+      "text": {
+        "en": "First records before 1100 for parishes marked unknown are in the Codice diplomatico veneziano (ASVe).",
+        "it": "Le prime attestazioni prima del 1100 delle parrocchie indicate come incerte sono nel Codice diplomatico veneziano (ASVe)."
+      }
+    }
+  ]
+}

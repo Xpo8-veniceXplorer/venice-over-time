@@ -1,0 +1,95 @@
+[
+  {
+    "path": "research/data/early-settlement.json",
+    "title": {
+      "en": "Settlement nuclei and house parameters, c. 700 and c. 840",
+      "it": "Nuclei insediativi e parametri delle case, 700 e 840 circa"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the settlement note: 25 nuclei with state per edition, massing default, coordinate, radius of uncertainty, first secure date and grades; the excavated house evidence; per-edition parameters for house footprint, storeys, roof material and pitch, houses per nucleus, density and plots; and material colours keyed to the atlas palette.",
+      "it": "Pacchetto leggibile dalla macchina per la nota sugli insediamenti: 25 nuclei con stato per edizione, attivazione predefinita dei volumi, coordinate, raggio di incertezza, prima data certa e gradi; le prove di scavo sulle case; i parametri per edizione su sagoma, piani, materiale e pendenza dei tetti, case per nucleo, densità e lotti; e i colori dei materiali collegati alla tavolozza dell’atlante."
+    },
+    "editions": [
+      "c700",
+      "c840"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon",
+      "lido-mainland-edge"
+    ],
+    "places": [
+      "early-torcello",
+      "early-olivolo",
+      "early-murano",
+      "early-ammiana",
+      "early-sant-ilario",
+      "early-malamocco"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/early-1000-1100.json",
+    "title": {
+      "en": "Venice c. 1000 and c. 1100",
+      "it": "Venezia intorno al 1000 e al 1100"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the proposed c1000 and c1100 editions: dated written anchors with primary records and grades, landmark states, a status for 51 parishes and churches at each date, rules for built ground derived from the c. 1200 edges, house parameters, bilingual edition titles and notes, and the recommendation on further editions.",
+      "it": "Pacchetto leggibile dalla macchina per le edizioni proposte c1000 e c1100: riferimenti scritti datati con documenti primari e gradi, stato dei monumenti, stato di 51 parrocchie e chiese a ciascuna data, regole per l’area edificata ricavate dai margini del 1200 circa, parametri delle case, titoli e note bilingui delle edizioni e la raccomandazione su ulteriori edizioni."
+    },
+    "editions": [
+      "c840",
+      "c1200"
+    ],
+    "areas": [
+      "rivoalto",
+      "san-marco",
+      "san-polo",
+      "castello",
+      "cannaregio",
+      "santa-croce",
+      "dorsoduro",
+      "giudecca"
+    ],
+    "places": [
+      "basilica-di-san-marco",
+      "campanile-di-san-marco",
+      "palazzo-ducale",
+      "ponte-di-rialto",
+      "arsenale"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/c1600.json",
+    "title": {
+      "en": "Venice c. 1600",
+      "it": "Venezia intorno al 1600"
+    },
+    "summary": {
+      "en": "Machine-readable packet for the proposed c1600 edition: 36 dated changes between 1500 and 1600 with their state in 1600, sources and atlas coverage, the event ids to revert from c. 1729, the candidate source images with rights and resolution, and the bilingual edition note.",
+      "it": "Pacchetto leggibile dalla macchina per l’edizione proposta c1600: 36 cambiamenti datati tra il 1500 e il 1600 con stato nel 1600, fonti e copertura nell’atlante, gli identificativi degli eventi da annullare rispetto al 1729 circa, le immagini di riferimento candidate con diritti e risoluzione, e la nota bilingue dell’edizione."
+    },
+    "editions": [
+      "1500",
+      "c1729"
+    ],
+    "areas": [
+      "san-marco",
+      "san-polo",
+      "castello",
+      "cannaregio",
+      "dorsoduro",
+      "giudecca"
+    ],
+    "places": [
+      "ponte-di-rialto",
+      "piazza-san-marco",
+      "il-redentore",
+      "san-giorgio-maggiore",
+      "arsenale"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]
