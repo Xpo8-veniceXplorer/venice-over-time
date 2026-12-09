@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { Vector3 } from 'three'
-import { keyLight, planarShadow, prismShadow, quayBands, quayDepth, quayWall, shadowFade, shadowStep } from '../src/ground-relief.js'
+import { planarShadow, prismShadow, quayBands, quayDepth, quayWall, shadowFade } from '../src/ground-relief.js'
+import { keyLight, shadowStep } from '../src/key-light.js'
 
 /** Whether a ground point lies inside any of the flat triangles. */
 function covered(positions, [x, y]) {
