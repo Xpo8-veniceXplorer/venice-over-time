@@ -17,7 +17,7 @@ import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseRe
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
-import { areaReviewNotes, attributeName, gradeLegend, reviewWords } from './review-common.js'
+import { areaReviewNotes, attributeName, gradeLegend, layerChips, reviewWords } from './review-common.js'
 import { escape as h, icon } from './markup.js'
 import { releasePath } from './release-path.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
@@ -687,10 +687,8 @@ export function earlyReview(era, state, locale, featureId = '') {
   const features = earlySiteFeatures(era.id, state.reading, alternativeReading(era.id, state)).features
   const rows = earlyCoverageRows.filter(row => row.eraId === era.id)
   return `<div class="review-panel"><h2>${h(rt.title)}</h2><p>${h(era.label)} · ${h(era.title)}</p>
-    <form id="inspection-form"><label>${h(rt.style)} <select name="inspection">
-      ${option('', t.landscape, state.inspection)}
-      ${evidenceAttributes.map(attr => option(attr, attributeName(attr, locale), state.inspection)).join('')}</select></label>
-      <button class="notes">${h(rt.apply)}</button></form>
+    ${layerChips([['', t.landscape], ...evidenceAttributes.map(attr => /** @type {[string, string]} */ ([attr, attributeName(attr, locale)]))],
+      state.inspection ?? '', locale)}
     <details><summary>${h(rt.legend)}</summary><p class="grade-legend">${gradeLegend(locale)}</p><p>${h(rt.gradingNote)}</p></details>
     ${era.id === 'c840' ? `<p>${h(t.readingNote)} <b>${h(readingLabel(state.reading))}</b></p>` : ''}
     <h3>${h(t.features)}</h3>

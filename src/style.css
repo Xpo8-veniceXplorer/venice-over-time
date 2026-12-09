@@ -1684,7 +1684,17 @@ dialog input {
 .review-panel select { max-width: 100%; min-height: 38px; padding: .4rem .5rem; border: 1px solid #7d8c89; border-radius: 9px; background: #fff; color: inherit; }
 .attribute-grades { font-size: .82rem; }
 .attribute-grades div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .25rem 0; }
-.record-id { overflow-wrap: anywhere; font-family: monospace; }
+.record-id {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--pale);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
 .grade-legend { display: flex; flex-wrap: wrap; gap: .3rem .6rem; }
 .grade-key { display: inline-flex; align-items: center; gap: .25rem; white-space: nowrap; }
 .grade-key i { display: block; width: .72em; height: .72em; border-radius: 50%; }
@@ -1709,6 +1719,189 @@ dialog input {
 }
 .attribute-grades dd { margin: 0; max-width: 75%; }
 .attribute-grades dd details { border: 0; padding: 0; }
+
+/* The reconstruction inspector: layer chips, grade badges and strip, its disclosures and its review tools. */
+/* The title and close button stay pinned. The dialog's top padding moves into the title, so the
+   sticky offsets do not depend on how a browser counts the scroller's padding. */
+#info:has(.review-panel) {
+  padding-top: 0;
+}
+#info .review-panel > h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -24px;
+  padding: 24px 64px 10px 24px;
+  background: #fff;
+}
+#info:has(.review-panel) .dismiss {
+  position: sticky;
+  top: 20px;
+  z-index: 2;
+  margin-top: 20px;
+}
+.review-subtitle {
+  color: var(--muted);
+}
+.review-panel .layer-chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.layer-chips legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.layer-chips button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.layer-chips button:hover {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.layer-chips button[aria-pressed="true"] {
+  border-color: var(--brick);
+  background: var(--brick);
+  color: #fff;
+}
+.grade-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 12px;
+}
+.grade-strip button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 2px 5px;
+  border-top: 3px solid var(--grade);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--grade) 10%, #fff);
+  font-size: 0.64rem;
+  font-weight: 500;
+  transition: background-color 0.15s, transform 0.15s;
+}
+.grade-strip button:hover {
+  background: color-mix(in srgb, var(--grade) 20%, #fff);
+  transform: translateY(-1px);
+}
+.grade-strip span {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grade-strip b {
+  color: var(--grade);
+  font-size: 1rem;
+}
+.review-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  transition: color 0.15s;
+}
+.review-panel summary::-webkit-details-marker {
+  display: none;
+}
+.review-panel summary::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  opacity: 0.55;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+.review-panel details[open] > summary::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+.review-panel summary:hover {
+  color: var(--brick);
+}
+.review-panel details[open] > :not(summary) {
+  animation: reveal 0.2s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* A graded row's letter becomes a badge in its map colour. The text still reads "C · Inferred". */
+.attribute-grades [data-grade] summary {
+  display: block;
+  text-align: right;
+}
+.attribute-grades [data-grade] summary::after {
+  margin-left: 8px;
+}
+.attribute-grades [data-grade] summary::first-letter,
+.attribute-grades [data-grade] > dd:not(:has(> details))::first-letter {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--grade);
+  color: #fff;
+  font-weight: 700;
+}
+.review-tools {
+  margin-top: 18px;
+  padding: 14px 14px 4px;
+  border-radius: 12px;
+  background: var(--pale);
+}
+.review-tools > h3 {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.review-tools > details:first-of-type {
+  border-top: 0;
+}
+.review-tools .notes {
+  background: #fff;
+}
+@media (max-width: 760px) {
+  /* Phone dialogs have 20px padding. */
+  #info .review-panel > h2 {
+    margin: 0 -20px;
+    padding: 20px 56px 10px 20px;
+  }
+  #info:has(.review-panel) .dismiss {
+    top: 16px;
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-panel details[open] > :not(summary) {
+    animation: none;
+  }
+}
 #orbit-result { font-size: .76rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (min-width: 761px) {
   #review-key { left: 50%; transform: translateX(-50%); }

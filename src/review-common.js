@@ -26,7 +26,7 @@ export const words = {
     grades: ['Measured', 'Depicted', 'Inferred', 'Placeholder'], legend: 'Evidence grades', gradingNote: 'A requires a measurement for the edition or its nearest bracketing dates. B applies to an attribute visible in a dated plan, view or photograph.',
     lead: 'Primary record or independent corroboration needed', corroborated: 'Two independent sources', depiction: 'Period depiction', contemporary: 'Contemporary written record',
     coordinateSource: 'Coordinate source', sources: 'Evidence and rights', change: 'Dated changes', coverage: 'District coverage',
-    approvals: 'Independent review', pending: 'Pending', apply: 'Show on map', approach: 'Landmark approaches',
+    approvals: 'Independent review', pending: 'Pending', approach: 'Landmark approaches', tools: 'Review tools',
     route: 'Follow the Grand Canal and lagoon', go: 'Go to view', record: 'Feature record',
     measured: 'The atlas uses the regional footprint and eaves survey where it overlaps the modern mapped fabric. The survey date of this building and continuity to this edition remain uncertain.',
     inspector: 'Select a parcel to read its record. The 1808 survey is visible at zoom 14 and closer.',
@@ -56,7 +56,7 @@ export const words = {
     lead: 'Serve una fonte primaria o una conferma indipendente', corroborated: 'Due fonti indipendenti', depiction: 'Raffigurazione d’epoca', contemporary: 'Testimonianza scritta coeva',
     coordinateSource: 'Fonte delle coordinate', corroboration: 'Fonte di riscontro',
     sources: 'Fonti e diritti', change: 'Cambiamenti datati', coverage: 'Copertura per zona',
-    approvals: 'Revisione indipendente', pending: 'In attesa', apply: 'Mostra sulla mappa', approach: 'Vedute del monumento',
+    approvals: 'Revisione indipendente', pending: 'In attesa', approach: 'Vedute del monumento', tools: 'Strumenti di revisione',
     route: 'Segui il Canal Grande e la laguna', go: 'Vai alla veduta', record: 'Scheda della geometria',
     measured: 'L’atlante riusa sagome in pianta e quote di gronda del rilievo regionale dove coincidono con il costruito cartografato. Restano da verificare la data del rilievo del singolo edificio e la sua corrispondenza allo stato dell’edizione.',
     inspector: 'Seleziona una particella per leggerne la scheda. Il catasto del 1808 è visibile dal livello di zoom 14.',
@@ -74,6 +74,17 @@ export function gradeLegend(locale) {
   return Object.entries(gradeColors).map(([grade, color], index) =>
     `<span class="grade-key"><i style="background:${color}" aria-hidden="true"></i>${grade} · ${h(words[locale].grades[index])}</span>`).join('')
 }
+
+/** The map-layer chips. Each one submits the inspection form with its own layer.
+ * @param {[string, string][]} layers value and label @param {string} current @param {string} locale */
+export function layerChips(layers, current, locale) {
+  return `<form id="inspection-form"><fieldset class="layer-chips"><legend>${h(words[locale].style)}</legend>${layers.map(([value, label]) =>
+    `<button name="inspection" value="${h(value)}" aria-pressed="${value === current}">${h(label)}</button>`).join('')}</fieldset></form>`
+}
+
+/** Attributes of a graded row: the grade and its map colour for the badge, and with `attr` the grade strip's target. */
+export const gradeRow = (grade, attr = '') =>
+  ` data-grade="${h(grade)}" style="--grade:${gradeColors[grade] ?? '#8a8f98'}"${attr ? ` data-grade-attr="${h(attr)}"` : ''}`
 
 export function attributeName(attribute, locale) {
   return words[locale].attrs[evidenceAttributes.indexOf(attribute)]
