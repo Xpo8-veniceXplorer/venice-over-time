@@ -25,6 +25,8 @@ export function timelinePositions(years, minGap = 0.75 / Math.max(1, years.lengt
   }
   const gaps = spans.map((span, i) => clamped.has(i) ? floor : scale * span)
   const total = gaps.reduce((sum, gap) => sum + gap, 0)
+  // Editions that all share one year, with no minimum gap, have no span to scale: space them evenly.
+  if (!total) return years.map((_, i) => i / spans.length)
   let position = 0
   return [0, ...gaps.map(gap => (position += gap) / total)]
 }

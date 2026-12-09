@@ -4,7 +4,7 @@ import { suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
-import { alternativeReading, churchReadings, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
+import { alternativeReading, churchReadings, defaultChurchReading, earlyBounds, editionView, inscriptionReading, lidoMainlandAreaEditions, lidoMainlandOverview, northernLagoonOverview, readState, stateURL, torcelloHouseReading, waterLevels } from './state.js'
 import { reconstructionNotes } from './reconstruction-notes.js'
 import { roofTerraceNotes } from './roof-terrace-notes.js'
 import { attributeName, cadastreCredit, gradeLegend, reviewWords } from './review-common.js'
@@ -24,7 +24,7 @@ import { rialtoComparisonView } from './rialto-comparison-views.js'
 import { sanPoloMarket1997 } from './san-polo-market-1997.js'
 import { researchLink } from './research-links.js'
 import { nearestStop, timelinePositions } from './timeline.js'
-import { gradeOfColour, prevailingGrade } from './grade-uniformity.js'
+import { ordinaryBuildingLayers, uniformGrade } from './grade-uniformity.js'
 
 performance.setResourceTimingBufferSize(5000)
 const locale = document.documentElement.lang
@@ -104,9 +104,13 @@ try {
 } catch {
   // Without storage the list starts folded.
 }
-// A link that sets a reading or sea level opens Evidence and readings. Opening or closing it holds across editions.
-let readingsOpen = ['water', 'reading', 'arcades', 'houses', 'inscription', 'terrain']
-  .some(key => new URLSearchParams(location.search).has(key))
+// A link that sets a reading, sea level or terrain reference other than the default opens Evidence and readings,
+// on load and on Back or Forward. Early links always carry the sea level and reading, so their presence alone does not.
+// Opening or closing it holds across editions.
+const setsReading = ({ water, reading, inscription, arcades, houses, terrainReference }) =>
+  water !== 'working' || reading !== defaultChurchReading || inscription !== inscriptionReading('') ||
+  Boolean(arcades || houses || terrainReference)
+let readingsOpen = setsReading(state)
 const heading = () => Math.round(((state.camera.bearing % 360) + 360) % 360)
 function cameraReadout() {
   const comparison = hasGrandCanalMouthView(state.era, state.place)
@@ -186,7 +190,7 @@ function citations(observation) {
   const sources = [{ url: observation.url, title: observation.source },
     ...(observation.citations ?? []).map(source => ({ url: source.url, title: source.title[locale] }))]
   return sources.map(({ url, title }) =>
-    `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`).join('')
+    `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`)
 }
 // Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view.
 // record() keeps the link in step with the camera and divider.
@@ -260,14 +264,18 @@ function renderStory() {
     p.id === 'ponte-di-rialto' && closest.year >= 1591
       ? '<div class="engraving">' + illustration('ill-rialto') + '</div>'
       : ''
-  // The dated observation leads, then the actions. The reconstruction's notes and alternative views wait in Evidence and readings.
+  // The dated observation and its first source lead, then the actions. Its further sources, and the reconstruction's
+  // notes and alternative views, wait in Evidence and readings.
+  const [source, ...moreSources] = citations(closest)
+  const readings = (moreSources.length ? `<section class="model-note"><h3>${h(t.otherSources)}</h3><div>${moreSources.join('')}</div></section>` : '') +
+    (model ? `${rialto}<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
+      <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}` : '')
   $('story').innerHTML =
     header + `<section class="story-card">${hero}<div class="story-copy"><p class="evidence"><span>${h(closest.dateLabel?.[locale] ?? closest.year)}</span>${exact ? t.evidence : t.nearest}</p>
-    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${citations(closest)}</div></section>
-    ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>
-    <details class="readings"><summary>${h(t.readings)}</summary>${rialto}<section class="model-note"><h3>${t.modelNotes}</h3><p>${h(model.place)}</p><a href="${h(model.url)}" target="_blank" rel="noopener">${h(model.credit)}</a>
-      <div class="how-sure"><h4>${h(t.howSure)}</h4><p>${h(t.howSureNote)}</p><p class="grade-legend">${gradeLegend(locale)}</p></div></section>${camerlenghi}</details>` : ''}
-    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o)}</details>`).join('')}</section>
+    <h3>${h(closest.title[locale])}</h3><p>${h(closest.text[locale])}</p>${source}</div></section>
+    ${model ? `<div class="model-actions story-actions">${mouthView}${rialtoView ? `<button class="notes" data-approach="${h(rialtoView.approach)}">${h(rialtoView.label[locale])}</button>` : ''}<button class="notes" data-review>${h(rt.title)}</button><button class="notes" data-source>${icon('book')}${t.openSource}</button>${era.id === 'today' ? '' : `<button class="notes" data-compare-today>${icon('swap')}${t.compareToday}</button>`}</div>` : ''}
+    ${readings ? `<details class="readings"><summary>${h(t.readings)}</summary>${readings}</details>` : ''}
+    <section class="across"><h3>${t.across}</h3>${p.observations.map((o) => `<details><summary><b>${h(o.dateLabel?.[locale] ?? o.year)}</b><span>${h(o.title[locale])}</span></summary><p>${h(o.text[locale])}</p>${citations(o).join('')}</details>`).join('')}</section>
     <p class="research-place">${researchLink('place', { place: p.id }, locale)}</p>
     <button class="notes" data-info>${icon('info')}${t.notes}</button>${fixSection()}`
   keepReadings()
@@ -509,7 +517,8 @@ function renderReviewKey() {
     ? `<b>${h(rt.cadastre)}</b><span>${h(rt.inspector)}</span><small>${cadastreCredit()}</small>`
     : inspect === 'tracings' ? `<b>${h(rt.tracings)}</b><span>${h(rt.traceNote)}</span>`
     : `<b>${h(attributeName(inspect, locale))}</b><div class="grade-legend">${gradeLegend(locale)}</div>${waterKey}<span data-uniform-grade hidden></span>`
-  if (evidenceAttributes.includes(inspect) && $('geography').getAttribute('aria-busy') === 'false') noteUniformGrade()
+  // Read the view once refresh() has handed the map its state: a new style marks the map busy until it has drawn.
+  if (evidenceAttributes.includes(inspect)) queueMicrotask(noteUniformGrade)
   if (inspect && state.building && !early && !inspector) loadInspector().then(renderReviewKey, error => console.error(error))
   else if (inspect && state.building && !early) {
     const disposition = sampleOmission(state.era, state.building)
@@ -524,16 +533,19 @@ function renderReviewKey() {
     `<button class="notes" data-open-trace>${h(rt.record)} · ${h(state.trace)}</button>`)
 }
 // When (nearly) every ordinary building in view shows one grade, the legend says why, so a single colour does not read as a fault.
-const gradeLayers = ['city-buildings', 'early-block-volume']
+// Only the inspector knows which walls in the 3D city have a record of their own, so without it the line stays hidden.
 function noteUniformGrade() {
   const attribute = state.inspection
   const line = /** @type {HTMLElement | null} */ ($('review-key').querySelector('[data-uniform-grade]'))
   if (!line || $('review-key').hidden || !evidenceAttributes.includes(attribute)) return
-  const prevailing = prevailingGrade((map?.renderedColours?.(gradeLayers) ?? []).map(gradeOfColour))
+  const early = findEra().mode === 'early'
+  const prevailing = $('geography').getAttribute('aria-busy') === 'false' && (early || inspector)
+    ? uniformGrade(map?.renderedPieces?.(ordinaryBuildingLayers) ?? [], early ? [] : inspector.inspectedBuildingIds(state.era))
+    : undefined
   line.hidden = !prevailing
   if (!prevailing) return
   const { grade, all } = prevailing
-  const ordinary = findEra().mode === 'early' ? undefined : inspector?.ordinaryGrade(state.era, attribute, locale)
+  const ordinary = early ? undefined : inspector?.ordinaryGrade(state.era, attribute, locale)
   line.textContent = t.uniformGrade(attributeName(attribute, locale), grade, rt.grades['ABCD'.indexOf(grade)], all) +
     (ordinary?.grade === grade ? ' ' + ordinary.note : '')
 }
@@ -1172,6 +1184,12 @@ window.addEventListener('popstate', () => {
   if (infoControl.open && (previous.terrainReference !== state.terrainReference || previous.arcades !== state.arcades || previous.houses !== state.houses || bovoloOutOfView || sampleOutOfView ||
       (traceDialog && (previous.era !== state.era || previous.trace !== state.trace)))) infoControl.close()
   restoreTrace()
+  // A restored entry that sets a reading shows it, as the link does on load.
+  if (setsReading(state)) {
+    const shown = /** @type {HTMLDetailsElement | null} */ ($('story').querySelector('details.readings'))
+    if (shown) shown.open = true
+    readingsOpen = true
+  }
   ignoreMove = true
   map?.move(state.camera, state.frame)
   ignoreMove = false
@@ -1188,8 +1206,11 @@ document.addEventListener('keydown', (event) => {
     $('places-toggle').focus()
   }
   if (event.key === 'Escape' && placesPeek && !small.matches) {
+    // Folding leaves only the search row, so focus on a result or link moves to the Places toggle.
+    const active = document.activeElement
     placesPeek = false
     showPlaces()
+    if (active && $('places').contains(active) && !active.closest('.search-row')) $('places-expand').focus()
   }
 })
 function positionSheet() {
@@ -1207,10 +1228,8 @@ small.addEventListener('change', () => {
   setSheet(false)
   renderStory()
 })
-// The scene reports busy until it has drawn, so the uniform-grade line reads the finished view.
-new MutationObserver(() => {
-  if ($('geography').getAttribute('aria-busy') === 'false') noteUniformGrade()
-}).observe($('geography'), { attributes: true, attributeFilter: ['aria-busy'] })
+// The scene reports busy until it has drawn, so the uniform-grade line hides while it loads and reads the finished view.
+new MutationObserver(() => noteUniformGrade()).observe($('geography'), { attributes: true, attributeFilter: ['aria-busy'] })
 showPlaces()
 positionSheet()
 restoreTrace()

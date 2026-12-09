@@ -907,7 +907,8 @@ body:has(#reader:target) #app {
 .readings[open] > summary {
   padding-bottom: 8px;
 }
-.readings > .model-note:first-of-type {
+.readings > .model-note:first-of-type,
+.readings > .model-note + .model-note {
   border-top: 0;
 }
 .across {

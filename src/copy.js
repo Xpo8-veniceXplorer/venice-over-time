@@ -94,6 +94,8 @@ export const copy = {
     hideDetails: 'Hide place details',
     readings: 'Evidence and readings',
     readMore: 'Read more',
+    otherSources: 'Other sources',
+    areaSources: 'Sources for this area',
     docsGithubNote: 'Source code, issues and changes',
     bands: { lagoon: 'Lagoon', medieval: 'Medieval city', republic: 'Republic', modern: 'Modern' },
     uniformGrade: (attribute, grade, meaning, all) =>
@@ -248,6 +250,8 @@ export const copy = {
     hideDetails: 'Nascondi i dettagli del luogo',
     readings: 'Fonti e letture',
     readMore: 'Leggi di più',
+    otherSources: 'Altre fonti',
+    areaSources: 'Fonti per quest’area',
     docsGithubNote: 'Codice sorgente, segnalazioni e modifiche',
     bands: { lagoon: 'Laguna', medieval: 'Città medievale', republic: 'Repubblica', modern: 'Età contemporanea' },
     uniformGrade: (attribute, grade, meaning, all) =>

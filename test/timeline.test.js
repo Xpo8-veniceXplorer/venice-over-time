@@ -33,6 +33,11 @@ test('a minimum gap the track cannot hold spaces the editions evenly', () => {
   positions.forEach((position, i) => close(position, i / 3))
 })
 
+test('editions that share one year with no minimum gap are spaced evenly', () => {
+  assert.deepEqual(timelinePositions([1500, 1500], 0), [0, 1])
+  assert.deepEqual(timelinePositions([1500, 1500, 1500], 0), [0, 0.5, 1])
+})
+
 test('one edition or none still has a position', () => {
   assert.deepEqual(timelinePositions([1500]), [0])
   assert.deepEqual(timelinePositions([]), [])
