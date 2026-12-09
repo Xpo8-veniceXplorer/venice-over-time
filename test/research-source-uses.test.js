@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { buildIndex } from '../scripts/research-page.mjs'
-import { filterSources, parseRoute } from '../src/research/model.js'
+import { filterSources, parseRoute, sourceUse } from '../src/research/model.js'
 
 const index = buildIndex()
 const search = (q, district, era) => filterSources(index, { ...parseRoute(''), q, district, era }).map(({ source }) => source)
@@ -40,4 +40,19 @@ test('a restricted archive reference exposes neither its card locator nor a read
   const uses = index.sources.filter(s => s.rights === 'restricted').flatMap(s => s.uses ?? [])
   assert.ok(uses.length)
   assert.ok(uses.every(use => !use.locator && !use.findings.length))
+})
+
+test('the 1846 Combatti sheet locates the former church shell without adopting the citywide register’s scope', () => {
+  const [sheet] = search('121225973', 'cannaregio', '1846')
+  assert.ok(sheet)
+  assert.deepEqual(search('121225973', 'castello', '1500').map(source => source.title), [])
+  assert.deepEqual(sourceUse(index, sheet), { editions: ['1846'], areas: ['cannaregio'] })
+  assert.deepEqual(sheet.uses.map(use => use.feature), ['epfl1808-7983'])
+  assert.match(sheet.uses[0].title.en, /church shell/)
+  assert.match(sheet.uses[0].title.it, /involucro/i)
+  assert.deepEqual(search('epfl1808-7983', 'cannaregio', '1846'), [sheet])
+  for (const name of ['events', 'tile-evidence']) {
+    const i = index.datasets.findIndex(entry => entry.path === 'research/data/period-city/' + name + '.json')
+    assert.ok(sheet.citedBy.includes('d' + i))
+  }
 })

@@ -137,7 +137,7 @@ export function buildIndex(root = repoRoot) {
   register.summary.en += ` This edition contains ${events.length} events. Date grades: ${grades}.`
   register.summary.it += ` Questa edizione comprende ${events.length} eventi. Gradi di datazione: ${grades}.`
   const sources = directory.sources.map(strip).sort((a, b) => a.url.localeCompare(b.url))
-  indexSourceUses(sources)
+  indexSourceUses(sources, events)
   const noteIndex = new Map(notes.map((entry, i) => [entry.path, i]))
   const datasetIndex = new Map(datasets.map((entry, i) => [entry.path, i]))
   const sourceIndex = new Map(sources.map((entry, i) => [entry.url, i]))

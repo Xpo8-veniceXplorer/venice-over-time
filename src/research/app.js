@@ -288,8 +288,8 @@ function areaPage(key) {
   document.title = aeLabel(key) + ' · ' + t.research + ' · ' + t.brand
   const { local: files, citywide } = coveringFiles(index, key)
   const gaps = index.gaps.filter(gap => gap.areaEditions.includes(key))
-  const sourceIds = [...new Set(files.flatMap(({ entry }) => entry.sources))]
-  const groups = byHolder(sourceIds.map(i => ({ source: index.sources[i], i })))
+  const sources = filterSources(index, { district: areaId, era })
+  const groups = byHolder(sources)
   const siblings = index.areaEditions.filter(entry => entry.key.startsWith(areaId + '/')).map(entry => entry.key)
     .sort((a, b) => index.editions.findIndex(e => e.id === a.split('/')[1]) - index.editions.findIndex(e => e.id === b.split('/')[1]))
   const neighbours = index.areaEditions.filter(entry => entry.key.endsWith('/' + era) && entry.key !== key).map(entry => entry.key)
@@ -301,13 +301,13 @@ function areaPage(key) {
     <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
     <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${statusFor(other)}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
     <div class="switcher"><span class="dates__label">${h(t.otherAreas)}</span><div class="dates__row">${neighbours.map(other => `<a class="pill" href="${h(routeHref({ ae: other }))}">${h(area(other.split('/')[0]))}</a>`).join('')}</div></div>
-    <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${sourceIds.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
+    <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${sources.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
     <div class="two-col"><div>
       <section class="section"><h2>${h(t.reviewLabel)}</h2><div class="table-wrap"><table class="stages"><tbody>${stageRows}</tbody></table></div></section>
       <section class="section"><h2>${h(t.questionsHere)} (${gaps.length})</h2>${gaps.length ? `<div class="gaps">${gaps.map(gapCard).join('')}</div>` : `<p class="muted">${h(t.noQuestions)}</p>`}</section>
       <section class="section"><h2>${h(t.aboutArea)} (${files.length})</h2><div class="list">${files.map(fileRow).join('') || `<p class="muted">${h(t.none)}</p>`}</div></section>
       ${citywide.length ? `<details class="section"><summary><h2>${h(t.citywide)} (${citywide.length})</h2></summary><div class="list">${citywide.map(fileRow).join('')}</div></details>` : ''}
-    </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesByHolder)} (${sourceIds.length})</h2>
+    </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesByHolder)} (${sources.length})</h2>
       ${groups.slice(0, 12).map(([holder, list]) => `<h3 class="holder">${h(holder)} <span class="tab__count">${list.length}</span></h3><ul class="links">${list.slice(0, 3).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul>`).join('')}
     </div></section></aside></div></main>`
 }

@@ -40,8 +40,10 @@ const fileFields = entry => [entry.path, entry.title.en, entry.title.it, entry.s
 const inScope = (entry, { era, district }) =>
   (!era || entry.editions.includes(era)) && (!district || entry.areas.includes(district))
 
+// A record with its own mapped scope can be cited inside a much broader register.
 const citedFiles = (index, source) => source.citedBy.map(ref =>
-  ref[0] === 'n' ? index.notes[Number(ref.slice(1))] : ref[0] === 'd' ? index.datasets[Number(ref.slice(1))] : null).filter(Boolean)
+  ref[0] === 'n' ? index.notes[Number(ref.slice(1))] : ref[0] === 'd' ? index.datasets[Number(ref.slice(1))] : null)
+  .filter(file => file && !source.uses?.some(use => use.registers?.includes(file.path)))
 
 const useScope = use => ({ editions: use.editions, areas: [use.area] })
 

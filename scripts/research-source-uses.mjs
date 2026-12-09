@@ -6,7 +6,7 @@ import castello1913 from '../research/data/district-work/castello-1913-inspector
 
 const resolveSource = ref => typeof ref === 'string' ? evidenceSources[ref] : ref
 
-export function indexSourceUses(sources) {
+export function indexSourceUses(sources, events) {
   const byUrl = new Map(sources.map(source => [source.url, source]))
 
   // Card-wide citations identify a relevant feature. Only the sources attached to an
@@ -33,6 +33,15 @@ export function indexSourceUses(sources) {
       if (!links?.length || links.some(ref => byUrl.get(resolveSource(ref)?.url)?.rights === 'restricted')) continue
       for (const ref of links) cite(ref)?.findings.push({ label, attribute, grade, note })
     }
+  }
+
+  // A survey used by a dated event can depict just one component in a single edition.
+  // The register and its baked copy cite that observation at the same scope.
+  for (const { primaryRecord, area: areas } of events) {
+    const feature = primaryRecord?.depictedFeature
+    if (!feature) continue
+    for (const area of areas) add({ feature: feature.id, title: feature.title, area, editions: [feature.edition],
+      registers: ['research/data/period-city/events.json', 'research/data/period-city/tile-evidence.json'] }, [primaryRecord])
   }
 
   for (const card of evidenceCards) {
