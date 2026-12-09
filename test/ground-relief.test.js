@@ -192,11 +192,15 @@ test('a bridge cut by tiles has no fascia across its opening where the parts ove
   }
 })
 
-test('a causeway longer than a footbridge lies flat', () => {
-  const positions = []
-  bridgeDeck([[[0, 0], [120, 0], [120, 8], [0, 8]]], positions, [])
-  assert.ok(treads(positions).length * 9 === positions.length)
-  assert.ok(positions.every((value, index) => index % 3 !== 2 || value < 0.1))
+test('a long footbridge still steps, and a causeway longer than any footbridge lies flat', () => {
+  // About the span of the Ponte Donà outline in the map's extract.
+  const footbridge = []
+  bridgeDeck([[[0, 0], [50, 0], [50, 4], [0, 4]]], footbridge, [])
+  assert.ok(Math.max(...footbridge.filter((_, index) => index % 3 === 2)) > 2)
+  const causeway = []
+  bridgeDeck([[[0, 0], [120, 0], [120, 8], [0, 8]]], causeway, [])
+  assert.ok(treads(causeway).length * 9 === causeway.length)
+  assert.ok(causeway.every((value, index) => index % 3 !== 2 || value < 0.1))
 })
 
 test('the crown rises with the span within the illustrative limits', () => {

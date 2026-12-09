@@ -181,8 +181,9 @@ export function bridgeDeck(parts, positions, colours) {
   const spans = points.map(along)
   const start = Math.min(...spans)
   const length = Math.max(...spans) - start
-  // Causeways longer than a footbridge, such as the road and rail bridges, lie flat.
-  const stepped = length >= 3 && length <= 40
+  // The longest stepped footbridges in the map's extract span about 50 m. Longer outlines inside
+  // the city model are the road and rail approaches and long walkways, which lie flat.
+  const stepped = length >= 3 && length <= 60
   const rise = stepped ? bridgeRise(length) : 0
   const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
   const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
