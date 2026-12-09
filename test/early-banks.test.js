@@ -34,7 +34,8 @@ test('every early edition lights the sunward bank and shades the far bank of its
   }
 })
 
-test('the inspection views keep the banks flat', () => {
-  const style = earlyStyle('c840', { grade: 'position' })
-  assert.ok(!style.layers.some(layer => layer.id.startsWith('early-bank-')))
+test('the inspection views and the 1500 terrain reference keep the banks flat', () => {
+  for (const style of [earlyStyle('c840', { grade: 'position' }), earlyStyle('c1200', { terrainReference: true })]) {
+    assert.ok(!style.layers.some(layer => layer.id.startsWith('early-bank-')))
+  }
 })

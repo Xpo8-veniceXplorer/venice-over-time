@@ -222,7 +222,7 @@ export function earlyStyle(eraId, {
     // The banks of the land and marsh stand above the water. Copies of each bank, shifted towards
     // and away from the south-west key light, leave a lit rim on its sunward side and a shaded
     // slope on the other. The bank widths are illustrative.
-    ...[
+    ...(terrainReference ? [] : [
       { side: 'shade', colour: mix(channelColor, '#17262c', 0.55), opacity: 0.5, metres: 4, sunward: false },
       { side: 'lit', colour: mix(colors.land, '#fffaf0', 0.45), opacity: 0.55, metres: 2.5, sunward: true },
     ].map(({ side, colour, opacity, metres, sunward }) => /** @type {import('maplibre-gl').FillLayerSpecification} */ ({
@@ -234,7 +234,7 @@ export function earlyStyle(eraId, {
         'fill-translate-anchor': 'map',
         'fill-antialias': false,
       },
-    })),
+    }))),
     {
       id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
       paint: { 'fill-color': groundColor },

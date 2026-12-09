@@ -3,6 +3,7 @@ import {
   MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
 import { bridgeDeckZoom } from './city-ground.js'
+import { cityModelBounds } from './lagoon-coverage.js'
 import { shadowStep } from './key-light.js'
 
 // Shadows lie just above the map's ground fills.
@@ -99,10 +100,12 @@ export function attachQuayWalls(map, scene, origin, scale) {
     colours: true,
     // Below this zoom a wall is under a pixel tall.
     active: zoom => zoom >= 15.5,
-    build({ geometry }, toLocal, positions, colours) {
-      if (geometry.type === 'LineString') quayWall(geometry.coordinates.map(toLocal), positions, colours)
-      if (geometry.type === 'MultiLineString') {
-        for (const line of geometry.coordinates) quayWall(line.map(toLocal), positions, colours)
+    build(features, toLocal, positions, colours) {
+      for (const { geometry } of features) {
+        if (geometry.type === 'LineString') quayWall(geometry.coordinates.map(toLocal), positions, colours)
+        if (geometry.type === 'MultiLineString') {
+          for (const line of geometry.coordinates) quayWall(line.map(toLocal), positions, colours)
+        }
       }
     },
   })
@@ -140,14 +143,18 @@ function clipPolygon(polygon, distance) {
 /**
  * A stepped deck over a bridge outline: flat treads that rise to a crown along the outline's
  * long axis, risers between them and a stone fascia below each edge, which opens the span over the water.
- * @param {number[][]} ring The outline in metres, closed or open.
+ * The tiles cut a bridge into overlapping parts. The parts share one frame, so their treads meet.
+ * A bridge too short to step lies flat.
+ * @param {number[][][]} parts The outline's parts in metres, each closed or open.
  * @param {number[]} positions
  * @param {number[]} colours
- * @returns {number} The length spanned, or 0 for an outline too small to step.
+ * @returns {number} The length spanned.
  */
-export function bridgeDeck(ring, positions, colours) {
-  const points = ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? ring.slice(0, -1) : ring
-  if (points.length < 3) return 0
+export function bridgeDeck(parts, positions, colours) {
+  const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
+    ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
+  const points = rings.flat()
+  if (!points.length) return 0
   // The long axis of the outline, from its second moments.
   const cx = points.reduce((sum, [x]) => sum + x, 0) / points.length
   const cy = points.reduce((sum, [, y]) => sum + y, 0) / points.length
@@ -165,10 +172,10 @@ export function bridgeDeck(ring, positions, colours) {
   const spans = points.map(along)
   const start = Math.min(...spans)
   const length = Math.max(...spans) - start
-  if (length < 3) return 0
-  const rise = bridgeRise(length)
-  const treads = Math.max(4, Math.round(length / bridgeTread))
-  const height = (/** @type {number} */ tread) => rise * Math.sin(Math.PI * (tread + 0.5) / treads)
+  const stepped = length >= 3
+  const rise = stepped ? bridgeRise(length) : 0
+  const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
+  const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
   const quad = (a, b, za, zb, colour) => {
     positions.push(a[0], a[1], za, b[0], b[1], za, b[0], b[1], zb, a[0], a[1], za, b[0], b[1], zb, a[0], a[1], zb)
     for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
@@ -176,8 +183,13 @@ export function bridgeDeck(ring, positions, colours) {
   for (let tread = 0; tread < treads; tread++) {
     const from = start + length * tread / treads
     const to = start + length * (tread + 1) / treads
-    const piece = clipPolygon(clipPolygon(points, point => along(point) - from), point => to - along(point))
-    if (piece.length < 3) continue
+    for (const ring of rings) treadPiece(ring, tread, from, to)
+  }
+  return length
+
+  function treadPiece(ring, tread, from, to) {
+    const piece = clipPolygon(clipPolygon(ring, point => along(point) - from), point => to - along(point))
+    if (piece.length < 3) return
     const z = height(tread)
     for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], z)
@@ -187,13 +199,15 @@ export function bridgeDeck(ring, positions, colours) {
       const a = piece[i]
       const b = piece[(i + 1) % piece.length]
       const onCut = [from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6)
-      if (!onCut) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+      if (!onCut) {
+        if (stepped) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
       // The riser up to the next tread stands on the shared cut.
-      else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
+      } else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
     }
   }
-  return length
 }
+// A bridge too short to step lies just above the street and the water.
+const flatDeck = 0.03
 
 /**
  * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks.
@@ -205,24 +219,44 @@ export function bridgeDeck(ring, positions, colours) {
  */
 export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
   const shadow = shadowMaterial()
+  const [west, south, east, north] = cityModelBounds
   return attachTiles(map, scene, origin, scale, {
     casters: [{ layer: 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
     material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
     colours: true,
     shadow,
+    // A bridge can cross tiles, so all the parts in view build together.
+    whole: true,
     active(zoom) {
       shadow.opacity = shadowOpacity * shadowFade(zoom)
       return zoom >= bridgeDeckZoom
     },
-    build({ geometry, properties }, toLocal, positions, colours) {
-      if (properties.class !== 'bridge' || geometry.type !== 'Polygon') return
-      const ring = geometry.coordinates[0].map(toLocal)
-      const xs = ring.map(([x]) => x)
-      const ys = ring.map(([, y]) => y)
+    build(features, toLocal, positions, colours) {
+      /** @type {Map<unknown, number[][][]>} */
+      const bridges = new Map()
+      for (const { id, geometry, properties } of features) {
+        if (properties.class !== 'bridge' || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
+        const key = id ?? Symbol('bridge')
+        if (!bridges.has(key)) bridges.set(key, [])
+        for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
+          bridges.get(key).push(polygon[0])
+        }
+      }
       const near = 12
-      if (landmarks.map(toLocal).some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
-        y > Math.min(...ys) - near && y < Math.max(...ys) + near)) return
-      bridgeDeck(ring, positions, colours)
+      const anchors = landmarks.map(toLocal)
+      for (const parts of bridges.values()) {
+        const points = parts.flat()
+        const lng = points.reduce((sum, [x]) => sum + x, 0) / points.length
+        const lat = points.reduce((sum, [, y]) => sum + y, 0) / points.length
+        // Outside the city model the lagoon context masks the map's bridges.
+        if (lng < west || lng > east || lat < south || lat > north) continue
+        const local = parts.map(ring => ring.map(toLocal))
+        const xs = local.flat().map(([x]) => x)
+        const ys = local.flat().map(([, y]) => y)
+        if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
+          y > Math.min(...ys) - near && y < Math.max(...ys) + near)) continue
+        bridgeDeck(local, positions, colours)
+      }
     },
   })
 }
@@ -248,96 +282,112 @@ export function attachGroundShadows(map, scene, origin, scale, casters) {
       material.opacity = shadowOpacity * shadowFade(zoom)
       return material.opacity > 0
     },
-    build(feature, toLocal, positions) {
-      const top = Number(feature.properties.height)
-      const { geometry } = feature
-      if (!(top > 0) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) return
-      for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
-        prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions)
+    build(features, toLocal, positions) {
+      for (const { geometry, properties } of features) {
+        const top = Number(properties.height)
+        if (!(top > 0) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
+        for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
+          prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions)
+        }
       }
     },
   })
 }
 
 /**
- * Keep one mesh per loaded source tile, built from the features a layer draws.
+ * Keep one mesh per loaded source tile, built from the features a layer draws. With `whole`, one
+ * mesh is built from every feature in view and rebuilt when the tiles change.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {{casters: Caster[], material: import('three').Material, renderOrder?: number, colours?: boolean,
- *   shadow?: import('three').Material,
+ *   shadow?: import('three').Material, whole?: boolean,
  *   active: (zoom: number) => boolean,
- *   build: (feature: import('maplibre-gl').GeoJSONFeature, toLocal: (point: number[]) => number[], positions: number[], colours: number[]) => void}} options
+ *   build: (features: import('maplibre-gl').GeoJSONFeature[], toLocal: (point: number[]) => number[], positions: number[], colours: number[]) => void}} options
  */
-function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, active, build }) {
-  /** @type {Map<string, Mesh>} */
+function attachTiles(map, scene, origin, scale, { casters, material, renderOrder = 0, colours = false, shadow, whole = false, active, build }) {
+  /** @type {Map<string, Mesh[]>} */
   const tiles = new Map()
-  /** @type {Map<string, Mesh>} */
-  const shadows = new Map()
   const toLocal = localFrame(origin, scale)
   /** @type {ReturnType<typeof setTimeout> | 0} */
   let frame = 0
   let shown = false
 
   function remove(key) {
-    const mesh = tiles.get(key)
-    if (!mesh) return
-    scene.remove(mesh)
-    mesh.geometry.dispose()
+    for (const mesh of tiles.get(key) ?? []) scene.remove(mesh)
+    tiles.get(key)?.[0]?.geometry.dispose()
     tiles.delete(key)
-    if (shadows.has(key)) scene.remove(shadows.get(key))
-    shadows.delete(key)
+  }
+
+  function add(key, positions, vertexColours) {
+    if (!positions.length) return
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
+    if (colours) {
+      geometry.setAttribute('color', new Float32BufferAttribute(vertexColours, 3))
+      geometry.computeVertexNormals()
+    }
+    const mesh = new Mesh(geometry, material)
+    mesh.renderOrder = renderOrder
+    const meshes = [mesh]
+    if (shadow) {
+      // The same geometry, flattened onto the ground along the key light.
+      const flat = new Mesh(geometry, shadow)
+      flat.matrixAutoUpdate = false
+      flat.matrix.copy(planarShadow)
+      flat.renderOrder = -10
+      meshes.push(flat)
+    }
+    for (const part of meshes) {
+      part.raycast = () => {}
+      scene.add(part)
+    }
+    tiles.set(key, meshes)
   }
 
   function update() {
     frame = 0
-    shown = active(map.getZoom())
-    for (const mesh of [...tiles.values(), ...shadows.values()]) mesh.visible = shown
+    const zoom = map.getZoom()
+    shown = active(zoom)
+    for (const meshes of tiles.values()) for (const mesh of meshes) mesh.visible = shown
     if (!shown) return
-    const seen = new Set()
+    /** @type {Map<string, import('maplibre-gl').GeoJSONFeature[]>} */
+    const inView = new Map()
     for (const { layer, source, sourceLayer } of casters) {
-      if (!map.getLayer(layer) || !map.getSource(source)) continue
+      const style = map.getLayer(layer)
+      // A layer drawn only over part of the zoom range casts only there.
+      if (!style || !map.getSource(source) || zoom < (style.minzoom ?? 0) || zoom >= (style.maxzoom ?? Infinity)) continue
       const filter = map.getFilter(layer)
-      const features = map.querySourceFeatures(source, { ...(sourceLayer ? { sourceLayer } : {}), ...(filter ? { filter } : {}) })
-      /** @type {Map<string, {positions: number[], colours: number[]}>} */
-      const fresh = new Map()
-      for (const feature of features) {
+      for (const feature of map.querySourceFeatures(source, { ...(sourceLayer ? { sourceLayer } : {}), ...(filter ? { filter } : {}) })) {
         // MapLibre names the canonical tile of each source feature.
         const { tile } = /** @type {{tile?: {z: number, x: number, y: number}}} */ (/** @type {unknown} */ (feature))
         const key = `${layer}/${tile?.z}/${tile?.x}/${tile?.y}`
-        seen.add(key)
-        if (tiles.has(key)) continue
-        if (!fresh.has(key)) fresh.set(key, { positions: [], colours: [] })
-        build(feature, toLocal, fresh.get(key).positions, fresh.get(key).colours)
-      }
-      for (const [key, { positions, colours: vertexColours }] of fresh) {
-        if (!positions.length) continue
-        const geometry = new BufferGeometry()
-        geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
-        if (colours) {
-          geometry.setAttribute('color', new Float32BufferAttribute(vertexColours, 3))
-          geometry.computeVertexNormals()
-        }
-        const mesh = new Mesh(geometry, material)
-        mesh.renderOrder = renderOrder
-        mesh.raycast = () => {}
-        tiles.set(key, mesh)
-        scene.add(mesh)
-        if (shadow) {
-          // The same geometry, flattened onto the ground along the key light.
-          const flat = new Mesh(geometry, shadow)
-          flat.matrixAutoUpdate = false
-          flat.matrix.copy(planarShadow)
-          flat.renderOrder = -10
-          flat.raycast = () => {}
-          shadows.set(key, flat)
-          scene.add(flat)
-        }
+        if (!inView.has(key)) inView.set(key, [])
+        inView.get(key).push(feature)
       }
     }
-    for (const key of [...tiles.keys()]) {
-      if (!seen.has(key)) remove(key)
+    if (whole) {
+      const key = [...inView.keys()].sort().join(' ')
+      if (!tiles.has(key)) {
+        for (const old of [...tiles.keys()]) remove(old)
+        const positions = []
+        const vertexColours = []
+        build([...inView.values()].flat(), toLocal, positions, vertexColours)
+        add(key, positions, vertexColours)
+        // An empty view still records its tiles, so it is not rebuilt.
+        if (!tiles.has(key)) tiles.set(key, [])
+      }
+    } else {
+      for (const [key, features] of inView) {
+        if (tiles.has(key)) continue
+        const positions = []
+        const vertexColours = []
+        build(features, toLocal, positions, vertexColours)
+        add(key, positions, vertexColours)
+        if (!tiles.has(key)) tiles.set(key, [])
+      }
+      for (const key of [...tiles.keys()]) if (!inView.has(key)) remove(key)
     }
     map.triggerRepaint()
   }
@@ -346,7 +396,7 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
     if (!frame) frame = setTimeout(update)
   }
 
-  function zoom() {
+  function onZoom() {
     const wasShown = shown
     shown = active(map.getZoom())
     if (shown !== wasShown) schedule()
@@ -358,20 +408,20 @@ function attachTiles(map, scene, origin, scale, { casters, material, renderOrder
     // A GeoJSON source replaced its data, so its cached tiles are stale.
     if (event.sourceDataType === 'content') {
       for (const key of [...tiles.keys()]) {
-        if (casters.some(({ layer, source }) => source === event.sourceId && key.startsWith(layer + '/'))) remove(key)
+        if (whole || casters.some(({ layer, source }) => source === event.sourceId && key.startsWith(layer + '/'))) remove(key)
       }
     }
     schedule()
   }
 
   map.on('moveend', schedule)
-  map.on('zoom', zoom)
+  map.on('zoom', onZoom)
   map.on('sourcedata', sourceData)
   schedule()
   return () => {
     clearTimeout(frame)
     map.off('moveend', schedule)
-    map.off('zoom', zoom)
+    map.off('zoom', onZoom)
     map.off('sourcedata', sourceData)
     for (const key of [...tiles.keys()]) remove(key)
     material.dispose()

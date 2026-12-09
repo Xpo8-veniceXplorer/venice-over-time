@@ -31,7 +31,8 @@ export { cityStyle } from './city-style.js'
 
 /** @type {import('./ground-relief.js').Caster[]} */
 const cityShadowCasters = [
-  { layer: 'city-buildings', source: 'buildings', sourceLayer: 'buildings' },
+  ...['city-buildings', 'city-belfry-detail', 'city-belfry-overview', 'city-spire-overview']
+    .map(layer => ({ layer, source: 'buildings', sourceLayer: 'buildings' })),
   { layer: 'city-giudecca-building-walls', source: 'giudecca-surfaces' },
 ]
 
