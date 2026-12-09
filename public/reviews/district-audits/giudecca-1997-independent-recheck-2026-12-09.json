@@ -1,0 +1,182 @@
+{
+  "area": "giudecca",
+  "edition": "1997",
+  "key": "giudecca/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Giudecca",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+    "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
+  },
+  "record": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/giudecca-1997-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "z16AreaM2": 100.5,
+        "eavesOrWallTopM": 19.52,
+        "grades": "CCCDCC",
+        "evidence": "z0",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813552",
+        "surveyMetres": {
+          "foot": 1.42,
+          "eaves": 19.52,
+          "height": 18.1
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "z16AreaM2": 187.34,
+        "eavesOrWallTopM": 22.36,
+        "grades": "CCCDCC",
+        "evidence": "z1",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813380",
+        "surveyMetres": {
+          "foot": 1.45,
+          "eaves": 22.36,
+          "height": 20.91
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "z16AreaM2": 2314.35,
+        "eavesOrWallTopM": 16.01,
+        "grades": "CCCDCC",
+        "evidence": "gz3",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813309,2812329,2813310",
+        "surveyMetres": {
+          "eaves": 16.01
+        }
+      }
+    ],
+    "zitelleSurvey": {
+      "wingRecordsAndEavesM": {
+        "2813309": 16.67,
+        "2812329": 16.01,
+        "2813310": 15.95
+      },
+      "medianEavesM": 16.01,
+      "bodyRecord": "2813552",
+      "bodyBaseEavesHeightM": [
+        1.42,
+        19.52,
+        18.1
+      ],
+      "drumRecord": "2813380",
+      "drumBaseEavesHeightM": [
+        1.45,
+        22.36,
+        20.91
+      ]
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1997&cam=12.3258%2C45.427%2C14.3%2C32%2C0",
+      "/it/?view=3d&era=1997&cam=12.3269%2C45.4279%2C15.7%2C52%2C10",
+      "/?view=3d&era=1997&cam=12.3284%2C45.4238%2C17.7%2C45%2C0"
+    ],
+    "readerClicks": [
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1997&cam=12.3390095%2C45.4269302%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1997&cam=12.3390095%2C45.4269302%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1997&cam=12.339119%2C45.4269279%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1997&cam=12.339119%2C45.4269279%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1997&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1997&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "research/data/period-city/zitelle-ctrn.json",
+    "research/data/ctrn-venice.json.gz"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Giudecca",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+      "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
+    },
+    "record": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-09.json"
+  }
+}

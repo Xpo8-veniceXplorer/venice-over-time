@@ -1,0 +1,357 @@
+{
+  "area": "san-marco",
+  "edition": "c1886",
+  "key": "san-marco/c1886",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final evidence review · San Marco",
+  "date": "2026-12-09",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "evidenceReviewHead": "72f5d4f0a1072e065f713300276b64e6df5837ec",
+  "rechecks": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i8.json",
+  "record": "/reviews/district-audits/san-marco-c1886-independent-i9.json",
+  "method": "Decoded the final z16 building polygons by edition interval. Checked the actual wall attributes and both evidence-card translations. Compared the published roofs, parcel register, historic tower descriptions and measured eaves. Opened the saved overview and boundary in local Chrome, examined plain and height-coloured close views, then clicked the feature records again after the interface update. The four-metre roof figures sample nearby vertices and can include adjacent roofs.",
+  "scope": "Corrected features and same-cause cases from the preceding independent record. Its stable ordinary sample and unaffected findings stand.",
+  "checks": [
+    {
+      "id": "osm-8128696272-66a6348f946c8a96",
+      "center": [
+        12.331978,
+        45.433299
+      ],
+      "heightM": 48,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "tiles": [
+        "public/city/tiles/16/35012/23462.pbf"
+      ],
+      "evidenceId": "k15",
+      "highestRoofVertexWithin4mM": 49.875
+    },
+    {
+      "id": "osm-8132287572-820383332f505224",
+      "center": [
+        12.331903,
+        45.433299
+      ],
+      "heightM": 49.73,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "tiles": [
+        "public/city/tiles/16/35012/23462.pbf"
+      ],
+      "evidenceId": "k16",
+      "highestRoofVertexWithin4mM": 49.875
+    },
+    {
+      "id": "campanile-epfl1808-15886",
+      "center": [
+        12.336357,
+        45.437644
+      ],
+      "heightM": 32.48,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23461.pbf"
+      ],
+      "surveyRecord": "2842512",
+      "surveyFootEavesHeightM": [
+        1.18,
+        32.48,
+        31.3
+      ],
+      "evidenceId": "w33",
+      "highestRoofVertexWithin4mM": 32.625
+    },
+    {
+      "id": "osm-1661389262-86318e5dd1a6d2c5",
+      "center": [
+        12.336686,
+        45.436412
+      ],
+      "heightM": 12,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23462.pbf"
+      ],
+      "evidenceId": "e100",
+      "highestRoofVertexWithin4mM": 12.125
+    },
+    {
+      "id": "epfl1808-15802",
+      "center": [
+        12.332791,
+        45.432453
+      ],
+      "heightM": 8,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23463.pbf"
+      ],
+      "evidenceId": "w22",
+      "highestRoofVertexWithin4mM": 8.125
+    },
+    {
+      "id": "epfl1808-15819",
+      "center": [
+        12.336075,
+        45.432982
+      ],
+      "heightM": 31.3,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "C",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23463.pbf"
+      ],
+      "capRiseM": 15.7,
+      "evidenceId": "w23",
+      "highestRoofVertexWithin4mM": 47
+    },
+    {
+      "id": "osm-7772233822-b93d68e722cba9d2",
+      "center": [
+        12.343812,
+        45.429481
+      ],
+      "heightM": 41.7,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35015/23463.pbf"
+      ],
+      "evidenceId": "k1",
+      "highestRoofVertexWithin4mM": 68.8125
+    },
+    {
+      "id": "osm-3978244592-6130e9187370a4aa",
+      "center": [
+        12.343812,
+        45.429482
+      ],
+      "heightM": 55.5,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35015/23463.pbf"
+      ],
+      "capRiseM": 13.3,
+      "evidenceId": "k1",
+      "highestRoofVertexWithin4mM": 68.8125
+    }
+  ],
+  "assertionsChecked": 60,
+  "sourceChecks": [
+    {
+      "source": "Cesare Augusto Levi, I campanili di Venezia (1890)",
+      "pages": [
+        {
+          "page": 20,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n21/mode/1up"
+        },
+        {
+          "page": 42,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n43/mode/1up"
+        },
+        {
+          "page": 78,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n79/mode/1up"
+        },
+        {
+          "page": 86,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n87/mode/1up"
+        },
+        {
+          "page": 99,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n100/mode/1up"
+        },
+        {
+          "page": 100,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n101/mode/1up"
+        },
+        {
+          "page": 105,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n106/mode/1up"
+        }
+      ]
+    },
+    {
+      "source": "EPFL Venice 1808 land register, Sommarioni",
+      "url": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+      "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
+    },
+    {
+      "source": "ARPAV CTRN Edifici, local survey extract",
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    {
+      "source": "Dated church history, revision 148023366",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santo_Stefano_(Venezia%2C_San_Marco)&oldid=148023366"
+    },
+    {
+      "source": "Dated church history, revision 148264495",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Salvador&oldid=148264495"
+    },
+    {
+      "source": "Dated church history, revision 150720917",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Mois%C3%A8&oldid=150720917"
+    },
+    {
+      "source": "Dated church history, revision 152659218",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Bartolomeo_(Venezia)&oldid=152659218"
+    }
+  ],
+  "assetSha256": {
+    "public/city/tiles/16/35012/23462.pbf": "1b305b22326ca3f2f2792eac8477079fa845c4d5dc21f83605542b18de5d380e",
+    "public/city/tiles/16/35013/23461.pbf": "b68730ec352f9daf8a6a7b55fb98293e740c0de61443267fa87b136259dbb90c",
+    "public/city/tiles/16/35013/23462.pbf": "290d7efd11b272938398ea3c38d2b84fc06871055f113dc00e2629cf86e0a343",
+    "public/city/tiles/16/35013/23463.pbf": "95304266b0795c5e25c0634a039bf7b97f8f919f21fca17f59afda98757a8d63",
+    "public/city/tiles/16/35015/23463.pbf": "61639e90e9b81decf01a8d952257269e9aa1189ced548b762ade119d9d9d809e"
+  },
+  "assetGitObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "public/city/shore": "ea02834a8dda4b534cc02deed546d8aa02c0ad58",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "visual": [
+    {
+      "key": "san-marco-c1886-overview",
+      "locale": "en",
+      "cam": [
+        12.3345,
+        45.4345,
+        14.6,
+        35,
+        78
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-marco-c1886-boundary",
+      "locale": "it",
+      "cam": [
+        12.32894,
+        45.43169,
+        17.05,
+        52,
+        238
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-marco-c1886-1661389262-plain",
+      "locale": "en",
+      "cam": [
+        12.336686,
+        45.436592,
+        17.25,
+        47,
+        12
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-marco-c1886-1661389262-en",
+      "locale": "en",
+      "cam": [
+        12.336686,
+        45.436412,
+        18,
+        52,
+        225
+      ],
+      "id": "osm-1661389262-86318e5dd1a6d2c5"
+    },
+    {
+      "key": "san-marco-c1886-1661389262-it",
+      "locale": "it",
+      "cam": [
+        12.336686,
+        45.436412,
+        18,
+        52,
+        225
+      ],
+      "id": "osm-1661389262-86318e5dd1a6d2c5"
+    }
+  ],
+  "uiRecheck": [
+    {
+      "locale": "en",
+      "recordId": "c1886 / osm-1661389262-86318e5dd1a6d2c5",
+      "url": "/?view=3d&era=c1886&place=ponte-di-rialto&cam=12.336686%2C45.436412%2C18%2C52%2C225&inspect=height&building=osm-1661389262-86318e5dd1a6d2c5"
+    },
+    {
+      "locale": "it",
+      "recordId": "c1886 / osm-1661389262-86318e5dd1a6d2c5",
+      "url": "/it/?view=3d&era=c1886&place=ponte-di-rialto&cam=12.336686%2C45.436412%2C18%2C52%2C225&inspect=height&building=osm-1661389262-86318e5dd1a6d2c5"
+    }
+  ],
+  "note": {
+    "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+    "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final evidence review · San Marco",
+    "date": "2026-12-09",
+    "note": {
+      "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+      "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+    },
+    "record": "/reviews/district-audits/san-marco-c1886-independent-i9.json"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "area": "castello",
+  "edition": "c1346",
+  "key": "castello/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Castello",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The early Riva now follows the landward edge of the reconstructed basin. The former alignment put 1,221.3 m² on channel water. The replacement leaves 0.23 m² along the shared edge in each of the three water scenarios, within the 1 m² geometry tolerance. The independent canal overlay meets it along a 0.008 m² sliver and no Castello block intersects it. The four re-exported Castello features retain their grades.",
+    "it": "Il primo passaggio sulla Riva segue il lato di terra del bacino ricostruito. Il tracciato precedente occupava 1.221,3 m² di canale. Al nuovo tracciato restano 0,23 m² sul bordo condiviso in tutti e tre gli scenari, entro la tolleranza geometrica di 1 m². La sovrapposizione con il distinto strato dei rii è di 0,008 m² e nessun isolato di Castello interseca il passaggio. I quattro elementi riesportati di Castello conservano i loro gradi."
+  },
+  "record": "/reviews/district-audits/castello-c1346-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/castello-c1346-independent-final-recheck-basin.json",
+  "method": {
+    "en": "Compared all exported c. 1346 block and canal features against the previous bake, joined on feature ID, and intersected their actual polygons in UTM 33N. Checked the district overview, boundary and close cameras, and clicked the changed roof-unit record on the map in English and Italian. The c. 1200 canal features are identical on decoding.",
+    "it": "Confronto per identificativo di tutti gli isolati e rii esportati del 1346 circa con la precedente elaborazione e intersezione dei poligoni in UTM 33N. Esaminate le visuali d’insieme, di confine e di dettaglio e aperta sulla mappa la scheda della falda modificata, in italiano e in inglese. I rii del 1200 circa sono identici dopo la decodifica."
+  },
+  "checked": {
+    "changedBlocks": [
+      {
+        "id": "c1346-block-22f4746a21c9ee8d",
+        "kind": "block-group",
+        "symmetricDifferenceM2": 5.534
+      },
+      {
+        "id": "c1346-epfl1808-9742-block-22f4746a21c9ee8d",
+        "kind": "open-plot",
+        "symmetricDifferenceM2": 0.883
+      },
+      {
+        "id": "c1346-epfl1808-9747-block-22f4746a21c9ee8d",
+        "kind": "roof-unit",
+        "symmetricDifferenceM2": 1.697
+      },
+      {
+        "id": "c1346-epfl1808-9749-block-22f4746a21c9ee8d",
+        "kind": "open-plot",
+        "symmetricDifferenceM2": 0.28
+      }
+    ],
+    "clicksOnChangedRoofUnits": [
+      {
+        "id": "c1346-epfl1808-9747-block-22f4746a21c9ee8d",
+        "locale": "en",
+        "url": "/?view=3d&era=c1346&cam=12.34996014429722%2C45.438129849999996%2C18%2C0%2C0",
+        "pixelOffsetFromMapCentre": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "c1346-epfl1808-9747-block-22f4746a21c9ee8d",
+        "locale": "it",
+        "url": "/it/?view=3d&era=c1346&cam=12.34996014429722%2C45.438129849999996%2C18%2C0%2C0",
+        "pixelOffsetFromMapCentre": [
+          0,
+          0
+        ]
+      }
+    ],
+    "riva": {
+      "areaM2": 1413.73,
+      "groundM2ByScenario": {
+        "low": 1413.502,
+        "working": 1413.502,
+        "high": 1413.502
+      },
+      "channelM2ByScenario": {
+        "low": 0.23,
+        "working": 0.23,
+        "high": 0.23
+      },
+      "formerChannelM2": 1221.305,
+      "allPublishedMedievalCanalsOverlapM2": 0.0075,
+      "allCastelloBlockOverlapM2": 0,
+      "geometryToleranceM2": 1
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1346&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+      "/?view=3d&era=c1346&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+      "/?view=3d&era=c1346&cam=12.34996014429722%2C45.438129849999996%2C18%2C44%2C10",
+      "/it/?view=3d&era=c1346&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+      "/?view=3d&era=c1346&cam=12.3456%2C45.4337%2C17.7%2C45%2C0"
+    ],
+    "readerClicks": [
+      {
+        "id": "medieval-riva-schiavoni-early-quay",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1346&cam=12.346134316008813%2C45.433697800000004%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1346&cam=12.346134316008813%2C45.433697800000004%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "c1346-epfl1808-9747-block-22f4746a21c9ee8d",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1346&cam=12.34996014429722%2C45.438129849999996%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1346&cam=12.34996014429722%2C45.438129849999996%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "research/data/period-city/blocks-c1346.geojson.gz",
+    "research/data/period-city/canals-c1346.geojson.gz",
+    "research/data/early-lagoon/geometry.json",
+    "research/data/early-castello-c1346.json",
+    "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/canals-c1346.geojson.gz": "870cbef522bbb07cde823b391eea15aa93024cae",
+    "research/data/period-city/blocks-c1346.geojson.gz": "6ef3de55c2ec7c7e6ce16416e163461a28027c40",
+    "research/data/early-castello-c1346.json": "f3efcfef2903a8fb3e2da2521b196c54e6a43837",
+    "research/data/early-lagoon/geometry.json": "4dd8a8dc833a285290761e2a1ba10ac30d1608ae"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Castello",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The early Riva now follows the landward edge of the reconstructed basin. The former alignment put 1,221.3 m² on channel water. The replacement leaves 0.23 m² along the shared edge in each of the three water scenarios, within the 1 m² geometry tolerance. The independent canal overlay meets it along a 0.008 m² sliver and no Castello block intersects it. The four re-exported Castello features retain their grades.",
+      "it": "Il primo passaggio sulla Riva segue il lato di terra del bacino ricostruito. Il tracciato precedente occupava 1.221,3 m² di canale. Al nuovo tracciato restano 0,23 m² sul bordo condiviso in tutti e tre gli scenari, entro la tolleranza geometrica di 1 m². La sovrapposizione con il distinto strato dei rii è di 0,008 m² e nessun isolato di Castello interseca il passaggio. I quattro elementi riesportati di Castello conservano i loro gradi."
+    },
+    "record": "/reviews/district-audits/castello-c1346-independent-recheck-2026-12-09.json"
+  },
+  "limits": {
+    "en": "Dorigo records the ten-foot public way in 1247. Its full alignment, shore profile and endpoints in c. 1346 remain schematic. The later woodcut and the modern shoreline cannot establish a medieval surveyed route.",
+    "it": "Dorigo documenta nel 1247 il passaggio pubblico largo dieci piedi. Tracciato, profilo di riva ed estremi nel 1346 circa restano schematici. La veduta successiva e la riva attuale non documentano un tracciato medievale rilevato."
+  }
+}

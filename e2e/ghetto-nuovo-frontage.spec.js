@@ -6,10 +6,7 @@ const wall = 'osm-22985720-c726e98f86a3f8f3'
 // the memorial at the middle pick in both editions.
 const neighbour = 'osm-19269730-e7f7cb324a58f165'
 const camera = 'view=3d&place=ghetto-novo&cam=12.32656,45.44547,18.00,60,315'
-const picks = {
-  today: [[620, 278, wall], [683, 332, neighbour], [591, 321, neighbour]],
-  1997: [[632, 272, wall], [683, 332, neighbour], [591, 321, neighbour]],
-}
+const picks = [[620, 278, wall], [683, 332, neighbour], [591, 321, neighbour]]
 
 for (const [path, frontY, photographDate, todayLimits, comparisonLimits] of [
   ['/', 315, '22 May 2014', 'Dimensions, surround material and exact colours remain unresolved.',
@@ -24,7 +21,7 @@ for (const [path, frontY, photographDate, todayLimits, comparisonLimits] of [
       await page.goto(`${path}?era=${era}&${camera}`)
       await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'false')
 
-      for (const [x, y, id] of picks[era]) {
+      for (const [x, y, id] of picks) {
         await page.mouse.click(x, y)
         await expect(dialog.locator('.record-id')).toHaveText(`${era} / ${id}`)
         await expect(frontage).toHaveCount(0)

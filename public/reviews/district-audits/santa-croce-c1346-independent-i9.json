@@ -1,0 +1,455 @@
+{
+  "area": "santa-croce",
+  "edition": "c1346",
+  "key": "santa-croce/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "date": "2026-12-09",
+  "reviewer": "Independent canal and block review · Santa Croce",
+  "note": {
+    "en": "All 10 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.190 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+    "it": "Le 10 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,190 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
+  },
+  "record": "/reviews/district-audits/santa-croce-c1346-independent-i9.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "comparisonHead": "296bc87c2c5185ae6038d1491e7e7181fcb12c19",
+  "rechecks": "/reviews/district-audits/santa-croce-c1346-independent-final.json",
+  "registryEntry": {
+    "status": "passed",
+    "date": "2026-12-09",
+    "reviewer": "Independent canal and block review · Santa Croce",
+    "note": {
+      "en": "All 10 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.190 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+      "it": "Le 10 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,190 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
+    },
+    "record": "/reviews/district-audits/santa-croce-c1346-independent-i9.json"
+  },
+  "method": {
+    "en": "Compared every block and canal feature ID before and after the geometry regeneration, selected all changed outlines in the district, and measured geometry in EPSG:32633. Compared complete attribute dictionaries, component counts, validity, intersection over union, shoreline separation and symmetric difference. Clicked all affected parcels in Chrome in English and Italian and followed affected group records. The downloads in the production preview match the source files by SHA-256.",
+    "it": "Sono stati confrontati gli identificativi di tutti gli isolati e canali prima e dopo la rigenerazione, misurando ogni sagoma modificata nel sestiere in EPSG:32633. Sono stati confrontati tutti gli attributi, il numero di componenti, la validità geometrica, il rapporto fra intersezione e unione, il contatto con la riva e la differenza simmetrica. In Chrome sono state aperte le schede di tutte le particelle interessate in italiano e inglese e quelle dei relativi isolati modificati. I file pubblicati hanno gli stessi SHA-256 degli originali."
+  },
+  "changedReach": "c1346-canal-relation-1098",
+  "reachSymmetricDifferenceInsideDistrictM2": 8.2566,
+  "checks": [
+    {
+      "id": "c1346-block-9e641de7d9b814c2",
+      "kind": "block-group",
+      "position": [
+        12.3233869,
+        45.4399395
+      ],
+      "unchangedPropertiesSha256": "9b554c57a36cd1ea1ad4e4ddd7163dd734fe2b816be9ef8f6bb630cc02886f50",
+      "previousAreaM2": 27424.1711,
+      "currentAreaM2": 27424.6796,
+      "symmetricDifferenceM2": 0.7373,
+      "boundaryHausdorffM": 0.0649,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.999973
+    },
+    {
+      "id": "c1346-block-cf4ab549d1d510f0",
+      "kind": "block-group",
+      "position": [
+        12.3269629,
+        45.4418199
+      ],
+      "unchangedPropertiesSha256": "a6020344be275f51a79e157a953db700faaa0dae2c2cf7f9e3ca3611dd9faacf",
+      "previousAreaM2": 3179.4911,
+      "currentAreaM2": 3181.0485,
+      "symmetricDifferenceM2": 1.5574,
+      "boundaryHausdorffM": 0.1195,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.99951
+    },
+    {
+      "id": "c1346-block-ee0d331686c74221",
+      "kind": "block-group",
+      "position": [
+        12.3289919,
+        45.4414886
+      ],
+      "unchangedPropertiesSha256": "4690fa82c21e481507cb9874e552531958aa8d35959ee08459bc9cc63f7daa9c",
+      "previousAreaM2": 3313.7713,
+      "currentAreaM2": 3316.8315,
+      "symmetricDifferenceM2": 6.8393,
+      "boundaryHausdorffM": 0.1903,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.997939
+    },
+    {
+      "id": "c1346-epfl1808-1100-block-ee0d331686c74221",
+      "kind": "roof-unit",
+      "position": [
+        12.3292248,
+        45.4418369
+      ],
+      "unchangedPropertiesSha256": "224e59155f4aa8705fd43ef0e08e49a57cc2c5eb2e4393ccfcec0c8354bdf41a",
+      "previousAreaM2": 1190.431,
+      "currentAreaM2": 1193.1611,
+      "symmetricDifferenceM2": 2.737,
+      "boundaryHausdorffM": 0.1296,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.997706
+    },
+    {
+      "id": "c1346-epfl1808-1103-block-ee0d331686c74221",
+      "kind": "roof-unit",
+      "position": [
+        12.3290291,
+        45.4415393
+      ],
+      "unchangedPropertiesSha256": "21bac796e6a01d098b5cd290794042569dd659dea2d74bd3a35a8ee3b9471581",
+      "previousAreaM2": 436.4803,
+      "currentAreaM2": 435.9846,
+      "symmetricDifferenceM2": 1.5127,
+      "boundaryHausdorffM": 0.1886,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.996538
+    },
+    {
+      "id": "c1346-epfl1808-1104-block-ee0d331686c74221",
+      "kind": "roof-unit",
+      "position": [
+        12.3289184,
+        45.4413895
+      ],
+      "unchangedPropertiesSha256": "daa7bc32ff0b205db480f3c30e8277b520ac283ee99fa9b0087c2b3ecfc1f21b",
+      "previousAreaM2": 473.4291,
+      "currentAreaM2": 474.7868,
+      "symmetricDifferenceM2": 1.3632,
+      "boundaryHausdorffM": 0.1228,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.997129
+    },
+    {
+      "id": "c1346-epfl1808-1451-block-cf4ab549d1d510f0",
+      "kind": "roof-unit",
+      "position": [
+        12.3273168,
+        45.4420329
+      ],
+      "unchangedPropertiesSha256": "ed8e2c6c76abcd8140de167f3890e738296ee0e40631c073f1dd57e88ccdf10f",
+      "previousAreaM2": 181.9377,
+      "currentAreaM2": 182.6546,
+      "symmetricDifferenceM2": 0.7204,
+      "boundaryHausdorffM": 0.1195,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.996056
+    },
+    {
+      "id": "c1346-epfl1808-1451-way-22492-block-cf4ab549d1d510f0",
+      "kind": "roof-unit",
+      "position": [
+        12.3273977,
+        45.4419978
+      ],
+      "unchangedPropertiesSha256": "214fbd5ad1f9518db40615df4cc27cd2ef0303444b79dbcd7d901a0bdeabeacf",
+      "previousAreaM2": 99.4302,
+      "currentAreaM2": 100.1837,
+      "symmetricDifferenceM2": 0.7534,
+      "boundaryHausdorffM": 0.079,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.99248
+    },
+    {
+      "id": "c1346-epfl1808-1695-block-9e641de7d9b814c2",
+      "kind": "roof-unit",
+      "position": [
+        12.3238338,
+        45.4405602
+      ],
+      "unchangedPropertiesSha256": "aba127d5f532d5147581bb2a214286af63722e43ee13dd30cd8b4d7a93ba09c2",
+      "previousAreaM2": 41.5246,
+      "currentAreaM2": 41.4466,
+      "symmetricDifferenceM2": 0.078,
+      "boundaryHausdorffM": 0.0192,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.998122
+    },
+    {
+      "id": "c1346-epfl1808-1701-block-9e641de7d9b814c2",
+      "kind": "roof-unit",
+      "position": [
+        12.3236508,
+        45.4406017
+      ],
+      "unchangedPropertiesSha256": "0bdc3d7ab58af1c4fe4e90db40c31713d29c5fe08e1ab4d1e2232e24c81ab30e",
+      "previousAreaM2": 526.1216,
+      "currentAreaM2": 526.5957,
+      "symmetricDifferenceM2": 0.5126,
+      "boundaryHausdorffM": 0.057,
+      "shapeValid": true,
+      "newOverlapWithChangedCanalM2": 0.0,
+      "previousOverlapWithChangedCanalM2": 0.0,
+      "sameComponents": true,
+      "retainedAreaShare": 0.999027
+    }
+  ],
+  "visual": {
+    "views": [
+      {
+        "label": "overview",
+        "url": "/?era=c1346&view=3d&cam=12.3213,45.4381,14.6,35,80"
+      },
+      {
+        "label": "boundary",
+        "url": "/?era=c1346&view=3d&cam=12.32179,45.44093,16.5,52,132"
+      }
+    ],
+    "picks": [
+      {
+        "id": "c1346-epfl1808-1100-block-ee0d331686c74221",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3292248,45.4418369,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1100-block-ee0d331686c74221",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3292248,45.4418369,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1103-block-ee0d331686c74221",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3290291,45.4415393,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1103-block-ee0d331686c74221",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3290291,45.4415393,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1104-block-ee0d331686c74221",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3289184,45.4413895,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1104-block-ee0d331686c74221",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3289184,45.4413895,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-ee0d331686c74221"
+      },
+      {
+        "id": "c1346-epfl1808-1451-block-cf4ab549d1d510f0",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3273168,45.4420329,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-cf4ab549d1d510f0"
+      },
+      {
+        "id": "c1346-epfl1808-1451-block-cf4ab549d1d510f0",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3273168,45.4420329,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-cf4ab549d1d510f0"
+      },
+      {
+        "id": "c1346-epfl1808-1451-way-22492-block-cf4ab549d1d510f0",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3273977,45.4419978,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-cf4ab549d1d510f0"
+      },
+      {
+        "id": "c1346-epfl1808-1451-way-22492-block-cf4ab549d1d510f0",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3273977,45.4419978,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-cf4ab549d1d510f0"
+      },
+      {
+        "id": "c1346-epfl1808-1695-block-9e641de7d9b814c2",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3238338,45.4405602,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-9e641de7d9b814c2"
+      },
+      {
+        "id": "c1346-epfl1808-1695-block-9e641de7d9b814c2",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3238338,45.4405602,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-9e641de7d9b814c2"
+      },
+      {
+        "id": "c1346-epfl1808-1701-block-9e641de7d9b814c2",
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3236508,45.4406017,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-9e641de7d9b814c2"
+      },
+      {
+        "id": "c1346-epfl1808-1701-block-9e641de7d9b814c2",
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3236508,45.4406017,18,0,0",
+        "atOffset": [
+          0,
+          0
+        ],
+        "sourceLinks": 16,
+        "gradeRows": 6,
+        "group": "c1346 / c1346-block-9e641de7d9b814c2"
+      }
+    ]
+  },
+  "assets": {
+    "source": {
+      "research/data/period-city/blocks-c1346.geojson.gz": "3bf77df72b7b6b0d50f86a82f2bc52755b8aeb1c852918735c9b494d27230e4e",
+      "research/data/period-city/canals-c1346.geojson.gz": "8c2b29a34ba84dc9721db9e405e1e197fac5c2a2eb5ffb76e8e5631eace94765"
+    },
+    "served": {
+      "/assets/blocks-c1346.geojson-XXrKR9nW.gz": "3bf77df72b7b6b0d50f86a82f2bc52755b8aeb1c852918735c9b494d27230e4e",
+      "/assets/canals-c1346.geojson-Bg0uLUrq.gz": "8c2b29a34ba84dc9721db9e405e1e197fac5c2a2eb5ffb76e8e5631eace94765"
+    }
+  },
+  "evidenceReviewHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+  "uiRecheck": {
+    "head": "20196b64c28658c6c3a527913077ab93467a4887",
+    "scope": {
+      "en": "Reopened the saved camera in the rebased map interface, expanded Evidence and readings, opened the notes dialog and selected the recorded map feature in both languages. Moved the timeline to the adjacent edition and back and checked that the original camera was preserved.",
+      "it": "Nella nuova interfaccia è stata riaperta la vista salvata, è stata espansa la sezione delle fonti e delle letture e sono state aperte le note e la scheda dell’elemento cartografico in entrambe le lingue. Dopo il passaggio all’edizione adiacente e il ritorno a quella iniziale, l’inquadratura è rimasta la stessa."
+    },
+    "savedCameraResults": [
+      {
+        "lang": "en",
+        "url": "/?era=c1346&view=3d&cam=12.3292248,45.4418369,18,0,0",
+        "id": "c1346 / c1346-epfl1808-1100-block-ee0d331686c74221",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Evidence and readings",
+        "noteLabel": "Edition notes",
+        "notesDialogTitle": "Edition notes",
+        "notesDialogTextSha256": "b81e8e9d3b427e94fdd2c25849ce51c127e534609053286f3f31bd42b840cc72",
+        "featureCardTextSha256": "cc8d42e0a096626656e6206b69f1258dd63d806a0410ed50f3b9fbb8f57f1a36",
+        "attributeRows": 6,
+        "featureSourceLinks": 16,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      },
+      {
+        "lang": "it",
+        "url": "/it/?era=c1346&view=3d&cam=12.3292248,45.4418369,18,0,0",
+        "id": "c1346 / c1346-epfl1808-1100-block-ee0d331686c74221",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Fonti e letture",
+        "noteLabel": "Note sull’edizione",
+        "notesDialogTitle": "Note sull’edizione",
+        "notesDialogTextSha256": "7e0371cfb8e9db3eb54637dcbf3bccfef03358f417b0d040333f5bd3b17e5c01",
+        "featureCardTextSha256": "a691f623cb6fa028bc2c4dbfc446ca54882d3a7ea80c1ad9e9e1f987bf46521c",
+        "attributeRows": 6,
+        "featureSourceLinks": 16,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      }
+    ]
+  },
+  "publishedBakeRevisions": {
+    "296bc87c2c5185ae6038d1491e7e7181fcb12c19": "5545e18d93dfded34157ef3f2b5871b08a5c10e7",
+    "a5ea8f652bbf8a5b1932aa12069318302fb6cac6": "72f5d4f0a1072e065f713300276b64e6df5837ec"
+  }
+}

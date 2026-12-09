@@ -115,10 +115,14 @@
       }
     },
     "medieval-riva-schiavoni-early-quay": {
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[12.3474403,45.4334826],[12.346785,45.433625],[12.344404,45.433835],[12.342909,45.433736],[12.3422132,45.4336297],[12.342204,45.4336596],[12.3429023,45.4337663],[12.3444047,45.4338658],[12.3467942,45.433655],[12.3474531,45.4335119],[12.3474403,45.4334826]]]
+      },
       "properties": {
         "note": {
-          "en": "The 1247 decision allowed a public waterfront way ten feet wide at the documented reach. The strip indicates an access corridor towards Bragora. Its endpoints, alignment, length, bank profile and surface around 1346 remain uncertain.",
-          "it": "La decisione del 1247 autorizzava un passaggio pubblico sulla riva largo dieci piedi nel tratto documentato. La fascia indica un corridoio d’accesso verso la Bragora. Restano incerti gli estremi, il tracciato, la lunghezza, il profilo della sponda e il piano di calpestio intorno al 1346."
+          "en": "The 1247 decision allowed a public waterfront way ten feet wide at the documented reach. The strip follows the land side of the reconstructed c. 1346 basin edge towards Bragora. Its eastern end is about 58 m inland of the former alignment along the 1500 Riva. Its endpoints, alignment, length, bank profile and surface around 1346 remain uncertain.",
+          "it": "La decisione del 1247 autorizzava un passaggio pubblico sulla riva largo dieci piedi nel tratto documentato. La fascia segue verso la Bragora il lato di terra della sponda ricostruita del bacino intorno al 1346. Il suo estremo orientale è circa 58 m più a terra del precedente tracciato lungo la Riva del 1500. Restano incerti gli estremi, il tracciato, la lunghezza, il profilo della sponda e il piano di calpestio intorno al 1346."
         },
         "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "N", "appearance": "D", "date": "C"},
         "kind": "block"

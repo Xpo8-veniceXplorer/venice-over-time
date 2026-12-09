@@ -629,6 +629,10 @@ def build(extract, output=OUTPUT, overpass=None):
     osm = read_gzip(tags_path)
     records = list(bake.survey_records(bake.project))
     attached = attach_records(buildings, records)
+    # The offset CTRN tower centroid at San Giacomo dall’Orio falls on the L-shaped house
+    # around it. The two-storey house (OSM way 331813853) lies on survey unit 2839375.
+    house_survey = next(row for _, row in records if row['height_source_id'] == '2839375')
+    attached['osm-66393180-0394c13b690598e2'] = [(house_survey, False)]
     survey = {key: row for key, row in match_survey(attached).items() if not tall_part(osm.get(key, {}))}
     calibration = calibrate(survey, osm)
     today = height_estimates(buildings, areas, survey, osm, calibration['storeyHeightM'])

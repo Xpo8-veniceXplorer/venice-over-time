@@ -1,0 +1,87 @@
+{
+  "area": "castello",
+  "edition": "today",
+  "key": "castello/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Castello",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The survey reader now labels the available eaves measurement on the Castello sample. Record 2859168 reads 13.54 m in both languages and agrees with the regional source. The existing wall and historical attribution are unchanged in the tile comparison.",
+    "it": "La scheda del campione di Castello indica come quota di gronda la misura disponibile. Il record 2859168 riporta 13,54 m in entrambe le lingue, in accordo con il rilievo regionale. Nel confronto delle tessere restano invariate la sagoma e l’attribuzione cronologica."
+  },
+  "record": "/reviews/district-audits/castello-today-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "osm-23733250-dd27460ae889f587",
+        "z16AreaM2": 498.83,
+        "eavesOrWallTopM": 13.54,
+        "grades": "CBCCCC",
+        "evidence": "t1",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35016/23462.pbf",
+        "surveyId": "2859168",
+        "surveyMetres": {
+          "eaves": 13.54
+        }
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=today&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+      "/it/?view=3d&era=today&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+      "/?view=3d&era=today&cam=12.35875%2C45.43379%2C18%2C54%2C20"
+    ],
+    "readerClicks": [
+      {
+        "id": "osm-23733250-dd27460ae889f587",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=today&cam=12.3497641%2C45.4342528%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=today&cam=12.3497641%2C45.4342528%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "research/data/ctrn-venice.json.gz"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Castello",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The survey reader now labels the available eaves measurement on the Castello sample. Record 2859168 reads 13.54 m in both languages and agrees with the regional source. The existing wall and historical attribution are unchanged in the tile comparison.",
+      "it": "La scheda del campione di Castello indica come quota di gronda la misura disponibile. Il record 2859168 riporta 13,54 m in entrambe le lingue, in accordo con il rilievo regionale. Nel confronto delle tessere restano invariate la sagoma e l’attribuzione cronologica."
+    },
+    "record": "/reviews/district-audits/castello-today-independent-recheck-2026-12-09.json"
+  }
+}

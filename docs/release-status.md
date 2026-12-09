@@ -4,6 +4,12 @@ This page checks each acceptance item in the [delivery plan](citywide-3d-deliver
 
 The live [area–edition register](../research/data/city-reviews.json) and the research directory’s **Areas by date** view include subsequent decisions. The view calculates acceptance from the required stages for each edition and shows the latest recorded decision date.
 
+## Area–edition acceptance on 9 December 2026
+
+All 86 area–editions have a passing independent review. All 12 rows from 421 through c. 840 also have a passing archaeology review. The final pass closed 45 correction decisions and rechecked 16 already accepted area–editions affected by shared geometry or evidence cards. Each decision in the [live register](../research/data/city-reviews.json) points to its bilingual [review report](../public/reviews/district-audits/). The research directory links the same reports from **Areas by date**.
+
+The reports identify the map revision, source limitations and tested features. Some historical dimensions remain estimates, including the San Trovaso cupola and Santo Stefano lantern. Their source conflicts and the evidence needed to resolve them are recorded in the [city research notes](../research/notes/city/period-city.md#tower-measurements-after-the-independent-rechecks).
+
 ## Progress since this audit (coordinator, 29 November 2026)
 
 The tables below show the state at `451a0c1d`. These items have changed since:

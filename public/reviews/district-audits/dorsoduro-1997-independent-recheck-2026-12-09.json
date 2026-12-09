@@ -1,0 +1,94 @@
+{
+  "area": "dorsoduro",
+  "edition": "1997",
+  "key": "dorsoduro/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Dorsoduro",
+  "date": "2026-12-09",
+  "note": {
+    "en": "San Barnaba’s clicked record credits its plan to the 1808 parcel and the eaves measurement to CTRN 2834962. Both languages show base 0.08 m, eaves 25.42 m and relative height 25.34 m. The walls stand at 25.42 m with a flat, grade-D top; Levi’s approximately 35 m is an overall height.",
+    "it": "La scheda del campanile di San Barnaba attribuisce la sagoma alla particella del 1808 e la gronda al record CTRN 2834962. In entrambe le lingue si leggono piede 0,08 m, gronda 25,42 m e altezza relativa 25,34 m. I muri arrivano a 25,42 m, con sommità piana di grado D; i circa 35 m di Levi sono un’altezza complessiva."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1997-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "campanile-epfl1808-15992",
+        "z16AreaM2": 27.11,
+        "eavesOrWallTopM": 25.42,
+        "grades": "CCCDDC",
+        "evidence": "w36",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35011/23462.pbf",
+        "surveyId": "2834962",
+        "surveyMetres": {
+          "foot": 0.08,
+          "eaves": 25.42,
+          "height": 25.34
+        },
+        "roofMeshElevationsAtTowerTopM": [
+          25.5625
+        ]
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1997&cam=12.3244%2C45.4316%2C14.5%2C35%2C100",
+      "/it/?view=3d&era=1997&cam=12.32894%2C45.43169%2C16.4%2C52%2C305",
+      "/?view=3d&era=1997&cam=12.3256492%2C45.4332769%2C17.9%2C52%2C30"
+    ],
+    "readerClicks": [
+      {
+        "id": "campanile-epfl1808-15992",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1997&cam=12.3256492%2C45.4332769%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1997&cam=12.3256492%2C45.4332769%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "https://archive.org/details/icampanilidivene00levi/page/n21/mode/1up",
+    "research/data/ctrn-venice.json.gz"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Dorsoduro",
+    "date": "2026-12-09",
+    "note": {
+      "en": "San Barnaba’s clicked record credits its plan to the 1808 parcel and the eaves measurement to CTRN 2834962. Both languages show base 0.08 m, eaves 25.42 m and relative height 25.34 m. The walls stand at 25.42 m with a flat, grade-D top; Levi’s approximately 35 m is an overall height.",
+      "it": "La scheda del campanile di San Barnaba attribuisce la sagoma alla particella del 1808 e la gronda al record CTRN 2834962. In entrambe le lingue si leggono piede 0,08 m, gronda 25,42 m e altezza relativa 25,34 m. I muri arrivano a 25,42 m, con sommità piana di grado D; i circa 35 m di Levi sono un’altezza complessiva."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1997-independent-recheck-2026-12-09.json"
+  }
+}

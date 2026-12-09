@@ -1,0 +1,368 @@
+{
+  "area": "santa-croce",
+  "edition": "1913",
+  "key": "santa-croce/1913",
+  "stage": "independent",
+  "status": "passed",
+  "date": "2026-12-09",
+  "reviewer": "Independent tower and watercourse review · Santa Croce",
+  "note": {
+    "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+    "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+  },
+  "record": "/reviews/district-audits/santa-croce-1913-independent-i9.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i8.json",
+  "scope": "Targeted independent recheck of the failed attributes and changed features recorded by the previous review, including the affected present editions. The preceding sample and its other findings are retained.",
+  "method": "Filtered the buildings layer of the published PBF tiles for the feature ID and active edition interval. United z16 geometry, decoded overview cap tiers at z12–16, tested the centroids of actual roof triangles against the clipped wall polygons and required at least one vertex within 0.30 m of that wall’s eaves to isolate touching surfaces. At zooms 12–13, tile quantisation removes subpixel tiers from the smallest caps. The English and Italian feature records were rendered and both district cameras checked. Survey values are elevations in metres. Levi states overall heights. Their distinction and the previous one-storey discrepancy rule govern the historical height grades.",
+  "fixedCauses": [
+    "house-drawn-as-tower",
+    "tower-rule-ctrn",
+    "levi-height",
+    "rio-novo-slivers"
+  ],
+  "checks": [
+    {
+      "feature": "Giacomo house",
+      "id": "osm-66393180-0394c13b690598e2",
+      "disposition": "The present house outline is absent from the historical towers."
+    },
+    {
+      "feature": "Giacomo tower",
+      "id": "osm-4500894290-dcb88ae348b76441",
+      "ctrn": "2839384",
+      "referenceSurveyM": {
+        "piede": 1.19,
+        "gronda": 31.76,
+        "altezza": 30.57
+      },
+      "leviPage": 40,
+      "leviReportedOverallM": 44,
+      "wall": {
+        "height": 31.76,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-persisted",
+        "height_source_id": "2839384",
+        "survey_foot_m": 1.19,
+        "survey_eaves_m": 31.76,
+        "survey_height_m": 30.57,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "c43",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "D",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 42.33,
+        "fragments": 1,
+        "osmWay": 815803981,
+        "osmVersion": 1,
+        "osmAreaM2": 44.04,
+        "osmIou": 0.955
+      },
+      "mesh": {
+        "lowestVertexM": 31.75,
+        "highestVertexM": 33.75,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 3,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1913 / osm-4500894290-dcb88ae348b76441",
+          "sha256": "5ca11d37361f6658fd9ec5d8f930680f134affddfffc18c08d8de38bb9bb1f72",
+          "sources": 15
+        },
+        "it": {
+          "id": "1913 / osm-4500894290-dcb88ae348b76441",
+          "sha256": "1fee1ad0016f1d588e2e99e19f420da8298c7b5a7a8feeeecb82357c3e3159e9",
+          "sources": 15
+        }
+      }
+    },
+    {
+      "feature": "Simeon",
+      "id": "osm-18047380-826c20879b56eb0f",
+      "ctrn": "2842265",
+      "referenceSurveyM": {
+        "piede": 1.19,
+        "gronda": 22.59,
+        "altezza": 21.4
+      },
+      "leviPage": 103,
+      "leviReportedOverallM": 23,
+      "wall": {
+        "height": 22.59,
+        "base": 0,
+        "gable_across_rise": 0,
+        "height_source": "period-city-persisted",
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "c62",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "D",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 25.39,
+        "fragments": 2
+      },
+      "mesh": {
+        "lowestVertexM": 22.75,
+        "highestVertexM": 22.75,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "1913 / osm-18047380-826c20879b56eb0f",
+          "sha256": "6edf497e2a48a4e603fcb6c5fd63c95f57a27a18e9f36af3687718fcb6a27436",
+          "sources": 13
+        },
+        "it": {
+          "id": "1913 / osm-18047380-826c20879b56eb0f",
+          "sha256": "d3875200a9c2248705fa711743e8a52f202caa52360bc6c03d3362050d2827e9",
+          "sources": 13
+        }
+      }
+    }
+  ],
+  "visual": {
+    "geometryViewsHead": "296bc87c2c5185ae6038d1491e7e7181fcb12c19",
+    "pickedReaderHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+    "fixedAndCloseViews": [
+      {
+        "era": "1913",
+        "label": "overview",
+        "url": "/?era=1913&view=3d&cam=12.3213%2C45.4381%2C14.6%2C35%2C80"
+      },
+      {
+        "era": "1913",
+        "label": "boundary",
+        "url": "/?era=1913&view=3d&cam=12.32179%2C45.44093%2C16.5%2C52%2C132"
+      },
+      {
+        "era": "1913",
+        "label": "rio-novo",
+        "url": "/?era=1913&view=3d&cam=12.31985%2C45.43752%2C17.7%2C28%2C8"
+      },
+      {
+        "era": "1913",
+        "label": "giacomo",
+        "url": "/?era=1913&view=3d&cam=12.327323%2C45.440323%2C17.8%2C51%2C125"
+      }
+    ],
+    "mapPicks": [
+      {
+        "era": "1913",
+        "lang": "en",
+        "target": "Giacomo tower",
+        "url": "/?era=1913&view=3d&cam=12.327323%2C45.440323%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1913 / osm-4500894290-dcb88ae348b76441",
+        "readerSources": 38
+      },
+      {
+        "era": "1913",
+        "lang": "it",
+        "target": "Giacomo tower",
+        "url": "/it/?era=1913&view=3d&cam=12.327323%2C45.440323%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1913 / osm-4500894290-dcb88ae348b76441",
+        "readerSources": 38
+      }
+    ]
+  },
+  "registryEntry": {
+    "status": "passed",
+    "date": "2026-12-09",
+    "reviewer": "Independent tower and watercourse review · Santa Croce",
+    "note": {
+      "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+      "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+    },
+    "record": "/reviews/district-audits/santa-croce-1913-independent-i9.json"
+  },
+  "sourceChecks": {
+    "levi1890": "I campanili di Venezia, original scan with page OCR, compared at the printed pages in checks. A reading gives the overall tower height unless further qualified.",
+    "ctrnSnapshot": {
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    "modernWays": {
+      "house": 331813853,
+      "houseLevels": 2,
+      "towerPart": 815803981,
+      "towerEnclosure": 138841821
+    }
+  },
+  "adjacentHouseTowerOverlapM2": null,
+  "rioNovo": {
+    "method": "Projected the pinned 1808 water polygons, decoded z14 modern water and all active ground and water revisions to EPSG:32633. The point must lie on the appropriate displayed surface. A preserved canal must remain connected for at least 30 m, the width of the Tre Ponti junction. Projected areas are in square metres. The 1808 bank line is an approximation for earlier editions.",
+    "registerGeometrySha256": "144775c748b0bac22b7388ad603f8c5d0dc9513f31e99f2b46a4215fb5aacc8d",
+    "measurements": [
+      {
+        "coordinates": [
+          12.31971,
+          45.43703
+        ],
+        "register": [
+          "way/19795"
+        ],
+        "distanceFromWaterM": 0.0,
+        "modern": true,
+        "cadastreConnectedReachWithin30m": 435.1,
+        "cadastreConnectsBeyond30m": true,
+        "drawnWater": true,
+        "sameReachAreaWithin30m": 816.4,
+        "reaches30mFromPoint": true,
+        "connectedDrawnAreaM2": 109374.9,
+        "overlapWith1808OfReachWithin30m": 0.944,
+        "landCovers": []
+      },
+      {
+        "coordinates": [
+          12.31988,
+          45.43746
+        ],
+        "register": [],
+        "distanceFromWaterM": 31.75,
+        "modern": true,
+        "cadastreConnectedReachWithin30m": 0,
+        "cadastreConnectsBeyond30m": false,
+        "drawnWater": false,
+        "sameReachAreaWithin30m": 0.0,
+        "reaches30mFromPoint": false,
+        "connectedDrawnAreaM2": 0.0,
+        "overlapWith1808OfReachWithin30m": null,
+        "landCovers": [
+          "rio-novo-cut-before"
+        ]
+      },
+      {
+        "coordinates": [
+          12.3197,
+          45.43821
+        ],
+        "register": [],
+        "distanceFromWaterM": 25.88,
+        "modern": true,
+        "cadastreConnectedReachWithin30m": 0,
+        "cadastreConnectsBeyond30m": false,
+        "drawnWater": false,
+        "sameReachAreaWithin30m": 0.0,
+        "reaches30mFromPoint": false,
+        "connectedDrawnAreaM2": 0.0,
+        "overlapWith1808OfReachWithin30m": null,
+        "landCovers": [
+          "rio-novo-cut-before"
+        ]
+      },
+      {
+        "coordinates": [
+          12.32002,
+          45.43702
+        ],
+        "register": [
+          "way/17407"
+        ],
+        "distanceFromWaterM": 0.0,
+        "modern": true,
+        "cadastreConnectedReachWithin30m": 363.6,
+        "cadastreConnectsBeyond30m": true,
+        "drawnWater": true,
+        "sameReachAreaWithin30m": 363.3,
+        "reaches30mFromPoint": true,
+        "connectedDrawnAreaM2": 694.1,
+        "overlapWith1808OfReachWithin30m": 0.999,
+        "landCovers": []
+      }
+    ],
+    "opening": "IUAV Archivio Progetti, Il cantiere di Eugenio Miozzi, photographs 19 and 22 caption the Tre Ponti construction and adjoining excavation 1932–33. The Ordine degli Ingegneri di Venezia’s Miozzi seminar explicitly dates inauguration of the Canal Piccolo, later Rio Novo, to 25 April 1933. Both are listed in the Rio Novo event record.",
+    "sources": [
+      "research/data/period-city/events.json",
+      "research/data/district-work/santa-croce-1997-west-and-housing.json"
+    ],
+    "sourceChecksums": {
+      "IUAV catalogue HTML": "9cd183289d7dae43d0d2f3cbac3b86fa93249ad43989187675b5bbc5b38adef8",
+      "Miozzi seminar PDF": "804eca4e1e968ccb46d363b9ef213f789b31a00ee5ec5dfc32e123748ea690d3"
+    }
+  },
+  "assetSha256": {
+    "public/city/revisions.geojson": "0dab90f7468e9cf8e4d249575edb90dad45358b164ca10d4100eedb017c7efac",
+    "public/city/tiles/16/35011/23460.pbf": "cd39eec24e1d08e631acb55b2950fb690780a14d0454c4a3b00b4f26176894cb",
+    "public/city/tiles/16/35011/23461.pbf": "0eb4fa22c63c569713f22df2fedca10c1e4071dfbb6072ca9268422112ff9c54",
+    "public/city/tiles/16/35012/23461.pbf": "d0ac8c38bd5e258a2e62e6301f94b3185491e506cf92e0bc505828ec4a1181d0",
+    "public/modern/14/8751/5864.pbf": "5f2f5dd413209c906d44ad84925a6746d0efc70cb0c59eb9dc4d656e4c2ad3f1",
+    "public/modern/14/8751/5865.pbf": "46ad9e5e4d39c516d33bfe701db535d7e99b6cb3ea3910b538a35b8ca8671eac",
+    "public/modern/14/8751/5866.pbf": "376f2506b24a6e146c2727f629963f9a5ec444dd3d962744b33672bacddf6c22",
+    "public/modern/14/8752/5864.pbf": "8e053c8c4259f9e3479bc7652d6f0a9450a309a60a2c4fe31b7174d5abdb5c40",
+    "public/modern/14/8752/5865.pbf": "53a8fbecd2a5c510055fb33a88e00b094dfef9fb6d6a86080f4f92d9dfcd2748",
+    "public/modern/14/8752/5866.pbf": "63a49ffb4660220d4b5981f7f42933cdfe75f96f6983b4c338d997256884f878",
+    "public/modern/14/8753/5864.pbf": "4c773f991e44979ecfebe8f8fb15d54f8d6c18120f93d7b503492af8e3411408",
+    "public/modern/14/8753/5865.pbf": "8a6da883c1229c03ff3cb767c687593183aa6c4c7c2f6d5eff537d7a54e4b675",
+    "public/modern/14/8753/5866.pbf": "699de22de98494c250e1e56b635a38615b58fddcd698ed743d8fa8d434540289",
+    "public/roofscape/-1080_540.json.gz": "c23b999cfac4a847793ff98160b5ba8fe0aedd48240216dc4990426c9bb4c8fc"
+  },
+  "evidenceReviewHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+  "uiRecheck": {
+    "head": "20196b64c28658c6c3a527913077ab93467a4887",
+    "scope": {
+      "en": "Reopened the saved camera in the rebased map interface, expanded Evidence and readings, opened the notes dialog and selected the recorded map feature in both languages. Moved the timeline to the adjacent edition and back and checked that the original camera was preserved.",
+      "it": "Nella nuova interfaccia è stata riaperta la vista salvata, è stata espansa la sezione delle fonti e delle letture e sono state aperte le note e la scheda dell’elemento cartografico in entrambe le lingue. Dopo il passaggio all’edizione adiacente e il ritorno a quella iniziale, l’inquadratura è rimasta la stessa."
+    },
+    "savedCameraResults": [
+      {
+        "lang": "en",
+        "url": "/?era=1913&view=3d&cam=12.327323%2C45.440323%2C18%2C0%2C0",
+        "id": "1913 / osm-4500894290-dcb88ae348b76441",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Evidence and readings",
+        "noteLabel": "Edition notes",
+        "notesDialogTitle": "Edition notes",
+        "notesDialogTextSha256": "2f5b1e4c5924874d96448e1ad16e235b70106c4042781a6cf0aeadf497e0d351",
+        "featureCardTextSha256": "15497709012268b6c2a59ccbe4fcf4bac91fe433855be44bc152ccb0159e9893",
+        "attributeRows": 6,
+        "featureSourceLinks": 38,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      },
+      {
+        "lang": "it",
+        "url": "/it/?era=1913&view=3d&cam=12.327323%2C45.440323%2C18%2C0%2C0",
+        "id": "1913 / osm-4500894290-dcb88ae348b76441",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Fonti e letture",
+        "noteLabel": "Note sull’edizione",
+        "notesDialogTitle": "Note sull’edizione",
+        "notesDialogTextSha256": "e6958f572e85acc4bfad8868965e5afe8d4a9743b217c5b2dc9bd16f51fb1050",
+        "featureCardTextSha256": "c55d88279d10fa90d57cb95f5107d95d9f2e431bf92c6b317e18eea8bcd5c868",
+        "attributeRows": 6,
+        "featureSourceLinks": 38,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      }
+    ]
+  },
+  "publishedBakeRevisions": {
+    "296bc87c2c5185ae6038d1491e7e7181fcb12c19": "5545e18d93dfded34157ef3f2b5871b08a5c10e7",
+    "a5ea8f652bbf8a5b1932aa12069318302fb6cac6": "72f5d4f0a1072e065f713300276b64e6df5837ec"
+  }
+}

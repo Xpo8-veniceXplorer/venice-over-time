@@ -1,0 +1,210 @@
+{
+  "area": "san-polo",
+  "edition": "today",
+  "key": "san-polo/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final evidence review · San Polo",
+  "date": "2026-12-09",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "evidenceReviewHead": "72f5d4f0a1072e065f713300276b64e6df5837ec",
+  "rechecks": "/reviews/district-audits/san-polo-today-independent-final-recheck-i8.json",
+  "record": "/reviews/district-audits/san-polo-today-independent-i9.json",
+  "method": "Decoded the final z16 building polygons by edition interval. Checked the actual wall attributes and both evidence-card translations. Compared the published roofs, parcel register, historic tower descriptions and measured eaves. Opened the saved overview and boundary in local Chrome, examined plain and height-coloured close views, then clicked the feature records again after the interface update. The four-metre roof figures sample nearby vertices and can include adjacent roofs.",
+  "scope": "Corrected features and same-cause cases from the preceding independent record. Its stable ordinary sample and unaffected findings stand.",
+  "checks": [
+    {
+      "id": "campanile-epfl1808-15912",
+      "center": [
+        12.329471,
+        45.436965
+      ],
+      "heightM": 27.42,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35012/23461.pbf",
+        "public/city/tiles/16/35012/23462.pbf"
+      ],
+      "surveyRecord": "2841160",
+      "surveyFootEavesHeightM": [
+        2.19,
+        27.42,
+        25.23
+      ],
+      "evidenceId": "w35",
+      "highestRoofVertexWithin4mM": 27.5625
+    },
+    {
+      "id": "campanile-epfl1808-14856",
+      "center": [
+        12.334493,
+        45.438848
+      ],
+      "heightM": 35.78,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23461.pbf"
+      ],
+      "surveyRecord": "2850027",
+      "surveyFootEavesHeightM": [
+        1.37,
+        35.78,
+        34.41
+      ],
+      "evidenceId": "w29",
+      "highestRoofVertexWithin4mM": 35.9375
+    }
+  ],
+  "assertionsChecked": 36,
+  "sourceChecks": [
+    {
+      "source": "Cesare Augusto Levi, I campanili di Venezia (1890)",
+      "pages": [
+        {
+          "page": 46,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n47/mode/1up"
+        },
+        {
+          "page": 90,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n91/mode/1up"
+        }
+      ]
+    },
+    {
+      "source": "EPFL Venice 1808 land register, Sommarioni",
+      "url": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+      "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
+    },
+    {
+      "source": "ARPAV CTRN Edifici, local survey extract",
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    {
+      "source": "Dated church history, revision 146649144",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Elemosinario&oldid=146649144"
+    },
+    {
+      "source": "Dated church history, revision 153269450",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Polo_(Venezia)&oldid=153269450"
+    },
+    {
+      "source": "Dated church history, revision 153607032",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Aponal&oldid=153607032"
+    }
+  ],
+  "assetSha256": {
+    "public/city/tiles/16/35012/23461.pbf": "d0ac8c38bd5e258a2e62e6301f94b3185491e506cf92e0bc505828ec4a1181d0",
+    "public/city/tiles/16/35012/23462.pbf": "1b305b22326ca3f2f2792eac8477079fa845c4d5dc21f83605542b18de5d380e",
+    "public/city/tiles/16/35013/23461.pbf": "b68730ec352f9daf8a6a7b55fb98293e740c0de61443267fa87b136259dbb90c"
+  },
+  "assetGitObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "public/city/shore": "ea02834a8dda4b534cc02deed546d8aa02c0ad58",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "visual": [
+    {
+      "key": "san-polo-today-overview",
+      "locale": "en",
+      "cam": [
+        12.33,
+        45.4375,
+        15,
+        35,
+        70
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-today-boundary",
+      "locale": "it",
+      "cam": [
+        12.33594,
+        45.43805,
+        16.4,
+        52,
+        42
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-today-14856-plain",
+      "locale": "en",
+      "cam": [
+        12.334493,
+        45.439028,
+        17.25,
+        47,
+        12
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-today-14856-en",
+      "locale": "en",
+      "cam": [
+        12.334493,
+        45.438848,
+        18,
+        52,
+        225
+      ],
+      "id": "campanile-epfl1808-14856"
+    },
+    {
+      "key": "san-polo-today-14856-it",
+      "locale": "it",
+      "cam": [
+        12.334493,
+        45.438848,
+        18,
+        52,
+        225
+      ],
+      "id": "campanile-epfl1808-14856"
+    }
+  ],
+  "uiRecheck": [
+    {
+      "locale": "en",
+      "recordId": "today / campanile-epfl1808-14856",
+      "url": "/?view=3d&era=today&place=ponte-di-rialto&cam=12.334493%2C45.438848%2C18%2C52%2C225&inspect=height&building=campanile-epfl1808-14856"
+    },
+    {
+      "locale": "it",
+      "recordId": "today / campanile-epfl1808-14856",
+      "url": "/it/?view=3d&era=today&place=ponte-di-rialto&cam=12.334493%2C45.438848%2C18%2C52%2C225&inspect=height&building=campanile-epfl1808-14856"
+    }
+  ],
+  "note": {
+    "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+    "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final evidence review · San Polo",
+    "date": "2026-12-09",
+    "note": {
+      "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+      "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
+    },
+    "record": "/reviews/district-audits/san-polo-today-independent-i9.json"
+  }
+}

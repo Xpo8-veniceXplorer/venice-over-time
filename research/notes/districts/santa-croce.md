@@ -51,6 +51,14 @@ The c. 1729 San Stae alignment separately translates Ughi’s church symbol at (
 
 The district shoreline, principal canals, parcel fabric and landmark volumes remain incomplete. Rights and dates for archival additions, alignment at the Cannaregio and Dorsoduro boundaries, and historical and Italian-language review remain open.
 
+## The Rio Novo before the 1932–33 cut
+
+Two small inlets of the modern canal lie on land in the 1808 register alongside the present Giardino Papadopoli. In the z14 water layer the disconnected patches at 12.31988° E, 45.43746° N and 12.31970° E, 45.43821° N cover 74.9 and 65.2 m². The registered western reach of the canal includes both inlets within one metre of tile quantisation. Editions from 1500 to 1913 cover the intersections of this reach, modern water and the registered 1808 land. The inauguration photograph dates the opening to 25 April 1933. [Western water outline](../../data/district-work/santa-croce-1997-west-and-housing.json) · [1808 geometry and checksum](../../../public/cadastre/source.json) · [Rio Novo event and inauguration record](../../data/period-city/events.json)
+
+At Tre Ponti the two southern points questioned in the Santa Croce review fall in water already mapped in 1808. The point at 12.31971° E, 45.43703° N lies in water polygon `way/19795` on the Rio delle Burchielle. The point at 12.32002° E, 45.43702° N lies in water polygon `way/17407` at the junction. The cadastral checks use the polygon coordinates from the pinned EPFL vector edition. The pre-cut ground mask preserves those two reaches. [Santa Croce recheck](../../../public/reviews/district-audits/santa-croce-1846-independent-final-recheck-i8.json) · [Rio delle Burchielle centreline, version 6](https://www.openstreetmap.org/way/178854220/history/6)
+
+Nel tratto occidentale del rio Novo, due piccole insenature moderne di 74,9 e 65,2 m² ricadono su terreno nel catasto del 1808. Le edizioni fino al 1913 le rappresentano come terra. Ai Tre Ponti le altre due localizzazioni discusse nella verifica ricadono invece nelle aree d’acqua `way/19795` e `way/17407` dello stesso catasto. Il rio delle Burchielle e la sua confluenza restano leggibili prima dello scavo del rio Novo.
+
 ## San Zan Degolà, Campo San Stae and the 1997 waterfront
 
 In the Cleveland impression, `S.` and `Iō. dego` flank the tall campanile east of the rio beside the crossing. They identify San Giovanni Decollato (San Zan Degolà) in the 1500 woodcut, at grade B for the named site and depicted tower. The precinct detail occupies x 7340–7974, y 3945–4449 on the 31,686 × 15,253 master. The tower’s base and dimensions remain unresolved. The crossing site is 4.0 m from its later mapped position in the local fit with the inland San Giacomo anchor and 132.7 m away in the shore-only fit. This sensitivity limits the comparison to precinct scale. [Cleveland print](https://www.clevelandart.org/art/1949.565) · [Ughi’s plan](https://www.loc.gov/item/2006629148/)

@@ -1,0 +1,671 @@
+{
+  "area": "cannaregio",
+  "edition": "1997",
+  "key": "cannaregio/1997",
+  "stage": "independent",
+  "status": "passed",
+  "date": "2026-12-09",
+  "reviewer": "Independent tower and watercourse review · Cannaregio",
+  "note": {
+    "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+    "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
+  },
+  "record": "/reviews/district-audits/cannaregio-1997-independent-i9.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/cannaregio-1997-independent-final-recheck-i8.json",
+  "scope": "Targeted independent recheck of the failed attributes and changed features recorded by the previous review, including the affected present editions. The preceding sample and its other findings are retained.",
+  "method": "Filtered the buildings layer of the published PBF tiles for the feature ID and active edition interval. United z16 geometry, decoded overview cap tiers at z12–16, tested the centroids of actual roof triangles against the clipped wall polygons and required at least one vertex within 0.30 m of that wall’s eaves to isolate touching surfaces. At zooms 12–13, tile quantisation removes subpixel tiers from the smallest caps. The English and Italian feature records were rendered and both district cameras checked. Survey values are elevations in metres. Levi states overall heights. Their distinction and the previous one-storey discrepancy rule govern the historical height grades.",
+  "fixedCauses": [
+    "volume-card"
+  ],
+  "checks": [
+    {
+      "feature": "Fosca",
+      "id": "campanile-epfl1808-15839",
+      "ctrn": "2832049",
+      "referenceSurveyM": {
+        "piede": 0.9,
+        "gronda": 28.73,
+        "altezza": 27.83
+      },
+      "leviPage": 34,
+      "leviReportedOverallM": 31,
+      "wall": {
+        "height": 28.73,
+        "base": 0,
+        "gable_across_rise": 0,
+        "height_source": "arpav-ctrn-edifici",
+        "height_source_id": "2832049",
+        "survey_foot_m": 0.9,
+        "survey_eaves_m": 28.73,
+        "survey_height_m": 27.83,
+        "evidence_id": "w31",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "D",
+        "appearance_grade": "D",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 30.44,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 28.875,
+        "highestVertexM": 28.875,
+        "triangles": 6
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "1997 / campanile-epfl1808-15839",
+          "sha256": "b4a1b884b591a80b6c39f38159ea41bec59f3225269790d0386223c3dfdaf828",
+          "sources": 14,
+          "reportedSurveyTriple": true
+        },
+        "it": {
+          "id": "1997 / campanile-epfl1808-15839",
+          "sha256": "1866435ae376492ac3aae3d482ef6b10b383c51ce7946bd456a574cbb779dc75",
+          "sources": 14,
+          "reportedSurveyTriple": true
+        }
+      }
+    },
+    {
+      "feature": "Canciano",
+      "id": "osm-1388037940-0405fc2f9fe0a4f2",
+      "ctrn": "2851383",
+      "referenceSurveyM": {
+        "record": "2851383",
+        "gronda": 30.52,
+        "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      },
+      "leviPage": 22,
+      "leviReportedOverallM": 21,
+      "wall": {
+        "height": 30.52,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-1997",
+        "height_source_id": "2851383",
+        "survey_eaves_m": 30.52,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y107",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 29.86,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 30.5,
+        "highestVertexM": 32.5,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-1388037940-0405fc2f9fe0a4f2",
+          "sha256": "ab8a0c61037279e2b1f4a0bd344c185f0505fdebe698e7533ca4c86139bb2a37",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-1388037940-0405fc2f9fe0a4f2",
+          "sha256": "931528d73c5f06a619aea07a2cbfe4dfa38438449072e3ca7a3dd2ae46d27e45",
+          "sources": 18
+        }
+      }
+    },
+    {
+      "feature": "Sofia",
+      "id": "osm-20658830-2f13b6c0f723ed73",
+      "ctrn": "2850405",
+      "referenceSurveyM": {
+        "piede": 1.11,
+        "gronda": 19.21,
+        "altezza": 18.1
+      },
+      "leviPage": 104,
+      "leviReportedOverallM": 18,
+      "wall": {
+        "height": 19.21,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-1997",
+        "height_source_id": "2850405",
+        "survey_foot_m": 1.11,
+        "survey_eaves_m": 19.21,
+        "survey_height_m": 18.1,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y112",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 19.85,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 19.1875,
+        "highestVertexM": 21.1875,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-20658830-2f13b6c0f723ed73",
+          "sha256": "7812cda3a8ac19a329dc599aabaee38a8e2890a63ae4273f507ca30f9e3eb97e",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-20658830-2f13b6c0f723ed73",
+          "sha256": "86a95c8522660d2e1982eea69c7ae3c6d316e6aabad5b34032aa8bb84dd81516",
+          "sources": 18
+        }
+      }
+    },
+    {
+      "feature": "Giobbe",
+      "id": "osm-8166372842-9cd9f51fe56ae781",
+      "ctrn": "2827724",
+      "referenceSurveyM": {
+        "piede": 1.6,
+        "gronda": 29.37,
+        "altezza": 27.77
+      },
+      "leviPage": 41,
+      "leviReportedOverallM": 46,
+      "wall": {
+        "height": 29.37,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-1997",
+        "height_source_id": "2827724",
+        "survey_foot_m": 1.6,
+        "survey_eaves_m": 29.37,
+        "survey_height_m": 27.77,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y116",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 28.53,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 29.375,
+        "highestVertexM": 31.375,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-8166372842-9cd9f51fe56ae781",
+          "sha256": "4ad0b8b81642f306e4653f66361279bd053b4cf2ad82d36ed382d2ab2701fd48",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-8166372842-9cd9f51fe56ae781",
+          "sha256": "6f813acfa75058d86466f90e103e7f1baf7a582eca36f22ced32226ad895883d",
+          "sources": 18
+        }
+      }
+    },
+    {
+      "feature": "Gesuiti",
+      "id": "osm-1388042320-4dca5faee7e96da0",
+      "ctrn": "2859816",
+      "referenceSurveyM": {
+        "piede": 1.43,
+        "gronda": 40.26,
+        "altezza": 38.83
+      },
+      "leviPage": 39,
+      "leviReportedOverallM": 20,
+      "wall": {
+        "height": 40.26,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-1997",
+        "height_source_id": "2859816",
+        "survey_foot_m": 1.43,
+        "survey_eaves_m": 40.26,
+        "survey_height_m": 38.83,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y108",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 74.63,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 40.25,
+        "highestVertexM": 42.25,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 4,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-1388042320-4dca5faee7e96da0",
+          "sha256": "71cd9d7f71464533a1dc28fd7610dce1e2e3288db764ee707b9e773f32b2d629",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-1388042320-4dca5faee7e96da0",
+          "sha256": "fadae6573157f9584424d790a03bbda6d42f51ee8083b9030341c8ed7d02615c",
+          "sources": 18
+        }
+      }
+    },
+    {
+      "feature": "Grisostomo",
+      "id": "osm-1629510362-14bba8ce62308626",
+      "ctrn": "2850893",
+      "referenceSurveyM": {
+        "piede": 1.68,
+        "gronda": 25.26,
+        "altezza": 23.58
+      },
+      "leviPage": 47,
+      "leviReportedOverallM": 21,
+      "wall": {
+        "height": 25.26,
+        "base": 0,
+        "taper_rise": 1.6,
+        "height_source": "period-city-1997",
+        "height_source_id": "2850893",
+        "survey_foot_m": 1.68,
+        "survey_eaves_m": 25.26,
+        "survey_height_m": 23.58,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y110",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 18.7,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 25.25,
+        "highestVertexM": 26.875,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 1,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-1629510362-14bba8ce62308626",
+          "sha256": "914698252cfaf398c4a1310ed533d607e7771b3f87f8a742c8cf38585e711371",
+          "sources": 12
+        },
+        "it": {
+          "id": "1997 / osm-1629510362-14bba8ce62308626",
+          "sha256": "6d84160696ecce4c97f507986559aebc5fe3879abde38efa82c220852774268f",
+          "sources": 12
+        }
+      }
+    },
+    {
+      "feature": "Orto upper",
+      "id": "osm-8159542892-625d829f779bb33b",
+      "ctrn": "2832593",
+      "referenceSurveyM": {
+        "piede": 1.51,
+        "gronda": 53.92,
+        "altezza": 52.41
+      },
+      "leviPage": 28,
+      "leviReportedOverallM": 56,
+      "wall": {
+        "height": 53.92,
+        "base": 0,
+        "gable_across_rise": 0,
+        "height_source": "period-city-1997",
+        "height_source_id": "2832593",
+        "survey_foot_m": 1.51,
+        "survey_eaves_m": 53.92,
+        "survey_height_m": 52.41,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y115",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "D",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 39.44,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 54.0625,
+        "highestVertexM": 54.0625,
+        "triangles": 11
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "1997 / osm-8159542892-625d829f779bb33b",
+          "sha256": "04d559522efa07c17f4a5aeed5449e5cbc6ddc78992f09e949756e69d9eb0d03",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-8159542892-625d829f779bb33b",
+          "sha256": "e1cf26e0b74586645cd16dd5c07ea51893d7bb9df57f4e57c9b011e3e8c54bff",
+          "sources": 18
+        }
+      }
+    },
+    {
+      "feature": "Orto shaft",
+      "id": "osm-1625090162-dab9100e2c3cfa51",
+      "ctrn": "2832774",
+      "referenceSurveyM": {
+        "record": "2832774",
+        "gronda": 45.33,
+        "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      },
+      "leviPage": 28,
+      "leviReportedOverallM": null,
+      "wall": {
+        "height": 45.33,
+        "base": 0,
+        "gable_across_rise": 0,
+        "height_source": "period-city-1997",
+        "height_source_id": "2832774",
+        "survey_eaves_m": 45.33,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "y109",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "C",
+        "roof_grade": "D",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 40.47,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 45.4375,
+        "highestVertexM": 45.4375,
+        "triangles": 17
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "1997 / osm-1625090162-dab9100e2c3cfa51",
+          "sha256": "c690a6a98ddb11ec2b964f29a8664170d8a403fc702489d30815d8d487fcdfb3",
+          "sources": 14
+        },
+        "it": {
+          "id": "1997 / osm-1625090162-dab9100e2c3cfa51",
+          "sha256": "549d1cf9eb342830dcfafa7b5a93505d0dad187874412889e0eaacea6f1d3306",
+          "sources": 14
+        }
+      }
+    },
+    {
+      "feature": "Apostoli",
+      "id": "osm-8194664252-4d567bdc86541b55",
+      "ctrn": "2851222",
+      "referenceSurveyM": {
+        "record": "2851222",
+        "gronda": 31.96,
+        "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      },
+      "leviPage": 19,
+      "leviReportedOverallM": 87,
+      "wall": {
+        "height": 46,
+        "base": 0,
+        "taper_rise": 5,
+        "height_source": "period-city-1997",
+        "height_method": "osm-height",
+        "evidence_id": "y117",
+        "position_grade": "C",
+        "footprint_grade": "D",
+        "height_grade": "D",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 19.98,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 46,
+        "highestVertexM": 51,
+        "triangles": 8
+      },
+      "spireStepsByZoom": {
+        "12": 1,
+        "13": 3,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1997 / osm-8194664252-4d567bdc86541b55",
+          "sha256": "9d4bc2bac958cae920063f7fd59cc2748a3c1be0434e351324b74a3ec3fee901",
+          "sources": 18
+        },
+        "it": {
+          "id": "1997 / osm-8194664252-4d567bdc86541b55",
+          "sha256": "8300234c6d2716137f467ad1d4037d318731cbfc4d9364f5798809674d15acc6",
+          "sources": 18
+        }
+      }
+    }
+  ],
+  "visual": {
+    "geometryViewsHead": "296bc87c2c5185ae6038d1491e7e7181fcb12c19",
+    "pickedReaderHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+    "fixedAndCloseViews": [
+      {
+        "era": "1997",
+        "label": "overview",
+        "url": "/?era=1997&view=3d&cam=12.3289%2C45.4447%2C14.6%2C35%2C118"
+      },
+      {
+        "era": "1997",
+        "label": "boundary",
+        "url": "/?era=1997&view=3d&cam=12.32179%2C45.44093%2C16.5%2C52%2C132"
+      },
+      {
+        "era": "1997",
+        "label": "towers",
+        "url": "/?era=1997&view=3d&cam=12.332444%2C45.442953%2C17.7%2C48%2C25"
+      }
+    ],
+    "mapPicks": [
+      {
+        "era": "1997",
+        "lang": "en",
+        "target": "Fosca",
+        "url": "/?era=1997&view=3d&cam=12.332444%2C45.442953%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1997 / campanile-epfl1808-15839",
+        "hasSurveyTriple": true,
+        "hasSurveyId": true,
+        "readerSources": 29
+      },
+      {
+        "era": "1997",
+        "lang": "it",
+        "target": "Fosca",
+        "url": "/it/?era=1997&view=3d&cam=12.332444%2C45.442953%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1997 / campanile-epfl1808-15839",
+        "hasSurveyTriple": true,
+        "hasSurveyId": true,
+        "readerSources": 29
+      }
+    ]
+  },
+  "registryEntry": {
+    "status": "passed",
+    "date": "2026-12-09",
+    "reviewer": "Independent tower and watercourse review · Cannaregio",
+    "note": {
+      "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+      "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
+    },
+    "record": "/reviews/district-audits/cannaregio-1997-independent-i9.json"
+  },
+  "sourceChecks": {
+    "levi1890": "I campanili di Venezia, original scan with page OCR, compared at the printed pages in checks. A reading gives the overall tower height unless further qualified.",
+    "ctrnSnapshot": {
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    "archivedSurveyValues": {
+      "recordIds": [
+        "2851383",
+        "2832774",
+        "2851222"
+      ],
+      "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json",
+      "limit": "The public ARPAV WMS connection timed out during this recheck. These three eaves values are taken from the previous independent reviewer’s individual GetFeatureInfo readings. The other cited measurements are present in the pinned regional snapshot."
+    },
+    "ApostoliUpperPart": {
+      "overallOsmM": 51,
+      "upperPartEavesM": 46,
+      "mappedUpperPartBaseM": 42,
+      "broaderShaftEavesM": 31.96,
+      "footprintGrade": "D",
+      "heightGrade": "D",
+      "source": "OpenStreetMap way 819466425 version 2 is the upper part, while CTRN 2851222 measures its wider shaft. Both bilingual cards disclose the association and the 47 m given by the church account. The survey and OSM eaves refer to different parts."
+    },
+    "register": {
+      "geometryId": 15839,
+      "parcelId": 23359,
+      "parcel": "HP",
+      "quality": "Campanile della Chiesa di S. Fosca",
+      "citation": "ASVe, Censo Stabile, Catasto Napoleonico, Sommarioni, Reg 3, pg. 205",
+      "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
+    }
+  },
+  "assetSha256": {
+    "public/city/tiles/16/35010/23459.pbf": "6b1914c947449cae9036a0cd2b5dc081bca797bce69fe6d79b7044d0d8e40847",
+    "public/city/tiles/16/35013/23459.pbf": "10829e25e1b57d533f59c4546c141eaaf01342b797ad12c08742038a07e4ccad",
+    "public/city/tiles/16/35013/23460.pbf": "79d00e32c680f54141f7944e323ee72e32d271cbb29f9785d22eafd418009bee",
+    "public/city/tiles/16/35013/23461.pbf": "b68730ec352f9daf8a6a7b55fb98293e740c0de61443267fa87b136259dbb90c",
+    "public/city/tiles/16/35014/23460.pbf": "cb32adf69d7fda66e83255491b36b9e7696404388be952c43883f97fe777c4df",
+    "public/city/tiles/16/35014/23461.pbf": "d7e3fce9e94ffd5d9d34ac3a5682f9d65ac1bf703f5ecc31ba849134706ccc46",
+    "public/roofscape/-1620_1080.json.gz": "ac60bee06267a3dcb986a5d8e95b2a1fbfde310f9ff15d66b3125fbbd44dccac",
+    "public/roofscape/-540_1080.json.gz": "899a6d4c560b084449012cd2bd0e770e7838d185aa66ba888e0b7c92d14453de",
+    "public/roofscape/-540_540.json.gz": "02f1a2f95b1ee88a04c528cb14b7781e50f720952c46af5bb8ae7464c8643aec",
+    "public/roofscape/0_0.json.gz": "98d68d2a038c8a27662f1835d0c14c5cdaca6410e6e516c3914628024596af2a",
+    "public/roofscape/0_540.json.gz": "d2093196ddc7ccd34ccd5bebe4457a86bfd2ece48756fbfca997f3bd959cdcad"
+  },
+  "evidenceReviewHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+  "uiRecheck": {
+    "head": "20196b64c28658c6c3a527913077ab93467a4887",
+    "scope": {
+      "en": "Reopened the saved camera in the rebased map interface, expanded Evidence and readings, opened the notes dialog and selected the recorded map feature in both languages. Moved the timeline to the adjacent edition and back and checked that the original camera was preserved.",
+      "it": "Nella nuova interfaccia è stata riaperta la vista salvata, è stata espansa la sezione delle fonti e delle letture e sono state aperte le note e la scheda dell’elemento cartografico in entrambe le lingue. Dopo il passaggio all’edizione adiacente e il ritorno a quella iniziale, l’inquadratura è rimasta la stessa."
+    },
+    "savedCameraResults": [
+      {
+        "lang": "en",
+        "url": "/?era=1997&view=3d&cam=12.332444%2C45.442953%2C18%2C0%2C0",
+        "id": "1997 / campanile-epfl1808-15839",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Evidence and readings",
+        "noteLabel": "Edition notes",
+        "notesDialogTitle": "Edition notes",
+        "notesDialogTextSha256": "17bde00d215676881aacba4c873f9fb1f048a0123e33c5ba4a035d86fbf2f075",
+        "featureCardTextSha256": "95f086c5db235dafcc8512a04fd7b15f80343fc00ea48c5dc94cc4d7db212d40",
+        "attributeRows": 6,
+        "featureSourceLinks": 29,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      },
+      {
+        "lang": "it",
+        "url": "/it/?era=1997&view=3d&cam=12.332444%2C45.442953%2C18%2C0%2C0",
+        "id": "1997 / campanile-epfl1808-15839",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Fonti e letture",
+        "noteLabel": "Note sull’edizione",
+        "notesDialogTitle": "Note sull’edizione",
+        "notesDialogTextSha256": "7fb3953a9cc2c7e0293be3e65b4531338436e5449338cd0515e95414b3da9e5c",
+        "featureCardTextSha256": "d90aa576650ba5b4812db3e3e93399c69f7f5024e3f6a538913dc41e878f7e0b",
+        "attributeRows": 6,
+        "featureSourceLinks": 29,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      }
+    ]
+  },
+  "publishedBakeRevisions": {
+    "296bc87c2c5185ae6038d1491e7e7181fcb12c19": "5545e18d93dfded34157ef3f2b5871b08a5c10e7",
+    "a5ea8f652bbf8a5b1932aa12069318302fb6cac6": "72f5d4f0a1072e065f713300276b64e6df5837ec"
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "area": "cannaregio",
+  "edition": "1500",
+  "key": "cannaregio/1500",
+  "stage": "independent",
+  "status": "passed",
+  "date": "2026-12-09",
+  "reviewer": "Independent tower and watercourse review · Cannaregio",
+  "note": {
+    "en": "The 4 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+    "it": "Le 4 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+  },
+  "record": "/reviews/district-audits/cannaregio-1500-independent-i9.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i8.json",
+  "scope": "Targeted independent recheck of the failed attributes and changed features recorded by the previous review, including the affected present editions. The preceding sample and its other findings are retained.",
+  "method": "Filtered the buildings layer of the published PBF tiles for the feature ID and active edition interval. United z16 geometry, decoded overview cap tiers at z12–16, tested the centroids of actual roof triangles against the clipped wall polygons and required at least one vertex within 0.30 m of that wall’s eaves to isolate touching surfaces. At zooms 12–13, tile quantisation removes subpixel tiers from the smallest caps. The English and Italian feature records were rendered and both district cameras checked. Survey values are elevations in metres. Levi states overall heights. Their distinction and the previous one-storey discrepancy rule govern the historical height grades.",
+  "fixedCauses": [
+    "tower-rule-ctrn",
+    "levi-height"
+  ],
+  "checks": [
+    {
+      "feature": "Canciano",
+      "id": "osm-1388037940-0405fc2f9fe0a4f2",
+      "ctrn": "2851383",
+      "referenceSurveyM": {
+        "record": "2851383",
+        "gronda": 30.52,
+        "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      },
+      "leviPage": 22,
+      "leviReportedOverallM": 21,
+      "wall": {
+        "height": 30.52,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-persisted",
+        "height_source_id": "2851383",
+        "survey_eaves_m": 30.52,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "c30",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "D",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 29.86,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 30.5,
+        "highestVertexM": 32.5,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+          "sha256": "7a0877d29a24fe303fdbc9e14981f57e75dacf380ecfa500ed6a881db79e95e0",
+          "sources": 17
+        },
+        "it": {
+          "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+          "sha256": "d127c847b2b9724f2b41bf569c781da6ec9c690197b9389e705986ef4d720f6a",
+          "sources": 17
+        }
+      }
+    },
+    {
+      "feature": "Sofia",
+      "id": "osm-20658830-2f13b6c0f723ed73",
+      "ctrn": "2850405",
+      "referenceSurveyM": {
+        "piede": 1.11,
+        "gronda": 19.21,
+        "altezza": 18.1
+      },
+      "leviPage": 104,
+      "leviReportedOverallM": 18,
+      "wall": {
+        "height": 19.21,
+        "base": 0,
+        "gable_across_rise": 0,
+        "height_source": "period-city-event",
+        "height_source_id": "2850405",
+        "survey_foot_m": 1.11,
+        "survey_eaves_m": 19.21,
+        "survey_height_m": 18.1,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "e101",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "D",
+        "roof_grade": "D",
+        "appearance_grade": "D",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 19.85,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 19.3125,
+        "highestVertexM": 19.3125,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "1500 / osm-20658830-2f13b6c0f723ed73",
+          "sha256": "2421d702bc24daf4a8d71b58c4363b28e1f8d93a477f01a7fe8a3f25fdce2c39",
+          "sources": 19
+        },
+        "it": {
+          "id": "1500 / osm-20658830-2f13b6c0f723ed73",
+          "sha256": "c2f253d90ae935c072f63f707af6c03d3ffcd076f85b90bbafcf9ddb0141b7b6",
+          "sources": 19
+        }
+      }
+    },
+    {
+      "feature": "Giobbe",
+      "id": "osm-8166372842-9cd9f51fe56ae781",
+      "ctrn": "2827724",
+      "referenceSurveyM": {
+        "piede": 1.6,
+        "gronda": 29.37,
+        "altezza": 27.77
+      },
+      "leviPage": 41,
+      "leviReportedOverallM": 46,
+      "wall": {
+        "height": 29.37,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-persisted",
+        "height_source_id": "2827724",
+        "survey_foot_m": 1.6,
+        "survey_eaves_m": 29.37,
+        "survey_height_m": 27.77,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "c49",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "D",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 28.53,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 29.375,
+        "highestVertexM": 31.375,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1500 / osm-8166372842-9cd9f51fe56ae781",
+          "sha256": "3f5d7e3e68307a07542cc2c7bb181cd05fc23d3244cfe628dacedd573db3203f",
+          "sources": 17
+        },
+        "it": {
+          "id": "1500 / osm-8166372842-9cd9f51fe56ae781",
+          "sha256": "68431dc545d2dfdcf41a2cc037cb05f16b2da8cb8a3ef9255ba0e486be4cc930",
+          "sources": 17
+        }
+      }
+    },
+    {
+      "feature": "Misericordia",
+      "id": "osm-1388025550-eb44047d57b25085",
+      "ctrn": null,
+      "referenceSurveyM": {},
+      "leviPage": 75,
+      "leviReportedOverallM": 14,
+      "wall": {
+        "height": 21,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-persisted",
+        "height_method": "osm-height",
+        "evidence_id": "c29",
+        "position_grade": "C",
+        "footprint_grade": "C",
+        "height_grade": "D",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 21.07,
+        "fragments": 1
+      },
+      "mesh": {
+        "lowestVertexM": 21,
+        "highestVertexM": 23,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 2,
+        "13": 4,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "1500 / osm-1388025550-eb44047d57b25085",
+          "sha256": "f7fbca3720b6991dbac33374d5840e3e700f385ec31139bcc05f923463871a9e",
+          "sources": 15
+        },
+        "it": {
+          "id": "1500 / osm-1388025550-eb44047d57b25085",
+          "sha256": "35c7355793477a0ef2a4d3e5b4d2ad30b6b73a8a5093fe587178f8e69cf73ded",
+          "sources": 15
+        }
+      }
+    }
+  ],
+  "visual": {
+    "geometryViewsHead": "296bc87c2c5185ae6038d1491e7e7181fcb12c19",
+    "pickedReaderHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+    "fixedAndCloseViews": [
+      {
+        "era": "1500",
+        "label": "overview",
+        "url": "/?era=1500&view=3d&cam=12.3289%2C45.4447%2C14.6%2C35%2C118"
+      },
+      {
+        "era": "1500",
+        "label": "boundary",
+        "url": "/?era=1500&view=3d&cam=12.32179%2C45.44093%2C16.5%2C52%2C132"
+      },
+      {
+        "era": "1500",
+        "label": "towers",
+        "url": "/?era=1500&view=3d&cam=12.338527%2C45.440196%2C17.7%2C48%2C25"
+      }
+    ],
+    "mapPicks": [
+      {
+        "era": "1500",
+        "lang": "en",
+        "target": "Canciano",
+        "url": "/?era=1500&view=3d&cam=12.338527%2C45.440196%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+        "readerSources": 32
+      },
+      {
+        "era": "1500",
+        "lang": "it",
+        "target": "Canciano",
+        "url": "/it/?era=1500&view=3d&cam=12.338527%2C45.440196%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+        "readerSources": 32
+      }
+    ]
+  },
+  "registryEntry": {
+    "status": "passed",
+    "date": "2026-12-09",
+    "reviewer": "Independent tower and watercourse review · Cannaregio",
+    "note": {
+      "en": "The 4 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+      "it": "Le 4 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+    },
+    "record": "/reviews/district-audits/cannaregio-1500-independent-i9.json"
+  },
+  "sourceChecks": {
+    "levi1890": "I campanili di Venezia, original scan with page OCR, compared at the printed pages in checks. A reading gives the overall tower height unless further qualified.",
+    "ctrnSnapshot": {
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    "archivedSurveyValues": {
+      "recordIds": [
+        "2851383"
+      ],
+      "source": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json",
+      "limit": "The public ARPAV WMS connection timed out during this recheck. These three eaves values are taken from the previous independent reviewer’s individual GetFeatureInfo readings. The other cited measurements are present in the pinned regional snapshot."
+    }
+  },
+  "assetSha256": {
+    "public/city/tiles/16/35010/23459.pbf": "6b1914c947449cae9036a0cd2b5dc081bca797bce69fe6d79b7044d0d8e40847",
+    "public/city/tiles/16/35013/23460.pbf": "79d00e32c680f54141f7944e323ee72e32d271cbb29f9785d22eafd418009bee",
+    "public/city/tiles/16/35014/23461.pbf": "d7e3fce9e94ffd5d9d34ac3a5682f9d65ac1bf703f5ecc31ba849134706ccc46",
+    "public/roofscape/-1620_1080.json.gz": "ac60bee06267a3dcb986a5d8e95b2a1fbfde310f9ff15d66b3125fbbd44dccac",
+    "public/roofscape/-540_540.json.gz": "02f1a2f95b1ee88a04c528cb14b7781e50f720952c46af5bb8ae7464c8643aec",
+    "public/roofscape/0_540.json.gz": "d2093196ddc7ccd34ccd5bebe4457a86bfd2ece48756fbfca997f3bd959cdcad"
+  },
+  "evidenceReviewHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+  "uiRecheck": {
+    "head": "20196b64c28658c6c3a527913077ab93467a4887",
+    "scope": {
+      "en": "Reopened the saved camera in the rebased map interface, expanded Evidence and readings, opened the notes dialog and selected the recorded map feature in both languages. Moved the timeline to the adjacent edition and back and checked that the original camera was preserved.",
+      "it": "Nella nuova interfaccia è stata riaperta la vista salvata, è stata espansa la sezione delle fonti e delle letture e sono state aperte le note e la scheda dell’elemento cartografico in entrambe le lingue. Dopo il passaggio all’edizione adiacente e il ritorno a quella iniziale, l’inquadratura è rimasta la stessa."
+    },
+    "savedCameraResults": [
+      {
+        "lang": "en",
+        "url": "/?era=1500&view=3d&cam=12.338527%2C45.440196%2C18%2C0%2C0",
+        "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Evidence and readings",
+        "noteLabel": "Edition notes",
+        "notesDialogTitle": "Edition notes",
+        "notesDialogTextSha256": "fed4dbe45a4a69484e12cee06d750707809428c1837119657910e90cf300a461",
+        "featureCardTextSha256": "c924f464e880b8731247c691d3653e5a5b82558ea9d3c9b2883cad2616eb4496",
+        "attributeRows": 6,
+        "featureSourceLinks": 32,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      },
+      {
+        "lang": "it",
+        "url": "/it/?era=1500&view=3d&cam=12.338527%2C45.440196%2C18%2C0%2C0",
+        "id": "1500 / osm-1388037940-0405fc2f9fe0a4f2",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Fonti e letture",
+        "noteLabel": "Note sull’edizione",
+        "notesDialogTitle": "Note sull’edizione",
+        "notesDialogTextSha256": "83e072b03a77e716db31ca8f6270c0f8b5a8edb15295fd69c32acc16492abe02",
+        "featureCardTextSha256": "ee4f9925379fc66192d50e00b991f587d8beca1c0c583f437975f3323c8251df",
+        "attributeRows": 6,
+        "featureSourceLinks": 32,
+        "timelineRoundTrip": "ArrowRight, ArrowLeft"
+      }
+    ]
+  },
+  "publishedBakeRevisions": {
+    "296bc87c2c5185ae6038d1491e7e7181fcb12c19": "5545e18d93dfded34157ef3f2b5871b08a5c10e7",
+    "a5ea8f652bbf8a5b1932aa12069318302fb6cac6": "72f5d4f0a1072e065f713300276b64e6df5837ec"
+  }
+}

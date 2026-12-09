@@ -64,8 +64,8 @@ SAN_GIORGIO_TOWER = ('san-giorgio-campanile-rebuilt', {'osm-3978244592-6130e9187
 SAN_GIORGIO_TOWER_NOTES = {
     'before': (' The present campanile was completed on 24 December 1791, after the earlier tower fell on 27 February 1774. Levi (1890) describes that tower, rebuilt on the same model after a storm brought down its predecessor in 1442, as a tall pointed tower with four bays (“eccelsa torre a punta con quattro campate”), and identifies it in Jacopo de’ Barbari’s view of 1500. Neither gives its height or footprint, so this outline is the present tower’s and stands in for the earlier one: its footprint, height, roof and appearance are proxies.',
                ' Il campanile attuale fu ultimato il 24 dicembre 1791, dopo il crollo della torre precedente il 27 febbraio 1774. Levi (1890) descrive quella torre, rifatta sullo stesso modello dopo che un turbine aveva abbattuto la precedente nel 1442, come un’«eccelsa torre a punta con quattro campate» e la riconosce nella veduta di Jacopo de’ Barbari del 1500. Nessuno dei due ne dà l’altezza o la sagoma: questa è la sagoma della torre attuale e rappresenta quella precedente, quindi sagoma, altezza, copertura e aspetto sono approssimazioni.'),
-    'after': (' It is the campanile completed on 24 December 1791 to Benedetto Buratti’s design, after the earlier tower fell in 1774 (Levi 1890). Levi adds that it was altered during the nineteenth century without saying how, so its present appearance is not assumed here (D).',
-              ' È il campanile ultimato il 24 dicembre 1791 su disegno di Benedetto Buratti, dopo il crollo della torre precedente nel 1774 (Levi 1890). Levi aggiunge che nel corso dell’Ottocento subì qualche modifica, senza precisarla: l’aspetto attuale non è quindi attribuito a questa edizione (D).'),
+    'after': (' It is the campanile completed on 24 December 1791 to Benedetto Buratti’s design, after the earlier tower fell in 1774 (Levi 1890). Levi gives its overall height as about 63 m and reports alterations during the nineteenth century. The 68.8 m apex and cap carried back from the 1970 survey, and the appearance, are graded D for these earlier editions.',
+              ' È il campanile ultimato il 24 dicembre 1791 su disegno di Benedetto Buratti, dopo il crollo della torre precedente nel 1774 (Levi 1890). Levi indica circa 63 m di altezza complessiva e riferisce modifiche durante l’Ottocento. La punta a 68,8 m e la cuspide riportate dal rilievo del 1970, insieme all’aspetto, hanno grado D per queste edizioni precedenti.'),
 }
 SAN_GIORGIO_1500 = {
     'en': ' On San Giorgio Maggiore these modern outlines stand in for the earlier Benedictine complex that the 1500 woodcut shows, which Palladio’s church and the later monastery replaced. Their footprint, height, roof and appearance are proxies (D), as the site record grades them.',
@@ -267,6 +267,11 @@ def comma(value):
     return f'{value:g}'.replace('.', ',')
 
 
+def levi_page(row):
+    """One reference per scanned leaf, shared by towers described on the same page."""
+    return 'levi-1890-' + row['leviUrl'].split('/page/')[1].split('/')[0]
+
+
 def tower_record(gid, edition, height, sources, events, volume=False):
     """The record of a bell-tower parcel of the 1808 register in an edition under the citywide tower rule
     (bell-towers.json): its height, grade changes, note, sources and drawing properties. A standing tower with a CTRN
@@ -295,7 +300,7 @@ def tower_record(gid, edition, height, sources, events, volume=False):
         en.append(entry['editions'][era]['note']['en'])
         it.append(entry['editions'][era]['note']['it'])
     sources = dict(sources)
-    levi = ['levi-1890'] if 'levi' in entry else []
+    levi = [levi_page(entry)] if 'leviUrl' in entry else ['levi-1890'] if 'levi' in entry else []
     dated = [EVENT_REFERENCE + entry['event']] if 'event' in entry else []
     for event_id in dated:
         events.append(event_id[len(EVENT_REFERENCE):])
@@ -307,17 +312,17 @@ def tower_record(gid, edition, height, sources, events, volume=False):
             en.append(f'Its walls stand at the eaves of CTRN survey record {survey["record"]}, {height:g} m.')
             it.append(f'I suoi muri stanno alla gronda del record del rilievo CTRN {survey["record"]}, {comma(height)} m.')
         else:
-            grades_['height'] = 'C'
-            en.append(f'CTRN survey record {survey["record"]} puts the eaves of the standing tower at {height:g} m, and the walls stand at that height, on the assumption that the tower persisted, so the height is graded C.')
-            it.append(f'Il record del rilievo CTRN {survey["record"]} pone la gronda del campanile in piedi a {comma(height)} m, e i muri stanno a quell’altezza, nell’ipotesi che il campanile sia rimasto, perciò l’altezza ha grado C.')
+            grades_['height'] = state.get('grades', {}).get('height', 'C')
+            en.append(f'CTRN survey record {survey["record"]} puts the eaves of the standing tower at {height:g} m, and the walls stand at that height, on the assumption that the tower persisted. The historical height is graded {grades_["height"]}.')
+            it.append(f'Il record del rilievo CTRN {survey["record"]} pone la gronda del campanile in piedi a {comma(height)} m, e i muri stanno a quell’altezza, nell’ipotesi che il campanile sia rimasto. L’altezza storica ha grado {grades_["height"]}.')
     elif 'height' in state:
         height = state['height']
         sources['height'] = [*levi, *dated, *state.get('heightSources', [])]
         grades_['height'] = state.get('grades', {}).get('height', 'D')
     else:
         sources['height'] = ['epfl-1808']
-        en.append(f'No source gives the tower’s height in this edition, so it stands at the parcel’s storey estimate of {height:g} m as a placeholder, graded D.')
-        it.append(f'Nessuna fonte dà l’altezza del campanile in questa edizione, perciò sta alla stima dei piani della particella, {comma(height)} m, come valore provvisorio, di grado D.')
+        en.append(f'No source gives the wall height of this tower in this edition, so it stands at the parcel’s storey estimate of {height:g} m as a placeholder, graded D.')
+        it.append(f'Nessuna fonte dà l’altezza della canna in questa edizione, perciò sta alla stima dei piani della particella, {comma(height)} m, come valore provvisorio, di grado D.')
     cap = state.get('cap') if survey and not standin else None
     if cap:
         drawing = dict(flat_cap=True, taper_rise=round(cap - height, 2))
@@ -381,6 +386,10 @@ def cite_tagged_roofs(evidence):
         if 'osm' in row:
             evidence.cite(way_source(row['osm']), f'OpenStreetMap · way {row["osm"]["way"]} v{row["osm"]["version"]}',
                           f'https://www.openstreetmap.org/way/{row["osm"]["way"]}/history/{row["osm"]["version"]}')
+    for row in [*TOWERS.values(), *TOWER_OUTLINES.values()]:
+        if 'leviUrl' in row:
+            leaf = row['leviUrl'].split('/page/')[1].split('/')[0]
+            evidence.cite(levi_page(row), f'Cesare Augusto Levi, I campanili di Venezia (1890), {leaf}', row['leviUrl'])
     for identifier, source in {**TAGGED_ROOFS['sources'], **CHURCH_REBUILDS['sources'], **BELL_TOWERS['sources']}.items():
         evidence.cite(identifier, source['title'], source['url'])
 
@@ -670,11 +679,16 @@ def event_surfaces(context, surface):
                               grades=dict(position='C', footprint='D', height='D', roof='D', appearance='D', date=event['dateGrade'])))
     # The Rio Novo was cut in 1932–33 through ground that the 1808 register maps as land.
     novo = context.way(178854210).buffer(14, cap_style='flat')
-    novo_land = context.modern_water.intersection(novo).intersection(context.register_land)
+    # The dated western water outline includes two short inlets beyond the centreline buffer.
+    # One metre covers the quantisation of the modern z14 water. Keep the 1808 water at Tre Ponti.
+    western = json.loads((ROOT / 'research/data/district-work/santa-croce-1997-west-and-housing.json').read_text())
+    west = next(item for item in western['features'] if item['properties']['id'] == 'santa-croce-rio-novo-west-1997')
+    course = novo.union(context.project(shape(west['geometry'])).buffer(1))
+    novo_land = context.modern_water.intersection(course).intersection(context.register_land)
     surface('rio-novo-cut-before', 'land', 0, 5, novo_land)
     added.append(event_record(context, 'rio-novo-cut', 'rio-novo-cut-before', 'land', 0, 5, {
-        'en': 'The Rio Novo was cut in 1932–33. Along its present course this ground is the part that the 1808 register maps as land, so it stays land before the cut.',
-        'it': 'Il Rio Novo fu scavato nel 1932–33. Lungo il tracciato attuale questo terreno è la parte che il catasto del 1808 indica come terraferma, quindi prima dello scavo resta terra.'}))
+        'en': 'The Rio Novo was cut in 1932–33. Along its present course this ground is the part that the 1808 register maps as land, so it stays land before the cut. At Tre Ponti the 1808 water polygons 19795 and 17407 retain their water.',
+        'it': 'Il Rio Novo fu scavato nel 1932–33. Lungo il tracciato attuale questo terreno è la parte che il catasto del 1808 indica come terraferma, quindi prima dello scavo resta terra. Ai Tre Ponti le aree d’acqua 19795 e 17407 del catasto del 1808 rimangono acqua.'}))
     # The reopened end of the Rio de la Crea was a street from 1834–35 until 1998–2012.
     crea = context.events['rio-de-la-crea-reopened']
     reach, = (ref for ref in crea['geometryRef'] if ref['type'] == 'polygon')
@@ -932,8 +946,9 @@ def agreeing_estimate(height, row, match, storey):
             return method
 
 
-def modern_heights(buildings, bespoke, reviewed, special, evidence):
+def modern_heights(buildings, bespoke, reviewed, special, carryback):
     """Replace the placeholder heights of 1997 and Today with the pipeline values."""
+    evidence = carryback.evidence
     with gzip.open(DATA / 'city-1997.geojson.gz', 'rt') as source:
         collection = json.load(source)
     city1997 = {item['id']: item['properties'] for item in collection['features']}
@@ -1088,6 +1103,12 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
             plans[edition][identifier] = (dict(height_source=MODERN_SOURCES[edition], height_method=method,
                                                facade_type='none' if silhouette else modern_facade(kind, method),
                                                evidence_id=key, **survey, **values), height)
+    # A reviewed tower survey can identify the shaft more precisely than the citywide stock match.
+    surveyed = {identifier: {edition: plans[edition][identifier] for edition in (6, 7) if identifier in plans[edition]}
+                for identifier, row in TOWER_OUTLINES.items() if row.get('ctrn')}
+    for identifier, by_edition in surveyed.items():
+        for edition, (changes, height) in by_edition.items():
+            plans[edition][identifier] = carryback.tower_outline(identifier, edition, changes, height, surveyed)
     # The Arsenale precinct record leaves the use of 32 walls beside the Arsenale open and no dated photograph shows
     # whether the Galeazze sheds were roofed, so the reader grades their appearance and that roof D
     # (research/data/district-work/castello-arsenale-precinct.json). The tiles carry the same grades.
@@ -1185,10 +1206,12 @@ def drawn_towers(pieces, classes, editions):
     return {edition: union_all(rows[edition]) if rows[edition] else Polygon() for edition in editions}
 
 
-def tower_parcel_drawn(context, gid, geometry, edition, towers):
+def tower_parcel_drawn(context, parcel, geometry, edition, towers):
     """Why an 1808 bell-tower parcel draws no wall in an edition, if it does not: a standing tower drawn as a volume of
     its own, or a drawn bell-tower outline on it, which is the same tower offset by the registration (bell-towers.json)."""
-    if gid not in context.towers:
+    gid = geometry_id(parcel)
+    # Geometry 15780 includes a tower and a prison; only its identified tower component is eligible.
+    if gid not in context.towers and parcel not in TOWERS.get(gid, {}).get('components', ()):
         return None
     if ERA[edition] in BELL_TOWERS['volumes'].get(gid, []):
         return 'tower-volume'
@@ -1550,6 +1573,14 @@ class Carryback:
                         event_ids=site, facade_type='none', evidence_id=key,
                         **grades({attribute: 'C' for attribute in ATTRIBUTES}, **entry.get('grades', {}))), \
                 estimate if keeps else CHURCH_TYPE_EAVES
+        if 'standinHeight' in entry:
+            note = {lang: ' '.join((entry['earlier'][lang], dated[lang].strip(), entry['heightNote'][lang]))
+                    for lang in ('en', 'it')}
+            key = evidence.key('e', 'event', note, {
+                'position': ['openstreetmap'], 'footprint': ['openstreetmap'], 'height': entry['sources'],
+                'roof': entry['sources'], 'appearance': ['openstreetmap'], 'date': [reference, *entry['sources']]})
+            return dict(height_source=EVENT_SOURCE, height_method='historic-height-proxy', event_ids=site, facade_type='none',
+                        evidence_id=key, **grades({a: 'C' for a in ATTRIBUTES}, **({'height': 'D'} | entry.get('grades', {})))), entry['standinHeight']
         surveyed = row['source'].startswith(('arpav', 'ctrn'))
         note = {
             'en': entry['earlier']['en'] + dated['en'] + ' The present outline stands in for it at its present height, which no source gives for this edition, so the height is graded D.',
@@ -1602,6 +1633,9 @@ class Carryback:
         if 'height' in row:
             # The carry-back's sentence on the Today height gives way to the printed height (Santa Margherita).
             en, it = [PRINTED_TOWER['en']], [PRINTED_TOWER['it']]
+        if row.get('ctrn') and edition in (6, 7):
+            # The modern stock note describes its previous height estimate.
+            en, it = [], []
         for text in (row.get('note'), own.get('note')):
             if text:
                 en.append(text['en'])
@@ -1610,7 +1644,29 @@ class Carryback:
         changes, notes = dict(changes), dict(record.get('notes') or {})
         method, tagged = changes.get('height_method'), row.get('osm')
         cap = None
-        if 'height' in row:
+        survey = row.get('ctrn')
+        if survey and 'editions' in survey and ERA[edition] not in survey['editions']:
+            survey = None
+        if survey:
+            height = survey['eaves']
+            changes.update(height_method='arpav-ctrn-edifici', height_source_id=survey['record'], survey_eaves_m=height)
+            for field, prop in [('base', 'survey_foot_m'), ('height', 'survey_height_m')]:
+                if field in survey:
+                    changes[prop] = survey[field]
+            sources['height'] = [evidence.source('arpav-ctrn-edifici')]
+            measurement = {
+                'en': f'CTRN survey record {survey["record"]} gives eaves of {height:g} m on this tower. The walls use that modern measurement as an estimate for this edition.',
+                'it': f'Il record CTRN {survey["record"]} dà una gronda di {comma(height)} m sul campanile. I muri usano questa misura moderna come stima per l’edizione.'}
+            en.append(measurement['en'])
+            it.append(measurement['it'])
+            update.setdefault('height', 'C')
+            notes['height'] = {lang: ' '.join(parts) for lang, parts in [('en', en), ('it', it)]}
+            if tagged and 'roofHeight' in tagged:
+                way = evidence.source(way_source(tagged))
+                sources['roof'] = sorted({*sources['roof'], way})
+                if tagged['roofShape'] == 'pyramidal' and changes.get('height_source') != EVENT_SOURCE and update.get('roof') != 'D':
+                    cap = tagged['roofHeight']
+        elif 'height' in row:
             height = row['height']
             update.setdefault('height', 'C')
             sources['height'] = [evidence.source('levi-1890')]
@@ -1628,8 +1684,8 @@ class Carryback:
             # An upper part stands from the ground on its own footprint. Where another outline of the tower draws its shaft
             # in this edition, the card names it; otherwise the part stands for the whole tower (round 2, finding 9).
             if 'minHeight' in tagged and edition in plan.get(row.get('shaft'), {}):
-                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; the outline beside it, {row["shaft"]}, draws the tower’s shaft, so this part is drawn from the ground on its own footprint.')
-                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; la sagoma accanto, {row["shaft"]}, ne disegna la canna, perciò questa parte è disegnata da terra sulla propria sagoma.')
+                en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; the other outline, {row["shaft"]}, draws the tower’s shaft, so this part is drawn from the ground on its own footprint.')
+                it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; l’altra sagoma, {row["shaft"]}, ne disegna la canna, perciò questa parte è disegnata da terra sulla propria sagoma.')
             elif 'minHeight' in tagged:
                 en.append(f'The way maps the upper part of the tower, from {tagged["minHeight"]:g} m; no other outline draws the shaft below it in this edition, so this outline stands for the whole tower.')
                 it.append(f'La way disegna la parte superiore del campanile, da {comma(tagged["minHeight"])} m; nessun’altra sagoma ne disegna la canna sottostante in questa edizione, perciò questa sagoma rappresenta l’intero campanile.')
@@ -1645,6 +1701,10 @@ class Carryback:
         elif method in ('osm-height', 'osm-render-height'):
             en.append('OpenStreetMap gives a tower’s overall height, which can run to the top of its cap or spire, so the flat top may stand above the eaves.')
             it.append('OpenStreetMap dà l’altezza complessiva di un campanile, che può arrivare alla sommità della cuspide, perciò la sommità piana può stare sopra la gronda.')
+        if update.get('roof') == 'D':
+            for prop in ('taper_rise', 'roof_rise', 'roof_form', 'roof_high_side'):
+                changes.pop(prop, None)
+            cap = None
         if cap:
             update['roof'] = 'C'
             notes['roof'] = {
@@ -1676,6 +1736,13 @@ class Carryback:
             notes['appearance'] = {
                 'en': 'No source describes the tower’s surfaces in this edition, so the appearance is graded D.',
                 'it': 'Nessuna fonte descrive le superfici del campanile in questa edizione, perciò l’aspetto ha grado D.'}
+        citations = [*row.get('cites', []), *own.get('cites', [])]
+        if 'leviUrl' in row:
+            citations.append(levi_page(row))
+        for attribute in ('height', 'roof'):
+            sources[attribute] = sorted({*sources[attribute], *(evidence.source(ref) for ref in citations)})
+        notes.update(row.get('notes', {}))
+        notes.update(own.get('notes', {}))
         key = evidence.registered(changes['evidence_id'].rstrip('0123456789'), record['kind'],
                                   {'en': ' '.join(en), 'it': ' '.join(it)}, sources, notes or None)
         changes.update(evidence_id=key, **{f'{attribute}_grade': grade for attribute, grade in update.items()})
@@ -1832,8 +1899,11 @@ class Carryback:
         addition = SAN_GIORGIO_TOWER_NOTES['before' if before else 'after']
         note = {language: text + addition[index] for index, (language, text) in enumerate(record['note'].items())}
         sources = dict(record['sources'], date=[EVENT_REFERENCE + site])
+        if not before:
+            for attribute in ('height', 'roof'):
+                sources[attribute] = sorted({*sources[attribute], EVENT_REFERENCE + site})
         values = ({attribute: 'D' for attribute in ATTRIBUTES} | {'position': 'C', 'date': 'C'}) if before else \
-            ({attribute: 'C' for attribute in ATTRIBUTES} | {'date': event['dateGrade'], 'appearance': 'D'})
+            {'position': 'C', 'footprint': 'C', 'height': 'D', 'roof': 'D', 'appearance': 'D', 'date': event['dateGrade']}
         return dict(evidence_id=evidence.registered(key.rstrip('0123456789'), record['kind'], note, sources),
                     event_ids=site, **grades(values))
 
@@ -2157,7 +2227,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                     dropped['religiousRemainder'].add(identifier)
                     visible = None
                 # No bell tower is drawn twice (bell-towers.json).
-                drawn_tower = tower_parcel_drawn(context, gid, geometry, edition, towers)
+                drawn_tower = tower_parcel_drawn(context, identifier, geometry, edition, towers)
                 if visible is not None and drawn_tower:
                     dropped['bellTowerDrawn'].add(identifier)
                     carryback.towers_left_out[edition].add(identifier)
@@ -2390,7 +2460,7 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                     continue
                 church = None
             # No bell tower is drawn twice (bell-towers.json).
-            drawn_tower = parcel and tower_parcel_drawn(context, geometry_id(parcel), geometry, edition, towers)
+            drawn_tower = parcel and tower_parcel_drawn(context, parcel, geometry, edition, towers)
             if drawn_tower:
                 hidden[edition][drawn_tower] += 1
                 carryback.towers_left_out[edition].add(identifier)
@@ -2432,13 +2502,14 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
                     'it': note['it'] + f' Il {round(basin * 100)}% di questo edificio del 1808 ricade nelle darsene dell’Arsenale tracciate per il 1729 circa. '
                                        'Per stabilire se esistesse in questa edizione serve una pianta datata dell’Arsenale.',
                 }
-            if religious:
+            if religious and not listed:
                 note = {
                     'en': note['en'] + ' The 1808 register lists this parcel as ' + ', '.join(RELIGIOUS[q][0] for q in religious) +
                           '. The atlas draws no house façade on it.',
                     'it': note['it'] + ' Il catasto del 1808 registra questa particella come ' + ', '.join(RELIGIOUS[q][1] for q in religious) +
                           '. L’atlante non vi disegna una facciata domestica.',
                 }
+            if religious:
                 # The 1500 storey reduction describes housing, so a church, tower or chapel keeps the 1808 estimate.
                 record = parcel_records.get(parcel)
                 if edition == 0 and record and record['height'] - props.get('base', 0) > height - props.get('base', 0):

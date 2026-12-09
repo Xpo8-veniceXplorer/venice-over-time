@@ -1,98 +1,98 @@
 {
   "castello/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 settles the four failures of the re-check after I7: San Francesco della Vigna’s 1808 tower parcel is left out, so the tower is drawn once; Santa Ternita’s tower stands at the Gazzetta’s 22 m with height D; San Severo’s site is a stand-in graded D with Tassini’s card; and nothing stands on the Scuola Dalmata’s outline before the seat was built. Every wall I8 changed here matches its after-value. Two failures remain at San Pietro di Castello, both needing a re-bake: its tower is graded height C although Levi (1890, p. 94) prints 70 m against OpenStreetMap’s 46.5 m, and a 9.3 m remainder of its own 1808 bell-tower parcel (geometry 15780) stands at the tower’s foot under a house roof graded C, the cause I8 fixed at San Francesco della Vigna.",
-        "it": "I8 risolve i quattro errori della riverifica dopo I7: la particella del campanile di San Francesco della Vigna nel catasto del 1808 è esclusa, perciò il campanile è disegnato una sola volta; il campanile di Santa Ternita sta ai 22 m della Gazzetta con altezza di grado D; il sito di San Severo è una sagoma sostitutiva con gradi D e la scheda di Tassini; e sulla sagoma della Scuola Dalmata non sorge nulla prima della costruzione della sede. Ogni muro che I8 ha modificato qui corrisponde al suo valore dopo. Restano due errori a San Pietro di Castello, entrambi da correggere con una nuova elaborazione: il campanile ha altezza di grado C benché Levi (1890, p. 94) stampi 70 m contro i 46,5 m di OpenStreetMap, e un residuo di 9,3 m della sua stessa particella di campanile del 1808 (geometria 15780) sorge ai piedi del campanile sotto un tetto da casa di grado C, la causa che I8 ha corretto a San Francesco della Vigna."
+        "en": "San Pietro’s 45 m proxy shaft has height D. Levi gives 70 m overall and the mapped upper part reaches 46.5 m. The pre-1670 top is flat and graded D. The 1808 bell-tower remainder and its house roof are gone. The separate naval-prison footprint with the same register number survives.",
+        "it": "La canna sostitutiva di San Pietro, resa fino a 45 m, ha altezza D. Levi indica 70 m complessivi e la parte superiore cartografata arriva a 46,5 m. La sommità precedente al rifacimento del 1670 è piana, di grado D. Il residuo della particella del campanile del 1808 e il suo tetto da casa sono scomparsi. Si conserva la distinta sagoma delle carceri della Marina con lo stesso numero catastale."
       },
-      "record": "/reviews/district-audits/castello-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-09.json"
     }
   },
   "san-polo/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1846-independent-i9.json"
     }
   },
   "santa-croce/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1846; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1846; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1846-independent-i9.json"
     }
   },
   "dorsoduro/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 fixes both failures I7 left in Dorsoduro 1846: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the atlas’s model of the tower; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. San Trovaso’s carried-back outline fails: it stands at OpenStreetMap’s 34 m eaves under a 2 m cap with height and roof C, while Levi (1890, p. 39) gives 56 m and says its cupola was removed shortly before 1890, so by I8’s own rule the height and roof are D. The fix needs a re-bake.",
-        "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1846: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro il modello dell’atlante del campanile; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. La sagoma riportata di San Trovaso non regge: sta alla gronda di 34 m di OpenStreetMap sotto una cuspide di 2 m con altezza e copertura C, mentre Levi (1890, p. 39) dà 56 m e dice che la cupola fu tolta poco prima del 1890, perciò secondo la regola stessa di I8 l’altezza e la copertura sono D. La correzione richiede una nuova rielaborazione."
+        "en": "San Trovaso has 34 m walls and a flat top, both graded D. Levi gives 56 m and records the cupola’s removal for the telegraph before 1890.",
+        "it": "San Trovaso ha muri di 34 m e sommità piana, entrambi di grado D. Levi indica 56 m e ricorda la rimozione della cupola per il telegrafo prima del 1890."
       },
-      "record": "/reviews/district-audits/dorsoduro-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-1846-independent-recheck-2026-12-09.json"
     }
   },
   "castello/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "Every wall I8 changed in Castello in 1846 matches its after-value: San Francesco della Vigna’s 1808 tower parcel is gone, Santa Ternita’s tower stands at 22 m with height D, and the bell-tower outlines stand at their CTRN or tagged eaves with cards in both languages that say what is drawn. Two towers fail Levi’s printed heights under I8’s own rule and need their height graded D, a re-bake: San Pietro di Castello’s shaft and upper part (Levi 70 m, p. 94, against OpenStreetMap’s 46.5 m) and San Giuseppe di Castello’s tower (Levi 22 m, p. 49, against 34 m from a way that maps only the part above 27 m).",
-        "it": "Ogni muro che I8 ha modificato a Castello nel 1846 corrisponde al suo valore dopo: la particella del campanile di San Francesco della Vigna nel catasto del 1808 non c’è più, il campanile di Santa Ternita sta a 22 m con altezza di grado D, e le sagome dei campanili stanno alla gronda CTRN o indicata, con schede in entrambe le lingue che dicono che cosa è disegnato. Due campanili non superano le altezze stampate da Levi secondo la regola stessa di I8 e richiedono altezza di grado D, con una nuova elaborazione: la canna e la parte superiore di San Pietro di Castello (Levi 70 m, p. 94, contro i 46,5 m di OpenStreetMap) e il campanile di San Giuseppe di Castello (Levi 22 m, p. 49, contro 34 m da una way che disegna solo la parte sopra i 27 m)."
+        "en": "Both San Pietro components now carry height D. Its 40 m shaft and 45 m upper eaves lead to a 46.5 m modelled top, against Levi’s 70 m. San Giuseppe also carries height D. Its 31 m eaves and 3 m cap derive from a way mapped only from 27 m upwards; Levi records 22 m. Both clicked cards disclose these discrepancies.",
+        "it": "Entrambe le parti di San Pietro hanno altezza D. La canna di 40 m e la gronda superiore di 45 m danno una sommità di 46,5 m, contro i 70 m di Levi. Anche San Giuseppe ha altezza D. La gronda di 31 m e la cuspide di 3 m derivano da una way che parte soltanto da quota 27 m; Levi indica 22 m. Le schede aperte in mappa esplicitano entrambi gli scarti."
       },
-      "record": "/reviews/district-audits/castello-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-1846-independent-recheck-2026-12-09.json"
     }
   },
   "san-marco/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-i9.json"
     }
   },
   "cannaregio/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio 1846; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1846; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1846-independent-i9.json"
     }
   },
   "giudecca/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "In 1997 the Zitelle cards now hold: they credit FAI with the central dome only, which its page describes, give the basis of the volumes’ appearance grade and date the church 1581–1588 from the Palladio Museum and FAI. The church body, the drum and the outline match the I8 outcome record and their CTRN records, no grade changed, and the views show the volumes flat-capped over the hospice wings with nothing new on the island.",
-        "it": "Nell’edizione 1997 le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, che la sua pagina descrive, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588 dal Palladio Museum e dal FAI. Il corpo della chiesa, il tamburo e la sagoma sono conformi al documento di esito di I8 e ai loro record CTRN, nessun grado è cambiato, e le viste mostrano i volumi con coperture piane sopra le ali dell’ospizio senza nulla di nuovo sull’isola."
+        "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+        "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
       },
-      "record": "/reviews/district-audits/giudecca-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-09.json"
     }
   },
   "rivoalto/421": {
@@ -253,50 +253,50 @@
   },
   "giudecca/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "The Zitelle cards now hold: they credit FAI with the central dome only, give the basis of the volumes’ appearance grade and date the church 1581–1588, and the tiles match the I8 outcome record. The cause I8 fixed in 1500 and c. 1729 reaches the same four Ponte Longo outlines here: they stand at position and footprint C with the generic card on what the 1846 plan shows as garden beds, kept by the 30 m tolerance only through built ground across the rio, while their own cards in 1500 and c. 1729 say the 1846 plan shows garden there. Grading them D with the 1846 reading, or retiring them, needs a re-bake.",
-        "it": "Le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588, e le tessere sono conformi al documento di esito di I8. La causa che I8 ha corretto nel 1500 e nel 1729 circa raggiunge qui le stesse quattro sagome del Ponte Longo: stanno con posizione e sagoma C e la scheda generica su ciò che la pianta del 1846 mostra come aiuole d’orto, mantenute dalla tolleranza di 30 m solo per il costruito oltre il rio, mentre le loro stesse schede del 1500 e del 1729 circa dicono che lì la pianta del 1846 mostra un orto. Dar loro grado D con la lettura del 1846, o ritirarle, richiede una nuova elaborazione."
+        "en": "All twelve questioned footprints now carry D for position and footprint and cite the 1846 plan in both languages. Every footprint falls wholly on the registered open-ground trace. The sheet shows garden beds, paths and bank edges; hatching along a margin does not resolve an individual building. Nearby fabric across a modern rio cannot establish a historical building or bank here.",
+        "it": "Tutte le dodici sagome segnalate hanno posizione e perimetro D e citano la pianta del 1846 nelle due lingue. Ogni sagoma ricade interamente nel terreno aperto tracciato. Il foglio mostra aiuole, percorsi e margini di riva; il tratteggio lungo un margine non individua un singolo fabbricato. Il costruito vicino sull’altra sponda di un rio moderno non documenta qui un edificio o una sponda storici."
       },
-      "record": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-1846-independent-recheck-2026-12-09.json"
     }
   },
   "san-marco/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failures: San Moisè’s bell tower stands flat at its surveyed 31.3 m eaves with height and roof D before its sixteenth-century raising, San Bartolomeo’s kept wall says it lies mostly on shops and grades its footprint D, and San Bartolomeo’s tower stands in on its 1808 parcel with height, roof and appearance D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m, Santo Stefano’s tower parts grade their footprint C although Levi dates the present tower to 1544–46, Santa Maria Zobenigo’s card reads San Salvador’s sacristy and barracks as its own, and San Bartolomeo’s tower card cites the regional survey for an 1808 outline and prints an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta piano alla gronda rilevata di 31,3 m, con altezza e copertura di grado D, prima del rialzo cinquecentesco, il muro mantenuto di San Bartolomeo dice di cadere per lo più su botteghe e ha la sagoma di grado D, e il campanile di San Bartolomeo è sostituito sulla particella del 1808 con altezza, copertura e aspetto di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m, le parti del campanile di Santo Stefano danno grado C alla sagoma benché Levi dati il campanile attuale al 1544–46, la scheda di Santa Maria Zobenigo legge come propri la sacrestia e la caserma di San Salvador, e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 e stampa una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "The flat San Salvador proxy stays at 12 m below Levi’s 14 m. Santo Stefano’s two predecessor footprints carry grade D. The mixed 1808 entry on Santa Maria Zobenigo’s card attributes the sacristy and barracks to San Salvador.",
+        "it": "La sagoma provvisoria e piana di San Salvador arriva a 12 m, sotto i 14 m di Levi. Le due sagome ipotetiche di Santo Stefano hanno grado D. La scheda della particella mista di Santa Maria Zobenigo attribuisce la sacrestia e la caserma a San Salvador."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-i9.json"
     }
   },
   "giudecca/today": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "In the Today edition the Zitelle cards now hold: they credit FAI with the central dome only, which its page describes, give the basis of the volumes’ appearance grade and date the church 1581–1588 from the Palladio Museum and FAI. The church body, the drum and the outline match the I8 outcome record and their CTRN records, no grade changed, and the views show the volumes flat-capped over the hospice wings with nothing new on the island.",
-        "it": "Nell’edizione di oggi le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, che la sua pagina descrive, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588 dal Palladio Museum e dal FAI. Il corpo della chiesa, il tamburo e la sagoma sono conformi al documento di esito di I8 e ai loro record CTRN, nessun grado è cambiato, e le viste mostrano i volumi con coperture piane sopra le ali dell’ospizio senza nulla di nuovo sull’isola."
+        "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+        "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
       },
-      "record": "/reviews/district-audits/giudecca-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-today-independent-recheck-2026-12-09.json"
     }
   },
   "dorsoduro/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "The only wall I8 changes in Dorsoduro 1997 is San Barnaba’s standing bell tower, now drawn on its 1808 parcel at CTRN record 2834962’s eaves, 25.42 m; the wall, its grades and its evidence key match I8, the tower rule holds and nothing doubles it. Its card fails: because the volume carries a CTRN height source, the reader replaces the tower’s own notes and sources for position, footprint and height with the generic survey text, which credits the footprint to the regional survey, and prints an empty survey row. A reader fix without a re-bake would settle it.",
-        "it": "L’unico muro che I8 cambia a Dorsoduro nel 1997 è il campanile in piedi di San Barnaba, ora disegnato sulla sua particella del 1808 alla gronda del record CTRN 2834962, 25,42 m; il muro, i suoi gradi e la sua chiave delle evidenze corrispondono a I8, la regola dei campanili regge e nulla lo raddoppia. La sua scheda non regge: poiché il volume porta una fonte d’altezza CTRN, il lettore sostituisce note e fonti proprie del campanile per posizione, sagoma e altezza con il testo generico del rilievo, che attribuisce la sagoma al rilievo regionale, e stampa una riga del rilievo vuota. Una correzione del lettore senza nuova rielaborazione la risolverebbe."
+        "en": "San Barnaba’s clicked record credits its plan to the 1808 parcel and the eaves measurement to CTRN 2834962. Both languages show base 0.08 m, eaves 25.42 m and relative height 25.34 m. The walls stand at 25.42 m with a flat, grade-D top; Levi’s approximately 35 m is an overall height.",
+        "it": "La scheda del campanile di San Barnaba attribuisce la sagoma alla particella del 1808 e la gronda al record CTRN 2834962. In entrambe le lingue si leggono piede 0,08 m, gronda 25,42 m e altezza relativa 25,34 m. I muri arrivano a 25,42 m, con sommità piana di grado D; i circa 35 m di Levi sono un’altezza complessiva."
       },
-      "record": "/reviews/district-audits/dorsoduro-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-1997-independent-recheck-2026-12-09.json"
     },
     "research": {
       "status": "corrections-required",
@@ -539,14 +539,14 @@
   },
   "castello/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "Every wall I8 changed in Castello in 1913 matches its after-value: San Francesco della Vigna’s 1808 tower parcel is gone, Santa Ternita’s tower, which fell in 1880, is not drawn, and the bell-tower outlines stand at their CTRN or tagged eaves with cards in both languages that say what is drawn. Two towers fail Levi’s printed heights under I8’s own rule and need their height graded D, a re-bake: San Pietro di Castello’s shaft and upper part (Levi 70 m, p. 94, against OpenStreetMap’s 46.5 m) and San Giuseppe di Castello’s tower (Levi 22 m, p. 49, against 34 m from a way that maps only the part above 27 m).",
-        "it": "Ogni muro che I8 ha modificato a Castello nel 1913 corrisponde al suo valore dopo: la particella del campanile di San Francesco della Vigna nel catasto del 1808 non c’è più, il campanile di Santa Ternita, crollato nel 1880, non è disegnato, e le sagome dei campanili stanno alla gronda CTRN o indicata, con schede in entrambe le lingue che dicono che cosa è disegnato. Due campanili non superano le altezze stampate da Levi secondo la regola stessa di I8 e richiedono altezza di grado D, con una nuova elaborazione: la canna e la parte superiore di San Pietro di Castello (Levi 70 m, p. 94, contro i 46,5 m di OpenStreetMap) e il campanile di San Giuseppe di Castello (Levi 22 m, p. 49, contro 34 m da una way che disegna solo la parte sopra i 27 m)."
+        "en": "Both San Pietro components now carry height D. Its 40 m shaft and 45 m upper eaves lead to a 46.5 m modelled top, against Levi’s 70 m. San Giuseppe also carries height D. Its 31 m eaves and 3 m cap derive from a way mapped only from 27 m upwards; Levi records 22 m. Both clicked cards disclose these discrepancies.",
+        "it": "Entrambe le parti di San Pietro hanno altezza D. La canna di 40 m e la gronda superiore di 45 m danno una sommità di 46,5 m, contro i 70 m di Levi. Anche San Giuseppe ha altezza D. La gronda di 31 m e la cuspide di 3 m derivano da una way che parte soltanto da quota 27 m; Levi indica 22 m. Le schede aperte in mappa esplicitano entrambi gli scarti."
       },
-      "record": "/reviews/district-audits/castello-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-1913-independent-recheck-2026-12-09.json"
     }
   },
   "san-marco/c1200": {
@@ -564,13 +564,13 @@
   "san-marco/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check after the basin fix · San Marco (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "#353 extends the San Marco basin to the dated edge of built ground, which follows the 1500 waterfront: the basin cell gains 33.4 ha and the southern Rivoalto islands lose 5.5 ha, so the proxy ground in front of the Piazzetta and San Moisè is gone and the water meets the edge. Grades, notes and sources hold, the basin now cites the dated edges, no San Marco site record changes class in any water scenario and no block group stands on the new water. One site of Castello’s row, the early Riva access, now lies mostly on the new water; it is recorded for that row.",
-        "it": "#353 estende il bacino di San Marco fino al limite datato del suolo edificato, che segue la riva del 1500: la cella del bacino guadagna 33,4 ha e le isole meridionali di Rivoalto ne perdono 5,5, perciò il suolo sostitutivo davanti alla Piazzetta e a San Moisè scompare e l’acqua raggiunge il limite. Gradi, note e fonti reggono, il bacino cita ora i limiti datati, nessun sito di San Marco cambia classe in alcuno scenario dell’acqua e nessun gruppo di isolati sorge sulla nuova acqua. Un sito della sezione di Castello, il primo passaggio sulla Riva, cade ora per lo più sulla nuova acqua; è registrato per quella sezione."
+        "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.210 m. The changed parcel opens with its evidence in both languages.",
+        "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,210 m. La particella modificata apre la propria scheda in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-c1346-independent-final-recheck-basin.json"
+      "record": "/reviews/district-audits/san-marco-c1346-independent-i9.json"
     }
   },
   "san-polo/c1200": {
@@ -588,13 +588,13 @@
   "san-polo/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "The sample failed 8 of 208 applicable checks (3.8%) on the audited revision: five open ground, marsh and water features and the three parts of the open timber Rialto crossing carried a roof grade where none applies. This PR grades four of those roofs N and PRs #268 and #271 the other four, and the re-check holds, so the row passes. The houses, churches, palaces and canal reaches all follow their recorded method and sources.",
-        "it": "Sulla revisione verificata il campione non superava 8 verifiche applicabili su 208 (3,8%): cinque elementi di terreno aperto, palude e acqua e le tre parti del passaggio ligneo scoperto di Rialto avevano un grado di copertura dove la copertura non esiste. Questa PR assegna N a quattro di quelle coperture e le PR #268 e #271 alle altre quattro, e la nuova verifica lo conferma, perciò la riga è approvata. Case, chiese, palazzi e tratti di rii seguono tutti il metodo e le fonti dichiarati."
+        "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.194 m. The changed parcel opens with its evidence in both languages.",
+        "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,194 m. La particella modificata apre la propria scheda in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-polo-c1346-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1346-independent-i9.json"
     }
   },
   "santa-croce/c1200": {
@@ -612,13 +612,13 @@
   "santa-croce/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent canal and block review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "The sample of 12 of 1,213 houses and all 14 mandatory records gives 156 attribute checks. The 13 failures, the roof of the Luprio and San Giacomo ground and the footprint, height, roof and appearance of three locators, carried D where N applies; they are fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1346 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range, and the fixed views show no floating, water-borne or anachronistic geometry.",
-        "it": "Il campione di 12 case su 1.213 e tutte le 14 voci obbligatorie danno 156 verifiche. Le 13 non superate, la copertura del suolo di Luprio e San Giacomo e pianta, altezza, copertura e aspetto di tre segnaposto, avevano D dove spetta N; sono corrette in questa PR e ricontrollate. Ogni casa del campione ricade nel margine datato del 1346 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca, e le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+        "en": "All 10 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.190 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+        "it": "Le 10 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,190 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
       },
-      "record": "/reviews/district-audits/santa-croce-c1346-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-c1346-independent-i9.json"
     }
   },
   "rivoalto/c700": {
@@ -779,26 +779,26 @@
   },
   "san-marco/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds San Moisè’s and San Bartolomeo’s standing bell towers on their 1808 parcels at their surveyed eaves, 31.3 m with Levi’s spire and 32.48 m flat; their heights, grades and geometry hold, and nothing else in the area changed. Both cards fail: they open with the generic regional-survey text, cite CTRN and OpenStreetMap for the position and footprint of an 1808 outline, and print a survey row with no values. The fix can be made in the reader without a re-bake.",
-        "it": "I8 aggiunge i campanili ancora in piedi di San Moisè e di San Bartolomeo sulle particelle del 1808 alla gronda rilevata, 31,3 m con la cuspide di Levi e 32,48 m piano; altezze, gradi e geometria reggono, e nient’altro è cambiato nell’area. Entrambe le schede non reggono: si aprono con il testo generico del rilievo regionale, citano CTRN e OpenStreetMap per la posizione e la sagoma di una sagoma del 1808 e stampano una riga del rilievo senza valori. La correzione si può fare nel lettore senza una nuova elaborazione."
+        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
+        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
       },
-      "record": "/reviews/district-audits/san-marco-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1997-independent-i9.json"
     }
   },
   "santa-croce/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "Under the owner’s rule 4 this review re-checks only the 19 attributes that failed the editor audit and the walls of its bake corrections, and all now hold. Terminal 103 and the Piazzale Roma government building draw only in Today, and the Rio Novo date rests on the dated 1933 photograph, read in the archived thesis. The Santa Lucia dates have Tassini’s 1863 account and the 1935 jury report, and the causeway, deck and absent bridge have roof N.",
-        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo i 19 attributi non superati nella verifica del curatore e i muri delle sue correzioni di calcolo, e ora risultano tutti sostenuti. Il Terminal 103 e l’edificio pubblico di Piazzale Roma compaiono solo in Oggi, e la data del Rio Novo poggia sulla fotografia datata del 1933, letta nella tesi archiviata. Le date di Santa Lucia hanno il resoconto di Tassini del 1863 e la relazione della giuria del 1935, e ponte stradale, passerella e ponte assente hanno copertura N."
+        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 7.42 m. The map click in each language returns the house’s own record.",
+        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 7,42 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
       },
-      "record": "/reviews/district-audits/santa-croce-1997-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-1997-independent-i9.json"
     },
     "research": {
       "status": "corrections-required",
@@ -833,14 +833,14 @@
   },
   "cannaregio/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio c. 1863; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1863 circa; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1863-independent-i9.json"
     }
   },
   "northern-lagoon/c700": {
@@ -950,73 +950,73 @@
   "dorsoduro/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check after the basin fix · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "#353 trims the Dorsoduro shore cells c1346-dorsoduro-flats-1 and -2 by 23.89 and 0.41 ha, which join the San Marco basin; their grades, notes and sources are unchanged and still hold. The new edge follows the 1500 shoreline (median 2.5 m, 86 per cent of it within 5 m), no block group, house, open plot or church stands on the new water, and the class beneath each Dorsoduro church is unchanged in all three water scenarios.",
-        "it": "La #353 riduce le celle della riva di Dorsoduro c1346-dorsoduro-flats-1 e -2 di 23,89 e 0,41 ha, che passano al bacino di San Marco; i loro gradi, note e fonti sono invariati e reggono ancora. Il nuovo margine segue la linea di riva del 1500 (mediana 2,5 m, l’86 per cento entro 5 m), nessun gruppo di isolati, casa, lotto libero o chiesa sta sulla nuova acqua, e la classe sotto ogni chiesa di Dorsoduro è invariata in tutti e tre gli scenari dell’acqua."
+        "en": "The rebuild changes 5 Dorsoduro features, including the roof unit and the open plot beside the waterways. Their largest footprint difference is 3.16 m². All grades, dates, roof descriptions and building counts survive the re-export, and none crosses the corrected Castello Riva. The roof unit opens the same record from both language views.",
+        "it": "La rielaborazione tocca 5 elementi di Dorsoduro, fra cui la falda e lo spazio aperto accanto ai rii. La massima differenza fra le sagome è di 3.16 m². Gradi, date, descrizioni dei tetti e conteggi degli edifici si conservano; nessun elemento attraversa il passaggio corretto sulla Riva a Castello. La falda apre la scheda corrispondente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/dorsoduro-c1346-independent-final-recheck-basin.json"
+      "record": "/reviews/district-audits/dorsoduro-c1346-independent-recheck-2026-12-09.json"
     }
   },
   "castello/today": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I3 · Castello (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "The submarine S 513 now draws as a plain 4.75 m hull on its slipway, with no roof or façade, under a vessel record whose roof is not applicable and whose appearance is a placeholder. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
-        "it": "Il sommergibile S 513 è ora disegnato come uno scafo semplice di 4,75 m sul suo scalo, senza copertura né facciata, con una scheda di imbarcazione in cui la copertura non è applicabile e l’aspetto è provvisorio. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
+        "en": "The survey reader now labels the available eaves measurement on the Castello sample. Record 2859168 reads 13.54 m in both languages and agrees with the regional source. The existing wall and historical attribution are unchanged in the tile comparison.",
+        "it": "La scheda del campione di Castello indica come quota di gronda la misura disponibile. Il record 2859168 riporta 13,54 m in entrambe le lingue, in accordo con il rilievo regionale. Nel confronto delle tessere restano invariate la sagoma e l’attribuzione cronologica."
       },
-      "record": "/reviews/district-audits/castello-today-independent-final-recheck-i3.json"
+      "record": "/reviews/district-audits/castello-today-independent-recheck-2026-12-09.json"
     }
   },
   "castello/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I3 · Castello (Claude)",
-      "date": "2026-11-29",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "The submarine S 513 no longer draws in 1997: the earliest dated statement puts it at the Arsenale from 2001, so leaving it out matches the evidence. The 30 Arsenale walls typed as workshops, 19 of them by PR #294, still take that type and I3 left them unchanged. The 32 walls that the precinct record leaves open drew house façades graded C with no source for their use, and the Galeazze sheds, which OpenStreetMap tags as ruins, a closed roof graded C; this re-check grades both D, a placeholder.",
-        "it": "Il sommergibile S 513 non è più disegnato nel 1997: la prima attestazione datata lo colloca all’Arsenale dal 2001, quindi la sua assenza è coerente con le fonti. I 30 muri dell’Arsenale classificati come officine, 19 dei quali dalla PR #294, mantengono quel tipo e I3 non li ha modificati. I 32 muri che il record del recinto lascia aperti mostravano facciate abitative di grado C senza alcuna fonte sul loro uso, e le tese delle Galeazze, che OpenStreetMap indica come rovine, una copertura chiusa di grado C; questa riverifica assegna a entrambe il grado D, provvisorio."
+        "en": "The survey reader now labels the available eaves measurement on the Castello sample. Record 2859168 reads 13.54 m in both languages and agrees with the regional source. The existing wall and historical attribution are unchanged in the tile comparison.",
+        "it": "La scheda del campione di Castello indica come quota di gronda la misura disponibile. Il record 2859168 riporta 13,54 m in entrambe le lingue, in accordo con il rilievo regionale. Nel confronto delle tessere restano invariate la sagoma e l’attribuzione cronologica."
       },
-      "record": "/reviews/district-audits/castello-1997-independent-final-recheck-i3.json"
+      "record": "/reviews/district-audits/castello-1997-independent-recheck-2026-12-09.json"
     }
   },
   "cannaregio/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio Today on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
-        "it": "I8 aggiunge a Cannaregio oggi il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
       },
-      "record": "/reviews/district-audits/cannaregio-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-today-independent-i9.json"
     }
   },
   "san-polo/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and its card says why Levi’s 81 m is not used, while San Tomà’s placeholder has lost its house roof and gives Levi’s earlier tall tower. But under I8’s own rule, which grades a height D where Levi’s overall height disagrees, San Polo’s (81 m), the Frari’s (about 80 m against 61 m) and Sant’Aponal’s (about 50 m against 34 m) towers keep height C, and San Giovanni Elemosinario’s standing tower of 1393–1410 (CTRN eaves 35.78 m) is not drawn at all. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e la scheda dice perché non si usano gli 81 m di Levi, mentre la sagoma provvisoria di San Tomà ha perso il tetto da casa e riporta il campanile precedente alto di Levi. Ma secondo la regola stessa di I8, che dà grado D all’altezza dove l’altezza complessiva di Levi non concorda, i campanili di San Polo (81 m), dei Frari (circa 80 m contro 61 m) e di Sant’Aponal (circa 50 m contro 34 m) mantengono l’altezza C, e il campanile in piedi di San Giovanni Elemosinario del 1393–1410 (gronda CTRN 35,78 m) non è disegnato affatto. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi."
       },
-      "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1729-independent-i9.json"
     }
   },
   "giudecca/c1863": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "In c. 1863 the Zitelle cards now hold: they credit FAI with the central dome only, which its page describes, give the basis of the volumes’ appearance grade and date the church 1581–1588 from the Palladio Museum and FAI. The church body, the drum and the outline match the I8 outcome record and their CTRN records, no grade changed, and the views show the volumes flat-capped over the hospice wings with nothing new on the island.",
-        "it": "Nell’edizione 1863 circa le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, che la sua pagina descrive, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588 dal Palladio Museum e dal FAI. Il corpo della chiesa, il tamburo e la sagoma sono conformi al documento di esito di I8 e ai loro record CTRN, nessun grado è cambiato, e le viste mostrano i volumi con coperture piane sopra le ali dell’ospizio senza nulla di nuovo sull’isola."
+        "en": "The two corrected outlines fall off Ettling’s sheet. The 1846 garden and bank readings and the c. 1886 shore or sheet-edge readings do not date individual buildings here. The retained proxies carry D for position and footprint and the clicked cards distinguish the three dates.",
+        "it": "Le due sagome corrette ricadono fuori dal foglio di Ettling. L’orto e la sponda del 1846, insieme alla riva o al margine del foglio del 1886 circa, non datano singoli edifici. Le sagome sostitutive conservate hanno posizione e perimetro D e le schede aperte distinguono le tre date."
       },
-      "record": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-c1863-independent-recheck-2026-12-09.json"
     }
   },
   "cannaregio/1913": {
@@ -1031,14 +1031,14 @@
       }
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio 1913; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1913; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1913-independent-i9.json"
     }
   },
   "dorsoduro/today": {
@@ -1073,14 +1073,14 @@
       "record": "/reviews/district-audits/dorsoduro-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "The only wall I8 changes in Dorsoduro Today is San Barnaba’s standing bell tower, now drawn on its 1808 parcel at CTRN record 2834962’s eaves, 25.42 m; the wall, its grades and its evidence key match I8, the tower rule holds and nothing doubles it. Its card fails: because the volume carries a CTRN height source, the reader replaces the tower’s own notes and sources for position, footprint and height with the generic survey text, which credits the footprint to the regional survey, and prints an empty survey row. A reader fix without a re-bake would settle it.",
-        "it": "L’unico muro che I8 cambia a Dorsoduro oggi è il campanile in piedi di San Barnaba, ora disegnato sulla sua particella del 1808 alla gronda del record CTRN 2834962, 25,42 m; il muro, i suoi gradi e la sua chiave delle evidenze corrispondono a I8, la regola dei campanili regge e nulla lo raddoppia. La sua scheda non regge: poiché il volume porta una fonte d’altezza CTRN, il lettore sostituisce note e fonti proprie del campanile per posizione, sagoma e altezza con il testo generico del rilievo, che attribuisce la sagoma al rilievo regionale, e stampa una riga del rilievo vuota. Una correzione del lettore senza nuova rielaborazione la risolverebbe."
+        "en": "San Barnaba’s clicked record credits its plan to the 1808 parcel and the eaves measurement to CTRN 2834962. Both languages show base 0.08 m, eaves 25.42 m and relative height 25.34 m. The walls stand at 25.42 m with a flat, grade-D top; Levi’s approximately 35 m is an overall height.",
+        "it": "La scheda del campanile di San Barnaba attribuisce la sagoma alla particella del 1808 e la gronda al record CTRN 2834962. In entrambe le lingue si leggono piede 0,08 m, gronda 25,42 m e altezza relativa 25,34 m. I muri arrivano a 25,42 m, con sommità piana di grado D; i circa 35 m di Levi sono un’altezza complessiva."
       },
-      "record": "/reviews/district-audits/dorsoduro-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-today-independent-recheck-2026-12-09.json"
     }
   },
   "san-marco/1913": {
@@ -1095,14 +1095,14 @@
       }
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Three items fail: Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s (1890) 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. The first two need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Tre punti non reggono: la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi (1890) ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. I primi due richiedono una nuova elaborazione."
+        "en": "Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1913-independent-i9.json"
     }
   },
   "san-polo/1997": {
@@ -1137,14 +1137,14 @@
       "record": "/reviews/district-audits/san-polo-1997-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 draws San Polo’s standing bell tower on its 1808 parcel at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and the tiles match. But its card treats it as a generic survey volume: the position, footprint and height rows credit the regional survey and OpenStreetMap for an outline taken from the 1808 parcel, and the survey row prints no values. The fix is in the reader and the bake, and the same tower-rule cause leaves San Giovanni Elemosinario’s standing tower undrawn in this edition.",
-        "it": "I8 disegna il campanile in piedi di San Polo sulla sua particella del 1808 alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e le tessere corrispondono. Ma la scheda lo tratta come un volume generico del rilievo: le righe di posizione, sagoma e altezza attribuiscono al rilievo regionale e a OpenStreetMap una sagoma presa dalla particella del 1808, e la riga del rilievo non stampa valori. La correzione sta nel lettore e nell’elaborazione, e la stessa causa della regola dei campanili lascia non disegnato in questa edizione il campanile in piedi di San Giovanni Elemosinario."
+        "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+        "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
       },
-      "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1997-independent-i9.json"
     }
   },
   "santa-croce/today": {
@@ -1180,13 +1180,13 @@
     },
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again; the 15 that also stand in 1997 match their 1997 outlines and roofs, and the Terminal 103 wall stands only in Today. The bridge, causeway and deck have roof N.",
-        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi; i 15 presenti anche nel 1997 coincidono con le sagome e le coperture di quell’anno, mentre il muro del Terminal 103 compare solo in Oggi. Ponte, ponte stradale e passerella hanno copertura N."
+        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 6.8 m. The map click in each language returns the house’s own record.",
+        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 6,8 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
       },
-      "record": "/reviews/district-audits/santa-croce-today-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-today-independent-i9.json"
     }
   },
   "san-polo/today": {
@@ -1221,14 +1221,14 @@
       "record": "/reviews/district-audits/san-polo-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 draws San Polo’s standing bell tower on its 1808 parcel at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and the tiles match. But its card treats it as a generic survey volume: the position, footprint and height rows credit the regional survey and OpenStreetMap for an outline taken from the 1808 parcel, and the survey row prints no values. The fix is in the reader and the bake, and the same tower-rule cause leaves San Giovanni Elemosinario’s standing tower undrawn in this edition.",
-        "it": "I8 disegna il campanile in piedi di San Polo sulla sua particella del 1808 alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e le tessere corrispondono. Ma la scheda lo tratta come un volume generico del rilievo: le righe di posizione, sagoma e altezza attribuiscono al rilievo regionale e a OpenStreetMap una sagoma presa dalla particella del 1808, e la riga del rilievo non stampa valori. La correzione sta nel lettore e nell’elaborazione, e la stessa causa della regola dei campanili lascia non disegnato in questa edizione il campanile in piedi di San Giovanni Elemosinario."
+        "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+        "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
       },
-      "record": "/reviews/district-audits/san-polo-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-today-independent-i9.json"
     }
   },
   "castello/c1200": {
@@ -1245,98 +1245,98 @@
   },
   "castello/c1346": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent re-check after the basin fix · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "#353’s basin takes 827 m² and 256 m² off built-ground-castello-1 and -3, seaward of the 1500 block groups, and the seven re-exported block features move by 0.2 m² at most; no Castello block feature or landmark part stands on the new water. It fails one site record, needing a data fix and a rerun of the early-lagoon build: the early Riva access (the ten-foot waterfront way of 1247) now lies 1,221 of its 1,380 m² on basin channel water in every water scenario, where it lay on land before, and shows from the fixed boundary camera as a causeway that stands about 58 m off the shore at its east end.",
-        "it": "Il bacino della #353 toglie 827 m² e 256 m² a built-ground-castello-1 e -3, verso il mare rispetto agli isolati del 1500, e i sette elementi degli isolati riesportati si spostano al più di 0,2 m²; nessun elemento degli isolati o parte dei monumenti di Castello sorge sulla nuova acqua. Non supera la verifica una scheda di sito, che richiede una correzione dei dati e una nuova esecuzione della build della laguna antica: il primo passaggio sulla Riva (la via pubblica di dieci piedi del 1247) ora sta con 1.221 dei suoi 1.380 m² sull’acqua di canale del bacino in ogni scenario idrico, dove prima stava su terra, e dall’inquadratura fissa di confine appare come un argine che alla sua estremità orientale sta a circa 58 m dalla riva."
+        "en": "The early Riva now follows the landward edge of the reconstructed basin. The former alignment put 1,221.3 m² on channel water. The replacement leaves 0.23 m² along the shared edge in each of the three water scenarios, within the 1 m² geometry tolerance. The independent canal overlay meets it along a 0.008 m² sliver and no Castello block intersects it. The four re-exported Castello features retain their grades.",
+        "it": "Il primo passaggio sulla Riva segue il lato di terra del bacino ricostruito. Il tracciato precedente occupava 1.221,3 m² di canale. Al nuovo tracciato restano 0,23 m² sul bordo condiviso in tutti e tre gli scenari, entro la tolleranza geometrica di 1 m². La sovrapposizione con il distinto strato dei rii è di 0,008 m² e nessun isolato di Castello interseca il passaggio. I quattro elementi riesportati di Castello conservano i loro gradi."
       },
-      "record": "/reviews/district-audits/castello-c1346-independent-final-recheck-basin.json"
+      "record": "/reviews/district-audits/castello-c1346-independent-recheck-2026-12-09.json"
     }
   },
   "castello/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 settles the three failures of the re-check after I7: San Francesco della Vigna’s tower is drawn once, at its tagged 58 m eaves under its 17 m spire; Santa Ternita’s tower stands at 22 m with height D; and San Severo’s site is a stand-in graded D. Every wall I8 changed here matches its after-value, and the spire carried back at C holds, because the pinned revision says the spire rebuilt in 1779 copied the earlier one. Two failures remain at San Pietro di Castello, both needing a re-bake: its tower is graded height C although Levi (1890, p. 94) prints 70 m against OpenStreetMap’s 46.5 m, and a 9.3 m remainder of its own 1808 bell-tower parcel stands at the tower’s foot under a house roof graded C.",
-        "it": "I8 risolve i tre errori della riverifica dopo I7: il campanile di San Francesco della Vigna è disegnato una sola volta, alla gronda indicata di 58 m sotto la cuspide di 17 m; il campanile di Santa Ternita sta a 22 m con altezza di grado D; e il sito di San Severo è una sagoma sostitutiva con gradi D. Ogni muro che I8 ha modificato qui corrisponde al suo valore dopo, e la cuspide riportata indietro con grado C regge, perché la revisione fissata dice che la cuspide rifatta nel 1779 copiava la precedente. Restano due errori a San Pietro di Castello, entrambi da correggere con una nuova elaborazione: il campanile ha altezza di grado C benché Levi (1890, p. 94) stampi 70 m contro i 46,5 m di OpenStreetMap, e un residuo di 9,3 m della sua stessa particella di campanile del 1808 sorge ai piedi del campanile sotto un tetto da casa di grado C."
+        "en": "San Pietro’s 45 m proxy shaft has height D. Levi gives 70 m overall and the mapped upper part reaches 46.5 m. The post-1670 top has a 1.5 m inferred cap, visible in five overview tiers and reaching 46.5 m in the close roof mesh. The 1808 bell-tower remainder and its house roof are gone. The separate naval-prison footprint with the same register number survives.",
+        "it": "La canna sostitutiva di San Pietro, resa fino a 45 m, ha altezza D. Levi indica 70 m complessivi e la parte superiore cartografata arriva a 46,5 m. La sommità successiva al 1670 conserva la copertura ipotizzata di 1,5 m, visibile in cinque fasce d’insieme e fino a 46,5 m nella mesh di dettaglio. Il residuo della particella del campanile del 1808 e il suo tetto da casa sono scomparsi. Si conserva la distinta sagoma delle carceri della Marina con lo stesso numero catastale."
       },
-      "record": "/reviews/district-audits/castello-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-09.json"
     }
   },
   "castello/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "Every wall I8 changed in Castello in c. 1863 matches its after-value: San Francesco della Vigna’s 1808 tower parcel is gone, Santa Ternita’s tower stands at 22 m with height D, and the bell-tower outlines stand at their CTRN or tagged eaves with cards in both languages that say what is drawn. Two towers fail Levi’s printed heights under I8’s own rule and need their height graded D, a re-bake: San Pietro di Castello’s shaft and upper part (Levi 70 m, p. 94, against OpenStreetMap’s 46.5 m) and San Giuseppe di Castello’s tower (Levi 22 m, p. 49, against 34 m from a way that maps only the part above 27 m).",
-        "it": "Ogni muro che I8 ha modificato a Castello nel 1863 circa corrisponde al suo valore dopo: la particella del campanile di San Francesco della Vigna nel catasto del 1808 non c’è più, il campanile di Santa Ternita sta a 22 m con altezza di grado D, e le sagome dei campanili stanno alla gronda CTRN o indicata, con schede in entrambe le lingue che dicono che cosa è disegnato. Due campanili non superano le altezze stampate da Levi secondo la regola stessa di I8 e richiedono altezza di grado D, con una nuova elaborazione: la canna e la parte superiore di San Pietro di Castello (Levi 70 m, p. 94, contro i 46,5 m di OpenStreetMap) e il campanile di San Giuseppe di Castello (Levi 22 m, p. 49, contro 34 m da una way che disegna solo la parte sopra i 27 m)."
+        "en": "Both San Pietro components now carry height D. Its 40 m shaft and 45 m upper eaves lead to a 46.5 m modelled top, against Levi’s 70 m. San Giuseppe also carries height D. Its 31 m eaves and 3 m cap derive from a way mapped only from 27 m upwards; Levi records 22 m. Both clicked cards disclose these discrepancies.",
+        "it": "Entrambe le parti di San Pietro hanno altezza D. La canna di 40 m e la gronda superiore di 45 m danno una sommità di 46,5 m, contro i 70 m di Levi. Anche San Giuseppe ha altezza D. La gronda di 31 m e la cuspide di 3 m derivano da una way che parte soltanto da quota 27 m; Levi indica 22 m. Le schede aperte in mappa esplicitano entrambi gli scarti."
       },
-      "record": "/reviews/district-audits/castello-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-c1863-independent-recheck-2026-12-09.json"
     }
   },
   "castello/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Castello (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Castello",
+      "date": "2026-12-09",
       "note": {
-        "en": "Every wall I8 changed in Castello in c. 1886 matches its after-value: San Francesco della Vigna’s 1808 tower parcel is gone, Santa Ternita’s tower, which fell in 1880, is not drawn, and the bell-tower outlines stand at their CTRN or tagged eaves with cards in both languages that say what is drawn. Two towers fail Levi’s printed heights under I8’s own rule and need their height graded D, a re-bake: San Pietro di Castello’s shaft and upper part (Levi 70 m, p. 94, against OpenStreetMap’s 46.5 m) and San Giuseppe di Castello’s tower (Levi 22 m, p. 49, against 34 m from a way that maps only the part above 27 m).",
-        "it": "Ogni muro che I8 ha modificato a Castello nel 1886 circa corrisponde al suo valore dopo: la particella del campanile di San Francesco della Vigna nel catasto del 1808 non c’è più, il campanile di Santa Ternita, crollato nel 1880, non è disegnato, e le sagome dei campanili stanno alla gronda CTRN o indicata, con schede in entrambe le lingue che dicono che cosa è disegnato. Due campanili non superano le altezze stampate da Levi secondo la regola stessa di I8 e richiedono altezza di grado D, con una nuova elaborazione: la canna e la parte superiore di San Pietro di Castello (Levi 70 m, p. 94, contro i 46,5 m di OpenStreetMap) e il campanile di San Giuseppe di Castello (Levi 22 m, p. 49, contro 34 m da una way che disegna solo la parte sopra i 27 m)."
+        "en": "Both San Pietro components now carry height D. Its 40 m shaft and 45 m upper eaves lead to a 46.5 m modelled top, against Levi’s 70 m. San Giuseppe also carries height D. Its 31 m eaves and 3 m cap derive from a way mapped only from 27 m upwards; Levi records 22 m. Both clicked cards disclose these discrepancies.",
+        "it": "Entrambe le parti di San Pietro hanno altezza D. La canna di 40 m e la gronda superiore di 45 m danno una sommità di 46,5 m, contro i 70 m di Levi. Anche San Giuseppe ha altezza D. La gronda di 31 m e la cuspide di 3 m derivano da una way che parte soltanto da quota 27 m; Levi indica 22 m. Le schede aperte in mappa esplicitano entrambi gli scarti."
       },
-      "record": "/reviews/district-audits/castello-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/castello-c1886-independent-recheck-2026-12-09.json"
     }
   },
   "san-marco/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failures: San Moisè’s tower stands at its surveyed eaves under Levi’s spire, San Maurizio’s stand-in grades its footprint D and says the present outline follows San Geminiano’s plan, its annexed rooms are drawn again, and San Bartolomeo’s kept wall grades its footprint D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; the annexed rooms’ card ends by calling them a church; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata sotto la cuspide di Levi, la sostituzione di San Maurizio dà grado D alla sagoma e dice che la sagoma attuale segue la pianta di San Geminiano, i suoi locali annessi sono di nuovo disegnati, e il muro mantenuto di San Bartolomeo ha la sagoma di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; la scheda dei locali annessi finisce chiamandoli chiesa; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s short proxy, Santo Stefano’s undrawn lantern and the distinct sacred rooms with courtyard at San Maurizio agree with the historical evidence. San Bartolomeo’s card identifies the 1808 outline and the regional eaves.",
+        "it": "La bassa sagoma di San Salvador, il ferale non ricostruito di Santo Stefano e i locali sacri con cortile di San Maurizio concordano con le fonti. La scheda di San Bartolomeo distingue la sagoma del 1808 dalla gronda rilevata."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-i9.json"
     }
   },
   "san-marco/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1863-independent-i9.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1886-independent-i9.json"
     }
   },
   "san-marco/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds San Moisè’s and San Bartolomeo’s standing bell towers on their 1808 parcels at their surveyed eaves, 31.3 m with Levi’s spire and 32.48 m flat; their heights, grades and geometry hold, and nothing else in the area changed. Both cards fail: they open with the generic regional-survey text, cite CTRN and OpenStreetMap for the position and footprint of an 1808 outline, and print a survey row with no values. The fix can be made in the reader without a re-bake.",
-        "it": "I8 aggiunge i campanili ancora in piedi di San Moisè e di San Bartolomeo sulle particelle del 1808 alla gronda rilevata, 31,3 m con la cuspide di Levi e 32,48 m piano; altezze, gradi e geometria reggono, e nient’altro è cambiato nell’area. Entrambe le schede non reggono: si aprono con il testo generico del rilievo regionale, citano CTRN e OpenStreetMap per la posizione e la sagoma di una sagoma del 1808 e stampano una riga del rilievo senza valori. La correzione si può fare nel lettore senza una nuova elaborazione."
+        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
+        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
       },
-      "record": "/reviews/district-audits/san-marco-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-today-independent-i9.json"
     }
   },
   "dorsoduro/c1200": {
@@ -1354,121 +1354,121 @@
   "dorsoduro/1500": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "Both failures I7 left in Dorsoduro 1500 are fixed by I8 and hold: the placeholder bell-tower parcels 15983 and 16008 end flat with roof and appearance graded D, the Carmini parcel 15987 no longer draws its tower a second time, and San Nicolò dei Mendicoli’s parcel stands for the tower at 26 m with height D. Every wall that perRow lists matches I8’s after values in the shipped tiles, holds against the citywide tower rule and its source, and shows nothing wrong in view; the Gesuati cloister stays a recorded, non-blocking coverage gap.",
-        "it": "Entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1500 sono corretti da I8 e reggono: le particelle provvisorie di campanile 15983 e 16008 finiscono piane con copertura e aspetto di grado D, la particella dei Carmini 15987 non disegna più una seconda volta il suo campanile, e la particella di San Nicolò dei Mendicoli fa le veci del campanile a 26 m con altezza D. Ogni muro che perRow elenca corrisponde ai valori dopo di I8 nelle tessere pubblicate, regge rispetto alla regola cittadina dei campanili e alla sua fonte, e non mostra nulla di sbagliato alla vista; il chiostro dei Gesuati resta una lacuna di copertura registrata e non bloccante."
+        "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The flat top belongs to the earlier tower represented by a stand-in.",
+        "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La sommità piana appartiene alla sagoma sostitutiva del campanile precedente."
       },
-      "record": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-09.json"
     }
   },
   "dorsoduro/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "The placeholder tower parcels, San Nicolò dei Mendicoli’s parcel at 26 m with height D, the Angelo Raffaele and San Barnaba hold after I8, and the Carmini parcel no longer doubles its tower. But the carried-back Carmini outline fails: it stands at OpenStreetMap’s 44 m eaves under a 2 m cap with height and roof C, while Levi (1890, p. 23) gives the tower 66 m and the revision the 1500 card cites dates the rebuilding of its bell chamber and cusp to 1756, so by I8’s own rule the height and this edition’s roof are D. The fix needs a re-bake.",
-        "it": "Le particelle provvisorie di campanile, la particella di San Nicolò dei Mendicoli a 26 m con altezza D, l’Angelo Raffaele e San Barnaba reggono dopo I8, e la particella dei Carmini non raddoppia più il suo campanile. Ma la sagoma riportata dei Carmini non regge: sta alla gronda di 44 m di OpenStreetMap sotto una cuspide di 2 m con altezza e copertura C, mentre Levi (1890, p. 23) dà al campanile 66 m e la revisione citata dalla scheda del 1500 data al 1756 la ricostruzione della cella e della cuspide, perciò secondo la regola stessa di I8 l’altezza e la copertura di questa edizione sono D. La correzione richiede una nuova rielaborazione."
+        "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The roof is flat and graded D before lightning destroyed the bell chamber and cusp in 1756.",
+        "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. Il tetto è piano con grado D prima che il fulmine del 1756 distruggesse cella e cuspide."
       },
-      "record": "/reviews/district-audits/dorsoduro-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-c1729-independent-recheck-2026-12-09.json"
     }
   },
   "dorsoduro/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 fixes both failures I7 left in Dorsoduro c. 1863: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the Carmini outline; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. The carried-back Carmini and San Trovaso outlines fail: they stand at OpenStreetMap’s eaves under 2 m caps with height and roof C, while Levi (1890) gives 66 m for the Carmini (p. 23) and 56 m for San Trovaso, whose cupola he says was removed shortly before 1890 (p. 39), so by I8’s own rule their heights, and San Trovaso’s roof, are D. The fixes need a re-bake.",
-        "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1863 circa: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro la sagoma dei Carmini; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. Le sagome riportate dei Carmini e di San Trovaso non reggono: stanno alla gronda di OpenStreetMap sotto cuspidi di 2 m con altezza e copertura C, mentre Levi (1890) dà 66 m per i Carmini (p. 23) e 56 m per San Trovaso, la cui cupola, dice, fu tolta poco prima del 1890 (p. 39), perciò secondo la regola stessa di I8 le loro altezze, e la copertura di San Trovaso, sono D. Le correzioni richiedono una nuova rielaborazione."
+        "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The later two-metre mapped cap reaches 46 m. San Trovaso has 34 m walls and a flat top, both graded D. Levi gives 56 m and records the cupola’s removal for the telegraph before 1890.",
+        "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La successiva copertura cartografata di due metri raggiunge i 46 m. San Trovaso ha muri di 34 m e sommità piana, entrambi di grado D. Levi indica 56 m e ricorda la rimozione della cupola per il telegrafo prima del 1890."
       },
-      "record": "/reviews/district-audits/dorsoduro-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-c1863-independent-recheck-2026-12-09.json"
     }
   },
   "dorsoduro/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 fixes both failures I7 left in Dorsoduro c. 1886: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the Carmini outline; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. The carried-back Carmini and San Trovaso outlines fail: they stand at OpenStreetMap’s eaves under 2 m caps with height and roof C, while Levi (1890) gives 66 m for the Carmini (p. 23) and 56 m for San Trovaso, whose cupola he says was removed shortly before 1890 (p. 39), so by I8’s own rule their heights, and San Trovaso’s roof, are D. The fixes need a re-bake.",
-        "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1886 circa: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro la sagoma dei Carmini; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. Le sagome riportate dei Carmini e di San Trovaso non reggono: stanno alla gronda di OpenStreetMap sotto cuspidi di 2 m con altezza e copertura C, mentre Levi (1890) dà 66 m per i Carmini (p. 23) e 56 m per San Trovaso, la cui cupola, dice, fu tolta poco prima del 1890 (p. 39), perciò secondo la regola stessa di I8 le loro altezze, e la copertura di San Trovaso, sono D. Le correzioni richiedono una nuova rielaborazione."
+        "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The later two-metre mapped cap reaches 46 m. San Trovaso has 34 m walls and a flat top, both graded D. Levi gives 56 m and records the cupola’s removal for the telegraph before 1890.",
+        "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La successiva copertura cartografata di due metri raggiunge i 46 m. San Trovaso ha muri di 34 m e sommità piana, entrambi di grado D. Levi indica 56 m e ricorda la rimozione della cupola per il telegrafo prima del 1890."
       },
-      "record": "/reviews/district-audits/dorsoduro-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-c1886-independent-recheck-2026-12-09.json"
     }
   },
   "dorsoduro/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Dorsoduro (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent district recheck · Dorsoduro",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 fixes both failures I7 left in Dorsoduro 1913: San Nicolò dei Mendicoli’s tower is drawn once, by its outline at 26 m with height D, and the Carmini parcel no longer stands against the Carmini outline; the placeholder parcel 16008, Santa Margherita’s 14 m stump, the Angelo Raffaele and San Barnaba hold. The carried-back Carmini and San Trovaso outlines fail: they stand at OpenStreetMap’s eaves under 2 m caps with height and roof C, while Levi (1890) gives 66 m for the Carmini (p. 23) and 56 m for San Trovaso, whose cupola he says was removed shortly before 1890 (p. 39), so by I8’s own rule their heights, and San Trovaso’s roof, are D. The fixes need a re-bake.",
-        "it": "I8 corregge entrambi i punti che I7 lasciava non superati a Dorsoduro nel 1913: il campanile di San Nicolò dei Mendicoli è disegnato una sola volta, dalla sua sagoma a 26 m con altezza D, e la particella dei Carmini non sta più contro la sagoma dei Carmini; la particella provvisoria 16008, il moncone di 14 m di Santa Margherita, l’Angelo Raffaele e San Barnaba reggono. Le sagome riportate dei Carmini e di San Trovaso non reggono: stanno alla gronda di OpenStreetMap sotto cuspidi di 2 m con altezza e copertura C, mentre Levi (1890) dà 66 m per i Carmini (p. 23) e 56 m per San Trovaso, la cui cupola, dice, fu tolta poco prima del 1890 (p. 39), perciò secondo la regola stessa di I8 le loro altezze, e la copertura di San Trovaso, sono D. Le correzioni richiedono una nuova rielaborazione."
+        "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The later two-metre mapped cap reaches 46 m. San Trovaso has 34 m walls and a flat top, both graded D. Levi gives 56 m and records the cupola’s removal for the telegraph before 1890.",
+        "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La successiva copertura cartografata di due metri raggiunge i 46 m. San Trovaso ha muri di 34 m e sommità piana, entrambi di grado D. Levi indica 56 m e ricorda la rimozione della cupola per il telegrafo prima del 1890."
       },
-      "record": "/reviews/district-audits/dorsoduro-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/dorsoduro-1913-independent-recheck-2026-12-09.json"
     }
   },
   "santa-croce/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1500; they match the outcome record, and San Simeon Profeta holds, with its 1808 parcel left out as the same tower. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1500; corrispondono al record dell’esito, e San Simeon Profeta regge, con la sua particella del 1808 esclusa in quanto stesso campanile. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1500-independent-i9.json"
     }
   },
   "santa-croce/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1729; they match the outcome record, and San Simeon Profeta holds, with its 1808 parcel left out as the same tower. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1729 circa; corrispondono al record dell’esito, e San Simeon Profeta regge, con la sua particella del 1808 esclusa in quanto stesso campanile. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-i9.json"
     }
   },
   "santa-croce/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1863; they match the outcome record, and #353’s Giardino Papadopoli holds against the registered plan and its grades. Two towers fail: San Simeon Profeta keeps height C before Levi’s account of 1890 with no source of its own, and the outline I8 lists as San Giacomo dall’Orio’s tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, while the tower itself stands at OpenStreetMap’s 30 m against its own CTRN eaves and Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1863 circa; corrispondono al record dell’esito, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. Due campanili non reggono: San Simeon Profeta mantiene l’altezza C prima del resoconto di Levi del 1890 senza una fonte propria, e la sagoma che I8 elenca come campanile di San Giacomo dall’Orio è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, mentre il campanile stesso sta ai 30 m di OpenStreetMap contro la propria gronda CTRN e i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1863-independent-i9.json"
     }
   },
   "santa-croce/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1886; they match the outcome record, and #353’s Giardino Papadopoli holds against the registered plan and its grades. Two towers fail: San Simeon Profeta keeps height C before Levi’s account of 1890 with no source of its own, and the outline I8 lists as San Giacomo dall’Orio’s tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, while the tower itself stands at OpenStreetMap’s 30 m against its own CTRN eaves and Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1886 circa; corrispondono al record dell’esito, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. Due campanili non reggono: San Simeon Profeta mantiene l’altezza C prima del resoconto di Levi del 1890 senza una fonte propria, e la sagoma che I8 elenca come campanile di San Giacomo dall’Orio è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, mentre il campanile stesso sta ai 30 m di OpenStreetMap contro la propria gronda CTRN e i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1886-independent-i9.json"
     }
   },
   "santa-croce/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1913; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1913; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1913-independent-i9.json"
     }
   },
   "cannaregio/c1200": {
@@ -1486,61 +1486,61 @@
   "cannaregio/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · cannaregio (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent canal and block review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200, and PR #270 did the same for the row’s terrain cells during this review. The houses, the three churches, the timber Guglie crossing and Ca’ da Mosto, whose flat cap stands for an unknown roof graded D, hold their grades.",
-        "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa, e durante questa revisione la PR #270 ha fatto lo stesso per le unità di terreno della sezione. Le case, le tre chiese, il ponte in legno delle Guglie e Ca’ da Mosto, la cui copertura piana rappresenta un tetto ignoto di grado D, confermano i gradi."
+        "en": "All 2 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.187 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+        "it": "Le 2 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,187 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
       },
-      "record": "/reviews/district-audits/cannaregio-c1346-independent-final.json"
+      "record": "/reviews/district-audits/cannaregio-c1346-independent-i9.json"
     }
   },
   "cannaregio/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s three failures in Cannaregio 1500 now hold: Santa Sofia’s tower is a stand-in at 18 m with height, roof and appearance D, and the cards of parcels 15825, 15841 and 15845 say what the 1808 register lists, with 15841 back at its 6.2 m estimate. The tower rule still fails: San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s tagged eaves although each has its own CTRN eaves record, and the Misericordia (Levi 14 m against 23 m drawn) and San Giobbe (46 m against 30 m) keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "Le tre mancanze di I7 a Cannaregio 1500 ora reggono: il campanile di Santa Sofia è un sostituto a 18 m con altezza, copertura e aspetto D, e le schede delle particelle 15825, 15841 e 15845 dicono ciò che registra il catasto del 1808, con la 15841 tornata alla stima di 6,2 m. La regola dei campanili non regge ancora: San Canciano, Santa Sofia e San Giobbe stanno alla gronda indicata da OpenStreetMap benché ciascuno abbia un proprio record di gronda CTRN, e la Misericordia (Levi 14 m contro 23 m disegnati) e San Giobbe (46 m contro 30 m) mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 4 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 4 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1500-independent-i9.json"
     }
   },
   "cannaregio/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure in Cannaregio c. 1729 now holds: the cards of parcels 15841 and 15845 name the register’s chapel with part of a house and the Oratorio del Cristo, 15841 keeps its 6.2 m estimate, and Santa Fosca’s card cites Levi’s renewal and the consecration of 1733. The tower rule still fails: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s eaves although each has its own CTRN record, and the Misericordia, the Gesuiti (Levi 20 m against 41 m drawn) and San Giobbe keep height C against Levi’s printed heights. Both fixes need a re-bake.",
-        "it": "La mancanza di I7 a Cannaregio 1729 circa ora regge: le schede delle particelle 15841 e 15845 nominano la cappella con la porzione di casa e l’Oratorio del Cristo registrati dal catasto, la 15841 mantiene la stima di 6,2 m, e la scheda di Santa Fosca cita il rinnovamento indicato da Levi e la consacrazione del 1733. La regola dei campanili non regge ancora: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia e San Giobbe stanno alla gronda di OpenStreetMap benché ciascuno abbia un proprio record CTRN, e la Misericordia, i Gesuiti (Levi 20 m contro 41 m disegnati) e San Giobbe mantengono l’altezza C contro le altezze stampate da Levi. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 6 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 6 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1729-independent-i9.json"
     }
   },
   "cannaregio/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio c. 1886; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1886 circa; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1886-independent-i9.json"
     }
   },
   "cannaregio/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio 1997 on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
-        "it": "I8 aggiunge a Cannaregio nel 1997 il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
       },
-      "record": "/reviews/district-audits/cannaregio-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1997-independent-i9.json"
     }
   },
   "northern-lagoon/c1200": {
@@ -1593,50 +1593,50 @@
   },
   "san-polo/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and its card says why Levi’s 81 m is not used, while San Tomà’s placeholder has lost its house roof and gives Levi’s earlier tall tower. But under I8’s own rule, which grades a height D where Levi’s overall height disagrees, San Polo’s (81 m), the Frari’s (about 80 m against 61 m) and Sant’Aponal’s (about 50 m against 34 m) towers keep height C, and San Giovanni Elemosinario’s standing tower of 1393–1410 (CTRN eaves 35.78 m) is not drawn at all. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e la scheda dice perché non si usano gli 81 m di Levi, mentre la sagoma provvisoria di San Tomà ha perso il tetto da casa e riporta il campanile precedente alto di Levi. Ma secondo la regola stessa di I8, che dà grado D all’altezza dove l’altezza complessiva di Levi non concorda, i campanili di San Polo (81 m), dei Frari (circa 80 m contro 61 m) e di Sant’Aponal (circa 50 m contro 34 m) mantengono l’altezza C, e il campanile in piedi di San Giovanni Elemosinario del 1393–1410 (gronda CTRN 35,78 m) non è disegnato affatto. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi."
       },
-      "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1500-independent-i9.json"
     }
   },
   "san-polo/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1863-independent-i9.json"
     }
   },
   "san-polo/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1886-independent-i9.json"
     }
   },
   "san-polo/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari retains its separately modeled 1913 height at grade D. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari il modello separato del 1913 conserva il grado D per l’altezza. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1913-independent-i9.json"
     }
   },
   "giudecca/c1200": {
@@ -1678,37 +1678,37 @@
   "giudecca/c1729": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 gives the four outlines in Ughi’s engraved Rio del Ponte Longo position and footprint D with his reading, and the Zitelle cards now credit FAI with the central dome only, give the basis of the volumes’ appearance grade and date the church 1581–1588, with the tiles matching the I8 outcome record. The mask script, which now leaves the Zitelle volumes out, reproduces every shipped decision, and the views show nothing new. The same cause still reaches the four Ponte Longo outlines in 1846, which that row’s re-check records.",
-        "it": "I8 dà alle quattro sagome nel rio del Ponte Longo inciso da Ughi posizione e sagoma D con la sua lettura, e le schede delle Zitelle ora attribuiscono al FAI solo la cupola centrale, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588, con le tessere conformi al documento di esito di I8. Lo script della maschera, che ora esclude i volumi delle Zitelle, riproduce ogni decisione pubblicata, e le viste non mostrano nulla di nuovo. La stessa causa raggiunge ancora le quattro sagome del Ponte Longo nel 1846, come registra la riverifica di quella sezione."
+        "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+        "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
       },
-      "record": "/reviews/district-audits/giudecca-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-c1729-independent-recheck-2026-12-09.json"
     }
   },
   "giudecca/c1886": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "In c. 1886 the Zitelle cards now hold: they credit FAI with the central dome only, which its page describes, give the basis of the volumes’ appearance grade and date the church 1581–1588 from the Palladio Museum and FAI. The church body, the drum and the outline match the I8 outcome record and their CTRN records, no grade changed, and the views show the volumes flat-capped over the hospice wings with nothing new on the island.",
-        "it": "Nell’edizione 1886 circa le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, che la sua pagina descrive, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588 dal Palladio Museum e dal FAI. Il corpo della chiesa, il tamburo e la sagoma sono conformi al documento di esito di I8 e ai loro record CTRN, nessun grado è cambiato, e le viste mostrano i volumi con coperture piane sopra le ali dell’ospizio senza nulla di nuovo sull’isola."
+        "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+        "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
       },
-      "record": "/reviews/district-audits/giudecca-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-c1886-independent-recheck-2026-12-09.json"
     }
   },
   "giudecca/1913": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final re-check after I8 · Giudecca (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent district recheck · Giudecca",
+      "date": "2026-12-09",
       "note": {
-        "en": "In 1913 the Zitelle cards now hold: they credit FAI with the central dome only, which its page describes, give the basis of the volumes’ appearance grade and date the church 1581–1588 from the Palladio Museum and FAI. The church body, the drum and the outline match the I8 outcome record and their CTRN records, no grade changed, and the views show the volumes flat-capped over the hospice wings with nothing new on the island.",
-        "it": "Nell’edizione 1913 le schede delle Zitelle ora reggono: attribuiscono al FAI solo la cupola centrale, che la sua pagina descrive, danno il fondamento del grado dell’aspetto dei volumi e datano la chiesa al 1581–1588 dal Palladio Museum e dal FAI. Il corpo della chiesa, il tamburo e la sagoma sono conformi al documento di esito di I8 e ai loro record CTRN, nessun grado è cambiato, e le viste mostrano i volumi con coperture piane sopra le ali dell’ospizio senza nulla di nuovo sull’isola."
+        "en": "The Zitelle wing card now labels its single value as regional survey eaves, 16.01 m. The body and dome-drum cards still report full base/eaves/height triples, 1.42/19.52/18.10 m and 1.45/22.36/20.91 m. The bilingual reader agrees with all three volumes.",
+        "it": "La scheda delle ali delle Zitelle indica l’unico valore come gronda del rilievo regionale, 16,01 m. Le schede del corpo della chiesa e del tamburo riportano piede, gronda e altezza relativa: 1,42/19,52/18,10 m e 1,45/22,36/20,91 m. Le schede bilingui corrispondono ai tre volumi."
       },
-      "record": "/reviews/district-audits/giudecca-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/giudecca-1913-independent-recheck-2026-12-09.json"
     }
   }
 }

@@ -36,6 +36,26 @@ const spireTiers = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', r
 const spires = (id, edition) => [...new Set(spireTiers.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
   .map(p => p.base))]
 
+test('the survey measures the standing bell tower while its 1808 parcel supplies the footprint', () => {
+  for (const edition of [6, 7]) {
+    const [wall] = drawn('campanile-epfl1808-15992', edition)
+    for (const locale of ['en', 'it']) {
+      const html = featureCard(eras[edition], 'ordinary-building', locale, wall)
+      assert.ok(html.includes(note(wall)[locale]), locale)
+      assert.ok(html.includes('0.08 / 25.42 / 25.34'), locale)
+    }
+  }
+})
+
+test('historical tower cards show the surveyed triple and eaves-only walls name the single measurement', () => {
+  const [tower] = drawn('osm-8156214902-98e771def32ff67f', 2)
+  const [house] = drawn('osm-66393180-0394c13b690598e2', 7)
+  for (const [locale, label] of [['en', 'Regional survey eaves elevation in metres'], ['it', 'Quota di gronda del rilievo regionale in metri']]) {
+    assert.ok(featureCard('1846', 'ordinary-building', locale, tower).includes('1.24 / 35.23 / 33.99<br>ARPAV · 2842245'))
+    assert.ok(featureCard('today', 'ordinary-building', locale, house).includes(label + ' · 6.8<br>ARPAV · 2839375'))
+  }
+})
+
 test('no bell-tower parcel keeps a house roof, a housing appearance grade or a storey estimate on its card', () => {
   let checked = 0
   for (const wall of walls.filter(p => record(p)?.kind === 'tower' && p.first <= 5)) {
@@ -89,7 +109,7 @@ test('the standing towers measured by CTRN stand at their eaves, and Levi’s 81
   for (const [gid, eaves] of [['15912', 27.42], ['15839', 28.73], ['15992', 25.42]]) {
     for (let edition = 0; edition <= 5; edition++) {
       for (const wall of parcelWalls(gid, edition)) {
-        assert.deepEqual([wall.height, grades(wall).slice(2, 5)], [eaves, 'CDD'], `${gid} ${eras[edition]}`)
+        assert.deepEqual([wall.height, grades(wall).slice(2, 5)], [eaves, gid === '15912' ? 'DDD' : 'CDD'], `${gid} ${eras[edition]}`)
       }
     }
     for (const edition of [6, 7]) assert.equal(drawn(`campanile-epfl1808-${gid}`, edition)[0].height, eaves, gid)
@@ -151,20 +171,23 @@ test('every bell-tower outline stands at its eaves with no house roof: a tagged 
         } else {
           assert.equal(wall.gable_across_rise, 0, `${id} ${eras[edition]}`)
           assert.equal(wall.roof_grade, 'D', `${id} ${eras[edition]}`)
-          assert.match(record(wall).notes.roof.en, /The tower’s cap or spire is not drawn/, id)
+          const roof = record(wall).notes.roof
+          const reading = row.editions?.[eras[edition]]?.notes?.roof
+          if (reading) assert.deepEqual(roof, reading, id)
+          else assert.match(roof.en, /The tower’s cap or spire is not drawn/, id)
         }
       }
     }
   }
   assert.ok(checked > 150 && capped > 60, `${checked} ${capped}`)
   // Santa Sofia’s tower: its reduction is undated, so before Levi’s account of 1890 it stands in, flat, with height D; from
-  // 1913 it stands at its tagged eaves of 18 m under its 2 m cap.
+  // 1913 it stands at its survey eaves of 19.21 m under its 2 m cap.
   for (const edition of [0, 1, 2, 3, 4]) {
     const [wall] = drawn('osm-20658830-2f13b6c0f723ed73', edition)
-    assert.deepEqual([wall.height, grades(wall).slice(2, 5), wall.taper_rise], [18, 'DDD', undefined], eras[edition])
+    assert.deepEqual([wall.height, grades(wall).slice(2, 5), wall.taper_rise], [19.21, 'DDD', undefined], eras[edition])
   }
   const [sofia] = drawn('osm-20658830-2f13b6c0f723ed73', 5)
-  assert.deepEqual([sofia.height, grades(sofia).slice(2, 5), sofia.taper_rise], [18, 'CCC', 2])
+  assert.deepEqual([sofia.height, grades(sofia).slice(2, 5), sofia.taper_rise], [19.21, 'CCC', 2])
   assert.match(note(sofia).en, /a thirteenth-century turret a little over 18 m high/)
 })
 
@@ -173,13 +196,13 @@ test('the towers the first review named: Grisostomo, San Canciano, Santa Margher
   assert.deepEqual(drawn('osm-1629510362-14bba8ce62308626', 0), [])
   for (const edition of [1, 2, 5]) {
     const [wall] = drawn('osm-1629510362-14bba8ce62308626', edition)
-    assert.deepEqual([wall.height, wall.taper_rise, wall.event_ids], [20.5, 1.6, 'san-giovanni-grisostomo-campanile-built'])
+    assert.deepEqual([wall.height, wall.taper_rise, wall.event_ids], [25.26, 1.6, 'san-giovanni-grisostomo-campanile-built'])
   }
   // San Canciano’s fourteenth-century tower keeps its own carry-back, height D against Levi’s 21 m.
   for (const edition of [0, 1, 2, 5]) {
     const [wall] = drawn('osm-1388037940-0405fc2f9fe0a4f2', edition)
-    assert.deepEqual([wall.height, wall.height_grade, wall.taper_rise], [28, 'D', 2], eras[edition])
-    assert.match(note(wall).en, /Levi \(1890, p\. 22\) describes the bell tower as a fourteenth-century tower about 21 m high/)
+    assert.deepEqual([wall.height, wall.height_grade, wall.taper_rise], [30.52, 'D', 2], eras[edition])
+    assert.match(note(wall).en, /Levi \(1890, p\. 22\) gives the fourteenth-century tower an overall height of about 21 m/)
     // Before the nave was raised in 1760–63 the card says why the tower is not lowered with it.
     if (edition < 2) assert.match(note(wall).en, /keeps its own carry-back/)
   }
@@ -198,7 +221,7 @@ test('the towers the first review named: Grisostomo, San Canciano, Santa Margher
   }
   // San Simeon Profeta’s rebuildings are undated, so the measured height is D up to 1846, as in I7.
   for (const edition of [0, 1, 2]) assert.equal(drawn('osm-18047380-826c20879b56eb0f', edition)[0].height_grade, 'D')
-  assert.equal(drawn('osm-18047380-826c20879b56eb0f', 3)[0].height_grade, 'C')
+  assert.equal(drawn('osm-18047380-826c20879b56eb0f', 3)[0].height_grade, 'D')
 })
 
 test('an upper tower part names the shaft beside it only where that outline is drawn (review round 2)', () => {
@@ -209,18 +232,18 @@ test('an upper tower part names the shaft beside it only where that outline is d
         // Model anchors carry no pipeline record.
         if (!record(wall) || !note(wall).en.includes('The way maps the upper part')) continue
         const shaft = row.shaft && drawn(row.shaft, edition).length > 0
-        assert.equal(note(wall).en.includes(`the outline beside it, ${row.shaft}, draws the tower’s shaft`), Boolean(shaft), `${id} ${eras[edition]}`)
+        assert.equal(note(wall).en.includes(`the other outline, ${row.shaft}, draws the tower’s shaft`), Boolean(shaft), `${id} ${eras[edition]}`)
         assert.equal(note(wall).en.includes('so this outline stands for the whole tower'), !shaft, `${id} ${eras[edition]}`)
       }
     }
   }
-  // San Vidal’s and San Trovaso’s cards no longer say their drawn caps are left out (finding 8).
-  for (const id of ['osm-8134783002-d09649f52c7fdf02', 'osm-8183839752-b69c2c595f5e1506']) {
-    for (const edition of [2, 5]) {
-      const [wall] = drawn(id, edition)
-      assert.ok(wall.taper_rise > 0, id)
-      assert.doesNotMatch(note(wall).en, /not drawn|does not carry/, id)
-    }
+  for (const edition of [2, 5]) {
+    const [vidal] = drawn('osm-8134783002-d09649f52c7fdf02', edition)
+    assert.ok(vidal.taper_rise > 0)
+    assert.doesNotMatch(note(vidal).en, /not drawn|does not carry/)
+    const [trovaso] = drawn('osm-8183839752-b69c2c595f5e1506', edition)
+    assert.deepEqual([trovaso.height, trovaso.roof_grade, trovaso.taper_rise], [34, 'D', undefined])
+    assert.match(note(trovaso).en, /telegraph/)
   }
 })
 

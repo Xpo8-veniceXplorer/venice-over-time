@@ -418,5 +418,26 @@
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": ["research/notes/city/period-city-events.md"]
+  },
+  {
+    "id": "city-west-dorsoduro-san-trovaso-cupola",
+    "areaEditions": [
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Levi gives San Trovaso’s tower as 56 m and says the cupola was taken down for the telegraph shortly before 1890. The date of removal and the elevations before and after it remain unresolved.",
+      "it": "Levi indica 56 m per il campanile di San Trovaso e scrive che la cupola fu rimossa per il telegrafo poco prima del 1890. Restano da accertare la data della rimozione e le quote prima e dopo i lavori."
+    },
+    "settle": {
+      "en": "A dated works record for the telegraph installation and an elevation or survey distinguishing the shaft, cupola and summit.",
+      "it": "Un documento datato sui lavori per il telegrafo e un prospetto o un rilievo che distingua canna, cupola e sommità."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
   }
 ]

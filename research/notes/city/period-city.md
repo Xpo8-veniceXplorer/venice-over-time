@@ -441,6 +441,13 @@ The I8 bake applies one rule to every bell tower from 1500 to 1913, and to the s
 - **San Severo, the Scuola Dalmata and San Maurizio.** San Severo's prisons, built after the church was razed in 1829, stand in for it in 1500 and c. 1729 (an entry on the demolition event, mapped by the 1808 church parcel). The Scuola Dalmata's outline is left open in 1500, as at the Fava. San Maurizio's c. 1729 stand-in grades its footprint D, and its annexed rooms are drawn as their own 1808 roof unit.
 - **Giudecca.** The Zitelle cards and the Ponte Longo outlines follow [Giudecca period mask](#giudecca-period-mask).
 
+### Tower measurements after the independent rechecks
+
+The regional survey distinguishes elevation at the foot, eaves elevation and relative building height. Levi often gives an overall tower height. The map cards identify the surveyed unit and show the measurements available for it. Where the historical form differs, the edition record gives the source for the difference and grades the reconstructed height or roof separately. [Tower records by parcel and outline](../../data/period-city/bell-towers.json)
+
+- **San Trovaso.** Levi gives 56 m and says the cupola was taken down for the telegraph shortly before he wrote in 1890. The mapped upper part totals 36 m with a 2 m cap. The historical walls use 34 m as a proxy in 1846–1913. A dated elevation or works drawing would help establish when the cupola changed and its dimensions. [Levi, p. 39](https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up)
+- **Santo Stefano.** Levi describes a lantern above the bells and estimates about 65 m overall. The CTRN eaves of the shaft are 49.73 m and the mapped upper part totals 50 m. The lantern and drum remain unresolved for c. 1729–1913. A measured elevation locating the eaves, drum and summit against a common datum would let a future reconstruction distinguish them. [Levi, p. 105](https://archive.org/details/icampanilidivene00levi/page/n106/mode/1up)
+
 ### Known conflicts and decisions
 
 - **Arsenale Piemonte dock, 1913.** Kept as baked. The event defaults to *before*, but the reviewed Castello 1913 inspector record grades the modern slot D and leaves the 1903–17 works open. Changing the land and water needs a dated record of the works.

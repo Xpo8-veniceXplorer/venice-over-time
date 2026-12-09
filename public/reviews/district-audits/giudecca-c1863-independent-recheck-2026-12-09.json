@@ -1,0 +1,296 @@
+{
+  "area": "giudecca",
+  "edition": "c1863",
+  "key": "giudecca/c1863",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Giudecca",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The two corrected outlines fall off Ettling’s sheet. The 1846 garden and bank readings and the c. 1886 shore or sheet-edge readings do not date individual buildings here. The retained proxies carry D for position and footprint and the clicked cards distinguish the three dates.",
+    "it": "Le due sagome corrette ricadono fuori dal foglio di Ettling. L’orto e la sponda del 1846, insieme alla riva o al margine del foglio del 1886 circa, non datano singoli edifici. Le sagome sostitutive conservate hanno posizione e perimetro D e le schede aperte distinguono le tre date."
+  },
+  "record": "/reviews/district-audits/giudecca-c1863-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/giudecca-c1863-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "osm-23828290-108befcf8539f3ab",
+        "z16AreaM2": 65.37,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz18",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-4add6fd73e1cf4b4",
+        "z16AreaM2": 130.22,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz24",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35013/23465.pbf"
+      },
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "z16AreaM2": 100.5,
+        "eavesOrWallTopM": 19.52,
+        "grades": "CCCDCC",
+        "evidence": "z0",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813552",
+        "surveyMetres": {
+          "foot": 1.42,
+          "eaves": 19.52,
+          "height": 18.1
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "z16AreaM2": 187.34,
+        "eavesOrWallTopM": 22.36,
+        "grades": "CCCDCC",
+        "evidence": "z1",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813380",
+        "surveyMetres": {
+          "foot": 1.45,
+          "eaves": 22.36,
+          "height": 20.91
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "z16AreaM2": 2314.35,
+        "eavesOrWallTopM": 16.01,
+        "grades": "CCCDCC",
+        "evidence": "gz2",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813309,2812329,2813310",
+        "surveyMetres": {
+          "eaves": 16.01
+        }
+      }
+    ],
+    "selectedWingWallClicks": {
+      "en": "/?view=3d&era=c1863&cam=12.3393766%2C45.4267481%2C18%2C0%2C0&building=osm-19269850-175f98d4d669b13d&inspect=height",
+      "it": "/it/?view=3d&era=c1863&cam=12.3393766%2C45.4267481%2C18%2C0%2C0&building=osm-19269850-175f98d4d669b13d&inspect=height"
+    },
+    "registeredSheets": {
+      "osm-23828290-108befcf8539f3ab": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963153,
+            6007171
+          ],
+          "openPct": 100.0,
+          "builtDistance": 2.5
+        },
+        "c1863": {
+          "onSheet": false,
+          "targetPixel": [
+            8963157,
+            6007166
+          ],
+          "openPct": null,
+          "builtDistance": 26.3
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963164,
+            6007169
+          ],
+          "openPct": null,
+          "builtDistance": 1.0
+        }
+      },
+      "osm-23828290-4add6fd73e1cf4b4": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963401,
+            6007183
+          ],
+          "openPct": 100.0,
+          "builtDistance": 15.5
+        },
+        "c1863": {
+          "onSheet": false,
+          "targetPixel": [
+            8963402,
+            6007188
+          ],
+          "openPct": null,
+          "builtDistance": 16.7
+        },
+        "c1886": {
+          "onSheet": false,
+          "targetPixel": [
+            8963415,
+            6007194
+          ],
+          "openPct": null,
+          "builtDistance": 41.1
+        }
+      }
+    },
+    "zitelleSurvey": {
+      "wingRecordsAndEavesM": {
+        "2813309": 16.67,
+        "2812329": 16.01,
+        "2813310": 15.95
+      },
+      "medianEavesM": 16.01,
+      "bodyRecord": "2813552",
+      "bodyBaseEavesHeightM": [
+        1.42,
+        19.52,
+        18.1
+      ],
+      "drumRecord": "2813380",
+      "drumBaseEavesHeightM": [
+        1.45,
+        22.36,
+        20.91
+      ]
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1863&cam=12.3258%2C45.427%2C14.3%2C32%2C0",
+      "/it/?view=3d&era=c1863&cam=12.3269%2C45.4279%2C15.7%2C52%2C10",
+      "/?view=3d&era=c1863&cam=12.3284%2C45.4238%2C17.7%2C45%2C0"
+    ],
+    "readerClicks": [
+      {
+        "id": "osm-23828290-108befcf8539f3ab",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1863&cam=12.3282373%2C45.4235987%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1863&cam=12.3282373%2C45.4235987%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-4add6fd73e1cf4b4",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1863&cam=12.3336181%2C45.4232467%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1863&cam=12.3336181%2C45.4232467%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1863&cam=12.3390095%2C45.4269302%2C18%2C30%2C5&building=giudecca-zitelle-church-body-ctrn-2813552&inspect=height",
+            "action": "clicked selected wall control"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1863&cam=12.3390095%2C45.4269302%2C18%2C30%2C5&building=giudecca-zitelle-church-body-ctrn-2813552&inspect=height",
+            "action": "clicked selected wall control"
+          }
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1863&cam=12.339119%2C45.4269279%2C18%2C30%2C5&building=giudecca-zitelle-dome-drum-ctrn-2813380&inspect=height",
+            "action": "clicked selected wall control"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1863&cam=12.339119%2C45.4269279%2C18%2C30%2C5&building=giudecca-zitelle-dome-drum-ctrn-2813380&inspect=height",
+            "action": "clicked selected wall control"
+          }
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1863&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1863&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "research/data/period-city/zitelle-ctrn.json",
+    "research/data/ctrn-venice.json.gz",
+    "research/data/period-city/giudecca-period-mask.json",
+    "public/maps/v1/1846",
+    "public/maps/v1/c1863",
+    "public/maps/v1/c1886"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Giudecca",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The two corrected outlines fall off Ettling’s sheet. The 1846 garden and bank readings and the c. 1886 shore or sheet-edge readings do not date individual buildings here. The retained proxies carry D for position and footprint and the clicked cards distinguish the three dates.",
+      "it": "Le due sagome corrette ricadono fuori dal foglio di Ettling. L’orto e la sponda del 1846, insieme alla riva o al margine del foglio del 1886 circa, non datano singoli edifici. Le sagome sostitutive conservate hanno posizione e perimetro D e le schede aperte distinguono le tre date."
+    },
+    "record": "/reviews/district-audits/giudecca-c1863-independent-recheck-2026-12-09.json"
+  }
+}

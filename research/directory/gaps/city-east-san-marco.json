@@ -652,5 +652,27 @@
     "notes": [
       "research/notes/city/city-landmarks.md"
     ]
+  },
+  {
+    "id": "city-east-san-marco-santo-stefano-lantern",
+    "areaEditions": [
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "At Santo Stefano the mapped upper part reaches 50 m. Levi describes a lantern and estimates about 65 m overall. The historical drum and lantern are missing from the reconstruction.",
+      "it": "A Santo Stefano la parte superiore cartografata raggiunge 50 m. Levi descrive un ferale e stima circa 65 m complessivi. Il tamburo e il ferale storici mancano nella ricostruzione."
+    },
+    "settle": {
+      "en": "A dated measured elevation distinguishing the shaft eaves, drum, lantern and summit on a common vertical datum.",
+      "it": "Un prospetto quotato e datato che distingua gronda della canna, tamburo, ferale e sommità rispetto allo stesso riferimento altimetrico."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
   }
 ]
