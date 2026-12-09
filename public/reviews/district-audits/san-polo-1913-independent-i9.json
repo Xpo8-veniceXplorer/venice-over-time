@@ -1,0 +1,335 @@
+{
+  "area": "san-polo",
+  "edition": "1913",
+  "key": "san-polo/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final evidence review · San Polo",
+  "date": "2026-12-09",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "evidenceReviewHead": "72f5d4f0a1072e065f713300276b64e6df5837ec",
+  "rechecks": "/reviews/district-audits/san-polo-1913-independent-final-recheck-i8.json",
+  "record": "/reviews/district-audits/san-polo-1913-independent-i9.json",
+  "method": "Decoded the final z16 building polygons by edition interval. Checked the actual wall attributes and both evidence-card translations. Compared the published roofs, parcel register, historic tower descriptions and measured eaves. Opened the saved overview and boundary in local Chrome, examined plain and height-coloured close views, then clicked the feature records again after the interface update. The four-metre roof figures sample nearby vertices and can include adjacent roofs.",
+  "scope": "Corrected features and same-cause cases from the preceding independent record. Its stable ordinary sample and unaffected findings stand.",
+  "checks": [
+    {
+      "id": "osm-8154422202-d4c62db875f9a624",
+      "center": [
+        12.326444,
+        45.436668
+      ],
+      "heightM": 61,
+      "grades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35011/23462.pbf"
+      ]
+    },
+    {
+      "id": "osm-1575710792-f6fa751025c864d2",
+      "center": [
+        12.326377,
+        45.43667
+      ],
+      "heightM": 55,
+      "grades": {
+        "height": "D",
+        "roof": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35011/23462.pbf"
+      ],
+      "highestRoofVertexWithin4mM": 19
+    },
+    {
+      "id": "epfl1808-15912",
+      "center": [
+        12.329471,
+        45.436965
+      ],
+      "heightM": 27.42,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35012/23461.pbf",
+        "public/city/tiles/16/35012/23462.pbf"
+      ],
+      "evidenceId": "w25",
+      "highestRoofVertexWithin4mM": 27.5625
+    },
+    {
+      "id": "epfl1808-15951",
+      "center": [
+        12.327438,
+        45.435812
+      ],
+      "heightM": 9.3,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35012/23462.pbf"
+      ],
+      "evidenceId": "w26",
+      "highestRoofVertexWithin4mM": 16
+    },
+    {
+      "id": "osm-8156214902-98e771def32ff67f",
+      "center": [
+        12.33231,
+        45.438049
+      ],
+      "heightM": 35.23,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "C",
+        "appearance": "C",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23461.pbf"
+      ],
+      "capRiseM": 2,
+      "surveyRecord": "2842245",
+      "surveyFootEavesHeightM": [
+        1.24,
+        35.23,
+        33.99
+      ],
+      "evidenceId": "c48",
+      "highestRoofVertexWithin4mM": 37.25
+    },
+    {
+      "id": "osm-176512880-ac545bc7724b5fd3",
+      "center": [
+        12.332267,
+        45.438049
+      ],
+      "heightM": 35.23,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "D",
+        "roof": "D",
+        "appearance": "C",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23461.pbf"
+      ],
+      "surveyRecord": "2842245",
+      "surveyFootEavesHeightM": [
+        1.24,
+        35.23,
+        33.99
+      ],
+      "evidenceId": "c35",
+      "highestRoofVertexWithin4mM": 37.25
+    },
+    {
+      "id": "epfl1808-14856",
+      "center": [
+        12.334493,
+        45.438848
+      ],
+      "heightM": 35.78,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "D",
+        "appearance": "D",
+        "date": "C"
+      },
+      "tiles": [
+        "public/city/tiles/16/35013/23461.pbf"
+      ],
+      "evidenceId": "w20",
+      "highestRoofVertexWithin4mM": 35.9375
+    }
+  ],
+  "assertionsChecked": 35,
+  "sourceChecks": [
+    {
+      "source": "Cesare Augusto Levi, I campanili di Venezia (1890)",
+      "pages": [
+        {
+          "page": 18,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n19/mode/1up"
+        },
+        {
+          "page": 36,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up"
+        },
+        {
+          "page": 46,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n47/mode/1up"
+        },
+        {
+          "page": 90,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n91/mode/1up"
+        },
+        {
+          "page": 106,
+          "url": "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up"
+        }
+      ]
+    },
+    {
+      "source": "EPFL Venice 1808 land register, Sommarioni",
+      "url": "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+      "sha256": "846f009f02493807ab504acd0ffc239cc7ceb0127beccf412ac1aa9828021f31"
+    },
+    {
+      "source": "ARPAV CTRN Edifici, local survey extract",
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    {
+      "source": "Dated church history, revision 146649144",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Giovanni_Elemosinario&oldid=146649144"
+    },
+    {
+      "source": "Dated church history, revision 153269450",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_San_Polo_(Venezia)&oldid=153269450"
+    },
+    {
+      "source": "Dated church history, revision 153607032",
+      "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Sant%27Aponal&oldid=153607032"
+    }
+  ],
+  "assetSha256": {
+    "public/city/tiles/16/35011/23462.pbf": "f748655c20515838d35c7e5253fd9b90f623ba7458c3658648bd1c1e72191a08",
+    "public/city/tiles/16/35012/23461.pbf": "d0ac8c38bd5e258a2e62e6301f94b3185491e506cf92e0bc505828ec4a1181d0",
+    "public/city/tiles/16/35012/23462.pbf": "1b305b22326ca3f2f2792eac8477079fa845c4d5dc21f83605542b18de5d380e",
+    "public/city/tiles/16/35013/23461.pbf": "b68730ec352f9daf8a6a7b55fb98293e740c0de61443267fa87b136259dbb90c"
+  },
+  "assetGitObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "public/city/shore": "ea02834a8dda4b534cc02deed546d8aa02c0ad58",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "b8aa0d69a95ecc629ed8b511e25dfa772451ea75"
+  },
+  "visual": [
+    {
+      "key": "san-polo-1913-overview",
+      "locale": "en",
+      "cam": [
+        12.33,
+        45.4375,
+        15,
+        35,
+        70
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-1913-boundary",
+      "locale": "it",
+      "cam": [
+        12.33594,
+        45.43805,
+        16.4,
+        52,
+        42
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-1913-14856-plain",
+      "locale": "en",
+      "cam": [
+        12.334493,
+        45.439028,
+        17.25,
+        47,
+        12
+      ],
+      "id": ""
+    },
+    {
+      "key": "san-polo-1913-14856-en",
+      "locale": "en",
+      "cam": [
+        12.334493,
+        45.438848,
+        18,
+        52,
+        225
+      ],
+      "id": "epfl1808-14856"
+    },
+    {
+      "key": "san-polo-1913-14856-it",
+      "locale": "it",
+      "cam": [
+        12.334493,
+        45.438848,
+        18,
+        52,
+        225
+      ],
+      "id": "epfl1808-14856"
+    },
+    {
+      "key": "san-polo-1913-15951-en",
+      "locale": "en",
+      "cam": [
+        12.327438,
+        45.435812,
+        18,
+        52,
+        225
+      ],
+      "id": "epfl1808-15951"
+    }
+  ],
+  "uiRecheck": [
+    {
+      "locale": "en",
+      "recordId": "1913 / epfl1808-14856",
+      "url": "/?view=3d&era=1913&place=ponte-di-rialto&cam=12.334493%2C45.438848%2C18%2C52%2C225&inspect=height&building=epfl1808-14856"
+    },
+    {
+      "locale": "it",
+      "recordId": "1913 / epfl1808-14856",
+      "url": "/it/?view=3d&era=1913&place=ponte-di-rialto&cam=12.334493%2C45.438848%2C18%2C52%2C225&inspect=height&building=epfl1808-14856"
+    },
+    {
+      "locale": "en",
+      "recordId": "1913 / epfl1808-15951",
+      "url": "/?view=3d&era=1913&place=ponte-di-rialto&cam=12.327438%2C45.435812%2C18%2C52%2C225&inspect=height&building=epfl1808-15951"
+    }
+  ],
+  "note": {
+    "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari retains its separately modeled 1913 height at grade D. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+    "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari il modello separato del 1913 conserva il grado D per l’altezza. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final evidence review · San Polo",
+    "date": "2026-12-09",
+    "note": {
+      "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari retains its separately modeled 1913 height at grade D. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+      "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari il modello separato del 1913 conserva il grado D per l’altezza. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
+    },
+    "record": "/reviews/district-audits/san-polo-1913-independent-i9.json"
+  }
+}

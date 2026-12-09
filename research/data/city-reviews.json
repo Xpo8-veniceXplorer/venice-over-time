@@ -13,14 +13,14 @@
   },
   "san-polo/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1846-independent-i9.json"
     }
   },
   "santa-croce/1846": {
@@ -61,14 +61,14 @@
   },
   "san-marco/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-i9.json"
     }
   },
   "cannaregio/1846": {
@@ -265,14 +265,14 @@
   },
   "san-marco/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failures: San Moisè’s bell tower stands flat at its surveyed 31.3 m eaves with height and roof D before its sixteenth-century raising, San Bartolomeo’s kept wall says it lies mostly on shops and grades its footprint D, and San Bartolomeo’s tower stands in on its 1808 parcel with height, roof and appearance D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m, Santo Stefano’s tower parts grade their footprint C although Levi dates the present tower to 1544–46, Santa Maria Zobenigo’s card reads San Salvador’s sacristy and barracks as its own, and San Bartolomeo’s tower card cites the regional survey for an 1808 outline and prints an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta piano alla gronda rilevata di 31,3 m, con altezza e copertura di grado D, prima del rialzo cinquecentesco, il muro mantenuto di San Bartolomeo dice di cadere per lo più su botteghe e ha la sagoma di grado D, e il campanile di San Bartolomeo è sostituito sulla particella del 1808 con altezza, copertura e aspetto di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m, le parti del campanile di Santo Stefano danno grado C alla sagoma benché Levi dati il campanile attuale al 1544–46, la scheda di Santa Maria Zobenigo legge come propri la sacrestia e la caserma di San Salvador, e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 e stampa una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "The flat San Salvador proxy stays at 12 m below Levi’s 14 m. Santo Stefano’s two predecessor footprints carry grade D. The mixed 1808 entry on Santa Maria Zobenigo’s card attributes the sacristy and barracks to San Salvador.",
+        "it": "La sagoma provvisoria e piana di San Salvador arriva a 12 m, sotto i 14 m di Levi. Le due sagome ipotetiche di Santo Stefano hanno grado D. La scheda della particella mista di Santa Maria Zobenigo attribuisce la sacrestia e la caserma a San Salvador."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-i9.json"
     }
   },
   "giudecca/today": {
@@ -564,13 +564,13 @@
   "san-marco/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent re-check after the basin fix · San Marco (Claude)",
-      "date": "2026-12-08",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "#353 extends the San Marco basin to the dated edge of built ground, which follows the 1500 waterfront: the basin cell gains 33.4 ha and the southern Rivoalto islands lose 5.5 ha, so the proxy ground in front of the Piazzetta and San Moisè is gone and the water meets the edge. Grades, notes and sources hold, the basin now cites the dated edges, no San Marco site record changes class in any water scenario and no block group stands on the new water. One site of Castello’s row, the early Riva access, now lies mostly on the new water; it is recorded for that row.",
-        "it": "#353 estende il bacino di San Marco fino al limite datato del suolo edificato, che segue la riva del 1500: la cella del bacino guadagna 33,4 ha e le isole meridionali di Rivoalto ne perdono 5,5, perciò il suolo sostitutivo davanti alla Piazzetta e a San Moisè scompare e l’acqua raggiunge il limite. Gradi, note e fonti reggono, il bacino cita ora i limiti datati, nessun sito di San Marco cambia classe in alcuno scenario dell’acqua e nessun gruppo di isolati sorge sulla nuova acqua. Un sito della sezione di Castello, il primo passaggio sulla Riva, cade ora per lo più sulla nuova acqua; è registrato per quella sezione."
+        "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.210 m. The changed parcel opens with its evidence in both languages.",
+        "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,210 m. La particella modificata apre la propria scheda in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-c1346-independent-final-recheck-basin.json"
+      "record": "/reviews/district-audits/san-marco-c1346-independent-i9.json"
     }
   },
   "san-polo/c1200": {
@@ -588,13 +588,13 @@
   "san-polo/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · San Polo (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "The sample failed 8 of 208 applicable checks (3.8%) on the audited revision: five open ground, marsh and water features and the three parts of the open timber Rialto crossing carried a roof grade where none applies. This PR grades four of those roofs N and PRs #268 and #271 the other four, and the re-check holds, so the row passes. The houses, churches, palaces and canal reaches all follow their recorded method and sources.",
-        "it": "Sulla revisione verificata il campione non superava 8 verifiche applicabili su 208 (3,8%): cinque elementi di terreno aperto, palude e acqua e le tre parti del passaggio ligneo scoperto di Rialto avevano un grado di copertura dove la copertura non esiste. Questa PR assegna N a quattro di quelle coperture e le PR #268 e #271 alle altre quattro, e la nuova verifica lo conferma, perciò la riga è approvata. Case, chiese, palazzi e tratti di rii seguono tutti il metodo e le fonti dichiarati."
+        "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.194 m. The changed parcel opens with its evidence in both languages.",
+        "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,194 m. La particella modificata apre la propria scheda in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-polo-c1346-independent-final.json"
+      "record": "/reviews/district-audits/san-polo-c1346-independent-i9.json"
     }
   },
   "santa-croce/c1200": {
@@ -779,14 +779,14 @@
   },
   "san-marco/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds San Moisè’s and San Bartolomeo’s standing bell towers on their 1808 parcels at their surveyed eaves, 31.3 m with Levi’s spire and 32.48 m flat; their heights, grades and geometry hold, and nothing else in the area changed. Both cards fail: they open with the generic regional-survey text, cite CTRN and OpenStreetMap for the position and footprint of an 1808 outline, and print a survey row with no values. The fix can be made in the reader without a re-bake.",
-        "it": "I8 aggiunge i campanili ancora in piedi di San Moisè e di San Bartolomeo sulle particelle del 1808 alla gronda rilevata, 31,3 m con la cuspide di Levi e 32,48 m piano; altezze, gradi e geometria reggono, e nient’altro è cambiato nell’area. Entrambe le schede non reggono: si aprono con il testo generico del rilievo regionale, citano CTRN e OpenStreetMap per la posizione e la sagoma di una sagoma del 1808 e stampano una riga del rilievo senza valori. La correzione si può fare nel lettore senza una nuova elaborazione."
+        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
+        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
       },
-      "record": "/reviews/district-audits/san-marco-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1997-independent-i9.json"
     }
   },
   "santa-croce/1997": {
@@ -997,14 +997,14 @@
   },
   "san-polo/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and its card says why Levi’s 81 m is not used, while San Tomà’s placeholder has lost its house roof and gives Levi’s earlier tall tower. But under I8’s own rule, which grades a height D where Levi’s overall height disagrees, San Polo’s (81 m), the Frari’s (about 80 m against 61 m) and Sant’Aponal’s (about 50 m against 34 m) towers keep height C, and San Giovanni Elemosinario’s standing tower of 1393–1410 (CTRN eaves 35.78 m) is not drawn at all. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e la scheda dice perché non si usano gli 81 m di Levi, mentre la sagoma provvisoria di San Tomà ha perso il tetto da casa e riporta il campanile precedente alto di Levi. Ma secondo la regola stessa di I8, che dà grado D all’altezza dove l’altezza complessiva di Levi non concorda, i campanili di San Polo (81 m), dei Frari (circa 80 m contro 61 m) e di Sant’Aponal (circa 50 m contro 34 m) mantengono l’altezza C, e il campanile in piedi di San Giovanni Elemosinario del 1393–1410 (gronda CTRN 35,78 m) non è disegnato affatto. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi."
       },
-      "record": "/reviews/district-audits/san-polo-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1729-independent-i9.json"
     }
   },
   "giudecca/c1863": {
@@ -1095,14 +1095,14 @@
       }
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Three items fail: Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s (1890) 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. The first two need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Tre punti non reggono: la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi (1890) ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. I primi due richiedono una nuova elaborazione."
+        "en": "Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-1913-independent-i9.json"
     }
   },
   "san-polo/1997": {
@@ -1137,14 +1137,14 @@
       "record": "/reviews/district-audits/san-polo-1997-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 draws San Polo’s standing bell tower on its 1808 parcel at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and the tiles match. But its card treats it as a generic survey volume: the position, footprint and height rows credit the regional survey and OpenStreetMap for an outline taken from the 1808 parcel, and the survey row prints no values. The fix is in the reader and the bake, and the same tower-rule cause leaves San Giovanni Elemosinario’s standing tower undrawn in this edition.",
-        "it": "I8 disegna il campanile in piedi di San Polo sulla sua particella del 1808 alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e le tessere corrispondono. Ma la scheda lo tratta come un volume generico del rilievo: le righe di posizione, sagoma e altezza attribuiscono al rilievo regionale e a OpenStreetMap una sagoma presa dalla particella del 1808, e la riga del rilievo non stampa valori. La correzione sta nel lettore e nell’elaborazione, e la stessa causa della regola dei campanili lascia non disegnato in questa edizione il campanile in piedi di San Giovanni Elemosinario."
+        "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+        "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
       },
-      "record": "/reviews/district-audits/san-polo-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1997-independent-i9.json"
     }
   },
   "santa-croce/today": {
@@ -1221,14 +1221,14 @@
       "record": "/reviews/district-audits/san-polo-today-editor.json"
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 draws San Polo’s standing bell tower on its 1808 parcel at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and the tiles match. But its card treats it as a generic survey volume: the position, footprint and height rows credit the regional survey and OpenStreetMap for an outline taken from the 1808 parcel, and the survey row prints no values. The fix is in the reader and the bake, and the same tower-rule cause leaves San Giovanni Elemosinario’s standing tower undrawn in this edition.",
-        "it": "I8 disegna il campanile in piedi di San Polo sulla sua particella del 1808 alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e le tessere corrispondono. Ma la scheda lo tratta come un volume generico del rilievo: le righe di posizione, sagoma e altezza attribuiscono al rilievo regionale e a OpenStreetMap una sagoma presa dalla particella del 1808, e la riga del rilievo non stampa valori. La correzione sta nel lettore e nell’elaborazione, e la stessa causa della regola dei campanili lascia non disegnato in questa edizione il campanile in piedi di San Giovanni Elemosinario."
+        "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
+        "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
       },
-      "record": "/reviews/district-audits/san-polo-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-today-independent-i9.json"
     }
   },
   "castello/c1200": {
@@ -1293,50 +1293,50 @@
   },
   "san-marco/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failures: San Moisè’s tower stands at its surveyed eaves under Levi’s spire, San Maurizio’s stand-in grades its footprint D and says the present outline follows San Geminiano’s plan, its annexed rooms are drawn again, and San Bartolomeo’s kept wall grades its footprint D. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; the annexed rooms’ card ends by calling them a church; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde ai punti non superati della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata sotto la cuspide di Levi, la sostituzione di San Maurizio dà grado D alla sagoma e dice che la sagoma attuale segue la pianta di San Geminiano, i suoi locali annessi sono di nuovo disegnati, e il muro mantenuto di San Bartolomeo ha la sagoma di grado D. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; la scheda dei locali annessi finisce chiamandoli chiesa; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s short proxy, Santo Stefano’s undrawn lantern and the distinct sacred rooms with courtyard at San Maurizio agree with the historical evidence. San Bartolomeo’s card identifies the 1808 outline and the regional eaves.",
+        "it": "La bassa sagoma di San Salvador, il ferale non ricostruito di Santo Stefano e i locali sacri con cortile di San Maurizio concordano con le fonti. La scheda di San Bartolomeo distingue la sagoma del 1808 dalla gronda rilevata."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-i9.json"
     }
   },
   "san-marco/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1863-independent-i9.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 answers the row’s I7 failure: San Moisè’s bell tower stands at its surveyed 31.3 m eaves with Levi’s pointed spire to 47 m, and San Bartolomeo’s tower of 1747–55 is drawn at its surveyed eaves; the #353 Giardinetti Reali hold against the registered plan and their source. Four items fail: San Salvador’s unfinished tower stands in at 42 m although Levi (1890) prints 14 m; Santo Stefano’s upper tower part takes OpenStreetMap’s 50 m with height and roof C against Levi’s 65 m and is hidden inside its shaft; San Giorgio’s 1970 model is carried back with height C 5.8 m above Levi’s 63 m; and San Bartolomeo’s tower card cites the regional survey for an 1808 outline with an empty survey row. All but the last need a re-bake.",
-        "it": "I8 risponde al punto non superato della sezione nella riverifica I7: il campanile di San Moisè sta alla gronda rilevata di 31,3 m con la cuspide a punta di Levi fino a 47 m, e il campanile di San Bartolomeo del 1747–55 è disegnato alla gronda rilevata; i Giardinetti Reali di #353 reggono rispetto alla pianta registrata e alla loro fonte. Quattro punti non reggono: il campanile incompiuto di San Salvador è sostituito a 42 m benché Levi (1890) stampi 14 m; la parte superiore del campanile di Santo Stefano prende i 50 m di OpenStreetMap con altezza e copertura di grado C contro i 65 m di Levi ed è nascosta dentro la canna; il modello del 1970 di San Giorgio è riportato indietro con altezza di grado C 5,8 m sopra i 63 m di Levi; e la scheda del campanile di San Bartolomeo cita il rilievo regionale per una sagoma del 1808 con una riga del rilievo vuota. Tutti tranne l’ultimo richiedono una nuova elaborazione."
+        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
+        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
       },
-      "record": "/reviews/district-audits/san-marco-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-c1886-independent-i9.json"
     }
   },
   "san-marco/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Marco (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Marco",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds San Moisè’s and San Bartolomeo’s standing bell towers on their 1808 parcels at their surveyed eaves, 31.3 m with Levi’s spire and 32.48 m flat; their heights, grades and geometry hold, and nothing else in the area changed. Both cards fail: they open with the generic regional-survey text, cite CTRN and OpenStreetMap for the position and footprint of an 1808 outline, and print a survey row with no values. The fix can be made in the reader without a re-bake.",
-        "it": "I8 aggiunge i campanili ancora in piedi di San Moisè e di San Bartolomeo sulle particelle del 1808 alla gronda rilevata, 31,3 m con la cuspide di Levi e 32,48 m piano; altezze, gradi e geometria reggono, e nient’altro è cambiato nell’area. Entrambe le schede non reggono: si aprono con il testo generico del rilievo regionale, citano CTRN e OpenStreetMap per la posizione e la sagoma di una sagoma del 1808 e stampano una riga del rilievo senza valori. La correzione si può fare nel lettore senza una nuova elaborazione."
+        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
+        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
       },
-      "record": "/reviews/district-audits/san-marco-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-marco-today-independent-i9.json"
     }
   },
   "dorsoduro/c1200": {
@@ -1593,50 +1593,50 @@
   },
   "san-polo/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160, flat with the roof graded D, and its card says why Levi’s 81 m is not used, while San Tomà’s placeholder has lost its house roof and gives Levi’s earlier tall tower. But under I8’s own rule, which grades a height D where Levi’s overall height disagrees, San Polo’s (81 m), the Frari’s (about 80 m against 61 m) and Sant’Aponal’s (about 50 m against 34 m) towers keep height C, and San Giovanni Elemosinario’s standing tower of 1393–1410 (CTRN eaves 35.78 m) is not drawn at all. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160, piano con copertura di grado D, e la scheda dice perché non si usano gli 81 m di Levi, mentre la sagoma provvisoria di San Tomà ha perso il tetto da casa e riporta il campanile precedente alto di Levi. Ma secondo la regola stessa di I8, che dà grado D all’altezza dove l’altezza complessiva di Levi non concorda, i campanili di San Polo (81 m), dei Frari (circa 80 m contro 61 m) e di Sant’Aponal (circa 50 m contro 34 m) mantengono l’altezza C, e il campanile in piedi di San Giovanni Elemosinario del 1393–1410 (gronda CTRN 35,78 m) non è disegnato affatto. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi."
       },
-      "record": "/reviews/district-audits/san-polo-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1500-independent-i9.json"
     }
   },
   "san-polo/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1863-independent-i9.json"
     }
   },
   "san-polo/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s, the Frari’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo, dei Frari e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-c1886-independent-i9.json"
     }
   },
   "san-polo/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · San Polo (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent final evidence review · San Polo",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure is fixed: San Polo’s surviving bell tower now stands at the 27.42 m eaves of CTRN record 2841160 instead of a 6.2 m stub, flat with the roof graded D, and San Tomà’s tower parcel is an honest placeholder graded D. But San Giovanni Elemosinario’s standing tower of 1393–1410, which Levi gives as 41 m and CTRN record 2850027 measures at 35.78 m eaves, is still a 6.2 m placeholder, the failure I7 found at San Polo, and under I8’s own Levi rule the heights of San Polo’s and Sant’Aponal’s towers should be D, not C. Both need a re-bake.",
-        "it": "Il difetto rilevato dopo I7 è corretto: il campanile superstite di San Polo sta ora alla gronda di 27,42 m del record CTRN 2841160 invece che come un moncone di 6,2 m, piano con copertura di grado D, e la particella del campanile di San Tomà è una sagoma provvisoria onesta di grado D. Ma il campanile in piedi di San Giovanni Elemosinario del 1393–1410, che Levi dà alto 41 m e il record CTRN 2850027 misura a 35,78 m di gronda, è ancora una sagoma provvisoria di 6,2 m, il difetto che I7 trovò a San Polo, e secondo la regola stessa di I8 sulle altezze di Levi l’altezza dei campanili di San Polo e di Sant’Aponal dovrebbe essere D, non C. Entrambe le cose richiedono una nuova rielaborazione."
+        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari retains its separately modeled 1913 height at grade D. San Tomà’s card distinguishes the 11 m bell-cote from its unknown wall height.",
+        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari il modello separato del 1913 conserva il grado D per l’altezza. La scheda di San Tomà distingue il campanile alla romana di 11 m dall’altezza ignota dei suoi muri."
       },
-      "record": "/reviews/district-audits/san-polo-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/san-polo-1913-independent-i9.json"
     }
   },
   "giudecca/c1200": {

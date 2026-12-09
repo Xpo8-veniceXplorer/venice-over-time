@@ -1,0 +1,214 @@
+{
+  "area": "san-polo",
+  "edition": "c1346",
+  "key": "san-polo/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent final evidence review · San Polo",
+  "date": "2026-12-09",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "evidenceReviewHead": "72f5d4f0a1072e065f713300276b64e6df5837ec",
+  "rechecks": "/reviews/district-audits/san-polo-c1346-independent-final.json",
+  "record": "/reviews/district-audits/san-polo-c1346-independent-i9.json",
+  "method": "Compared every changed district polygon with the preceding bake in EPSG:32633. Intersected the new shapes with all published canal polygons, working-water channels and reserved building, block, marsh, water and surface sites. Opened the saved overview and boundary and clicked the amended parcel in the map.",
+  "scope": "Only the changed c. 1346 canal edges, units and groups. The previous sampled review stands.",
+  "checks": [
+    {
+      "id": "c1346-block-03b72016226a1ba7",
+      "kind": "block-group",
+      "center": [
+        12.330108,
+        45.436678
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.194,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 4.261
+    },
+    {
+      "id": "c1346-epfl1808-486-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.330057,
+        45.436594
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.128,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.745
+    },
+    {
+      "id": "c1346-epfl1808-487-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.330004,
+        45.436498
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.125,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.366
+    },
+    {
+      "id": "c1346-epfl1808-488-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.329965,
+        45.436448
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.192,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.563
+    },
+    {
+      "id": "c1346-epfl1808-489-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.329898,
+        45.436422
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.191,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 1.585
+    },
+    {
+      "id": "c1346-epfl1808-490-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.329864,
+        45.436318
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.109,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.484
+    },
+    {
+      "id": "c1346-epfl1808-492-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.329824,
+        45.436272
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.057,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.189
+    },
+    {
+      "id": "c1346-epfl1808-496-block-03b72016226a1ba7",
+      "kind": "roof-unit",
+      "center": [
+        12.329918,
+        45.436516
+      ],
+      "propertiesEqual": true,
+      "valid": true,
+      "maxBoundaryDisplacementM": 0.147,
+      "overlapWithCanalsM2": 0.0,
+      "overlapWithReservedSitesM2": 0.0,
+      "oldOverlapWithReservedSitesM2": 0.0,
+      "areaChangedM2": 0.209
+    }
+  ],
+  "changedCanalsInsideDistrictM2": [
+    [
+      "c1346-canal-relation-1098",
+      3.9819
+    ]
+  ],
+  "assetSha256": {
+    "research/data/period-city/blocks-c1346.geojson.gz": "3bf77df72b7b6b0d50f86a82f2bc52755b8aeb1c852918735c9b494d27230e4e",
+    "research/data/period-city/canals-c1346.geojson.gz": "8c2b29a34ba84dc9721db9e405e1e197fac5c2a2eb5ffb76e8e5631eace94765"
+  },
+  "visual": [
+    {
+      "name": "overview",
+      "locale": "en",
+      "cam": {
+        "center": [
+          12.33,
+          45.4375
+        ],
+        "zoom": 15,
+        "bearing": 70,
+        "pitch": 35
+      },
+      "url": "/?view=3d&era=c1346&place=basilica-dei-frari&cam=12.33000%2C45.43750%2C15.00%2C35.0%2C70.0&water=working&reading=dorigo"
+    },
+    {
+      "name": "boundary",
+      "locale": "it",
+      "cam": {
+        "center": [
+          12.33594,
+          45.43805
+        ],
+        "zoom": 16.4,
+        "bearing": 42,
+        "pitch": 52
+      },
+      "url": "/it/?view=3d&era=c1346&place=ponte-di-rialto&cam=12.33594%2C45.43805%2C16.40%2C52.0%2C42.0&water=working&reading=dorigo"
+    }
+  ],
+  "uiRecheck": [
+    {
+      "locale": "en",
+      "recordId": "c1346 / c1346-epfl1808-486-block-03b72016226a1ba7",
+      "center": [
+        12.330057,
+        45.436594
+      ]
+    },
+    {
+      "locale": "it",
+      "recordId": "c1346 / c1346-epfl1808-486-block-03b72016226a1ba7",
+      "center": [
+        12.330057,
+        45.436594
+      ]
+    }
+  ],
+  "sourceChecks": [
+    "research/data/period-city/medieval-edges.json",
+    "research/data/production-areas.geojson",
+    "scripts/period_city/early_sites.mjs"
+  ],
+  "note": {
+    "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.194 m. The changed parcel opens with its evidence in both languages.",
+    "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,194 m. La particella modificata apre la propria scheda in entrambe le lingue."
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent final evidence review · San Polo",
+    "date": "2026-12-09",
+    "note": {
+      "en": "All 8 changed block and roof outlines clear the canal and protected sites. Their attributes are unchanged. The largest boundary movement is 0.194 m. The changed parcel opens with its evidence in both languages.",
+      "it": "Le 8 sagome modificate di isolati e coperture lasciano liberi il canale e i siti tutelati. Gli attributi sono invariati. Lo spostamento massimo del margine è 0,194 m. La particella modificata apre la propria scheda in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/san-polo-c1346-independent-i9.json"
+  }
+}
