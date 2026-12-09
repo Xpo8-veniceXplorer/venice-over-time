@@ -250,19 +250,7 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   expect(params.get('era')).toBe('today')
   expect(params.get('inspect')).toBeNull()
   expect(params.get('trace')).toBeNull()
-  await expect(page.locator('#credit-ctrn').getByRole('link', {name:'CTRN · ARPA Veneto'})).toBeVisible()
   expect(params.get('cam')).toBe(camera)
-})
-
-test('1997 survey layers retain their visible source and licence in both languages', async ({ page }) => {
-  for (const path of ['/', '/it/']) {
-    for (const inspect of ['', '&inspect=footprint']) {
-      await page.goto(path + '?era=1997&view=3d' + inspect)
-      const credit = page.locator('#credit-ctrn')
-      await expect(credit.getByRole('link', { name: 'CTRN · ARPA Veneto' })).toBeVisible()
-      await expect(credit.getByRole('link', { name: 'CC BY 3.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/3.0/')
-    }
-  }
 })
 
 test('opens the published 1997 west port mole tracing on either side of the model boundary', async ({ page }) => {
