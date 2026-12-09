@@ -33,6 +33,7 @@ const $ = (id) => document.getElementById(id)
 const nextControl = /** @type {HTMLButtonElement} */ ($('next'))
 const prevControl = /** @type {HTMLButtonElement} */ ($('prev'))
 const infoControl = /** @type {HTMLDialogElement} */ ($('info'))
+const docsMenu = /** @type {HTMLDetailsElement} */ ($('docs-menu'))
 const queryControl = /** @type {HTMLInputElement} */ ($('query'))
 const scrubControl = /** @type {HTMLInputElement} */ ($('scrub'))
 const dateControl = /** @type {HTMLSelectElement} */ ($('date'))
@@ -659,6 +660,8 @@ document.addEventListener('change', (event) => {
 })
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return
+  // The research menu closes on a click outside it or on one of its links.
+  if (docsMenu.open && (event.target.closest('#docs-menu a') || !event.target.closest('#docs-menu'))) docsMenu.open = false
   if (event.target.closest('#info [data-reader-fallback]')) infoControl.close()
   const terrain = event.target.closest('[data-early-reference]')
   if (terrain && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -1051,6 +1054,10 @@ window.addEventListener('popstate', () => {
   record(false)
 })
 document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && docsMenu.open) {
+    docsMenu.open = false
+    docsMenu.querySelector('summary')?.focus()
+  }
   if (event.key === 'Escape' && listOpen) {
     setList(false)
     $('places-toggle').focus()

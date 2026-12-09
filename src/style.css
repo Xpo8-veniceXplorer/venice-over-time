@@ -312,6 +312,7 @@ body:has(#reader:target) #app {
 }
 .mast-actions a,
 .mast-actions button,
+.mast-actions summary,
 .notes,
 #places-toggle,
 .reader-link {
@@ -327,7 +328,8 @@ body:has(#reader:target) #app {
   text-decoration: none;
 }
 .mast-actions a,
-.mast-actions button {
+.mast-actions button,
+.mast-actions summary {
   border: 1px solid var(--line);
   background: #fff;
   color: var(--dark);
@@ -1242,7 +1244,8 @@ dialog input {
     gap: 5px;
   }
   .mast-actions a,
-  .mast-actions button {
+  .mast-actions button,
+  .mast-actions summary {
     min-height: 36px;
     padding: 0 9px;
     font-size: 0.72rem;
@@ -1848,6 +1851,79 @@ dialog input {
     display: block;
   }
   .mast-actions .contribute span {
+    display: none;
+  }
+}
+
+/* The research menu: the research directory, the reader and the project's documents. */
+.docs-menu {
+  position: relative;
+}
+.docs-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.docs-menu summary::-webkit-details-marker {
+  display: none;
+}
+.docs-menu summary .icon:last-child {
+  width: 12px;
+  transition: transform 0.15s;
+}
+.docs-menu[open] summary {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.docs-menu[open] summary .icon:last-child {
+  transform: rotate(180deg);
+}
+.docs-menu nav {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 8;
+  display: grid;
+  width: 280px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.mast-actions .docs-menu nav a {
+  display: grid;
+  justify-content: stretch;
+  gap: 2px;
+  min-height: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  text-align: left;
+}
+.mast-actions .docs-menu nav a:hover,
+.mast-actions .docs-menu nav a:focus-visible {
+  background: var(--pale);
+}
+.docs-menu nav b {
+  font-weight: 650;
+}
+.docs-menu nav small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+@media (max-width: 760px) {
+  /* On a phone the menu spans the header instead of hanging off the button. */
+  .docs-menu {
+    position: static;
+  }
+  .docs-menu nav {
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+  .docs-menu summary span,
+  .docs-menu summary .icon:last-child {
     display: none;
   }
 }
