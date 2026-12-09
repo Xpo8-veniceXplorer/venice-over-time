@@ -415,7 +415,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const f = pipelineEvidence(properties, base)
   // A CTRN survey volume. A pipeline wall names its survey record too, but its evidence comes from the pipeline.
   const measured = Boolean(properties.height_source_id) && properties.height_source === 'arpav-ctrn-edifici'
-  const genericMeasured = measured && f?.id === 'ordinary-building'
+  const genericMeasured = measured && f?.id === 'ordinary-building' && pipelineKind(properties) !== 'tower'
   if (!f) return ''
   let appearance = ''
   // A district review that gave way to the pipeline leaves the wall's listed façade.

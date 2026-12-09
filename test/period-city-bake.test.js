@@ -76,10 +76,12 @@ test('a parcel wall appears in 1846–1913 with the grades, height, type and not
     // A tall building carried back to 1500 or c. 1729 has no record before the 1808 register, so its date is unknown.
     const undated = /No record dates it before the 1808 register/.test(note) && wall.last <= 1
     // A Giudecca grade record of the period mask can grade an attribute D on its own evidence, as for the Zitelle roof.
-    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes ?? {}
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(eras[wall.first]))?.attributes ?? {}
     // A present tower standing in for the same or an earlier tower before its dated completion has height D, and D
     // for whatever else no source gives (research/data/period-city/church-rebuilds.json).
-    const standin = /stands in for it at its present height/.test(note) ? churchEntry(wall, eras[wall.first]) : null
+    const event = churchEntry(wall, eras[wall.first])
+    const standin = event?.treatment === 'standin' ? event : null
+    if (standin?.standinHeight) assert.equal(wall.height, standin.standinHeight, wall.building_id)
     // The earlier church grades D what its source says the present outline does not describe, such as San Lorenzo's
     // footprint and roof; a church parcel standing with it takes the same grades.
     const earlier = wall.height_method === 'atlas-church-type' ? churchEntry(wall, eras[wall.first]) : null
@@ -314,8 +316,9 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
     const proxy = /stand in for the earlier Benedictine complex|stands in for the earlier one/
       .test(tileEvidence.records[wall.evidence_id]?.note.en)
     // A Giudecca grade record of the period mask can grade the height D on its own evidence.
-    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id)?.attributes.height?.grade === 'D'
-    assert.equal(wall.height_grade, (proxy && wall.last <= 1) || masked ? 'D' : 'C', wall.building_id)
+    const masked = giudeccaMask.gradeRecords.find(row => row.id === wall.building_id && row.editions.includes(eras[wall.first]))?.attributes.height?.grade === 'D'
+    const outlineGrade = bellTowers.outlines[wall.building_id]?.editions?.[eras[wall.first]]?.grades?.height
+    assert.equal(wall.height_grade, outlineGrade ?? ((proxy && wall.last <= 1) || masked ? 'D' : 'C'), wall.building_id)
     assert.ok(wall.last <= 5, wall.building_id)
     if (wall.height_method === 'footprint-area') assert.ok([2, 3, 4].map(n => n * 3.1).some(h => Math.abs(h - wall.height) < 0.01) ||
       (wall.first === 0 && Math.abs(wall.height - 6.2) < 0.01), wall.building_id)

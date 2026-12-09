@@ -473,7 +473,15 @@
    "grades": {
     "roof": "D",
     "appearance": "D"
-   }
+   },
+   "standinHeight": 12,
+   "heightNote": {
+    "en": "Levi (§158, pp. 99–100) gives 14 m overall under a rough roof, below the surrounding houses, in 1890. The walls stand at an estimated 12 m to allow for that roof. Neither the eaves nor the earlier profile has a measured height. Height and roof are graded D.",
+    "it": "Nel 1890 Levi (§158, pp. 99–100) indica 14 m complessivi sotto un rozzo tetto, al di sotto delle case circostanti. Per lasciare spazio al tetto, i muri sono disegnati alla quota stimata di 12 m. La gronda e il profilo precedente non hanno un’altezza misurata. Altezza e copertura hanno grado D."
+   },
+   "sources": [
+    "levi-1890"
+   ]
   },
   "san-salvador-rebuilt": {
    "treatment": {
@@ -619,13 +627,17 @@
     "1500": "standin"
    },
    "earlier": {
-    "en": "In 1500 the bell tower stood with its original spire, which lightning destroyed in 1585.",
-    "it": "Nel 1500 il campanile aveva la cuspide originale, distrutta da un fulmine nel 1585."
+    "en": "Levi (§171, p. 105) dates construction of the present bell tower to 1544–1546. Its two mapped parts serve as proxies in 1500. The pinned church history records the lightning strike and rebuilding of the belfry in 1585. Those later works cannot establish the plan, height or spire of the predecessor in 1500.",
+    "it": "Levi (§171, p. 105) data la costruzione del campanile attuale al 1544–1546. Le sue due parti cartografate rappresentano in via ipotetica il campanile nel 1500. La storia della chiesa citata registra il fulmine e la ricostruzione della cella nel 1585. Questi lavori successivi non documentano la pianta, l’altezza o la cuspide della torre precedente nel 1500."
    },
    "grades": {
     "roof": "D",
-    "appearance": "D"
-   }
+    "appearance": "D",
+    "footprint": "D"
+   },
+   "sources": [
+    "levi-1890"
+   ]
   },
   "san-canciano-nave-raised": {
    "treatment": {
@@ -760,6 +772,12 @@
    "earlier": {
     "en": "In 1500 the earlier church stood, rebuilt after the fire of 1105; it took its present appearance after the restoration of 1680.",
     "it": "Nel 1500 sorgeva la chiesa precedente, ricostruita dopo l’incendio del 1105; prese l’aspetto attuale dopo il restauro del 1680."
+   },
+   "parcelNotes": {
+    "epfl1808-15818": {
+     "en": "The 1808 register lists Santa Maria Zobenigo’s church and associated sacred premises as parcel E (Sommarioni, reg. 6bis, p. 205). The dataset also links this geometry to parcels E 1 and E 2 at Campo di San Salvador (reg. 1, p. 172), the sacristy and the barracks with rooms. About 74% of the polygon lies inside Santa Maria del Giglio. Its position identifies it with Zobenigo’s church.",
+     "it": "Il catasto del 1808 registra la chiesa di Santa Maria Zobenigo e i luoghi sacri uniti come particella E (Sommarioni, reg. 6bis, p. 205). I dati collegano la stessa geometria anche alle particelle E 1 ed E 2 in campo di San Salvador (reg. 1, p. 172), la sacrestia e la caserma con i suoi locali. Circa il 74% del poligono ricade nella chiesa di Santa Maria del Giglio. La posizione lo identifica con la chiesa di Zobenigo."
+    }
    }
   },
   "san-severo-demolished": {

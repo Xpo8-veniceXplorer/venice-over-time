@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
 import mask from '../research/data/period-city/giudecca-period-mask.json' with { type: 'json' }
 import east from '../research/data/period-city/giudecca-ughi-east-registration.json' with { type: 'json' }
 import finalReviews from '../research/data/period-city/giudecca-plan-retirements.json' with { type: 'json' }
@@ -17,7 +18,7 @@ const decided = edition => Object.fromEntries(mask.checks[edition].map(row => [r
 const graded = (id, edition) => mask.gradeRecords.find(row => row.id === id && row.editions.includes(edition))
 // Off-sheet decisions, which follow the bracketing plans, the part of the outline on the sheet and the 1911 photoplan
 // instead of the tolerance rule, with the edition each belongs to.
-const offSheet = { 'retire-bracketed': ['c1863'], 'retire-partial': ['c1886'], 'retire-photoplan': ['1913'], 'keep-graded-d': ['c1886', '1913'] }
+const offSheet = { 'retire-bracketed': ['c1863'], 'retire-partial': ['c1886'], 'retire-photoplan': ['1913'], 'keep-graded-d': ['c1863', 'c1886', '1913'] }
 
 test('each plan retirement follows the recorded rule and tolerance', () => {
   for (const edition of editions.slice(1)) {
@@ -38,6 +39,14 @@ test('each plan retirement follows the recorded rule and tolerance', () => {
         if (zitelle) assert.equal(zitelle.asDrawn, byRule ? 'retire' : 'keep', id)
         else assert.ok(covered >= 0.5 && !byRule, id)
         assert.ok(graded(id, 'c1729'), id)
+      } else if (edition === '1846' && decision === 'keep-graded-d') {
+        assert.ok(covered >= 0.99 && !byRule, id)
+        const record = graded(id, edition)
+        for (const attr of ['position', 'footprint']) {
+          assert.equal(record.attributes[attr].grade, 'D')
+          assert.deepEqual(record.attributes[attr].sources, ['bpl-1846'])
+          assert.match(record.attributes[attr].note.en, /1846 plan shows/)
+        }
       } else if (offSheet[decision] || (decision === 'keep-photoplan' && covered < 0.5)) {
         assert.ok(covered < 0.5, id)
         assert.ok((offSheet[decision] ?? ['1913']).includes(edition), id)
@@ -147,10 +156,19 @@ test('off-sheet outlines follow the plans that read them and the 1911 photoplan'
   assert.match(both.it, /^1886 circa: .* 1913: .*fotopiano/)
 })
 
-test('each wall has one grade record, as the bake indexes them by ID', () => {
-  // scripts/city-geography.py, giudecca_grades: {row.id: row for row in gradeRecords}.
-  const ids = mask.gradeRecords.map(record => record.id)
+test('each wall has one grade record per edition', () => {
+  const ids = mask.gradeRecords.flatMap(record => record.editions.map(era => era + '/' + record.id))
   assert.equal(new Set(ids).size, ids.length)
+})
+
+test('the 1846 open-bank readings cover the twelve reviewed outlines and the two off-sheet brackets', () => {
+  const report = new URL('../public/reviews/district-audits/giudecca-1846-independent-final-recheck-i8.json', import.meta.url)
+  const [correction] = JSON.parse(readFileSync(report, 'utf8')).bakeCorrections
+  const ids = [...correction.ids, ...correction.candidates]
+  assert.deepEqual(mask.checks['1846'].filter(row => row.at(-1) === 'keep-graded-d').map(row => row[0]).sort(), ids.sort())
+  const brackets = ids.filter(id => decided('c1863')[id] === 'keep-graded-d')
+  assert.deepEqual(brackets.sort(), ['osm-23828290-108befcf8539f3ab', 'osm-23828290-4add6fd73e1cf4b4'])
+  for (const id of brackets) assert.ok(graded(id, 'c1863').attributes.footprint.sources.includes('ettling-c1863'))
 })
 
 test('the Ughi trace counts engraved water as water and the Zitelle date is C', () => {

@@ -75,6 +75,18 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 for point in kept:
                     self.assertTrue(geom.contains(project(Point(*point))), point)
 
+    def test_castello_riva_access_follows_the_landward_edge_of_the_1346_basin(self):
+        packet = load("early-castello-c1346.json")
+        quay = project(shape(packet["overrides"]["medieval-riva-schiavoni-early-quay"]["geometry"]))
+        terrain = self.terrain["c1346"]
+        basin = union_all([geom for feature, geom in terrain if feature["zone"] == "san-marco-basin"])
+        # The 1247 ten-foot public way is schematic, but it belongs beside the basin along its full length.
+        self.assertGreater(quay.area, 1000)
+        self.assertLess(quay.difference(basin.boundary.buffer(4)).area, 1)
+        for scenario, water_level in enumerate(SCENARIOS):
+            with self.subTest(water=water_level):
+                self.assertLess(quay.intersection(surfaces(terrain, scenario, "channel")).area, 1)
+
     def test_waterfront_chronology(self):
         for era, terrain in self.terrain.items():
             with self.subTest(era=era):

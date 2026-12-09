@@ -116,11 +116,11 @@ test('the 1846–1913 tower card carries the 1970 survey back with Levi’s date
   for (const id of [tower, 'osm-7772233822-b93d68e722cba9d2']) {
     for (const [locale, expected] of [
       ['en', ['24 December 1791', 'about 63 m', 'without naming the measurement endpoints', '56–57 m', '69–70.5 m', 'ZMPS',
-        'grade C', 'appearance stays D']],
+        '5.8 m above Levi', 'height and roof are both grade D', 'appearance stays D']],
       ['it', ['24 dicembre 1791', 'circa 63 m', 'senza specificare i punti di riferimento', '56–57 m', '69–70,5 m', 'ZMPS',
-        'grado C', 'l’aspetto resta D']],
+        '5,8 m sopra la misura di Levi', 'entrambe grado D', 'l’aspetto resta D']],
     ]) {
-      const model = { building_id: id, height_source: 'san-giorgio-1970-local-model', height_grade: 'C' }
+      const model = { building_id: id, height_source: 'san-giorgio-1970-local-model', height_grade: 'D', roof_grade: 'D' }
       for (const era of ['1846', 'c1863', 'c1886', '1913']) {
         const card = featureCard(era, 'ordinary-building', locale, model)
         for (const text of [...expected, 'Cesare Augusto Levi', 'icampanilidivene00levi/page/n43', 'R0000084',

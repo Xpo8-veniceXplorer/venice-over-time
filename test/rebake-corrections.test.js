@@ -71,7 +71,7 @@ test('towers keep their full tagged heights and San Giorgio carries the 1970 mod
     if (edition <= 5) {
       assert.ok(spire.every(({ feature: { properties: p } }) => p.event_ids === 'san-giorgio-campanile-rebuilt' &&
         // The rebuilding is dated C since the source audit of PR #310 (research/data/period-city/events.json).
-        p.date_grade === 'C' && p.appearance_grade === 'D' && p.height_grade === 'C'), String(edition))
+        p.date_grade === 'C' && p.appearance_grade === 'D' && p.height_grade === 'D' && p.roof_grade === 'D'), String(edition))
     }
   }
 })

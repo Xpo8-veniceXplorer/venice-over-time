@@ -7,6 +7,18 @@
   "levi-1890": {
    "title": "Cesare Augusto Levi, I campanili di Venezia: notizie storiche (Venice, 1890)",
    "url": "https://archive.org/details/icampanilidivene00levi"
+  },
+  "carmini-church-revision": {
+   "title": "Chiesa di Santa Maria dei Carmini, revision 146654390",
+   "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390"
+  },
+  "levi-san-pietro-cap": {
+   "title": "Cesare Augusto Levi, I campanili di Venezia (1890), p. 95, San Pietro di Castello",
+   "url": "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up"
+  },
+  "santi-apostoli-tower": {
+   "title": "Chiesa dei Santi Apostoli (Venezia), revision 141219490",
+   "url": "https://it.wikipedia.org/w/index.php?title=Chiesa_dei_Santi_Apostoli_(Venezia)&oldid=141219490"
   }
  },
  "parcels": {
@@ -17,7 +29,9 @@
    },
    "ctrn": {
     "record": "2842338",
-    "eaves": 31.3
+    "eaves": 31.3,
+    "base": 1.15,
+    "height": 30.15
    },
    "cap": 47,
    "levi": 86,
@@ -46,14 +60,72 @@
    },
    "ctrn": {
     "record": "2841160",
-    "eaves": 27.42
+    "eaves": 27.42,
+    "base": 2.19,
+    "height": 25.23
    },
    "levi": 90,
    "note": {
     "en": "Levi (1890, p. 90) says the bell tower was completed on 22 December 1352, as a marble tablet over its door attests, and it still stands. He prints its height as 81 m, which the surveyed eaves do not support, so that figure is not used.",
     "it": "Levi (1890, p. 90) dice che il campanile fu condotto a perfezione il 22 dicembre 1352, come attesta un marmo sopra la porta, ed è ancora in piedi. Ne stampa l’altezza come 81 m, che la gronda rilevata non conferma, perciò quel valore non è usato."
    },
-   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n91/mode/1up"
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n91/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "The 27.42 m eaves and Levi’s 81 m total would require about 54 m above the eaves. The sources leave this discrepancy unresolved, so the height shown for this edition is graded D.",
+      "it": "La gronda a 27,42 m e gli 81 m complessivi di Levi richiederebbero circa 54 m sopra la gronda. Le fonti lasciano irrisolta la discrepanza, perciò l’altezza disegnata per questa edizione ha grado D."
+     }
+    }
+   }
   },
   "15839": {
    "name": {
@@ -65,7 +137,9 @@
     "eaves": 28.73,
     "others": {
      "2832632": 31.15
-    }
+    },
+    "base": 0.9,
+    "height": 27.83
    },
    "levi": 33,
    "note": {
@@ -85,7 +159,9 @@
    },
    "ctrn": {
     "record": "2834962",
-    "eaves": 25.42
+    "eaves": 25.42,
+    "base": 0.08,
+    "height": 25.34
    },
    "levi": 20,
    "note": {
@@ -101,7 +177,9 @@
    },
    "ctrn": {
     "record": "2842512",
-    "eaves": 32.48
+    "eaves": 32.48,
+    "base": 1.18,
+    "height": 31.3
    },
    "levi": 20,
    "event": "san-bartolomeo-rebuilt",
@@ -158,8 +236,8 @@
    },
    "levi": 106,
    "note": {
-    "en": "Levi (1890, p. 106) says that a print by Luca Carlevaris shows the earlier bell tower tall and square, and that its base now carries a small Roman-style tower 11 m high, restored in 1809, an overall height.",
-    "it": "Levi (1890, p. 106) dice che una stampa di Luca Carlevaris mostra il campanile precedente elevato e quadrilatero, e che la sua base sostiene ora un campanile alla romana alto 11 m, restaurato nel 1809, un’altezza complessiva."
+    "en": "Levi (1890, §173, p. 106) identifies the tall square tower in Carlevaris’s print. Its base later carried a Roman-style bell-cote restored in 1809. His 11 m for this bell-cote is its overall height. Its wall height is unknown.",
+    "it": "Levi (1890, §173, p. 106) identifica il campanile alto e quadrato nella stampa del Carlevaris. Sulla sua base sorse poi un campanile alla romana restaurato nel 1809. Gli 11 m che Levi gli attribuisce sono l’altezza complessiva. L’altezza dei muri è ignota."
    },
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n107/mode/1up"
   },
@@ -181,6 +259,91 @@
    "heightSources": [
     "openstreetmap"
    ]
+  },
+  "15780": {
+   "name": {
+    "en": "San Pietro di Castello",
+    "it": "San Pietro di Castello"
+   },
+   "components": [
+    "epfl1808-15780-way-2183"
+   ],
+   "note": {
+    "en": "The register gives geometry 15780 both the bell tower and the naval prison. Only way 2183 matches the tower.",
+    "it": "Al numero di geometria 15780 il catasto associa il campanile e le prigioni della Marina. Solo la way 2183 corrisponde al campanile."
+   }
+  },
+  "14856": {
+   "name": {
+    "en": "San Giovanni Elemosinario",
+    "it": "San Giovanni Elemosinario"
+   },
+   "ctrn": {
+    "record": "2850027",
+    "base": 1.37,
+    "eaves": 35.78,
+    "height": 34.41
+   },
+   "levi": 46,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n47/mode/1up",
+   "note": {
+    "en": "The 1808 register associates the bell tower of San Giovanni di Rialto and a rented shop with this parcel. Levi (§75, pp. 45–46) identifies the surviving tower as built in 1393–1410 and gives its overall height as 41 m. The survey measures the eaves. The height and shape of the roof in each edition remain unresolved.",
+    "it": "Il catasto del 1808 associa a questa particella il campanile di San Giovanni di Rialto e una bottega in affitto. Levi (§75, pp. 45–46) data il campanile superstite al 1393–1410 e ne dà l’altezza complessiva di 41 m. Il rilievo misura la gronda. Restano da accertare l’altezza e la forma della copertura nelle singole edizioni."
+   }
+  },
+  "15802": {
+   "name": {
+    "en": "Santa Maria Zobenigo",
+    "it": "Santa Maria Zobenigo"
+   },
+   "levi": 78,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n79/mode/1up",
+   "note": {
+    "en": "Levi (§117, p. 78) distinguishes the pointed tower ordered demolished in 1775, apparently gone by 1795, from its unfinished replacement begun in 1805. A separate bell-cote went up on the church roof in 1823.",
+    "it": "Levi (§117, p. 78) distingue il campanile a punta, di cui fu ordinata la demolizione nel 1775 e che sembra scomparso entro il 1795, dalla nuova torre incompiuta iniziata nel 1805. Nel 1823 sul tetto della chiesa sorse un campanile alla romana distinto."
+   },
+   "editions": {
+    "1846": {
+     "height": 8,
+     "grades": {
+      "height": "C"
+     },
+     "note": {
+      "en": "Levi gives 8 m for the base of the replacement. It was roofed and used to store church furnishings. The walls follow the reported base height, carried between editions; the roof profile remains unknown.",
+      "it": "Levi indica 8 m per la base della nuova torre. Coperta da un tetto, serviva da magazzino per gli arredi della chiesa. I muri seguono la quota riportata della base, estesa alle edizioni vicine. Il profilo della copertura rimane ignoto."
+     }
+    },
+    "c1863": {
+     "height": 8,
+     "grades": {
+      "height": "C"
+     },
+     "note": {
+      "en": "Levi gives 8 m for the base of the replacement. It was roofed and used to store church furnishings. The walls follow the reported base height, carried between editions; the roof profile remains unknown.",
+      "it": "Levi indica 8 m per la base della nuova torre. Coperta da un tetto, serviva da magazzino per gli arredi della chiesa. I muri seguono la quota riportata della base, estesa alle edizioni vicine. Il profilo della copertura rimane ignoto."
+     }
+    },
+    "c1886": {
+     "height": 8,
+     "grades": {
+      "height": "C"
+     },
+     "note": {
+      "en": "Levi gives 8 m for the base of the replacement. It was roofed and used to store church furnishings. The walls follow the reported base height, carried between editions; the roof profile remains unknown.",
+      "it": "Levi indica 8 m per la base della nuova torre. Coperta da un tetto, serviva da magazzino per gli arredi della chiesa. I muri seguono la quota riportata della base, estesa alle edizioni vicine. Il profilo della copertura rimane ignoto."
+     }
+    },
+    "1913": {
+     "height": 8,
+     "grades": {
+      "height": "C"
+     },
+     "note": {
+      "en": "Levi gives 8 m for the base of the replacement. It was roofed and used to store church furnishings. The walls follow the reported base height, carried between editions; the roof profile remains unknown.",
+      "it": "Levi indica 8 m per la base della nuova torre. Coperta da un tetto, serviva da magazzino per gli arredi della chiesa. I muri seguono la quota riportata della base, estesa alle edizioni vicine. Il profilo della copertura rimane ignoto."
+     }
+    }
+   }
   }
  },
  "outlines": {
@@ -188,6 +351,53 @@
    "name": {
     "en": "San Pietro di Castello",
     "it": "San Pietro di Castello"
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+   "editions": {
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    }
    }
   },
   "osm-1388025550-eb44047d57b25085": {
@@ -201,6 +411,63 @@
     "height": 23.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n76/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 75) gives the isolated fourteenth-century turret an overall height of 14 m. The OpenStreetMap outline has a tagged total of 23 m. The 9 m difference leaves the historical height at grade D.",
+      "it": "Levi (1890, p. 75) dà alla torretta trecentesca isolata un’altezza complessiva di 14 m. La sagoma di OpenStreetMap ha un’altezza totale indicata di 23 m. La differenza di 9 m lascia l’altezza storica al grado D."
+     }
+    }
    }
   },
   "osm-1388037940-0405fc2f9fe0a4f2": {
@@ -221,8 +488,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     },
     "c1729": {
@@ -230,8 +497,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     },
     "1846": {
@@ -239,8 +506,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     },
     "c1863": {
@@ -248,8 +515,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     },
     "c1886": {
@@ -257,8 +524,8 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     },
     "1913": {
@@ -266,11 +533,16 @@
       "height": "D"
      },
      "note": {
-      "en": "Levi (1890, p. 22) describes the bell tower as a fourteenth-century tower about 21 m high, an overall height that disagrees with OpenStreetMap’s 30 m, so the height is graded D.",
-      "it": "Levi (1890, p. 22) descrive il campanile come una torre del XIV secolo alta circa 21 m, un’altezza complessiva che non concorda con i 30 m di OpenStreetMap, perciò l’altezza ha grado D."
+      "en": "Levi (1890, p. 22) gives the fourteenth-century tower an overall height of about 21 m. Its surveyed eaves alone stand at 30.52 m (CTRN 2851383). The sources disagree by more than a storey, so the historical height is graded D.",
+      "it": "Levi (1890, p. 22) dà al campanile trecentesco un’altezza complessiva di circa 21 m. La sola gronda rilevata raggiunge 30,52 m (CTRN 2851383). La differenza supera un piano e l’altezza storica ha grado D."
      }
     }
-   }
+   },
+   "ctrn": {
+    "record": "2851383",
+    "eaves": 30.52
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n23/mode/1up"
   },
   "osm-1388042320-4dca5faee7e96da0": {
    "name": {
@@ -283,6 +555,60 @@
     "height": 41.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
+   },
+   "ctrn": {
+    "record": "2859816",
+    "eaves": 40.26,
+    "base": 1.43,
+    "height": 38.83
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up",
+   "editions": {
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 39) describes a 20 m bell tower. CTRN 2859816 measures the eaves of the standing tower at 40.26 m. No source reconciles the two heights for this edition, so the historical height is graded D.",
+      "it": "Levi (1890, p. 39) descrive un campanile a torretta di 20 m. Il record CTRN 2859816 rileva la gronda del campanile attuale a 40,26 m. Le fonti lasciano irrisolta la differenza per questa edizione e l’altezza storica ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 39) describes a 20 m bell tower. CTRN 2859816 measures the eaves of the standing tower at 40.26 m. No source reconciles the two heights for this edition, so the historical height is graded D.",
+      "it": "Levi (1890, p. 39) descrive un campanile a torretta di 20 m. Il record CTRN 2859816 rileva la gronda del campanile attuale a 40,26 m. Le fonti lasciano irrisolta la differenza per questa edizione e l’altezza storica ha grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 39) describes a 20 m bell tower. CTRN 2859816 measures the eaves of the standing tower at 40.26 m. No source reconciles the two heights for this edition, so the historical height is graded D.",
+      "it": "Levi (1890, p. 39) descrive un campanile a torretta di 20 m. Il record CTRN 2859816 rileva la gronda del campanile attuale a 40,26 m. Le fonti lasciano irrisolta la differenza per questa edizione e l’altezza storica ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 39) describes a 20 m bell tower. CTRN 2859816 measures the eaves of the standing tower at 40.26 m. No source reconciles the two heights for this edition, so the historical height is graded D.",
+      "it": "Levi (1890, p. 39) descrive un campanile a torretta di 20 m. Il record CTRN 2859816 rileva la gronda del campanile attuale a 40,26 m. Le fonti lasciano irrisolta la differenza per questa edizione e l’altezza storica ha grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 39) describes a 20 m bell tower. CTRN 2859816 measures the eaves of the standing tower at 40.26 m. No source reconciles the two heights for this edition, so the historical height is graded D.",
+      "it": "Levi (1890, p. 39) descrive un campanile a torretta di 20 m. Il record CTRN 2859816 rileva la gronda del campanile attuale a 40,26 m. Le fonti lasciano irrisolta la differenza per questa edizione e l’altezza storica ha grado D."
+     }
+    }
    }
   },
   "osm-1388423982-c5d66f61fa2e476d": {
@@ -307,13 +633,81 @@
    "name": {
     "en": "the Frari",
     "it": "i Frari"
+   },
+   "levi": 36,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    }
    }
   },
   "osm-1625090162-dab9100e2c3cfa51": {
    "name": {
     "en": "the Madonna dell’Orto",
     "it": "la Madonna dell’Orto"
-   }
+   },
+   "ctrn": {
+    "record": "2832774",
+    "eaves": 45.33
+   },
+   "note": {
+    "en": "Levi (1890, pp. 27–28) describes a 56 m tower with a brick cupola and a statue of the Redeemer. CTRN 2832774 measures the shaft at 45.33 m and CTRN 2832593 measures the eaves of the upper part at 53.92 m. The two readings measure different stages of the same tower. The model omits the dome and statue.",
+    "it": "Levi (1890, pp. 27–28) descrive un campanile di 56 m con cupola in laterizio e statua del Redentore. Il record CTRN 2832774 rileva la canna a 45,33 m e il record CTRN 2832593 la gronda della parte superiore a 53,92 m. I due rilievi misurano livelli diversi dello stesso campanile. Il modello omette cupola e statua."
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up"
   },
   "osm-1629510362-14bba8ce62308626": {
    "name": {
@@ -327,7 +721,61 @@
     "roofHeight": 1.6,
     "roofShape": "pyramidal"
    },
-   "event": "san-giovanni-grisostomo-campanile-built"
+   "event": "san-giovanni-grisostomo-campanile-built",
+   "ctrn": {
+    "record": "2850893",
+    "eaves": 25.26,
+    "base": 1.68,
+    "height": 23.58
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n48/mode/1up",
+   "editions": {
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 47) gives the tower completed in 1590 an overall height of 21 m. CTRN 2850893 measures the eaves alone at 25.26 m, already more than one storey higher. The historical height is graded D.",
+      "it": "Levi (1890, p. 47) dà al campanile ultimato nel 1590 un’altezza complessiva di 21 m. Il record CTRN 2850893 rileva la sola gronda a 25,26 m, già oltre un piano più in alto. L’altezza storica ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 47) gives the tower completed in 1590 an overall height of 21 m. CTRN 2850893 measures the eaves alone at 25.26 m, already more than one storey higher. The historical height is graded D.",
+      "it": "Levi (1890, p. 47) dà al campanile ultimato nel 1590 un’altezza complessiva di 21 m. Il record CTRN 2850893 rileva la sola gronda a 25,26 m, già oltre un piano più in alto. L’altezza storica ha grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 47) gives the tower completed in 1590 an overall height of 21 m. CTRN 2850893 measures the eaves alone at 25.26 m, already more than one storey higher. The historical height is graded D.",
+      "it": "Levi (1890, p. 47) dà al campanile ultimato nel 1590 un’altezza complessiva di 21 m. Il record CTRN 2850893 rileva la sola gronda a 25,26 m, già oltre un piano più in alto. L’altezza storica ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 47) gives the tower completed in 1590 an overall height of 21 m. CTRN 2850893 measures the eaves alone at 25.26 m, already more than one storey higher. The historical height is graded D.",
+      "it": "Levi (1890, p. 47) dà al campanile ultimato nel 1590 un’altezza complessiva di 21 m. Il record CTRN 2850893 rileva la sola gronda a 25,26 m, già oltre un piano più in alto. L’altezza storica ha grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 47) gives the tower completed in 1590 an overall height of 21 m. CTRN 2850893 measures the eaves alone at 25.26 m, already more than one storey higher. The historical height is graded D.",
+      "it": "Levi (1890, p. 47) dà al campanile ultimato nel 1590 un’altezza complessiva di 21 m. Il record CTRN 2850893 rileva la sola gronda a 25,26 m, già oltre un piano più in alto. L’altezza storica ha grado D."
+     }
+    }
+   }
   },
   "osm-1661389262-86318e5dd1a6d2c5": {
    "name": {
@@ -340,12 +788,90 @@
     "height": 44.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
-   }
+   },
+   "levi": 99,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n100/mode/1up"
   },
   "osm-176512880-ac545bc7724b5fd3": {
    "name": {
     "en": "Sant’Aponal",
     "it": "Sant’Aponal"
+   },
+   "levi": 18,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n19/mode/1up",
+   "ctrn": {
+    "record": "2842245",
+    "eaves": 35.23,
+    "base": 1.24,
+    "height": 33.99
+   },
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    }
    }
   },
   "osm-18047380-826c20879b56eb0f": {
@@ -384,8 +910,27 @@
       "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
       "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
      }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
+      "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "No source dates the rebuildings, so the measured height is not established for this edition and is graded D.",
+      "it": "Nessuna fonte data le rifabbriche, perciò l’altezza misurata non è accertata per questa edizione e ha grado D."
+     }
     }
-   }
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n104/mode/1up"
   },
   "osm-19269730-7d6feb2a0cfe350b": {
    "name": {
@@ -461,6 +1006,17 @@
       "en": "Levi (1890, p. 104) describes the tower in 1890 as a thirteenth-century turret a little over 18 m high, cut down from its earlier form at a date the sources do not give, so from his account its present height is carried back.",
       "it": "Levi (1890, p. 104) descrive il campanile nel 1890 come un torriotto del XIII secolo alto poco più di 18 metri, ridimensionato rispetto alla forma precedente in una data che le fonti non danno, perciò dal suo resoconto se ne riporta indietro l’altezza attuale."
      }
+    },
+    "1500": {
+     "grades": {
+      "height": "D",
+      "appearance": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "The pinned revision of the church’s article says that before an undated reduction the tower had two orders of pilasters, a bell chamber and a spire, and Levi (1890, p. 104) describes it in 1890 as a thirteenth-century turret a little over 18 m high. The reduction is undated, so before Levi’s account the tower’s height, top and appearance are unknown: the present outline stands in at its present height, with height, roof and appearance graded D.",
+      "it": "La revisione fissata della voce sulla chiesa dice che prima di un ridimensionamento non datato il campanile aveva due ordini di lesene, la cella campanaria e una cuspide, e Levi (1890, p. 104) lo descrive nel 1890 come un torriotto del XIII secolo alto poco più di 18 metri. Il ridimensionamento non è datato, perciò prima del resoconto di Levi altezza, sommità e aspetto del campanile sono ignoti: la sagoma attuale lo sostituisce all’altezza attuale, con altezza, copertura e aspetto di grado D."
+     }
     }
    },
    "osm": {
@@ -469,7 +1025,14 @@
     "height": 20.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
-   }
+   },
+   "ctrn": {
+    "record": "2850405",
+    "eaves": 19.21,
+    "base": 1.11,
+    "height": 18.1
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n105/mode/1up"
   },
   "osm-23758210-03849a2de467bf7d": {
    "name": {
@@ -598,12 +1161,69 @@
     "height": 32.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
-   }
-  },
-  "osm-66393180-0394c13b690598e2": {
-   "name": {
-    "en": "San Giacomo dall’Orio",
-    "it": "San Giacomo dall’Orio"
+   },
+   "ctrn": {
+    "record": "2839384",
+    "eaves": 31.76,
+    "base": 1.19,
+    "height": 30.57
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n41/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 40) gives the standing bell tower an overall height of 44 m. Its own CTRN record 2839384 measures the eaves at 31.76 m, and OpenStreetMap indicates a 2 m cap. The discrepancy exceeds a storey, so the historical height is graded D. The two-storey house around its base belongs to CTRN 2839375.",
+      "it": "Levi (1890, p. 40) dà al campanile esistente un’altezza complessiva di 44 m. Il suo record CTRN 2839384 rileva la gronda a 31,76 m, e OpenStreetMap indica una cuspide di 2 m. La differenza supera un piano e l’altezza storica ha grado D. La casa a due piani intorno alla base corrisponde al record CTRN 2839375."
+     }
+    }
    }
   },
   "osm-7772233822-b93d68e722cba9d2": {
@@ -639,12 +1259,112 @@
     "roofShape": "pyramidal",
     "minHeight": 42.0
    },
-   "shaft": "osm-8132287572-820383332f505224"
+   "shaft": "osm-8132287572-820383332f505224",
+   "levi": 105,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n106/mode/1up",
+   "editions": {
+    "1500": {
+     "note": {
+      "en": "The shaft encloses the mapped upper part. Neither footprint is attested in 1500.",
+      "it": "La canna racchiude la parte superiore cartografata. Nessuna delle due sagome è documentata nel 1500."
+     }
+    },
+    "c1729": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     },
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "1846": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     },
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "c1863": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     },
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "c1886": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     },
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "1913": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     },
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    }
+   }
   },
   "osm-8132287572-820383332f505224": {
    "name": {
     "en": "Santo Stefano",
     "it": "Santo Stefano"
+   },
+   "levi": 105,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n106/mode/1up",
+   "editions": {
+    "1500": {
+     "note": {
+      "en": "The shaft encloses the mapped upper part. Neither footprint is attested in 1500.",
+      "it": "La canna racchiude la parte superiore cartografata. Nessuna delle due sagome è documentata nel 1500."
+     }
+    },
+    "c1729": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     }
+    },
+    "1846": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     }
+    },
+    "c1863": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     }
+    },
+    "c1886": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     }
+    },
+    "1913": {
+     "note": {
+      "en": "The upper part lies entirely inside the shaft. Levi (§171, p. 105) gives about 65 m overall including a lantern above the bells. The pinned church history gives 66 m with an octagonal drum. The mapped upper part is only 50 m including its cap, and is hidden inside the shaft at the survey eaves of 49.73 m. The drum and lantern remain unmodeled.",
+      "it": "La parte superiore è interamente racchiusa nella canna. Levi (§171, p. 105) indica circa 65 m complessivi con un ferale sopra la cella. La storia della chiesa citata indica 66 m con tamburo ottagonale. La parte superiore cartografata misura soltanto 50 m compresa la copertura e resta nascosta entro la canna che arriva alla gronda rilevata di 49,73 m. Il tamburo e il ferale restano privi di ricostruzione."
+     }
+    }
    }
   },
   "osm-8134783002-d09649f52c7fdf02": {
@@ -687,7 +1407,84 @@
     "roofShape": "pyramidal",
     "minHeight": 40.0
    },
-   "shaft": "osm-1388025222-2cfa74b0165dd266"
+   "shaft": "osm-1388025222-2cfa74b0165dd266",
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      },
+      "roof": {
+       "en": "Levi (1890, p. 95) records the rebuilding of the round cupola in 1670. Its dimensions and profile in 1500 are uncertain, so the walls end flat at the inferred eaves and the roof has grade D.",
+       "it": "Levi (1890, p. 95) ricorda il rifacimento della calotta rotonda nel 1670. Le dimensioni e il profilo nel 1500 sono incerti, perciò i muri terminano in piano alla gronda ipotizzata e la copertura ha grado D."
+      }
+     },
+     "cites": [
+      "levi-san-pietro-cap"
+     ]
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     }
+    }
+   }
   },
   "osm-8154422202-d4c62db875f9a624": {
    "name": {
@@ -702,7 +1499,66 @@
     "roofShape": "pyramidal",
     "minHeight": 55.0
    },
-   "shaft": "osm-1575710792-f6fa751025c864d2"
+   "shaft": "osm-1575710792-f6fa751025c864d2",
+   "levi": 36,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n37/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§55, pp. 36–37) dates the Frari tower to 1361–1396, records repairs in 1871 and gives about 80 m overall. The mapped upper part reaches only 61 m including its cap. This discrepancy leaves the historical height of both parts at grade D.",
+       "it": "Levi (§55, pp. 36–37) data il campanile dei Frari al 1361–1396, ricorda i restauri del 1871 e indica circa 80 m complessivi. La parte superiore cartografata arriva a soli 61 m compresa la copertura. Per questa discrepanza l’altezza storica delle due parti ha grado D."
+      }
+     }
+    }
+   }
   },
   "osm-8156214902-98e771def32ff67f": {
    "name": {
@@ -715,6 +1571,82 @@
     "height": 34.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
+   },
+   "levi": 18,
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n19/mode/1up",
+   "ctrn": {
+    "record": "2842245",
+    "eaves": 35.23,
+    "base": 1.24,
+    "height": 33.99
+   },
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (§13, p. 18) describes Sant’Aponal’s surviving fifteenth-century tower and gives about 50 m overall. The survey point 2842245 gives 35.23 m at the eaves. The model uses that elevation for the walls. OpenStreetMap gives the upper part 34 m including its 2 m cap. The earlier total height is unresolved and graded D.",
+       "it": "Levi (§13, p. 18) descrive il campanile quattrocentesco superstite di Sant’Aponal e indica circa 50 m complessivi. Il punto di rilievo 2842245 dà 35,23 m alla gronda, quota adottata per i muri. OpenStreetMap indica per la parte superiore 34 m compresa la copertura di 2 m. L’altezza complessiva storica resta incerta e ha grado D."
+      }
+     }
+    }
    }
   },
   "osm-8158546582-c18749b537517295": {
@@ -745,7 +1677,18 @@
     "roofShape": "dome",
     "minHeight": 46.0
    },
-   "shaft": "osm-1625090162-dab9100e2c3cfa51"
+   "shaft": "osm-1625090162-dab9100e2c3cfa51",
+   "ctrn": {
+    "record": "2832593",
+    "eaves": 53.92,
+    "base": 1.51,
+    "height": 52.41
+   },
+   "note": {
+    "en": "Levi (1890, pp. 27–28) describes a 56 m tower with a brick cupola and a statue of the Redeemer. CTRN 2832774 measures the shaft at 45.33 m and CTRN 2832593 measures the eaves of the upper part at 53.92 m. The two readings measure different stages of the same tower. The model omits the dome and statue.",
+    "it": "Levi (1890, pp. 27–28) descrive un campanile di 56 m con cupola in laterizio e statua del Redentore. Il record CTRN 2832774 rileva la canna a 45,33 m e il record CTRN 2832593 la gronda della parte superiore a 53,92 m. I due rilievi misurano livelli diversi dello stesso campanile. Il modello omette cupola e statua."
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up"
   },
   "osm-8166372842-9cd9f51fe56ae781": {
    "name": {
@@ -758,6 +1701,69 @@
     "height": 30.0,
     "roofHeight": 2.0,
     "roofShape": "pyramidal"
+   },
+   "ctrn": {
+    "record": "2827724",
+    "eaves": 29.37,
+    "base": 1.6,
+    "height": 27.77
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n42/mode/1up",
+   "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    },
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 41) gives the Gothic turret an overall height of 46 m. CTRN 2827724 puts its eaves at 29.37 m. Even the additional 2 m roof indicated by OpenStreetMap leaves more than a storey of disagreement. The historical height is graded D.",
+      "it": "Levi (1890, p. 41) dà alla torretta gotica un’altezza complessiva di 46 m. Il record CTRN 2827724 ne rileva la gronda a 29,37 m. Anche aggiungendo i 2 m del tetto indicati da OpenStreetMap rimane una differenza superiore a un piano. L’altezza storica ha grado D."
+     }
+    }
    }
   },
   "osm-8180401322-029202a202400220": {
@@ -775,6 +1781,44 @@
     "roofHeight": 2.0,
     "roofShape": "pyramidal",
     "minHeight": 40.0
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n24/mode/1up",
+   "cites": [
+    "carmini-church-revision",
+    "arpav-ctrn-edifici"
+   ],
+   "note": {
+    "en": "Levi (§26, p. 23, 1890) gives the tower 66 m overall. The mapped upper part totals 46 m and nearby CTRN record 2829596 gives 45.80 m at the eaves. These sources disagree about the historic height.",
+    "it": "Levi (§26, p. 23, 1890) indica 66 m per l’altezza totale del campanile. La parte superiore cartografata è alta complessivamente 46 m e il vicino record CTRN 2829596 dà 45,80 m alla gronda. Le fonti divergono sull’altezza storica."
+   },
+   "editions": {
+    "c1729": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     },
+     "notes": {
+      "roof": {
+       "en": "Lightning destroyed the bell chamber and cusp in 1756. Their rebuilding postdates this edition. With no depiction of the earlier top, the walls end flat and the roof has grade D.",
+       "it": "Nel 1756 un fulmine distrusse la cella campanaria e la cuspide. La ricostruzione è successiva a questa edizione. In mancanza di una raffigurazione della sommità precedente, i muri terminano in piano e la copertura ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     }
+    }
    }
   },
   "osm-8183839752-b69c2c595f5e1506": {
@@ -789,6 +1833,37 @@
     "roofHeight": 2.0,
     "roofShape": "pyramidal",
     "minHeight": 31.0
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n40/mode/1up",
+   "note": {
+    "en": "Levi (§59, p. 39, 1890) gives San Trovaso’s turret 56 m and says its cupola was taken down for the telegraph shortly before he wrote. The mapped 36 m total and its 2 m cap do not establish the earlier height or top. The shaft is drawn to 34 m, with height and roof graded D.",
+    "it": "Levi (§59, p. 39, 1890) indica 56 m per la torretta di San Trovaso e scrive che poco prima la cupola era stata rimossa per il telegrafo. I 36 m complessivi cartografati e la copertura di 2 m non documentano l’altezza né la sommità precedenti. La canna è resa fino a 34 m, con altezza e copertura di grado D."
+   },
+   "editions": {
+    "1846": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D",
+      "roof": "D"
+     }
+    }
    }
   },
   "osm-8194664252-4d567bdc86541b55": {
@@ -803,7 +1878,99 @@
     "roofHeight": 5.0,
     "roofShape": "pyramidal",
     "minHeight": 42.0
-   }
+   },
+   "ctrn": {
+    "record": "2851222",
+    "eaves": 31.96,
+    "editions": [
+     "1846",
+     "c1863",
+     "c1886",
+     "1913"
+    ]
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n20/mode/1up",
+   "editions": {
+    "1846": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "CTRN 2851222 gives 31.96 m at the eaves of the wider shaft. The upper part mapped by OpenStreetMap begins at 42 m and stands in for the tower on its own smaller outline. This proxy ends flat at the surveyed shaft eaves. Levi (1890, p. 19) prints 87 m overall, and the church account gives 47 m. The historical footprint, height and roof are graded D.",
+      "it": "Il record CTRN 2851222 rileva a 31,96 m la gronda della canna più larga. La parte superiore cartografata da OpenStreetMap comincia a 42 m e rappresenta il campanile sulla propria sagoma ridotta. La sagoma sostitutiva termina piana alla gronda rilevata della canna. Levi (1890, p. 19) riporta 87 m complessivi, mentre la voce sulla chiesa dà 47 m. Sagoma, altezza e copertura storiche hanno grado D."
+     }
+    },
+    "c1863": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "CTRN 2851222 gives 31.96 m at the eaves of the wider shaft. The upper part mapped by OpenStreetMap begins at 42 m and stands in for the tower on its own smaller outline. This proxy ends flat at the surveyed shaft eaves. Levi (1890, p. 19) prints 87 m overall, and the church account gives 47 m. The historical footprint, height and roof are graded D.",
+      "it": "Il record CTRN 2851222 rileva a 31,96 m la gronda della canna più larga. La parte superiore cartografata da OpenStreetMap comincia a 42 m e rappresenta il campanile sulla propria sagoma ridotta. La sagoma sostitutiva termina piana alla gronda rilevata della canna. Levi (1890, p. 19) riporta 87 m complessivi, mentre la voce sulla chiesa dà 47 m. Sagoma, altezza e copertura storiche hanno grado D."
+     }
+    },
+    "c1886": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "CTRN 2851222 gives 31.96 m at the eaves of the wider shaft. The upper part mapped by OpenStreetMap begins at 42 m and stands in for the tower on its own smaller outline. This proxy ends flat at the surveyed shaft eaves. Levi (1890, p. 19) prints 87 m overall, and the church account gives 47 m. The historical footprint, height and roof are graded D.",
+      "it": "Il record CTRN 2851222 rileva a 31,96 m la gronda della canna più larga. La parte superiore cartografata da OpenStreetMap comincia a 42 m e rappresenta il campanile sulla propria sagoma ridotta. La sagoma sostitutiva termina piana alla gronda rilevata della canna. Levi (1890, p. 19) riporta 87 m complessivi, mentre la voce sulla chiesa dà 47 m. Sagoma, altezza e copertura storiche hanno grado D."
+     }
+    },
+    "1913": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "CTRN 2851222 gives 31.96 m at the eaves of the wider shaft. The upper part mapped by OpenStreetMap begins at 42 m and stands in for the tower on its own smaller outline. This proxy ends flat at the surveyed shaft eaves. Levi (1890, p. 19) prints 87 m overall, and the church account gives 47 m. The historical footprint, height and roof are graded D.",
+      "it": "Il record CTRN 2851222 rileva a 31,96 m la gronda della canna più larga. La parte superiore cartografata da OpenStreetMap comincia a 42 m e rappresenta il campanile sulla propria sagoma ridotta. La sagoma sostitutiva termina piana alla gronda rilevata della canna. Levi (1890, p. 19) riporta 87 m complessivi, mentre la voce sulla chiesa dà 47 m. Sagoma, altezza e copertura storiche hanno grado D."
+     }
+    },
+    "1997": {
+     "grades": {
+      "height": "D",
+      "footprint": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Only the mapped upper part supplies this outline. Its way gives 51 m overall, including a 5 m cap, while the church account gives 47 m. CTRN 2851222 measures the larger shaft at 31.96 m, below the mapped base of the upper part at 42 m. The model uses 46 m to the eaves of the upper part. Its total height remains uncertain.",
+       "it": "La sagoma è quella della sola parte superiore. La way dà 51 m complessivi, compresa la cuspide di 5 m, mentre la voce sulla chiesa indica 47 m. Il record CTRN 2851222 misura la canna più larga a 31,96 m, sotto la base cartografata della parte superiore a 42 m. Il modello usa 46 m alla gronda della parte superiore. L’altezza complessiva resta incerta."
+      },
+      "footprint": {
+       "en": "The outline is the smaller upper part projected to the ground. The broader shaft has a different footprint.",
+       "it": "La sagoma è la proiezione a terra della parte superiore, più stretta. La canna sottostante ha una pianta più larga."
+      }
+     }
+    },
+    "today": {
+     "grades": {
+      "height": "D",
+      "footprint": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Only the mapped upper part supplies this outline. Its way gives 51 m overall, including a 5 m cap, while the church account gives 47 m. CTRN 2851222 measures the larger shaft at 31.96 m, below the mapped base of the upper part at 42 m. The model uses 46 m to the eaves of the upper part. Its total height remains uncertain.",
+       "it": "La sagoma è quella della sola parte superiore. La way dà 51 m complessivi, compresa la cuspide di 5 m, mentre la voce sulla chiesa indica 47 m. Il record CTRN 2851222 misura la canna più larga a 31,96 m, sotto la base cartografata della parte superiore a 42 m. Il modello usa 46 m alla gronda della parte superiore. L’altezza complessiva resta incerta."
+      },
+      "footprint": {
+       "en": "The outline is the smaller upper part projected to the ground. The broader shaft has a different footprint.",
+       "it": "La sagoma è la proiezione a terra della parte superiore, più stretta. La canna sottostante ha una pianta più larga."
+      }
+     }
+    }
+   },
+   "cites": [
+    "santi-apostoli-tower"
+   ]
   },
   "osm-8201732402-19e65abfd80be860": {
    "name": {
@@ -817,6 +1984,53 @@
     "roofHeight": 3.0,
     "roofShape": "pyramidal",
     "minHeight": 27.0
+   },
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n50/mode/1up",
+   "editions": {
+    "1846": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 49) calls San Giuseppe di Castello’s seventeenth-century bell turret 22 m high. OpenStreetMap way 820173240 v1 maps only the upper part, from 27 m to 34 m. Its tagged cap rises 3 m above the modelled eaves of 31 m. The historical and modern overall heights disagree, so the height is graded D.",
+       "it": "Levi (1890, p. 49) indica 22 m per il campanile a torretta seicentesco di San Giuseppe di Castello. La way 820173240 v1 di OpenStreetMap mappa soltanto la parte superiore, da 27 a 34 m. La copertura indicata sale di 3 m sopra la gronda disegnata a 31 m. L’altezza complessiva storica e quella moderna divergono, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1863": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 49) calls San Giuseppe di Castello’s seventeenth-century bell turret 22 m high. OpenStreetMap way 820173240 v1 maps only the upper part, from 27 m to 34 m. Its tagged cap rises 3 m above the modelled eaves of 31 m. The historical and modern overall heights disagree, so the height is graded D.",
+       "it": "Levi (1890, p. 49) indica 22 m per il campanile a torretta seicentesco di San Giuseppe di Castello. La way 820173240 v1 di OpenStreetMap mappa soltanto la parte superiore, da 27 a 34 m. La copertura indicata sale di 3 m sopra la gronda disegnata a 31 m. L’altezza complessiva storica e quella moderna divergono, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "c1886": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 49) calls San Giuseppe di Castello’s seventeenth-century bell turret 22 m high. OpenStreetMap way 820173240 v1 maps only the upper part, from 27 m to 34 m. Its tagged cap rises 3 m above the modelled eaves of 31 m. The historical and modern overall heights disagree, so the height is graded D.",
+       "it": "Levi (1890, p. 49) indica 22 m per il campanile a torretta seicentesco di San Giuseppe di Castello. La way 820173240 v1 di OpenStreetMap mappa soltanto la parte superiore, da 27 a 34 m. La copertura indicata sale di 3 m sopra la gronda disegnata a 31 m. L’altezza complessiva storica e quella moderna divergono, perciò l’altezza ha grado D."
+      }
+     }
+    },
+    "1913": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "Levi (1890, p. 49) calls San Giuseppe di Castello’s seventeenth-century bell turret 22 m high. OpenStreetMap way 820173240 v1 maps only the upper part, from 27 m to 34 m. Its tagged cap rises 3 m above the modelled eaves of 31 m. The historical and modern overall heights disagree, so the height is graded D.",
+       "it": "Levi (1890, p. 49) indica 22 m per il campanile a torretta seicentesco di San Giuseppe di Castello. La way 820173240 v1 di OpenStreetMap mappa soltanto la parte superiore, da 27 a 34 m. La copertura indicata sale di 3 m sopra la gronda disegnata a 31 m. L’altezza complessiva storica e quella moderna divergono, perciò l’altezza ha grado D."
+      }
+     }
+    }
    }
   }
  },
@@ -844,6 +2058,12 @@
    "c1863",
    "c1886",
    "1913",
+   "1997",
+   "today"
+  ],
+  "14856": [
+   "1500",
+   "c1729",
    "1997",
    "today"
   ]

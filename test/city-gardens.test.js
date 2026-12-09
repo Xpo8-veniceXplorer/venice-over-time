@@ -66,6 +66,10 @@ test('each garden covers its site and keeps off water dated to its editions', ()
   const cut = revisions.features.find(feature => feature.properties.id === 'rio-novo-cut-before')
   assert.equal(cut.properties.kind, 'land')
   assert.ok(cut.properties.first <= 2 && cut.properties.last >= 5)
+  const cutLand = point => cut.geometry.coordinates.some(([outer, ...holes]) =>
+    insideRing(point, outer) && !holes.some(hole => insideRing(point, hole)))
+  for (const inlet of [[12.31988, 45.43746], [12.31970, 45.43821]]) assert.ok(cutLand(inlet))
+  for (const water1808 of [[12.31971, 45.43703], [12.32002, 45.43702]]) assert.ok(!cutLand(water1808))
   const basin = [12.3383, 45.4325]
   assert.ok(!features.some(({ geometry }) => insideRing(basin, geometry.coordinates[0])))
 })

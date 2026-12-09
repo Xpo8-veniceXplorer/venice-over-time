@@ -534,7 +534,7 @@ MAZZOLENI_SHEETS = {
 
 def san_giorgio_campanile(evidence, carryback):
     """The evidence of the 1970 campanile model in 1846–1913: Levi's note on the tower completed in 1791, its event and
-    grades (position, footprint, height and roof C, appearance D, date from the event)."""
+    grades (position and footprint C, height, roof and appearance D, date from the event)."""
     for identifier, (title, url) in MAZZOLENI_SHEETS.items():
         evidence.cite(identifier, title, url)
     note = {
@@ -646,7 +646,8 @@ def tower_volumes(evidence, pipelines, carryback):
             for part in features(footprint, 'Polygon'):
                 building(first, last, part, height, bake.tone(gid), f'campanile-epfl1808-{gid}', part.representative_point(),
                          wall_decimals=8, facade_type='none', height_source='arpav-ctrn-edifici',
-                         height_source_id=survey['record'], **drawing, **values)
+                         height_source_id=survey['record'], survey_foot_m=survey['base'],
+                         survey_eaves_m=survey['eaves'], survey_height_m=survey['height'], **drawing, **values)
 
 
 # The stepped overview of a bell tower's pyramidal cap, as for the San Giorgio spire: the roof mesh draws the cap from
@@ -1534,17 +1535,18 @@ def giudecca_grades(evidence, mask):
     record's grade, sources and note for the attributes it lists (research/notes/city/period-city.md#giudecca-period-mask)."""
     for identifier, source in mask['gradeSources'].items():
         evidence.cite(identifier, source['title']['en'], source['url'])
-    records = {row['id']: row for row in mask['gradeRecords']}
+    identifiers = {row['id'] for row in mask['gradeRecords']}
     current = {}
     for item in buildings:
         props = item['properties']
-        if props['tier'] != 'wall' or props['building_id'] not in records:
+        if props['tier'] != 'wall' or props['building_id'] not in identifiers:
             continue
         for variant in bake.variants(props):
             for edition in between(variant['first'], variant['last']):
                 current.setdefault((props['building_id'], edition), {**props, **variant})
     plan = defaultdict(dict)
-    for identifier, row in records.items():
+    for row in mask['gradeRecords']:
+        identifier = row['id']
         for era in row['editions']:
             edition = SLOT[era]
             wall = current.get((identifier, edition))
@@ -1759,8 +1761,9 @@ if __name__ == '__main__':
     for edition in (6, 7):
         special_stock[edition].update({identifier: 'landmark-silhouette' for identifier in today_silhouettes})
     evidence = bake.Evidence()
+    carryback = bake.Carryback(pipelines, evidence)
     modern, carried_back, modern_sources = bake.modern_heights(buildings, bespoke, named_reviews(ROOT), special_stock,
-                                                               evidence)
+                                                               carryback)
     apply_ordinary_reviews(ROOT, buildings)
     open_shells()
     # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
@@ -1822,7 +1825,6 @@ if __name__ == '__main__':
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
     held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in between(2, 5))
-    carryback = bake.Carryback(pipelines, evidence)
     carryback.district = district_records
     campanile = san_giorgio_campanile(evidence, carryback)
     lost_buildings(evidence, pipelines)
