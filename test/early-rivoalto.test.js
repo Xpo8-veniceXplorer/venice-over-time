@@ -19,7 +19,7 @@ test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
     const row = rows.find(({ eraId, areaId }) => eraId === edition && areaId === 'rivoalto')
     assert.deepEqual(row.featureIds, [])
     assert.equal(row.landscapeFeatureIds.length, 10)
-    const channelIds = [edition + '-rivoalto-channel-1', edition + '-olivolo-channel-1', edition + '-rivoalto-creeks-1']
+    const channelIds = [edition + '-rivoalto-channel-1', edition + '-olivolo-channel-1', edition + '-rivoalto-creeks-1', edition + '-lagoon-channels-1']
     for (const water of ['low', 'working', 'high']) {
       const features = earlyLandscape(edition, water).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
       assert.equal(features.length, 10)
@@ -43,6 +43,9 @@ test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 a
     for (const { properties: { id, grades } } of terrain) {
       assert.equal(grades.roof, 'N', id)
       assert.equal(grades.date, 'D', id)
+      if (id.endsWith('-rivoalto-creeks-1') || id.endsWith('-lagoon-channels-1')) {
+        assert.equal(grades.position, 'D', id)
+      }
     }
     const ground = earlySiteFeatures(era).features.map(({ properties }) => properties)
       .filter(({ id, kind }) => row.featureIds.includes(id) && ['land', 'water'].includes(kind))
@@ -53,9 +56,9 @@ test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 a
 
 test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify the historical evidence', () => {
   const examples = {
-    en: [/4\.06 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
+    en: [/4\.11 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
       /Provisional mean sea level scenarios/, /Illustrative Rivoalto tidal channel/, /Not applicable/, /later regional comparison/],
-    it: [/4,06 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
+    it: [/4,11 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
       /Scenari provvisori del livello medio del mare/, /Canale di marea schematico di Rivoalto/, /Non applicabile/, /confronto regionale successivo/],
   }
   const forti = 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'
@@ -65,7 +68,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /71[,.]69 km²/)
+    assert.match(markup, /71[,.]74 km²/)
     assert.match(markup, /Sanudo.*1514.*1152/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {

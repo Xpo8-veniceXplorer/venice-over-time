@@ -41,22 +41,33 @@ MARSH_LOW, MARSH_HIGH = 0.0, 1.0
 MIN_CHANNEL_M2, MIN_MARSH_M2 = 60_000, 50_000
 SIMPLIFY_M = 18
 
-# Channels dredged in the nineteenth and twentieth centuries, as WGS84 centre lines with a
-# half-width in metres. They are removed from the channel network.
+# Exclude modern navigation works visible on the 2002 raster. These are envelopes of
+# disturbed bed, not historical channels or surveyed limits of the dredging. The ground
+# within them falls back to the edition's underlying terrain. See README.md.
 DREDGED = [
-    # Malamocco–Marghera, the oil channel of the 1960s.
-    ("malamocco-marghera", 180, [(12.3450, 45.3335), (12.3000, 45.3412), (12.2650, 45.3478), (12.2400, 45.3515)]),
-    ("malamocco-marghera-north", 150, [(12.2620, 45.3480), (12.2585, 45.3560), (12.2555, 45.3650), (12.2580, 45.3750),
-                                       (12.2612, 45.3975), (12.2610, 45.4300)]),
-    # Vittorio Emanuele III, opened in the 1920s, into the Marittima basins.
-    ("vittorio-emanuele", 110, [(12.2400, 45.4560), (12.2886, 45.4406), (12.3075, 45.4307)]),
-    # The straight cut beside the Ponte della Libertà.
-    ("liberta", 60, [(12.2928, 45.4593), (12.3165, 45.4494)]),
-    # The straight cut across the southern basin towards the Lido.
+    ("malamocco-marghera", 335, [(12.3450, 45.3335), (12.3000, 45.3412), (12.2650, 45.3478), (12.2400, 45.3515)]),
+    ("malamocco-marghera-north", 225, [(12.2630, 45.3480), (12.2570, 45.3530), (12.2546, 45.3620),
+                                       (12.2580, 45.3750), (12.2622, 45.3930), (12.2626, 45.4020), (12.2600, 45.4310)]),
+    ("vittorio-emanuele", 175, [(12.2580, 45.4595), (12.2665, 45.4543), (12.2739, 45.4505),
+                                (12.2872, 45.4425), (12.3075, 45.4307)]),
+    # The strip south-west of the bridge is visible on the 2002 bed. Its early course is unknown.
+    ("liberta", 95, [(12.2928, 45.4593), (12.3079, 45.4520), (12.3160, 45.4478)]),
+    ("fusina-cut", 105, [(12.2390, 45.4078), (12.2502, 45.4067), (12.2600, 45.4056)]),
     ("southern-basin-cut", 60, [(12.3361, 45.3740), (12.3636, 45.4086)]),
 ]
-# Porto Marghera and its industrial basins, west of the old mainland shore.
-INDUSTRIAL = Polygon([(12.24, 45.425), (12.262, 45.425), (12.262, 45.47), (12.24, 45.47)])
+DISTURBED_BASINS = {
+    "porto-marghera": box(12.24, 45.425, 12.262, 45.47),
+    # The flared, straight-sided eastern mouth persists beyond a constant-width mask.
+    # At its junctions the footprint of a pre-dredging channel is undetermined.
+    "malamocco-marghera-mouth": Polygon([(12.2810, 45.3440), (12.2870, 45.3474), (12.2985, 45.3471),
+                                        (12.3090, 45.3449), (12.3190, 45.3420), (12.3470, 45.3363),
+                                        (12.3470, 45.3300), (12.3200, 45.3300), (12.3075, 45.3330),
+                                        (12.2990, 45.3371), (12.2860, 45.3404)]),
+    # Area measured by the Rivoalto archaeology re-check, excluding the Giudecca Canal.
+    "marittima-tronchetto": Polygon([(12.2985, 45.4335), (12.3030, 45.4440), (12.3110, 45.4445),
+                                    (12.3185, 45.4395), (12.3150, 45.4330), (12.3100, 45.4316),
+                                    (12.3040, 45.4316)]),
+}
 
 
 def metric():
@@ -88,7 +99,7 @@ def dredged():
     to_metres = Transformer.from_crs("EPSG:4326", "EPSG:3004", always_xy=True)
     project = lambda geometry: transform(lambda x, y, z=None: to_metres.transform(x, y), geometry)
     return unary_union([project(LineString(points)).buffer(half_width) for _, half_width, points in DREDGED]
-                       + [project(INDUSTRIAL)])
+                       + [project(basin) for basin in DISTURBED_BASINS.values()])
 
 
 def rounded(geometry):
@@ -116,13 +127,13 @@ def main():
     marshes = to_wgs84(polygons(cleaned(marsh, 1), raster_transform, MIN_MARSH_M2, channels))
     channels = to_wgs84(channels)
     OUTPUT.write_text(json.dumps({
-        "source": "Sarretta et al. (2010), Bathymetry of Lagoon of Venice, 2002, figshare doi:10.6084/m9.figshare.1293558.v3",
+        "source": "Sarretta et al. (2015), Bathymetry of Lagoon of Venice, 2002, figshare doi:10.6084/m9.figshare.1293558.v3",
         "licence": "CC BY 4.0",
         "sha256": SHA256,
         "method": {
             "deepM": DEEP, "incisionM": INCISION, "channelFloorM": CHANNEL_FLOOR, "backgroundRadiusCells": BACKGROUND_RADIUS,
             "marshM": [MARSH_LOW, MARSH_HIGH], "minChannelM2": MIN_CHANNEL_M2, "minMarshM2": MIN_MARSH_M2,
-            "simplifyM": SIMPLIFY_M, "dredged": [name for name, _, _ in DREDGED] + ["porto-marghera"],
+            "simplifyM": SIMPLIFY_M, "dredged": [name for name, _, _ in DREDGED] + list(DISTURBED_BASINS),
         },
         "channels": rounded(channels.intersection(extent)),
         "marshes": rounded(marshes.intersection(extent)),
