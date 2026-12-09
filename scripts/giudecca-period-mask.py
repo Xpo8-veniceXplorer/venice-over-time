@@ -29,6 +29,8 @@ from scipy import ndimage
 from shapely import make_valid, transform, union_all
 from shapely.geometry import MultiPolygon, Polygon, box, mapping, shape
 
+from period_city.slots import SLOT, between
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'research/data/period-city/giudecca-period-mask.json'
 Z = 16
@@ -743,7 +745,7 @@ def walls(path):
             footprint = make_valid(geometry).intersection(box(*fragment['bounds']))
             if footprint.area <= 0:
                 continue
-            for slot in range(fragment['first'], min(fragment['last'], 5) + 1):
+            for slot in between(fragment['first'], min(fragment['last'], 5)):
                 parts[fragment['id'], slot].append(footprint)
     output = defaultdict(dict)
     for (identifier, slot), pieces in parts.items():
@@ -800,7 +802,7 @@ def main(walls_path):
             complex_ = pixels(ZITELLE_UGHI)
             moved = transform(ground.intersection(complex_), lambda coords: coords + np.asarray(zitelle_offset))
             near_site = ground.difference(complex_).union(moved).buffer(tolerance)
-        slot = EDITIONS.index(edition)
+        slot = SLOT[edition]
         checks, ids = [], []
         for identifier, footprint in sorted(stock[slot].items()):
             area = footprint.area

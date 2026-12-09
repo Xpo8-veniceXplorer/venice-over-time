@@ -2,6 +2,8 @@
 from collections import defaultdict
 import json
 
+from period_city.slots import following, preceding
+
 PACKETS = ((5, 'castello-1913'), (6, 'dorsoduro-1997'), (6, 'santa-croce-1997'))
 # District-wide profiles of placeholder massing. Named profiles describe individual walls.
 BULK_PROFILES = {'unlocated', 'block', 'group', 'unverified'}
@@ -65,8 +67,8 @@ def apply_ordinary_reviews(root, buildings):
             if not props['first'] <= edition <= props['last']:
                 continue
             if start < edition:
-                variants.append(dict(first=start, last=edition - 1))
-            start = edition + 1
+                variants.append(dict(first=start, last=preceding(edition)))
+            start = following(edition)
             applied += 1
             if profile is None:
                 seen_omissions[key].add(identifier)

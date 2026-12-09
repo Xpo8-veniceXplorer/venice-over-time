@@ -17,6 +17,7 @@ from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 from ordinary_review import apply_ordinary_reviews, mark_superseded, named_reviews
 from period_city import bake
+from period_city.slots import SLOT, SLOTS, between, following, preceding
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
@@ -623,7 +624,7 @@ def tower_volumes(evidence, pipelines, carryback):
         footprint = shapes[f'epfl1808-{gid}']
         runs = []
         for era in eras:
-            edition = bake.ERAS.index(era)
+            edition = SLOT[era]
             dated = []
             sources = {attribute: ['epfl-1808'] for attribute in bake.ATTRIBUTES}
             height, grades, note, sources, drawing = bake.tower_record(gid, edition, 0, sources, dated, volume=True)
@@ -633,7 +634,7 @@ def tower_volumes(evidence, pipelines, carryback):
             values = dict(height=height, evidence_id=key, drawing=drawing,
                           **{f'{attribute}_grade': grades.get(attribute, 'C') for attribute in bake.ATTRIBUTES},
                           **({'event_ids': bake.TOWERS[gid]['event']} if 'event' in bake.TOWERS[gid] else {}))
-            if runs and runs[-1][1] == edition - 1 and runs[-1][2] == values:
+            if runs and runs[-1][1] == preceding(edition) and runs[-1][2] == values:
                 runs[-1][1] = edition
             else:
                 runs.append([edition, edition, values])
@@ -761,9 +762,9 @@ def pescheria_1997():
         if props['tier'] == 'wall':
             tone = props['tone']
         if props['first'] < edition:
-            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+            revised.append(dict(item, properties=dict(props, last=preceding(edition))))
         if props['last'] > edition:
-            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+            revised.append(dict(item, properties=dict(props, first=following(edition))))
     buildings[:] = revised
     for identifier, market in packet['markets'].items():
         envelope = project(shape(outlines[market['outlineId']]))
@@ -803,7 +804,7 @@ SWIMMING_POOLS = {
 
 
 def open_air_theatre():
-    bake.retire(buildings, {identifier: set(range(8)) for identifier in {**TEATRO_VERDE, **SWIMMING_POOLS}})
+    bake.retire(buildings, {identifier: set(SLOTS) for identifier in {**TEATRO_VERDE, **SWIMMING_POOLS}})
     return {**TEATRO_VERDE, **SWIMMING_POOLS}
 
 
@@ -820,9 +821,9 @@ def santa_marta_cubo_1997():
             revised.append(item)
             continue
         if props['first'] < edition:
-            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+            revised.append(dict(item, properties=dict(props, last=preceding(edition))))
         if props['last'] > edition:
-            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+            revised.append(dict(item, properties=dict(props, first=following(edition))))
         # Only the wall stands in 1997, with the flat roof mesh of its filled outline.
         if props['tier'] == 'wall':
             filled = Polygon(shape(item['geometry']).exterior)
@@ -1074,13 +1075,14 @@ def extract_buildings(extract):
         center = project(Point(x, y))
         span = affinity.rotate(box(-length / 2, -width / 2, length / 2, width / 2), -bearing)
         cutouts.append((0, affinity.translate(span, center.x, center.y)))
-    masks = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
-                        [geometry for first, geometry in cutouts if first <= index])
-             for index in range(8)]
+    masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
+                                [geometry for first, geometry in cutouts if first <= index])
+             for index in SLOTS}
     # The 1846–1913 parcels take the dated masks and landmark cutouts, but not the stock-only masks.
-    parcel_masks[:] = [unary_union([geometry for first, last, geometry in build_masks if first <= index <= last and
-                                    not any(geometry is mask for _, _, mask in stock_only_masks)] +
-                                   [geometry for first, geometry in cutouts if first <= index]) for index in range(8)]
+    parcel_masks.update({index: unary_union(
+        [geometry for first, last, geometry in build_masks if first <= index <= last and
+         not any(geometry is mask for _, _, mask in stock_only_masks)] +
+        [geometry for first, geometry in cutouts if first <= index]) for index in SLOTS})
     # Building parts with credible heights take precedence over their parent outlines
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
@@ -1162,8 +1164,8 @@ def extract_buildings(extract):
             runs = []
             first_edition = 1 if building_id in marciana_footprints else san_marco_first_editions.get(
                 building_id, ferry_platform_first_editions.get(building_id, 0))
-            for edition, mask in enumerate(masks[first_edition:], start=first_edition):
-                fragment = footprint.difference(mask)
+            for edition in between(first_edition, SLOTS[-1]):
+                fragment = footprint.difference(masks[edition])
                 if edition == 7 and fragment.intersects(today_cuts):
                     fragment = fragment.difference(today_cuts)
                 if fragment.area <= 18:
@@ -1171,7 +1173,7 @@ def extract_buildings(extract):
                 if edition == 7 and today_silhouette:
                     runs.append((7, 7, fragment))
                     continue
-                if runs and runs[-1][1] == edition - 1 and runs[-1][2].equals(fragment):
+                if runs and runs[-1][1] == preceding(edition) and runs[-1][2].equals(fragment):
                     # Keep the earlier ring order when extending a dome run. GEOS may
                     # reorder equal rings, which can alter tile and roof simplification.
                     if edition == 7 and dome_mask.intersects(footprint):
@@ -1208,7 +1210,7 @@ def pensieri_street():
             revised.append(item)
             continue
         if props['first'] < edition:
-            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+            revised.append(dict(item, properties=dict(props, last=preceding(edition))))
         for part in features(geometry.difference(outline), 'Polygon'):
             clipped = dict(item, geometry=mapping(part), properties=dict(props, first=edition, last=edition))
             if props['tier'] == 'wall':
@@ -1216,13 +1218,13 @@ def pensieri_street():
                 clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
             revised.append(clipped)
         if props['last'] > edition:
-            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+            revised.append(dict(item, properties=dict(props, first=following(edition))))
     buildings[:] = revised
 
 
 # Footprints omitted from the stock in an edition mask the 1846–1913 parcels there. A wall
 # variant keeps its stock wall, so the parcels are cut around it instead.
-parcel_masks = []
+parcel_masks = {}
 omitted_footprints = defaultdict(list)
 held_variants = set()
 # Mapped landmark silhouettes and domes that keep their modern massing in 1997 and Today.
@@ -1250,11 +1252,11 @@ def omit_stock(ids, edition, *, wall_variant=None):
             if props['tier'] == 'wall':
                 seen.add(identifier)
             if variant['first'] < edition:
-                variants.append(dict(variant, last=edition - 1))
+                variants.append(dict(variant, last=preceding(edition)))
             if wall_variant and props['tier'] == 'wall':
                 variants.append(dict(variant, first=edition, last=edition, **wall_variant))
             if variant['last'] > edition:
-                variants.append(dict(variant, first=edition + 1))
+                variants.append(dict(variant, first=following(edition)))
         props['ordinary_variants'] = variants
     if seen != set(ids):
         raise ValueError(f'Expected stock walls missing in edition {edition}: {set(ids) - seen}')
@@ -1333,14 +1335,14 @@ def castello_c1886():
             revised.append(item)
             continue
         if props['first'] < edition:
-            revised.append(dict(item, properties=dict(props, last=edition - 1)))
+            revised.append(dict(item, properties=dict(props, last=preceding(edition))))
         for part in features(make_valid(geometry).difference(clearance), 'Polygon'):
             clipped = feature(part, coordinate_decimals=8, **dict(props, first=edition, last=edition))
             if props['tier'] == 'wall':
                 clipped['roof_outline'] = item.get('roof_outline', item['geometry'])
             revised.append(clipped)
         if props['last'] > edition:
-            revised.append(dict(item, properties=dict(props, first=edition + 1)))
+            revised.append(dict(item, properties=dict(props, first=following(edition))))
     buildings[:] = revised
     building(edition, edition, footprint, evidence['height'], 3, evidence['id'],
              footprint.representative_point(), wall_decimals=8, height_grade=evidence['grades']['height'],
@@ -1455,7 +1457,7 @@ def doges_palace(evidence):
             part_source = [f'osm-way-{number}-v{version}']
             evidence.cite(part_source[0], f'OpenStreetMap · way {number} v{version}',
                           f'https://www.openstreetmap.org/way/{number}/history/{version}')
-        for edition in piece.get('editions', range(8)):
+        for edition in piece.get('editions', SLOTS):
             carried = edition < 6
             building_site = edition == 0 and piece.get('site1500')
             outline = bi('OpenStreetMap way 138803915 and its building part' + (f' (way {way})' if way else '') +
@@ -1532,7 +1534,6 @@ def giudecca_grades(evidence, mask):
     record's grade, sources and note for the attributes it lists (research/notes/city/period-city.md#giudecca-period-mask)."""
     for identifier, source in mask['gradeSources'].items():
         evidence.cite(identifier, source['title']['en'], source['url'])
-    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     records = {row['id']: row for row in mask['gradeRecords']}
     current = {}
     for item in buildings:
@@ -1540,12 +1541,12 @@ def giudecca_grades(evidence, mask):
         if props['tier'] != 'wall' or props['building_id'] not in records:
             continue
         for variant in bake.variants(props):
-            for edition in range(variant['first'], variant['last'] + 1):
+            for edition in between(variant['first'], variant['last']):
                 current.setdefault((props['building_id'], edition), {**props, **variant})
     plan = defaultdict(dict)
     for identifier, row in records.items():
         for era in row['editions']:
-            edition = eras.index(era)
+            edition = SLOT[era]
             wall = current.get((identifier, edition))
             if wall is None:
                 raise ValueError(f'Giudecca grade record without a wall: {identifier} in {era}')
@@ -1729,7 +1730,7 @@ if __name__ == '__main__':
     bespoke, district_records = bake.bespoke_walls(buildings)
     # Stock walls that carry a dated first edition or support a landmark keep their massing.
     special_stock = defaultdict(dict)
-    for edition in range(8):
+    for edition in SLOTS:
         special_stock[edition].update({identifier: 'dated-stock' for identifier in
                                        [*san_marco_first_editions, *marciana_footprints, *FENICE_THEATRE]})
     # The c. 1729 Dogana belvedere stands on the 5 m warehouse proxy (src/dogana-c1729.js).
@@ -1739,8 +1740,8 @@ if __name__ == '__main__':
     special_stock[5]['osm-19269990-0f41ec2fda59daaa'] = 'camerlenghi-1913-frontage'
     # The Doge's Palace wings and north pieces stand in 1500–1913 and cut the 1808 parcel and roof units of the palace.
     for identifier, piece in json.loads(DOGES_PALACE.read_text())['pieces'].items():
-        for edition in range(6):
-            if edition in piece.get('editions', range(8)):
+        for edition in between(0, 5):
+            if edition in piece.get('editions', SLOTS):
                 special_stock[edition][identifier] = bake.PALACE
     # The c. 1886 and 1913 Ala Napoleonica reliefs are scaled to the front wall’s height (src/ala-napoleonica-1913.js).
     for edition in (4, 5):
@@ -1764,7 +1765,7 @@ if __name__ == '__main__':
     open_shells()
     # After the review variants, so that a reviewed wall loses its 1997 run too. Stock that the inventory dates
     # after 1997 stood in no earlier edition either.
-    bake.retire(buildings, {identifier: set(range(7)) for identifier in modern['omitted']})
+    bake.retire(buildings, {identifier: set(between(0, 6)) for identifier in modern['omitted']})
     submarine_today(evidence)
     modern['openAir'] = open_air_theatre()
     if cubo_event := santa_marta_cubo_1997():
@@ -1782,17 +1783,16 @@ if __name__ == '__main__':
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
     # Giudecca stock that the final reviews found on open ground in an edition's registered plan.
-    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
     plan_retired = defaultdict(set)
     for row in json.loads((ROOT / 'research/data/period-city/giudecca-plan-retirements.json').read_text())['retirements']:
         for identifier in row['ids']:
-            plan_retired[identifier].add(eras.index(row['edition']))
+            plan_retired[identifier].add(SLOT[row['edition']])
     # The Giudecca period mask: outlines on open ground in each edition's registered plan, and the bunker, boat store,
     # greenhouse and held-wall decisions (research/notes/city/period-city.md#giudecca-period-mask).
     giudecca_mask = json.loads((ROOT / 'research/data/period-city/giudecca-period-mask.json').read_text())
     for row in giudecca_mask['retirements']:
         for identifier in row['ids']:
-            plan_retired[identifier].add(eras.index(row['edition']))
+            plan_retired[identifier].add(SLOT[row['edition']])
     bake.retire(buildings, plan_retired)
     dorsoduro = json.loads((ROOT / 'research/data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
@@ -1821,7 +1821,7 @@ if __name__ == '__main__':
     # Frati (1909), pp. 8 and 52: the Zecca court became the Marciana's reading room.
     # Keep the c. 1886 draw ID and omit only its later roof part, across all tiers.
     omit_stock({'osm-8108088212-fff9be87f88c691c'}, 4)
-    held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in range(2, 6))
+    held_variants.update((edition, identifier) for edition, identifier in named_reviews(ROOT) if edition in between(2, 5))
     carryback = bake.Carryback(pipelines, evidence)
     carryback.district = district_records
     campanile = san_giorgio_campanile(evidence, carryback)
@@ -1836,7 +1836,7 @@ if __name__ == '__main__':
     for item in buildings:
         props = item['properties']
         if props['tier'] == 'wall' and props['building_id'] in special_stock[0]:
-            for edition in range(props['first']):
+            for edition in between(SLOTS[0], preceding(props['first'])):
                 omitted_footprints[edition].append(project(make_valid(shape(item['geometry']))))
     # The Corderie were rebuilt in 1579–85. The 1808 outline of the ropewalk leaves the 1500 roof units open there.
     corderie_1808, = (project(shape(item['geometry'])) for item in

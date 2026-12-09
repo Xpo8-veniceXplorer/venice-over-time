@@ -23,6 +23,8 @@ from urllib.request import urlopen
 from shapely import STRtree, box, make_valid, union_all
 from shapely.geometry import LineString, Point, Polygon, shape
 
+from .slots import ERA, SLOT, between, following, preceding
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'research' / 'data' / 'period-city'
 CACHE = ROOT / '.cache'
@@ -141,7 +143,6 @@ REFERENCES = {
                    'Juergen Schulz, Jacopo de’ Barbari’s View of Venice (1978)'),
     'frari-history': ('Basilica dei Frari, official site', 'Basilica dei Frari, sito ufficiale'),
 }
-ERAS = ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today')
 # A theatre hall whose shorter predecessor stood on part of the 1808 outline in an edition (research/data/period-city/events.json).
 THEATRE_PREDECESSORS = {'teatro-san-cassiano-rebuilt': {1: {
     'en': 'In this edition a shorter theatre stood on part of this outline: the Tron theatre, first recorded in 1581 and opened for opera in 1637, was lengthened over two houses for a deeper stage in 1763, to the hall the 1808 register names. No source maps the shorter theatre, so the site is marked and no building is drawn.',
@@ -259,7 +260,7 @@ def church_entry(site, identifier, edition):
     part's own entry under `parts` and the edition's own text and grades under `editions` (church-rebuilds.json)."""
     entry = CHURCH_REBUILDS['events'][site]
     merged = {**entry, **entry.get('parts', {}).get(identifier, {})}
-    return {**merged, **merged.get('editions', {}).get(ERAS[edition], {}), 'treatment': merged['treatment'][ERAS[edition]]}
+    return {**merged, **merged.get('editions', {}).get(ERA[edition], {}), 'treatment': merged['treatment'][ERA[edition]]}
 
 
 def comma(value):
@@ -274,7 +275,7 @@ def tower_record(gid, edition, height, sources, events, volume=False):
     is flat at the eaves with the roof D, or a pyramidal cap where the entry gives Levi's pointed tower its overall height.
     The walls are plain, so the appearance is D. `volume` draws a standing tower that no modern outline draws."""
     entry = TOWERS.get(gid, {})
-    era = ERAS[edition]
+    era = ERA[edition]
     state = {**entry, **entry.get('editions', {}).get(era, {})}
     name = state.get('name')
     survey = state.get('ctrn')
@@ -406,15 +407,15 @@ def drop_caps(buildings, plan):
     for item in buildings:
         props = item['properties']
         editions = plan.get(props['building_id'], set())
-        if props['tier'] not in ('roof', 'ridge') or not editions & set(range(props['first'], props['last'] + 1)):
+        if props['tier'] not in ('roof', 'ridge') or not editions & set(between(props['first'], props['last'])):
             revised.append(item)
             continue
         start = props['first']
-        for edition in range(props['first'], props['last'] + 2):
+        for edition in [*between(props['first'], props['last']), following(props['last'])]:
             if edition > props['last'] or edition in editions:
                 if start < edition:
-                    revised.append(dict(item, properties=dict(props, first=start, last=edition - 1)))
-                start = edition + 1
+                    revised.append(dict(item, properties=dict(props, first=start, last=preceding(edition))))
+                start = following(edition)
     buildings[:] = revised
 
 
@@ -658,12 +659,12 @@ def event_surfaces(context, surface):
         notes = [(slot, THEATRE_PREDECESSORS.get(event['id'], {}).get(slot, houses)) for slot in slots]
         runs = []
         for slot, note in notes:
-            if runs and runs[-1][2] == note and runs[-1][1] == slot - 1:
+            if runs and runs[-1][2] == note and runs[-1][1] == preceding(slot):
                 runs[-1][1] = slot
             else:
                 runs.append([slot, slot, note])
         for index, (first, last, note) in enumerate(runs):
-            site = f'{event["id"]}-site' + (f'-{ERAS[first]}' if index else '')
+            site = f'{event["id"]}-site' + (f'-{ERA[first]}' if index else '')
             surface(site, 'site-locator', first, last, union_all(halls))
             added.append(dict(event_record(context, event['id'], site, 'site-locator', first, last, note),
                               grades=dict(position='C', footprint='D', height='D', roof='D', appearance='D', date=event['dateGrade'])))
@@ -693,12 +694,11 @@ def bespoke_walls(buildings):
         json.dump(walls, staging)
         staging.flush()
         keep = json.loads(check_output(['node', str(ROOT / 'scripts/period-city-bespoke.mjs'), staging.name]))
-    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     # The walls whose card falls back to the district record, by edition. The flag is not a treatment.
-    district = {(eras.index(era), identifier) for era, rows in keep.items() for identifier, reasons in rows.items()
+    district = {(SLOT[era], identifier) for era, rows in keep.items() for identifier, reasons in rows.items()
                 if DISTRICT_RECORD in reasons}
-    return {eras.index(era): {identifier: [reason for reason in reasons if reason != DISTRICT_RECORD]
-                              for identifier, reasons in rows.items()} for era, rows in keep.items()}, district
+    return {SLOT[era]: {identifier: [reason for reason in reasons if reason != DISTRICT_RECORD]
+                        for identifier, reasons in rows.items()} for era, rows in keep.items()}, district
 
 
 def variants(props):
@@ -721,8 +721,8 @@ def retire(buildings, retired):
             start = variant['first']
             for edition in sorted(e for e in editions if variant['first'] <= e <= variant['last']):
                 if start < edition:
-                    revised.append(dict(variant, first=start, last=edition - 1))
-                start = edition + 1
+                    revised.append(dict(variant, first=start, last=preceding(edition)))
+                start = following(edition)
             if start <= variant['last']:
                 revised.append(dict(variant, first=start))
         props['ordinary_variants'] = revised
@@ -834,8 +834,8 @@ def restyle(buildings, plan):
         while start <= props['last']:
             planned = target.get(start)
             end = start
-            while end + 1 <= props['last'] and target.get(end + 1) == planned:
-                end += 1
+            while following(end) <= props['last'] and target.get(following(end)) == planned:
+                end = following(end)
             segment = dict(props, first=start, last=end)
             if planned:
                 changes, height = planned
@@ -853,7 +853,7 @@ def restyle(buildings, plan):
                                     if key.endswith('_grade') or key in ('evidence_id', 'event_ids')},
                                    base=round(props['base'] + shift, 2), height=round(props['height'] + shift, 2))
             revised.append(dict(item, properties=segment))
-            start = end + 1
+            start = following(end)
     buildings[:] = revised
 
 
@@ -1066,7 +1066,7 @@ def modern_heights(buildings, bespoke, reviewed, special, evidence):
                 survey.update(taper_rise=dome['rise'], taper_colour=dome['colour'])
             if roof:
                 roofless = TAGGED_ROOFS['sanMarco'].get(identifier, {}).get('roofless')
-                if roofless and ERAS[edition] in roofless['editions']:
+                if roofless and ERA[edition] in roofless['editions']:
                     # La Fenice's west stage range after the fire of January 1996: an open perimeter without a roof
                     # (city-geography.py, open_shells). Its record gives the modern eaves estimate and the fire evidence
                     # in place of the tagged-roof reasoning.
@@ -1179,7 +1179,7 @@ def drawn_towers(pieces, classes, editions):
     for identifier, footprint in sorted(shapes.items()):
         for edition in editions:
             kind = classes[edition].get(identifier)
-            if (kind and kind != 'retired') or ERAS[edition] in TOWER_OUTLINES[identifier].get('models', []):
+            if (kind and kind != 'retired') or ERA[edition] in TOWER_OUTLINES[identifier].get('models', []):
                 rows[edition].append(footprint)
     return {edition: union_all(rows[edition]) if rows[edition] else Polygon() for edition in editions}
 
@@ -1189,7 +1189,7 @@ def tower_parcel_drawn(context, gid, geometry, edition, towers):
     its own, or a drawn bell-tower outline on it, which is the same tower offset by the registration (bell-towers.json)."""
     if gid not in context.towers:
         return None
-    if ERAS[edition] in BELL_TOWERS['volumes'].get(gid, []):
+    if ERA[edition] in BELL_TOWERS['volumes'].get(gid, []):
         return 'tower-volume'
     if not towers[edition].is_empty and geometry.distance(towers[edition]) <= TOWER_TOUCH:
         return 'tower-drawn'
@@ -1254,8 +1254,8 @@ class Carryback:
         self.church_omitted = defaultdict(list)
         for event_id, entry in CHURCH_REBUILDS['events'].items():
             for era, treatment in entry['treatment'].items():
-                if treatment == OMITTED and ERAS.index(era) in BLOCK_EDITIONS:
-                    self.church_omitted[ERAS.index(era)].append(self.church_sites[event_id])
+                if treatment == OMITTED and SLOT[era] in BLOCK_EDITIONS:
+                    self.church_omitted[SLOT[era]].append(self.church_sites[event_id])
         # A part that keeps its own carry-back says why on its card, before its church's event.
         self.kept = {identifier: (event_id, reason) for event_id, entry in CHURCH_REBUILDS['events'].items()
                      for identifier, reason in entry.get('keep', {}).items()}
@@ -1594,7 +1594,7 @@ class Carryback:
         - The outline's own text, edition grades and dated event apply."""
         evidence, context = self.evidence, self.context
         row = TOWER_OUTLINES[identifier]
-        own = row.get('editions', {}).get(ERAS[edition], {})
+        own = row.get('editions', {}).get(ERA[edition], {})
         record = evidence.records[changes['evidence_id']]
         sources = {attribute: list(values) for attribute, values in record['sources'].items()}
         en, it = [record['note']['en']], [record['note']['it']]
@@ -1945,7 +1945,7 @@ def audited(buildings):
     """(ID, edition) pairs of stock walls that keep a district audit of their own wall in that edition."""
     return {(item['properties']['building_id'], edition) for item in buildings if item['properties']['tier'] == 'wall'
             for variant in variants(item['properties']) if variant.get('ordinary_review')
-            for edition in range(variant['first'], variant['last'] + 1)}
+            for edition in between(variant['first'], variant['last'])}
 
 
 def kept_pipeline(carryback, classes, pieces, stock_heights, bespoke, special, hosts, plan, reviewed):
@@ -2136,7 +2136,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
         # Today height of the modern outline that matches it both ways where it still stands, or is a placeholder (D).
         storey_rule = (religious or institutional) and not props['note']['en'].startswith('Height carried back from CTRN')
         runs = []
-        for edition in range(max(2, props['first']), min(5, props['last']) + 1):
+        for edition in between(max(2, props['first']), min(5, props['last'])):
             # A parcel cites a demolition while it still stands, and a street cut once the cut applies.
             cited = frozenset(event_id for event_id in removed[identifier]
                               if edition in context.slots(event_id, 'before'))
@@ -2168,7 +2168,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                 if index is not None and rows[index][0] in carryback.today and area >= 0.8 * geometry.area and \
                         area >= 0.8 * rows[index][1].area:
                     standing[identifier][edition] = rows[index][0]
-            if runs and runs[-1][1] == edition - 1 and runs[-1][3] == cited and (
+            if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and (
                     (visible is None and runs[-1][2] is None) or
                     (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
                 runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
@@ -2484,8 +2484,8 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
         'byEdition': classes,
         'plan': plan,
         'storeyRuleExceptions': exceptions,
-        'blockWalls': {str(edition): count for edition, count in sorted(emitted.items())},
-        'blocksWithoutWall': {str(edition): dict(sorted(rows.items())) for edition, rows in sorted(hidden.items())},
+        'blockWalls': dict(sorted(emitted.items())),
+        'blocksWithoutWall': {edition: dict(sorted(rows.items())) for edition, rows in sorted(hidden.items())},
         'arsenaleBasinOverlap': dict(sorted(basin_units.items())),
         'sources': catalogue,
     }
@@ -2518,30 +2518,29 @@ def kept_stock(classes):
 def write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water, omitted, held, frozen, trimmed,
                     small):
     """Record how the bake treated each override (research/data/period-city/bake-overrides.json)."""
-    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     OVERRIDES.write_text(json.dumps(dict(
         note='Written by scripts/city-geography.py. See research/notes/city/period-city.md.',
         stockClasses=stock_classes(classes),
         keptStock=kept_stock(classes),
-        blockWalls={eras[int(edition)]: count for edition, count in blocks['blockWalls'].items()},
-        blocksWithoutWall={eras[int(edition)]: rows for edition, rows in blocks['blocksWithoutWall'].items()},
+        blockWalls={ERA[edition]: count for edition, count in blocks['blockWalls'].items()},
+        blocksWithoutWall={ERA[edition]: rows for edition, rows in blocks['blocksWithoutWall'].items()},
         arsenaleBasinOverlap=blocks['arsenaleBasinOverlap'],
-        storeyRuleExceptions={eras[edition]: dict(sorted(rows.items())) for edition, rows in
+        storeyRuleExceptions={ERA[edition]: dict(sorted(rows.items())) for edition, rows in
                               sorted({**blocks['storeyRuleExceptions'], **parcels['storeyRuleExceptions']}.items())},
-        bespokeWalls={eras[edition]: rows for edition, rows in sorted(bespoke.items())},
+        bespokeWalls={ERA[edition]: rows for edition, rows in sorted(bespoke.items())},
         removedParcels=parcels['removedParcels'],
-        omittedStockMasks={eras[edition]: count for edition, count in sorted(omitted.items())},
-        heldWallVariants=[[eras[edition], identifier] for edition, identifier in held],
+        omittedStockMasks={ERA[edition]: count for edition, count in sorted(omitted.items())},
+        heldWallVariants=[[ERA[edition], identifier] for edition, identifier in held],
         eventSurfaces=event_water,
         registerTrimmedTraces=trimmed,
-        pipelineHeights={eras[edition]: count for edition, count in sorted(modern['applied'].items())},
-        modernKept={eras[edition]: rows for edition, rows in sorted(modern['kept'].items())},
+        pipelineHeights={ERA[edition]: count for edition, count in sorted(modern['applied'].items())},
+        modernKept={ERA[edition]: rows for edition, rows in sorted(modern['kept'].items())},
         omittedIn1997=modern['omitted'],
         openAirOmitted=modern['openAir'],
         carriedBackTo1997=carried_back,
         parcelWalls=parcels['parcelRuns'],
         parcelAdjustments=parcels['parcelAdjustments'],
-        smallStructuresOmitted={eras[edition]: len(identifiers) for edition, identifiers in sorted(small.items())},
+        smallStructuresOmitted={ERA[edition]: len(identifiers) for edition, identifiers in sorted(small.items())},
         frozenDraws=frozen,
     ), ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
 
@@ -2568,7 +2567,6 @@ MODERN_EDITIONS = (6, 7)
 
 def freeze_draws(buildings, classes, project):
     """Mark fixed draws whose stock wall the parcels or blocks retired, with the wall at each anchor as successor."""
-    eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
     sources = {PARCEL_SOURCE: PARCEL_EDITIONS, BLOCK_SOURCE: BLOCK_EDITIONS}
     replacements = defaultdict(list)
     standing = defaultdict(set)
@@ -2591,7 +2589,7 @@ def freeze_draws(buildings, classes, project):
     market_row = (market['editionIndex'], market['stockId'])
     frozen = 0
     for packet in draws['packets']:
-        edition = eras.index(packet['eraId'])
+        edition = SLOT[packet['eraId']]
         packet.pop('frozen', None)
         if edition not in (*BLOCK_EDITIONS, *PARCEL_EDITIONS, *MODERN_EDITIONS):
             continue
