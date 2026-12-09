@@ -47,6 +47,15 @@ test('the survey measures the standing bell tower while its 1808 parcel supplies
   }
 })
 
+test('historical tower cards show the surveyed triple and eaves-only walls name the single measurement', () => {
+  const [tower] = drawn('osm-8156214902-98e771def32ff67f', 2)
+  const [house] = drawn('osm-66393180-0394c13b690598e2', 7)
+  for (const [locale, label] of [['en', 'Regional survey eaves elevation in metres'], ['it', 'Quota di gronda del rilievo regionale in metri']]) {
+    assert.ok(featureCard('1846', 'ordinary-building', locale, tower).includes('1.24 / 35.23 / 33.99<br>ARPAV · 2842245'))
+    assert.ok(featureCard('today', 'ordinary-building', locale, house).includes(label + ' · 6.8<br>ARPAV · 2839375'))
+  }
+})
+
 test('no bell-tower parcel keeps a house roof, a housing appearance grade or a storey estimate on its card', () => {
   let checked = 0
   for (const wall of walls.filter(p => record(p)?.kind === 'tower' && p.first <= 5)) {

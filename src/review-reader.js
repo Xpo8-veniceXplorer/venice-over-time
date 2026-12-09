@@ -417,6 +417,9 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
   const measured = Boolean(properties.height_source_id) && properties.height_source === 'arpav-ctrn-edifici'
   const genericMeasured = measured && f?.id === 'ordinary-building' && pipelineKind(properties) !== 'tower'
   if (!f) return ''
+  const surveyValues = [properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m]
+  const fullSurvey = surveyValues.every(Number.isFinite)
+  const hasEaves = Number.isFinite(properties.survey_eaves_m)
   let appearance = ''
   // A district review that gave way to the pipeline leaves the wall's listed façade.
   const domestic = featureId === 'ordinary-building' && (f.id === 'ordinary-building' || f.ordinaryReview || base?.ordinaryReview)
@@ -587,8 +590,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
     ${dorsoduroTodayDraw ? dorsoduroTodayRoofCard(dorsoduroTodayDraw, locale) : ''}
     ${intro?.sources?.length ? `<ul>${cardSourceLinks(intro.sources, locale)}</ul>` : ''}
     ${ordinaryDownload ? `<p>${Number.isFinite(modelHeight) ? h(modelLabel) + ' · ' + h(new Intl.NumberFormat(locale).format(modelHeight)) + ' m · ' : ''}<a href="${h(releasePath(ordinaryDownload))}" download>${h(downloadLabel)}</a></p>` : ''}
-    ${measured ? `<p>${h(t.survey)} · ${h([properties.survey_foot_m, properties.survey_eaves_m, properties.survey_height_m].join(' / '))}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
-    ${!measured && properties.height_source_id ? `<p>${h(t.survey)} · ${h(properties.survey_eaves_m)}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
+    ${properties.height_source_id && hasEaves ? `<p>${h(fullSurvey ? t.survey : t.surveyEaves)} · ${h(fullSurvey ? surveyValues.join(' / ') : properties.survey_eaves_m)}<br>ARPAV · ${h(properties.height_source_id)}</p>` : ''}
     <dl class="attribute-grades">${gradeRows.map(row => row.html).join('')}</dl>
     ${appearance}
     ${giudeccaRoofColourSection(eraId, properties.building_id || f.id, locale)}
