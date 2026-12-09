@@ -1,0 +1,307 @@
+{
+  "area": "santa-croce",
+  "edition": "today",
+  "key": "santa-croce/today",
+  "stage": "independent",
+  "status": "passed",
+  "date": "2026-12-09",
+  "reviewer": "Independent tower and watercourse review · Santa Croce",
+  "note": {
+    "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 6.8 m. The map click in each language returns the house’s own record.",
+    "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 6,8 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
+  },
+  "record": "/reviews/district-audits/santa-croce-today-independent-i9.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/santa-croce-today-independent-final.json",
+  "scope": "Targeted independent recheck of the failed attributes and changed features recorded by the previous review, including the affected present editions. The preceding sample and its other findings are retained.",
+  "method": "Filtered the buildings layer of the published PBF tiles for the feature ID and active edition interval. United z16 geometry, decoded overview cap tiers at z12–16, tested the centroids of actual roof triangles against the clipped wall polygons and required at least one vertex within 0.30 m of that wall’s eaves to isolate touching surfaces. At zooms 12–13, tile quantisation removes subpixel tiers from the smallest caps. The English and Italian feature records were rendered and both district cameras checked. Survey values are elevations in metres. Levi states overall heights. Their distinction and the previous one-storey discrepancy rule govern the historical height grades.",
+  "fixedCauses": [],
+  "checks": [
+    {
+      "feature": "Giacomo house",
+      "id": "osm-66393180-0394c13b690598e2",
+      "ctrn": "2839375",
+      "referenceSurveyM": {
+        "piede": 1.19,
+        "gronda": 6.8,
+        "altezza": 5.61
+      },
+      "leviPage": null,
+      "leviReportedOverallM": null,
+      "wall": {
+        "height": 6.8,
+        "base": 0,
+        "height_source": "period-city-today",
+        "height_source_id": "2839375",
+        "survey_eaves_m": 6.8,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "t1",
+        "position_grade": "C",
+        "footprint_grade": "B",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 47.68,
+        "fragments": 1,
+        "osmWay": 331813853,
+        "osmVersion": 1,
+        "osmAreaM2": 47.47,
+        "osmIou": 0.942
+      },
+      "mesh": {
+        "lowestVertexM": 6.8125,
+        "highestVertexM": 9.5,
+        "triangles": 22
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "today / osm-66393180-0394c13b690598e2",
+          "sha256": "711cc1663621daf5e95aacfd1405021885307462aced6847a1b44e0aaf9e8f17",
+          "sources": 14
+        },
+        "it": {
+          "id": "today / osm-66393180-0394c13b690598e2",
+          "sha256": "d45cc9fe7d404eb7b1d79acd64ab4241e0f910272975e4cca0653ac1433c1e8c",
+          "sources": 14
+        }
+      }
+    },
+    {
+      "feature": "Giacomo tower",
+      "id": "osm-4500894290-dcb88ae348b76441",
+      "ctrn": "2839384",
+      "referenceSurveyM": {
+        "piede": 1.19,
+        "gronda": 31.76,
+        "altezza": 30.57
+      },
+      "leviPage": 40,
+      "leviReportedOverallM": 44,
+      "wall": {
+        "height": 31.76,
+        "base": 0,
+        "taper_rise": 2,
+        "height_source": "period-city-today",
+        "height_source_id": "2839384",
+        "survey_foot_m": 1.19,
+        "survey_eaves_m": 31.76,
+        "survey_height_m": 30.57,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "t44",
+        "position_grade": "C",
+        "footprint_grade": "B",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 42.33,
+        "fragments": 1,
+        "osmWay": 815803981,
+        "osmVersion": 1,
+        "osmAreaM2": 44.04,
+        "osmIou": 0.955
+      },
+      "mesh": {
+        "lowestVertexM": 31.75,
+        "highestVertexM": 33.75,
+        "triangles": 4
+      },
+      "spireStepsByZoom": {
+        "12": 3,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5
+      },
+      "reader": {
+        "en": {
+          "id": "today / osm-4500894290-dcb88ae348b76441",
+          "sha256": "5bcd4f8c35d54dc574a64b6e93eef59163769e76f83f1d87f34c44c3ffb2f1bb",
+          "sources": 15
+        },
+        "it": {
+          "id": "today / osm-4500894290-dcb88ae348b76441",
+          "sha256": "2221269833d168be066841cabeb34763edbb4f85cab85fb9bec2a2928d30a4bc",
+          "sources": 15
+        }
+      }
+    },
+    {
+      "feature": "Simeon",
+      "id": "osm-18047380-826c20879b56eb0f",
+      "ctrn": "2842265",
+      "referenceSurveyM": {
+        "piede": 1.19,
+        "gronda": 22.59,
+        "altezza": 21.4
+      },
+      "leviPage": 103,
+      "leviReportedOverallM": 23,
+      "wall": {
+        "height": 22.59,
+        "base": 0,
+        "height_source": "period-city-today",
+        "height_source_id": "2842265",
+        "survey_eaves_m": 22.59,
+        "height_method": "arpav-ctrn-edifici",
+        "evidence_id": "t1",
+        "position_grade": "C",
+        "footprint_grade": "B",
+        "height_grade": "C",
+        "roof_grade": "C",
+        "appearance_grade": "C",
+        "date_grade": "C"
+      },
+      "footprint": {
+        "areaM2": 25.39,
+        "fragments": 2
+      },
+      "mesh": {
+        "lowestVertexM": 22.625,
+        "highestVertexM": 24.0625,
+        "triangles": 11
+      },
+      "spireStepsByZoom": {},
+      "reader": {
+        "en": {
+          "id": "today / osm-18047380-826c20879b56eb0f",
+          "sha256": "f4afdd9b8adc68fe6845707b5b147ff4b200b98f09c1492a300b082f56ab3ffd",
+          "sources": 14
+        },
+        "it": {
+          "id": "today / osm-18047380-826c20879b56eb0f",
+          "sha256": "aa599e612d7c7fc8b845af9bdd2c57958aeefd945e780645fd4f91591a66a141",
+          "sources": 14
+        }
+      }
+    }
+  ],
+  "visual": {
+    "geometryViewsHead": "296bc87c2c5185ae6038d1491e7e7181fcb12c19",
+    "pickedReaderHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+    "fixedAndCloseViews": [
+      {
+        "era": "today",
+        "label": "overview",
+        "url": "/?era=today&view=3d&cam=12.3213%2C45.4381%2C14.6%2C35%2C80"
+      },
+      {
+        "era": "today",
+        "label": "boundary",
+        "url": "/?era=today&view=3d&cam=12.32179%2C45.44093%2C16.5%2C52%2C132"
+      },
+      {
+        "era": "today",
+        "label": "rio-novo",
+        "url": "/?era=today&view=3d&cam=12.31985%2C45.43752%2C17.7%2C28%2C8"
+      },
+      {
+        "era": "today",
+        "label": "giacomo",
+        "url": "/?era=today&view=3d&cam=12.327323%2C45.440323%2C17.8%2C51%2C125"
+      }
+    ],
+    "mapPicks": [
+      {
+        "era": "today",
+        "lang": "en",
+        "target": "Giacomo house",
+        "url": "/?era=today&view=3d&cam=12.327266%2C45.440309%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "today / osm-66393180-0394c13b690598e2",
+        "readerSources": 27
+      },
+      {
+        "era": "today",
+        "lang": "it",
+        "target": "Giacomo house",
+        "url": "/it/?era=today&view=3d&cam=12.327266%2C45.440309%2C18%2C0%2C0",
+        "dx": 0,
+        "dy": 0,
+        "id": "today / osm-66393180-0394c13b690598e2",
+        "readerSources": 27
+      }
+    ]
+  },
+  "registryEntry": {
+    "status": "passed",
+    "date": "2026-12-09",
+    "reviewer": "Independent tower and watercourse review · Santa Croce",
+    "note": {
+      "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 6.8 m. The map click in each language returns the house’s own record.",
+      "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 6,8 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
+    },
+    "record": "/reviews/district-audits/santa-croce-today-independent-i9.json"
+  },
+  "sourceChecks": {
+    "levi1890": "I campanili di Venezia, original scan with page OCR, compared at the printed pages in checks. A reading gives the overall tower height unless further qualified.",
+    "ctrnSnapshot": {
+      "path": "research/data/ctrn-venice.json.gz",
+      "sha256": "4cf41ae1d84e934d57cba922493f58e40414e130f8de605d963517b4260be5ce"
+    },
+    "modernWays": {
+      "house": 331813853,
+      "houseLevels": 2,
+      "towerPart": 815803981,
+      "towerEnclosure": 138841821
+    }
+  },
+  "adjacentHouseTowerOverlapM2": 0.0,
+  "assetSha256": {
+    "public/city/tiles/16/35011/23460.pbf": "cd39eec24e1d08e631acb55b2950fb690780a14d0454c4a3b00b4f26176894cb",
+    "public/city/tiles/16/35011/23461.pbf": "0eb4fa22c63c569713f22df2fedca10c1e4071dfbb6072ca9268422112ff9c54",
+    "public/city/tiles/16/35012/23461.pbf": "d0ac8c38bd5e258a2e62e6301f94b3185491e506cf92e0bc505828ec4a1181d0",
+    "public/roofscape/-1080_540.json.gz": "c23b999cfac4a847793ff98160b5ba8fe0aedd48240216dc4990426c9bb4c8fc"
+  },
+  "evidenceReviewHead": "a5ea8f652bbf8a5b1932aa12069318302fb6cac6",
+  "uiRecheck": {
+    "head": "20196b64c28658c6c3a527913077ab93467a4887",
+    "scope": {
+      "en": "Reopened the saved camera in the rebased map interface, expanded Evidence and readings, opened the notes dialog and selected the recorded map feature in both languages. Moved the timeline to the adjacent edition and back and checked that the original camera was preserved.",
+      "it": "Nella nuova interfaccia è stata riaperta la vista salvata, è stata espansa la sezione delle fonti e delle letture e sono state aperte le note e la scheda dell’elemento cartografico in entrambe le lingue. Dopo il passaggio all’edizione adiacente e il ritorno a quella iniziale, l’inquadratura è rimasta la stessa."
+    },
+    "savedCameraResults": [
+      {
+        "lang": "en",
+        "url": "/?era=today&view=3d&cam=12.327266%2C45.440309%2C18%2C0%2C0",
+        "id": "today / osm-66393180-0394c13b690598e2",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Evidence and readings",
+        "noteLabel": "Edition notes",
+        "notesDialogTitle": "Edition notes",
+        "notesDialogTextSha256": "7217f179bb8a0c24b87a7f25c4465863db942f672314674c4c115898c6b972f2",
+        "featureCardTextSha256": "0b5a81d6d4d4cea3044454ae2e9c0d5d9a1f250b851d7fa48bd5128b6cc45829",
+        "attributeRows": 6,
+        "featureSourceLinks": 27,
+        "timelineRoundTrip": "ArrowLeft, ArrowRight"
+      },
+      {
+        "lang": "it",
+        "url": "/it/?era=today&view=3d&cam=12.327266%2C45.440309%2C18%2C0%2C0",
+        "id": "today / osm-66393180-0394c13b690598e2",
+        "offset": [
+          0,
+          0
+        ],
+        "panelTitle": "Fonti e letture",
+        "noteLabel": "Note sull’edizione",
+        "notesDialogTitle": "Note sull’edizione",
+        "notesDialogTextSha256": "042fa2683414f92e06f84a10b3ecd2a4e728fcb4e5396da62951255adb333682",
+        "featureCardTextSha256": "67f89d8626ecfbc8740648a2706c25c9375433a9b8d306d8f4d4592557aa03fa",
+        "attributeRows": 6,
+        "featureSourceLinks": 27,
+        "timelineRoundTrip": "ArrowLeft, ArrowRight"
+      }
+    ]
+  }
+}

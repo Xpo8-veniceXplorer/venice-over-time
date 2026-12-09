@@ -25,14 +25,14 @@
   },
   "santa-croce/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1846; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1846; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1846-independent-i9.json"
     }
   },
   "dorsoduro/1846": {
@@ -73,14 +73,14 @@
   },
   "cannaregio/1846": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio 1846; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1846; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1846-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1846-independent-i9.json"
     }
   },
   "giudecca/1997": {
@@ -612,13 +612,13 @@
   "santa-croce/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent canal and block review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "The sample of 12 of 1,213 houses and all 14 mandatory records gives 156 attribute checks. The 13 failures, the roof of the Luprio and San Giacomo ground and the footprint, height, roof and appearance of three locators, carried D where N applies; they are fixed in this PR and re-checked. Every sampled house lies inside the dated c. 1346 edge and its 1500 unit, outside the canals, with storeys, height and materials within its setting’s research range, and the fixed views show no floating, water-borne or anachronistic geometry.",
-        "it": "Il campione di 12 case su 1.213 e tutte le 14 voci obbligatorie danno 156 verifiche. Le 13 non superate, la copertura del suolo di Luprio e San Giacomo e pianta, altezza, copertura e aspetto di tre segnaposto, avevano D dove spetta N; sono corrette in questa PR e ricontrollate. Ogni casa del campione ricade nel margine datato del 1346 circa e nella sua unità del 1500, fuori dai rii, con piani, altezza e materiali entro l’intervallo della ricerca, e le viste fisse non mostrano volumi sospesi, in acqua o anacronistici."
+        "en": "All 10 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.190 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+        "it": "Le 10 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,190 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
       },
-      "record": "/reviews/district-audits/santa-croce-c1346-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-c1346-independent-i9.json"
     }
   },
   "rivoalto/c700": {
@@ -792,13 +792,13 @@
   "santa-croce/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "Under the owner’s rule 4 this review re-checks only the 19 attributes that failed the editor audit and the walls of its bake corrections, and all now hold. Terminal 103 and the Piazzale Roma government building draw only in Today, and the Rio Novo date rests on the dated 1933 photograph, read in the archived thesis. The Santa Lucia dates have Tassini’s 1863 account and the 1935 jury report, and the causeway, deck and absent bridge have roof N.",
-        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo i 19 attributi non superati nella verifica del curatore e i muri delle sue correzioni di calcolo, e ora risultano tutti sostenuti. Il Terminal 103 e l’edificio pubblico di Piazzale Roma compaiono solo in Oggi, e la data del Rio Novo poggia sulla fotografia datata del 1933, letta nella tesi archiviata. Le date di Santa Lucia hanno il resoconto di Tassini del 1863 e la relazione della giuria del 1935, e ponte stradale, passerella e ponte assente hanno copertura N."
+        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 7.42 m. The map click in each language returns the house’s own record.",
+        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 7,42 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
       },
-      "record": "/reviews/district-audits/santa-croce-1997-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-1997-independent-i9.json"
     },
     "research": {
       "status": "corrections-required",
@@ -833,14 +833,14 @@
   },
   "cannaregio/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio c. 1863; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1863 circa; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1863-independent-i9.json"
     }
   },
   "northern-lagoon/c700": {
@@ -985,14 +985,14 @@
   },
   "cannaregio/today": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio Today on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
-        "it": "I8 aggiunge a Cannaregio oggi il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
       },
-      "record": "/reviews/district-audits/cannaregio-today-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-today-independent-i9.json"
     }
   },
   "san-polo/c1729": {
@@ -1031,14 +1031,14 @@
       }
     },
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio 1913; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1913; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1913-independent-i9.json"
     }
   },
   "dorsoduro/today": {
@@ -1180,13 +1180,13 @@
     },
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · santa-croce (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "Under the owner’s rule 4 this review re-checks only the 93 checks failed in the independent re-check and the three roof grades failed in the editor audit, and all now hold. The 34 CTRN draws resolve to whole OpenStreetMap outlines, every height that names a CTRN record equals its eaves, and the 16 cut walls are whole again; the 15 that also stand in 1997 match their 1997 outlines and roofs, and the Terminal 103 wall stands only in Today. The bridge, causeway and deck have roof N.",
-        "it": "Secondo la regola 4 del committente, questa revisione ricontrolla solo le 93 verifiche non superate nel ricontrollo indipendente e i tre gradi di copertura non superati nella verifica del curatore, e ora risultano tutti sostenuti. I 34 muri CTRN estratti corrispondono a sagome OpenStreetMap intere, ogni altezza che indica un record CTRN coincide con la sua gronda e i 16 muri ritagliati sono di nuovo interi; i 15 presenti anche nel 1997 coincidono con le sagome e le coperture di quell’anno, mentre il muro del Terminal 103 compare solo in Oggi. Ponte, ponte stradale e passerella hanno copertura N."
+        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 6.8 m. The map click in each language returns the house’s own record.",
+        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 6,8 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
       },
-      "record": "/reviews/district-audits/santa-croce-today-independent-final.json"
+      "record": "/reviews/district-audits/santa-croce-today-independent-i9.json"
     }
   },
   "san-polo/today": {
@@ -1413,62 +1413,62 @@
   },
   "santa-croce/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1500; they match the outcome record, and San Simeon Profeta holds, with its 1808 parcel left out as the same tower. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1500; corrispondono al record dell’esito, e San Simeon Profeta regge, con la sua particella del 1808 esclusa in quanto stesso campanile. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1500-independent-i9.json"
     }
   },
   "santa-croce/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1729; they match the outcome record, and San Simeon Profeta holds, with its 1808 parcel left out as the same tower. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1729 circa; corrispondono al record dell’esito, e San Simeon Profeta regge, con la sua particella del 1808 esclusa in quanto stesso campanile. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-i9.json"
     }
   },
   "santa-croce/c1863": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1863; they match the outcome record, and #353’s Giardino Papadopoli holds against the registered plan and its grades. Two towers fail: San Simeon Profeta keeps height C before Levi’s account of 1890 with no source of its own, and the outline I8 lists as San Giacomo dall’Orio’s tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, while the tower itself stands at OpenStreetMap’s 30 m against its own CTRN eaves and Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1863 circa; corrispondono al record dell’esito, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. Due campanili non reggono: San Simeon Profeta mantiene l’altezza C prima del resoconto di Levi del 1890 senza una fonte propria, e la sagoma che I8 elenca come campanile di San Giacomo dall’Orio è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, mentre il campanile stesso sta ai 30 m di OpenStreetMap contro la propria gronda CTRN e i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1863-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1863-independent-i9.json"
     }
   },
   "santa-croce/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce c. 1886; they match the outcome record, and #353’s Giardino Papadopoli holds against the registered plan and its grades. Two towers fail: San Simeon Profeta keeps height C before Levi’s account of 1890 with no source of its own, and the outline I8 lists as San Giacomo dall’Orio’s tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, while the tower itself stands at OpenStreetMap’s 30 m against its own CTRN eaves and Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1886 circa; corrispondono al record dell’esito, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. Due campanili non reggono: San Simeon Profeta mantiene l’altezza C prima del resoconto di Levi del 1890 senza una fonte propria, e la sagoma che I8 elenca come campanile di San Giacomo dall’Orio è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, mentre il campanile stesso sta ai 30 m di OpenStreetMap contro la propria gronda CTRN e i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-c1886-independent-i9.json"
     }
   },
   "santa-croce/1913": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Santa Croce (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Santa Croce",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed four tower walls in Santa Croce 1913; they match the outcome record, San Simeon Profeta holds with its 1808 parcel left out, and #353’s Giardino Papadopoli holds against the registered plan and its grades. San Giacomo dall’Orio fails: the outline I8 lists as its bell tower is a two-storey house (OpenStreetMap way 331813853, CTRN eaves 6.8 m) drawn at the tower’s 31.76 m, so the tower reads twice as wide, and the tower itself stands at OpenStreetMap’s 30 m instead of its CTRN eaves, with height C against Levi’s 44 m. Four slivers of the 1933 Rio Novo also show as water on land, and every fix needs a re-bake.",
-        "it": "I8 ha cambiato quattro muri di campanili a Santa Croce 1913; corrispondono al record dell’esito, San Simeon Profeta regge con la sua particella del 1808 esclusa, e il Giardino Papadopoli di #353 regge rispetto alla pianta registrata e ai suoi gradi. San Giacomo dall’Orio non regge: la sagoma che I8 elenca come suo campanile è una casa a due piani (way 331813853 di OpenStreetMap, gronda CTRN 6,8 m) disegnata ai 31,76 m del campanile, che perciò appare largo il doppio, e il campanile stesso sta ai 30 m di OpenStreetMap invece che alla propria gronda CTRN, con altezza C contro i 44 m di Levi. Quattro ritagli del Rio Novo del 1933 appaiono inoltre come acqua sulla terraferma, e ogni correzione richiede una nuova elaborazione."
+        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
+        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1913-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/santa-croce-1913-independent-i9.json"
     }
   },
   "cannaregio/c1200": {
@@ -1486,61 +1486,61 @@
   "cannaregio/c1346": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final review · cannaregio (Claude)",
-      "date": "2026-11-28",
+      "reviewer": "Independent canal and block review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "Of 186 sampled attributes, three fail (1.6%): the Cannaregio channel, the northern marsh fringe and the Misericordia ground were graded D for a roof they cannot have. They now take N, as in c. 1200, and PR #270 did the same for the row’s terrain cells during this review. The houses, the three churches, the timber Guglie crossing and Ca’ da Mosto, whose flat cap stands for an unknown roof graded D, hold their grades.",
-        "it": "Dei 186 attributi campionati, tre non superano la verifica (1,6%): il canale di Cannaregio, il margine paludoso settentrionale e i terreni della Misericordia avevano il grado D per una copertura che non possono avere. Ora hanno N, come nel 1200 circa, e durante questa revisione la PR #270 ha fatto lo stesso per le unità di terreno della sezione. Le case, le tre chiese, il ponte in legno delle Guglie e Ca’ da Mosto, la cui copertura piana rappresenta un tetto ignoto di grado D, confermano i gradi."
+        "en": "All 2 changed block and parcel outlines retain their attributes and component counts. The greatest boundary displacement is 0.187 m. The corrected canal intersects none of those outlines, and the selected parcels still open their own bilingual evidence.",
+        "it": "Le 2 sagome modificate di isolati e particelle mantengono attributi e numero di componenti. Lo spostamento massimo del bordo è di 0,187 m. Il canale corretto non interseca queste sagome e le particelle selezionate aprono le rispettive schede bilingui."
       },
-      "record": "/reviews/district-audits/cannaregio-c1346-independent-final.json"
+      "record": "/reviews/district-audits/cannaregio-c1346-independent-i9.json"
     }
   },
   "cannaregio/1500": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s three failures in Cannaregio 1500 now hold: Santa Sofia’s tower is a stand-in at 18 m with height, roof and appearance D, and the cards of parcels 15825, 15841 and 15845 say what the 1808 register lists, with 15841 back at its 6.2 m estimate. The tower rule still fails: San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s tagged eaves although each has its own CTRN eaves record, and the Misericordia (Levi 14 m against 23 m drawn) and San Giobbe (46 m against 30 m) keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "Le tre mancanze di I7 a Cannaregio 1500 ora reggono: il campanile di Santa Sofia è un sostituto a 18 m con altezza, copertura e aspetto D, e le schede delle particelle 15825, 15841 e 15845 dicono ciò che registra il catasto del 1808, con la 15841 tornata alla stima di 6,2 m. La regola dei campanili non regge ancora: San Canciano, Santa Sofia e San Giobbe stanno alla gronda indicata da OpenStreetMap benché ciascuno abbia un proprio record di gronda CTRN, e la Misericordia (Levi 14 m contro 23 m disegnati) e San Giobbe (46 m contro 30 m) mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 4 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 4 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-1500-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1500-independent-i9.json"
     }
   },
   "cannaregio/c1729": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I7’s failure in Cannaregio c. 1729 now holds: the cards of parcels 15841 and 15845 name the register’s chapel with part of a house and the Oratorio del Cristo, 15841 keeps its 6.2 m estimate, and Santa Fosca’s card cites Levi’s renewal and the consecration of 1733. The tower rule still fails: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia and San Giobbe stand at OpenStreetMap’s eaves although each has its own CTRN record, and the Misericordia, the Gesuiti (Levi 20 m against 41 m drawn) and San Giobbe keep height C against Levi’s printed heights. Both fixes need a re-bake.",
-        "it": "La mancanza di I7 a Cannaregio 1729 circa ora regge: le schede delle particelle 15841 e 15845 nominano la cappella con la porzione di casa e l’Oratorio del Cristo registrati dal catasto, la 15841 mantiene la stima di 6,2 m, e la scheda di Santa Fosca cita il rinnovamento indicato da Levi e la consacrazione del 1733. La regola dei campanili non regge ancora: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia e San Giobbe stanno alla gronda di OpenStreetMap benché ciascuno abbia un proprio record CTRN, e la Misericordia, i Gesuiti (Levi 20 m contro 41 m disegnati) e San Giobbe mantengono l’altezza C contro le altezze stampate da Levi. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 6 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 6 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1729-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1729-independent-i9.json"
     }
   },
   "cannaregio/c1886": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 changed 12 tower walls in Cannaregio c. 1886; all match the outcome record, and Santa Fosca and San Geremia hold against their CTRN records and Levi. Nine fail the tower rule: the Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, Santi Apostoli and both parts of the Madonna dell’Orto take OpenStreetMap heights although CTRN measures their own eaves (Grisostomo 25.26 m against 20.5 m drawn), and the Misericordia, the Gesuiti, San Giobbe and Santi Apostoli keep height C where Levi’s printed height differs by more than a storey. Both fixes need a re-bake.",
-        "it": "I8 ha cambiato 12 muri di campanili a Cannaregio 1886 circa; corrispondono tutti al record dell’esito, e Santa Fosca e San Geremia reggono rispetto ai loro record CTRN e a Levi. Nove non reggono alla regola dei campanili: i Gesuiti, San Giovanni Grisostomo, San Canciano, Santa Sofia, San Giobbe, i Santi Apostoli ed entrambe le parti della Madonna dell’Orto prendono altezze di OpenStreetMap benché il CTRN ne misuri la gronda (Grisostomo 25,26 m contro 20,5 m disegnati), e la Misericordia, i Gesuiti, San Giobbe e i Santi Apostoli mantengono l’altezza C dove l’altezza stampata da Levi differisce di più di un piano. Entrambe le correzioni richiedono una nuova elaborazione."
+        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
+        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
       },
-      "record": "/reviews/district-audits/cannaregio-c1886-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-c1886-independent-i9.json"
     }
   },
   "cannaregio/1997": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent final re-check after I8 · Cannaregio (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent tower and watercourse review · Cannaregio",
+      "date": "2026-12-09",
       "note": {
-        "en": "I8 adds Santa Fosca’s standing bell tower to Cannaregio 1997 on its 1808 parcel at CTRN record 2832049’s eaves, 28.73 m, flat-topped with grades C, C, C, D, D, C, and the wall holds. Its card fails in both languages: the lead and the position, footprint and height rows give the generic survey text and cite CTRN and OpenStreetMap for an outline that is the 1808 parcel, and the survey row prints no base, eaves or height. The fix needs the bake to write the survey values and the reader or the bake to cite the parcel.",
-        "it": "I8 aggiunge a Cannaregio nel 1997 il campanile in piedi di Santa Fosca, sulla particella del 1808 alla gronda del record CTRN 2832049, 28,73 m, a sommità piana con gradi C, C, C, D, D, C, e il muro regge. La sua scheda non regge in nessuna delle due lingue: l’apertura e le righe di posizione, sagoma e altezza danno il testo generico del rilievo e citano il CTRN e OpenStreetMap per una sagoma che è la particella del 1808, e la riga del rilievo non stampa quota al piede, gronda né altezza. La correzione richiede che l’elaborazione scriva i valori del rilievo e che il lettore o l’elaborazione citino la particella."
+        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
+        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
       },
-      "record": "/reviews/district-audits/cannaregio-1997-independent-final-recheck-i8.json"
+      "record": "/reviews/district-audits/cannaregio-1997-independent-i9.json"
     }
   },
   "northern-lagoon/c1200": {
