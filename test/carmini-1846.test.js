@@ -22,7 +22,7 @@ const churchWallId = 'osm-1388414470-b4e983193cce910a'
 const tiles = [[12, 2188, 1466], [13, 4376, 2932], [14, 8752, 5865], [15, 17505, 11731], [16, 35011, 23463]]
 const editionIndex = evidenceEditionIds.indexOf(carminiEdition)
 const towerParts = /^osm-81804013[12]2-/
-// The tagged pyramidal cap of the tower's roof mesh in c. 1729 and c. 1863.
+// The tagged pyramidal cap of the tower's roof mesh in c. 1863.
 const CAP_VERTICES = 24
 
 function tileFeatures([z, x, y]) {
@@ -39,13 +39,13 @@ test('all five vector zooms and the pitched roofs retire only the 1846 tower sto
     const parts = features.filter(({ properties }) => towerParts.test(properties.building_id))
     assert.ok(parts.some(({ properties }) => properties.building_id === carminiDrawId))
     assert.ok(parts.every(part => !active(part, editionIndex)))
-    // From c. 1729 to 1913 the bell tower stands at its tagged eaves under its tagged pyramidal cap, with overview spire
-    // tiers and no house roof (research/data/period-city/bell-towers.json); 1997 and Today keep the generated roof.
-    for (const index of [1, 3]) {
-      const tiers = parts.filter(part => active(part, index)).map(part => part.properties.tier)
-      assert.deepEqual(tiers.filter(tier => tier !== 'spire-overview'), ['wall'])
-      assert.ok(tiers.includes('spire-overview'))
-    }
+    // The cap rebuilt after the 1756 lightning strike belongs only to the later tower.
+    const earlier = parts.filter(part => active(part, 1)).map(part => part.properties)
+    assert.deepEqual(earlier.map(part => part.tier), ['wall'])
+    assert.equal(earlier[0].roof_grade, 'D')
+    const later = parts.filter(part => active(part, 3)).map(part => part.properties.tier)
+    assert.deepEqual(later.filter(tier => tier !== 'spire-overview'), ['wall'])
+    assert.ok(later.includes('spire-overview'))
     for (const index of [6, 7]) {
       assert.deepEqual(parts.filter(part => active(part, index)).map(part => part.properties.tier), ['wall', 'roof'])
     }
@@ -64,9 +64,14 @@ test('all five vector zooms and the pitched roofs retire only the 1846 tower sto
   for (const index of [1, editionIndex, 3, 6, 7]) {
     const { positions, ridges } = roofscapeBuffers(batches, index, quantization)
     const towerVertices = values => values.filter((px, i) => i % 3 === 0 && isTowerVertex(px, values[i + 1], values[i + 2])).length
-    const capped = index === 1 || index === 3
-    assert.equal(towerVertices(positions), index === editionIndex ? 0 : capped ? CAP_VERTICES : 90)
-    assert.equal(towerVertices(ridges) > 0, index !== editionIndex && !capped)
+    const modern = index >= 6
+    assert.equal(towerVertices(positions), modern ? 90 : index === editionIndex ? 0 : CAP_VERTICES)
+    if (index === 1 || index === 3) {
+      const heights = new Set(positions.filter((height, i) => i % 3 === 2 && isTowerVertex(positions[i - 2], positions[i - 1], height)))
+      // The generic flat surface sits one quantisation step above the wall to avoid z-fighting.
+      assert.deepEqual([...heights].sort((a, b) => a - b), index === 1 ? [44.125] : [44, 46])
+    }
+    assert.equal(towerVertices(ridges) > 0, modern)
   }
 })
 

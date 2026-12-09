@@ -72,7 +72,13 @@ test('before its dated event a church stands at the church type, stands in at he
             assert.match(record.note.it, /prende 9 m, la gronda della navata del tipo dell’atlante/)
           } else {
             assert.equal(wall.height_grade, 'D', `${id} ${era} ${part}`)
-            assert.match(record.note.en, /stands in for it at its present height/)
+            if (entry.standinHeight) {
+              assert.equal(wall.height, entry.standinHeight)
+              assert.equal(wall.height_method, 'historic-height-proxy')
+              for (const lang of ['en', 'it']) assert.ok(record.note[lang].includes(entry.heightNote[lang]))
+            } else {
+              assert.match(record.note.en, /stands in for it at its present height/)
+            }
           }
         }
       }
