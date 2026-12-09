@@ -240,7 +240,7 @@ function filePage(kind, path) {
     <p class="lede">${h(local(entry.summary))}</p>
     <div class="result__tags">${editionTags(entry.editions)}${entry.areas.map(id => tag(area(id), 'district')).join('')}${licence(entry.licence)}</div>
     <p class="file-meta"><code>${h(entry.path)}</code> · ${h(t.citedCount(entry.sources.length, true))}</p>
-    <div class="panel__actions"><a class="btn link-out" href="${h(github(entry.path))}">${h(t.github)}</a>${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}</div>
+    <div class="panel__actions">${entry.public !== false ? `<a class="btn link-out" href="${h(github(entry.path))}">${h(t.github)}</a>` : ''}${copyButton(t.copyLink, location.href)}${copyButton(t.copyCitation, citation(local(entry.title)))}</div>
     <div class="reader">
       ${entry.headings?.length ? `<nav class="rail rail--toc" aria-label="${h(t.contents)}"><h2 class="h4">${h(t.contents)}</h2><ul class="toc">${entry.headings.filter(item => item.depth === 2).map(item => `<li><a href="#${h(item.id)}">${h(item.text)}</a></li>`).join('')}</ul></nav>` : '<div class="rail rail--toc"></div>'}
       <article class="reader__body">${t.noteLanguage && entry.rendered ? `<p class="notice notice--language" lang="it">${h(t.noteLanguage)}</p>` : ''}${article}</article>
