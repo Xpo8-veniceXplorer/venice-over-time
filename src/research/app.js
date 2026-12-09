@@ -289,13 +289,14 @@ function areaPage(key) {
   const { local: files, citywide } = coveringFiles(index, key)
   const gaps = index.gaps.filter(gap => gap.areaEditions.includes(key))
   const scoped = filterSources(index, { district: areaId, era })
-  // Only three sources per holder are shown. Keep district bibliography order, then
-  // show other sources on local features before citations from multi-district files.
+  // The sidebar samples three sources per holder. Prefer district bibliographies
+  // and mapped local features. Shared files remain available in the full list.
   const districtIds = files.filter(({ entry }) => entry.areas.length === 1).flatMap(({ entry }) => entry.sources)
   const featureIds = scoped.filter(({ source }) => source.uses?.some(use => use.area === areaId && use.editions.includes(era))).map(({ i }) => i)
   const byId = new Map(scoped.map(item => [item.i, item]))
-  const sources = [...new Set([...districtIds, ...featureIds, ...byId.keys()])].map(i => byId.get(i)).filter(Boolean)
-  const groups = byHolder(sources)
+  const localSources = [...new Set([...districtIds, ...featureIds])].map(i => byId.get(i)).filter(Boolean)
+  const sidebarSources = localSources.length ? localSources : scoped
+  const groups = byHolder(sidebarSources)
   const siblings = index.areaEditions.filter(entry => entry.key.startsWith(areaId + '/')).map(entry => entry.key)
     .sort((a, b) => index.editions.findIndex(e => e.id === a.split('/')[1]) - index.editions.findIndex(e => e.id === b.split('/')[1]))
   const neighbours = index.areaEditions.filter(entry => entry.key.endsWith('/' + era) && entry.key !== key).map(entry => entry.key)
@@ -307,14 +308,15 @@ function areaPage(key) {
     <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
     <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${statusFor(other)}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
     <div class="switcher"><span class="dates__label">${h(t.otherAreas)}</span><div class="dates__row">${neighbours.map(other => `<a class="pill" href="${h(routeHref({ ae: other }))}">${h(area(other.split('/')[0]))}</a>`).join('')}</div></div>
-    <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${sources.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
+    <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${scoped.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>
     <div class="two-col"><div>
       <section class="section"><h2>${h(t.reviewLabel)}</h2><div class="table-wrap"><table class="stages"><tbody>${stageRows}</tbody></table></div></section>
       <section class="section"><h2>${h(t.questionsHere)} (${gaps.length})</h2>${gaps.length ? `<div class="gaps">${gaps.map(gapCard).join('')}</div>` : `<p class="muted">${h(t.noQuestions)}</p>`}</section>
       <section class="section"><h2>${h(t.aboutArea)} (${files.length})</h2><div class="list">${files.map(fileRow).join('') || `<p class="muted">${h(t.none)}</p>`}</div></section>
       ${citywide.length ? `<details class="section"><summary><h2>${h(t.citywide)} (${citywide.length})</h2></summary><div class="list">${citywide.map(fileRow).join('')}</div></details>` : ''}
-    </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(t.sourcesByHolder)} (${sources.length})</h2>
+    </div><aside class="rail"><section class="panel"><div class="panel__section"><h2 class="h4">${h(localSources.length ? t.districtSources : t.sharedSources)} (${sidebarSources.length})</h2>
       ${groups.slice(0, 12).map(([holder, list]) => `<h3 class="holder">${h(holder)} <span class="tab__count">${list.length}</span></h3><ul class="links">${list.slice(0, 3).map(({ source }) => `<li><a href="${h(routeHref({ source: source.url }))}">${h(source.title)}</a>${rights(source.rights)}</li>`).join('')}</ul>`).join('')}
+      <a href="${h(routeHref({ tab: 'sources', district: areaId, era }))}">${h(t.showAll(scoped.length))}</a>
     </div></section></aside></div></main>`
 }
 

@@ -32,6 +32,11 @@ for (const [path, detail, withheld] of [
     await expect(sidebar.getByRole('link', { name: /Cannaregio sheet XIII/ })).toBeVisible()
     await expect(sidebar.getByRole('link', { name: /Dorsoduro sheet VI/ })).toHaveCount(0)
 
+    await page.goto(path + '?ae=castello%2F1500')
+    await expect(sidebar.locator('.holder').first()).toBeVisible()
+    await expect(sidebar.getByRole('link', { name: /Giudecca e isole, 1841 correction/ })).toHaveCount(0)
+    await expect(sidebar.locator('a[href*="district=castello"]')).toHaveAttribute('href', /era=1500/)
+
     const restricted = 'research/notes/city/san-vidal-register-check.md'
     await page.goto(path + '?note=' + encodeURIComponent(restricted))
     await expect(page.locator('.reader__body')).toContainText(withheld)
