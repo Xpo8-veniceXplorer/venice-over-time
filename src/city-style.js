@@ -2,6 +2,7 @@ import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens } from './city-gardens.js'
+import { cityGroundPattern } from './city-ground.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -202,14 +203,25 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'background',
         paint: { 'background-color': land },
       },
-      ...(plain ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
+      ...(plain ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
         id: 'city-paving',
         type: 'fill',
         source: 'venice',
         'source-layer': 'transportation',
         filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
         paint: { 'fill-color': paving, 'fill-antialias': false },
-      })] : []),
+      },
+      // The edition's paving of the campi: brick in Istrian stone frames, later trachyte slabs.
+      // Separate zoom ranges, so each tile packs one version of the pattern.
+      ...[true, false].map(far => ({
+        id: 'city-paving-pattern' + (far ? '-far' : ''),
+        type: 'fill',
+        source: 'venice',
+        'source-layer': 'transportation',
+        ...(far ? { minzoom: 14, maxzoom: 16.5 } : { minzoom: 16.5 }),
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
+        paint: { 'fill-pattern': cityGroundPattern(id, far), 'fill-antialias': false, 'fill-opacity': far ? 0.8 : 1 },
+      }))]) : []),
       {
         id: 'city-water',
         type: 'fill',
