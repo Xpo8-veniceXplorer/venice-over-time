@@ -15,6 +15,7 @@ import { carminiDrawId, carminiEdition, carminiTowerCoordinate, carminiTowerId }
 import { bovolo } from './bovolo.js'
 import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
+import { cityGroundImage } from './city-ground.js'
 import { cityGardenLayerId } from './city-gardens.js'
 import { earlyPiazzaImage } from './early-piazza.js'
 import { mosto1913 } from './mosto-1913.js'
@@ -181,7 +182,7 @@ export function mountMap(
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
   primary.on('styleimagemissing', ({ id }) => {
-    const image = cityPavingImage(id) ?? earlyPiazzaImage(id)
+    const image = cityPavingImage(id) ?? earlyPiazzaImage(id) ?? cityGroundImage(id)
     if (image) primary.addImage(id, image)
   })
   primary.on('style.load', () => {

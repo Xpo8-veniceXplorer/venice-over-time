@@ -71,6 +71,7 @@ class TestMap {
     return source
   }
   getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
+  getFilter(id) { return this.getLayer(id)?.filter }
   addImage(id, image) { this.images.set(id, image) }
   isStyleLoaded() { return true }
   project() { return click }
@@ -167,6 +168,7 @@ export function installSceneDoubles() {
       WebGLRenderer: class {
         resetState() {}
         setViewport() {}
+        clearStencil() {}
         render(scene, camera) {
           scene.updateMatrixWorld(true)
           this.scene = scene
