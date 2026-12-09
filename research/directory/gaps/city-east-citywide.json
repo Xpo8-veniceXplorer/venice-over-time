@@ -320,12 +320,12 @@
       "priority": 5,
       "checked": "2026-12-09",
       "result": {
-        "en": "The 1740 register links to original 1808 parcel numbers. Those parcels also helped locate the register entries, so a coordinate match alone cannot date a façade.",
-        "it": "Il registro del 1740 rimanda ai numeri originali delle particelle del 1808, usate anche per localizzare le voci. La coincidenza delle coordinate da sola non data una facciata."
+        "en": "Canaletto’s NG127 places a house on the later garden side of Campo San Vidal. The 1808 plan identifies parcel 763, but the painting’s frame cuts off the house. Its exact position along the parcel remains open.",
+        "it": "Il dipinto NG127 di Canaletto colloca una casa sul lato di campo San Vidal poi occupato dal giardino. La pianta del 1808 individua la particella 763, ma la casa è tagliata dal margine del dipinto. La sua esatta posizione sulla particella resta incerta."
       },
       "next": {
-        "en": "Identify an ordinary frontage in a dated view and check its openings and neighbouring properties against the register entry and parcel. Confirm reuse terms before publishing linked records.",
-        "it": "Identificare un prospetto ordinario in una veduta datata e confrontarne le aperture e gli immobili confinanti con la voce di registro e la particella. Verificare le condizioni di riuso prima di pubblicare le voci collegate."
+        "en": "Compare the original San Vidal fiscal declaration and the garden acquisition plan for the adjoining property boundaries. Confirm EPFL terms before publishing any parcel-linked transcription.",
+        "it": "Confrontare la dichiarazione fiscale originale di San Vidal e la pianta di acquisizione del giardino per individuare i confini con le proprietà adiacenti. Verificare le condizioni EPFL prima di pubblicare trascrizioni collegate alle particelle."
       },
       "request": "20-epfl-1740-catastici-reuse-terms"
     },
@@ -338,7 +338,8 @@
       "it": "Vedute datate di fronti identificati che corrispondano a una voce dei Catastici e a una particella del 1808."
     },
     "notes": [
-      "research/notes/city/period-city-blocks.md"
+      "research/notes/city/period-city-blocks.md",
+      "research/notes/city/san-vidal-frontage-c1729.md"
     ]
   },
   {
@@ -529,12 +530,12 @@
       "priority": 6,
       "checked": "2026-12-09",
       "result": {
-        "en": "Of 56 roof envelopes checked against August 1996 and 9 July 1998, 39 were consistent across the two images and 17 were inconclusive.",
-        "it": "Su 56 sagome di tetti confrontate nelle riprese dell’agosto 1996 e del 9 luglio 1998, 39 risultavano coerenti e per 17 il confronto non era conclusivo."
+        "en": "All 17 inconclusive roofs have August 1996 and 9 July 1998 observations. They fall within the 1999 frames 45_1284 and 45_1285. Three photographs from 1997 did not identify any of the disputed roof parts.",
+        "it": "Per tutti i 17 tetti incerti si hanno riprese dell’agosto 1996 e del 9 luglio 1998. Tutti rientrano nei fotogrammi 45_1284 e 45_1285 del 1999. Tre fotografie del 1997 non hanno permesso di identificare gli elementi incerti."
       },
       "next": {
-        "en": "Start with the 17 inconclusive building IDs. Check a dated oblique or street photograph at each anchor for visible storeys and the extent of works on 17 September 1997.",
-        "it": "Partire dai 17 edifici dal confronto inconcludente. Cercare per ogni posizione una fotografia obliqua o da terra datata, verificando piani visibili e stato dei lavori al 17 settembre 1997."
+        "en": "Inspect the original IUAV frames at the 17 listed building IDs. For storeys, match the specific elevation in a dated street or oblique photograph.",
+        "it": "Esaminare gli originali IUAV nelle posizioni dei 17 edifici elencati. Per il numero dei piani identificare il singolo prospetto in una fotografia da terra o obliqua datata."
       },
       "request": "17-iuav-circe-original-aerial-frames"
     },
@@ -554,7 +555,8 @@
       "research/notes/districts/cannaregio.md",
       "research/notes/districts/castello.md",
       "research/notes/districts/dorsoduro.md",
-      "research/notes/districts/san-marco.md"
+      "research/notes/districts/san-marco.md",
+      "research/notes/city/aerial-shortlist-1997.md"
     ]
   },
   {

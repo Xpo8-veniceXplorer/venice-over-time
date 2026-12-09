@@ -33,7 +33,14 @@ const corroborated = new Map(Object.keys(eventCorroboration).map(id => ['period-
 // (public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json).
 const datedBy = new Map([['period-city-event-santa-maria-della-fava-rebuilt', [addReference('santa-maria-della-fava-corner-1758',
   'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 92', '',
-  'https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up')]]])
+  'https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up')]],
+  ['period-city-event-santa-maria-nova-demolished', [
+    addReference('santa-maria-nova-tassini', 'Giuseppe Tassini, Curiosità veneziane (1872), S. Maria Nova (Campo)', '',
+      'https://archive.org/details/bub_gb_O6jAykzH6-sC'),
+    addReference('santa-maria-nova-levi', 'Cesare Augusto Levi, I campanili di Venezia (1890), §124, p. 81', '',
+      'https://archive.org/details/icampanilidivene00levi/page/n82/mode/1up'),
+  ]],
+])
 /** @param {string[]} ids */
 const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? []), ...(datedBy.get(id) ?? [])])
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
@@ -44,7 +51,7 @@ const events = Object.fromEntries(Object.entries(table.events).map(([id, event])
     id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title,
     sourceIds: [sourceId, ...corroboration, ...(datedBy.get(sourceId) ?? [])],
     status: event.dateGrade === 'A' ? 'contemporary-record' : corroboration.length ? 'corroborated' : 'lead',
-    note: bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
+    note: event.note?.en && event.note.it && event.note.en !== event.note.it ? event.note : bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
   }]
 }))
