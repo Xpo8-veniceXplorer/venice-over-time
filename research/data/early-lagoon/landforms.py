@@ -150,8 +150,8 @@ LAND_FORMS = [
         (12.329,45.435),(12.331,45.431),(12.341,45.431),(12.349,45.434),(12.345,45.438),
         (12.337,45.436),(12.334,45.437),
     ]),
-    ("rivoalto-creeks", "Tidal channels between the Rivoalto islands", "Canali di marea tra le isole di Rivoalto",
-     "central2017 canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
+    ("rivoalto-creeks", "Illustrative tidal channels between the Rivoalto islands", "Canali di marea schematici tra le isole di Rivoalto",
+     "central2017 medieval-edges canals1200", (-1.35,-1.35,-1.35,-1.35,None,None,None), ARCHIPELAGO["channels"]),
     ("dorsoduro-flats", "Dorsoduro shore", "Riva di Dorsoduro", "central2017 central1999", (-.34,-.28,-.22,-.16,.39,.64), [
         (12.308,45.434),(12.315,45.425),(12.328,45.425),(12.34,45.428),(12.34,45.431),
         (12.322,45.434),
@@ -271,7 +271,7 @@ LAND_FORMS = [
 # later city come from the dated research instead.
 BATHYMETRY_ZONES = [
     ("lagoon-marshes", "Salt marshes", "Barene", "bathymetry2002 north2017", .12, "marshes"),
-    ("lagoon-channels", "Natural lagoon channels", "Canali naturali della laguna", "bathymetry2002 basins", -1.6, "channels"),
+    ("lagoon-channels", "Lagoon channels inferred from the 2002 survey", "Canali lagunari ipotizzati dal rilievo del 2002", "bathymetry2002 basins", -1.6, "channels"),
 ]
 # The footprints of the sites before 900. Channels have moved since, as at Sparesera, where the
 # 2002 channel runs over the excavated ground, so the derived channels keep clear of them.

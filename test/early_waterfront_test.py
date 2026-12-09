@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 from shapely import affinity, box, get_parts, union_all
-from shapely.geometry import LineString, Point, shape
+from shapely.geometry import LineString, Point, Polygon, shape
 
 DATA = Path(__file__).resolve().parents[1] / "research" / "data"
 METRES_PER_DEGREE = math.pi * 6371008.8 / 180
@@ -54,6 +54,26 @@ class MedievalWaterfrontTest(unittest.TestCase):
                 extent = union_all(polygons)
                 self.assertLess(abs(sum(p.area for p in polygons) - extent.area), .01)
                 self.assertLess(extent.symmetric_difference(self.extent).area, .01)
+
+    def test_modern_dredged_channels_are_excluded_before_900(self):
+        # Independent Rivoalto review polygon. Allow one 10 m survey cell at the
+        # simplified boundary. The previous terrain included 0.446 km² of this port.
+        port = project(Polygon([(12.2985, 45.4335), (12.3030, 45.4440), (12.3110, 45.4445),
+                                (12.3185, 45.4395), (12.3150, 45.4330), (12.3100, 45.4316),
+                                (12.3040, 45.4316)]))
+        removed = [(12.3300, 45.3330), (12.26345, 45.4000), (12.2824, 45.4450),
+                   (12.3080, 45.4520), (12.2490, 45.4070)]
+        kept = [(12.3270, 45.4280), (12.3020, 45.3530)]
+        channels = {"2002": project(shape(load("early-lagoon/bathymetry-2002.json")["channels"]))}
+        for era in ("421", "c540", "c700", "c840"):
+            channels[era] = next(geom for f, geom in self.terrain[era] if f["zone"] == "lagoon-channels")
+        for era, geom in channels.items():
+            with self.subTest(era=era):
+                self.assertLess(geom.intersection(port).area, 100)
+                for point in removed:
+                    self.assertFalse(geom.covers(project(Point(*point))), point)
+                for point in kept:
+                    self.assertTrue(geom.contains(project(Point(*point))), point)
 
     def test_waterfront_chronology(self):
         for era, terrain in self.terrain.items():

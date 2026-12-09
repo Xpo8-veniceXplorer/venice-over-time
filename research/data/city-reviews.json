@@ -137,14 +137,14 @@
       "record": "/reviews/district-audits/rivoalto-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+      "date": "2026-12-09",
       "note": {
-        "en": "Corrections required after the terrain redraw. Nine of the 10 terrain records hold in their grades, sources and Italian notes, the reader’s 10 cells and 4.06 km² match the polygon audit and the flag record, and the row has no site. The shared 421-lagoon-channels-1 record still draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel, port works of 1869–1880 and 1958–62, as natural channels at position C, against its own note; removing them needs a terrain regeneration, not a city re-bake.",
-        "it": "Correzioni necessarie dopo il ridisegno del terreno. Nove delle 10 schede di terreno reggono per gradi, fonti e note italiane, le 10 unità e i 4,06 km² del testo coincidono con la verifica dei poligoni e con la segnalazione, e la sezione non ha siti. La scheda condivisa 421-lagoon-channels-1 disegna però ancora come canali naturali, con posizione C e contro la sua stessa nota, circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto, opere portuali del 1869–1880 e del 1958–62; per toglierli serve rigenerare il terreno, non rielaborare la città."
+        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 4.11 km² in this row.",
+        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 4,11 km²."
       },
-      "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-port.json"
     }
   },
   "lido-mainland-edge/421": {
@@ -189,14 +189,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s two sensitive records covering 46.6 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le due schede sensibili indicate nel testo, per 46,6 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 2 water-sensitive cells cover 46.6 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+        "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 2 unità sensibili al livello marino coprono 46,6 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-421-archaeology-recheck-port.json"
     }
   },
   "northern-lagoon/421": {
@@ -241,14 +241,14 @@
       "record": "/reviews/district-audits/northern-lagoon-421-independent-recheck.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Northern lagoon (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent northern lagoon archaeology re-check",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 23 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s ten sensitive records covering 67.6 km² match the polygon audit, and all 12 site records keep their terrain record and classes at low, working and high water. Corrections are required in the 2002 channel record. It keeps straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, outside this row’s views, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 23 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le dieci schede sensibili indicate nel testo, per 67,6 km², corrispondono alla verifica dei poligoni e tutte le 12 evidenze rappresentate mantengono la scheda di terreno e le classi con acqua bassa, di riferimento e alta. Servono correzioni nella scheda dei canali del 2002. Conserva resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, fuori dalle viste di questa sezione, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 10 sensitive records out of 23 (67.6 km²), and all 12 site records retain their terrain classes at low, working and high water. The San Francesco palisade still lies mainly on the schematic bank and overlaps its adjoining marsh by 0.12%.",
+        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 10 delle 23 unità cambiano classe (67,6 km²), come riportato nel testo. Tutte le 12 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. La palizzata di San Francesco resta per lo più sul suolo schematico della sponda e ricade per lo 0,12% sulla barena adiacente."
       },
-      "record": "/reviews/district-audits/northern-lagoon-421-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/northern-lagoon-421-archaeology-navigation-recheck.json"
     }
   },
   "giudecca/1846": {
@@ -371,14 +371,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c540-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Northern lagoon (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent northern lagoon archaeology re-check",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 25 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s twelve sensitive records covering 66.5 km² match the polygon audit, and all 15 site records keep their terrain record and classes at low, working and high water. Corrections are required in the 2002 channel record. It keeps straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, outside this row’s views, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 25 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le dodici schede sensibili indicate nel testo, per 66,5 km², corrispondono alla verifica dei poligoni e tutte le 15 evidenze rappresentate mantengono la scheda di terreno e le classi con acqua bassa, di riferimento e alta. Servono correzioni nella scheda dei canali del 2002. Conserva resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, fuori dalle viste di questa sezione, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 12 sensitive records out of 25 (67.2 km²), and all 15 site records retain their terrain classes at low, working and high water. The alternative timber-housing reading at Torcello remains on land in all three scenarios. The Sparesera courtyard remains on modelled tidal flat.",
+        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 12 delle 25 unità cambiano classe (67,2 km²), come riportato nel testo. Tutte le 15 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. La lettura alternativa delle abitazioni lignee di Torcello resta su terreno emerso in tutti e tre gli scenari. Il cortile di Sparesera rimane sulla velma del modello."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-archaeology-navigation-recheck.json"
     }
   },
   "lido-mainland-edge/c540": {
@@ -423,14 +423,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c540-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s three sensitive records covering 95.9 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, and a straight cut off Fusina, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le tre schede sensibili indicate nel testo, per 95,9 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, oltre a un taglio rettilineo presso Fusina, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 3 water-sensitive cells cover 97.1 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+        "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 3 unità sensibili al livello marino coprono 97,1 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c540-archaeology-recheck-port.json"
     }
   },
   "lido-mainland-edge/c700": {
@@ -475,14 +475,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c700-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s three sensitive records covering 95.1 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, and a straight cut off Fusina, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le tre schede sensibili indicate nel testo, per 95,1 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, oltre a un taglio rettilineo presso Fusina, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 3 water-sensitive cells cover 96.3 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+        "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 3 unità sensibili al livello marino coprono 96,3 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c700-archaeology-recheck-port.json"
     }
   },
   "lido-mainland-edge/c840": {
@@ -527,14 +527,14 @@
       "record": "/reviews/district-audits/lido-mainland-edge-c840-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Lido and mainland edge (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 11 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s three sensitive records covering 94.9 km² match the polygon audit, and the row still has no site record. Corrections are required in the 2002 channel record. The record draws, as natural channels, straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, and a straight cut off Fusina, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 11 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le tre schede sensibili indicate nel testo, per 94,9 km², corrispondono alla verifica dei poligoni e la sezione continua a non avere siti. Servono correzioni nella scheda dei canali del 2002. La scheda rappresenta come canali naturali resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, oltre a un taglio rettilineo presso Fusina, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 3 water-sensitive cells cover 96.1 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+        "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 3 unità sensibili al livello marino coprono 96,1 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
       },
-      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-port.json"
     }
   },
   "castello/1913": {
@@ -663,14 +663,14 @@
       "record": "/reviews/district-audits/rivoalto-c700-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+      "date": "2026-12-09",
       "note": {
-        "en": "Corrections required after the terrain redraw. All five sites keep their working-water class and none stands in a channel, Ca’ Foscari and Malibran now stand on the marsh islands, and the 10 records match the flag record’s 2 sensitive records and 4.79 km². Two records fail: c700-rivoalto-creeks-1 grades position C where the same rii are D in 421 and c. 540 and the Grand Canal channel is D, and the shared c700-lagoon-channels-1 draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel as natural channels; the grade needs no re-bake, the channels a terrain regeneration.",
-        "it": "Correzioni necessarie dopo il ridisegno del terreno. I cinque siti mantengono la classe del livello di riferimento e nessuno sta in un canale, Ca’ Foscari e Malibran stanno ora sulle barene di Rivoalto, e le 10 schede coincidono con le 2 schede sensibili e i 4,79 km² della segnalazione. Due schede non reggono: c700-rivoalto-creeks-1 assegna posizione C, mentre gli stessi rii sono D nel 421 e nel 540 circa e il canale del Canal Grande è D, e la scheda condivisa c700-lagoon-channels-1 disegna come canali naturali circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto; il grado non richiede una nuova elaborazione, i canali una rigenerazione del terreno."
+        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 2 terrain records change water class over 5.06 km² in this row.",
+        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 2 unità cambiano classe al variare del livello dell’acqua, per 5,06 km²."
       },
-      "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck-port.json"
     }
   },
   "rivoalto/c840": {
@@ -715,14 +715,14 @@
       "record": "/reviews/district-audits/rivoalto-c840-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+      "date": "2026-12-09",
       "note": {
-        "en": "Corrections required after the terrain redraw. Ca’ Foscari, Malibran and the Olivolo castle now stand on marsh rather than tidal flat, the Olivolo cathedral and part of the San Lorenzo vineyards on land, no site stands in a channel, and the 12 records match the flag record’s 2 sensitive records and 2.03 km². Two records fail: c840-rivoalto-creeks-1 grades position C where the same rii are D in 421 and c. 540 and the Grand Canal channel is D, and the shared c840-lagoon-channels-1 draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel as natural channels; the grade needs no re-bake, the channels a terrain regeneration.",
-        "it": "Correzioni necessarie dopo il ridisegno del terreno. Ca’ Foscari, Malibran e il castello di Olivolo stanno ora su barena anziché su velma, la cattedrale di Olivolo e parte delle vigne di San Lorenzo su terra emersa, nessun sito sta in un canale e le 12 schede coincidono con le 2 schede sensibili e i 2,03 km² della segnalazione. Due schede non reggono: c840-rivoalto-creeks-1 assegna posizione C, mentre gli stessi rii sono D nel 421 e nel 540 circa e il canale del Canal Grande è D, e la scheda condivisa c840-lagoon-channels-1 disegna come canali naturali circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto; il grado non richiede una nuova elaborazione, i canali una rigenerazione del terreno."
+        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 2 terrain records change water class over 2.08 km² in this row.",
+        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 2 unità cambiano classe al variare del livello dell’acqua, per 2,08 km²."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json"
     }
   },
   "rivoalto/c540": {
@@ -767,14 +767,14 @@
       "record": "/reviews/district-audits/rivoalto-c540-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Rivoalto (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+      "date": "2026-12-09",
       "note": {
-        "en": "Corrections required after the terrain redraw. Nine of the 10 terrain records hold in their grades, sources and Italian notes, the row matches the flag record’s 5 sensitive records and 6.69 km², the reader gives no local count, and the row has no site. The shared c540-lagoon-channels-1 record still draws about 0.45 km² of the Stazione Marittima basins and the Tronchetto channel, port works of 1869–1880 and 1958–62, as natural channels at position C, against its own note; removing them needs a terrain regeneration, not a city re-bake.",
-        "it": "Correzioni necessarie dopo il ridisegno del terreno. Nove delle 10 schede di terreno reggono per gradi, fonti e note italiane, la sezione coincide con le 5 schede sensibili e i 6,69 km² della segnalazione, il testo non indica conteggi locali e la sezione non ha siti. La scheda condivisa c540-lagoon-channels-1 disegna però ancora come canali naturali, con posizione C e contro la sua stessa nota, circa 0,45 km² dei bacini della Stazione Marittima e del canale del Tronchetto, opere portuali del 1869–1880 e del 1958–62; per toglierli serve rigenerare il terreno, non rielaborare la città."
+        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 6.96 km² in this row.",
+        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 6,96 km²."
       },
-      "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-port.json"
     }
   },
   "san-marco/1997": {
@@ -885,14 +885,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c700-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Northern lagoon (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent northern lagoon archaeology re-check",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 24 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s ten sensitive records covering 66.6 km² match the polygon audit, and all 6 site records keep their terrain record and classes at low, working and high water. Corrections are required in the 2002 channel record. It keeps straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, outside this row’s views, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 24 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le dieci schede sensibili indicate nel testo, per 66,6 km², corrispondono alla verifica dei poligoni e tutte le 6 evidenze rappresentate mantengono la scheda di terreno e le classi con acqua bassa, di riferimento e alta. Servono correzioni nella scheda dei canali del 2002. Conserva resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, fuori dalle viste di questa sezione, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 10 sensitive records out of 24 (67.3 km²), and all 6 site records retain their terrain classes at low, working and high water. The Ammiana cemetery and the Torcello site markers remain on modelled land at all three levels.",
+        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 10 delle 24 unità cambiano classe (67,3 km²), come riportato nel testo. Tutte le 6 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. Il cimitero di Ammiana e i simboli dei siti di Torcello restano su terreno emerso in tutti e tre gli scenari."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-navigation-recheck.json"
     }
   },
   "northern-lagoon/c840": {
@@ -937,14 +937,14 @@
       "record": "/reviews/district-audits/northern-lagoon-c840-editor.json"
     },
     "archaeology": {
-      "status": "corrections-required",
-      "reviewer": "Archaeology re-check after the terrain redraw · Northern lagoon (Claude)",
-      "date": "2026-12-08",
+      "status": "passed",
+      "reviewer": "Independent northern lagoon archaeology re-check",
+      "date": "2026-12-09",
       "note": {
-        "en": "Re-check after the terrain redraw. The 24 terrain records keep their earlier grades, sources, surfaces and classes, apart from the open basin, now shallow tidal flat, and the two new records from the 2002 survey. The reader’s eleven sensitive records covering 72.4 km² match the polygon audit, and both site records keep their terrain record and classes at low, working and high water. Corrections are required in the 2002 channel record. It keeps straight remnants of the Malamocco–Marghera and Vittorio Emanuele III ship canals and the port basins west of the town, outside this row’s views, although its note says dredged channels are left out. Its position grade C rests on a claim of channel persistence that no cited source supports. Both fixes change only the early terrain and need no city re-bake.",
-        "it": "Riverifica dopo il ridisegno del terreno. Le 24 schede di terreno mantengono gradi, fonti, quote e classi precedenti, salvo il bacino aperto, ora velma poco profonda, e le due nuove schede tratte dal rilievo del 2002. Le undici schede sensibili indicate nel testo, per 72,4 km², corrispondono alla verifica dei poligoni e entrambe le evidenze rappresentate mantengono la scheda di terreno e le classi con acqua bassa, di riferimento e alta. Servono correzioni nella scheda dei canali del 2002. Conserva resti rettilinei dei canali navigabili Malamocco–Marghera e Vittorio Emanuele III e dei bacini portuali a ovest della città, fuori dalle viste di questa sezione, benché la nota dichiari esclusi i canali scavati. Il suo grado C per la posizione si fonda su una persistenza dei canali che nessuna fonte citata sostiene. Entrambe le correzioni riguardano solo il terreno antico e non richiedono una nuova elaborazione della città."
+        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 11 sensitive records out of 24 (73.1 km²), and all 2 site records retain their terrain classes at low, working and high water. The Torcello church and baptistery markers remain on modelled land at all three levels.",
+        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 11 delle 24 unità cambiano classe (73,1 km²), come riportato nel testo. Tutte le 2 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. I simboli della chiesa e del battistero di Torcello restano su terreno emerso in tutti e tre gli scenari."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-recheck-redraw.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-navigation-recheck.json"
     }
   },
   "dorsoduro/c1346": {

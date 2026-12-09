@@ -2,6 +2,8 @@
 
 This page checks each acceptance item in the [delivery plan](citywide-3d-delivery-plan.md) against `origin/main` at `451a0c1d` on 29 November 2026. **Status** is *done*, *gap* (an agent can close it) or *human-only* (it needs a person, listed in [human-only actions](human-actions.md)). Where an item has both an agent part and a person's part, the row names both. Recheck the gaps after the last bake.
 
+The live [area–edition register](../research/data/city-reviews.json) and the research directory’s **Areas by date** view include subsequent decisions. The view calculates acceptance from the required stages for each edition and shows the latest recorded decision date.
+
 ## Progress since this audit (coordinator, 29 November 2026)
 
 The tables below show the state at `451a0c1d`. These items have changed since:

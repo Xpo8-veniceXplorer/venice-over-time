@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { checkSampledEaves } from '../scripts/check-sampled-eaves.mjs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
 import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
@@ -48,7 +50,13 @@ test('an area–edition gathers its own files and the citywide files for its dat
   assert.deepEqual(fileCovers(fixture, fixture.datasets[0]), ['giudecca/1846', 'giudecca/1500'])
 })
 
-test('review status follows the independent stage', () => {
+test('review status follows every stage required by the edition', () => {
+  const passed = { status: 'passed' }
+  const corrections = { status: 'corrections-required' }
+  assert.equal(reviewStatus({ independent: passed, archaeology: corrections }, '421'), 'corrections')
+  assert.equal(reviewStatus({ independent: passed }, 'c700'), 'pending')
+  assert.equal(reviewStatus({ independent: passed, archaeology: passed }, 'c840'), 'passed')
+  assert.equal(reviewStatus({ independent: passed }, 'c1200'), 'passed')
   assert.equal(reviewStatus({ independent: { status: 'passed' } }), 'passed')
   assert.equal(reviewStatus({ independent: { status: 'corrections-required' }, research: { status: 'passed' } }), 'corrections')
   assert.equal(reviewStatus({ research: { status: 'passed' } }), 'pending')
@@ -92,6 +100,14 @@ test('the built index links every source to the files that cite it and withholds
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
   assert.equal(index.areaEditions.length, 86)
+  const report = checkSampledEaves()
+  assert.equal(index.sampledEaves.run, report.run)
+  for (const [era, counts] of Object.entries(index.sampledEaves.editions)) {
+    const drawn = report.results.filter(row => row.edition === era)
+    assert.equal(counts.walls, drawn.length)
+    assert.equal(counts.linked, drawn.filter(row => row.eavesM !== undefined).length)
+    assert.equal(counts.matching, drawn.filter(row => row.differenceM === 0).length)
+  }
 })
 
 test('the map links into the research page by id, beside its own language', async () => {
@@ -133,4 +149,17 @@ test('an area page opens the map on that area, not on Rialto', async () => {
     assert.notDeepEqual(state.camera.center, rialto, key)
   }
   assert.match(areaMapQuery(index, 'lido-mainland-edge/c540', true), /area=lido-mainland-edge/)
+})
+
+test('priority questions appear first and point to the existing enquiry', () => {
+  const index = buildIndex()
+  const priorities = index.gaps.filter(gap => gap.work)
+  assert.ok(priorities.length)
+  assert.deepEqual(index.gaps.slice(0, priorities.length), priorities)
+  const actions = readFileSync(new URL('../docs/human-actions.md', import.meta.url), 'utf8')
+  const headings = new Set(renderNote('docs/human-actions.md', actions).headings.map(heading => heading.id))
+  for (const gap of priorities) {
+    assert.ok(filterGaps(index, { ...parseRoute(''), q: gap.id }).includes(gap))
+    if (gap.work.request) assert.ok(headings.has(gap.work.request), gap.id + ' archive request')
+  }
 })

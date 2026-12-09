@@ -1,0 +1,204 @@
+{
+  "area": "rivoalto",
+  "edition": "421",
+  "key": "rivoalto/421",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 4.11 km² in this row.",
+    "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 4,11 km²."
+  },
+  "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-port.json",
+  "scope": "Focused re-check of the failed shared channel and its effects on coverage, water sensitivity and the affected sites. Includes the position grade of the Rivoalto creeks. Other decisions in the preceding archaeology review stand.",
+  "provenance": "An independent reviewer measured the final terrain against the previous review polygon and inspected the reader output in both languages. The reviewer did not build the terrain or sign earlier decisions.",
+  "reviewedRevision": "a70ab616cf2c8efb465fbb024f553d3f0009b2a1",
+  "reviewedFiles": {
+    "research/data/early-lagoon/geometry.json": "85372663af52596470a890a2472b37b593c5ee0497dd5ff8171b7b95973aa236",
+    "research/data/early-lagoon/bathymetry-2002.json": "55df5e1dc752ceb6d3ab6c7a42b73a07b600ceab9b4010e9a252a8cb71dc9f30",
+    "research/data/early-lagoon/sources.json": "e85e7bf467d3ecaf0586bd7fa8fefc202c32b5200f14fb29cd405ee63a9ddbbe",
+    "src/early-landscape.js": "796d15d6ba075e08d3300236e23f3f05ddb317e08349a77d76cbe4b7f7fefb40",
+    "src/copy.js": "b9ce037e083eaa35553621e8929492b523cd9456ad1dc75b0aaeca4f3d7b7344"
+  },
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-redraw.json",
+    "status": "corrections-required"
+  },
+  "checks": [
+    {
+      "id": "lagoon-channels-dredged",
+      "record": "421-lagoon-channels-1",
+      "result": "passed",
+      "comparisonRevision": "6bf88d77dfa640193d8f3c93b5a8026ef3c5b68b",
+      "polygonWgs84": [
+        [
+          12.2985,
+          45.4335
+        ],
+        [
+          12.303,
+          45.444
+        ],
+        [
+          12.311,
+          45.4445
+        ],
+        [
+          12.3185,
+          45.4395
+        ],
+        [
+          12.315,
+          45.433
+        ],
+        [
+          12.31,
+          45.4316
+        ],
+        [
+          12.304,
+          45.4316
+        ]
+      ],
+      "areaBeforeM2": 445771.96,
+      "areaAfterM2": 92.48,
+      "areaBeyond10mInsideM2": 0,
+      "method": "Intersected the channel layer with the seven-vertex polygon recorded by the 8 December review. Areas use the polygon audit’s local scale. The 10 m inward buffer uses UTM zone 33N. A before-and-after plan view of the layer at the port confirms that the rectilinear basins have disappeared.",
+      "reassignedTerrain": {
+        "dorsoduro-flats": {
+          "m2": 43164.6,
+          "classes": [
+            "mudflat",
+            "mudflat",
+            "channel"
+          ]
+        },
+        "rivoalto-flats": {
+          "m2": 262708.9,
+          "classes": [
+            "mudflat",
+            "mudflat",
+            "mudflat"
+          ]
+        },
+        "western-flats": {
+          "m2": 139806.0,
+          "classes": [
+            "mudflat",
+            "mudflat",
+            "mudflat"
+          ]
+        }
+      },
+      "waterOrder": [
+        "low",
+        "working",
+        "high"
+      ]
+    },
+    {
+      "id": "liberta-parallel-strip",
+      "record": "421-lagoon-channels-1",
+      "result": "passed",
+      "sectionLineWgs84": [
+        [
+          12.293,
+          45.4592
+        ],
+        [
+          12.3,
+          45.4558
+        ],
+        [
+          12.309,
+          45.4515
+        ],
+        [
+          12.316,
+          45.4478
+        ]
+      ],
+      "bufferEachSideM": 70,
+      "beforeM2": 46533,
+      "afterM2": 0,
+      "method": "Clipped the 2002 channel record to a flat-ended corridor along the visible strip beside the bridge in UTM zone 33N."
+    },
+    {
+      "id": "proxy-grades",
+      "result": "passed",
+      "records": [
+        {
+          "id": "421-lagoon-channels-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            "landscape/bathymetry2002",
+            "landscape/basins"
+          ]
+        },
+        {
+          "id": "421-rivoalto-creeks-1",
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "D",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          },
+          "sources": [
+            "landscape/central2017",
+            "landscape/medieval-edges",
+            "landscape/canals1200"
+          ]
+        }
+      ],
+      "detail": "Read the live evidence cards in English and Italian at all three water levels. The 2002 survey locates modern bed forms. The c. 1200 waterways supply the geometry of the illustrative creeks. Both cards identify the dated source and grade the early course and date D."
+    },
+    {
+      "id": "stated-counts",
+      "result": "passed",
+      "terrainRecords": 10,
+      "sensitiveRecordsM2": {
+        "421-dorsoduro-flats-1": 1325335.1,
+        "421-olivolo-1": 759805.4,
+        "421-rivoalto-marsh-islands-1": 878058.2,
+        "421-rivoalto-north-1": 676206.9,
+        "421-rivoalto-south-1": 465747.6
+      },
+      "sensitiveAreaKm2": 4.11,
+      "lagoonSensitiveAreaM2": 71741862.51,
+      "detail": "Summed the areas of the Rivoalto-owned cells with different low and high classes. Checked the whole-lagoon total in the English and Italian edition notes. The 421 reader also gives 4.11 km² locally."
+    },
+    {
+      "id": "sites",
+      "result": "passed",
+      "records": [],
+      "waterOrder": [
+        "low",
+        "working",
+        "high"
+      ],
+      "detail": "The inventory has no dated site footprint in this row."
+    }
+  ],
+  "verdict": "passed",
+  "corrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 4.11 km² in this row.",
+      "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 4,11 km²."
+    },
+    "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-port.json"
+  }
+}

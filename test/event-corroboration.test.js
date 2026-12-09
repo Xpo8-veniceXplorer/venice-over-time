@@ -81,3 +81,20 @@ test('the San Cassiano site markers cite the 1847 account of the 1763 rebuilding
     assert.ok(JSON.stringify(source).includes(title))
   }
 })
+
+test('Santa Maria Nova’s 1846 card distinguishes the depicted shell from the demolition date', () => {
+  const data = readFileSync(new URL('../public/city/tiles/16/35014/23461.pbf', import.meta.url))
+  const layer = new VectorTile(new Pbf(Uint8Array.from(data))).layers.buildings
+  const wall = Array.from({ length: layer.length }, (_, i) => layer.feature(i).properties)
+    .find(p => p.building_id === 'epfl1808-7983' && p.first === 2 && p.tier === 'wall')
+  assert.equal(wall.date_grade, 'C')
+  const record = byId['santa-maria-nova-demolished']
+  for (const locale of ['en', 'it']) {
+    const html = featureCard('1846', 'ordinary-building', locale, wall)
+    const citation = html.split('<li>').find(row => row.split('</li>')[0].includes('href="' + record.primaryRecord.url + '"'))
+    assert.ok(citation)
+    assert.match(citation.split('</li>')[0], locale === 'en' ? /public domain/i : /pubblico dominio/i)
+    assert.ok(html.includes(record.dateNote[locale]))
+    assert.ok(html.includes(record.secondarySources[0].url) && html.includes(record.secondarySources[2].url))
+  }
+})

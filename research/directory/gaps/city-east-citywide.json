@@ -195,6 +195,19 @@
       "santa-croce/1846"
     ],
     "status": "source",
+    "work": {
+      "priority": 4,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The five-sheet manual comparison and the San Marco colour screen together examined 70 of 15,246 EPFL building polygons.",
+        "it": "Il confronto manuale su cinque fogli e il controllo cromatico a San Marco hanno esaminato complessivamente 70 dei 15.246 poligoni edilizi dell’EPFL."
+      },
+      "next": {
+        "en": "At Campo San Stae, extend the Santa Croce III comparison outwards from parcel 10912. Record each changed division, courtyard or loss, with the local registration error.",
+        "it": "A Campo San Stae estendere il confronto sul foglio Santa Croce III a partire dalla particella 10912. Registrare divisioni, corti e demolizioni con l’errore locale di registrazione."
+      },
+      "request": "1-asve-austrian-cadastre-sheets"
+    },
     "text": {
       "en": "From 1846 to 1913 ordinary buildings are the 1808 parcel walls carried forward, but they have not been compared sheet by sheet with the Austrian maps: the parcel review covered 21 manual cases on five sheets. The Cannaregio 1846 coverage note says that the Austrian sheets and local height checks remain to be reconciled.",
       "it": "Dal 1846 al 1913 gli edifici ordinari sono i muri delle particelle del 1808 riportati in avanti, ma non sono stati confrontati foglio per foglio con le mappe austriache: la verifica delle particelle ha riguardato 21 casi manuali su cinque fogli. La nota di copertura di Cannaregio 1846 indica che fogli austriaci e verifiche locali delle altezze restano da conciliare."
@@ -303,6 +316,19 @@
       "santa-croce/c1729"
     ],
     "status": "source",
+    "work": {
+      "priority": 5,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Canaletto’s NG127 places a house on the later garden side of Campo San Vidal. The 1808 plan identifies parcel 763, but the painting’s frame cuts off the house. Its exact position along the parcel remains open.",
+        "it": "Il dipinto NG127 di Canaletto colloca una casa sul lato di campo San Vidal poi occupato dal giardino. La pianta del 1808 individua la particella 763, ma la casa è tagliata dal margine del dipinto. La sua esatta posizione sulla particella resta incerta."
+      },
+      "next": {
+        "en": "Compare the original San Vidal fiscal declaration and the garden acquisition plan for the adjoining property boundaries. Confirm EPFL terms before publishing any parcel-linked transcription.",
+        "it": "Confrontare la dichiarazione fiscale originale di San Vidal e la pianta di acquisizione del giardino per individuare i confini con le proprietà adiacenti. Verificare le condizioni EPFL prima di pubblicare trascrizioni collegate alle particelle."
+      },
+      "request": "20-epfl-1740-catastici-reuse-terms"
+    },
     "text": {
       "en": "The 1500 and c. 1729 block groups give grade-C massing, typological eaves and frontage-aligned roofs. Grading individual ordinary frontages higher needs dated views aligned to a Catastico entry and an 1808 parcel, and building divisions, roof pitches, colours and materials still need local checks.",
       "it": "Nel 1500 e nel 1729 circa i gruppi di isolati forniscono volumi di grado C, gronde tipologiche e tetti allineati ai fronti. Per dare un grado più alto ai singoli fronti ordinari servono vedute datate allineate a una voce dei Catastici e a una particella del 1808, e partizioni, pendenze dei tetti, colori e materiali richiedono ancora verifiche locali."
@@ -312,7 +338,8 @@
       "it": "Vedute datate di fronti identificati che corrispondano a una voce dei Catastici e a una particella del 1808."
     },
     "notes": [
-      "research/notes/city/period-city-blocks.md"
+      "research/notes/city/period-city-blocks.md",
+      "research/notes/city/san-vidal-frontage-c1729.md"
     ]
   },
   {
@@ -499,6 +526,19 @@
       "santa-croce/1997"
     ],
     "status": "archive",
+    "work": {
+      "priority": 6,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "All 17 inconclusive roofs have August 1996 and 9 July 1998 observations. They fall within the 1999 frames 45_1284 and 45_1285. Three photographs from 1997 did not identify any of the disputed roof parts.",
+        "it": "Per tutti i 17 tetti incerti si hanno riprese dell’agosto 1996 e del 9 luglio 1998. Tutti rientrano nei fotogrammi 45_1284 e 45_1285 del 1999. Tre fotografie del 1997 non hanno permesso di identificare gli elementi incerti."
+      },
+      "next": {
+        "en": "Inspect the original IUAV frames at the 17 listed building IDs. For storeys, match the specific elevation in a dated street or oblique photograph.",
+        "it": "Esaminare gli originali IUAV nelle posizioni dei 17 edifici elencati. Per il numero dei piani identificare il singolo prospetto in una fotografia da terra o obliqua datata."
+      },
+      "request": "17-iuav-circe-original-aerial-frames"
+    },
     "text": {
       "en": "No aerial image from 1997 has been used to check buildings: Landsat’s 30 m pixels show only broad land and water, and the August 1996 orthophoto is available only through a viewing service. Full-resolution colour frames 1284–1286 of the flight of 31 August 1999, and any regional frames nearer 17 September 1997, have not been obtained.",
       "it": "Nessuna immagine aerea del 1997 è servita a verificare gli edifici: i pixel di 30 m di Landsat mostrano solo terra e acqua alla grande scala, e l’ortofoto dell’agosto 1996 è disponibile solo attraverso un servizio di consultazione. Non sono stati ottenuti i fotogrammi a colori 1284–1286 a piena risoluzione del volo del 31 agosto 1999, né eventuali fotogrammi regionali più vicini al 17 settembre 1997."
@@ -515,7 +555,8 @@
       "research/notes/districts/cannaregio.md",
       "research/notes/districts/castello.md",
       "research/notes/districts/dorsoduro.md",
-      "research/notes/districts/san-marco.md"
+      "research/notes/districts/san-marco.md",
+      "research/notes/city/aerial-shortlist-1997.md"
     ]
   },
   {
@@ -678,9 +719,22 @@
       "santa-croce/today"
     ],
     "status": "source",
+    "work": {
+      "priority": 7,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The sampled-wall check follows each surviving wall to its named CTRN eaves record. Agreement measures transfer into the map. Historical persistence and independent vertical accuracy require separate observations.",
+        "it": "Il controllo dei muri campionati risale per ciascun muro rimasto alla gronda CTRN identificata. La concordanza misura il trasferimento nella mappa. La persistenza storica e la precisione altimetrica indipendente richiedono osservazioni distinte."
+      },
+      "next": {
+        "en": "For walls without a link, obtain the original survey unit or a dated measured elevation. For 1997, verify persistence before carrying a later elevation back.",
+        "it": "Per i muri senza collegamento, reperire l’unità di rilievo originaria o una quota misurata e datata. Per il 1997 verificare la persistenza prima di retrodatare una quota successiva."
+      },
+      "request": "23-mase-pst-lidar-cells"
+    },
     "text": {
-      "en": "In the current fixed draw, 286 of the 670 sampled Today walls have no linked CTRN eaves, and none of the 322 sampled 1997 walls has a linked survey height. Their heights remain estimates until each is linked to a survey or graded to what the evidence supports.",
-      "it": "Nell’estrazione fissa attuale, 286 dei 670 muri di Oggi campionati non hanno una gronda CTRN collegata, e nessuno dei 322 muri campionati del 1997 ha un’altezza di rilievo collegata. Le loro altezze restano stime finché ciascuna non viene collegata a un rilievo o graduata secondo quanto le fonti sostengono."
+      "en": "Some sampled walls in 1997 and Today still lack a linked survey elevation. For 1997, a later survey also needs dated evidence that the building and its height persisted.",
+      "it": "Alcuni muri campionati nel 1997 e in Oggi sono ancora privi di una quota di rilievo collegata. Per il 1997 servono anche fonti datate che confermino la persistenza dell’edificio e della sua altezza fino al rilievo successivo."
     },
     "settle": {
       "en": "A survey height linked to each sampled wall, or a grade that states what the evidence supports.",
@@ -796,6 +850,19 @@
       "santa-croce/1846"
     ],
     "status": "source",
+    "work": {
+      "priority": 8,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Romanelli’s 1818 plan covers Guglie–Anconetta. It leaves the Cristo and Drio la Chiesa reaches open between the proposed 1818 and 1850 dates.",
+        "it": "La pianta di Romanelli del 1818 riguarda il tratto Guglie–Anconetta. Per i tratti del Cristo e di Drio la Chiesa restano possibili le date del 1818 e del 1850."
+      },
+      "next": {
+        "en": "Read each of the two reaches on the plan revised through 1846, then compare the dated Austrian sheet. Seek municipal works files for the actual fill date.",
+        "it": "Leggere separatamente i due tratti sulla pianta aggiornata al 1846 e confrontarli con il foglio austriaco datato. Cercare negli atti municipali la data dei lavori."
+      },
+      "request": "1-asve-austrian-cadastre-sheets"
+    },
     "text": {
       "en": "Several fills fall close to 1846 on either side. The Lista di Spagna and Pensieri fills take the majority date by default, and the Rio Terà del Cristo and Drio la Chiesa reaches of the Do Ponti are unresolved between 1818 and 1850, because Romanelli’s 1818 plan covers only the Guglie–Anconetta reach.",
       "it": "Diversi interramenti cadono a ridosso del 1846, prima o dopo. Per la Lista di Spagna e i Pensieri si adotta la data prevalente, e i tratti del Rio Terà del Cristo e di Drio la Chiesa dei Do Ponti restano incerti tra il 1818 e il 1850, perché la pianta di Romanelli del 1818 copre solo il tratto tra le Guglie e l’Anconetta."

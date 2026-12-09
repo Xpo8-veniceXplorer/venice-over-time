@@ -292,19 +292,32 @@
     "areaEditions": [
       "cannaregio/1846"
     ],
-    "status": "contested",
+    "status": "source",
+    "work": {
+      "priority": 1,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Combatti, sheet 4, depicts a building matching the apse and alignment of the larger component of 1808 parcel 3031. The smaller annex and use remain unresolved.",
+        "it": "Il foglio 4 dei Combatti raffigura un edificio con abside e orientamento corrispondenti al corpo maggiore della particella 3031 del 1808. Restano incerti l’annesso minore e l’uso."
+      },
+      "next": {
+        "en": "Search the municipal demolition permits and works accounts for Campo Santa Maria Nova in 1852–53. Distinguish the building from the earlier tower demolition.",
+        "it": "Cercare i permessi di demolizione e i conti municipali dei lavori del 1852–53 per campo Santa Maria Nova, distinguendo l’edificio dal campanile demolito in precedenza."
+      }
+    },
     "text": {
-      "en": "Was the Santa Maria Nova church demolished with its bell tower in January 1839, as Levi (1890) says, or in 1852–53, as Tassini and Wikipedia say? The atlas keeps 1852–53, but the conflict decides whether the church stands in 1846.",
-      "it": "La chiesa di Santa Maria Nova fu demolita con il campanile nel gennaio 1839, come scrive Levi (1890), o nel 1852–53, come riportano Tassini e Wikipedia? L’atlante mantiene il 1852–53, ma il conflitto decide se la chiesa sia in piedi nel 1846."
+      "en": "The 1846 Combatti survey supports the presence of the former church shell. Whether it was demolished in 1852 or 1853 remains open.",
+      "it": "Il rilievo dei Combatti sostiene la presenza dell’involucro dell’ex chiesa nel 1846. Resta da stabilire se fu demolito nel 1852 o nel 1853."
     },
     "settle": {
-      "en": "The Austrian Cannaregio sheet that shows the site.",
-      "it": "Il foglio austriaco di Cannaregio che mostra il sito."
+      "en": "A dated demolition contract, works account or contemporary report of completion.",
+      "it": "Un contratto di demolizione datato, un conto dei lavori o una notizia coeva del loro completamento."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/city/santa-maria-nova-1846.md"
     ]
   },
   {

@@ -1,6 +1,6 @@
 # Dated events for the citywide rebuild
 
-[`research/data/period-city/events.json`](../../data/period-city/events.json) lists 164 dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](../../../docs/citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../../../test/period-city-events.test.js) checks the schema.
+[`research/data/period-city/events.json`](../../data/period-city/events.json) lists dated changes to land, water, block extents or building presence that a rooftop camera would see. The citywide pipelines use it to carry the 1808 cadastre forward to 1846–1913 and back to 1500 and c. 1729, and to take 1997 back from the CTRN survey. It answers step 3 of [Research before modeling](../../../docs/citywide-3d-delivery-plan.md#research-before-modeling). [`test/period-city-events.test.js`](../../../test/period-city-events.test.js) checks the schema.
 
 ## Method
 
@@ -20,7 +20,7 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 **Kinds.** The seven kinds in the brief are used, plus `canal-cut` for four changes that turn land into water: the Rio Novo, the removal of the Arsenale Isolotto, the reopened Rio de la Crea and the three-way break of the Sacca San Biagio. None of the seven fits these, and a pipeline has to treat them as the reverse of a fill.
 
-**Date grades.** These follow the plan's [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard):
+**Date grades in the 29 November 2026 audit (`2f3c21c0`).** The directory recounts the grades from the event register for each published collection. The grades follow the plan's [accuracy standard](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard):
 
 - **A:** a primary record read online fixes the dates. The test enforces this. There are 12: the railway bridge, the Strada Nova from Santi Apostoli to Santa Sofia, Campo Manin, the Arsenale dry docks and their 1887–90 extension, Via XXII Marzo, the first Molino Stucky, the 1901–08 Pescheria, the collapse of the Santa Ternita bell tower, the stone Rialto bridge (1588–1591), and the fall and rebuilding of the San Marco campanile (1902, 1903–1912), from dated wire reports in the Library of Congress.
 - **B:** a dated depiction brackets the change, a study cites a specific dated record that was not read, or two independent secondary sources agree. Since the [source audit](event-sources-audit.md), this must hold at each end of the range, including the start of works. There are 38.
@@ -28,7 +28,7 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
-## Coverage
+## Coverage at the 29 November 2026 audit
 
 Each event goes into one bucket:
 

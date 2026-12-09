@@ -165,7 +165,7 @@ const rivoaltoTerrainGrades = {
   'c700-rivoalto-flats-1': { date: 'D' },
   'c700-rivoalto-north-1': { date: 'D' },
   'c700-rivoalto-south-1': { date: 'D' },
-  'c700-rivoalto-creeks-1': { date: 'D' },
+  'c700-rivoalto-creeks-1': { date: 'D', position: 'D' },
   'c700-rivoalto-marsh-islands-1': { date: 'D' },
   'c840-dorsoduro-flats-1': { date: 'D' },
   'c840-olivolo-1': { date: 'D' },
@@ -174,7 +174,7 @@ const rivoaltoTerrainGrades = {
   'c840-rivoalto-flats-1': { date: 'D' },
   'c840-rivoalto-north-1': { date: 'D' },
   'c840-rivoalto-south-1': { date: 'D' },
-  'c840-rivoalto-creeks-1': { date: 'D' },
+  'c840-rivoalto-creeks-1': { date: 'D', position: 'D' },
   'c840-rivoalto-marsh-islands-1': { date: 'D' },
   'c840-san-marco-settlement-ground-1': { date: 'D' },
   'c840-san-marco-tidal-basin-1': { date: 'D', position: 'D' },
@@ -183,15 +183,14 @@ const rivoaltoTerrainGrades = {
 const before900 = new Set(['421', 'c540', 'c700', 'c840'])
 
 // Before 900 the channels and salt marshes of the 2002 survey (research/data/early-lagoon/bathymetry.py).
-// Main channels can keep their broad course for centuries; the marshes have shrunk since 1927.
 const bathymetryGrades = {
-  'lagoon-channels': { position: 'C', date: 'D' },
+  'lagoon-channels': { position: 'D', date: 'D' },
   'lagoon-marshes': { position: 'D', date: 'D' },
 }
 const bathymetryNotes = {
   'lagoon-channels': {
-    en: 'The natural channels of the 2002 lagoon survey, leaving out those dredged since the nineteenth century. Main lagoon channels can keep their broad course for centuries, so their position stands in for the channels of this edition (C). Their outlines, widths and beds are those of 2002 and schematic here (D), and no source dates them to this edition (D).',
-    it: 'I canali naturali del rilievo lagunare del 2002, esclusi quelli scavati dal XIX secolo. I principali canali lagunari possono conservare a lungo il loro corso generale, perciò la loro posizione rappresenta i canali di questa edizione (C). Perimetri, larghezze e fondali sono quelli del 2002, qui schematici (D), e nessuna fonte li data a questa edizione (D).',
+    en: 'The 2002 survey shows where channels lay on the modern lagoon bed. The model omits the identified port basins and dredged corridors. Dated cores or excavations would be needed to locate individual channels in this edition. Their positions, outlines, beds and dates are schematic (D).',
+    it: 'Il rilievo del 2002 documenta i tracciati dei canali sul fondale moderno. Il modello esclude i bacini portuali e i tratti dragati identificati. Per localizzare i singoli canali in questa edizione servirebbero carotaggi o scavi datati. Posizioni, perimetri, fondali e date sono schematici (D).',
   },
   'lagoon-marshes': {
     en: 'The salt marshes of the 2002 lagoon survey: ground above mean sea level. Between 1927 and 2002 the lagoon lost more than half its salt marsh, so these are a minimum. Position, outline, height and date are schematic for this edition (D).',
@@ -210,8 +209,8 @@ const archipelagoNotes = {
     it: 'Il suolo della città del 1200 circa, esteso come barena poco oltre i suoi limiti datati e diviso dai suoi canali. I rii sono letti come i canali tra le isole di barena della città più antica, perciò le isole li seguono (C). Perimetri, quota e data sono schematici (D).',
   },
   'rivoalto-creeks': {
-    en: 'The canals of c. 1200, drawn wider, as the tidal channels between the Rivoalto islands. The rii are read as the channels between the marsh islands of the early town. Widths, beds and date are schematic (D).',
-    it: 'I canali del 1200 circa, disegnati più larghi, come canali di marea tra le isole di Rivoalto. I rii sono letti come i canali tra le isole di barena della città più antica. Larghezze, fondali e data sono schematici (D).',
+    en: 'The model widens the waterways of the c. 1200 reconstruction to illustrate tidal channels between Rivoalto’s early islands. That later reconstruction uses the 1808 cadastre and records of canal fills. The courses before 900, widths, beds and dates are schematic (D).',
+    it: 'Il modello amplia i rii della ricostruzione del 1200 circa per rappresentare i canali di marea tra le antiche isole di Rivoalto. Quella ricostruzione si basa sul catasto del 1808 e sulle testimonianze degli interramenti. Per le edizioni anteriori al 900, tracciati, larghezze, fondali e date sono schematici (D).',
   },
   'rivoalto-north': {
     en: 'The drawn island ground, kept only where the c. 1200 town later stood and split by its canals, which are read as the channels between the early islands. Outlines, ground level and date are schematic (D).',

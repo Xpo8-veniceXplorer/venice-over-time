@@ -71,7 +71,7 @@ test('every event has ordered years, a grade and a source', () => {
     assert.ok(Number.isInteger(earliest) && Number.isInteger(latest), `${id}: integer years`)
     assert.ok(earliest <= latest && latest <= editionYears.at(-1), `${id}: ${earliest}–${latest}`)
     assert.ok(['A', 'B', 'C'].includes(dateGrade), `${id}: grade ${dateGrade}`)
-    assert.ok(event.dateNote.length > 0, `${id}: date note`)
+    assert.ok(typeof event.dateNote === 'string' ? event.dateNote.trim() : event.dateNote?.en?.trim() && event.dateNote?.it?.trim(), `${id}: date note`)
     if (primaryRecord === null) {
       assert.match(event.primaryRecordMissing, /^Primary record not found\. \S/, `${id}: missing-record reason`)
     } else {

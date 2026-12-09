@@ -1220,13 +1220,26 @@
       "santa-croce/c1346"
     ],
     "status": "source",
+    "work": {
+      "priority": 3,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "Paolino fol. 7r locates the Carità complex on the main bend. The 1500 woodcut shows a side opening. Neither resolves the medieval bank lines of water parcel 716.",
+        "it": "Il f. 7r di fra Paolino colloca la Carità sull’ansa principale. La xilografia del 1500 mostra un’imboccatura laterale. Le rive medievali della particella d’acqua 716 restano incerte."
+      },
+      "next": {
+        "en": "Read the branches beside San Luca and San Fantin on fol. 7r and compare with the 1500 print. Record identifiable junctions separately for each date.",
+        "it": "Leggere le diramazioni presso San Luca e San Fantin al f. 7r e confrontarle con la xilografia del 1500. Registrare gli incroci identificabili per ciascuna data."
+      },
+      "request": "3-marciana-fra-paolinos-plan-and-sabbadinos-brondolo-map"
+    },
     "text": {
-      "en": "No medieval canal reach has been checked against Fra Paolino’s plan or the 1500 woodcut, so every reach keeps position C.",
-      "it": "Nessun tratto di canale medievale è stato confrontato con la pianta di Fra Paolino o con la xilografia del 1500, perciò ogni tratto conserva la posizione C."
+      "en": "At the Carità, Fra Paolino locates the church beside the main bend and the 1500 woodcut shows a side channel. Its medieval banks and the courses of the other ordinary reaches remain inferred.",
+      "it": "Alla Carità fra Paolino colloca la chiesa accanto all’ansa principale e la xilografia del 1500 mostra un rio laterale. Le rive medievali e i tracciati degli altri rii ordinari restano dedotti."
     },
     "settle": {
-      "en": "A check of each reach against both depictions; a reach that either one shows could take position B.",
-      "it": "Un controllo di ciascun tratto sulle due raffigurazioni; un tratto che vi compare potrebbe ottenere la posizione B."
+      "en": "Identify both ends or the bank side from a depiction of the edition. Record separately any connection seen only in 1500.",
+      "it": "Identificare le estremità o la sponda in una raffigurazione coeva all’edizione. Registrare a parte i collegamenti visibili soltanto nel 1500."
     },
     "notes": [
       "research/notes/city/period-city-medieval-blocks.md"

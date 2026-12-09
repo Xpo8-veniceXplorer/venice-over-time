@@ -34,6 +34,18 @@
       "lido-mainland-edge/c1346"
     ],
     "status": "source",
+    "work": {
+      "priority": 9,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The nine McClennen–Housley rows retain a range of possible datum conversions. Some compiled altitudes differ by 0.21–0.30 m from the published survey.",
+        "it": "Le nove righe McClennen–Housley conservano più conversioni possibili del riferimento altimetrico. Alcune quote compilate differiscono di 0,21–0,30 m dal rilievo pubblicato."
+      },
+      "next": {
+        "en": "Recover the benchmark and tide correction for those nine rows. Refit low, working and high water and measure the land that changes class.",
+        "it": "Recuperare caposaldo e correzione di marea per le nove righe. Ricalcolare i tre scenari di livello e misurare il terreno che cambia classe."
+      }
+    },
     "text": {
       "en": "The low, working and high water levels of each edition come from a fit to measured index points and depend on an assumed datum conversion. Several compiled points have no verified survey tie, and their altitudes are given against “MSL”.",
       "it": "I livelli d’acqua bassa, di lavoro e alta di ogni edizione derivano da un adattamento a punti indice misurati e dipendono da una conversione di riferimento ipotizzata. Diversi punti raccolti non hanno un collegamento di rilievo verificato, e le loro quote sono riferite al livello medio del mare."
@@ -581,6 +593,19 @@
       "lido-mainland-edge/c1346"
     ],
     "status": "archive",
+    "work": {
+      "priority": 2,
+      "checked": "2026-12-09",
+      "result": {
+        "en": "The 2002 bathymetry records present channel relief. The archaeology reviews found modern dredging in the pre-900 reconstructions.",
+        "it": "La batimetria del 2002 registra il rilievo attuale dei canali. Le verifiche archeologiche hanno individuato scavi moderni nelle ricostruzioni anteriori al 900."
+      },
+      "next": {
+        "en": "Match the Madricardo–Donnici buried-channel lines to dated cores before assigning a course to any early edition.",
+        "it": "Confrontare i paleocanali di Madricardo e Donnici con carotaggi datati prima di attribuire un tracciato a una delle prime edizioni."
+      },
+      "request": "21-cnr-ismar-and-dendrodata-datasets"
+    },
     "text": {
       "en": "The Madricardo and Donnici palaeochannel layers and the Tommasini et al. terrain model of 1611 are available only on request. The dated buried channels in the lagoon base of the early editions depend on them.",
       "it": "Gli strati dei paleoalvei di Madricardo e Donnici e il modello del terreno del 1611 di Tommasini e colleghi sono disponibili solo su richiesta. Da essi dipendono i canali sepolti datati nella base lagunare delle edizioni antiche."

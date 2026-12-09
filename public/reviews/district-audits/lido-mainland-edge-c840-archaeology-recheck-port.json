@@ -1,0 +1,174 @@
+{
+  "area": "lido-mainland-edge",
+  "edition": "c840",
+  "key": "lido-mainland-edge/c840",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 3 water-sensitive cells cover 96.1 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+    "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 3 unità sensibili al livello marino coprono 96,1 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
+  },
+  "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-port.json",
+  "scope": "Focused re-check of the two failed channel items and their effects on sensitivity and the site inventory. The earlier findings for coastal landforms, archaeological absences and remaining schematic terrain still apply.",
+  "provenance": "Independent of the channel correction and all earlier signatories for this row.",
+  "reviewedRevision": "a70ab616cf2c8efb465fbb024f553d3f0009b2a1",
+  "reviewedFiles": {
+    "research/data/early-lagoon/geometry.json": "85372663af52596470a890a2472b37b593c5ee0497dd5ff8171b7b95973aa236",
+    "research/data/early-lagoon/bathymetry-2002.json": "55df5e1dc752ceb6d3ab6c7a42b73a07b600ceab9b4010e9a252a8cb71dc9f30",
+    "research/data/early-lagoon/sources.json": "e85e7bf467d3ecaf0586bd7fa8fefc202c32b5200f14fb29cd405ee63a9ddbbe",
+    "src/early-landscape.js": "796d15d6ba075e08d3300236e23f3f05ddb317e08349a77d76cbe4b7f7fefb40",
+    "src/early-editions.js": "dd800abdd6b360181fc008b3e85abe937f19e2762f27f273e0f23f857cbc5307"
+  },
+  "previousReview": {
+    "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-redraw.json",
+    "status": "corrections-required"
+  },
+  "checks": [
+    {
+      "id": "dredged-remnants",
+      "result": "passed",
+      "record": "c840-lagoon-channels-1",
+      "comparisonRevision": "6bf88d77dfa640193d8f3c93b5a8026ef3c5b68b",
+      "method": "Read the failed 8 December review and plotted the final and previous c. 540 channel layer side by side around each named cut. Selected straight boundary segments from the old geometry in the reported areas. For each edition measured how much of each fixed segment falls within 5 m of the old and new channel geometry (UTM zone 33N). The old 421 land mask already covered some of the Fusina segment. No checked segment persists at that tolerance.",
+      "edgeChecks": {
+        "Malamocco–Marghera, southern side": {
+          "lineWgs84": [
+            [
+              12.29946,
+              45.33963
+            ],
+            [
+              12.26447,
+              45.34622
+            ]
+          ],
+          "lengthM": 2838.9,
+          "beforeM": 2838.9,
+          "afterM": 0.0
+        },
+        "Malamocco–Marghera, opposite side": {
+          "lineWgs84": [
+            [
+              12.28819,
+              45.34511
+            ],
+            [
+              12.30891,
+              45.34134
+            ]
+          ],
+          "lengthM": 1677.4,
+          "beforeM": 1677.4,
+          "afterM": 0.0
+        },
+        "Northern branch": {
+          "lineWgs84": [
+            [
+              12.25791,
+              45.35276
+            ],
+            [
+              12.25391,
+              45.36388
+            ]
+          ],
+          "lengthM": 1275.2,
+          "beforeM": 1275.2,
+          "afterM": 0.0
+        },
+        "Vittorio Emanuele III": {
+          "lineWgs84": [
+            [
+              12.28932,
+              45.44145
+            ],
+            [
+              12.29784,
+              45.43699
+            ]
+          ],
+          "lengthM": 830.8,
+          "beforeM": 830.8,
+          "afterM": 0.0
+        },
+        "Libertà strip": {
+          "lineWgs84": [
+            [
+              12.30902,
+              45.4519
+            ],
+            [
+              12.30094,
+              45.45527
+            ]
+          ],
+          "lengthM": 734.8,
+          "beforeM": 734.8,
+          "afterM": 0.0
+        },
+        "Fusina": {
+          "lineWgs84": [
+            [
+              12.24117,
+              45.40736
+            ],
+            [
+              12.25314,
+              45.40591
+            ]
+          ],
+          "lengthM": 951.0,
+          "beforeM": 951.0,
+          "afterM": 0.0
+        }
+      },
+      "portCheck": {
+        "reference": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json",
+        "method": "Same reviewer independently clipped this shared channel layer to the 8 December Marittima–Tronchetto polygon.",
+        "beforeM2": 445771.96,
+        "afterM2": 92.48,
+        "remainingM2AtLeast10mInside": 0
+      }
+    },
+    {
+      "id": "channel-position-grade",
+      "result": "passed",
+      "position": "D",
+      "date": "D",
+      "detail": "Read the 2002 survey source and the illustrated low, working and high water cards in both languages. The cited survey records the modern bed. Sarretta et al. (2010), section on anthropogenic modifications and Table 1, document dredging and major industrial changes. Neither source locates an individual early channel; the English and Italian cards grade its pre-900 position D and identify the need for dated cores or excavations."
+    },
+    {
+      "id": "stated-counts",
+      "result": "passed",
+      "terrainRecords": 11,
+      "sensitiveIds": [
+        "c840-lagoon-marshes-1",
+        "c840-landward-marsh-1",
+        "c840-western-flats-1"
+      ],
+      "localSensitiveAreaM2": 96065065,
+      "lagoonSensitiveAreaM2": 127271993.47,
+      "detail": "Summed the polygon audit areas of all terrain records assigned to the Lido/mainland row whose low and high water classes differ. Both languages of the coverage panel match this local total to 0.1 km² and the edition notes match the lagoon-wide total to 0.01 km²."
+    },
+    {
+      "id": "sites-terrain-class",
+      "result": "passed",
+      "siteRecords": 0,
+      "detail": "The final polygon audit still records no dated site polygon in this row and no geometry error in the edition."
+    }
+  ],
+  "verdict": "passed",
+  "corrections": [],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of corrected channels · Lido and mainland edge",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The straight ship-canal remnants and western port basins identified on 8 December have been removed from the early channel layer. Its position and date now have grade D. The 3 water-sensitive cells cover 96.1 km² in this row, in agreement with the reader. The row contains no dated site polygon.",
+      "it": "I tratti rettilinei dei canali navigabili e i bacini portuali occidentali individuati l’8 dicembre sono stati rimossi dallo strato dei canali antichi. La posizione e la data hanno ora grado D. In questa sezione le 3 unità sensibili al livello marino coprono 96,1 km², come indicato nella scheda. Non vi sono poligoni di siti datati."
+    },
+    "record": "/reviews/district-audits/lido-mainland-edge-c840-archaeology-recheck-port.json"
+  }
+}

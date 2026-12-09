@@ -37,26 +37,38 @@ export function matchesQuery(fields, query) {
 const sourceFields = source => [source.title, source.creator, source.date, source.holder, source.url, source.note.en, source.note.it]
 const fileFields = entry => [entry.path, entry.title.en, entry.title.it, entry.summary.en, entry.summary.it]
 
-/** The editions and areas a source is used for, from the notes and data files that cite it. */
-export function sourceUse(index, source) {
-  const editions = new Set(), areas = new Set()
-  for (const ref of source.citedBy) {
-    const entry = ref[0] === 'n' ? index.notes[Number(ref.slice(1))] : ref[0] === 'd' ? index.datasets[Number(ref.slice(1))] : null
-    for (const id of entry?.editions ?? []) editions.add(id)
-    for (const id of entry?.areas ?? []) areas.add(id)
-  }
-  return { editions: index.editions.map(era => era.id).filter(id => editions.has(id)), areas: [...areas] }
-}
-
 const inScope = (entry, { era, district }) =>
   (!era || entry.editions.includes(era)) && (!district || entry.areas.includes(district))
 
-/** Sources that match the search, date, district and type filters, most cited first. */
+// A record with its own mapped scope can be cited inside a much broader register.
+const citedFiles = (index, source) => source.citedBy.map(ref =>
+  ref[0] === 'n' ? index.notes[Number(ref.slice(1))] : ref[0] === 'd' ? index.datasets[Number(ref.slice(1))] : null)
+  .filter(file => file && !source.uses?.some(use => use.registers?.includes(file.path)))
+
+const useScope = use => ({ editions: use.editions, areas: [use.area] })
+
+/** The editions and areas of the files and feature records citing a source. */
+export function sourceUse(index, source) {
+  const scopes = [...citedFiles(index, source), ...(source.uses ?? []).map(useScope)]
+  const editions = new Set(scopes.flatMap(scope => scope.editions))
+  return { editions: index.editions.map(era => era.id).filter(id => editions.has(id)), areas: [...new Set(scopes.flatMap(scope => scope.areas))] }
+}
+
+const textFields = text => typeof text === 'string' ? [text] : [text?.en, text?.it]
+const useFields = use => [use.feature, ...textFields(use.title), ...textFields(use.locator),
+  ...use.findings.flatMap(item => [item.attribute, ...textFields(item.label), ...textFields(item.note)])]
+
+/** Match a date and district on the same use, including citations from map cards. */
 export function filterSources(index, route) {
   return index.sources
     .map((source, i) => ({ source, i }))
-    .filter(({ source }) => (!route.type || source.type === route.type) && matchesQuery(sourceFields(source), route.q)
-      && ((!route.era && !route.district) || inScope(sourceUse(index, source), route)))
+    .filter(({ source }) => {
+      if (route.type && source.type !== route.type) return false
+      const fields = sourceFields(source)
+      const scoped = route.era || route.district
+      if (matchesQuery(fields, route.q) && (!scoped || citedFiles(index, source).some(file => inScope(file, route)))) return true
+      return (source.uses ?? []).some(use => inScope(useScope(use), route) && matchesQuery([...fields, ...useFields(use)], route.q))
+    })
     .sort((a, b) => b.source.citedBy.length - a.source.citedBy.length || a.source.title.localeCompare(b.source.title))
 }
 
@@ -72,7 +84,8 @@ export function filterGaps(index, route) {
   const [district, era] = [route.district, route.era]
   return index.gaps.filter(gap => (!route.status || gap.status === route.status)
     && (!district && !era || gap.areaEditions.some(key => (!district || key.startsWith(district + '/')) && (!era || key.endsWith('/' + era))))
-    && matchesQuery([gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions], route.q))
+    && matchesQuery([gap.id, gap.text.en, gap.text.it, gap.settle.en, gap.settle.it, gap.holder, ...gap.areaEditions,
+      gap.work?.result.en, gap.work?.result.it, gap.work?.next.en, gap.work?.next.it], route.q))
 }
 
 /** Places whose name, aliases or observations match the search. */
@@ -81,11 +94,7 @@ export function filterPlaces(index, route) {
     ...place.observations.flatMap(item => [item.title.en, item.title.it, item.text.en, item.text.it])], route.q))
 }
 
-/** passed, corrections or pending: the independent review stage of an area–edition. */
-export function reviewStatus(stages) {
-  const status = stages?.independent?.status
-  return status === 'passed' ? 'passed' : status === 'corrections-required' ? 'corrections' : 'pending'
-}
+export { reviewStatus } from '../review-status.js'
 
 /** Notes and data files about one area at one date, and the citywide ones for that date. */
 export function coveringFiles(index, key) {

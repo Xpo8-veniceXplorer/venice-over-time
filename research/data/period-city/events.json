@@ -10464,8 +10464,20 @@
       ],
       "earliest": 1852,
       "latest": 1853,
-      "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The demolition order was not located.",
+      "primaryRecord": {
+        "title": "Bernardo and Gaetano Combatti, Nuova planimetria della città di Venezia, surveyed 1846, published 1847, sheet 4 (BnF GE D-25454)",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121225973",
+        "depictedFeature": {
+          "id": "epfl1808-7983",
+          "edition": "1846",
+          "title": {
+            "en": "Santa Maria Nova’s former church shell on the 1846 survey",
+            "it": "L’involucro dell’ex chiesa di Santa Maria Nova nel rilievo del 1846"
+          }
+        },
+        "note": "Sheet 4, x 837–1255, y 4900–5322 of the 7920 × 5460 scan. An apse-ended building occupies the site of the larger church component on 1808 parcel 3031. The plan records the standing shell in 1846. No demolition order has been located.",
+        "inspected": true
+      },
       "secondarySources": [
         {
           "title": "Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, entry “S. Maria Nova (Campo)”",
@@ -10501,7 +10513,10 @@
         }
       ],
       "dateGrade": "C",
-      "dateNote": "1852 or 1853 in Tassini and the Wikipedia article, which cites Tassini, so they are not counted as independent. Levi (1890) instead has the church demolished with its bell tower in January 1839. The conflict decides the 1846 state; the Austrian Cannaregio sheet would settle it.",
+      "dateNote": {
+        "en": "The Combatti survey of 1846 shows an apse-ended building on the larger part of the former church parcel. The shell appears to have stood then. Its use, the smaller annex and the bell tower require separate evidence. Tassini gives 1853 for the demolition, and the encyclopaedia that follows him gives 1852. Levi’s January 1839 date for the church and tower conflicts with the depicted shell. The demolition range remains grade C.",
+        "it": "Il rilievo dei Combatti del 1846 rappresenta un fabbricato absidato sulla porzione maggiore della particella dell’ex chiesa. L’involucro risulta ancora in piedi a quella data. L’uso, l’annesso minore e il campanile richiedono riscontri distinti. Tassini data la demolizione al 1853 e l’enciclopedia che ne riprende il racconto al 1852. La data del gennaio 1839 indicata da Levi per chiesa e campanile contrasta con l’involucro raffigurato. L’intervallo della demolizione resta di grado C."
+      },
       "effect": {
         "before": [
           0,
@@ -10515,7 +10530,10 @@
           6,
           7
         ]
-      }
+      },
+      "repoEvidence": [
+        "research/notes/city/santa-maria-nova-1846.md"
+      ]
     },
     {
       "id": "anconetta-oratory-demolished",
