@@ -10,6 +10,7 @@ import { reviewStatus } from '../src/review-status.js'
 import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
+import { sampledEavesSummary } from './check-sampled-eaves.mjs'
 import { indexSourceUses } from './research-source-uses.mjs'
 
 export const githubBase = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
@@ -129,6 +130,12 @@ export function buildIndex(root = repoRoot) {
   const strip = entry => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== 'file'))
   const notes = directory.notes.map(strip).sort((a, b) => a.path.localeCompare(b.path))
   const datasets = directory.datasets.map(strip).sort((a, b) => a.path.localeCompare(b.path))
+  const eventPath = 'research/data/period-city/events.json'
+  const { events } = JSON.parse(readFileSync(join(root, eventPath), 'utf8'))
+  const grades = ['A', 'B', 'C'].map(grade => grade + ' ' + events.filter(event => event.dateGrade === grade).length).join(' · ')
+  const register = datasets.find(entry => entry.path === eventPath)
+  register.summary.en += ` This edition contains ${events.length} events. Date grades: ${grades}.`
+  register.summary.it += ` Questa edizione comprende ${events.length} eventi. Gradi di datazione: ${grades}.`
   const sources = directory.sources.map(strip).sort((a, b) => a.url.localeCompare(b.url))
   indexSourceUses(sources)
   const noteIndex = new Map(notes.map((entry, i) => [entry.path, i]))
@@ -150,6 +157,7 @@ export function buildIndex(root = repoRoot) {
     areas: (cameras => [...new Set(Object.keys(reviews).map(key => key.split('/')[0]))].map(id => ({ id, name: areaNames.get(id) ?? { en: id, it: id }, camera: cameras[id] })))(areaCameras(root, areaNames)),
     areaEditions: Object.entries(reviews).map(([key, stages]) => ({ key, stages, status: reviewStatus(stages, key.split('/')[1]) })),
     notes, datasets, sources,
+    sampledEaves: sampledEavesSummary(join(root, 'public'), root),
     gaps: directory.gaps.map(strip).sort((a, b) => (a.work?.priority ?? Infinity) - (b.work?.priority ?? Infinity) || a.id.localeCompare(b.id)),
     places: allPlaces.map(placeRecord),
   }

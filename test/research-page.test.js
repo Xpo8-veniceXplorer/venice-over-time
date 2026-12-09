@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
+import { checkSampledEaves } from '../scripts/check-sampled-eaves.mjs'
 import { buildIndex, githubBase, headingSlug, noteFile, noteLink, renderNote, researchAssets } from '../scripts/research-page.mjs'
 import { coveringFiles, fileCovers, filterGaps, filterSources, matchesQuery, parseRoute, reviewStatus, routeHref } from '../src/research/model.js'
 
@@ -99,6 +100,14 @@ test('the built index links every source to the files that cite it and withholds
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
   assert.equal(index.areaEditions.length, 86)
+  const report = checkSampledEaves()
+  assert.equal(index.sampledEaves.run, report.run)
+  for (const [era, counts] of Object.entries(index.sampledEaves.editions)) {
+    const drawn = report.results.filter(row => row.edition === era)
+    assert.equal(counts.walls, drawn.length)
+    assert.equal(counts.linked, drawn.filter(row => row.eavesM !== undefined).length)
+    assert.equal(counts.matching, drawn.filter(row => row.differenceM === 0).length)
+  }
 })
 
 test('the map links into the research page by id, beside its own language', async () => {
