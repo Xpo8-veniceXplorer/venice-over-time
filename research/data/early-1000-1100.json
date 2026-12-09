@@ -151,8 +151,8 @@
     {
       "id": "campanile-bell-chamber",
       "label": {
-        "en": "Campanile shaft raised to the level of the later bell chamber",
-        "it": "Fusto del campanile innalzato fino al livello della futura cella campanaria"
+        "en": "Campanile shaft under construction, elevation unresolved",
+        "it": "Fusto del campanile in costruzione, altezza non determinata"
       },
       "earliest": 939,
       "latest": 991,
@@ -163,7 +163,7 @@
       ],
       "grade": "C",
       "secondaryOnly": true,
-      "note": "Walls from 939–942; the shaft reached the level of the bell chamber in 979–991. The Procuratoria dates the raising to 60 m to 1148–1156 and the building of the bell chamber to 1156–1172, so neither edition has one. Dorigo dates the foundation block to the 10th century."
+      "note": "Walls from 939–942, and further work on the shaft in 979–991. How high the shaft stood by 991 is unresolved: the Procuratoria's wording ties that work to the level of the bell chamber, but it also dates the raising to 60 m to 1148–1156, before that chamber was built. The Procuratoria dates the raising to 60 m to 1148–1156 and the building of the bell chamber to 1156–1172, so neither edition has one. Dorigo dates the foundation block to the 10th century."
     },
     {
       "id": "rivoaltum-forum",
@@ -607,8 +607,8 @@
         "it": "Campanile"
       },
       "c1000": {
-        "en": "Shaft only, raised by 979–991 to the level where the bell chamber was later built. No bell chamber.",
-        "it": "Solo il fusto, innalzato entro il 979–991 fino al livello dove sarà poi costruita la cella campanaria. Nessuna cella campanaria."
+        "en": "Shaft only, with work dated 979–991 and its elevation unresolved. No bell chamber.",
+        "it": "Solo il fusto, con lavori datati al 979–991 e altezza non determinata. Nessuna cella campanaria."
       },
       "c1100": {
         "en": "The same shaft, without a bell chamber. It was raised to 60 m only in 1148–1156, and the bell chamber was built in 1156–1172.",
@@ -803,14 +803,16 @@
         "early-north"
       ],
       "coordinate": [
-        12.41924,
-        45.49837
+        12.41927,
+        45.49834
       ],
       "coordinateMethod": "Centroid of torcello-cathedral-first in early-north.json. The early-torcello marker lies about 250 m to the south-west and is not used.",
       "geometryRefs": {
         "c1000": {
           "file": "research/data/early-north.json",
-          "featureId": "torcello-cathedral-first"
+          "featureId": "torcello-cathedral-first",
+          "use": "location-only",
+          "note": "The early floor phase (864–867) locates the church. Its plan, elevation and roof in c. 1000 are unresolved, and no attribute of that phase is carried forward."
         },
         "c1100": {
           "file": "research/data/early-north.json",
