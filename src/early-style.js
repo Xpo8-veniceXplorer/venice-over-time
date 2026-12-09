@@ -8,6 +8,7 @@ import { roofMeshVolumes } from './early-roof-forms.js'
 import { castelloArsenaleBanks, earlySiteFeatures, santaCroceGround } from './early-sites.js'
 import { earlyTextureSprite, texture, texturesSupported } from './early-textures.js'
 import { gradeColors } from './grade-colors.js'
+import { shadowStep } from './key-light.js'
 import { arcadeModelsFor } from './grand-canal-arcades.js'
 import { palmieriHouse, palmieriTowers } from './early-palmieri-evidence.js'
 import { donatoBrickColour, donatoId } from './murano-donato.js'
@@ -66,6 +67,15 @@ function metresAtLeast(value, minimum, maximum = Infinity) {
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const width = ['interpolate', ['exponential', 2], ['zoom'], zoom(minimum), minimum, top, value * 2 ** top / 54900]
   return width
+}
+/**
+ * A ground offset of `metres` along an east and north direction, as map pixels at every zoom.
+ * @returns {import('maplibre-gl').ExpressionSpecification}
+ */
+function groundOffset(metres, [east, north]) {
+  const length = Math.hypot(east, north)
+  const at = (/** @type {number} */ zoom) => [east, -north].map(value => metres * value / length * 2 ** zoom / 54900)
+  return ['interpolate', ['exponential', 2], ['zoom'], 12, ['literal', at(12)], 18, ['literal', at(18)]]
 }
 // Wide shore strokes stay within the GeoJSON tiles' 128-pixel buffer, so they do
 // not end at tile edges: half of a 240-pixel line reaches 120 pixels.
@@ -132,6 +142,8 @@ export function earlyStyle(eraId, {
   const definiteLandscape = ['!=', ['get', 'uncertain'], true]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const ground = ['in', ['get', 'classification'], ['literal', ['land', 'marsh', 'mudflat']]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const banked = ['in', ['get', 'classification'], ['literal', ['land', 'marsh']]]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const classColor = ['match', ['get', 'classification'],
     'land', colors.land, 'marsh', colors.marsh, 'mudflat', colors.mudflat, channelColor]
@@ -207,6 +219,22 @@ export function earlyStyle(eraId, {
         'line-blur': metres(shallows * 0.07, 1),
       },
     })),
+    // The banks of the land and marsh stand above the water. Copies of each bank, shifted towards
+    // and away from the south-west key light, leave a lit rim on its sunward side and a shaded
+    // slope on the other. The bank widths are illustrative.
+    ...(terrainReference ? [] : [
+      { side: 'shade', colour: mix(channelColor, '#17262c', 0.55), opacity: 0.5, metres: 4, sunward: false },
+      { side: 'lit', colour: mix(colors.land, '#fffaf0', 0.45), opacity: 0.55, metres: 2.5, sunward: true },
+    ].map(({ side, colour, opacity, metres, sunward }) => /** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+      id: 'early-bank-' + side, type: 'fill', source: 'early-landscape', filter: banked,
+      paint: {
+        'fill-color': colour,
+        'fill-opacity': opacity,
+        'fill-translate': groundOffset(metres, sunward ? [-shadowStep[0], -shadowStep[1]] : [shadowStep[0], shadowStep[1]]),
+        'fill-translate-anchor': 'map',
+        'fill-antialias': false,
+      },
+    }))),
     {
       id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
       paint: { 'fill-color': groundColor },

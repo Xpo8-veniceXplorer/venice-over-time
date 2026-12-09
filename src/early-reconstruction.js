@@ -15,6 +15,7 @@ import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNi
 import { earlySiteFeatures } from './early-sites.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { attachGroundShadows } from './ground-relief.js'
 import { donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
 
@@ -212,5 +213,18 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       if (member) return member.grade
     }
     return grades.get(id) ?? 'D'
-  } : undefined, eraId, earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy }) : undefined)
+  } : undefined, eraId, (map, scene, origin, scale) => {
+    const removeRoofs = earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy })(map, scene, origin, scale) : undefined
+    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters)
+    return () => {
+      removeShadows?.()
+      removeRoofs?.()
+    }
+  })
 }
+
+/** @type {import('./ground-relief.js').Caster[]} */
+const earlyShadowCasters = [
+  { layer: 'early-site-volume', source: 'early-sites' },
+  { layer: 'early-block-volume', source: 'early-blocks' },
+]

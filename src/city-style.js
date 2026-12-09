@@ -2,6 +2,7 @@ import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens } from './city-gardens.js'
+import { bridgeDeckZoom, cityGroundPattern } from './city-ground.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -202,14 +203,25 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         type: 'background',
         paint: { 'background-color': land },
       },
-      ...(plain ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
+      ...(plain ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
         id: 'city-paving',
         type: 'fill',
         source: 'venice',
         'source-layer': 'transportation',
         filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
         paint: { 'fill-color': paving, 'fill-antialias': false },
-      })] : []),
+      },
+      // The edition's paving of the campi: brick in Istrian stone frames, later trachyte slabs.
+      // Separate zoom ranges, so each tile packs one version of the pattern.
+      ...[true, false].map(far => ({
+        id: 'city-paving-pattern' + (far ? '-far' : ''),
+        type: 'fill',
+        source: 'venice',
+        'source-layer': 'transportation',
+        ...(far ? { minzoom: 14, maxzoom: 16.5 } : { minzoom: 16.5 }),
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
+        paint: { 'fill-pattern': cityGroundPattern(id, far), 'fill-antialias': false, 'fill-opacity': far ? 0.8 : 1 },
+      }))]) : []),
       {
         id: 'city-water',
         type: 'fill',
@@ -616,6 +628,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       paint: {
         'fill-color': ['match', ['get', 'class'], 'pier', paving, bridgeStone],
         'fill-outline-color': '#9d9384',
+        // Closer in, the period scene steps each bridge up over the water.
+        'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, ['match', ['get', 'class'], 'bridge', 0, 1]],
       },
     })] : []
     const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)

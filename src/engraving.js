@@ -5,6 +5,8 @@ import { benvenuti1913 } from './benvenuti-1913.js'
 import { alaNapoleonicaId, alaNapoleonicaStoneSwatch } from './ala-napoleonica-1913.js'
 import { castello5136Frontage } from './castello-5136-1846-frontage.js'
 import { gradeColors } from './grade-colors.js'
+import { planarShadow, shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
+import { keyLight } from './key-light.js'
 import { formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { fraternaFrontage } from './fraterna-1913-frontage.js'
 import { gradenigo1997 } from './gradenigo-1997-evidence.js'
@@ -387,7 +389,31 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           }
         }
         scene.add(model)
+        if (landmarkShadow) {
+          model.userData.shadow = landmarkShadowGroup(model, meshes)
+          scene.add(model.userData.shadow)
+        }
         return model
+      }
+      // The plain render flattens each landmark onto the ground along the key light.
+      const landmarkShadow = gradeFor ? undefined : shadowMaterial()
+      /** @param {THREE.Object3D} model @param {THREE.Mesh[]} meshes */
+      function landmarkShadowGroup(model, meshes) {
+        model.updateMatrixWorld(true)
+        const group = new THREE.Group()
+        for (const mesh of meshes) {
+          if (mesh instanceof THREE.InstancedMesh) continue
+          if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+          // Ground plates and water surfaces cast nothing.
+          if (mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld).max.z < 0.5) continue
+          const shadow = new THREE.Mesh(mesh.geometry, landmarkShadow)
+          shadow.matrixAutoUpdate = false
+          shadow.matrix.multiplyMatrices(planarShadow, mesh.matrixWorld)
+          shadow.renderOrder = -10
+          shadow.raycast = () => {}
+          group.add(shadow)
+        }
+        return group
       }
       // Keep visited levels available during this edition. Landmark geometry
       // is generated on first entry into the padded viewport.
@@ -396,6 +422,7 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
         const bounds = map.getBounds()
         const overview = map.getZoom() < 15.5
         for (const model of models.values()) model.visible = false
+        if (landmarkShadow) landmarkShadow.opacity = shadowOpacity * shadowFade(map.getZoom())
         const view = /** @type {[number, number, number, number]} */ (bounds.toArray().flat())
         for (const item of landmarks) {
           if (!landmarkNearView(item, view)) continue
@@ -403,13 +430,14 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
           if (!models.has(level)) models.set(level, buildLandmark(item, overview))
           models.get(level).visible = true
         }
+        for (const model of models.values()) if (model.userData.shadow) model.userData.shadow.visible = model.visible
       }
       updateLandmarks()
       map.on('move', updateLandmarks)
       disposeLandmarks = () => map.off('move', updateLandmarks)
       // Neutral daylight preserves the hue of the period finishes. Keep the evidence palette's lighting.
       const key = new THREE.DirectionalLight(gradeFor ? '#fff9f0' : '#ffffff', gradeFor ? 1.48 : 1.42)
-      key.position.set(-0.5, -0.4, 0.8)
+      key.position.set(...keyLight)
       const ambient = gradeFor ? new THREE.HemisphereLight('#eef5fc', '#a99b8c', 1.62)
         : new THREE.HemisphereLight('#ffffff', '#9d9d9d', 1.48)
       ambient.position.set(0, 0, 1)
@@ -432,6 +460,8 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       camera.matrixWorld.copy(camera.matrixWorldInverse).invert()
       renderer.resetState()
       renderer.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight)
+      // The ground shadows mark the stencil so that overlapping shadows darken once.
+      renderer.clearStencil()
       renderer.render(scene, camera)
       hasRendered = true
     },
