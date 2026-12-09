@@ -245,26 +245,15 @@ body:has(#reader:target) #app {
 /* The VeniceXplorer wordmark: the pin is the V. */
 .brand-mark {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   flex: none;
   padding-right: 14px;
   border-right: 1px solid var(--line);
-  color: var(--dark);
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-decoration: none;
 }
-.brand-mark .illustration {
-  width: 21px;
-  height: 25px;
-  margin-right: -2px;
-}
-.brand-mark b {
-  color: var(--brick);
-  font-size: 1.4em;
-  line-height: 0.75;
+.brand-mark img {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 .brand h1,
 .brand p {
@@ -1162,9 +1151,6 @@ dialog input {
   .segments button {
     padding: 0 13px;
   }
-  .brand-mark span {
-    display: none;
-  }
   .search {
     margin-inline: 10px;
     padding-inline: 9px;
@@ -1205,6 +1191,10 @@ dialog input {
   }
 }
 @media (max-width: 1040px) {
+  /* Narrower headers show only the logo's pin (vx-pin.svg). */
+  .brand-mark img {
+    height: 34px;
+  }
   .chip-type {
     min-width: 0;
   }
@@ -1229,9 +1219,6 @@ dialog input {
   }
   .brand-mark {
     padding-right: 8px;
-  }
-  .brand-mark span {
-    display: none;
   }
   .brand h1 {
     font-size: 1.16rem;
