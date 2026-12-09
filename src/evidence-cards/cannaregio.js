@@ -13,6 +13,15 @@ const santaSofiaStatus = bi(
   'D · Prospetto, altezze, aperture, copertura e finiture del singolo edificio nel 1500 restano da verificare.',
 )
 
+const mendicantiPlate = {
+  title: bi('Auguste Léon · Canal des Medicanti et Scuola Grande, A 4 021 / IF56348', 'Auguste Léon · Canal des Medicanti et Scuola Grande, A 4 021 / IF56348'),
+  url: 'https://opendata.hauts-de-seine.fr/explore/dataset/archives-de-la-planete/table/?q=IF56348',
+  rights: bi(
+    'Musée départemental Albert-Kahn, Archives de la Planète · Public domain',
+    'Musée départemental Albert-Kahn, Archives de la Planète · Pubblico dominio',
+  ),
+}
+
 const rightBankAutochrome = {
   title: {
     en: `${camerlenghiSource.title} · October 1912 · ${camerlenghiSource.inventory}`,
@@ -76,6 +85,7 @@ export default [
             label: bi('Date', 'Data'),
             grade: 'B',
             gradeLabel: 'depicted',
+            sources: [mendicantiPlate],
             note: bi(
               'Auguste Léon’s October 1912 autochrome records the state used for the 1913 edition. The exact exposure day and the dates of alterations remain unknown.',
               'L’autocromia di Auguste Léon dell’ottobre 1912 documenta lo stato adottato per l’edizione del 1913. Restano ignoti il giorno esatto dello scatto e le date delle modifiche.',
@@ -85,9 +95,10 @@ export default [
             label: bi('Visible form and appearance', 'Forma e aspetto visibili'),
             grade: 'B',
             gradeLabel: 'depicted',
+            sources: [mendicantiPlate],
             note: bi(
-              'The plate shows a pale balustrade over deep brackets, an arched water door, a light horizontal band and smaller dark openings. The lower wall has mottled warm grey and brown tones. The model uses approximate dimensions and illustrative tints.',
-              'La lastra mostra una balaustra chiara su mensole aggettanti, una porta d’acqua ad arco, una fascia orizzontale chiara e aperture scure più piccole. Il muro inferiore presenta toni screziati grigio caldo e bruni. Il modello usa dimensioni approssimative e tinte indicative.',
+              'The plate shows a pale balustrade over deep brackets, an arched water door, a light horizontal band and smaller dark openings. The lower wall has mottled warm grey and brown tones. The model uses approximate dimensions and illustrative tints. The photograph crops the upper façade and roof.',
+              'La lastra mostra una balaustra chiara su mensole aggettanti, una porta d’acqua ad arco, una fascia orizzontale chiara e aperture scure più piccole. Il muro inferiore presenta toni screziati grigio caldo e bruni. Il modello usa dimensioni approssimative e tinte indicative. La fotografia taglia il registro superiore e il tetto.',
             ),
           },
           {
@@ -104,22 +115,15 @@ export default [
             grade: 'C',
             gradeLabel: 'inferred',
             note: bi(
-              'The atlas wall stands at the 15.5 m that the parcel pipeline estimates for the 1808 parcel 8462 beneath it, as in c. 1729–c. 1886, under an inferred pitched roof. The photograph crops the upper façade and roof, so the historical height and roof form remain unverified. Balcony depth, exact materials and shades remain unresolved.',
-              'Il muro dell’atlante è alto 15,5 m secondo la stima della pipeline particellare per la particella 8462 del 1808 sottostante, come nel 1729–1886 circa, sotto un tetto a falde dedotto. La fotografia taglia il registro superiore e il tetto: restano quindi da verificare l’altezza storica e la forma del tetto. Restano da accertare l’aggetto del balcone, i materiali e le tinte esatte.',
+              'The atlas wall stands at the 15.5 m that the parcel pipeline estimates for the 1808 parcel 8462 beneath it, as in c. 1729–c. 1886, under an inferred pitched roof. The historical height and roof form remain unverified. Balcony depth, exact materials and shades remain unresolved.',
+              'Il muro dell’atlante è alto 15,5 m secondo la stima della pipeline particellare per la particella 8462 del 1808 sottostante, come nel 1729–1886 circa, sotto un tetto a falde dedotto. Restano da verificare l’altezza storica e la forma del tetto. Restano da accertare l’aggetto del balcone, i materiali e le tinte esatte.',
             ),
           },
         ],
       },
     ],
     sources: [
-      {
-        title: bi('Auguste Léon · Canal des Medicanti et Scuola Grande, A 4 021 / IF56348', 'Auguste Léon · Canal des Medicanti et Scuola Grande, A 4 021 / IF56348'),
-        url: 'https://opendata.hauts-de-seine.fr/explore/dataset/archives-de-la-planete/table/?q=IF56348',
-        rights: bi(
-          'Musée départemental Albert-Kahn, Archives de la Planète · Public domain',
-          'Musée départemental Albert-Kahn, Archives de la Planète · Pubblico dominio',
-        ),
-      },
+      mendicantiPlate,
       {
         title: bi(
           'Conoscere Venezia · Repeat view from Ponte Rosso',

@@ -9,6 +9,7 @@ import { earlyCoverageRows } from '../src/early-editions.js'
 import { lagoonBounds } from '../src/lagoon-coverage.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
+import { indexSourceUses } from './research-source-uses.mjs'
 
 export const githubBase = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 export const indexFile = 'research/directory.json'
@@ -128,6 +129,7 @@ export function buildIndex(root = repoRoot) {
   const notes = directory.notes.map(strip).sort((a, b) => a.path.localeCompare(b.path))
   const datasets = directory.datasets.map(strip).sort((a, b) => a.path.localeCompare(b.path))
   const sources = directory.sources.map(strip).sort((a, b) => a.url.localeCompare(b.url))
+  indexSourceUses(sources)
   const noteIndex = new Map(notes.map((entry, i) => [entry.path, i]))
   const datasetIndex = new Map(datasets.map((entry, i) => [entry.path, i]))
   const sourceIndex = new Map(sources.map((entry, i) => [entry.url, i]))

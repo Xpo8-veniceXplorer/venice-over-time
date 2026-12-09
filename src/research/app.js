@@ -3,6 +3,7 @@
 import '@fontsource-variable/plus-jakarta-sans'
 import './research.css'
 import { copy } from './copy.js'
+import { evidenceAttributes } from '../evidence-editions.js'
 import {
   areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, reviewStatus, routeHref, sourceUse, tabs,
 } from './model.js'
@@ -89,6 +90,23 @@ function sourceRow(source, route, active) {
     <span class="result__tags">${rights(source.rights)}</span></a>`
 }
 
+function sourceEvidence(source) {
+  if (!source.uses?.length) return ''
+  const records = source.uses.map(use => {
+    const place = use.place && index.places.find(item => item.id === use.place)
+    const name = [place?.name, local(use.title)].filter(Boolean).join(' · ') || use.feature
+    const dates = use.editions.map(id => edition(id)).join(', ')
+    return `<li><details><summary>${h(name)} · ${h(area(use.area))} · ${h(dates)}</summary>
+      ${use.locator ? `<p class="muted">${h(local(use.locator))}</p>` : ''}
+      ${use.findings.map(item => `<p><strong>${h(local(item.label) || t.attributes[evidenceAttributes.indexOf(item.attribute)])} · ${h(item.grade)}</strong> ${h(local(item.note))}</p>`).join('')}
+      <p class="result__meta mono">${h(use.feature)}</p>
+      ${use.place ? `<a href="${h(routeHref({ place: use.place }))}">${h(t.place)}</a>` : ''}</details></li>`
+  })
+  return `<section class="panel__section"><h3 class="h4">${h(t.featureRecords)}</h3>
+    ${source.uses.some(use => use.findings.length) ? `<p class="muted">${h(t.gradesNote)}</p>` : ''}
+    <ul class="links">${records.join('')}</ul></section>`
+}
+
 function sourcePanel(i) {
   const source = index.sources[i]
   if (!source) return `<div class="panel"><div class="panel__section"><p>${h(t.notFound)}</p></div></div>`
@@ -109,6 +127,7 @@ function sourcePanel(i) {
       <dt>${h(t.holder)}</dt><dd>${h(source.holder)}</dd><dt>${h(t.type)}</dt><dd>${h(t.typeOne[source.type])}</dd>
       <dt>${h(t.reuse)}</dt><dd>${rights(source.rights)}</dd><dt>${h(t.link)}</dt><dd><a class="url" href="${h(source.url)}">${h(source.url)}</a></dd></dl></section>
     ${use.editions.length || use.areas.length ? `<section class="panel__section"><h3 class="h4">${h(t.usedFor)}</h3><div class="result__tags">${editionTags(use.editions)}${use.areas.map(id => tag(area(id), 'district')).join('')}</div></section>` : ''}
+    ${sourceEvidence(source)}
     <section class="panel__section"><h3 class="h4">${h(t.citedIn(source.citedBy.length))}</h3><ul class="links">${cited.join('')}</ul></section>
   </article>`
 }
