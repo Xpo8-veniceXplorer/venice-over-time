@@ -1,0 +1,229 @@
+{
+  "area": "dorsoduro",
+  "edition": "1500",
+  "key": "dorsoduro/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Dorsoduro",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The flat top belongs to the earlier tower represented by a stand-in.",
+    "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La sommità piana appartiene alla sagoma sostitutiva del campanile precedente."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/dorsoduro-1500-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "osm-8180401322-029202a202400220",
+        "z16AreaM2": 28.15,
+        "eavesOrWallTopM": 44,
+        "grades": "CDDDDC",
+        "evidence": "e109",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35011/23463.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          44.125
+        ]
+      },
+      {
+        "id": "roof-epfl1808-15970-block-4c0a71718f952304",
+        "z16AreaM2": 48.53,
+        "eavesOrWallTopM": 26,
+        "grades": "CCDDDC",
+        "evidence": "w6",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35009/23463.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          26.125
+        ]
+      },
+      {
+        "id": "roof-epfl1808-15983-block-576d777204caf1d4",
+        "z16AreaM2": 17.19,
+        "eavesOrWallTopM": 6.2,
+        "grades": "CCDDDC",
+        "evidence": "w7",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35010/23463.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          6.25,
+          6.3125,
+          6.5,
+          6.8125
+        ]
+      },
+      {
+        "id": "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+        "z16AreaM2": 18.47,
+        "eavesOrWallTopM": 25.42,
+        "grades": "CCCDDC",
+        "evidence": "w8",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35011/23462.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          25.5625
+        ]
+      },
+      {
+        "id": "roof-epfl1808-16008-block-face82df4c707203",
+        "z16AreaM2": 46.09,
+        "eavesOrWallTopM": 6.2,
+        "grades": "CCDDDC",
+        "evidence": "w7",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23463.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          6.3125
+        ]
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.3244%2C45.4316%2C14.5%2C35%2C100",
+      "/it/?view=3d&era=1500&cam=12.32894%2C45.43169%2C16.4%2C52%2C305",
+      "/?view=3d&era=1500&cam=12.3222053%2C45.4330402%2C17.9%2C52%2C30"
+    ],
+    "readerClicks": [
+      {
+        "id": "osm-8180401322-029202a202400220",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3222053%2C45.4330402%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3222053%2C45.4330402%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-15970-block-4c0a71718f952304",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3156463%2C45.4324026%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3156463%2C45.4324026%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-15983-block-576d777204caf1d4",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3208186%2C45.4313665%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3208186%2C45.4313665%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-15992-block-ef8bbd3a75859e28",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3256506%2C45.4332699%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3256506%2C45.4332699%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-16008-block-face82df4c707203",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3282655%2C45.4296093%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3282655%2C45.4296093%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "research/data/period-city/bell-towers.json",
+    "https://archive.org/details/icampanilidivene00levi/page/n24/mode/1up",
+    "https://it.wikipedia.org/w/index.php?title=Chiesa_di_Santa_Maria_dei_Carmini&oldid=146654390",
+    "research/data/ctrn-venice.json.gz"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Dorsoduro",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The Carmini walls stop at 44 m with height D. Levi’s 66 m total conflicts with the mapped 46 m top and nearby CTRN eaves of 45.80 m. The flat top belongs to the earlier tower represented by a stand-in.",
+      "it": "I muri dei Carmini arrivano a 44 m con altezza D. I 66 m complessivi di Levi divergono dai 46 m della sommità cartografata e dai 45,80 m alla gronda del vicino record CTRN. La sommità piana appartiene alla sagoma sostitutiva del campanile precedente."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-09.json"
+  }
+}

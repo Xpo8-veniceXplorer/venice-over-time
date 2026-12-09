@@ -1,0 +1,98 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1346",
+  "key": "dorsoduro/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Dorsoduro",
+  "date": "2026-12-09",
+  "note": {
+    "en": "The rebuild changes 5 Dorsoduro features, including the roof unit and the open plot beside the waterways. Their largest footprint difference is 3.16 m². All grades, dates, roof descriptions and building counts survive the re-export, and none crosses the corrected Castello Riva. The roof unit opens the same record from both language views.",
+    "it": "La rielaborazione tocca 5 elementi di Dorsoduro, fra cui la falda e lo spazio aperto accanto ai rii. La massima differenza fra le sagome è di 3.16 m². Gradi, date, descrizioni dei tetti e conteggi degli edifici si conservano; nessun elemento attraversa il passaggio corretto sulla Riva a Castello. La falda apre la scheda corrispondente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/dorsoduro-c1346-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/dorsoduro-c1346-independent-final-recheck-basin.json",
+  "method": {
+    "en": "Compared all exported c. 1346 block and canal features against the previous bake, joined on feature ID, and intersected their actual polygons in UTM 33N. Checked the district overview, boundary and close cameras, and clicked the changed roof-unit record on the map in English and Italian. The c. 1200 canal features are identical on decoding.",
+    "it": "Confronto per identificativo di tutti gli isolati e rii esportati del 1346 circa con la precedente elaborazione e intersezione dei poligoni in UTM 33N. Esaminate le visuali d’insieme, di confine e di dettaglio e aperta sulla mappa la scheda della falda modificata, in italiano e in inglese. I rii del 1200 circa sono identici dopo la decodifica."
+  },
+  "checked": {
+    "changedBlocks": [
+      {
+        "id": "c1346-block-041441ef552fb082",
+        "kind": "block-group",
+        "symmetricDifferenceM2": 0.133
+      },
+      {
+        "id": "c1346-block-188527cd462b162d",
+        "kind": "block-group",
+        "symmetricDifferenceM2": 0.142
+      },
+      {
+        "id": "c1346-block-8fb0071023fc89a4",
+        "kind": "block-group",
+        "symmetricDifferenceM2": 3.159
+      },
+      {
+        "id": "c1346-epfl1808-2137-block-8fb0071023fc89a4",
+        "kind": "roof-unit",
+        "symmetricDifferenceM2": 1.9
+      },
+      {
+        "id": "c1346-epfl1808-4735-block-041441ef552fb082",
+        "kind": "open-plot",
+        "symmetricDifferenceM2": 0.133
+      }
+    ],
+    "clicksOnChangedRoofUnits": [
+      {
+        "id": "c1346-epfl1808-2137-block-8fb0071023fc89a4",
+        "locale": "en",
+        "url": "/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C0%2C0",
+        "pixelOffsetFromMapCentre": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "c1346-epfl1808-2137-block-8fb0071023fc89a4",
+        "locale": "it",
+        "url": "/it/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C0%2C0",
+        "pixelOffsetFromMapCentre": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1346&cam=12.3244%2C45.4316%2C14.5%2C35%2C100",
+      "/?view=3d&era=c1346&cam=12.32894%2C45.43169%2C16.4%2C52%2C305",
+      "/?view=3d&era=c1346&cam=12.327148617481985%2C45.43524095%2C18%2C44%2C10"
+    ],
+    "readerClicks": []
+  },
+  "sources": [
+    "research/data/period-city/blocks-c1346.geojson.gz",
+    "research/data/period-city/canals-c1346.geojson.gz",
+    "research/data/early-lagoon/geometry.json"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/canals-c1346.geojson.gz": "870cbef522bbb07cde823b391eea15aa93024cae",
+    "research/data/period-city/blocks-c1346.geojson.gz": "6ef3de55c2ec7c7e6ce16416e163461a28027c40",
+    "research/data/early-castello-c1346.json": "f3efcfef2903a8fb3e2da2521b196c54e6a43837",
+    "research/data/early-lagoon/geometry.json": "4dd8a8dc833a285290761e2a1ba10ac30d1608ae"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Dorsoduro",
+    "date": "2026-12-09",
+    "note": {
+      "en": "The rebuild changes 5 Dorsoduro features, including the roof unit and the open plot beside the waterways. Their largest footprint difference is 3.16 m². All grades, dates, roof descriptions and building counts survive the re-export, and none crosses the corrected Castello Riva. The roof unit opens the same record from both language views.",
+      "it": "La rielaborazione tocca 5 elementi di Dorsoduro, fra cui la falda e lo spazio aperto accanto ai rii. La massima differenza fra le sagome è di 3.16 m². Gradi, date, descrizioni dei tetti e conteggi degli edifici si conservano; nessun elemento attraversa il passaggio corretto sulla Riva a Castello. La falda apre la scheda corrispondente in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/dorsoduro-c1346-independent-recheck-2026-12-09.json"
+  }
+}

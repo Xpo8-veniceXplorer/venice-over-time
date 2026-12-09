@@ -1,0 +1,912 @@
+{
+  "area": "giudecca",
+  "edition": "1846",
+  "key": "giudecca/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Giudecca",
+  "date": "2026-12-09",
+  "note": {
+    "en": "All twelve questioned footprints now carry D for position and footprint and cite the 1846 plan in both languages. Every footprint falls wholly on the registered open-ground trace. The sheet shows garden beds, paths and bank edges; hatching along a margin does not resolve an individual building. Nearby fabric across a modern rio cannot establish a historical building or bank here.",
+    "it": "Tutte le dodici sagome segnalate hanno posizione e perimetro D e citano la pianta del 1846 nelle due lingue. Ogni sagoma ricade interamente nel terreno aperto tracciato. Il foglio mostra aiuole, percorsi e margini di riva; il tratteggio lungo un margine non individua un singolo fabbricato. Il costruito vicino sull’altra sponda di un rio moderno non documenta qui un edificio o una sponda storici."
+  },
+  "record": "/reviews/district-audits/giudecca-1846-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/giudecca-1846-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "osm-19269850-89fd4452a691287d",
+        "z16AreaM2": 192.16,
+        "eavesOrWallTopM": 12.4,
+        "grades": "DDCCDD",
+        "evidence": "gz16",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-108befcf8539f3ab",
+        "z16AreaM2": 65.37,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz17",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-8b72f994b5325b2b",
+        "z16AreaM2": 300.06,
+        "eavesOrWallTopM": 12.4,
+        "grades": "DDCCDD",
+        "evidence": "gz16",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-abeec0aff2a0f53b",
+        "z16AreaM2": 142.16,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz17",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-1388412270-63a0eb1ea5517341",
+        "z16AreaM2": 865.78,
+        "eavesOrWallTopM": 12.4,
+        "grades": "DDCCDD",
+        "evidence": "gz19",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35010/23464.pbf"
+      },
+      {
+        "id": "osm-1388412270-84f558935e9f0597",
+        "z16AreaM2": 162.36,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz20",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35010/23464.pbf"
+      },
+      {
+        "id": "osm-19269850-86b0cafc196305d0",
+        "z16AreaM2": 18.63,
+        "eavesOrWallTopM": 6.2,
+        "grades": "DDCCDD",
+        "evidence": "gz22",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35013/23465.pbf"
+      },
+      {
+        "id": "osm-23827960-92ffcb506aab043c",
+        "z16AreaM2": 30.31,
+        "eavesOrWallTopM": 6.2,
+        "grades": "DDCCDD",
+        "evidence": "gz21",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35010/23464.pbf"
+      },
+      {
+        "id": "osm-23828290-4add6fd73e1cf4b4",
+        "z16AreaM2": 130.22,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz23",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35013/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-8ad1535eabcbd33f",
+        "z16AreaM2": 224.14,
+        "eavesOrWallTopM": 12.4,
+        "grades": "DDCCDD",
+        "evidence": "gz25",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35013/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-d58e8f23f1657a79",
+        "z16AreaM2": 306.55,
+        "eavesOrWallTopM": 12.4,
+        "grades": "DDCCDD",
+        "evidence": "gz16",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35012/23465.pbf"
+      },
+      {
+        "id": "osm-23828290-f59a5d9f2c0374c6",
+        "z16AreaM2": 153.9,
+        "eavesOrWallTopM": 9.3,
+        "grades": "DDCCDD",
+        "evidence": "gz23",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35013/23465.pbf"
+      },
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "z16AreaM2": 100.5,
+        "eavesOrWallTopM": 19.52,
+        "grades": "CCCDCC",
+        "evidence": "z0",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813552",
+        "surveyMetres": {
+          "foot": 1.42,
+          "eaves": 19.52,
+          "height": 18.1
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "z16AreaM2": 187.34,
+        "eavesOrWallTopM": 22.36,
+        "grades": "CCCDCC",
+        "evidence": "z1",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813380",
+        "surveyMetres": {
+          "foot": 1.45,
+          "eaves": 22.36,
+          "height": 20.91
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "z16AreaM2": 2314.35,
+        "eavesOrWallTopM": 16.01,
+        "grades": "CCCDCC",
+        "evidence": "gz2",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35014/23464.pbf",
+        "surveyId": "2813309,2812329,2813310",
+        "surveyMetres": {
+          "eaves": 16.01
+        }
+      }
+    ],
+    "selectedWingWallClicks": {
+      "en": "/?view=3d&era=1846&cam=12.3393766%2C45.4267481%2C18%2C0%2C0&building=osm-19269850-175f98d4d669b13d&inspect=height",
+      "it": "/it/?view=3d&era=1846&cam=12.3393766%2C45.4267481%2C18%2C0%2C0&building=osm-19269850-175f98d4d669b13d&inspect=height"
+    },
+    "registeredSheets": {
+      "osm-19269850-89fd4452a691287d": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963158,
+            6007145
+          ],
+          "openPct": 100.0,
+          "builtDistance": 7.5
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963165,
+            6007137
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963171,
+            6007143
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-23828290-108befcf8539f3ab": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963153,
+            6007171
+          ],
+          "openPct": 100.0,
+          "builtDistance": 2.5
+        },
+        "c1863": {
+          "onSheet": false,
+          "targetPixel": [
+            8963157,
+            6007166
+          ],
+          "openPct": null,
+          "builtDistance": 26.3
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963164,
+            6007169
+          ],
+          "openPct": null,
+          "builtDistance": 1.0
+        }
+      },
+      "osm-23828290-8b72f994b5325b2b": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963154,
+            6007157
+          ],
+          "openPct": 100.0,
+          "builtDistance": 0.8
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963160,
+            6007151
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963167,
+            6007156
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-23828290-abeec0aff2a0f53b": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963162,
+            6007136
+          ],
+          "openPct": 100.0,
+          "builtDistance": 11.4
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963169,
+            6007127
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963176,
+            6007134
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-1388412270-63a0eb1ea5517341": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8962742,
+            6007035
+          ],
+          "openPct": 100.0,
+          "builtDistance": 6.6
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8962762,
+            6007000
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8962755,
+            6007012
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-1388412270-84f558935e9f0597": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8962733,
+            6007059
+          ],
+          "openPct": 100.0,
+          "builtDistance": 3.7
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8962750,
+            6007027
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8962744,
+            6007036
+          ],
+          "openPct": null,
+          "builtDistance": 2.9
+        }
+      },
+      "osm-19269850-86b0cafc196305d0": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963397,
+            6007117
+          ],
+          "openPct": 100.0,
+          "builtDistance": 12.1
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963404,
+            6007114
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963415,
+            6007127
+          ],
+          "openPct": null,
+          "builtDistance": 3.2
+        }
+      },
+      "osm-23827960-92ffcb506aab043c": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8962744,
+            6006986
+          ],
+          "openPct": 100.0,
+          "builtDistance": 6.5
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8962768,
+            6006945
+          ],
+          "openPct": null,
+          "builtDistance": 6.3
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8962759,
+            6006962
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-23828290-4add6fd73e1cf4b4": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963401,
+            6007183
+          ],
+          "openPct": 100.0,
+          "builtDistance": 15.5
+        },
+        "c1863": {
+          "onSheet": false,
+          "targetPixel": [
+            8963402,
+            6007188
+          ],
+          "openPct": null,
+          "builtDistance": 16.7
+        },
+        "c1886": {
+          "onSheet": false,
+          "targetPixel": [
+            8963415,
+            6007194
+          ],
+          "openPct": null,
+          "builtDistance": 41.1
+        }
+      },
+      "osm-23828290-8ad1535eabcbd33f": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963397,
+            6007130
+          ],
+          "openPct": 100.0,
+          "builtDistance": 8.8
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963403,
+            6007129
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963414,
+            6007140
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-23828290-d58e8f23f1657a79": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963172,
+            6007114
+          ],
+          "openPct": 100.0,
+          "builtDistance": 8.4
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963181,
+            6007103
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963186,
+            6007113
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        }
+      },
+      "osm-23828290-f59a5d9f2c0374c6": {
+        "1846": {
+          "onSheet": true,
+          "targetPixel": [
+            8963394,
+            6007170
+          ],
+          "openPct": 100.0,
+          "builtDistance": 4.1
+        },
+        "c1863": {
+          "onSheet": true,
+          "targetPixel": [
+            8963396,
+            6007173
+          ],
+          "openPct": null,
+          "builtDistance": 0.0
+        },
+        "c1886": {
+          "onSheet": true,
+          "targetPixel": [
+            8963409,
+            6007180
+          ],
+          "openPct": null,
+          "builtDistance": 27.3
+        }
+      }
+    },
+    "zitelleSurvey": {
+      "wingRecordsAndEavesM": {
+        "2813309": 16.67,
+        "2812329": 16.01,
+        "2813310": 15.95
+      },
+      "medianEavesM": 16.01,
+      "bodyRecord": "2813552",
+      "bodyBaseEavesHeightM": [
+        1.42,
+        19.52,
+        18.1
+      ],
+      "drumRecord": "2813380",
+      "drumBaseEavesHeightM": [
+        1.45,
+        22.36,
+        20.91
+      ]
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1846&cam=12.3258%2C45.427%2C14.3%2C32%2C0",
+      "/it/?view=3d&era=1846&cam=12.3269%2C45.4279%2C15.7%2C52%2C10",
+      "/?view=3d&era=1846&cam=12.3284%2C45.4238%2C17.7%2C45%2C0"
+    ],
+    "readerClicks": [
+      {
+        "id": "osm-19269850-89fd4452a691287d",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3283888%2C45.4239959%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3283888%2C45.4239959%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-108befcf8539f3ab",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3282373%2C45.4235987%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3282373%2C45.4235987%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-8b72f994b5325b2b",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3282854%2C45.4238001%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3282854%2C45.4238001%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-abeec0aff2a0f53b",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.328472%2C45.4241541%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.328472%2C45.4241541%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-1388412270-63a0eb1ea5517341",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3194092%2C45.4259085%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3194092%2C45.4259085%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-1388412270-84f558935e9f0597",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3192126%2C45.4256036%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3192126%2C45.4256036%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269850-86b0cafc196305d0",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3336052%2C45.4242444%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              -4,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3336052%2C45.4242444%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              -4,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23827960-92ffcb506aab043c",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3195324%2C45.426718%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3195324%2C45.426718%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              3,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-4add6fd73e1cf4b4",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3336181%2C45.4232467%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3336181%2C45.4232467%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-8ad1535eabcbd33f",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3335681%2C45.4239903%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3335681%2C45.4239903%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-d58e8f23f1657a79",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3287084%2C45.4244477%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3287084%2C45.4244477%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-23828290-f59a5d9f2c0374c6",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3334885%2C45.4234387%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3334885%2C45.4234387%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "giudecca-zitelle-church-body-ctrn-2813552",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3390095%2C45.4269302%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3390095%2C45.4269302%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "giudecca-zitelle-dome-drum-ctrn-2813380",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.339119%2C45.4269279%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.339119%2C45.4269279%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "osm-19269850-175f98d4d669b13d",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1846&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1846&cam=12.3393766%2C45.4267481%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "research/data/period-city/zitelle-ctrn.json",
+    "research/data/ctrn-venice.json.gz",
+    "research/data/period-city/giudecca-period-mask.json",
+    "public/maps/v1/1846",
+    "public/maps/v1/c1863",
+    "public/maps/v1/c1886"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Giudecca",
+    "date": "2026-12-09",
+    "note": {
+      "en": "All twelve questioned footprints now carry D for position and footprint and cite the 1846 plan in both languages. Every footprint falls wholly on the registered open-ground trace. The sheet shows garden beds, paths and bank edges; hatching along a margin does not resolve an individual building. Nearby fabric across a modern rio cannot establish a historical building or bank here.",
+      "it": "Tutte le dodici sagome segnalate hanno posizione e perimetro D e citano la pianta del 1846 nelle due lingue. Ogni sagoma ricade interamente nel terreno aperto tracciato. Il foglio mostra aiuole, percorsi e margini di riva; il tratteggio lungo un margine non individua un singolo fabbricato. Il costruito vicino sull’altra sponda di un rio moderno non documenta qui un edificio o una sponda storici."
+    },
+    "record": "/reviews/district-audits/giudecca-1846-independent-recheck-2026-12-09.json"
+  }
+}

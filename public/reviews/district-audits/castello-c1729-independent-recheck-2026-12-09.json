@@ -1,0 +1,141 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent district recheck · Castello",
+  "date": "2026-12-09",
+  "note": {
+    "en": "San Pietro’s 45 m proxy shaft has height D. Levi gives 70 m overall and the mapped upper part reaches 46.5 m. The post-1670 top has a 1.5 m inferred cap, visible in five overview tiers and reaching 46.5 m in the close roof mesh. The 1808 bell-tower remainder and its house roof are gone. The separate naval-prison footprint with the same register number survives.",
+    "it": "La canna sostitutiva di San Pietro, resa fino a 45 m, ha altezza D. Levi indica 70 m complessivi e la parte superiore cartografata arriva a 46,5 m. La sommità successiva al 1670 conserva la copertura ipotizzata di 1,5 m, visibile in cinque fasce d’insieme e fino a 46,5 m nella mesh di dettaglio. Il residuo della particella del campanile del 1808 e il suo tetto da casa sono scomparsi. Si conserva la distinta sagoma delle carceri della Marina con lo stesso numero catastale."
+  },
+  "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-09.json",
+  "reviewedHead": "20196b64c28658c6c3a527913077ab93467a4887",
+  "rechecks": "/reviews/district-audits/castello-c1729-independent-final-recheck-i8.json",
+  "method": {
+    "en": "Decoded the shipped z16 walls, clipped tile fragments to their cores and measured the reassembled footprints in UTM 33N. Compared the z14 cap tiers and the close-view roof mesh at the affected tower footprints where applicable. Opened the individual source cards in local Chrome in English and Italian and inspected the saved district overview, boundary and detail views. The click records give the camera and offset from the centre of the 1080 × 740 map viewport, or the selected-wall control where overlapping roofs intercepted the point.",
+    "it": "Decodificati i muri z16 pubblicati, ritagliati i frammenti ai limiti delle tessere e misurate le sagome riunite in UTM 33N. Dove pertinente, confrontate le fasce delle cuspidi a z14 e la mesh dei tetti sulle sagome dei campanili. Aperte le singole schede delle fonti in Chrome locale nelle due lingue e verificate le visuali d’insieme, di confine e di dettaglio. Per ripetere il clic si riportano inquadratura e scarto dal centro della mappa di 1080 × 740 pixel, oppure il comando della sagoma selezionata dove i tetti sovrapposti intercettavano il punto."
+  },
+  "checked": {
+    "walls": [
+      {
+        "id": "osm-8149363962-cec2b5c6b68a35b6",
+        "z16AreaM2": 30.83,
+        "eavesOrWallTopM": 45,
+        "grades": "CCDCCC",
+        "evidence": "c46",
+        "taperRiseM": 1.5,
+        "z14SpireTierTopsM": [
+          45.3,
+          45.6,
+          45.9,
+          46.2,
+          46.5
+        ],
+        "z16Tile": "public/city/tiles/16/35017/23462.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          45.0,
+          46.5
+        ]
+      },
+      {
+        "id": "roof-epfl1808-15776-block-211fe7eb92271002",
+        "z16AreaM2": 20.33,
+        "eavesOrWallTopM": 22,
+        "grades": "CCDDDC",
+        "evidence": "w10",
+        "taperRiseM": 0,
+        "z14SpireTierTopsM": [],
+        "z16Tile": "public/city/tiles/16/35015/23461.pbf",
+        "roofMeshElevationsAtTowerTopM": [
+          22.125
+        ]
+      }
+    ],
+    "mixedParcel15780": {
+      "towerComponent": "epfl1808-15780-way-2183",
+      "sourceAreaM2": 61.8,
+      "wallAndHouseRoofRemainderFound": false,
+      "otherComponentAreaM2": 726,
+      "otherComponentDistanceFromTowerM": 785.7,
+      "otherComponentDrawnAs": [
+        "roof-epfl1808-15780-block-6d08bfe82307c1c1"
+      ]
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1729&cam=12.3528%2C45.4355%2C14.3%2C35%2C88",
+      "/it/?view=3d&era=c1729&cam=12.3414%2C45.43433%2C16.6%2C52%2C5",
+      "/?view=3d&era=c1729&cam=12.35875%2C45.43379%2C18%2C54%2C20"
+    ],
+    "readerClicks": [
+      {
+        "id": "osm-8149363962-cec2b5c6b68a35b6",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "id": "roof-epfl1808-15776-block-211fe7eb92271002",
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.348586%2C45.4371861%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.348586%2C45.4371861%2C18%2C0%2C0",
+            "action": "map click",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "sources": [
+    "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up",
+    "https://raw.githubusercontent.com/epfl-timemachine/venice-1808-landregister/15dafe2f9d72bbcc4b6bec59f54ea1b95fa5c717/venice_1808_landregister_textual_entries.csv",
+    "research/data/period-city/parcels-1846.geojson.gz",
+    "research/data/period-city/bell-towers.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "a60299cef5bd9f9db2cc6d87e1a25b0cae32dd7c",
+    "public/roofscape": "cdbbcbeb9b73b17528a807ccdf39d7e2190767ff",
+    "research/data/period-city/tile-evidence.json": "7863cf6f08f02a808dbc064fd0d4d68bb0f262a2",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent district recheck · Castello",
+    "date": "2026-12-09",
+    "note": {
+      "en": "San Pietro’s 45 m proxy shaft has height D. Levi gives 70 m overall and the mapped upper part reaches 46.5 m. The post-1670 top has a 1.5 m inferred cap, visible in five overview tiers and reaching 46.5 m in the close roof mesh. The 1808 bell-tower remainder and its house roof are gone. The separate naval-prison footprint with the same register number survives.",
+      "it": "La canna sostitutiva di San Pietro, resa fino a 45 m, ha altezza D. Levi indica 70 m complessivi e la parte superiore cartografata arriva a 46,5 m. La sommità successiva al 1670 conserva la copertura ipotizzata di 1,5 m, visibile in cinque fasce d’insieme e fino a 46,5 m nella mesh di dettaglio. Il residuo della particella del campanile del 1808 e il suo tetto da casa sono scomparsi. Si conserva la distinta sagoma delle carceri della Marina con lo stesso numero catastale."
+    },
+    "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-09.json"
+  }
+}
