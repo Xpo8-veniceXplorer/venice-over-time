@@ -22,7 +22,7 @@ const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'to
 // The normal render's palette, with the trachyte paving of the campi and calli.
 // The cadastre, grade and tracing views keep the original palette.
 const palettes = {
-  plain: { water: '#5d918d', land: '#c4baa9', paving: '#d3ccbf' },
+  plain: { water: '#36706c', land: '#c4baa9', paving: '#d3ccbf' },
   inspection: { water: '#709b98', land: '#c6bcab', paving: '#c9c0af' },
 }
 // The Istrian stone of small bridges, and the planking of the timber bridges of 1500.
@@ -30,7 +30,7 @@ const bridgeStone = '#e4ded2'
 const bridgeTimber = '#9a7a58'
 const shore = '#637a6d'
 // Wet stone at the water line and the Istrian stone kerbs above it.
-const waterShade = '#2f5e5c'
+const waterShade = '#1d4341'
 const kerb = '#efe9dc'
 const road = '#b1a99c'
 const garden = '#829264'
@@ -114,7 +114,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 14,
       paint: {
-        'line-color': mix(water, waterShade, 0.5),
+        // Dark enough to edge every bank, with the pale kerb above it.
+        'line-color': mix(water, waterShade, 0.85),
         'line-width': metres(1, 0.5),
         'line-offset': metres(0.5, 0.25),
       },

@@ -1,5 +1,5 @@
 import {
-  BufferGeometry, Color, DoubleSide, Float32BufferAttribute, KeepStencilOp, Matrix4, Mesh, MeshBasicMaterial,
+  BackSide, BufferGeometry, Color, DoubleSide, Float32BufferAttribute, KeepStencilOp, Matrix4, Mesh, MeshBasicMaterial,
   MeshLambertMaterial, NotEqualStencilFunc, ReplaceStencilOp, ShapeUtils, Vector2,
 } from 'three'
 import { bridgeDeckZoom } from './city-ground.js'
@@ -67,12 +67,13 @@ export function shadowFade(zoom) {
 
 // A quay drops this far from the street to the water. The depth is illustrative: each
 // edition's pavement level and mean water level along the quays remain unresolved (height D).
-export const quayDepth = 1.3
+// It is deeper than a typical quay so the drop still reads at city zooms.
+export const quayDepth = 2
 // Down the face from the street: the Istrian stone kerb, the brick wall and the dark weed of the tide line.
 export const quayBands = [
-  { top: 0, bottom: 0.25, colour: '#e6dfd0' },
-  { top: 0.25, bottom: 0.9, colour: '#8f6d5b' },
-  { top: 0.9, bottom: quayDepth, colour: '#3b4836' },
+  { top: 0, bottom: 0.3, colour: '#e6dfd0' },
+  { top: 0.3, bottom: 1.4, colour: '#8f6d5b' },
+  { top: 1.4, bottom: quayDepth, colour: '#3b4836' },
 ]
 const bandColours = quayBands.map(({ colour }) => new Color(colour).toArray())
 
@@ -96,28 +97,106 @@ export function quayWall(line, positions, colours) {
 }
 
 /**
- * Drop a quay wall from every shore line of the edition into the water.
+ * The shade a quay casts on the water at its foot, where the sun stands behind the bank: the
+ * street's edge swept along the key light down to the water.
+ * @param {number[][][]} lines A tile's shore lines as [x, y] points in metres, each with the water on its right.
+ * @param {number[]} positions
+ */
+export function quayShadow(lines, positions) {
+  const [sx, sy] = shadowStep.map(step => step * quayDepth)
+  const z = shadowLift - quayDepth
+  const runs = lines.map(line => line.filter((point, i) => i === 0 || point[0] !== line[i - 1][0] || point[1] !== line[i - 1][1]))
+    .filter(run => run.length > 1)
+  // A closed run carries on into itself. An open run carries on into the one open run that starts
+  // where it ends; where several meet, the corner stays unclipped.
+  const key = (/** @type {number[]} */ [x, y]) => `${x},${y}`
+  const closed = (/** @type {number[][]} */ run) => key(run[0]) === key(run.at(-1))
+  /** @type {Map<string, number[] | null>} */
+  const before = new Map()
+  /** @type {Map<string, number[] | null>} */
+  const after = new Map()
+  for (const run of runs.filter(run => !closed(run))) {
+    before.set(key(run.at(-1)), before.has(key(run.at(-1))) ? null : run.at(-2))
+    after.set(key(run[0]), after.has(key(run[0])) ? null : run[1])
+  }
+  for (const run of runs) {
+    // The run, between the points before and after it where it carries on.
+    const points = closed(run) ? [run.at(-2), ...run, run[1]] : [before.get(key(run[0])), ...run, after.get(key(run.at(-1)))]
+    /** How far a point lies out over the water from the bank that ends at points[i]. */
+    const out = (/** @type {number} */ i) => {
+      const [ax, ay] = points[i - 1]
+      const [bx, by] = points[i]
+      return (/** @type {number[]} */ [x, y]) => (x - ax) * (by - ay) + (y - ay) * (ax - bx)
+    }
+    /** Whether the shore turns towards the water at points[i]. */
+    const turnsIn = (/** @type {number} */ i) => Boolean(points[i - 1] && points[i + 1]) && out(i)(points[i + 1]) > 0
+    for (let i = 2; i < points.length - 1; i++) {
+      const [ax, ay] = points[i - 1]
+      const [bx, by] = points[i]
+      // Skip a bank whose face turns towards the sun.
+      if (out(i)([ax + sx, ay + sy]) <= 0) continue
+      let piece = [[ax, ay], [bx, by], [bx + sx, by + sy], [ax + sx, ay + sy]]
+      // Where the shore turns towards the water, the shade stops at the bank beyond the corner.
+      if (turnsIn(i - 1)) piece = clipPolygon(piece, out(i - 1))
+      if (turnsIn(i)) piece = clipPolygon(piece, out(i + 1))
+      for (let k = 2; k < piece.length; k++) {
+        positions.push(piece[0][0], piece[0][1], z, piece[k - 1][0], piece[k - 1][1], z, piece[k][0], piece[k][1], z)
+      }
+    }
+  }
+}
+
+/**
+ * Drop a quay wall from every shore line of the edition into the water, with its shade on the water.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  */
 export function attachQuayWalls(map, scene, origin, scale) {
-  return attachTiles(map, scene, origin, scale, {
-    casters: [{ layer: 'city-water-depth', source: 'shore', sourceLayer: 'shore' }],
-    material: new MeshLambertMaterial({ vertexColors: true }),
-    colours: true,
-    // Below this zoom a wall is under a pixel tall.
-    active: zoom => zoom >= 15.5,
+  const casters = [{ layer: 'city-water-depth', source: 'shore', sourceLayer: 'shore' }]
+  // Below this zoom a wall is under a pixel tall.
+  const active = (/** @type {number} */ zoom) => zoom >= 15.5
+  /** @param {import('maplibre-gl').GeoJSONFeature[]} features @param {(line: number[][]) => void} draw */
+  const eachShore = (features, draw) => {
+    for (const { geometry } of features) {
+      if (geometry.type === 'LineString') draw(geometry.coordinates)
+      if (geometry.type === 'MultiLineString') geometry.coordinates.forEach(draw)
+    }
+  }
+  const removeWalls = attachTiles(map, scene, origin, scale, {
+    casters, active, material: new MeshLambertMaterial({ vertexColors: true }), colours: true,
     build(features, toLocal, positions, colours) {
-      for (const { geometry } of features) {
-        if (geometry.type === 'LineString') quayWall(geometry.coordinates.map(toLocal), positions, colours)
-        if (geometry.type === 'MultiLineString') {
-          for (const line of geometry.coordinates) quayWall(line.map(toLocal), positions, colours)
-        }
-      }
+      eachShore(features, line => quayWall(line.map(toLocal), positions, colours))
     },
   })
+  // The flat street hides nothing below it, so the near banks' walls, which face away from the
+  // camera, stand in for it in depth alone: across a narrow canal they hide the foot of the far wall.
+  // They draw before the walls, so the depth is there when the far wall paints.
+  const removeNearBanks = attachTiles(map, scene, origin, scale, {
+    casters, active, material: new MeshBasicMaterial({ colorWrite: false, side: BackSide }), renderOrder: -1,
+    build(features, toLocal, positions) {
+      eachShore(features, line => quayWall(line.map(toLocal), positions, []))
+    },
+  })
+  // Shadows have fully faded in by the zoom the walls appear at.
+  const shade = Object.assign(shadowMaterial(), { opacity: shadowOpacity })
+  // The shade meets a near bank's wall at its foot. Pushed back a little in depth, it stays hidden there.
+  Object.assign(shade, { polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 })
+  const removeShade = attachTiles(map, scene, origin, scale, {
+    casters, active, material: shade, renderOrder: -10,
+    build(features, toLocal, positions) {
+      /** @type {number[][][]} */
+      const lines = []
+      eachShore(features, line => lines.push(line.map(toLocal)))
+      quayShadow(lines, positions)
+    },
+  })
+  return () => {
+    removeShade()
+    removeNearBanks()
+    removeWalls()
+  }
 }
 
 // The present-day bridges step up over the water from both quays. Their outlines come from the
