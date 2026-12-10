@@ -411,7 +411,11 @@ async function renderMap() {
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
           geography ?? import('./geography.js').then(module => (geography = module)),
-          early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
+          // The editions before 900 stand their ground on relief in the 3D view.
+          early && (earlyRenderer ?? Promise.all([import('./early-style.js'), import('./early-relief.js')]).then(
+            ([module, { withRelief }]) => (earlyRenderer = {
+              ...module, earlyStyle: (eraId, options) => withRelief(module.earlyStyle(eraId, options), eraId, options),
+            }))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
           // A failed load leaves the map usable and each record entry point retries.

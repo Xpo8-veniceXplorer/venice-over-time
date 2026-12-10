@@ -13,6 +13,7 @@ import { drawsEarlyRoof } from './early-roof-forms.js'
 import { earlyRoofLandmarks } from './early-roof-meshes.js'
 import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
+import { footprintGround, onRelief, reliefShown } from './early-relief.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
@@ -187,7 +188,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
+  // Before 900 the landmarks stand on the relief of the plain scene.
+  const relief = reliefShown(eraId, { grade })
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
+    .map(landmark => relief ? onRelief(landmark, eraId, water) : landmark)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
   const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
@@ -215,7 +219,8 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
     const removeRoofs = earlyBlockEditions.includes(eraId) ? earlyBlockRoofs({ eraId, grade, onBusy })(map, scene, origin, scale) : undefined
-    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters)
+    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
+      relief ? footprintGround(eraId, water) : undefined)
     return () => {
       removeShadows?.()
       removeRoofs?.()

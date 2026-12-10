@@ -401,14 +401,18 @@ export function createPeriodSceneLayer(landmarks, gradeFor, eraId, attachRoofs) 
       function landmarkShadowGroup(model, meshes) {
         model.updateMatrixWorld(true)
         const group = new THREE.Group()
+        // A landmark raised onto the early relief (early-relief.js) casts onto the ground it stands on.
+        const ground = (model.userData.ground ?? 0) * model.scale.z
+        const onGround = ground ? new THREE.Matrix4().makeTranslation(0, 0, ground).multiply(planarShadow)
+          .multiply(new THREE.Matrix4().makeTranslation(0, 0, -ground)) : planarShadow
         for (const mesh of meshes) {
           if (mesh instanceof THREE.InstancedMesh) continue
           if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
           // Ground plates and water surfaces cast nothing.
-          if (mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld).max.z < 0.5) continue
+          if (mesh.geometry.boundingBox.clone().applyMatrix4(mesh.matrixWorld).max.z - ground < 0.5) continue
           const shadow = new THREE.Mesh(mesh.geometry, landmarkShadow)
           shadow.matrixAutoUpdate = false
-          shadow.matrix.multiplyMatrices(planarShadow, mesh.matrixWorld)
+          shadow.matrix.multiplyMatrices(onGround, mesh.matrixWorld)
           shadow.renderOrder = -10
           shadow.raycast = () => {}
           group.add(shadow)
