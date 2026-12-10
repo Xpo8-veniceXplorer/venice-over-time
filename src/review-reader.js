@@ -58,6 +58,9 @@ function sourceLinks(ids, locale, eraId = '', area = undefined) {
 }
 
 function sourceLink(source, locale) {
+  // An archival record that the atlas knows only through the sources that cite it has no link: its note says who
+  // cites it (src/event-citations.js).
+  if (!source.url) return `<li>${h(source.title[locale])} · ${h(source.limits[locale])}</li>`
   const credit = source.rights?.[locale] ?? source.credit
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''} · ${researchLink('source', { source: source.url }, locale)}</li>`
 }
@@ -600,7 +603,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         <p>${h(note[locale])}</p>${sourceIds.length ? `<ul>${sourceLinks(sourceIds, locale)}</ul>` : ''}</details></dd></div>`
       ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
-      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : e.status === 'primary-record' ? t.primary : e.status === 'corroborated' ? t.corroborated : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : e.status === 'primary-record' ? t.primary : e.status === 'primary-cited' ? t.primaryCited : e.status === 'corroborated' ? t.corroborated : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra, ordinaryArea)}</ul></details>`
 }
 

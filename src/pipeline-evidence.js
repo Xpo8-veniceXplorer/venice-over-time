@@ -27,7 +27,8 @@ for (const [id, { title, url }] of Object.entries(table.references)) {
   addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
 }
 // A row that cites an event cites every linked source of it, in the order of the event list (src/event-citations.js).
-const eventSources = new Map(Object.entries(table.events).map(([id, event]) => ['period-city-event-' + id, eventSourceIds(id, event.sources)]))
+const eventSources = new Map(Object.entries(table.events).map(([id, event]) => ['period-city-event-' + id,
+  eventSourceIds(id, event.sources, 'primaryRecord' in event ? event.primaryRecord : undefined)]))
 /** @param {string[]} ids */
 const withEventSources = ids => uniqueLinks(ids.flatMap(id => eventSources.get(id) ?? [id]))
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
@@ -35,7 +36,7 @@ const events = Object.fromEntries(Object.entries(table.events).map(([id, event])
   return [id, {
     id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title,
     sourceIds: eventSources.get('period-city-event-' + id) ?? [],
-    status: eventStatus(event.basis),
+    status: eventStatus(event.basis, !('primaryLinked' in event) || event.primaryLinked),
     note: event.note?.en && event.note.it && event.note.en !== event.note.it ? event.note : bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
   }]

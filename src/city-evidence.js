@@ -33,6 +33,7 @@ import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
 
@@ -417,7 +418,9 @@ export function featureEvidence(eraId, id) {
   }
   if (revision) {
     const { area, first, last, label, note, events } = revision
-    const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
+    // Each link once: the event's own primary record, such as the 1808 cadastre of a canal fill, is not listed again
+    // beside the atlas's record of the same source.
+    const sourceIds = uniqueLinks([...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])])
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
     const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'

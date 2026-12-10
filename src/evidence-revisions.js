@@ -228,10 +228,10 @@ addReference('redentore-osm-site', 'Il Redentore', 'OpenStreetMap · way 1548566
 // Water and ground that the dated event list adds to 1846–1913 (scripts/period_city/bake.py).
 const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
   // Every linked source of the event, and the status of what its date rests on (src/event-citations.js).
-  const sourceIds = eventSourceIds(row.event, row.sources)
+  const sourceIds = eventSourceIds(row.event, row.sources, 'primaryRecord' in row ? row.primaryRecord : undefined)
   const range = row.earliest === row.latest ? String(row.earliest) : `${row.earliest}–${row.latest}`
   const event = { id: 'period-city-' + row.event, earliest: row.earliest, latest: row.latest, title: row.title, sourceIds,
-    status: eventStatus(row.basis),
+    status: eventStatus(row.basis, !('primaryLinked' in row) || row.primaryLinked),
     note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
   return [row.id, {

@@ -19,12 +19,13 @@ const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today'
 const byId = Object.fromEntries(eventList.events.map(event => [event.id, event]))
 // The sources a card cites for an event: its primary record if it is linked, then each linked secondary source, in order.
 const linked = event => [event.primaryRecord, ...event.secondarySources].filter(source => source?.url).map(({ title, url }) => ({ title, url }))
-// What the date rests on, under the dated-change rule (test/dated-change-rule.test.js).
-const basis = event => event.primaryRecord?.url ? 'primary'
+// What the date rests on, under the dated-change rule (test/dated-change-rule.test.js): any primary record, linked or not.
+const basis = event => event.primaryRecord !== null ? 'primary'
   : event.corroborationPending === undefined && event.secondarySources.filter(source => source.independent === true).length >= 2
     ? 'independent' : 'pending'
 const labels = {
   primary: { en: 'Primary record', it: 'Fonte primaria' },
+  cited: { en: 'Primary record, cited by the sources below', it: 'Fonte primaria, citata dalle fonti qui sotto' },
   independent: { en: 'Two independent sources', it: 'Due fonti indipendenti' },
   pending: { en: 'Primary record or independent corroboration needed', it: 'Serve una fonte primaria o una conferma indipendente' },
 }
@@ -48,12 +49,21 @@ function changeRow(html, title) {
   return rows[0]
 }
 const hrefs = html => [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'))
+const unescape = html => html.replaceAll('&#39;', "'").replaceAll('&quot;', '"').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+// The label of an event's dated-change row.
+const label = event => labels[basis(event) === 'primary' && !event.primaryRecord.url ? 'cited' : basis(event)]
 
 test('the baked event tables carry every linked source of each event, in order, and the basis of its date', () => {
   for (const [id, row] of [...Object.entries(evidence.events), ...surfaces.map(row => [row.event, row])]) {
-    assert.deepEqual(row.sources, linked(byId[id]), id)
-    assert.equal(row.basis, basis(byId[id]), id)
+    const event = byId[id]
+    assert.deepEqual(row.sources, linked(event), id)
+    assert.equal(row.basis, basis(event), id)
     assert.equal(row.source, undefined, id)
+    assert.equal(row.primaryLinked, event.primaryRecord ? Boolean(event.primaryRecord.url) : undefined, id)
+    if (event.primaryRecord && !event.primaryRecord.url) {
+      const { title, note, inspected } = event.primaryRecord
+      assert.deepEqual(row.primaryRecord, { title, note, inspected }, id)
+    } else assert.equal(row.primaryRecord, undefined, id)
   }
 })
 
@@ -68,7 +78,7 @@ test('every baked event card cites each linked source of its event and is labell
       const row = changeRow(html, event.title[locale])
       assert.deepEqual(hrefs(row.split('<ul>')[1] ?? '').filter(url => !url.startsWith('research/')),
         linked(event).map(source => source.url), `${id} ${locale}`)
-      assert.ok(row.includes(`<small>${labels[basis(event)][locale]}</small>`), `${id} ${locale}: ${basis(event)}`)
+      assert.ok(row.includes(`<small>${label(event)[locale]}</small>`), `${id} ${locale}: ${basis(event)}`)
     }
     cards++
   }
@@ -81,7 +91,41 @@ test('every baked event card cites each linked source of its event and is labell
       const change = changeRow(html, event.title[locale])
       const urls = hrefs(change.split('<ul>')[1] ?? '').filter(url => !url.startsWith('research/'))
       for (const { url } of linked(event)) assert.ok(urls.includes(url), `${row.id} ${locale}: ${url}`)
-      assert.ok(change.includes(`<small>${labels[basis(event)][locale]}</small>`), `${row.id} ${locale}: ${basis(event)}`)
+      assert.ok(change.includes(`<small>${label(event)[locale]}</small>`), `${row.id} ${locale}: ${basis(event)}`)
+    }
+  }
+})
+
+test('a card cites a primary record without a link by its title and note, as cited by the sources below it', () => {
+  const unlinked = ['giardini-napoleonici-reclamation', 'procuratie-nuove-site-cleared', 'via-eugenia-fill', 'fondamente-nove-sacche-filled']
+  assert.deepEqual(eventList.events.filter(event => event.primaryRecord && !event.primaryRecord.url && (
+    Object.hasOwn(evidence.events, event.id) || surfaces.some(row => row.event === event.id))).map(event => event.id).sort(), [...unlinked].sort())
+  /** @param {string} html @param {string} id @param {string} locale */
+  function check(html, id, locale) {
+    const { title, note, inspected } = byId[id].primaryRecord
+    const row = unescape(changeRow(html, byId[id].title[locale]))
+    assert.ok(row.includes(`<small>${labels.cited[locale]}</small>`), `${id} ${locale}`)
+    // The record comes first, by its title and its note, with no link; the linked sources follow.
+    const items = row.split('<ul>')[1].split('<li>').slice(1)
+    assert.ok(items[0].startsWith(`${title} · ${note[locale]}`) && !items[0].includes('href'), `${id} ${locale}`)
+    if (!inspected) assert.match(note[locale], locale === 'en' ? /Not inspected/ : /Non consultat/, `${id} ${locale}`)
+    assert.deepEqual(hrefs(row.split('<ul>')[1]).filter(url => !url.startsWith('research/')), linked(byId[id]).map(source => source.url))
+  }
+  for (const id of unlinked) {
+    for (const locale of ['en', 'it']) {
+      const wall = citing.get(id)
+      if (wall) check(featureCard(eras[wall.first], 'ordinary-building', locale, wall), id, locale)
+      for (const row of surfaces.filter(row => row.event === id)) check(featureCard(eras[row.first], row.id, locale), id, locale)
+    }
+  }
+})
+
+test('no card lists a link twice in one list', () => {
+  for (const row of surfaces) {
+    const html = featureCard(eras[row.first], row.id, 'en')
+    for (const list of html.split('<ul>').slice(1).map(part => part.split('</ul>')[0])) {
+      const urls = hrefs(list).filter(url => !url.startsWith('research/'))
+      assert.equal(new Set(urls).size, urls.length, row.id)
     }
   }
 })

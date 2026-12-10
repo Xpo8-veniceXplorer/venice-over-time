@@ -620,19 +620,32 @@ def linked_sources(event):
 
 
 def basis(event):
-    """What an event's date rests on, under the dated-change rule (test/dated-change-rule.test.js): a primary record with
-    a link, two independent secondary sources with no corroboration pending, or neither yet."""
-    if (event.get('primaryRecord') or {}).get('url'):
+    """What an event's date rests on, under the dated-change rule (test/dated-change-rule.test.js): a primary record,
+    linked or not, two independent secondary sources with no corroboration pending, or neither yet."""
+    if event.get('primaryRecord'):
         return 'primary'
     independent = sum(1 for source in event['secondarySources'] if source.get('independent'))
     return 'independent' if 'corroborationPending' not in event and independent >= 2 else 'pending'
+
+
+def primary_fields(event):
+    """Whether an event's primary record has a link, and the record itself where it has none: the card cites it by its
+    title and its note, which says who cites it and whether it was inspected, in English and Italian."""
+    record = event.get('primaryRecord')
+    if not record:
+        return {}
+    if record.get('url'):
+        return dict(primaryLinked=True)
+    if not isinstance(record['note'], dict):
+        raise ValueError(f'{event["id"]}: a primary record without a link needs its note in English and Italian')
+    return dict(primaryLinked=False, primaryRecord=dict(title=record['title'], note=record['note'], inspected=record['inspected']))
 
 
 def event_record(context, event_id, surface_id, kind, first, last, note):
     event = context.events[event_id]
     return dict(id=surface_id, event=event_id, kind=kind, first=first, last=last, area=event['area'][0],
                 title=event['title'], earliest=event['earliest'], latest=event['latest'], dateGrade=event['dateGrade'],
-                sources=linked_sources(event), basis=basis(event), note=note)
+                sources=linked_sources(event), basis=basis(event), **primary_fields(event), note=note)
 
 
 def event_surfaces(context, surface):
@@ -826,7 +839,8 @@ class Evidence:
         self.events[record['id']] = dict(
             title=record['title'], earliest=record['earliest'], latest=record['latest'], dateGrade=record['dateGrade'],
             note={'en': record['dateNote'], 'it': record['dateNote']} if isinstance(record.get('dateNote'), str) else record.get('dateNote'),
-            sources=linked_sources(record), basis=basis(record), inspected=bool(primary.get('url') and primary.get('inspected')))
+            sources=linked_sources(record), basis=basis(record), **primary_fields(record),
+            inspected=bool(primary.get('url') and primary.get('inspected')))
         return record['id']
 
     def write(self, catalogue):
