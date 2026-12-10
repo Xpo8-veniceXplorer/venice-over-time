@@ -79,6 +79,83 @@
           }
         }
       }
+    },
+    {
+      "id": "ponte-di-san-biagio",
+      "name": "Ponte di San Biagio",
+      "features": [
+        5775723462
+      ],
+      "lonLat": [
+        12.320507,
+        45.428205
+      ],
+      "vpc": "1811",
+      "pixel": [
+        182,
+        1300
+      ],
+      "print": {
+        "material": "timber",
+        "profile": "flat",
+        "parapets": "rails"
+      },
+      "reading": {
+        "en": "A long, flat timber deck on piles with a rail, across the canal mouth at the west end of the Giudecca, immediately west of the San Biagio ranges with their arcaded court and wellhead. It is the San Biagio crossing of the Giudecca notes. The print draws it far longer than today’s 15 m bridge. VPC numbers it K5.",
+        "it": "Un lungo impalcato piano in legno su pali, con ringhiera, sulla bocca del rio all’estremità occidentale della Giudecca, subito a ovest dei corpi di San Biagio con la corte porticata e la vera da pozzo. È il ponte di San Biagio delle note sulla Giudecca. La stampa lo disegna molto più lungo del ponte attuale di 15 m. Il VPC lo numera K5."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and draws the deck far longer than today’s bridge, but it gives no measured span or width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e disegna l’impalcato molto più lungo del ponte attuale, ma non dà luce né larghezza misurate, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows a flat deck on piles but gives no measurement. The low rise is illustrative.",
+            "it": "La stampa mostra un impalcato piano su pali ma non dà misure. La lieve alzata è indicativa."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut shows a thin, flat deck on piles with no arch beneath it, read as timber. The first Venetian bridges were flat timber decks on piles without steps. The height and width are illustrative.",
+            "it": "La xilografia mostra un impalcato sottile e piano su pali, senza arco, letto come legno. I primi ponti veneziani erano impalcati piani in legno su pali, senza gradini. Altezza e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
     }
   ],
   "holds": []

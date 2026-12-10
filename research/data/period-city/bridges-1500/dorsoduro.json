@@ -2,6 +2,633 @@
   "$comment": "Ordinary bridges of dorsoduro in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
   "area": "dorsoduro",
   "edition": "1500",
-  "bridges": [],
-  "holds": []
+  "bridges": [
+    {
+      "id": "ponte-foscari",
+      "name": "Ponte Foscari",
+      "features": [
+        5694197862
+      ],
+      "lonLat": [
+        12.325928,
+        45.434767
+      ],
+      "vpc": "2279",
+      "pixel": [
+        540,
+        684
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal just behind the tall palace at the bend of the Grand Canal, read as Ca’ Foscari, on the Rio de Ca’ Foscari. VPC numbers it K124.",
+        "it": "Un arco sul rio subito dietro l’alto palazzo alla volta del Canal Grande, letto come Ca’ Foscari, sul rio de Ca’ Foscari. Il VPC lo numera K124."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "vpc-1809",
+      "name": "Bridge K3",
+      "vpc": "1809",
+      "pixel": [
+        129,
+        749
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1810",
+      "name": "Bridge K4",
+      "vpc": "1810",
+      "pixel": [
+        183,
+        735
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1812",
+      "name": "Bridge K6",
+      "vpc": "1812",
+      "pixel": [
+        379,
+        936
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on a quay beside a canal, where no crossing is drawn.",
+        "it": "La posizione VPC cade su una fondamenta accanto a un rio, dove non è disegnato alcun attraversamento."
+      }
+    },
+    {
+      "id": "vpc-1813",
+      "name": "Bridge K7",
+      "vpc": "1813",
+      "pixel": [
+        309,
+        889
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-a-bridge",
+      "note": {
+        "en": "The VPC polygon falls on the roof of the building the woodcut labels Gesuati. The arch beside it is recorded as K8.",
+        "it": "Il poligono VPC cade sul tetto dell’edificio che la xilografia indica come Gesuati. L’arco accanto è registrato come K8."
+      }
+    },
+    {
+      "id": "vpc-1814",
+      "name": "Bridge K8",
+      "vpc": "1814",
+      "pixel": [
+        322,
+        892
+      ],
+      "pixelSource": "read",
+      "reason": "no-present-outline",
+      "note": {
+        "en": "The print draws an arch at proof pixel [322, 892] between the buildings it labels Gesuati and S. Agnese, at the mouth of the Rio de Sant’Agnese on the Zattere. That reach was filled in 1863–1865 (rio-de-sant-agnese-south-fill), so no present-day outline exists.",
+        "it": "La stampa disegna un arco al pixel [322, 892] della prova tra gli edifici indicati come Gesuati e S. Agnese, alla bocca del rio de Sant’Agnese sulle Zattere. Quel tratto fu interrato nel 1863–1865 (rio-de-sant-agnese-south-fill), quindi non esiste una sagoma attuale."
+      }
+    },
+    {
+      "id": "vpc-1815",
+      "name": "Bridge K9",
+      "vpc": "1815",
+      "pixel": [
+        235,
+        853
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on the water among the timber rafts off the Zattere, where no crossing is drawn.",
+        "it": "La posizione VPC cade sull’acqua tra le zattere di legname davanti alle Zattere, dove non è disegnato alcun attraversamento."
+      }
+    },
+    {
+      "id": "vpc-1816",
+      "name": "Bridge K10",
+      "vpc": "1816",
+      "pixel": [
+        230,
+        793
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1817",
+      "name": "Bridge K11",
+      "vpc": "1817",
+      "pixel": [
+        265,
+        773
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on the spire of the bell tower beside San Basegio, and no crossing is drawn nearby.",
+        "it": "La posizione VPC cade sulla cuspide del campanile accanto a San Basegio, e nei pressi non è disegnato alcun attraversamento."
+      }
+    },
+    {
+      "id": "vpc-1818",
+      "name": "Bridge K12",
+      "vpc": "1818",
+      "pixel": [
+        300,
+        740
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [300, 740] over the wide canal by San Sebastiano. The Ponte de la Madalena (5694813422) and the Ponte de San Sebastian (5694815842) are 50 m and 64 m from the estimate, and the print does not tell them apart.",
+        "it": "La stampa disegna un arco al pixel [300, 740] della prova sul rio largo presso San Sebastiano. Il ponte de la Madalena (5694813422) e il ponte de San Sebastian (5694815842) distano 50 m e 64 m dalla stima, e la stampa non li distingue."
+      },
+      "candidates": [
+        5694813422,
+        5694815842
+      ]
+    },
+    {
+      "id": "vpc-1820",
+      "name": "Bridge K14",
+      "vpc": "1820",
+      "pixel": [
+        442,
+        620
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1821",
+      "name": "Bridge K15",
+      "vpc": "1821",
+      "pixel": [
+        358,
+        713
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "An arch is drawn at proof pixel [358, 713] west of the Carmini, but which present-day crossing it is cannot be settled from the print: the nearest present-day bridges are over 100 m from the estimate.",
+        "it": "Al pixel [358, 713] della prova, a ovest dei Carmini, è disegnato un arco, ma dalla stampa non si può stabilire a quale attraversamento attuale corrisponda: i ponti attuali più vicini distano oltre 100 m dalla stima."
+      }
+    },
+    {
+      "id": "vpc-1822",
+      "name": "Bridge K16",
+      "vpc": "1822",
+      "pixel": [
+        360,
+        758
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1823",
+      "name": "Bridge K17",
+      "vpc": "1823",
+      "pixel": [
+        370,
+        824
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on palace façades.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sulle facciate dei palazzi."
+      }
+    },
+    {
+      "id": "vpc-1824",
+      "name": "Bridge K18",
+      "vpc": "1824",
+      "pixel": [
+        425,
+        743
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-1825",
+      "name": "Bridge K19",
+      "vpc": "1825",
+      "pixel": [
+        401,
+        855
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "An arch is drawn at proof pixel [401, 855], where a canal meets the canal south of the Carità, beside a gateway with radiating lines. Below the sheet join the canals of southern Dorsoduro cannot be matched one to one with today’s, so the crossing is not identified.",
+        "it": "Al pixel [401, 855] della prova è disegnato un arco, dove un rio incontra quello a sud della Carità, accanto a un portale a raggiera. Sotto la giunzione dei fogli i rii del Dorsoduro meridionale non si possono far corrispondere uno a uno con quelli attuali, quindi l’attraversamento non è identificato."
+      }
+    },
+    {
+      "id": "vpc-1826",
+      "name": "Bridge K20",
+      "vpc": "1826",
+      "pixel": [
+        460,
+        893
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "An arch is drawn at proof pixel [460, 893] just west of the church the woodcut labels S. Vido. Below the sheet join the canals of southern Dorsoduro cannot be matched one to one with today’s, so the crossing is not identified. The Ponte San Vio (5564640242) at Campo San Vio is a possible reading.",
+        "it": "Al pixel [460, 893] della prova è disegnato un arco subito a ovest della chiesa che la xilografia indica come S. Vido. Sotto la giunzione dei fogli i rii del Dorsoduro meridionale non si possono far corrispondere uno a uno con quelli attuali, quindi l’attraversamento non è identificato. Il ponte San Vio (5564640242) in campo San Vio è una lettura possibile."
+      },
+      "candidates": [
+        5564640242
+      ]
+    },
+    {
+      "id": "vpc-1827",
+      "name": "Bridge K21",
+      "vpc": "1827",
+      "pixel": [
+        511,
+        955
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2265",
+      "name": "Bridge K110",
+      "vpc": "2265",
+      "pixel": [
+        262,
+        794
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2266",
+      "name": "Bridge K111",
+      "vpc": "2266",
+      "pixel": [
+        250,
+        743
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2267",
+      "name": "Bridge K112",
+      "vpc": "2267",
+      "pixel": [
+        382,
+        668
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2268",
+      "name": "Bridge K113",
+      "vpc": "2268",
+      "pixel": [
+        600,
+        978
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "An arch is drawn at proof pixel [600, 978] at the northern end of a long straight canal between San Vio and Spirito Santo. Below the sheet join the canals of southern Dorsoduro cannot be matched one to one with today’s, so the crossing is not identified.",
+        "it": "Al pixel [600, 978] della prova è disegnato un arco all’estremità settentrionale di un lungo rio rettilineo tra San Vio e Spirito Santo. Sotto la giunzione dei fogli i rii del Dorsoduro meridionale non si possono far corrispondere uno a uno con quelli attuali, quindi l’attraversamento non è identificato."
+      }
+    },
+    {
+      "id": "vpc-2269",
+      "name": "Bridge K114",
+      "vpc": "2269",
+      "pixel": [
+        452,
+        769
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2270",
+      "name": "Bridge K115",
+      "vpc": "2270",
+      "pixel": [
+        449,
+        728
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2271",
+      "name": "Bridge K116",
+      "vpc": "2271",
+      "pixel": [
+        459,
+        668
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on roofs beside a long canal, which the print draws without a crossing at this point.",
+        "it": "La posizione VPC cade sui tetti accanto a un lungo rio, che la stampa disegna senza attraversamenti in questo punto."
+      }
+    },
+    {
+      "id": "vpc-2272",
+      "name": "Bridge K117",
+      "vpc": "2272",
+      "pixel": [
+        497,
+        653
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at the VPC position. The arch drawn nearby is recorded as K118.",
+        "it": "Nella posizione VPC non si legge alcun ponte. L’arco disegnato nei pressi è registrato come K118."
+      }
+    },
+    {
+      "id": "vpc-2273",
+      "name": "Bridge K118",
+      "vpc": "2273",
+      "pixel": [
+        511,
+        650
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [511, 650] beside the church it labels S. Pantalon, where the canals meet. Today two bridges cross here 23 m apart, the Ponte San Pantalon (5593677302) and the Ponte Santa Margherita (5593687892), and the print does not tell them apart.",
+        "it": "La stampa disegna un arco al pixel [511, 650] della prova accanto alla chiesa indicata come S. Pantalon, dove i rii si incontrano. Oggi lo attraversano due ponti a 23 m di distanza, il ponte San Pantalon (5593677302) e il ponte Santa Margherita (5593687892), e la stampa non li distingue."
+      },
+      "candidates": [
+        5593677302,
+        5593687892
+      ]
+    },
+    {
+      "id": "vpc-2274",
+      "name": "Bridge K119",
+      "vpc": "2274",
+      "pixel": [
+        581,
+        617
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2275",
+      "name": "Bridge K120",
+      "vpc": "2275",
+      "pixel": [
+        588,
+        630
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2276",
+      "name": "Bridge K121",
+      "vpc": "2276",
+      "pixel": [
+        612,
+        648
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [612, 648] and a second at [616, 654] on the canal that runs south past San Rocco: one bridge drawn with both faces, or two. Four present-day bridges fit within the error of the local fit, the Ponte de Dona Onesta (5593553062), the Ponte San Rocco (5593562042) and two short unnamed ones (5593558962, 5593558972).",
+        "it": "La stampa disegna un arco al pixel [612, 648] della prova e un secondo a [616, 654] sul rio che scende oltre San Rocco: un solo ponte disegnato con entrambe le fronti, o due. Entro l’errore dell’adattamento locale corrispondono quattro ponti attuali, il ponte de Dona Onesta (5593553062), il ponte San Rocco (5593562042) e due brevi senza nome (5593558962, 5593558972)."
+      },
+      "candidates": [
+        5593553062,
+        5593562042,
+        5593558962,
+        5593558972
+      ]
+    },
+    {
+      "id": "vpc-2277",
+      "name": "Bridge K122",
+      "vpc": "2277",
+      "pixel": [
+        616,
+        654
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The second of the two arches read at K121, at proof pixel [616, 654]. Whether the print draws one bridge or two here, and which present-day crossing each is, cannot be settled.",
+        "it": "Il secondo dei due archi letti per K121, al pixel [616, 654] della prova. Non si può stabilire se la stampa disegni qui uno o due ponti, né a quale attraversamento attuale corrisponda ciascuno."
+      },
+      "candidates": [
+        5593553062,
+        5593562042,
+        5593558962,
+        5593558972
+      ]
+    },
+    {
+      "id": "vpc-2278",
+      "name": "Bridge K123",
+      "vpc": "2278",
+      "pixel": [
+        614,
+        692
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on a palace façade on the Grand Canal. The canal mouth beside it is drawn without a crossing.",
+        "it": "La posizione VPC cade sulla facciata di un palazzo sul Canal Grande. La bocca del rio accanto è disegnata senza attraversamenti."
+      }
+    },
+    {
+      "id": "vpc-2280",
+      "name": "Bridge K125",
+      "vpc": "2280",
+      "pixel": [
+        568,
+        1029
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls on the water of a long straight canal, which the print draws without a crossing at this point.",
+        "it": "La posizione VPC cade sull’acqua di un lungo rio rettilineo, che la stampa disegna senza attraversamenti in questo punto."
+      }
+    },
+    {
+      "id": "vpc-2281",
+      "name": "Bridge K126",
+      "vpc": "2281",
+      "pixel": [
+        632,
+        1052
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2282",
+      "name": "Bridge K127",
+      "vpc": "2282",
+      "pixel": [
+        647,
+        1042
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "A flat deck on posts is drawn at proof pixel [647, 1042] across a canal between Spirito Santo and the Trinità, with a narrow ramp at [658, 1050] where the canal turns. Below the sheet join the canals of southern Dorsoduro cannot be matched one to one with today’s, so the crossing is not identified.",
+        "it": "Al pixel [647, 1042] della prova è disegnato un impalcato piano su pali che attraversa un rio tra Spirito Santo e la Trinità, con una stretta rampa a [658, 1050] dove il rio piega. Sotto la giunzione dei fogli i rii del Dorsoduro meridionale non si possono far corrispondere uno a uno con quelli attuali, quindi l’attraversamento non è identificato."
+      }
+    },
+    {
+      "id": "vpc-2310",
+      "name": "Bridge K168",
+      "vpc": "2310",
+      "pixel": [
+        740,
+        1076
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    }
+  ]
 }
