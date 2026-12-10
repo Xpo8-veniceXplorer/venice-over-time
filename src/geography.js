@@ -242,6 +242,8 @@ export function mountMap(
   }
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
+    // Today's city covers the right of the divider, so the edition's buildings beneath it are not picked.
+    if (showsToday() && !overlay.hidden && event.point.x > base.clientWidth * split / 100) return
     if (current.mode === 'early') {
       const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline',
         'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals', 'early-site', 'early-landscape-uncertainty',

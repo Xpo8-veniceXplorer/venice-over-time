@@ -127,3 +127,21 @@ test('beyond Today’s 3D city, Compare with Today still moves to Today’s map'
   expect(Object.fromEntries(params(page))).toMatchObject({ era: 'today', view: 'today', from: 'c840', fromView: '3d' })
   expect(params(page).has('split')).toBe(false)
 })
+
+test('a click on the Today side opens no record of the edition’s hidden buildings', async ({ page }) => {
+  const record = page.getByRole('dialog')
+  const canvas = page.locator('#geography canvas').first()
+  for (const [split, opens] of [[95, true], [5, false]]) {
+    await page.goto(`/?era=1846&view=3d&split=${split}`)
+    await settled(page)
+    const { width, height } = await canvas.boundingBox()
+    await canvas.click({ position: { x: width * 0.25, y: height * 0.7 } })
+    if (opens) {
+      await expect(record).toBeVisible()
+      await page.keyboard.press('Escape')
+    } else {
+      await page.waitForTimeout(1000)
+      await expect(record).toBeHidden()
+    }
+  }
+})
