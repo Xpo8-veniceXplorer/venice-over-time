@@ -1217,10 +1217,20 @@ def drawn_towers(pieces, classes, editions):
     return {edition: union_all(rows[edition]) if rows[edition] else Polygon() for edition in editions}
 
 
+def close_shaft(geometry, upper):
+    """A shaft outline with the hole that the upper part's footprint fills closed. Only a hole that the upper part covers at
+    least half of is closed, and any opening inside the upper part's own footprint stays open."""
+    closed = union_all([Polygon(part.exterior, [ring for ring in part.interiors
+                                                if Polygon(ring).intersection(upper).area < 0.5 * Polygon(ring).area])
+                        for part in polygons(geometry)])
+    openings = [Polygon(ring) for part in polygons(upper) for ring in part.interiors]
+    return closed.difference(union_all(openings)) if openings else closed
+
+
 def fill_shafts(buildings, pieces, classes, editions, project):
     """A shaft outline keeps the hole that OpenStreetMap cuts for the upper part mapped above it (bell-towers.json, shaft).
     In an edition that draws the shaft but not that part, such as the Madonna dell'Orto in 1500 before its upper part of about 1503, the shaft
-    stands whole: the hole is filled in the footprint pieces that cut the roof units and in the shaft's walls."""
+    stands whole: the hole is closed (close_shaft) in the footprint pieces that cut the roof units and in the shaft's walls."""
     uppers = {}
     for identifier, row in TOWER_OUTLINES.items():
         shaft = row.get('shaft')
@@ -1230,12 +1240,6 @@ def fill_shafts(buildings, pieces, classes, editions, project):
             uppers[shaft] = (identifier, filled)
     footprints = {props['building_id']: shape(item['geometry']) for item in buildings
                   if (props := item['properties'])['tier'] == 'wall' and props['building_id'] in {u for u, _ in uppers.values()}}
-
-    def whole(geometry, upper):
-        # Only a hole that the upper part fills is closed.
-        return union_all([Polygon(part.exterior, [ring for ring in part.interiors
-                                                  if Polygon(ring).intersection(upper).area < 0.5 * Polygon(ring).area])
-                          for part in polygons(geometry)])
     materialize(buildings, set(uppers))
     revised = []
     replaced = defaultdict(list)
@@ -1250,7 +1254,7 @@ def fill_shafts(buildings, pieces, classes, editions, project):
             end = start
             while following(end) <= props['last'] and (following(end) in filled) == (start in filled):
                 end = following(end)
-            geometry = mapping(whole(shape(item['geometry']), footprints[upper])) if start in filled else item['geometry']
+            geometry = mapping(close_shaft(shape(item['geometry']), footprints[upper])) if start in filled else item['geometry']
             revised.append(dict(item, geometry=geometry, properties=dict(props, first=start, last=end)))
             for edition in between(start, end) if start in filled else ():
                 replaced[props['building_id'], edition].append(make_valid(project(shape(geometry))))
