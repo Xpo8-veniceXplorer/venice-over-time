@@ -1,0 +1,1568 @@
+{
+  "id": "pre1000-northern-lagoon",
+  "title": "Settlement in the northern lagoon and the north-east coast, 5th century to c. 1100: source register",
+  "theme": "Torcello, Ammiana, Costanziaco, Mazzorbo, Burano, Murano, San Francesco del Deserto, Lio Piccolo, Sant'Erasmo, Lazzaretto Nuovo, late Altino, Equilo, Cittanova, Caorle and Grado: settlement density, form and population from the 5th century to c. 1100.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "calaon-2013-torcello-abitata",
+      "citation": "D. Calaon, Quando Torcello era abitata (Shared Culture, vol. 6: Torcello), Regione del Veneto, Venezia 2013, bilingual Italian–English, 122 pp.",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In the 2012–13 trench in the large field beside the basilica, the 10th–11th-century phase is a densely inhabited district: single-family timber houses at regular intervals facing a campiello with a Venetian cistern-well whose shaft is built entirely of reused Roman brick.",
+          "locator": "pp. 61–65 (Italian), English p. 114",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 1000 cluster module: houses ringed round a small open court with one well; well-head of reused brick."
+        },
+        {
+          "claim": "The houses were two-storey with four rooms: on the ground floor one room for storage for craft or trade, one with a hearth on an insulating clay bed; family rooms probably upstairs. Yards separated the houses; each house fronted a canal and had a water gate, canals being the only route between sectors.",
+          "locator": "p. 61",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Type house c. 1000: two storeys, gable to the canal, a landing or water gate on every house, private yard on each side; no land streets between sectors."
+        },
+        {
+          "claim": "A typical 10th–11th-century house took 80–100 m² including its yard; public campielli with wells measured 300–500 m²; 5–10 houses (40–50 people) per well.",
+          "locator": "p. 73",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Plot 80–100 m² per house with yard; one 300–500 m² campiello per 5–10 houses."
+        },
+        {
+          "claim": "Of the 32 ha that Torcello, Mazzorbo and Burano together offered for settlement, about 20% (c. 8 ha) was usable land; 15–20% of that went to port or craft areas, 15% to fields or pasture and 5% to churches, leaving a little under 5 ha buildable, on which no more than 600 houses could stand, for 2,500–3,000 inhabitants.",
+          "locator": "pp. 73–74; English p. 115",
+          "evidence": "estimate",
+          "grade": "D",
+          "modelUse": "Upper bound only: at most 600 houses across the whole Torcello–Mazzorbo–Burano group at its 10th–11th-century peak, not on Torcello alone. 600 × 80 m² = 4.8 ha, so the figure leaves no room for campielli."
+        },
+        {
+          "claim": "The 1960s Polish excavation in the piazza found, under an 11th-century cemetery, an 8th–9th-century glassworking quarter: a circular furnace about 4 m across and three further structures for other furnaces, soapstone crucibles and locally made goblets.",
+          "locator": "pp. 43–46",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 840: a glass workshop with a round furnace c. 4 m across in the open ground west of the church; no cemetery there until the 11th century."
+        },
+        {
+          "claim": "The 1990s excavations round the basilica showed timber houses with ground-level hearths, beaten-clay floors and a few reused bricks in the footings; the basilica's main building phase is no earlier than the late 7th century and its footings follow Roman practice (wide trenches of brick and rubble under reused limestone blocks), not long piles.",
+          "locator": "pp. 47–51",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Houses near the church at c. 700–840: timber, clay floors, reused brick only in footings."
+        },
+        {
+          "claim": "In the 10th–11th centuries Torcello was largely a city of timber and mud: canals with many boats, densely peopled banks of post-and-plank houses, workshops and inner gardens, grouped round churches. Only religious and public buildings were of (reused) brick and stone.",
+          "locator": "p. 57",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Masonry only for churches and public buildings; all houses, quays and boatyards timber; include inner gardens between clusters."
+        },
+        {
+          "claim": "Banks were rebuilt again and again with timber posts and brushwood (volparoni) filled with rubble, or with reused Roman stone on timber piles; each rebuild sat higher and pushed the island outward, with canal-bed mud used to raise the ground.",
+          "locator": "pp. 53–55",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Edges of built ground: vertical timber revetments, occasionally reused stone at landings; shoreline creeps outward between editions."
+        },
+        {
+          "claim": "In the 1809 cadastre 86% of Torcello's parcels were tidal maremma, 11% farmland (90% of it vineyard), houses and churches 0.6%; more than 75–80% of the archaeological deposits are thought to survive under the fields.",
+          "locator": "p. 105, fig. p. 72",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Background for land/water ratio: the usable ground is a small fraction of the archipelago; most of the c. 1000 island was water and marsh."
+        },
+        {
+          "claim": "The first church and baptistery belong to one phase of the late 7th or early 8th century under Bishop Deusdedit I; the baptistery sequence shows a stable, rich community clustered round the church, with a large glass-production area financed in part by the bishop.",
+          "locator": "pp. 24–25",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700–840: settlement clustered round the church group, not spread evenly over the island."
+        },
+        {
+          "claim": "Torcello's houses, materials and topography were shared with early Rialto, so Torcello is the best available model for the first Venice; its deposits survive because the island was abandoned, unlike the Grand Canal.",
+          "locator": "pp. 31–32",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Use the Torcello house and cluster module at Rialto too, with the caveat that Rialto's dates differ."
+        }
+      ],
+      "limits": "Popular, bilingual guide with no footnotes. The population figure is the author's maximum and covers Torcello, Mazzorbo and Burano together. Its arithmetic is loose: 8 ha is 25% of 32 ha, not 20%; 600 houses at 80 m² already fill 4.8 ha with no room for the campielli it also posits; and 40–50 people per 5–10 houses implies 4–10 per house, while 2,500–3,000 for 600 houses implies 4.2–5. The density applies to the 10th–11th-century peak, not to c. 700 or c. 840."
+    },
+    {
+      "id": "calaon-2006-prima-di-venezia",
+      "citation": "D. Calaon, Prima di Venezia. Terre, acque e insediamenti. Strumenti GIS per una comprensione delle trasformazioni territoriali tra tarda antichità e altomedioevo, PhD thesis, Università Ca' Foscari Venezia, 2006",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-28df-7180-e053-3705fe0a3322/2006_PrimaDiVenezia_DC_PHD_lowdef.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Figure 2.1.7 maps a hypothetical settled area at Torcello in the 8th–9th centuries: a broad zone over the centre of the island west of the Torcello canal, from San Tommaso dei Borgognoni to the Santa Fosca–Santa Maria–baptistery group, with a strip east of the canal; religious nuclei at the cathedral group, San Marco, San Giovanni Evangelista and San Tommaso.",
+          "locator": "pp. 34–35, fig. 2.1.7",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Torcello c. 840 extent: settled ground on both banks of the Torcello canal between the cathedral and San Tommaso dei Borgognoni; no scale bar is printed, so the area must be measured on a registered base."
+        },
+        {
+          "claim": "For the 6th–7th centuries the house fabric at Torcello is known only near the later basilica: mostly perishable timber and wattle (incannucciato), a few brick courses in the footings, beaten-earth floors and hearths on the floor. The central part of the island, empty today, had never been excavated in 2006.",
+          "locator": "pp. 33–34",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 540–700 houses: timber and wattle on low brick footings."
+        },
+        {
+          "claim": "At Cittanova the 1977 air-photo grid once read as a buried Byzantine city of calli and canals is agricultural drainage of the 4th century onward; there was no lagoon town of streets. The early medieval settlement was an episcopal centre of reused brick with dwellings strung along the navigable canal, mostly timber, with timber landings on the banks.",
+          "locator": "pp. 39–46",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cittanova c. 700–840: a brick church quarter plus a linear strip of timber houses and landings along one canal, fields behind; do not draw a gridded town."
+        },
+        {
+          "claim": "Late antique Altino shows continuity into the 6th–7th centuries (coins of Odoacer, Athalaric, Justinian, Maurice; 6th–7th-century fibulae) but lost its port as its canals silted; emporium functions moved to nearby centres.",
+          "locator": "pp. 31–32",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Altino c. 540: still inhabited; c. 700: a shrinking place without a working port."
+        }
+      ],
+      "limits": "Read the Altino, Torcello and Cittanova sections (pp. 25–46), the introduction and conclusions; the southern lagoon and Comacchio parts were skimmed. Read through the Wayback Machine copy because the repository blocks automated access. Predates the 2012–13 Torcello excavation."
+    },
+    {
+      "id": "gasparri-2018-first-dukes",
+      "citation": "S. Gasparri, 'The First Dukes and the Origins of Venice', in S. Gelichi and S. Gasparri (eds), Venice and Its Neighbors from the 8th to 11th Century, Brill, Leiden 2018, pp. 5–26 (author's offprint)",
+      "url": "https://iris.unive.it/retrieve/e4239ddc-9677-7180-e053-3705fe0a3322/Venice%20Brill.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Particiaci move to Rialto (811–829) marginalised Olivolo and the more remote islands such as Torcello and Malamocco as political centres; Comacchio's port with quays and timber warehouses grew from the later 7th century in a channel landscape like the lagoon's.",
+          "locator": "pp. 21, 25",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Context only: Torcello loses the ducal seat's pull after c. 811 but keeps its trade (see De Administrando Imperio c. 950)."
+        }
+      ],
+      "limits": "The file at this address is Gasparri's chapter only, not the Equilo chapter by Cadamuro, Cianciosi and Negrelli in the same volume, which was not reachable. Read through the Wayback Machine copy."
+    },
+    {
+      "id": "calaon-sainati-granzo-2014-ts2-sequence",
+      "citation": "D. Calaon, C. Sainati and A. Granzo, 'La sequenza e le fasi archeologiche dello scavo', in D. Calaon, E. Zendri and G. Biscontin (eds), Torcello scavata. Patrimonio condiviso 2. Lo scavo 2012-2013, Regione del Veneto, Venezia 2014, ch. 2.3",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Area 1000 (a 20 × 15 m trench, c. 265 m²) lay on a separate islet, cut off from the rest of the island by a shallow canal until the Middle Ages. Its bank was pushed out about 2 m north in the 6th century and another 50–60 cm in the 7th, with a stone quay on piles holding domestic refuse.",
+          "locator": "§§ 2.3.3, 2.3.3.3, pp. 64–71",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 540–700: small islets separated by shallow canals; banks advance by metres per century."
+        },
+        {
+          "claim": "Period VIII in Area 1000 (late 7th/early 8th to end of 9th century) is a craft zone on a clay platform: a semi-open shed on posts and a small rectangular furnace 1.8 × 3 m with a reused-brick drain, rebuilt at least twice, probably for annealing glass; section evidence shows the craft area covered much of the islet.",
+          "locator": "§ 2.3.3.4, pp. 71–72",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 700–840: a workshop islet north of the church with open sheds and a small kiln, not houses."
+        },
+        {
+          "claim": "Period VII (end of 9th/early 10th to end of 11th century): a large clay fill raised the islet and pushed the bank at least 2.5 m north for an ordered row of houses round a cistern-well. The cistern pit was c. 2.10 m deep over about 25 × 40 m, holding c. 350 m³ of sand; the well shaft was 1.75 m high and 1.4 m across, of split reused sesquipedales on a 2 m marl slab.",
+          "locator": "§ 2.3.3.5, pp. 72–74",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 1000: a planned house group on a raised clay platform round a sand-filled cistern; well-head of brick or reused stone."
+        },
+        {
+          "claim": "Three houses round the well were located in plan and section; the layout implies at least five or six. The fully excavated house was 9 × 5 m, two rooms of 4.5 × 5 m, six corner and mid-side posts 30–40 cm thick suggesting an upper floor, post walls with wattle and plaster, a plank floor on clay, a hearth of reused brick, entered from a boat on the canal side. Plots were bounded by small drains and upright reused stones; yards held food waste.",
+          "locator": "§ 2.3.3.5, pp. 74–75",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Type house c. 1000: 9 × 5 m, two storeys, gable or long side to the canal; 5–6 houses per well; plot markers of upright stones."
+        },
+        {
+          "claim": "In Area 6000 the early-8th-century and later timber dwellings were rebuilt again and again on the same lines and room plan, read by the excavators as continuous ownership and 'highly concentrated, dense habitation'; in Period III (13th–15th century) the house was rebuilt in brick on the same plan.",
+          "locator": "§ 2.3.4.2–3, p. 88",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 700–1000: plots persist on fixed lines; density near the school garden is high, but the trench is only 4 × 3 m."
+        },
+        {
+          "claim": "Area 5000, the trench with the warehouse and earliest houses, covered only 16 m²; its large Venetian well (catchment c. 300–350 m²) belongs to Period III (14th century or later), not to the early medieval phases.",
+          "locator": "§§ 2.3.2, 2.3.2.6, pp. 53, 61",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Do not put a well at Area 5000 before the 14th century; treat the warehouse outline as an inference from 16 m²."
+        }
+      ],
+      "limits": "Preliminary report written as the dig closed (May 2013). The 25 × 40 m cistern extent is an extrapolation beyond a 20 × 15 m trench. Read through a full-text crawl because the repository blocks automated downloads."
+    },
+    {
+      "id": "calaon-2014-ts2-warehouses-elites",
+      "citation": "D. Calaon, 'Età tardo antica e altomedioevo: magazzini, élites e insediamento', in D. Calaon, E. Zendri and G. Biscontin (eds), Torcello scavata. Patrimonio condiviso 2, Regione del Veneto, Venezia 2014, ch. 4.1 (with ch. 4.2 on the historic maps)",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The same 600-house calculation as the 2013 guide, with two added qualifications: the 32 ha is the emerged land of Torcello, Burano and Mazzorbo measured on a 16th-century map, and the 2,500–3,000 inhabitants is 'at most… an overestimate' (al massimo – ma si tratta di una valutazione in eccesso). The English text misprints 600 as 6000.",
+          "locator": "§ 4.1, Italian and English text, fig. 4",
+          "evidence": "estimate",
+          "grade": "D",
+          "modelUse": "Treat 600 houses and 2,500–3,000 people as a ceiling for the whole archipelago at its 10th–11th-century peak, by the author's own account an overestimate."
+        },
+        {
+          "claim": "De Min's reused-brick structures outside the fourth nave, read since 2000 as house footings, belong to the 6th–7th-century warehouse; the 7th–8th-century houses of the 2012 dig were timber only, without brick footings, on successive clay floors.",
+          "locator": "§ 4.1.2",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700 houses at Torcello: all-timber on clay platforms; reused brick belongs to the warehouse, not to houses."
+        },
+        {
+          "claim": "The warehouse had a narrow loading portico of no more than 1.5–2 m on the canal; Calaon compares the planned port districts of Classe and Comacchio and expects a planned port district at Torcello. As at Classe, houses gradually replaced the warehouses from the late 7th–early 8th century, when the baptistery was built and the church enlarged.",
+          "locator": "§ 4.1.2",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: warehouse frontage giving way to timber houses on the canal near the church group."
+        },
+        {
+          "claim": "Torcello finds thin out between the 3rd and the first half of the 4th century; amphorae and fine wares then indicate stable settlement through the 5th century, flourishing in the 6th.",
+          "locator": "§ 4.1.1–2",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421: sparse; c. 540: a stable port settlement."
+        },
+        {
+          "claim": "In the 1809 cadastre 82% of the walkable land was farmed; assuming that early medieval settlement filled all available space, more than 75–80% of the early deposits should survive.",
+          "locator": "§ 4.2",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "None directly; the 'filled all available space' premise is an assumption, not a finding."
+        }
+      ],
+      "limits": "Interpretive chapter in a preliminary report. Read through a full-text crawl of the open PDF of chapters 3 and 4."
+    },
+    {
+      "id": "fozzati-2014-ts1-bortoletto",
+      "citation": "L. Fozzati (ed.), Torcello scavata. Patrimonio condiviso 1. Gli scavi 1995-2012, Regione del Veneto, Venezia 2014, esp. M. Bortoletto's chapter on the excavations at Torcello from 1995 to 2012 (pp. 117–256) and M. D'Agostino's chapter on the Magistrato alle Acque–Consorzio Venezia Nuova works (pp. 257ff.)",
+      "url": "https://repository.regione.veneto.it/public/0cda777720153164734b21c6347cccca.php?dl=true&lang=it",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "East of the cathedral (a c. 2,000 m² plot by the rio Piccolo) the first settlement was an islet about 30 m wide; from before the end of the 6th century a small, probably seasonal fishing community lived there in an elliptical timber building 9 m long and at most 4.5 m wide, one room, walls of wattle with mud and reeds on posts, a ridge carried on two central posts, two small hearths; finds date its use from the end of the 6th to the early 9th century.",
+          "locator": "§ 5.1–5.2, figs 3.5.1–6.5.1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 540–840: a casone-type hut, 9 × 4.5 m with a rounded plan and reed walls, for fishermen's stations on Torcello's margins."
+        },
+        {
+          "claim": "In the 8th–9th centuries the old canal east of the cathedral was filled and the ground raised; the two islets were joined in the late 10th century, at latest the end of the 11th, and used as vegetable gardens from the later 10th to the 12th century before the San Marco church precinct (a three-apsed church c. 12 × 7 m) took over.",
+          "locator": "§ 5.2",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 1000: gardens, not houses, east of the cathedral; c. 840 canal there already filled."
+        },
+        {
+          "claim": "Under the cathedral narthex De Min (1998–2000) found what Bortoletto calls a 5th-century village with roads, houses and plots: small mostly one-room houses on mortared footings of sandstone and Roman brick, timber frames with board walls, earth floors, hearths on the floor; roofs probably reed, possibly shingle.",
+          "locator": "§ 6, fig. 4.6.1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421–c. 540 near the church: small one-room houses on low masonry plinths. Calaon reassigns part of this to a warehouse (see ch. 4.1 of vol. 2)."
+        },
+        {
+          "claim": "Between the 8th and 10th centuries the island was raised and consolidated: the piazza and a large churchyard before the cathedral, a new built district behind the San Pietro canal, fills of coastal sand at San Tommaso for cultivation, and the first church and monastery at San Giovanni. From the late 10th to the early 11th century the banks of the Canal Maggiore, the San Giovanni stream and the San Pietro canal were rebuilt as stone quays on piles. Bortoletto puts the peak around the middle of the 11th century, with expansion continuing to the 14th.",
+          "locator": "§ 6, conclusions",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Torcello c. 840: earth banks; c. 1000–1100: stone quays on the main canals by the cathedral, a churchyard before it, gardens at San Tommaso."
+        },
+        {
+          "claim": "Early material at Borgognoni (late 4th–early 5th century), Fondo Baslini, Sant'Andrea behind the Canal Maggiore and San Giovanni Evangelista shows occupation of the higher ridges in the 6th–7th centuries along the Canal Maggiore.",
+          "locator": "§ 6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 540–700: occupation is scattered along the Canal Maggiore ridges, not confined to the church island."
+        },
+        {
+          "claim": "An oak pile from the Canal 3 underwater bank gave 14C late 7th to mid-9th century (another late 2nd–4th century).",
+          "locator": "D'Agostino chapter, pp. 257ff.",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Timber banks on Torcello's inner canals in use c. 700–840."
+        }
+      ],
+      "limits": "Read through a full-text crawl of the 1.1-million-character trilingual PDF; the Bortoletto and D'Agostino chapters were searched and read in the relevant parts, not cover to cover. Bortoletto and Calaon disagree on the 5th-century 'village'."
+    },
+    {
+      "id": "calaon-2017-ligabue-acqua-legno",
+      "citation": "D. Calaon, 'Acqua, legno e forza lavoro: così nacque Venezia / The birth of Venice: water, timber and manpower', Ligabue Magazine 70 (2017)",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-2e6e-7180-e053-3705fe0a3322/2017_LM70_Calaon.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "On present data 100% of early civil buildings in the lagoon (houses, warehouses, workshops) had timber and mud elevations, finished with clay and plaster; only religious buildings were wholly of (reused) brick and stone. There were no bridges, only rafts, walkways and boats.",
+          "locator": "pp. 162–163, 182",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No bridges and no masonry houses before c. 1000; timber landings and boats instead."
+        },
+        {
+          "claim": "In 9th–10th-century Torcello all houses and courtyards faced water, either the lagoon or inner canals, with access by landings or banks; from the 6th century some lagoon sites show denser building in well-defined areas, as at Torcello.",
+          "locator": "pp. 160, 168, 175",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Every Torcello house cluster touches water; clusters are compact and defined, not a continuous town."
+        },
+        {
+          "claim": "Comacchio's 8th-century port extended over about 75,000 m²; 16 m² of pier took 25–30 large piles.",
+          "locator": "p. 165",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Scale for a timber waterfront: about 1.5–2 piles per m² of pier."
+        }
+      ],
+      "limits": "Popular magazine essay without notes; restates the 2012–13 results."
+    },
+    {
+      "id": "calaon-2014-ham-ecologia",
+      "citation": "D. Calaon, 'Ecologia della Venetia prima di Venezia: uomini, acqua e archeologia', Hortus Artium Medievalium 20/2 (2014), pp. 804–816",
+      "url": "https://doi.org/10.1484/J.HAM.5.102695",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 2012–13 Area 5000 warehouse had reused-brick footings bound with clay, a canal-side portico on square brick piers set on reused Istrian limestone and marl forming a stone quay, and probably some height; a road dated to the 7th century may also have been found near the fourth nave.",
+          "locator": "§ on the 2012–13 excavation, fig. 3",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 540–700: a brick warehouse with a pier portico on a stone quay; possibly one 7th-century land path near the church."
+        },
+        {
+          "claim": "The district round the cistern-well lived from the 9th to the 10th/11th century; houses stood at regular intervals, each with its own yard and water gate; there were no streets and no bridges, the canals being the only links between sectors.",
+          "locator": "same section, figs 4–5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 840–1000: start the well-court cluster in the 9th century; no paths or bridges between clusters."
+        },
+        {
+          "claim": "Torcello was open towards the Canal Grande with no wall; Cittanova has shown no town wall; Comacchio had defences only round the cathedral from the late 10th century; Grado alone had a circuit, built in one campaign in the second half of the 6th century.",
+          "locator": "§ on the lagoon as defence",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No walls at Torcello, Cittanova or Equilo; draw Grado's late 6th-century circuit."
+        },
+        {
+          "claim": "At Equilo/Jesolo an organised settlement existed from the imperial period, and by the 6th century its population was large enough to build a richly decorated church.",
+          "locator": "§ Verso le civitas lagunari",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Equilo c. 540: a populated place around a mosaic-floored basilica."
+        }
+      ],
+      "limits": "Read through a full-text crawl of the DOI landing page; the open PDF is in the Ca' Foscari repository. Interpretive essay with preliminary excavation data."
+    },
+    {
+      "id": "calaon-2018-engramma-pieno-vuoto",
+      "citation": "D. Calaon, 'Pieno/vuoto a Torcello e la Venezia delle origini. Interpretare gli spazi, interpretare le narrazioni', La Rivista di Engramma 155 (April 2018)",
+      "url": "https://engramma.it/eOS/index.php?id_articolo=3385",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The excavations suggest a space 'full' of houses, workshops and craft structures over the whole walkable area of the time; the only open urban space was the church interiors and churchyards. In the preliminary reconstruction the balance tips towards built-up space, with little room for public gathering.",
+          "locator": "main text",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Torcello c. 1000: fill the dry ground with houses and workshops; leave the churchyard as the main open space."
+        },
+        {
+          "claim": "The water round Torcello was full of activity: fish ponds, salt pans and embankments, with ships at anchor; there were no bridges, only rafts, walkways and boats.",
+          "locator": "main text",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Add fish-pond reed fences, salt-pan banks and moored boats in the water around the islands; no bridges."
+        }
+      ],
+      "limits": "Essay; gives no counts, plot sizes or population. Round-1 source of the houses-and-building theme, read here for Torcello."
+    },
+    {
+      "id": "gelichi-moine-2012-isole-fortunate",
+      "citation": "S. Gelichi and C. Moine (eds), 'Isole fortunate? La storia della laguna nord di Venezia attraverso lo scavo di San Lorenzo di Ammiana', Archeologia Medievale XXXIX (2012), pp. 9–56 (publisher's preview of pp. 9–11)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "San Lorenzo di Ammiana is now a motta of about 6,000 m², periodically submerged; in late antiquity and the Middle Ages it was larger and in the later Middle Ages the core of the Ammiana archipelago, which also included Santa Cristina, La Salina and Motta dei Cunicci. Excavations have removed about 40% of its deposits.",
+          "locator": "pp. 9–11, fig. 1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ammiana is an archipelago of four islets, not one island; the San Lorenzo islet was larger than its present 0.6 ha."
+        },
+        {
+          "claim": "Archives first name the church of San Lorenzo in the 11th century, under the bishop of Torcello; in the 12th it gained parish rights. Its leases show a rural lagoon landscape: mills and tumbe as landmarks, reed fences (grisiole) for fish farming everywhere, vineyards and gardens on the dry land, fowling, and a 'ponte vetere' linking San Lorenzo to the 'orti' of Ammiana (Santa Cristina).",
+          "locator": "§ 3, p. 11",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Ammiana c. 1100: church islet with vineyards and gardens, fish-pond fences, mills on mounds and one old bridge to Santa Cristina; not a dense house cluster."
+        },
+        {
+          "claim": "Early medieval San Lorenzo is attested mainly by inscriptions; the stratified evidence concerns late Roman and late antique occupation and the later monastery.",
+          "locator": "§ 2, p. 11 (plan of the article)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "No excavated houses at Ammiana for c. 700–1000; keep any massing conjectural."
+        }
+      ],
+      "limits": "Only the publisher's preview (the first three pages) was read; the full article was not reachable."
+    },
+    {
+      "id": "calvelli-2016-murano-conterie",
+      "citation": "L. Calvelli, 'Un miliario di Costantino dalle ex Conterie di Murano', in F. Cozza (ed.), Vicende stratificate a Murano. Un susseguirsi di sedimentazioni naturali e antropiche nell'area ex Conterie, Archeologia Veneta XXXVII (2014, printed 2016), § 4.6, pp. 102–105, with the monograph's notes and radiocarbon table (pp. 157–158)",
+      "url": "https://iris.unive.it/retrieve/e4239ddc-1ef0-7180-e053-3705fe0a3322/Calvelli_2016_AV.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At the ex Conterie site on Murano a Constantinian milestone (326–330) was set upright in the fill of an early medieval reclamation of the south-east area, on the east bank of a north–south canal.",
+          "locator": "§ 4.6, p. 102, fig. 21 cited",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Murano c. 700–840: reclaimed ground with a north–south canal at the Conterie site; reused Roman stone in fills."
+        },
+        {
+          "claim": "Radiocarbon dates from the Conterie site: a poplar pile (US 930) 420–620 (95%), a willow rod from a volparone bank (US 717) 550–690, melon and hazel seeds (US 769) 640–780, an elm stake (US 1084, Area P) 810–1030; an oak plank (US 890) 130–380.",
+          "locator": "notes to ch. 2, n. 26, p. 157",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "Murano is occupied and reclaimed with timber-and-brushwood banks from the 6th–7th century; activity continues through c. 840–1000."
+        },
+        {
+          "claim": "The monograph cites Bortoletto 1999, 'Murano, Mazzorbo e Torcello. Tre siti a confronto', for comparative early medieval material from the three islands.",
+          "locator": "n. 34",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Pointer only."
+        }
+      ],
+      "limits": "Only the offprint of Calvelli's section and the monograph's notes were read; the excavation chapters (pp. 1–100) with the plans and phase descriptions were not reachable online."
+    },
+    {
+      "id": "cottica-2009-constanciacus-archeosciences",
+      "citation": "D. Cottica, D. Busato, S. Donnici and A. Traviglia, 'The changing landscape of Constanciacus: a lost settlement in the Lagoon of Venice', ArcheoSciences 33 (suppl.) (2009), pp. 47–49",
+      "url": "https://doi.org/10.4000/archeosciences.1262",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Costanziaco comprised two islands, Sant'Ariano and La Cura, then much larger than today; documents run from the late 10th century; crises of the late 12th–early 14th and late 14th–mid 16th centuries abandoned its monasteries and the name vanishes after the 15th century.",
+          "locator": "§§ 2, 6–7, fig. 3",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Costanziaco c. 1000–1100: two islands north-east of Torcello (Sant'Ariano and La Cura), larger than now."
+        }
+      ],
+      "limits": "Short conference paper. Text CC BY-NC-ND 4.0; figures all rights reserved."
+    },
+    {
+      "id": "cottica-traviglia-busato-2008-costanziaco",
+      "citation": "D. Cottica, A. Traviglia and D. Busato, 'Dalla ricerca d'archivio al remote sensing: metodologie integrate per lo studio del paesaggio antropico. Il caso dell'antica Costanziaco, Laguna Nord di Venezia', Agri Centuriati 5 (2008), pp. 33–66",
+      "url": "https://hdl.handle.net/10278/3689487",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Costanziaco is absent from the 840 and 967 pacts and from De Administrando Imperio, which list Ammiana; it is first attested in the tithe list of Doge Tribuno Memmo (971–991) and again under Pietro II Orseolo (994–1008).",
+          "locator": "§ 2.1",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Costanziaco: no settlement in c. 840; a named community by c. 1000."
+        },
+        {
+          "claim": "The settlement peaked between the 11th and the first half of the 12th century, with at least three parish churches (Santi Massimo e Marcelliano, Santi Sergio e Bacco, San Maffio) and merchant families selling reclaimed land; a 1064 papal bull names the pieve, and the Constancienses are a people of the duchy in the 1111 pact. A deed of 1152 mentions land at Costanziaco with stone walls (muris petrineis).",
+          "locator": "§§ 2.1–2.4",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Costanziaco c. 1100: two or three church nuclei with houses and reclaimed plots; some masonry by the mid-12th century."
+        },
+        {
+          "claim": "The toponym Septe Salaria (from 1001) suggests salt pans near Costanziaco around the 9th–10th century; by the 12th century salt-making had moved to the Lio Piccolo–Lio Maggiore shore. Fish ponds (piscariae), a mill on a banked tumba, and vineyards are documented around Ammiana and Costanziaco.",
+          "locator": "§ 2.4",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "c. 1000: salt-pan banks near Costanziaco; fish ponds and a mill mound in the waters between Ammiana and Costanziaco."
+        },
+        {
+          "claim": "A Costanziaco resident gave a vineyard at Altino in 1024; families held land both in the lagoon and on its mainland edge.",
+          "locator": "§ 2.4",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Context: households combined lagoon plots with mainland vineyards."
+        }
+      ],
+      "limits": "Read through a full-text crawl of the repository record. Documentary and remote-sensing study; no excavated houses."
+    },
+    {
+      "id": "moine-2014-velo-di-silenzio",
+      "citation": "C. Moine, Un velo di silenzio. L'identità delle comunità monastiche femminili nel tardo medioevo, PhD thesis, Università Ca' Foscari Venezia, 2014",
+      "url": "https://web.archive.org/web/20170815071607/http://dspace.unive.it/bitstream/handle/10579/4631/Moine_955796_tesi.pdf?sequence=1",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Benedictine monastery of Santi Felice e Fortunato di Ammiana, one of the oldest in the northern lagoon, was founded by a community from Altino in the early Middle Ages; its known plan (cloister and courts, recorded in the 19th century) is probably a rebuilding after 1000.",
+          "locator": "§ 4.2.1, fig. 4.11",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Ammiana c. 840–1000: a monastic island with a church and buildings; its cloister plan belongs to later centuries."
+        },
+        {
+          "claim": "Benedictine nuns settled on San Lorenzo di Ammiana in the second half of the 12th century, taking over an existing pieve; Sant'Adriano di Costanziaco was founded in the second half of the 12th century by the chronicles and is documented only from the 13th.",
+          "locator": "§§ 4.2.2, 4.2",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "No nunneries at San Lorenzo or Sant'Adriano before c. 1150; at c. 1000–1100 San Lorenzo is a parish church."
+        }
+      ],
+      "limits": "Thesis on later medieval and early modern nunneries; only the northern-lagoon comparisons (§§ 4.2–4.2.2) were read."
+    },
+    {
+      "id": "chronicon-altinate-1847",
+      "citation": "Chronicon Altinate (Origo civitatum Italie seu Venetiarum), Dresden codex, ed. in Archivio storico italiano, Appendice V, Firenze 1847, pp. 73–80",
+      "url": "https://archive.org/stream/archiviostoricoi05fireuoft/archiviostoricoi05fireuoft_djvu.txt",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The foundation legend names the northern settlements as vici after the gates of Altino: vicus Burianum (Burano), vicus Maioribus (Mazzorbo), vicus Constanciacum and vicus Aimanis (Ammiana), with Torcello named after Altino's tower; at Torcello it describes Santa Maria with the bishop's house and a baptistery church of San Giovanni Battista 'not far from the atrium' of Santa Maria.",
+          "locator": "pp. 73–77",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Settlement form at c. 1000–1100: separate named vici on neighbouring islands, each with its church; Torcello's church group of cathedral, bishop's house and baptistery in front."
+        },
+        {
+          "claim": "It attributes to founders the church of San Lorenzo at Ammiana with a 'castellum' and a long bridge to reach it, mills built in the open waters, vineyards on the litora, a small church in the vicus, and at the head of the vicus of Costanziaco churches of Santi Sergio e Bacco and Santi Marcelliano e Massimo, all dependent on San Lorenzo. Churches of San Pietro, Sant'Antolino, Santa Giustina, San Salvatore and Santi Erasmo ed Ermete stood on the litora (Vigniolas, litus Bovense, litus Album, litus Mercedis), with vineyards and cattle.",
+          "locator": "pp. 75–78",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "c. 1100: churches with vineyards on the shore islands (Lio Piccolo, Lio Maggiore, Sant'Erasmo); mills on mounds in the water; a bridge at San Lorenzo di Ammiana."
+        },
+        {
+          "claim": "It records a great flood in which nobody could live in their houses for a night and a day, and the saying 'non in terra neque in aqua sumus nos viventes'.",
+          "locator": "p. 79",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "None directly; houses were exposed to storm floods."
+        }
+      ],
+      "limits": "A compilation whose earliest manuscripts are 13th-century; its parts are dated to the late 11th–12th century. The foundation story is legendary and cannot date anything before c. 1100; it reflects the landscape known to its compilers. Read in the OCR text of the 1847 edition."
+    },
+    {
+      "id": "dai-c950-historywalks",
+      "citation": "Constantine VII Porphyrogenitus, De Administrando Imperio (c. 948–952), chs 27–28, trans. R. J. H. Jenkins, as presented by History Walks Venice",
+      "url": "https://historywalksvenice.com/translation/de-administrando-imperio/",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Among the Venetian places 'on the mainland' it names Caorle, Neokastron (Cittanova), Fines, Equilo, Ammiana, Murano and Cavarzere, and 'the great trading station of Torcello'; Rialto is where the doge has his seat. Among the islands 'to the east' it names Grado with its great metropolitan church, Boes with a church of St Peter, and litora such as Litoumangersis; Burano is not named.",
+          "locator": "ch. 27",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 950: Torcello is the main trading place of the north; Ammiana and Murano are recognised places; Burano does not register."
+        }
+      ],
+      "limits": "Read in an online English translation; place identifications follow the translator. Round-1 source of the written-record theme, read here for the northern list."
+    },
+    {
+      "id": "vannini-2025-ammuriana-review",
+      "citation": "G. Vannini, review of T. Baranowski and S. Gelichi (eds), Ammuriana – wyspa Murano w świetle wykopalisk / L'isola di Murano alla luce degli scavi, Warszawa 2024, Archeologia Polski 70 (2025)",
+      "url": "https://doi.org/10.23858/apol70.2025.12",
+      "access": "full",
+      "language": "pl",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Polish–Italian excavations at Santi Maria e Donato on Murano (from 1981–82) are now published; they identify the baptistery in phase 7 in front of the church, and list glass finds and production waste from the 7th to the 19th century and soapstone of the 6th–11th centuries. Much of the field documentation has degraded and finds are dispersed.",
+          "locator": "review of chs I.2–III.11",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Murano c. 840–1000: a church with a baptistery in front at Santi Maria e Donato; glass working possible on the island from the early Middle Ages."
+        }
+      ],
+      "limits": "A review in Polish; the monograph itself was not reached. No dates for the baptistery phase were given in the review."
+    },
+    {
+      "id": "stasolla-2004-treccani-centri-lagunari",
+      "citation": "F. R. Stasolla, 'Venezia e i centri lagunari', in Il Mondo dell'Archeologia, Istituto dell'Enciclopedia Italiana, Roma 2004",
+      "url": "https://www.treccani.it/enciclopedia/l-europa-tardoantica-e-medievale-i-territori-entro-i-confini-dell-impero-l-italia-venezia-e-i-centri-lagunari_%28Il-Mondo-dell%27Archeologia%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The older synthesis holds that real settlement began only from the early 7th century after the Lombard invasion, with the lagoon thinly peopled in Cassiodorus' time, and describes the Torcello glass workshop as 8th-century.",
+          "locator": "§ Venezia e i centri lagunari",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None: superseded on both points by the 2012–13 excavations (6th-century warehouses) and the 9th-century redating of the furnace; listed as a contrary reading."
+        }
+      ],
+      "limits": "Encyclopaedia entry reflecting the pre-2010 consensus; gives no sizes or populations."
+    },
+    {
+      "id": "gelichi-et-al-2017-importare-produrre",
+      "citation": "S. Gelichi, C. Negrelli, M. Ferri, S. Cadamuro, A. Cianciosi and E. Grandi, 'Importare, produrre e consumare nella laguna di Venezia dal IV al XII secolo. Anfore, vetri e ceramiche', in S. Gelichi and C. Negrelli (eds), Adriatico altomedievale (VI-XI secolo). Scambi, porti, produzioni, Edizioni Ca' Foscari, Venezia 2017, pp. 23–114",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-02_R3x33qM.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At San Francesco del Deserto no houses were found, only timber palisades and bank fills; material runs from the late 4th to well into the 7th century, when the sequence ends and the island seems abandoned until the late-medieval Franciscans.",
+          "locator": "§ 1.1, p. 27",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Francesco del Deserto: banks in 421–c. 540; nothing from c. 700 to c. 1100."
+        },
+        {
+          "claim": "At Torcello, De Min's 1996–2000 trenches west and north of the basilica found partial house remains from the later 5th century on a marsh partly reclaimed with dumped fills and edged by built banks; the house levels end in the late 7th century when the area became the church precinct (baptistery early–first half of the 8th century).",
+          "locator": "§ 1.1, pp. 27–28",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 540: houses where the cathedral precinct later stands; c. 700–840: that ground is church precinct, not houses."
+        },
+        {
+          "claim": "The Torcello glass furnace from the 1961–62 excavation, first dated to the 7th century, is redated to the full 9th century; the last furnace load gave 14C 812–1003.",
+          "locator": "§ 2.2, pp. 54–55, fig. 28",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Torcello glass workshop: show from c. 840 (probable), not at c. 700."
+        },
+        {
+          "claim": "At Jesolo (Equilo) the 2013–14 trenches found at least five buildings from the late 4th century with brick footings and perishable superstructures, some with two rooms (one dwelling, one for ironworking); a cemetery replaced them in the 7th century; two timber-lined pits served nearby 10th–12th-century timber buildings.",
+          "locator": "§§ 2, 3.1, pp. 37, 56–58, figs 10, 29–30",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Equilo 421–c. 540: small two-room brick-footed timber houses; c. 700: cemetery at Le Mure; c. 1000–1100: timber buildings nearby."
+        },
+        {
+          "claim": "Early medieval and medieval amphorae are recorded at Altino, Caorle, Cittanova, Fusina, La Cura, Lazzaretto Nuovo, Le Vignole, Lio Maggiore, Murano, Sant'Ariano, San Francesco del Deserto, San Lorenzo di Ammiana, Torcello and several canals, mostly from brief mentions; globular amphorae circulate from the late 7th to the 9th century.",
+          "locator": "§ 3.1, n. 27, fig. 33, p. 56",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Places with some early medieval activity; presence, not density."
+        }
+      ],
+      "limits": "Study of finds, not of buildings. Open access from Edizioni Ca' Foscari."
+    },
+    {
+      "id": "modrzewska-pianetti-2007-caorle",
+      "citation": "I. Modrzewska-Pianetti and F. Pianetti, 'Introduzione alla storia e archeologia di Caorle nell'Alto Adriatico', Studies in Ancient Art and Civilization 10 (Kraków 2007)",
+      "url": "https://saac.archeo.uj.edu.pl/documents/16319255/129267890/10.9.pdf/e0c5e11d-9df1-444c-9424-3f387745b1d9",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The bishopric of Caorle is placed in 579, created by part of the Concordia clergy moving to the island; Caorle remained an island in the 6th–7th centuries.",
+          "locator": "historical section (notes 35–36)",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Caorle c. 540–700: an island with a church, small settlement."
+        },
+        {
+          "claim": "After the Hungarians destroyed Concordia in 899 the core of Caorle grew, with its first stone buildings replacing the typical lagoon casoni; the town was fortified (a tower foundation was found in the centre) and expanded until the 11th century; it was depopulated by 1380–81.",
+          "locator": "historical section (notes 37–39)",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Caorle c. 840: casoni (thatched timber huts) round the church; c. 1000: some stone buildings, a wall and tower."
+        },
+        {
+          "claim": "Late antique imports at Caorle are sparse: only three 'Byzantine' amphorae for the 4th–7th centuries, read as decline.",
+          "locator": "section on amphorae (n. 61)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Caorle c. 540–700: small, not a busy port."
+        }
+      ],
+      "limits": "Survey article relying on older finds and secondary literature; the 579 date rests on Fedalto 1988 and is disputed (see Treccani)."
+    },
+    {
+      "id": "zuliani-1993-treccani-caorle",
+      "citation": "F. Zuliani, 'Caorle', Enciclopedia dell'Arte Medievale, Istituto dell'Enciclopedia Italiana, Roma 1993",
+      "url": "https://www.treccani.it/enciclopedia/caorle_%28Enciclopedia-dell%27-Arte-Medievale%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Caprulae first appears in the 840 pact, by then probably a castrum and seat of a tribune within the duchy; the first secure bishop, Leo, was invited to a council at Ravenna in 877; 9th-century interlace pluteus fragments prove a church then.",
+          "locator": "entry",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Caorle c. 840: a small walled island centre with a church furnished with carved screens."
+        },
+        {
+          "claim": "The small medieval core is roughly rectangular with straight streets and canals around it, like Chioggia; walls are dated to the 9th century by Musolino; the cathedral's traditional date of 1038 rests on Ughelli, and Zuliani prefers a rebuilding in the late 11th or early 12th century.",
+          "locator": "entry",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Caorle c. 1000: a compact rectangular core within a wall; cathedral in its pre-rebuild form."
+        }
+      ],
+      "limits": "Art-historical encyclopaedia entry; the regular plan is undated."
+    },
+    {
+      "id": "museo-caorle-medievale",
+      "citation": "Museo nazionale di archeologia del mare di Caorle, 'Caorle medievale' (museum gallery text), 2026",
+      "url": "https://museocaorle.cultura.gov.it/oggetti/caorle-medievale/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Excavations in several parts of Caorle found many Tunisian lamps of the 5th–6th centuries; after an apparent break in trade between the 7th and 10th centuries, Aegean amphorae, Corinthian and Islamic wares arrive from the 11th century.",
+          "locator": "gallery text",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Caorle c. 700–840: a quiet place with little imported material; growth from c. 1000–1100."
+        }
+      ],
+      "limits": "Museum text without references."
+    },
+    {
+      "id": "lopreato-1994-treccani-grado",
+      "citation": "P. Lopreato, 'Grado', Enciclopedia dell'Arte Antica, II supplemento, Istituto dell'Enciclopedia Italiana, Roma 1994",
+      "url": "https://www.treccani.it/enciclopedia/grado_(Enciclopedia-dell'-Arte-Antica)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In the 5th–6th centuries the Roman port of Grado became a fortified castrum, very elongated and irregular, of 360 × 90 m (Polacco, in the Enciclopedia dell'Arte Medievale, gives 320 × 90 m), holding three basilicas (Santa Maria delle Grazie, Sant'Eufemia, Piazza della Vittoria) and two baptisteries with 5th–6th-century phases; the episcopium, founded in the 5th century beside Sant'Eufemia, survived with several rebuildings until an early medieval fire.",
+          "locator": "entry",
+          "evidence": "excavation",
+          "grade": "B",
+          "modelUse": "Grado c. 540–840: a walled island town about 360 × 90 m (under 3 ha) packed with three basilicas, two baptisteries and the bishop's palace."
+        }
+      ],
+      "limits": "Encyclopaedia entry; gives no house evidence or population."
+    },
+    {
+      "id": "lazzaretti-veneziani-storia",
+      "citation": "Lazzaretti Veneziani (Archeoclub di Venezia), 'Storia del Lazzaretto Nuovo' (website)",
+      "url": "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The island (about 9 ha) is first named in a deed of 1015 as 'Vigna Murada'; from the late 11th century it belonged to the Benedictines of San Giorgio Maggiore, who built a church of San Bartolomeo; it was a monastic holding with fields surrounded by salt pans.",
+          "locator": "§ Origini, Funzione religiosa",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Lazzaretto Nuovo c. 1000: a walled vineyard island (Vigna Murada), no settlement; c. 1100: a small monastic cell with salt pans around."
+        }
+      ],
+      "limits": "Association website without references; the 1015 deed was not read."
+    },
+    {
+      "id": "medas-et-al-2023-santerasmo-argini",
+      "citation": "S. Medas, P. Mozzi, S. Cipriano, S. Primon, N. Martinelli, A. Lezziero, E. Turchetto and P. Zanetti, 'Strutture arginali antiche e paesaggio lagunare presso l'isola di Sant'Erasmo, laguna di Venezia', Rivista di Archeologia XLVII (2023)",
+      "url": "https://doi.org/10.26406/rda47-4",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Underwater survey north-west of Sant'Erasmo found long banks of timber piles with fills of reused Roman brick and amphorae ('argini-strada'); the fills are Roman but the piles date to late antiquity and the early Middle Ages.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "c. 540–840: timber-and-rubble banks across the shallows near the Sant'Erasmo shore, now submerged."
+        }
+      ],
+      "limits": "Abstract only; no individual dates or dimensions were read."
+    },
+    {
+      "id": "medas-lezziero-2009-passaora-boat",
+      "citation": "S. Medas and A. Lezziero, 'Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant'Erasmo, laguna nord di Venezia', Archeologia Veneta 32 (2009), pp. 236–247",
+      "url": "https://cris.unibo.it/handle/11585/846843",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A flat-bottomed boat, 2.50 m long and 0.80 m wide as preserved, with spruce bottom planks radiocarbon-dated to the 6th–7th century, lay in the Passaora channel near Sant'Erasmo.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Small flat-bottomed boats on the northern channels at c. 540–700."
+        }
+      ],
+      "limits": "Abstract only; the wreck lacks stratigraphic context."
+    },
+    {
+      "id": "della-mora-2022-lio-piccolo-lio-maggiore",
+      "citation": "A. Della Mora, Lio Piccolo e Lio Maggiore: topografie e potenziale archeologico degli antichi lidi Altinati tra età romana e alto medioevo, MA thesis, Università Ca' Foscari Venezia, 2021/2022",
+      "url": "https://unitesi.unive.it/retrieve/46d9fe33-c058-4981-bf93-2660a3d326f6/858809-1261113.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Lio Maggiore was known as litus Bovense (de Bovibus) from cattle-raising; some identify Lio Piccolo with the litus Album (DAI's Ilitoualba). Lio Maggiore had a Venetian podestà from 1241 and seven churches (including San Nicolò, Sant'Antonio, San Pietro), and was down to a few families by 1424.",
+          "locator": "§ 1.1, nn. 15–19",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Lio Maggiore c. 1000–1100: a shore settlement with a church of St Peter (named by DAI c. 950) among cattle pastures and vineyards; its peak with seven churches is 13th-century."
+        },
+        {
+          "claim": "Timber-caisson banks for fish ponds or salt pans are spread along the Lio Piccolo–Lio Maggiore shore in groups close to building sites, suggesting villas managing salt and fish; the densest scatter of sites lies between the Canale San Felice and Lio Piccolo. The thesis argues the thin record at Lio Maggiore reflects less fieldwork, not fewer sites.",
+          "locator": "§ on site distribution",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Late antique and early medieval shore landscape: building clusters each with its own salt-pan and fish-pond banks; do not read empty areas as proven empty."
+        },
+        {
+          "claim": "Following Canal and Dorigo, an emersion phase in the 7th century carried the early medieval settlements, some of which survived the next marine ingression; medieval sites in the survey are few and poorly documented.",
+          "locator": "§ on geomorphology",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Context only for the litora at c. 700–840."
+        }
+      ],
+      "limits": "MA thesis compiling Soprintendenza archive records, Canal's survey and literature; the early medieval layer is thin. Read through a full-text crawl; the main text was searched, not read cover to cover."
+    },
+    {
+      "id": "gelichi-2010-reti-medievali-laguna",
+      "citation": "S. Gelichi, 'L'archeologia nella laguna veneziana e la nascita di una nuova città', Reti Medievali Rivista 11/2 (2010)",
+      "url": "https://iris.unive.it/bitstream/10278/25964/1/venezia%20reti%20medievali%20gelichi_10_2.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Where excavations are published (Torcello, San Francesco del Deserto, Olivolo, San Lorenzo di Ammiana, Murano) nothing proves more than temporary or modest occupation before the 5th century; the 5th century is when settlement stabilises, with partly masonry houses at Torcello before the 7th century, masonry at San Lorenzo di Ammiana and well-built waterfronts at San Francesco del Deserto.",
+          "locator": "text at nn. 49–50",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "421: sparse or temporary use only; c. 540: stable small settlements at Torcello, Ammiana and San Francesco."
+        },
+        {
+          "claim": "The Torcello glass workshop is of doubtful date, from the 7th to no earlier than the 9th century; Comacchio had a full-cycle glass workshop at the end of the 7th century.",
+          "locator": "text at n. 59, figs 11–12",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not put a glass furnace at Torcello in c. 700 on this evidence."
+        }
+      ],
+      "limits": "Synthesis; already used in the repository's c. 700–840 note for the Torcello inscription. Read here through a full-text crawl for the northern sites."
+    },
+    {
+      "id": "housley-ammerman-mcclennen-2004",
+      "citation": "R. A. Housley, A. J. Ammerman and C. E. McClennen, 'That Sinking Feeling: Wetland Investigations of the Origins of Venice', Journal of Wetland Archaeology 4 (2004), pp. 139–153",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At Torcello, by the 6th century several small timber-framed houses on stone and tile footings, with interior hearths, stood along a pebble-paved road north of the basilica; the island was originally much smaller and its surface has been raised locally by over 2.5 m since late Roman times.",
+          "locator": "p. 148, fig. 5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 540: a short row of small houses on a paved path near the later basilica; ground then 2.5 m or more below today's."
+        },
+        {
+          "claim": "At San Francesco del Deserto a succession of 14 phases of palisades and planking, late 4th to early 6th century, reinforced the seaward north bank; a boat dated AD 425–550 lay at −1.67 m.",
+          "locator": "pp. 148–149, fig. 4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Francesco del Deserto 421–c. 540: repeatedly rebuilt timber bank on the north side."
+        }
+      ],
+      "limits": "Summary of Ammerman and McClennen's work; the house reading is De Min's, which Calaon later reassigns in part to a warehouse."
+    },
+    {
+      "id": "calaon-et-al-2019-torcello-tardoantico-medioevo",
+      "citation": "D. Calaon, A. Cipolato, M. Bergamo and J. Paiano, 'Torcello tra Tardoantico e Medioevo', in D. Calaon, M. Bressan and D. Cottica (eds), Vivere d'acqua. Archeologie tra Lio Piccolo e Altino, Antiga, 2019, pp. 55–59",
+      "url": "https://iris.unive.it/handle/10278/3725838",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Torcello was a port and production quarter of late antique Altino; from the late 5th and through the 6th century investors moved port infrastructure there: wide quays of reused Altino stone, warehouses and workshops (glass, pottery, leather, timber, iron), implying a resident workforce. The quays required thousands of cubic metres of compact clay (caranto) brought from the mainland, the canals were dredged and the dry land laid out in orderly fashion, implying a coordinating authority.",
+          "locator": "§ Torcello, prima del vescovo",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Torcello c. 540: an ordered port quarter of quays, warehouses and workshops on raised clay, not a scatter of huts."
+        },
+        {
+          "claim": "From the 6th century the lagoon settlement becomes a timber (quasi-)city: posts and planks replace other materials for houses and workshops, with clay floors; in the 7th century the whole area is reorganised round the episcopal basilica.",
+          "locator": "concluding section",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: timber town round the new episcopal basilica."
+        },
+        {
+          "claim": "A discontinuity in the 3rd and first half of the 4th century: few ceramics and no major buildings; fine tableware from the piazza and the basilica goes back no earlier than the later 4th century.",
+          "locator": "concluding section",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421: Torcello thinly occupied."
+        }
+      ],
+      "limits": "Exhibition-catalogue chapter without notes. Read through a full-text crawl of the open catalogue."
+    },
+    {
+      "id": "castagnetti-1992-insediamenti-populi",
+      "citation": "A. Castagnetti, 'Insediamenti e populi', in L. Cracco Ruggini et al. (eds), Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Torcello lagoons held the larger islands of Torcello, Mazzorbo and Burano and the island groups of Costanziaco and Ammiana, a group 'particularly dense with populous centres'; the Origo calls Burano, Ammiana, Mazzorbo and Costanziaco vici. Their main settlements coincide with the parishes of the Torcello diocese in the 1064 papal privilege: Ammiana, Costanziaco, Burano, Mazzorbo, Murano and the lido Bovense (Lio Maggiore).",
+          "locator": "§ on the Torcello group, n. 35",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000–1100: one parish nucleus (church plus houses) on each of Torcello, Mazzorbo, Burano, Murano, Ammiana, Costanziaco and Lio Maggiore."
+        },
+        {
+          "claim": "The 840 pact names Murano, Torcello, Ammiana and Burano among 18 centres; De Administrando Imperio lists Ammiana, Torcello and Murano among the landward castra and calls Torcello the great emporium; Mazzorbo and Costanziaco first appear in a ducal list in 1111 (Mazzorbo's Capello family acts from 960).",
+          "locator": "§ on the lists",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: Torcello, Murano, Ammiana and Burano are communities; Mazzorbo and Costanziaco are not yet named as such."
+        },
+        {
+          "claim": "Tithe payers appear from Torcello, Murano and Costanziaco under Tribuno Memmo (979–991) and Pietro II Orseolo, and from Ammiana and Burano under Orseolo; Equilo and Grado together had only four payers.",
+          "locator": "§ on tithes",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Relative weight c. 1000: the Torcello group and Murano count; Equilo and Grado are small."
+        },
+        {
+          "claim": "Murano was a large island group in the Torcello diocese whose evidence suggests an early dense population; charters of 1063 and 1109 divide its neighbours into maiores, mediocres and minores. Lido Maggiore was 'intensely inhabited', with house plots (superfici casalive) rented for chickens, a pieve and a gastaldo in the 11th–12th centuries.",
+          "locator": "§§ Murano, lidi",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Murano c. 1000: a sizeable settlement, not a label; Lio Maggiore c. 1100: a house-plot village with its church."
+        },
+        {
+          "claim": "Cittanova declined through natural causes and probable depopulation; by the early 11th century large fishing and hunting areas there belonged to the community and the duke; no tithe payers are recorded for it.",
+          "locator": "§ Cittanova",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Cittanova c. 1000: a shrunken place amid marsh, much smaller than at c. 700."
+        }
+      ],
+      "limits": "Read the first 100,000 characters of the online text (most of the essay), not the last notes. Already in the directory; read here for the northern places."
+    },
+    {
+      "id": "leciejewicz-2007-torcello-glass-workshop",
+      "citation": "L. Leciejewicz, 'How to date the glass-making workshop in Torcello?', Archaeologia Polona 45 (2007), pp. 99–104",
+      "url": "https://rcin.org.pl/dlibra/publication/77251",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 1961–62 glass workshop, first dated to the 7th–8th century, has a radiocarbon date on charcoal from inside the circular kiln of AD 845 ± 45 (Rome-233), calibrated to AD 887–972 (68%) and 812–1003 (95%), mean c. 930; on the archaeology the lower limit is the 9th century, most probably its second half.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "B",
+          "modelUse": "Torcello glass workshop: absent at c. 700; possible at c. 840 (C); present at c. 1000 if it was still working (C)."
+        }
+      ],
+      "limits": "Abstract read; the article itself is in copyright on the repository. A single radiocarbon date on charcoal."
+    },
+    {
+      "id": "arnoux-1996-review-crouzet-pavan-torcello",
+      "citation": "M. Arnoux, review of É. Crouzet-Pavan, La mort lente de Torcello. Histoire d'une cité disparue (Paris 1995), Histoire & Sociétés Rurales 5 (1996), pp. 275–276",
+      "url": "https://www.persee.fr/doc/hsr_1254-728x_1996_num_5_1_986_t1_0275_0000_2",
+      "access": "partial",
+      "language": "fr",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Crouzet-Pavan's history, built on Venetian archives and the podestà's sentences, holds that 'before the year 1000' Torcello was already in irreversible decline, pushed out of trade and politics by Venice, and then slowly ruralised into vines, gardens, woods and meadows.",
+          "locator": "p. 275",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "A contrary reading: the documentary historian's Torcello is past its peak by c. 1000, while the excavators put the densest house phase in the 10th–11th century."
+        }
+      ],
+      "limits": "Only the first page of the review was available; the book itself was not read."
+    },
+    {
+      "id": "delpozzo-paiano-sperti-2023-altino",
+      "citation": "E. Delpozzo, J. Paiano and L. Sperti, 'Lo sviluppo di un quartiere residenziale dell'antica Altino (VE): risultati preliminari dai recenti scavi dell'Università Ca' Foscari', 2023",
+      "url": "https://hdl.handle.net/10278/5045520",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "In the Ghiacciaia/Campo Rialto quarter of Altino an apsed building of 20 × 14.5 m replaced earlier houses from the 4th–5th century; the road was kept up to at least the 6th century; the last phase (second half of the 5th–6th century) is the stripping of the building and the road and the final abandonment of the area.",
+          "locator": "periods 2–1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Altino 421: this quarter still built up; c. 540: being stripped; c. 700: no standing buildings here."
+        }
+      ],
+      "limits": "Preliminary report. Read through a full-text crawl of the repository record."
+    },
+    {
+      "id": "gaddi-et-al-2025-grado-palisades",
+      "citation": "D. Gaddi, E. Gordini, E. Lodolo, F. Donda, D. Melini, G. Spada and P. Ventura, 'Discovery of Roman and early medieval palisades in Grado (Italy) constraining relative sea level and paleoenvironment in the northern Adriatic Sea', Scientific Reports 15 (2025), 33546",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12479966/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A palisade 25 m east of the castrum walls, tree-ring dated to AD 566, was built to consolidate the base of the castrum; sea level when the castrum was built in the 6th century was about 1.32–1.40 m lower than today; after the mid-6th century lagoon silts filled the area outside the walls.",
+          "locator": "results, phase 5",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "Grado c. 540–700: walled castrum with timber-revetted edges; marsh accumulating outside the wall."
+        }
+      ],
+      "limits": "Geoarchaeological paper; licence CC BY-NC-ND 4.0. Already cited in the repository for palisades; read here for Grado."
+    },
+    {
+      "id": "wikipedia-torcello-population",
+      "citation": "Wikipedia, 'Torcello' (English), consulted December 2026",
+      "url": "https://en.wikipedia.org/wiki/Torcello",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The article gives the popular figure of 10,000–35,000 people in the 10th century, '20,000 the most commonly cited', citing Kleinhenz's Medieval Italy encyclopedia (2004), against Calaon's archaeological maximum of about 3,000; it also repeats an uncited 'twelve parishes and sixteen cloisters'.",
+          "locator": "History section",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None: shows where the inflated popular figures come from; do not use them."
+        }
+      ],
+      "limits": "Pointer only; the encyclopedia it cites was not read."
+    },
+    {
+      "id": "calaon-2021-ateneo-veneto-lezione",
+      "citation": "D. Calaon, lecture transcript, Ateneo Veneto, 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Calaon's working sketch of Torcello shows houses arranged in fairly orderly lines, the church area, the cemetery and furnace areas, and no bridges or streets: every house faces water and paths once read in excavations are rejected.",
+          "locator": "p. 14",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Torcello c. 840–1000: rows of houses along canals; no land paths or bridges between them."
+        },
+        {
+          "claim": "The 7th-century warehouse quay sat on more than a metre of caranto brought from Altino and can be followed for at least 200–300 m along the canal, probably also on the opposite bank; the warehouses were part masonry, part plastered timber, with porticoes on the water.",
+          "locator": "p. 13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 540–700: a 200–300 m warehouse waterfront on the main canal."
+        },
+        {
+          "claim": "In an excavated house the sockets of a stair to the upper floor were found, showing living on the first floor; houses were plastered and had built hearths.",
+          "locator": "pp. 12–13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Two-storey houses with an internal stair at c. 1000."
+        }
+      ],
+      "limits": "Lecture transcript; round-1 source of the houses-and-building theme. Page numbers follow the PDF."
+    },
+    {
+      "id": "treccani-torcello-enciclopedia-online",
+      "citation": "'Torcello', Enciclopedia on line, Istituto della Enciclopedia Italiana (Treccani), undated",
+      "url": "https://www.treccani.it/enciclopedia/torcello/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The short encyclopaedia entry says the Altino see moved to Torcello in the mid-7th century, that the surrounding islands of Burano, Mazzorbo, Murano, Costanziaco and Ammiana gathered round it, and that Torcello remained a main lagoon centre until the 9th century, when silting drove depopulation and the see moved to Murano.",
+          "locator": "entry",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None: a contrary and outdated reading (the see moved to Murano only in the 17th century, and excavation puts Torcello's densest phase in the 10th–11th century)."
+        }
+      ],
+      "limits": "Unsigned general-reference entry; listed only as the source of the 'decline from the 9th century' reading."
+    },
+    {
+      "id": "enciclopedia-italiana-1934-murano",
+      "citation": "E. Migliorini, G. Fogolari and R. Cessi, 'Murano', Enciclopedia Italiana, Istituto della Enciclopedia Italiana, Roma 1934",
+      "url": "https://www.treccani.it/enciclopedia/murano_(Enciclopedia-Italiana)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Murano lies on nine islands separated by a main canal and smaller rii, with houses mostly along the canals and the rest gardens and orchards; its history section calls it one of the first islands peopled from the mainland at the Lombard invasion, contemporary with Torcello; the apse remains of Santa Maria suggest a church as old as Torcello's 7th-century basilica, rebuilt in the 12th century (floor inscription 1140); San Cipriano abbey dates from 1108; a gastaldo governed the island before 1171.",
+          "locator": "geography, history and monuments sections",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Murano c. 840–1000: strips of houses along the canals of a multi-island group, gardens behind, one main church (Santa Maria) in the north-east."
+        }
+      ],
+      "limits": "1934 encyclopaedia entry; the 7th-century date for the first church is an art-historical inference."
+    },
+    {
+      "id": "jesolo-history-tre-chiese-necropoli",
+      "citation": "Comune di Jesolo, Jesolo History, 'Le tre chiese e la necropoli' (2020)",
+      "url": "https://www.jesolohistory.it/le-tre-chiese-e-la-necropoli/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At Le Mure a single-nave hall church, probably 5th-century, was followed by a three-aisled basilica floored entirely with donor mosaics; around this 6th–7th-century basilica the 2013–16 excavations found 63 well-spaced burials with no intercutting, of both sexes and most ages, infants often in amphorae; the Romanesque cathedral of Santa Maria Assunta followed only in the 11th–12th century.",
+          "locator": "page text",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Equilo c. 540–700: a three-aisled mosaic basilica with a spacious cemetery beside it; c. 1100: the great Romanesque cathedral begun."
+        }
+      ],
+      "limits": "Municipal popular site summarising the Ca' Foscari excavations; no plans or dimensions."
+    },
+    {
+      "id": "primon-mozzi-2023-antichi-paesaggi-jesolo",
+      "citation": "S. Primon and P. Mozzi, Antichi paesaggi a Jesolo. Trasformazioni ambientali alle foci del Piave dall'età romana al Medioevo, All'Insegna del Giglio, Sesto Fiorentino 2023 (publisher's preview with S. Gelichi's introduction)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2023/12/anteprima_MONOARC-145-Iesolo.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Gelichi summarises Equilo as passing from a fiscal holding (perhaps a cursus publicus station) to episcopal property; at the so-called San Mauro site an extensive cemetery lay in and around churches that succeeded one another from the 8th–9th to the 12th century. Before John the Deacon, Venice was not yet a city and other centres of institutional weight and presumably some population (Equilo, Torcello, Metamauco, Cittanova) studded the lagoon.",
+          "locator": "Introduction",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Equilo c. 840–1100: church and cemetery nucleus at San Mauro north of Le Mure; a centre comparable in rank to Torcello, not a hamlet."
+        },
+        {
+          "claim": "At San Francesco del Deserto the 5th-century walking surface now lies at −1.9 m above sea level, a measure of subsidence and sea-level rise since.",
+          "locator": "ch. 1",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Ground levels: 5th-century surfaces about 2 m below today's mean sea level."
+        }
+      ],
+      "limits": "Only the preview (introduction and start of ch. 1) was read; the reconstruction maps of the Piave mouths were not reached."
+    },
+    {
+      "id": "gelichi-2008-eels-of-venice",
+      "citation": "S. Gelichi, 'The Eels of Venice. The Long Eighth Century of the Emporia of the North East Region along the Adriatic Coast', Brepols, 2008 (author's offprint, 37 pp.)",
+      "url": "https://iris.unive.it/bitstream/10278/3823/1/Brepols_05_Gelichi1.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 8th-century emporia grow along a waterway (Cittanova) or within a lagoon (Torcello, Olivolo, Comacchio) with a certain regularity of plan, an appreciable inhabited extent, and distinct zones for institutions (bishop and public authorities), ordinary dwellings and crafts (Torcello). At Cittanova plots bounded by canals held timber dwellings with entrances on the canal, with the religious and civil centre on a natural rise at the end of the main canal.",
+          "locator": "offprint pp. 18–19",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700–840: lay out each northern centre with an institutional core (church, bishop), house plots on the water and a craft zone, not as undifferentiated scatter."
+        },
+        {
+          "claim": "Torcello's glass workshop, first linked to the 7th-century church works, is redated to no earlier than the 9th century; the excavations near the churches explain why extensive traces of settlement and trade had not yet emerged (some metalworking is attested).",
+          "locator": "offprint pp. 20–21",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Glass workshop from c. 840 at the earliest; metalworking traces at Torcello."
+        }
+      ],
+      "limits": "Read through the Wayback Machine copy of the author's offprint; the OCR drops digits from dates, so readings were checked against context; the host volume's page numbers were not seen. Already in the directory."
+    },
+    {
+      "id": "gelichi-2010-future-of-venices-past",
+      "citation": "S. Gelichi, 'The future of Venice's past and the archaeology of the north-eastern Adriatic emporia during the early Middle Ages', ch. 7 of a Brill volume edited by J. G. Schryver, Leiden 2010, pp. 175–210 (author's proof)",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-5616-7180-e053-3705fe0a3322/9789004181755_Schryver_07-chapter_proof-01.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Murano and Burano resemble Venice as living settlements, differing only in their smaller extent and fewer monuments; the abandoned sites generally had fewer settlements in both density and duration: San Francesco del Deserto inhabited only in late antiquity and reoccupied in the late Middle Ages, San Giacomo in Paludo colonised not before the 12th century, San Lorenzo di Ammiana continuous into the Middle Ages.",
+          "locator": "pp. 182–184",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Murano and Burano: real settlements like a small Venice; San Francesco del Deserto and San Giacomo in Paludo: empty at c. 700–1000."
+        },
+        {
+          "claim": "At Torcello almost all excavations lie near the churches, so little is known of dwellings or plan; at Cittanova surveys and test pits show an organised strip along a canal (dwellings on plots surrounded by ditches, with wharves to the water) and an institutional centre to the north-east, the only part with brick buildings; Gelichi expects the same at Torcello away from the churches.",
+          "locator": "pp. 199–204, figs 13, 19",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Brick only in the church quarter; ditched house plots with private wharves elsewhere."
+        }
+      ],
+      "limits": "Author's proof copy read through the Wayback Machine; figure numbers follow the proof."
+    },
+    {
+      "id": "pactum-lotharii-840-historywalks",
+      "citation": "Pactum Lotharii (23 February 840), preamble and chs 26–28, Latin text and English translation, History Walks Venice",
+      "url": "https://historywalksvenice.com/translation/pactum-lotharii-840/",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The pact is made with the inhabitants of Rivoalto, the castrum of Olivolo, Murano (Amoriani), Malamocco, Albiola, Chioggia, Brondolo, Fossone, Loreo, Torcello, Ammiana (Amianarum), Burano (Buriani), Cittanova, Fines, Equilo, Caorle, Grado and Cavarzere; ch. 26 confirms Cittanova's Liutprandine boundary and ch. 28 grants pasture from the Piave Maggiore to the Piave Secco.",
+          "locator": "preamble, chs 26, 28",
+          "evidence": "document",
+          "grade": "A",
+          "modelUse": "c. 840: Torcello, Ammiana, Burano, Murano, Cittanova, Equilo, Caorle and Grado are named communities; Mazzorbo and Costanziaco are not."
+        }
+      ],
+      "limits": "Only the excerpted chapters on the page were read; already in the directory."
+    },
+    {
+      "id": "physorg-2018-torcello-skeleton",
+      "citation": "Ca' Foscari University of Venice, 'Eighth-century skeleton found in Torcello', Phys.org, 2 October 2018",
+      "url": "https://phys.org/news/2018-10-eighth-century-skeleton-torcello.html",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 2018 trenches found a burial of about 700 at the head of an old canal that separated the island of the early church from the inhabited area; the canal was later filled with hundreds of timber piles, read as a hunger for space for houses and workshops. 8th–9th-century finds point to a 'population explosion': tightly packed, solidly built timber houses, docks, hearths and production facilities.",
+          "locator": "press release",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 840: densely clustered timber houses with docks beside the church island, which by then is joined to the settlement over a filled canal."
+        }
+      ],
+      "limits": "Press release; no measurements or counts. Already in the directory."
+    },
+    {
+      "id": "storiearcheostorie-2024-lio-piccolo",
+      "citation": "'Venezia, Lio Piccolo: nuove scoperte nella villa romana', Storie & Archeostorie, 4 July 2024",
+      "url": "https://storiearcheostorie.com/2024/07/04/venezia-lio-piccolo-nuove-scoperte-nella-villa-romana-dallo-scavo-riemergono-le-stanze-di-servi-e-schiavi-e-le-strutture-per-la-produzione-del-sale-foto-video/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Sparesera villa at Lio Piccolo (1st century AD) had a residential wing on the water, square workers' cubicula of just under 3 m a side, a courtyard with a rainwater well, a large timber warehouse probably for salt, and amphora-lined banks of salt pans; its final stripping is dated to the late 6th–early 7th century, its bricks going to new early medieval centres, first of all Torcello.",
+          "locator": "article text",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Lio Piccolo 421: a working villa with salt-pan banks; c. 540: still standing in part; c. 700: a stripped ruin."
+        }
+      ],
+      "limits": "Press article on the 2024 season; already in the directory."
+    },
+    {
+      "id": "arcmed-2007-san-lorenzo-ammiana",
+      "citation": "Insegnamento di Archeologia Medievale, Università Ca' Foscari, 'Motta di San Lorenzo in Ammiana' (project web page and 2007 field report)",
+      "url": "https://web.archive.org/web/20080929023253/http://www.arcmed-venezia.it/lorenzo.html",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Ammiana group of islands and marshes comprises San Lorenzo, Santa Cristina, Sant'Andrea and San Felice; the motta lies about 2 km east of the Sant'Arian ossuary, by Santa Cristina and the Canale San Felice.",
+          "locator": "Motivi del progetto",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Ammiana: four islets, each a candidate nucleus; San Lorenzo is one of several."
+        },
+        {
+          "claim": "Earlier excavations recorded a 3rd-century sesquipedalis floor (probably a maritime villa), a 4th–6th-century structure of two square towers joined by a wall over 60 m long (then read as military), and burial phases in amphorae (6th century), in reused sesquipedales and in brick cists; only the latest (9th century) can be linked to a parish church, which chronicles place in the 7th century but which is certain only from the mid-11th. Nuns took over in 1185 and left in 1439.",
+          "locator": "Motivi del progetto",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ammiana c. 840: a church with a cemetery of brick cists on San Lorenzo is possible (C); the 'tower and wall' reading is later revised (see Gelichi 2010 in the repository's north note)."
+        }
+      ],
+      "limits": "Project web page of 2007, archived; preliminary. Already in the directory."
+    }
+  ]
+}

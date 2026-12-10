@@ -1,0 +1,1144 @@
+{
+  "id": "pre1000-island-geography",
+  "title": "The islands of the Rialto archipelago: where dry ground lay at c. 700, c. 840 and c. 1000",
+  "theme": "Outlines and extent of emerged ground in the Rialto archipelago, the named island groups, the Grand Canal and main channels, the inner lakes and marshes, and how reclamation joined the islands, for c. 700, c. 840 and c. 1000.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "zezza-2024-storia-geologica",
+      "citation": "F. Zezza, 'Oltre la Leggenda, la Storia Geologica di Venezia', Senecio. Saggi, Enigmi, Apophoreta, Napoli 2024 (summarising F. Zezza, Venezia città d'acqua, Marsilio, Venezia 2014)",
+      "url": "http://www.senecio.it/sag/Zezza%20F_Venezia.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Zezza modelled the buried natural surface of the historic centre (the base of the made ground, from about 100 correlated borehole logs out of about 500, plus lagoon-bed soundings corrected for sedimentation) and kriged it against relative sea level for four dates. The islands are the surviving crests of natural levees (dossi) along a meandering fluvial-tidal channel that corresponds to the Grand Canal.",
+          "locator": "pp. 4–7, figs. 5–7",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Draw the early islands as elongated levee crests that follow the Grand Canal meander and the other old channels, not as round marsh pads; keep the low ground between them as water or marsh."
+        },
+        {
+          "claim": "The models use relative sea levels of −206 cm (1st c. BC–1st c. AD), −94 cm (5th–6th c.), −138 cm (9th c.) and −48 cm (12th c.), each against present mean sea level. The 9th-century model shows a clear widening of the islands round the tidal channels against the 5th–6th c.; the 12th-century model shows most of the group submerged again.",
+          "locator": "p. 7 and fig. 7a–d, legends",
+          "evidence": "reconstruction",
+          "grade": "D",
+          "modelUse": "c. 840 is the edition with the most natural emerged ground in Zezza's model. Counting land-coloured pixels on the four rendered panels (measured in this research) gives relative emerged areas of about 1.43 (Roman), 0.71 (5th–6th c.), 1.00 (9th c.) and 0.25 (12th c.); by eye the 9th-c. islands cover roughly half of the modern city outline. If used, draw c. 700 natural ground at about 70–100% of c. 840 (D)."
+        },
+        {
+          "claim": "A multistorey channel sand body runs under the city along the line Piazzale Roma–San Marco–Giardini–Sant'Elena from about −7 m; other buried channels join it from Cannaregio and, deeper, from the west of the Giudecca. The east–west elongation of the city follows these old channels.",
+          "locator": "pp. 5–6, figs. 3a–b",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "The most stable early ground lies on the Piazzale Roma–San Marco–Castello axis; place the first dry ground there, and treat north Cannaregio and the Giudecca as weaker ground."
+        },
+        {
+          "claim": "The first churches of the 5th–6th centuries (sic) stood on the dossi, the residual crests of the old levees; San Rocco stands on one of them.",
+          "locator": "p. 9",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Use church sites as markers of natural high ground; the 5th–6th-century church dates are Zezza's, not supported by the archaeology in the repo."
+        }
+      ],
+      "limits": "A geologist's summary of his 2014 book, without coordinates, tables or a stated datum tie for the kriged surfaces. Fig. 7 is a small perspective rendering, so areas can only be estimated by eye. His sea-level curve differs from the repo's index-point fit (see the note). The text accepts early church dates uncritically."
+    },
+    {
+      "id": "serandrei-barbero-2001-venetian-underground",
+      "citation": "R. Serandrei Barbero, A. Lezziero, A. Albani, U. Zoppi, 'Depositi tardo-pleistocenici ed olocenici nel sottosuolo veneziano: paleoambienti e cronologia', Il Quaternario 14/1 (2001), pp. 9–22; republished in Alpine and Mediterranean Quaternary, 2022",
+      "url": "https://amq.aiqua.it/index.php/amq/article/view/657",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In cores across the city the base of the made ground lies at −2.00 m at Ponte Moro (Cannaregio), −3.10 m on the Molo, −3.20 m at La Fenice, −3.50 m in Piazza San Marco and at Molino Stucky (Giudecca) and −4.20 m on Murano, all against the 1897 datum. Below it are lagoon silts and clays with lagoon shells.",
+          "locator": "§2, §4.1",
+          "evidence": "core",
+          "grade": "A",
+          "modelUse": "At these points the natural surface lay 1.2–2.7 m below the c. 840 working water level of −0.77 m, even before compaction under the fill is allowed for: do not draw dry natural ground at San Marco, La Fenice, the Molo or Molino Stucky before reclamation."
+        },
+        {
+          "claim": "From about 4,670 BP to historical times the San Marco, La Fenice and Corte Vicenza cores record open lagoon with tidal channels and marine input; the Molino Stucky (Giudecca), Cannaregio and Murano cores record a closed, poorly flushed lagoon.",
+          "locator": "§5, pp. 18–19",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "The San Marco–La Fenice strip sat beside active tidal channels (open water, channel banks); north Cannaregio and the Giudecca side were quiet marsh and mudflat."
+        },
+        {
+          "claim": "The top of the continental (Pleistocene) deposits lies at about −5 m and is fairly level under the historic centre, except where lagoon channels cut into it; no buried morphological high was found under the city.",
+          "locator": "§5, p. 18",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "Do not raise a natural ridge under the whole centre; early dry ground came from local channel-levee deposits and human fill, not from an emergent Pleistocene high."
+        },
+        {
+          "claim": "At Corte Vicenza near La Fenice, horizontal willow branches at −3.15 and −3.80 m, dated 745 ± 50 BP, are read as a bank of woven withies driven into older sediment.",
+          "locator": "§5",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "Bank-building with withies continued into the 12th–13th c. at San Marco; at La Fenice the ground was still being won from water after 1100."
+        }
+      ],
+      "limits": "Scanned text, read by OCR. Depths are from ground level converted to the 1897 datum; the base of the made ground can be cut into the natural surface, and compaction under the fill is not quantified. The radiocarbon age 745 ± 50 BP is conventional, not calibrated."
+    },
+    {
+      "id": "ammerman-2003-island-map",
+      "citation": "A. J. Ammerman, 'Venice before the Grand Canal', Memoirs of the American Academy in Rome 48 (2003), pp. 141–158: map 'Venice in the 8th century', as reproduced and discussed in S. Gelichi, 'Venice in the early middle ages', in C. La Rocca, P. Majocchi (eds), Urban Identities in Northern Italy (800–1100 ca.), Turnhout 2015, pp. 255–256 and plate fig. 2",
+      "url": "https://web.archive.org/web/20231125222058id_/https://iris.unive.it/bitstream/10278/3674674/1/SAAME5_Intro-Gelichi-Color%20Plates.pdf#page=38",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Ammerman's map draws the archipelago as many small islands with three classes: soil (firm ground), marsh and lakes, and a wide Grand Canal winding through them. Islands are most numerous around Rialto. Churches he dated to the 8th century (San Marcuola, Santi Apostoli, Santa Maria Formosa, Santa Giustina, Sant'Antonino, San Zaccaria, San Giovanni in Bragora, San Martino, San Pietro di Castello, San Nicolò dei Mendicoli, Sant'Angelo Raffaele) stand on the soil patches.",
+          "locator": "Gelichi 2015, pp. 255–256, fig. 2",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Use as the base pattern for c. 840 (Gelichi accepts it for the 9th c., less for the 8th): firm ground in separate patches inside larger marsh islands, lakes inside the western and central islands, no continuous land."
+        },
+        {
+          "claim": "Georeferenced on eight church dots (affine fit, RMS 25 m), the map draws about 78 ha of soil and about 89 ha of marsh, about 167 ha of island in all; the three narrow islands of the later Giudecca carry about 6 ha of soil and 4 ha of marsh. Measured in this research from the reproduction; anti-aliased edges and label text add a few per cent.",
+          "locator": "fig. 2, measured",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "c. 840 natural ground for the Rialto group: about 70–90 ha firm ground and 80–100 ha marsh, against 268 ha of marsh-and-ground in the current archipelago proxy. Houses only on the soil class."
+        },
+        {
+          "claim": "Gelichi reads the map as plausible for the 9th century but not for its 8th-century dating, which rests on traditional church dates; he follows Ammerman that the Grand Canal was wider than today and not the axis of the early settlement, and suggests the ducal seat was placed where the canal widened into a harbour-like basin.",
+          "locator": "Gelichi 2015, pp. 255–256",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Show the c. 840 Grand Canal wider than the c. 1200 canal, widening to a basin at San Marco; do not line it with houses."
+        }
+      ],
+      "limits": "The 2003 article itself (JSTOR) was not read; only the reproduced map and Gelichi's description. The map has no scale or north arrow in the reproduction; the areas depend on the fit to modern church sites. Ammerman's method (historical topography plus core probes) is described only in outline."
+    },
+    {
+      "id": "zara-spinalonga-zueca",
+      "citation": "L. Zara, 'Da Spinalonga alla Zueca. Sulle origini di un'isola veneziana e del suo nome', essay posted on Academia.edu (after 2016)",
+      "url": "https://www.academia.edu/35241918/Da_SPINALONGA_alla_ZUECA_Sulle_origini_di_un_isola_veneziana_e_del_suo_nome",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Spinale or Spinalonga was probably a narrow strip of land, a dosso, that may already have emerged in the 9th–10th c. opposite the stretch of Dorsoduro between San Basilio and Sant'Agnese. Dorigo's map 'Fisiografia urbana della Civitas Rivoalti alla fine del secolo XII' (Venezia romanica, 2003) gives it about one fifth of the island's present width.",
+          "locator": "abstract; n. 8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000: if the Giudecca is shown at all, draw only a narrow strip (about 60–80 m wide, one fifth of today's about 300–400 m) opposite western Dorsoduro, as marsh with no houses."
+        },
+        {
+          "claim": "The name 'Spina longa' appears only in chronicles from the 15th c.; 'da Spinale' appears as a family epithet among signatories in 982 and 998 and for a Badoer branch in 1038–1112. Dorigo (2003, p. 30) holds that the epithet does not prove residence on the island. 'Judeca' is first attested in 1252.",
+          "locator": "nn. 9–10, 14, 20–24, 36",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "No document places houses on the Giudecca before 1100: keep it unsettled at c. 840 and c. 1000."
+        },
+        {
+          "claim": "The 12th-century plan attributed to Magadizo shows four rii dividing the Giudecca into five islands between San Biagio and the rio del Ponte Longo; fra Paolino's 14th-century plan draws the western Giudecca about half its present width.",
+          "locator": "nn. 80–81",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "For c. 1100 draw the Giudecca as a chain of small islands, not one block."
+        }
+      ],
+      "limits": "An essay by an independent scholar posted online, not peer-reviewed; the Academia page text was read, possibly not the whole PDF. It reports Dorigo's 2003 map at second hand."
+    },
+    {
+      "id": "dorigo-2000-rialzi",
+      "citation": "W. Dorigo, 'I rialzi del suolo urbano di Venezia: una riflessione storica', Insula Quaderni 5 (December 2000), pp. 7–12",
+      "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-02.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The city did not grow on a level plain but on a scatter of natural rises (tumbae) above lowlands taken over by marsh in the first millennium ('terra vacua aqua superlabente'). Most parish churches and the first clusters of their neighbours' houses stood on tumbae; minor rises were made by people along the rivi dug through the marsh.",
+          "locator": "p. 8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Put house clusters on local high points round the parish churches and on spoil banks along the rivi; leave the lowlands between them as marsh or water."
+        },
+        {
+          "claim": "In the 12th-century civitas Rivoalti ground levels ranged from two to five feet above mean water, a relative difference of up to three feet (1.04 m). Lakes and ponds were filled between the 12th and early 14th c., for example the lacus Badovariorum in the parish of Santi Simone e Giuda and the area called Gallion.",
+          "locator": "p. 8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Vary island surfaces by up to about 1 m; keep the Badoer lake and other lakes open water until after 1100."
+        },
+        {
+          "claim": "The new ground of the great 14th–15th-century parcel reclamations lies in north Cannaregio, west Dorsoduro, south-east Castello and the Zueca nova from the Ponte Longo towards San Giorgio.",
+          "locator": "p. 8",
+          "evidence": "synthesis",
+          "grade": "B",
+          "modelUse": "These four zones were water or marsh in every edition up to c. 1100: no ground and no houses there."
+        }
+      ],
+      "limits": "A short essay without notes; Dorigo's own sea-level reading (a 9th-century transgression, a fall of about 1.4 m to the late 15th c.) is not accepted by the repo's index-point fit."
+    },
+    {
+      "id": "bortoletto-2000-livelli-pavimentali",
+      "citation": "M. Bortoletto, 'I livelli pavimentali verificati in quattro recenti scavi archeologici', Insula Quaderni 5 (December 2000), pp. 13–16",
+      "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q05-03.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At Sant'Agostin (San Polo) graves of early medieval brick belonging to the church recorded c. 1000 were cut from a building surface at −30 cm, and the 12th-century church floor lay at about −2 cm, both against the Punta della Salute zero.",
+          "locator": "p. 14",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Sant'Agostin `[12.32857, 45.43865]` (parish core of medieval-edges.json, ±50 m): ground about −0.30 m ZMPS at c. 1000, roughly 0.4–0.5 m above the working water level; draw it as low dry ground on an island inside the Grand Canal bend."
+        },
+        {
+          "claim": "At the Rialto fish market a stepped Istrian-stone bank of 1398 was encased by a new bank of 1456 that pushed the market out into the Grand Canal.",
+          "locator": "pp. 13–14",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "The Rialto bank of the Grand Canal moved into the water after 1400: the early bank lay behind the modern fondamenta."
+        }
+      ],
+      "limits": "A short report; the trench at Sant'Agostin is not located more precisely than the church site, and the level is a construction surface, not a dated natural ground."
+    },
+    {
+      "id": "rosada-1992-aggregazioni",
+      "citation": "G. Rosada, 'Aggregazioni insediative e strutture urbane', in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/aggregazioni-insediatine-e-strutture-urbane_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Olivolo is the first nucleus of Venice, at the eastern end of the main archipelago; Rivoalto sits on the great 'fluvial' bend of the Grand Canal. Rosada rejects the thesis of extensive emerged, even centuriated, land over the lagoon.",
+          "locator": "final section, nn. 61, 314–316",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Olivolo is the eastern end of the group; Rialto island lies in the Grand Canal bend; the centre stays lagoon in 421 and c. 540."
+        }
+      ],
+      "limits": "A topographer's survey of the whole Venetia; it says little about individual islands, channel widths or extents."
+    },
+    {
+      "id": "camerin-2017-review-zezza",
+      "citation": "F. Camerin, review of F. Zezza, Venezia città d'acqua (Marsilio 2014), Investigaciones Geográficas 92 (2017), pp. 155–157",
+      "url": "https://doi.org/10.14350/rig.59436",
+      "access": "full",
+      "language": "es",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The book studies the sedimentary structure and hydrogeology of the city and two debates: how the area formed and when the old town became an island; the reviewer gives no detail of the palaeogeographic models.",
+          "locator": "pp. 155–156",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None directly; confirms the 2014 book behind Zezza 2024 and Gelichi 2020, fig. 7.6."
+        }
+      ],
+      "limits": "A short review with no critique of the models."
+    },
+    {
+      "id": "omodeo-trevisani-2022-geoanthropology",
+      "citation": "P. D. Omodeo, S. Trevisani, 'Historical Geoanthropology in Venice', Journal of Interdisciplinary History of Ideas 11/22 (2022), item 12",
+      "url": "https://iris.unive.it/retrieve/0806897e-1d2c-4071-bac4-ac9bf3aebdf1/document.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In the historic centre the uppermost, anthropic unit records the urbanisation of salt marshes and mudflats. Its top is almost flat, on average 1.3 m above sea level; its base is highly irregular, from 1.5 m to 7 m below ground, the deep parts being filled tidal channels and pile foundations (after McClennen et al. 1997).",
+          "locator": "pp. 12:8–12:9",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Natural surfaces under the city range from about −0.2 m to about −5.7 m against present sea level: the shallow ones (made ground 1.5–2 m thick) are the natural rises where early ground can be drawn; the deep ones are filled channels and must be water before reclamation."
+        }
+      ],
+      "limits": "A history-of-ideas essay; the geological statements are summaries of others' work without a map."
+    },
+    {
+      "id": "mcclennen-1997-framework-stratigraphy",
+      "citation": "C. E. McClennen, A. J. Ammerman, S. G. Schock, 'Framework stratigraphy for the Lagoon of Venice, Italy: revealed in new seismic-reflection profiles and cores', Journal of Coastal Research 13/3 (1997), pp. 745–759",
+      "url": "https://journals.flvc.org/jcr/article/view/80188",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Multiple cores at the Frari, San Lorenzo and Piazza San Marco consistently show the city built mainly on lagoonal mudflat and salt-marsh deposits with a base 5–6 m below sea level. Basal occupation layers of 1300–1600 BP, which stood 1–2 m above sea level when used, now lie 1–2 m below present sea level.",
+          "locator": "p. 756",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "Occupied ground of the 4th–7th c. stood 1–2 m above the water of its day: an occupied island surface sits clearly above the marsh band. Elsewhere the natural surface was mudflat or marsh."
+        },
+        {
+          "claim": "Tidal channels and salt-marsh creeks scour into the older deposits as deep as 18 m; meander-bend migration, point bars and thalweg shifts are seen. Around the canals of Venice lagoonal deposits are thicker, and over the centuries substantial artificial fill was laid round the perimeters of many islands to expand dry land.",
+          "locator": "abstract; pp. 754–756",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "Channel banks migrated: the early channels were not fixed at their c. 1200 lines. Model island growth as fill added along island perimeters, so early islands are the cores of the later blocks."
+        }
+      ],
+      "limits": "Mainly a lagoon-wide seismic study; the city cores are summarised, not plotted per site."
+    },
+    {
+      "id": "madricardo-donnici-2014-landscape",
+      "citation": "F. Madricardo, S. Donnici, 'Mapping past and recent landscape modifications in the Lagoon of Venice through geophysical surveys and historical maps', Anthropocene 6 (2014), pp. 86–96",
+      "url": "https://doi.org/10.1016/j.ancene.2014.11.001",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Sub-bottom profiling with radiocarbon dating maps a dense network of palaeochannels of different hydrological phases, one related to the alluvial channel that crossed the Venice subsoil. The number of channels decreased substantially over the centuries, through sea-level rise, subsidence, river diversions and inlet changes, and dramatically in the last century.",
+          "locator": "abstract (CNR repository record)",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Draw more and denser tidal channels around the archipelago in c. 700–c. 1000 than the 2002 bathymetry shows; the 2002 network is a minimum."
+        }
+      ],
+      "limits": "Abstract only; the palaeochannel maps cover the open lagoon, not the city, and give no dated plan of the Grand Canal."
+    },
+    {
+      "id": "bortoletto-2023-bonifiche",
+      "citation": "M. Bortoletto, 'Sui metodi di bonifica altomedievali nella laguna di Venezia', Rivista di Archeologia XLVII (2023), pp. 145–155",
+      "url": "https://www.rivistadiarcheologia.it/en/articolo/sui-metodi-di-bonifica-altomedievali-nella-laguna-di-venezia/13811",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Proposes a model of early medieval reclamation in the lagoon built from forty years of excavations in Venice and the lagoon.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None until the text is read; listed as the most recent synthesis of reclamation methods by the excavator of several city sites."
+        }
+      ],
+      "limits": "Only a two-sentence abstract was available."
+    },
+    {
+      "id": "tassini-1863-curiosita",
+      "citation": "G. Tassini, Curiosità veneziane, ovvero origini delle denominazioni stradali di Venezia, vol. I, Venezia 1863 (Google scan on archive.org)",
+      "url": "https://archive.org/stream/bub_gb_xDDJWqHXBpEC/bub_gb_xDDJWqHXBpEC_djvu.txt",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Gemine (Gemini, 'twins') was the group of islets of San Giovanni in Bragora (the island Bragola or Bruida), San Martino, San Lorenzo, San Severo, San Zaccaria, San Provolo and Santi Filippo e Giacomo.",
+          "locator": "s.v. Bragola, pp. 93–94",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Locate the Gemine between the rio di San Zaccaria and the rio di San Martino, from San Zaccaria to San Martino and north to San Lorenzo: about 12.341–12.349 E, 45.434–45.438 N."
+        },
+        {
+          "claim": "Dorsoduro, also called Scopulo, was a group of islets with the parishes of San Nicolò dei Mendicoli, Angelo Raffaele, Santi Gervasio e Protasio (San Trovaso), San Basilio and Sant'Agnese; Mendigola is the western point between the rio dell'Angelo Raffaele and the mouth of the Giudecca canal (Fossa Capara).",
+          "locator": "s.v. Dorsoduro, pp. 207–208; s.v. Capara",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Early Dorsoduro is the western strip from Mendicoli to Sant'Agnese along the Giudecca canal, not the whole later sestiere."
+        },
+        {
+          "claim": "Biria was a canal with a bay (sacca) and a mudflat (velma) behind San Canciano (the later Birri, towards the Fondamente Nuove); Cannaregio was 'chanedo e paludo', a reed marsh with few buildings early on.",
+          "locator": "s.v. Birri; s.v. Cannaregio, pp. 117–118",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "North of San Canciano and in Cannaregio draw mudflat, reed marsh and a tide-mill channel, not houses, before c. 1000."
+        }
+      ],
+      "limits": "A 19th-century toponymic dictionary drawing on chronicles and Gallicciolli; useful for locating names, not for dates. The file read is volume I only."
+    },
+    {
+      "id": "schulz-2010-origins",
+      "citation": "J. Schulz, 'The origins of Venice: urbanism on the upper Adriatic coast', Studi Veneziani n.s. LXI (2010), pp. 15–56",
+      "url": "https://www.cini.it/wp-content/uploads/2011/09/201003101300-1.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Quite a few of Venice's waterways wind like natural ones, notably the Grand Canal and the Giudecca canal, but many more are unnaturally straight and enclose roughly rectangular islands, and rectilinear blocks occur even in the long-settled inner city. Schulz reads this as reclamation practised opportunistically from many starting points, wherever a patch of emerged land bordered fillable marsh.",
+          "locator": "pp. 48, 53",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The c. 1200 rii are largely man-made: do not derive c. 840 island outlines by cutting the c. 1200 town along its canals. Natural islands had curving shores; straight shores belong to later fill."
+        },
+        {
+          "claim": "The first records of specific fills are the Grand Canal shore near San Moisè in 1164, western Dorsoduro in 1200–1292, and the two western islands of the Giudecca, voted in 1254 and carried out in 1330–1370.",
+          "locator": "pp. 54–55, fig. 17",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "The San Moisè shore of the Grand Canal lay further inland than in c. 1200 at c. 840 and c. 1000; western Dorsoduro and the western Giudecca are water or marsh before 1100."
+        },
+        {
+          "claim": "Schulz rejects Dorigo's four drowned centuriations as a guide to Venice's street axes.",
+          "locator": "p. 53 n. 61",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not lay a Roman grid under the early islands."
+        }
+      ],
+      "limits": "An architectural historian's essay; the text was read in the volume PDF. It gives no early island map."
+    },
+    {
+      "id": "temanza-1781-antica-pianta",
+      "citation": "T. Temanza, Antica pianta dell'inclita città di Venezia delineata circa la metà del XII secolo, ed ora per la prima volta pubblicata, ed illustrata, Venezia 1781 (Getty Research Institute copy on archive.org)",
+      "url": "https://archive.org/details/anticapiantadell00tema",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Temanza counts, on the plan he attributed to the mid-12th century (in fact fra Paolino's 14th-century plan), 57 islets on one side of the Grand Canal and 74 on the other, the two 'great islands' each divided into many small ones joined by timber bridges for the use of neighbours.",
+          "locator": "pp. 15–16, 53",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "By the 12th–14th c. the city was still about 130 islets; at c. 1000 draw more and smaller islands, linked by boats rather than bridges, with few public paths."
+        },
+        {
+          "claim": "He reads the Grand Canal as the bed of a branch of the Brenta whose silts raised levees and 'dossi, o sieno tombe' scattered like islands on both banks, and the stretch between the islands of San Marco and San Zaccaria and Olivolo as marsh until its filling under Orso Particiaco.",
+          "locator": "pp. 4–6",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Historiography only: the Brenta reading is not supported by the cores; the marsh between San Zaccaria and Olivolo agrees with later sources and can stand at c. 840."
+        }
+      ],
+      "limits": "An 18th-century dissertation; its dating of the plan is wrong (the plan is fra Paolino's, 14th c.), and its geology is speculative. Used only as historiography and for the islet count."
+    },
+    {
+      "id": "carg-128-venezia-2007",
+      "citation": "L. Tosi, F. Rizzetto, M. Bonardi, S. Donnici, R. Serandrei Barbero, F. Toffoletto (eds), Note illustrative della Carta Geologica d'Italia alla scala 1:50.000, Foglio 128 Venezia, APAT, Roma 2007",
+      "url": "https://www.isprambiente.gov.it/Media/carg/note_illustrative/128_Venezia.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Old salt marshes with Roman-age settlements lie on the Holocene lagoon deposits and are covered again by lagoon deposits, often topped by marsh; the top of the Roman level is a discontinuity across the Venetian area, correlated with a 4th–6th-century surface at Ravenna.",
+          "locator": "pp. 27–28",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Late Roman marsh surfaces were drowned and re-covered: for 421–c. 540 draw the archipelago area as lagoon and low marsh, with marsh building up again later."
+        },
+        {
+          "claim": "Near the city a buried incision runs WNW–ESE and, after a short gap, reappears from San Pietro di Castello to San Nicolò.",
+          "locator": "p. 107",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "A deep channel line ran along the south-east of the archipelago past Olivolo towards the Lido inlet: keep the Olivolo–San Nicolò water open in every edition."
+        },
+        {
+          "claim": "From about AD 1000 human works dominate the evolution of the area (river mouths moved out of the lagoon), deepening the lagoon and pushing it towards the mainland.",
+          "locator": "pp. 27–28",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Before c. 1000 the lagoon round the archipelago was shallower and marshier than any later chart shows."
+        }
+      ],
+      "limits": "A geological sheet note; it deals mostly with deep stratigraphy and says little about the historic centre's early medieval surface."
+    },
+    {
+      "id": "brambati-2003-lagoon-geology",
+      "citation": "A. Brambati, L. Carbognin, T. Quaia, P. Teatini, L. Tosi, 'The Lagoon of Venice: geological setting, evolution and land subsidence', Episodes 26/3 (2003), pp. 264–268",
+      "url": "https://doi.org/10.18814/epiiugs/2003/v26i3/020",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The early lagoon was smaller than today's and exchanged water through eight inlets; river sediment outpaced subsidence and sea-level rise, so the basin was filling until the river diversions of 1400–1600. Late Pleistocene–Holocene natural subsidence averaged 1.3 mm/yr, falling to 0–0.5 mm/yr in recent centuries. The Mestre–Lido axis, with thicker sands, is the most stable ground.",
+          "locator": "pp. 264–266",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Context: the medieval lagoon round Venice was silting and marshy; the city sits on the stable Mestre–Lido sand axis."
+        }
+      ],
+      "limits": "A general overview without a city-scale map."
+    },
+    {
+      "id": "donnici-2017-channel-migration",
+      "citation": "S. Donnici, F. Madricardo, R. Serandrei-Barbero, 'Sedimentation rate and lateral migration of tidal channels in the Lagoon of Venice (Northern Italy)', Estuarine, Coastal and Shelf Science 198 (2017), pp. 354–366",
+      "url": "https://doi.org/10.1016/j.ecss.2017.02.016",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "From 41 cores (29 radiocarbon-dated) and acoustic data in the central lagoon, average sedimentation was 1.27 mm/yr and two large meanders migrated laterally at 13–23 m per century; the number of active channels is now reduced.",
+          "locator": "abstract (CNR repository record)",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "A natural meander bend like the Grand Canal's could shift 40–70 m between c. 700 and c. 1000 if unrevetted; keep the early bank of the outer bends inland of the c. 1200 line by tens of metres (C)."
+        }
+      ],
+      "limits": "Abstract only; the study area is the open central lagoon, not the city."
+    },
+    {
+      "id": "gasparri-gelichi-2026-introduction",
+      "citation": "S. Gasparri, S. Gelichi, 'Introduction', in Early Medieval Venice: The Islands of Refuge, 500–1000, Oxford University Press 2026",
+      "url": "https://doi.org/10.1093/oso/9780198998181.003.0001",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Early medieval Venice was 'a dispersed landscape of small settlements, cultivated land, and modest buildings' that only gradually became a true urban centre; for much of the period the city did not yet exist.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Draw separate settled islands with fields and gardens between them up to c. 1000, not a continuous town."
+        }
+      ],
+      "limits": "Chapter abstract only; the book is a revised translation of Le isole del rifugio (Laterza 2024)."
+    },
+    {
+      "id": "cimarosti-2024-isole-rifugio-review",
+      "citation": "A. Cimarosti, 'Venezia prima di Venezia, le isole del rifugio: storia e archeologia della Laguna', Archaeoreporter, 15 March 2024 (review of Gasparri and Gelichi, Le isole del rifugio, Laterza 2024)",
+      "url": "https://www.archaeoreporter.com/it/2024/03/15/venezia-prima-di-venezia-le-isole-del-rifugio-storia-e-archeologia-della-laguna/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Gelichi reports about 1,200 excavations in the lagoon city over the last thirty years, of which very few are published; Venice grew by slow aggregation and landscape change, not by a refugee foundation.",
+          "locator": "paragraphs 3–5",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "The blank areas of the archipelago are unpublished, not proven empty: keep them grey (unknown) in review mode."
+        }
+      ],
+      "limits": "A popular book notice with no maps or figures of the archipelago."
+    },
+    {
+      "id": "ammerman-2023-piccolo-e-bello",
+      "citation": "A. J. Ammerman, 'Piccolo e bello. Archeologia in laguna prima di Venezia', 2023 (essay with M. Pilutti Namer; Ca' Foscari repository record)",
+      "url": "https://hdl.handle.net/10278/5047421",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Reviews thirty years of Ammerman's fieldwork with De Min and Vio in Venice and the lagoon, centred on the progressive build-up of land surfaces at early sites, approached through environmental and landscape archaeology.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None directly; confirms that Ammerman's island reconstruction rests on the build-up of surfaces at cored sites."
+        }
+      ],
+      "limits": "Abstract only; the full text (behind a bot check) was not read."
+    },
+    {
+      "id": "gelichi-2021-rileggere-transizione",
+      "citation": "S. Gelichi, 'Rileggere la transizione nella laguna di Venezia tra V e X secolo', in C. Ebanista, M. Rotili (eds), Romani, Germani e altri popoli. Momenti di crisi fra tarda antichità e alto medioevo, Edipuglia, Bari 2021, pp. 287–300",
+      "url": "https://iris.unive.it/bitstream/10278/3747848/1/Gelichi_2021.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Cores in several parts of the historic centre indicate that the archipelago was not fully colonised before the 7th century, with Olivolo, one of the easternmost islets, as the exception.",
+          "locator": "pp. 295–296",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: Olivolo is the most built island; the western and central islands carry only scattered reclamation patches."
+        },
+        {
+          "claim": "The archipelago lay just inside the old barrier (Sant'Erasmo, Lio Piccolo, Lio Maggiore) and the main inlet, on the remains of an ancient river's estuary active in the early Holocene, so its ground was higher and firmer than elsewhere; yet most of the natural levels of today's city were submerged at least until the 12th century (Zezza's model of eustasy and subsidence), so survival needed constant control of emerged land and new reclamation.",
+          "locator": "pp. 296–297",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Draw natural dry ground only as small crests; most of the c. 1200 town footprint was water, mudflat or marsh before reclamation."
+        },
+        {
+          "claim": "The churches documented in the 9th century are not spread over the more stable ground but cluster round the San Marco basin; several firmer lands further north have no 9th-century church. Only towards the 11th century do churches multiply and spread along the Grand Canal.",
+          "locator": "p. 298",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: settlement focus on the islands round the San Marco basin; the Grand Canal banks north of Rialto stay thinly settled until after 1000."
+        }
+      ],
+      "limits": "An Italian version of the argument of Gelichi 2020 (Journal of Urban Archaeology), without the map of emerged deposits."
+    },
+    {
+      "id": "hocquet-2004-review-venezia-romanica",
+      "citation": "J.-C. Hocquet, review of W. Dorigo, Venezia romanica. La formazione della città medioevale fino all'età gotica (2003), Revue historique 2004/2, pp. 413 ff.",
+      "url": "https://doi.org/10.3917/rhis.042.0413i",
+      "access": "full",
+      "language": "fr",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Dorigo's 1:6,000 map of the city's physiognomy to the end of the 12th century comes with his warning that in the central parishes of the most urbanised sestieri, round San Marco and Rialto, building, even in timber, covered only one third to one half of the surface.",
+          "locator": "review, paragraph 3",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Upper bound for c. 1100: built cover at most 33–50% of island ground in the central parishes, less elsewhere; c. 1000 lower still."
+        },
+        {
+          "claim": "Dorigo follows Fairbridge's sea-level curve with subsidence of 5 or 14 cm per century and puts mean sea level today 2.00–2.20 m above the 1st century; Hocquet rejects his early low stand, citing salt pans that had to be raised against a rising sea. Dorigo's map essays on the drying of the lacus Luprio and the Badovarius show local subsidence pockets at the margins of the large canals.",
+          "locator": "review, paragraphs 4–5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Treat Dorigo's sea levels as contested; keep the lakes of Luprio and Badoer as open water inside the islands up to c. 1100."
+        }
+      ],
+      "limits": "A two-page review; it describes Dorigo's maps but does not reproduce them."
+    },
+    {
+      "id": "bortoletto-2001-rivoalto-mercato",
+      "citation": "M. Bortoletto, 'Rivoalto: memorie sepolte di un mercato nel cuore della città', Insula Quaderni 7 (2001), pp. 11–16 (first published in Archeologia delle Acque II/1, 2000)",
+      "url": "https://www.insula.it/images/pdf/resource/quadernipdf/Q07-03.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The early Rialto lay on the left (San Marco) bank: the first settlers chose a rise (tumba) in the river bend that sloped on every other side to marsh, with landings; the market stood at San Bartolomeo. The present Rialto island is 'Rialto Nova'. Opposite, at the end of the island of Luprio, where the ground was deep marsh, stood the slaughter ground (becaria).",
+          "locator": "p. 11",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840–c. 1000: the main Rialto rise is on the San Bartolomeo side of the bend; the right bank at San Giacomo is a small island with marsh round it and the slaughter ground."
+        },
+        {
+          "claim": "In 1051 the right-bank island was concentrated round San Giovanni Elemosinario, with Gradenigo land to the south and Orio land to the north-east; to the north-west lay marsh, waste land and the piscina Poncianica, to the south-west the piscina di San Silvestro. Filling began in the early 11th century with part of the San Silvestro piscina, continued through the 12th (San Matteo parish, 1155), and a lowland in the market was still filled in 1255.",
+          "locator": "pp. 11–13, pls. 1–3",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: draw two ponds (Poncianica to the NW, San Silvestro to the SW) and marsh round a small San Giovanni island of a few hectares; no continuous ground from San Giacomo to San Silvestro."
+        }
+      ],
+      "limits": "Popular article by the excavator; the reconstruction plates are hypotheses and the documentary basis is summarised, not cited in full."
+    },
+    {
+      "id": "bondesan-meneghel-2004-geomorfologia",
+      "citation": "A. Bondesan, M. Meneghel (eds), Geomorfologia della provincia di Venezia. Note illustrative della carta geomorfologica della provincia di Venezia, Esedra, Padova 2004, pp. 193–416",
+      "url": "https://politicheambientali.cittametropolitana.ve.it/sites/default/files/Pag.%20193%20-416_0.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Following Serandrei Barbero et al. 2001, the top of the continental deposits under the city is fairly regular at about −5 m: the historic centre is not the continuation of the Brenta palaeo-ridge mapped near Campalto, contrary to Favero 1983.",
+          "locator": "pp. 338–339",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "No inherited ridge under the city: early dry ground came from lagoon-channel levees and fill."
+        },
+        {
+          "claim": "Most minor lagoon islands were made by people from a favoured natural start, typically a salt marsh built by rivers or by tidal currents from the inlets, then raised by fill and rebuilding. Favero (1992) proposed that the islands on which Venice rose were levee marshes of lagoon channels belonging to a flood-tidal delta of the San Nicolò (Lido) inlet; the delta is asymmetric, much larger north-east of the inlet.",
+          "locator": "pp. 339–340, 350–351",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Model the natural islands as channel-levee marshes of the Lido tidal delta, highest along the main channels (Grand Canal, Canale di San Marco) and falling to mudflat behind; raise house ground by fill on those levees."
+        }
+      ],
+      "limits": "Only the part covering the lagoon and islands was read; the geomorphological map sheets were not examined. The tidal-delta origin is an hypothesis reported from Favero."
+    },
+    {
+      "id": "crouzet-pavan-1995-spazio-urbano",
+      "citation": "E. Crouzet-Pavan, 'La conquista e l'organizzazione dello spazio urbano', in Storia di Venezia II. L'età del Comune, Istituto della Enciclopedia Italiana, Roma 1995 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/la-conquista-e-l-organizzazione-dello-spazio-urbano_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The first population lived in dispersed nuclei on emerged strips called tumbe (Lorenzo de Monacis names the tumbe of Luprio). Each community first organised its whole islet, then reached the neighbouring parish by successive reclamation and consolidation; on the lagoon edges the urban front advanced at the expense of the water.",
+          "locator": "first section, n. 6",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Grow ground outward from each parish islet; the joins between islets are later fills, not natural land."
+        },
+        {
+          "claim": "By the 12th century settlement had thickened between San Marco and San Samuele, in the old areas of Luprio and the Mendigola, and round Santa Maria Formosa and Santi Apostoli; the right bank of the Grand Canal lagged behind the left. A large marsh lay between Luprio and Dorsoduro; ponds and marshes still shaped San Tomà, San Stin and San Pantalon in the early 13th century; a 'lago dei Frari' lasted to the late 1200s; the San Gregorio islet mixed land and water, with fills contracted from 1200; a 'vasto specchio d'acqua' in south-west Dorsoduro was partly drained from 1222.",
+          "locator": "sections on San Gregorio, Luprio and San Polo",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "For c. 1000 keep open water or marsh at San Tomà–San Stin–Frari, between Luprio and Dorsoduro, in south-west Dorsoduro and round San Gregorio; ground and houses on the left bank between San Marco and San Samuele, and at Santa Maria Formosa and Santi Apostoli."
+        },
+        {
+          "claim": "The northern islets were long seen as separate from the city, a threshold between Rialto and Murano, and were joined only by the late 15th century; the Celestia (c. 1224) and the Arsenal were founded amid marshes on the eastern edge.",
+          "locator": "section on Castello",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "North Cannaregio and north-east Castello are separate marsh islets or water at every early edition."
+        }
+      ],
+      "limits": "Centred on the 13th century; pre-1200 conditions are inferred from what later documents show still unreclaimed."
+    },
+    {
+      "id": "ghidini-2020-punta-dogana",
+      "citation": "M. Ghidini, Punta della Dogana e San Gregorio: la formazione urbanistica di un'area veneziana tra XII e XIV secolo, MA thesis (supervisor M. Agazzi), Università Ca' Foscari Venezia, 2020",
+      "url": "https://unitesi.unive.it/retrieve/aeb54372-c563-4a78-b2fe-390b05b311e6/850551-1235548.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Following Dorigo, the eastern tip of Dorsoduro (San Gregorio) was a tongue of firm, raised land along the Grand Canal, where local families built a small church in the last centuries of the first millennium; the usable emerged surface was small, with lakes and semi-emerged ground prevailing, and salt pans occupying much of the San Gregorio area.",
+          "locator": "ch. I.2–3, II.1, II.3",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000: a narrow levee strip along the Grand Canal at San Gregorio with a church and a few houses; salt-pan basins and marsh behind it to the south."
+        },
+        {
+          "claim": "Reporting Dorigo: the inner lakes were numerous and covered considerable areas of the urban centre, formed by water entering during a 9th–10th-century transgression; original buildings had walking levels about 1 m above sea level, lowered to about 0.30–0.60 m above it by c. 1100.",
+          "locator": "ch. I.1–2",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Keep large inner lakes; the transgression dating is Dorigo's and conflicts with the repo's index-point fit."
+        }
+      ],
+      "limits": "A master's thesis that relies heavily on Dorigo's Venezia romanica; pre-1100 statements are at second hand."
+    },
+    {
+      "id": "venezia-lagune-1847-sei-isole",
+      "citation": "Venezia e le sue lagune, vol. II, part 2, Antonelli, Venezia 1847 (Description of the city, 'Divisione della città in sestieri')",
+      "url": "https://archive.org/stream/veneziaelesuelag22corr/veneziaelesuelag22corr_djvu.txt",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Before the sestieri the city was naturally divided into six great islands: Rialto, small and split by the Grand Canal (one part at San Giacomo and San Giovanni, the other from San Bartolomeo, San Salvador and San Giuliano to San Marco and Santa Maria Formosa); Scopulo or Dorsoduro, larger and higher (Mendicoli, Angelo Raffaele, San Barnaba, San Trovaso); Luprio, long and uneven, apparently in two parts (San Giacomo dall'Orio and San Marcuola); the Gemine or Gemelle, also called Zanelle or Zimole (San Zaccaria, San Giovanni in Bragora, Santi Filippo e Giacomo, San Provolo, San Severo); and Olivolo (Castello to the point of the Giardini).",
+          "locator": "pp. 4–5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Use as the traditional grouping for labels: six named groups with the parishes listed; grades stay C for position and D for outline."
+        }
+      ],
+      "limits": "A 19th-century guide written for the 1847 congress of Italian scientists, drawing on chronicles; no sources are given for the grouping."
+    },
+    {
+      "id": "lanfranchi-zille-1958-territorio",
+      "citation": "L. Lanfranchi, G. Zille, 'Il territorio del ducato veneziano dall'VIII al XII secolo', in Storia di Venezia II, Venezia 1958, pp. 1–65: figs. 3–5 as reproduced on Pax tibi Marce (arielcaliban.org)",
+      "url": "http://www.arielcaliban.org/PX_vici.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Lanfranchi and Zille's map of the duchy from Equilo to Portosecco places Rivoalto in the Grand Canal bend, Olivolus at the east end with the Olivolo bishop's holdings, the canals Orphanus and Tortulo, Vineole (Vignole) and Amoriana (Murano), and the Litus Rivoalti across the San Nicolò inlet.",
+          "locator": "fig. 4",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Label positions only: Rivoalto in the bend, Olivolo at the east end, Canale Orfano to the south-east."
+        }
+      ],
+      "limits": "Only the maps were read, as reproduced on a private website; the chapter text was not available."
+    },
+    {
+      "id": "mcclennen-housley-2006-meander-migration",
+      "citation": "C. E. McClennen, R. A. Housley, 'Late-Holocene channel meander migration and mudflat accumulation rates, Lagoon of Venice, Italy', Journal of Coastal Research 22/4 (2006), pp. 930–945",
+      "url": "https://doi.org/10.2112/03-0113.1",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Dated cores along meander bends show horizontal tidal-channel migration of roughly 10–20 m per century, against vertical mudflat accumulation of 5–25 cm per century.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "B",
+          "modelUse": "Between c. 700 and c. 1000 an unrevetted meander bank could move 30–60 m: outer bends of the early Grand Canal lie further out than the c. 1200 bank, inner bends further in (C); marsh surfaces rose only 0.15–0.75 m in the same span."
+        }
+      ],
+      "limits": "Abstract only; the cored bends are in the open lagoon (San Francesco del Deserto area), not in the city."
+    },
+    {
+      "id": "madricardo-2007-echos-palaeocanal",
+      "citation": "F. Madricardo, S. Donnici, A. Lezziero, F. De Carli, S. Buogo, P. Calicchia, E. Boccardi, 'Palaeoenvironment reconstruction in the Lagoon of Venice through wide-area acoustic surveys and core sampling', Estuarine, Coastal and Shelf Science 75 (2007), pp. 205 ff.",
+      "url": "https://doi.org/10.1016/j.ecss.2007.02.031",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Shallow-water acoustic surveys in the central and northern lagoon, checked against cores, reveal buried geological and archaeological structures, including a buried palaeochannel.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Supports drawing extra, now-buried channels around the archipelago; no position inside the city."
+        }
+      ],
+      "limits": "Abstract only; the survey areas lie outside the historic centre."
+    },
+    {
+      "id": "trevisani-boaga-2018-impedance",
+      "citation": "S. Trevisani, J. Boaga, 'Passive seismic prospecting in Venice historical center for impedance contrast mapping', Environmental Earth Sciences 77/21 (2018), pp. 1–16",
+      "url": "https://doi.org/10.1007/s12665-018-7918-0",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "82 passive seismic stations, integrated by cokriging with hundreds of borehole logs from an institutional database, map the main impedance contrast of the shallow subsoil beneath the historic centre; the map agrees with subsidence and geological reconstructions.",
+          "locator": "abstract (INIS record)",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "A city-wide shallow-subsoil map exists that could locate buried channels and firm ground; not used yet."
+        }
+      ],
+      "limits": "Abstract only; the map itself was not seen."
+    },
+    {
+      "id": "gelichi-2017-aachen-venice",
+      "citation": "S. Gelichi, 'Aachen, Venice and archaeology', in M. Ančić, J. Shepard, T. Vedriš (eds), Imperial Spheres and the Adriatic: Byzantium, the Carolingians and the Treaty of Aachen (812), Routledge 2017, ch. 8",
+      "url": "https://iris.unive.it/bitstream/10278/3692813/1/9781138225947_chapter8.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The move of the ducal seat to Rivoalto in 810 gave stability to 'the constellation of small islands' that became Venice; Olivolo was the easternmost island of the archipelago; early lagoon settlements are always marked by containment structures, fills and waterfronts.",
+          "locator": "pp. 1–4 of the chapter",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: many small islands with timber waterfronts and fills, Olivolo at the eastern end."
+        }
+      ],
+      "limits": "A political-archaeological overview with no map of the archipelago."
+    },
+    {
+      "id": "primon-2021-venice-1117",
+      "citation": "S. Primon, G. Dalla Santa, O. Fagarazzi, F. Ceccato, J. Boaga, A. Galgaro, P. Mozzi, 'The geology and geomorphology of the city of Venice and possible site effects related to the 1117 earthquake', abstract 25-4, Congresso SGI–SIMP 2021",
+      "url": "https://doi.org/10.48448/fztb-y252",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "About 500 cores and 130 penetrometer tests show two main post-glacial fluvial incised valleys filled with well-sorted sand running roughly west–east under the city; lagoon sediments lie on these fills and on the weathered interfluves.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "B",
+          "modelUse": "The two W–E sand valleys are the firm axes under the city (compare Zezza's Piazzale Roma–San Marco–Castello sand body); place the earliest stable islands over them."
+        },
+        {
+          "claim": "Early medieval trampling levels at archaeological sites above the incised-valley sands show differential ground lowering of up to 1 m before the 12th century, possibly from liquefaction in the January 1117 earthquake.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Do not read pre-1100 surface heights straight from today's buried levels: some sites sank up to 1 m extra; c. 840–c. 1000 surfaces over the sand valleys may have stood up to 1 m higher relative to the water than their present depth suggests."
+        }
+      ],
+      "limits": "Conference abstract; maps, site list and levels are not published in it."
+    },
+    {
+      "id": "mozzi-2021-geoarchaeology-lagoon",
+      "citation": "P. Mozzi, C. Beltrame, S. Primon, S. Medas, A. Fontana, J. Boaga, G. Ricci, G. Artioli, 'Geoarchaeology of the Venice lagoon: strongholds, paradigms and a look forward', abstract 26-19, Congresso SGI–SIMP 2021",
+      "url": "https://doi.org/10.48448/v4yn-gk14",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Ongoing multidisciplinary work on Altinum, Scanello, Lio Piccolo and Canale San Felice shows the inadequacy of some former paradigms of lagoon archaeology.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None for the Rialto archipelago; northern-lagoon context."
+        }
+      ],
+      "limits": "Conference abstract about the northern lagoon; listed because it was read while following the Primon and Mozzi lead."
+    },
+    {
+      "id": "carminati-2007-seismicity-subsidence",
+      "citation": "E. Carminati, S. Enzi, D. Camuffo, 'A study on the effects of seismicity on subsidence in foreland basins: an application to the Venice area', Global and Planetary Change 55/4 (2007), pp. 237–250",
+      "url": "https://www.researchgate.net/publication/257342606_A_study_on_the_effects_of_seismicity_on_subsidence_in_foreland_basins_An_application_to_the_Venice_area",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Ancient Metamauco was destroyed in 1102–1117 by fires, surges and the earthquake of January 1117; a chronicle records that the earthquake cracked the ground, sulphurous water came out and the church of Sant'Ermagora (San Marcuola) burned with neighbouring buildings. Liquefaction-induced local subsidence cannot be ruled out, though coseismic subsidence in Venice is modelled as negligible.",
+          "locator": "abstract; section on historical earthquakes",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "c. 1100: keep the San Marcuola nucleus but note a possible local drop of ground after 1117; c. 1000 surfaces are not lowered."
+        }
+      ],
+      "limits": "Read from the ResearchGate full-text view; the chronicle passage is quoted in translation from later sources."
+    },
+    {
+      "id": "zecchin-2014-tidal-channel-systems",
+      "citation": "M. Zecchin, L. Tosi, M. Caffau, L. Baradello, S. Donnici, 'Sequence stratigraphic significance of tidal channel systems in a shallow lagoon (Venice, Italy)', The Holocene 24/6 (2014)",
+      "url": "https://doi.org/10.1177/0959683614526903",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "In the central lagoon the 4.5–23 m Holocene succession comprises three seismic units bounded by deep tidal-channel incisions that record reorganisations of the channel network; the upper surface records a local transgression affecting a deltaic area to the south, probably aided in part by human intervention.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "The channel network round the archipelago was reorganised more than once in the last 6,000 years: do not fix the early channels to the modern ones."
+        }
+      ],
+      "limits": "Abstract only; study area in the open central lagoon, not the city."
+    },
+    {
+      "id": "ammerman-1999-sea-level-early-venice",
+      "citation": "A. J. Ammerman, C. E. McClennen, M. De Min, R. A. Housley, 'Sea-level change and the archaeology of early Venice', Antiquity 73/280 (1999), pp. 303–312",
+      "url": "https://doi.org/10.1017/S0003598X00088268",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Buried archaeological sites in the lagoon yield evidence on the trend of relative sea level and on how early habitation responded to it by raising surfaces.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None beyond the curve already used in the lagoon note (about −1.6 to −1.4 m by the 8th c., read by Ammerman et al. 2017)."
+        }
+      ],
+      "limits": "Only the abstract was available; the curve and its points are behind the paywall."
+    },
+    {
+      "id": "rizzetto-2009-ancient-features",
+      "citation": "F. Rizzetto, L. Tosi, M. Zecchin, G. Brancolini, L. Baradello, C. Tang, 'Ancient geomorphological features in shallows of the Venice Lagoon (Italy)', Journal of Coastal Research SI 56 (2009)",
+      "url": "https://iris.cnr.it/handle/20.500.14243/72431",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Very high-resolution seismic surveys reveal buried and surface palaeo-river beds, ancient tidal channels and palaeo-beach ridges in the lagoon shallows, of Late Pleistocene and Holocene age.",
+          "locator": "abstract (CNR repository record)",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Context: the open lagoon round the archipelago carried more and different channels in the first millennium than in 2002."
+        }
+      ],
+      "limits": "Abstract only; no features are located inside the city."
+    },
+    {
+      "id": "donda-2008-ebb-tidal-delta",
+      "citation": "F. Donda, G. Brancolini, L. Tosi, V. Kovačević, L. Baradello, M. Gačić, F. Rizzetto, 'The ebb-tidal delta of the Venice Lagoon, Italy', The Holocene 18/2 (2008), pp. 267–278",
+      "url": "https://doi.org/10.1177/0959683607086765",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The ebb-tidal delta outside the Lido inlet is a recent feature, formed mainly after the jetties built from 1886; interventions at the inlet since the 14th century changed its dynamics.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "Do not draw the modern Lido mouth shoals for c. 840–c. 1000; the inlet that fed the archipelago's flood-tidal delta was shaped differently."
+        }
+      ],
+      "limits": "Abstract only; concerns the seaward side of the inlet."
+    }
+  ]
+}

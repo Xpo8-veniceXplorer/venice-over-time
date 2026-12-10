@@ -1,0 +1,1266 @@
+{
+  "id": "pre1000-churches-and-elite",
+  "title": "Churches, monasteries, seats of power and elite houses before c. 1100",
+  "theme": "Which churches, monasteries, towers and masonry elite buildings stood in the Rialto archipelago and the wider lagoon at c. 700, c. 840 and c. 1000, and what generic forms the model should use for them.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "lorenzoni-1992-monumenti",
+      "citation": "G. Lorenzoni, Espressioni d'arte: i principali monumenti architettonici, in Storia di Venezia, I, Origini – età ducale, Roma 1992, pp. 865-891 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Sant'Ilario: a ducal chapel existed in 819 and was given to the monks of San Servolo; works were unfinished in 829; two churches (Sant'Ilario and San Benedetto) are recorded from 883. The 1875-1883 excavations found a large three-aisled, three-apsed basilica, which Lorenzoni dates to the 11th century, with three superimposed floors, the lowest mosaic, and a tower of 10.30 x 8.40 m whose date is unknown (perhaps late 9th century, against the Hungarians).",
+          "locator": "section S. Ilario, nn. 1-13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Sant'Ilario c. 840: small ducal chapel with mosaic floor, form unknown (footprint D). Tower 10.30 x 8.40 m only from c. 900 at earliest (date D). Three-apsed basilica only from the 11th century."
+        },
+        {
+          "claim": "San Zaccaria: the monastery existed by the 829 will; the only remains probably of the 9th century are a mosaic fragment below the floor of the San Tarasio chapel and perhaps a short stretch of wall.",
+          "locator": "section San Zaccaria, nn. 22-24",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Zaccaria c. 840: church and nunnery present (date B); plan, size and height unknown, so use the generic small-basilica envelope (D)."
+        },
+        {
+          "claim": "San Teodoro is documented only from the 10th century; the 819 'primicerius of our chapel' does not name it. Saccardo's wall in the San Isidoro chapel (1.40 m thick, window 60 x 70 cm at 2.80 m) and Dorigo's cross-in-square reading remain open.",
+          "locator": "section San Teodoro, nn. 25-33",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "San Teodoro: show at c. 1000 (burned 976); at c. 840 contested, toggle only."
+        },
+        {
+          "claim": "San Pietro di Olivolo was begun c. 822-823 by Bishop Orso and consecrated about 831-832 after nine years of work (John the Deacon); an earlier episcopal church may have been Santi Sergio e Bacco; only a small mosaic fragment survives.",
+          "locator": "section La cattedrale di Venezia, nn. 41-47",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Olivolo cathedral present at c. 840 (date B); form unknown (D)."
+        },
+        {
+          "claim": "The ducal palace: wall stretches at the 7th and 9th columns of the Molo front and the structure of the treasury may be corner towers (south-west and north-west); a third, eastern tower is documented by John the Deacon (pp. 162-163). Lorenzoni prefers an existing castle adapted by Agnello; the masonry cannot be dated between the 7th and 9th centuries.",
+          "locator": "section Il palazzo ducale, nn. 14-21",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Ducal castle at c. 840 and c. 1000: quadrangular enclosure with at least three corner towers (position C, height D)."
+        },
+        {
+          "claim": "In 976 the rebels burned houses near the palace; the palace, San Marco, San Teodoro, Santa Maria Zobenigo and 300 houses burned. Pietro I Orseolo restored ('redintegrare studuit') palace and basilica; Demus reads a repair, not a rebuilding. San Giorgio was granted to Giovanni Morosini on 20 December 982.",
+          "locator": "section Tra Candiano e Orseolo, nn. 56-62",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000: palace and first San Marco repaired, same footprint as before 976."
+        },
+        {
+          "claim": "Torcello: the cathedral rebuilding was begun about 1008 under Bishop Orso Orseolo; the side apses, the crypt and the raising of the whole building belong to a second, larger phase (probably under Bishop Vitale, 1020s-1040s); Lorenzoni assigns Santa Fosca to the same Orseolo works.",
+          "locator": "section Il cantiere orseoliano di Torcello, nn. 63-66",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000 Torcello: still the 9th-century church; the raised Orseolo church and Santa Fosca belong to c. 1100."
+        },
+        {
+          "claim": "The Contarini San Marco (from 1063) had exposed brick walls and low domes whose extrados showed outside; the square before it ended just west of the campanile.",
+          "locator": "section Il cantiere contariniano, nn. 67-76",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Bare brick as the exterior finish of major masonry churches c. 1000-1100 (appearance C)."
+        }
+      ],
+      "limits": "Synthesis with notes; Lorenzoni's own chronology for Sant'Ilario and Torcello is an inference he labels as hypothesis."
+    },
+    {
+      "id": "dorigo-1995-edifici",
+      "citation": "W. Dorigo, Le espressioni d'arte: gli edifici, in Storia di Venezia (Treccani online), sections 1-2",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Through the 9th century building was primitive, of timber with straw or shingle roofs; chronicles say that in old times even the churches were made 'de parè, zoè de ligname'.",
+          "locator": "section La formazione della città",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Allow timber churches at c. 840: some parish churches are timber halls, not masonry (material C, which ones D)."
+        },
+        {
+          "claim": "Of 57 deeds before 1100 that describe buildings, four show an upper floor (1013, 1038, 1069, 1070) and three show masonry (1038, 1048, 1086). Many of the oldest walls, the basilica and the campanile that fell in 1902 among them, were rich in reused Roman bricks.",
+          "locator": "section La formazione della città, n. 6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Masonry outside churches and the castle is rare before 1100; reused Roman brick is the default masonry (appearance C)."
+        },
+        {
+          "claim": "About forty pievi arose around the rivus altus in the 8th-10th centuries, out of the 70 later attested, on about 300 ha: an average of about 75,000 m2 per pieve, far from all built. Church foundations by tribunician families from Eraclia and Equilo are 'certain or credible' scattered colonisations of the 8th and 9th centuries.",
+          "locator": "section L'antefatto marciano e l'architettura ecclesiastica",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Upper bound for churches c. 1000: about 40 in the Rialto group (D). Each church as the core of a 5-10 ha hamlet."
+        },
+        {
+          "claim": "The usual church type of the lagoon, from the first to the second millennium, was a very simple three-aisled plan with a low length-to-width ratio (often a golden section), an external porch on the front and a straight east end, sometimes with two or three inscribed apses; a rectangular building with a timber roof. Only San Marco had vaults.",
+          "locator": "section L'antefatto marciano e l'architettura ecclesiastica",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Generic church: three aisles, length 1.2-1.6 x width, flat east wall with inscribed apses, front porch, timber roof (form C)."
+        },
+        {
+          "claim": "About 200 churches were raised or rebuilt from Grado to Cavarzere by the end of the 12th century, about 80 in the diocese of Castello (70 confinia in Venice). Marco Cornaro (c. 1450) recalls 'infinite' churches at Cittanova, mosaic floors at Equilo and seven churches at Lio Maggiore.",
+          "locator": "section L'antefatto marciano, n. 36",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The lagoon outside Rialto was dense with small churches by 1100; Equilo, Cittanova and Lio Maggiore deserve several church volumes each (D)."
+        },
+        {
+          "claim": "In 976 the castellum still showed a wall and inaccessible towers towards the brolo (later Piazzetta); San Marco and San Teodoro were small ducal chapels. The fire spread from the Orseolo domus 'contra palatium citra rivolum'. The campanile foundation block (10th century) rested on alder, elm and oak piles no longer than 1.50 m.",
+          "locator": "sections La formazione della città and L'edilizia abitativa, nn. 10, 92",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Castle west front at c. 1000: blind wall with towers, no loggia (C)."
+        },
+        {
+          "claim": "Torcello: the identified 9th-century back wall of the cathedral shows the apse conchs are later, and corbels of a first modest porch survive in the front walls; Santa Maria at Murano was attested in the 10th century; S. Leonardo in Fossa Mala repeated the small three-apsed type around 1000.",
+          "locator": "section L'antefatto marciano, nn. 38-39",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 840: flat east end, low front porch. Small monastic churches c. 1000 keep the inscribed-apse type."
+        }
+      ],
+      "limits": "The Treccani text lacks Dorigo's plates; the source of the 'de parè, zoè de ligname' phrase is not named. Read for sections 1-2 and selected later passages."
+    },
+    {
+      "id": "tramontin-1992-culto",
+      "citation": "S. Tramontin, Culto e liturgia, in Storia di Venezia, I, Origini – età ducale, Roma 1992 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/culto-e-liturgia_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The story of Bishop Magnus of Oderzo founding eight churches about 650 (San Pietro, San Raffaele, San Salvatore, Santa Maria Formosa, San Giovanni in Bragora, San Zaccaria, Santa Giustina, Santi Apostoli) is a late legend, probably by an 11th-century monk; a parallel legend has the priest Mauro found churches at Torcello and on the lidi.",
+          "locator": "section I primi culti della nascente Venezia, nn. 17-21",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Do not place Magnus's eight churches in c. 700; record them as tradition only."
+        }
+      ],
+      "limits": "Read the sections on early cults; not the later liturgy."
+    },
+    {
+      "id": "castagnetti-1992-insediamenti",
+      "citation": "A. Castagnetti, Insediamenti e 'populi', in Storia di Venezia, I, Origini – età ducale, Roma 1992 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At the end of the 12th century the only palaces in the Rialto area were the doge's and the patriarch's at San Silvestro; there is no trace of private fortified dwellings comparable in height, technique or material to the towers of other Italian cities.",
+          "locator": "section Rialto, sede ducale e civitas, nn. 48-49",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No private tower houses at c. 840, c. 1000 or c. 1100. Elite houses are low, not towers."
+        },
+        {
+          "claim": "The campus associated with each church and its rivus reflects autonomous colonisation nuclei; square courts lie in the early settlement zones (Rialto, Luprio, Gemine). In the 11th-12th centuries the area was still full of marsh, ponds, fish ponds, salt-pan foundations, mills, gardens and vineyards; a late-12th-century lease required the tenant to remove the house at the end of the contract.",
+          "locator": "section Rialto, sede ducale e civitas, nn. 43-47",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Church + campo + rivus as the module of each hamlet; houses demountable timber (C)."
+        },
+        {
+          "claim": "The castle of Olivolo is named in the pacts of 840 and 967 but missing from the lists in the Chronicon Altinate; if built with the move of the ducal seat to Rialto, it would date to the early 9th century.",
+          "locator": "section Populi, civitates e castra",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Olivolo castle at c. 840: label only, form unknown."
+        }
+      ],
+      "limits": "Read for castra, houses and the Rialto civitas; not the later social sections."
+    },
+    {
+      "id": "giovanni-diacono-monticolo-1890",
+      "citation": "Giovanni Diacono, Cronaca veneziana (Istoria Veneticorum), ed. G. Monticolo, Cronache veneziane antichissime, I, Roma 1890 (Fonti per la storia d'Italia 9)",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Christopher, 'plebanus' of the church of San Moisè, succeeded as bishop of Olivolo in the early 9th century.",
+          "locator": "p. 103",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "San Moisè probable at c. 840 (chronicle written c. 1000 about events of the 810s-820s)."
+        },
+        {
+          "claim": "Justinian, back from Constantinople, refused to go to the palace and lodged with his wife in the church of San Severo.",
+          "locator": "p. 106",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "San Severo probable at c. 840."
+        },
+        {
+          "claim": "The church of San Pietro on the island of Olivolo was begun about the time of Fortunatus's exile and consecrated after nine years; two conspirators were hanged near the church of San Gregorio in the same years.",
+          "locator": "pp. 108, 110",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "San Pietro di Olivolo present at c. 840 (B); San Gregorio probable at c. 840 (C)."
+        },
+        {
+          "claim": "Justinian built the monasteries of San Zaccaria and Sant'Ilario; he had a chapel made in a corner of his palace for St Mark's body until the church he began was finished by his brother Giovanni.",
+          "locator": "pp. 109-110",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Palace chapel and first San Marco both at c. 840 (date B)."
+        },
+        {
+          "claim": "In 864 Doge Pietro Tradonico was killed leaving San Zaccaria after vespers and buried by the nuns in the atrium of the church.",
+          "locator": "p. 117",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "San Zaccaria had an atrium (forecourt or porch) by 864; give it a front porch at c. 840 (C)."
+        },
+        {
+          "claim": "The church of the holy Mother of God, 'almost consumed by age', was consolidated by the sons of Marino Patrizio (c. 864-867), in a passage about Torcello; Monticolo's index identifies it with Santa Maria Formosa.",
+          "locator": "pp. 118-119 and index p. 207",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Contested: Torcello or Santa Maria Formosa. Do not use it to place Santa Maria Formosa before 900."
+        },
+        {
+          "claim": "Patriarch Peter lodged for a year at the church of San Giuliano, of his patrimony (c. 875-876); Victor, priest of the basilica of San Silvestro, became patriarch (c. 878 by Monticolo's dating; Corner gives 884).",
+          "locator": "pp. 122, 124-125",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "San Zulian and San Silvestro present by c. 880, so at c. 1000 (B)."
+        },
+        {
+          "claim": "Doge Orso sent twelve bells to Constantinople at Emperor Basil's request; he built a palace at Cittanova.",
+          "locator": "p. 126",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Bells existed in Venice by c. 880; no bell tower is implied. Cittanova palace at c. 1000 (position D)."
+        },
+        {
+          "claim": "Pietro Tribuno's wall ran from the head of the rio di Castello to Santa Maria 'de Iubianico'; an iron chain ran to the bank of San Gregorio across the canal.",
+          "locator": "p. 131",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Santa Maria Zobenigo and San Gregorio present at c. 900, so at c. 1000 (B)."
+        },
+        {
+          "claim": "At the 'Rivoalto foro' armed men met for a fight (mid-10th century); the passage names no church.",
+          "locator": "p. 137",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "The forum is attested, but John does not place it between San Demetrio and Santi Apostoli; those two churches are not secured by this passage."
+        },
+        {
+          "claim": "In 976 the rebels set fire to 'propinquas domos' opposite the palace on this side of the rivulus; the palace, the churches of San Marco, San Teodoro and Santa Maria de Iubianico and more than 300 'mansiones' burned; the doge tried to escape through the doors of the atrium of San Marco.",
+          "locator": "p. 139",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 976: first San Marco had an atrium (B). 300 houses as a density anchor."
+        },
+        {
+          "claim": "Pietro I Orseolo lived in his own house while he restored the burned palace and San Marco at his own cost.",
+          "locator": "pp. 140-141",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Orseolo private house near the palace at c. 976-978 (position D)."
+        },
+        {
+          "claim": "Pietro II Orseolo rebuilt Grado 'from the foundations to the battlements', built his own house next to its west tower, restored church walls and ceilings, and built at Cittanova a fine house with a chapel.",
+          "locator": "p. 150",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Elite house type c. 1000: a house beside a tower, a house with a private chapel."
+        },
+        {
+          "claim": "In 1001 Otto III landed at night at the church of San Servolo, 'not far from the duke's palace', visited the monastery church of San Zaccaria, and was lodged secretly in the 'orientalis turris' of the palace within its walls ('meniis').",
+          "locator": "pp. 161-163",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Palace at c. 1000: walled, with an eastern tower large enough to lodge guests (position C, height D). San Servolo church present."
+        },
+        {
+          "claim": "Pietro II Orseolo completed the palace works begun and built in it a chapel adorned with marble and gold.",
+          "locator": "p. 169",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000-1008: palace completed, with a marble-clad chapel inside (interior only)."
+        },
+        {
+          "claim": "About 1008 Bishop Orso had the church of Santa Maria (Torcello), almost ruined by age, rebuilt.",
+          "locator": "p. 171",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Torcello rebuilding starts just after c. 1000."
+        }
+      ],
+      "limits": "Written c. 1000-1008 by a member of the Orseolo court. Reliable for its own time; 9th-century episodes are retrospective."
+    },
+    {
+      "id": "chronicon-altinate-1845",
+      "citation": "La Cronaca veneta detta Altinate di autore anonimo in latino, ed. A. Rossi, Archivio storico italiano, Appendice, VIII, Firenze 1845",
+      "url": "https://archive.org/details/lacronacaveneta00zongoog",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Book III lists churches founded by named families who came to Rialto from Cittanova and Equilo, and ends: 'fecerunt has totas Ecclesias pulcras, et palatia multa'. The list includes Santa Maria Formosa (Gausi/Barbolani), Santi Apostoli (Gardolicus), Santa Sofia, San Tomà, San Benedetto, San Salvatore, San Demetrio, Santa Maria Zobenigo (Jubanicus and others), San Mauro and San Gabriele, San Maurizio, San Giorgio and San Servolo (Particiaci and Calbani), San Vitale, San Samuele, Santa Margherita, San Pantalon, San Polo, San Giacomo, Sant'Agostin, Sant'Aponal, San Silvestro and San Paternian, San Moisè (with a vineyard walled round), San Zaccaria and Sant'Ilario (Giovanni Particiaco), San Teodoro and San Menna e Geminiano (Narses, 'both near the palace') and San Giovanni in Bragora (Tanolici).",
+          "locator": "Book III, pp. 81-83 of this edition",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Tradition layer only: about 33 church names. Use it for the optional 'traditional' toggle, never as dated presence."
+        },
+        {
+          "claim": "San Salvatore was built with a floor of iron grates over running water, like the Holy Sepulchre; San Teodoro had precious columns and marble slabs and a painted 'cuba'.",
+          "locator": "Book III p. 82; Book II",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Do not model; legendary descriptions."
+        },
+        {
+          "claim": "Book II: Bishop Christopher completed San Moisè; Santa Maria Formosa, earlier thrown down, was refounded 'new and tall' under a Bishop Peter; San Cassiano had a vicar; San Giovanni in Bragora was founded by the Tanolici.",
+          "locator": "Book II, pp. 47-52 of this edition",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Tradition for San Moisè, Santa Maria Formosa, San Cassiano and San Giovanni in Bragora before 1000."
+        }
+      ],
+      "limits": "A 13th-century compilation with older layers; family lists are tradition. Read only the passages cited, in an 1845 edition superseded by Cessi (1933), which was not read."
+    },
+    {
+      "id": "corner-1758-notizie",
+      "citation": "F. Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello, Padova 1758",
+      "url": "https://archive.org/details/notiziestoriched00corn",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Tradition dates reported (mostly after Dandolo): San Moisè perfected by the Artigera and Scoparia families after 787; San Zulian built under Doge Giovanni Particiaco by Giovanni Marturio; San Polo founded in 837 by Pietro Tradonico; San Bartolomeo (San Demetrio) built in 840 by popular tradition; San Cassiano in 726 (Girolamo Savina's chronicle); Santa Croce consecrated by the first bishop of Olivolo; San Zan Degolà built by the Venier early in the 11th century and rebuilt in 1213 'for the weakness of its structure'; San Nicolò dei Mendicoli by the Zancarola among 7th-century Paduan refugees.",
+          "locator": "entries for each church",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Tradition column of the church table; grade D at most for presence."
+        },
+        {
+          "claim": "Santa Maria Formosa: a Magnus foundation 'of rather weak structure' because of the poverty of the times, almost ruined and rebuilt about 864 by the sons of Marino Patrizio (after Dandolo); relics added by Bishop Pietro Tribuno; burned in 1105.",
+          "locator": "entry Santa Maria Formosa",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Supports a weak, probably timber first church; date contested."
+        },
+        {
+          "claim": "San Lorenzo and San Severo were built by the Particiaci; San Servolo was a Benedictine monastery before the ducal seat moved to Rialto; San Giorgio was founded by the Badoer early in the 9th century as property of the ducal basilica.",
+          "locator": "entries San Severo, San Lorenzo, San Servolo, San Giorgio",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Tradition for c. 840 presence."
+        }
+      ],
+      "limits": "18th-century compilation from chronicles; useful for traditions and their origin, not for dates."
+    },
+    {
+      "id": "agazzi-2023-rialto",
+      "citation": "M. Agazzi, The Medieval Rialto: The Transformation of an Area in the Developing City, in Layers of Venice, Venezia 2023, pp. 3-16",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "San Giacomo di Rialto is first documented in 1152; its 421 foundation is a late-medieval legend; its rebuilding by Domenico Selvo (1071-1084) rests on late sources.",
+          "locator": "pp. 7-9",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "No San Giacomo at c. 840 or c. 1000; at c. 1100 probable only."
+        },
+        {
+          "claim": "In 1070 the patriarch's domus maior at San Silvestro had heated rooms on several floors ('caminatis cum suo solario'); in 1098 the parcelled San Silvestro vineyard was still unbuilt and its rent went to restoring the basilica of San Silvestro and its belfry.",
+          "locator": "p. 6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1100: one two-storey masonry great house at San Silvestro; San Silvestro has a belfry by 1098."
+        },
+        {
+          "claim": "In 1051 the Gradenigo property at Rialto held shops, solarii, mansiones, empty plots, a vegetable garden and a vineyard; the Gradenigo and Orio had 'loca' in the church of San Giovanni.",
+          "locator": "pp. 4-6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Churches as family foundations embedded in mixed plots."
+        }
+      ],
+      "limits": "Open-access chapter on Rialto; little before 1000."
+    },
+    {
+      "id": "calvelli-2018-san-pietro",
+      "citation": "L. Calvelli, 'Li marmi segatti che incrostatto havevano li muri della chiesa vecchia'. Il reimpiego di epigrafi di epoca romana nella cattedrale di San Pietro di Castello, in G. Guidarelli et al. (eds), La chiesa di San Pietro di Castello e la nascita del patriarcato di Venezia, Venezia 2018, pp. 87-110",
+      "url": "https://iris.unive.it/retrieve/e4239ddc-8f7f-7180-e053-3705fe0a3322/Calvelli%20San%20Pietro%202018.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 'old church' of San Pietro with reused Roman inscriptions as wall cladding is the Romanesque cathedral rebuilt after the fire of 15 December 1119; reuse of spolia peaked in the early Middle Ages, before Istrian stone; most Venetian spolia are probably from Altinum. The San Marco campanile foundations contained inscriptions and stamped bricks, including fragments of an Augustan funerary inscription from Este.",
+          "locator": "pp. 87-90, 103-105",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Early churches and the campanile: reused Roman brick and stone as structural material (appearance C); no marble cladding on San Pietro before 1120."
+        }
+      ],
+      "limits": "Epigraphic study; says nothing about the 9th-century plan."
+    },
+    {
+      "id": "zuliani-1993-caorle",
+      "citation": "F. Zuliani, Caorle, in Enciclopedia dell'Arte Medievale, Roma 1993 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/caorle_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Caorle cathedral (S. Stefano) is a brick three-aisled church with five columns a side alternating with four piers and three apses, the side ones closed in a straight wall. Plutei of interlace show a church existed in the 9th century, but the present building and the round bell tower are probably of the late 11th or early 12th century; the 1038 date, first given by Ughelli in 1720, has no source. The tower stood before the church, joined by an atrium.",
+          "locator": "whole entry",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Do not use the Caorle round tower as evidence for round bell towers at c. 840 or c. 1000; it is a c. 1100 comparandum at the earliest."
+        }
+      ],
+      "limits": "No dimensions given."
+    },
+    {
+      "id": "polacco-grado",
+      "citation": "R. Polacco, Grado, in Enciclopedia dell'Arte Medievale (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/grado_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Grado church dimensions: the first church of piazza della Corte (later 4th century) was a single-nave rectangle of about 30 x 11 m; Santa Maria delle Grazie (6th-century structures) is a rectangle of about 20 x 12 m, three aisles on five pairs of columns, with an inscribed apse and two side chapels; the 4th-century hall under Sant'Eufemia measured about 15 x 6.50 m. The baptistery is an octagon 12 m across and 12 m high with walls 70 cm thick. Sant'Eufemia (consecrated 579) has ten pairs of columns and a front portico.",
+          "locator": "sections on piazza della Corte, Santa Maria, the baptistery and Sant'Eufemia",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Comparanda: small lagoon basilica 20 x 12 m; single hall 30 x 11 m; chapel hall 15 x 6.5 m; octagonal baptistery 12 m wide and 12 m high."
+        }
+      ],
+      "limits": "The online text drops the multiplication sign, so '3011' is read as 30 x 11 m and '2012' as 20 x 12 m; check against the printed entry."
+    },
+    {
+      "id": "cuscito-parenzo",
+      "citation": "G. Cuscito, Parenzo, in Enciclopedia dell'Arte Medievale (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/parenzo_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The pre-Euphrasian basilica at Poreč was a three-aisled hall of about 18.5 x 35 m with two rows of ten columns and external lesenes; the Euphrasian basilica (mid-6th century) reused its walls, was slightly shorter (34.70 m) and ends in three apses, only the central one projecting.",
+          "locator": "section on the episcopal complex",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Upper comparandum for a cathedral-scale church: 18-19 x 35 m."
+        }
+      ],
+      "limits": "The online text drops the multiplication sign in '18,535'; read as 18.5 x 35 m."
+    },
+    {
+      "id": "gillerman-campanile",
+      "citation": "D. Gillerman, Campanile, in Enciclopedia dell'Arte Medievale (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/campanile_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The bell towers of San Giovanni Evangelista, San Francesco, Sant'Apollinare in Classe and Sant'Apollinare Nuovo at Ravenna, the last two round and free-standing, date to the 9th or 10th century and were long held the earliest true campanili; the St Gall plan (c. 820) shows two round towers with chapels, used as watch posts, with no mention of bells. In Byzantium bell towers seem to arrive only with the Latin occupation of the 13th century.",
+          "locator": "section on early towers",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Bell towers at c. 840: none in Venice (D for any); at c. 1000 at most a few, free-standing (C)."
+        }
+      ],
+      "limits": "Read the sections on early medieval towers."
+    },
+    {
+      "id": "lorenzoni-2000-venezia-eam",
+      "citation": "G. Lorenzoni, Venezia, in Enciclopedia dell'Arte Medievale, Roma 2000 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Early-medieval mosaic floors survive at Sant'Ilario, Torcello cathedral, San Zaccaria and San Pietro di Castello; Carolingian-style marble plutei were reused in San Marco.",
+          "locator": "section La città e l'area lagunare nell'Alto Medioevo",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Major 9th-century churches had mosaic floors and carved marble furniture (interior only)."
+        },
+        {
+          "claim": "At Jesolo the small church of San Mauro, known from 1954 excavations, was almost square, with three aisles and three apses inscribed in the straight east wall; its date is uncertain (6th-7th or 11th-12th century). A circular baptistery with niches was excavated at Cittanova in 1953-1954.",
+          "locator": "same section",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparandum for the inscribed-apse small church."
+        },
+        {
+          "claim": "Forlati's 9th-century attribution of the San Marco pier stones rests on a stone cut like that of the Sant'Ilario tower and the campanile; Bettini and Lorenzoni doubt that the first church was as large as the present one, since San Teodoro had to be demolished to build the 11th-century church. Pietro I Orseolo's work after 976 was a restoration; the fire probably destroyed the upper, timber parts.",
+          "locator": "sections Ipotesi sul primo S. Marco and Il centro politico del potere",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "First San Marco: smaller than the Contarini church; timber roof (C)."
+        },
+        {
+          "claim": "San Giacomo dall'Orio is an old foundation 'perhaps of the end of the 10th century', rebuilt in the 13th century.",
+          "locator": "section Il Duecento",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "San Giacomo dall'Orio optional at c. 1000 (D)."
+        }
+      ],
+      "limits": "Long entry; only the early-medieval sections and selected later passages were read."
+    },
+    {
+      "id": "dorigo-2002-ham",
+      "citation": "W. Dorigo, 'La cultura carolingia della prima …' (title truncated in the Brepols listing), Hortus Artium Medievalium 8 (2002)",
+      "url": "https://doi.org/10.1484/J.HAM.2.305230",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Dorigo identifies the first capella of San Marco (829-836) with the crypt of the present church; the 1987-1992 restoration showed that its vaults differ in technique and material from the perimeter walls; in 1993 he proposed a Westwerk on the west, forming a Carolingian complex of capella superior, capella inferior and crypt.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Adds a westwork variant to the Dorigo reading of the first San Marco (toggle, form C)."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "saccardo-1887-san-teodoro",
+      "citation": "G. Saccardo, L'antica chiesa di S. Teodoro in Venezia, Archivio Veneto 34 (1887), pp. 91-113",
+      "url": "https://archive.org/details/ArchivioVeneto34",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Under the marble of the wall between the San Isidoro chapel and the north transept of San Marco a brick wall 1.40 m thick holds a rectangular window of 60 x 70 cm with an archaic iron grille, 2.80 m above the floor, splayed towards San Isidoro; Saccardo reads the wall as older than the basilica and as the outer wall of San Teodoro.",
+          "locator": "p. 108",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "If the San Teodoro toggle is used: brick wall 1.40 m thick (C); position north of the basilica (C)."
+        },
+        {
+          "claim": "The Altinate describes San Teodoro with precious columns, marble slabs and a painted 'cuba' with an inscription for the doge and the bishop of Olivolo; Saccardo thinks the 'cuba' may be an apse semidome.",
+          "locator": "opening pages of the article",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Do not model a dome on San Teodoro."
+        }
+      ],
+      "limits": "Read the article's physical evidence and its reading of the chronicles."
+    },
+    {
+      "id": "saame-venezia-2",
+      "citation": "SAAME, Documenti veneziani, Venezia 2: privilege of Agnello and Giustiniano Particiaco for San Servolo and Sant'Ilario, May 819, Rialto",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In 819 the dukes granted the chapel of Sant'Ilario 'super flumine qui dicitur Une', built on their own land, to Abbot Giovanni of San Servolo, whose monks lived 'in loco angusto ... infra paludes'; the church of San Servolo was to remain staffed. The privilege was written by Demetrius, tribune and primicerius of 'our chapel'. The editor identifies the 'monasterium Beati Georgii' of the signatory Peter with San Giorgio del Pineto, not San Giorgio Maggiore, and places Sant'Ilario at Dogaletto di Mira.",
+          "locator": "text and notes 6, 11",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: San Servolo church and monastery present (B); a ducal chapel with a primicerius exists (B, unnamed). Do not use 819 for San Giorgio Maggiore."
+        }
+      ],
+      "limits": "14th-century copy of a 908 copy; edited online with notes."
+    },
+    {
+      "id": "saame-venezia-4",
+      "citation": "SAAME, Documenti veneziani, Venezia 4: will of Giustiniano Particiaco, [829] 31 August, [Rialto]",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The will confirms buildings that Giustiniano 'edificavi' at the monasteries of San Zaccaria and Sant'Ilario; it orders the basilica of St Mark built within the territory of San Zaccaria, with stone 'que habemus in Equilo' left over from Sant'Ilario and stone 'de casa Theophilato de Torcello'. It mentions a 'basilicha Beati Georgii' owed a small service, 'casas, stabulis que nos edifficare iussimus' at Cittanova, and the 'solo terre vel case nostre ubi residere videmur'.",
+          "locator": "text and notes 3, 12",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "A stone house of Theophylact stood at Torcello before 829 (presence B, form unknown). Stone for churches was salvaged, not quarried."
+        }
+      ],
+      "limits": "Dating 'assai incerta'; 14th-century copy."
+    },
+    {
+      "id": "saame-venezia-5",
+      "citation": "SAAME, Documenti veneziani, Venezia 5: will of Bishop Orso of Olivolo, February 853, [Rialto]",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Orso leaves the basilica of San Lorenzo, his by inheritance from his father, 'cum casa, sol terre, cum vineas muris vallatas et per circuitum ibidem factum', with books and relics, for a nunnery; he says he built the cathedral of San Pietro 'a fundamenta ... cum omnem edifficio suo' and gives 300 pounds of silver for its restoration; San Severo is to stay joined to San Lorenzo.",
+          "locator": "text and notes 2, 5",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: San Lorenzo church with a house and walled vineyards; San Pietro built from the foundations (masonry likely, C). San Severo clause possibly interpolated."
+        }
+      ],
+      "limits": "Mid-11th-century copy; Pozza doubts the San Severo clause."
+    },
+    {
+      "id": "saame-venezia-25",
+      "citation": "SAAME, Documenti veneziani, Venezia 25: Doge Tribuno Memmo grants San Giorgio to the monk Giovanni Morosini, 20 December 982, Rialto",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-25/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The church of San Giorgio, 'semper' a title of the chapel of St Mark and property of the palace, was given with its building, books, treasure, adjoining vineyard and marshes to become a Benedictine monastery; a lake where a palace mill had stood, with its stones lying there, was given for a new mill; millers owed only watch duty at the ducal palace. About a hundred people subscribed.",
+          "locator": "text and notes 2, 6, 7",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: San Giorgio Maggiore is a church with a vineyard, marsh and a mill on its island (B); form unknown. The palace was guarded by rotating watches."
+        }
+      ],
+      "limits": "Copy of 1063."
+    },
+    {
+      "id": "saame-documenti-veneziani",
+      "citation": "SAAME, Documenti veneziani: corpus introduction and index (ed. A. Pazienza)",
+      "url": "https://saame.it/fonte/documenti-veneziani/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The SAAME corpus gathers all the oldest notarial documents of the Venetian duchy before 1000 on a broad criterion; it lists 36 documents.",
+          "locator": "index",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Only 36 documents survive for the duchy before 1000. Absence of a church from the documents is not evidence of absence: the secure count is a floor, not an estimate."
+        }
+      ],
+      "limits": "Index and bibliography read; not every document."
+    },
+    {
+      "id": "fozzati-2025-senecio",
+      "citation": "L. Fozzati, Storia dell'archeologia lagunare veneziana. Seconda parte, Senecio, Napoli 2025 (reprinting his chapter in the Atlante storico di Venezia, 2007)",
+      "url": "http://www.senecio.it/sag/Fozzati_archeol_2.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Church excavations: the crypt of San Zaccaria; San Lorenzo di Castello with stratigraphies from the 7th to the 17th century; San Samuele with mosaic floors coeval with those of the San Zaccaria crypt and structures of the 9th-11th centuries. A rare 'domus lapidea' of altinelle brick with a cocciopesto floor was found at the Ospedaletto (documented 1253, 1353).",
+          "locator": "sections Castello and San Marco",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Samuele: possible church site by c. 1000-1100 (C). Stone houses remain exceptional even in the 13th century."
+        }
+      ],
+      "limits": "Summary without plans or dates for individual features."
+    },
+    {
+      "id": "mira-2024-santilario",
+      "citation": "Comune di Mira, Monastero dei Santi Ilario e Benedetto a Dogaletto di Mira (event notice, December 2024)",
+      "url": "https://www.comune.mira.ve.it/vivere-il-comune/eventi/monastero-dei-santi-ilario-e-benedetto-a-dogaletto-di-mira/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ca' Foscari excavations directed by S. Gelichi resumed at Dogaletto di Mira in November-December 2024, after geophysical surveys from 2020 showed buried structures where the monastery is thought to stand; the 19th-century digs found a three-aisled basilica, mosaic fragments, sarcophagi and tombstones.",
+          "locator": "whole notice",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Sant'Ilario: new plans are expected; keep form D until published."
+        }
+      ],
+      "limits": "Event notice; no results."
+    },
+    {
+      "id": "miracubi-santilario",
+      "citation": "Biblioteche di Mira e Oriago, Il monastero di Sant'Ilario (thematic page, 2022)",
+      "url": "https://www.miracubi.it/percorsi-tematici/il-monastero-di-sant-ilario/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The 2007 Ca' Foscari shovel-test survey recovered about two thousand finds over 3,500 m2, 46% of them of the 7th-10th centuries; the 19th-century excavations found the foundations of the church and of the bell tower.",
+          "locator": "whole page",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Sant'Ilario was a substantial 9th-10th-century site; position at Dogaletto (C)."
+        }
+      ],
+      "limits": "Popular summary of Calaon and Ferri 2008; it wrongly says Charlemagne signed the 819 grant."
+    },
+    {
+      "id": "rapetti-2017-ilario",
+      "citation": "A. Rapetti, Il doge e i suoi monaci. Il monastero dei Santi Ilario e Benedetto di Venezia fra laguna e terraferma nei secoli IX-X, Reti Medievali Rivista 18, 2 (2017)",
+      "url": "https://doi.org/10.6092/1593-2214/5321",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Sant'Ilario was the doges' monastery; the community grew and new monastic buildings were still unfinished in 829; the area was not deserted but organised in villages with their own bounds, with archaeological traces strongest for the 8th century.",
+          "locator": "pp. 6-12",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Sant'Ilario at c. 840: chapel plus monastic buildings under construction (C)."
+        }
+      ],
+      "limits": "Institutional history; no building plans."
+    },
+    {
+      "id": "veniceinperil-san-nicolo",
+      "citation": "Venice in Peril Fund, Church of San Nicolò dei Mendicoli (project page)",
+      "url": "https://www.veniceinperil.org/church-of-san-nicolo-dei-mendicoli/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The page states that the church dates to the 7th century, contemporary with Torcello cathedral; the 1972-1996 works were structural restoration, reroofing, damp-course and services.",
+          "locator": "About the project",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "The 7th-century date is unsourced tradition; the restoration does not report early fabric. Do not show the church before 1100 on this basis."
+        }
+      ],
+      "limits": "Charity web page without sources."
+    },
+    {
+      "id": "chorus-san-nicolo",
+      "citation": "Chorus, Chiesa di San Nicolò dei Mendicoli (church page)",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-san-nicolo-dei-mendicoli/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The church is attested by local sources as of early-medieval origin with a documented 12th-century rebuilding; it is three-aisled with a 13th-century brick bell tower; the 1971-1977 restoration concerned roofs, floor, woodwork and structure.",
+          "locator": "Cenni storici; Descrizione",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "San Nicolò dei Mendicoli: optional hamlet church at c. 1000 (D); no tower before the 13th century."
+        }
+      ],
+      "limits": "Visitor page."
+    },
+    {
+      "id": "chorus-san-polo",
+      "citation": "Chorus, Chiesa di San Polo (church page)",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-san-polo/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The page states that San Polo was founded in the 9th century, that the lions at the foot of the campanile probably belong to the original building, and that single-light windows on the front belong to the 9th-century fabric.",
+          "locator": "Cenni storici",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Unsourced. Dorigo dates San Polo's brick windows and campanile features to the Romanesque period; do not model a 9th-century San Polo from this."
+        }
+      ],
+      "limits": "Visitor page; contradicts Dorigo."
+    },
+    {
+      "id": "chorus-santa-maria-formosa",
+      "citation": "Chorus, Chiesa di Santa Maria Formosa (church page)",
+      "url": "https://chorusvenezia.org/visita/chiesa-di-santa-maria-formosa/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The page repeats the Magnus tradition and states that Codussi's 1492 church keeps the foundations of the 7th-century church and part of a 9th-century rebuilding with a dome and a Greek-cross plan.",
+          "locator": "Cenni storici",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Unsourced tradition; no excavation is cited. Keep Santa Maria Formosa traditional before 1000."
+        }
+      ],
+      "limits": "Visitor page."
+    },
+    {
+      "id": "pomposa-bell-tower",
+      "citation": "Direzione regionale Musei Emilia-Romagna, Abbazia di Pomposa, The Bell Tower (visitor panel)",
+      "url": "https://www.musei.emiliaromagna.beniculturali.it/images/The_Bell_Tower_2.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Pomposa's bell tower was begun in 1063 by Magister Deusdedit on a stone base and reaches 48 m; its windows grow from single to quadruple lights; red and yellow brick with reused marble and inset ceramic bowls.",
+          "locator": "whole panel",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Upper bound for a monastic tower c. 1100: 48 m. Not available as a model for c. 1000."
+        }
+      ],
+      "limits": "Visitor panel."
+    },
+    {
+      "id": "classe-sant-apollinare",
+      "citation": "Classe Archeologia e Cultura, Basilica di S. Apollinare (page)",
+      "url": "https://www.classearcheologiaecultura.it/classe-e-il-territorio/basilica-di-s-apollinare/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The crypt was built at the end of the 9th century; the massive round bell tower on the north flank was probably added in the first years of the 10th century; its masonry shows two phases, the last two orders probably 12th-century.",
+          "locator": "whole page",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Round free-standing towers in the upper Adriatic start c. 900; none before. Not attested in the Venetian lagoon before 1100."
+        }
+      ],
+      "limits": "Association web page."
+    },
+    {
+      "id": "levi-1890-campanili",
+      "citation": "C. A. Levi, I campanili di Venezia: notizie storiche, Venezia 1890",
+      "url": "https://archive.org/details/icampanilidivene00levi",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Chronicle tradition puts the foundations of the San Marco campanile under Pietro Tribuno (888-912; Sansovino 888, Quadri 902, others 911); the begun structure was damaged in the 976 fire; there is no news of the tower from 976 to 1134.",
+          "locator": "pp. 56-57",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "San Marco campanile at c. 1000: a shaft under construction whose height no source gives; model no height."
+        },
+        {
+          "claim": "Levi notes that no bells are mentioned in the Eastern Church before 866, when Venice sent bells to the emperor.",
+          "locator": "introduction",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Bells were a Western, Venetian product by the later 9th century."
+        }
+      ],
+      "limits": "Late-19th-century compilation; the dates repeat chronicles."
+    },
+    {
+      "id": "gelichi-ferri-moine-2017",
+      "citation": "S. Gelichi, M. Ferri, C. Moine, Venezia e la laguna tra IX e X secolo: strutture materiali, insediamenti, economie, in S. Gasparri, S. Gelichi (eds), The Age of Affirmation, Turnhout 2017, pp. 79-128",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.4.2018005",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Counting only churches named in archival documents before 1000 and in John the Deacon: in the 9th century the religious institutions are few and all round the San Marco basin (the ducal chapel, San Moisè and San Giuliano near the palace; San Zaccaria and San Lorenzo; San Gregorio and Santa Maria Zobenigo at the mouth of the Grand Canal; San Servolo on its island) plus Olivolo; only in the 10th century do churches appear near Rialto, on both banks (San Paternian and San Silvestro). No religious institution is certain north and west of the Grand Canal before 1000.",
+          "locator": "section 4, pp. 92-102, fig. 8",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Secure-church layer for c. 840 and c. 1000, concentrated round the basin."
+        },
+        {
+          "claim": "San Lorenzo's excavation confirmed the foundation of the church, with parts of its structures and floors; at San Pietro di Castello the excavated sequence, about 20 m from the cathedral site, has a gap from the 7th century to the late Middle Ages.",
+          "locator": "section 4.2",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Lorenzo church at c. 840 (C). Olivolo near the cathedral was marginal at c. 840 and c. 1000."
+        }
+      ],
+      "limits": "Authors warn their strict criterion underestimates the number of early churches."
+    },
+    {
+      "id": "olivolo-2025-preview",
+      "citation": "S. Gelichi, preface to A. Dadà, C. Negrelli (eds), Olivolo, archeologia alle origini di Venezia. Scavi 1986-1992 a San Pietro di Castello, Firenze 2025 (publisher preview)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2026/05/anteprima-MONOARC-162-LIBRO.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Gelichi links the three seals and the gold tremissis to an archive and proposes that Olivolo was a (the?) seat of Byzantine military power in the lagoon; the residential development 'of a certain standing' and the rise in amphorae fall between the end of the 7th and the first decades of the 8th century; the progressive narrative bishopric-then-duke-then-reclamation is more the chronicler's design than an archaeologically shown sequence.",
+          "locator": "pp. 11-12",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Olivolo c. 700: an elite or public building (masonry footings, timber superstructure per the revised Period 3) rather than a church; c. 840: castle named, cathedral being built."
+        }
+      ],
+      "limits": "Preview only; the excavation chapters were not available."
+    },
+    {
+      "id": "venturi-2018-opus-sectile",
+      "citation": "V. Venturi, Opus sectile pavimentale e percorsi simbolici negli edifici sacri tra XI e XII secolo. Le chiese di Venezia, l'abbazia di Montecassino e i Cosmati, tesi di laurea magistrale, Università Ca' Foscari Venezia, 2018",
+      "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Torcello: the first church (639 inscription) was smaller than today's, rectangular, three-aisled with inscribed apses, with a cocciopesto floor; a second phase (late 7th century to Deusdedit II, 864-867) added the baptistery (late 7th-early 8th century, octagonal outside with an inner colonnade) and a new mosaic floor 30 cm above the cocciopesto under Deusdedit II; the third phase begins in 1008.",
+          "locator": "chapter I and nn. 6-13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Torcello c. 840: three-aisled rectangle with inscribed apses; c. 864-867 new mosaic floor 0.30 m higher."
+        },
+        {
+          "claim": "San Zaccaria: excavations found no elements of the 9th-century phase; the 12th-century church rebuilt after the 1106 fire was probably three-aisled with three semicircular apses and five columns a side.",
+          "locator": "chapter III",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Zaccaria: no plan for c. 840 or c. 1000; generic envelope (D)."
+        },
+        {
+          "claim": "San Lorenzo: excavations from 1987 documented the private chapel existing in the first half of the 9th century and enlargements by Bishop Orso and his successors in the 10th-11th centuries; the 12th-century church rebuilt after 1106 kept the three-aisled apsed plan and east-west orientation; the side aisles kept floors of Roman bricks.",
+          "locator": "chapter IV, citing De Min 1990-1999",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Lorenzo c. 840: small chapel; c. 1000: enlarged church, three-aisled apsed plan by c. 1100 (C)."
+        }
+      ],
+      "limits": "Thesis on floors; architectural phases are summarised from the excavators, whose plans were not seen."
+    },
+    {
+      "id": "dorigo-1995-equilo",
+      "citation": "W. Dorigo, L'arredo plastico altomedioevale delle chiese di Equilo (Jesolo), Prilozi povijesti umjetnosti u Dalmaciji 35, 1 (1995), pp. 271-284",
+      "url": "https://hrcak.srce.hr/file/164313",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "San Mauro at Equilo: a small basilica with inscribed apses (side ones semicircular, central rectangular) and pilaster-lesenes inside; the original church measured 12.40 m wide by 14.40 m long (48.6 x 42 Roman feet); walls of Roman bricks with good mortar; dated by Dorigo to the 6th-7th century. The aisle was 2.55 m wide; after the Hungarian destruction (899) the church was shortened, later lengthened as a monastery.",
+          "locator": "pp. 271-273",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Generic small church: 12-13 m wide x 14-15 m long, three aisles, inscribed apses, reused-brick walls (C)."
+        },
+        {
+          "claim": "Santa Maria at Equilo: a first church (5th century) about 14.80 x 13.30 m with an apse 3.50 m deep and 5.30 m across (or a smaller hall of about 7.10 x 11.85-14.20 m); a second church (early 7th century) about 13.30 x 19.90 m (45 x 67.5 Roman feet), with a front porch, three aisles and three inscribed apses; inside 12.40 x 14.20 m, nave 18 feet (5.33 m) and aisles 9 feet (2.66 m) wide, three columns a side carrying four 9-foot arches; base, column, capital and impost total about 3.55 m. Capitals were renewed in the late 9th-10th century; the church survived the Hungarian raid of 899.",
+          "locator": "pp. 275-283",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Generic three-aisled church: 13 x 20 m with porch; arcade springing at 3.55 m; nave 5.3 m wide; aisles 2.7 m (C). Use for c. 840 and c. 1000 masonry parish churches."
+        },
+        {
+          "claim": "Equilo had many other churches and monasteries; Marco Cornaro (c. 1460) read in the bishopric's inventory that Equilo had 42 churches, most with mosaic floors, and that Lio Maggiore had seven.",
+          "locator": "pp. 283-284",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Northern-lagoon centres had many small churches by 1100 (C for presence of many, D for count)."
+        }
+      ],
+      "limits": "Dimensions from Dorigo's survey of 1950s-1980s excavations that were never fully published."
+    },
+    {
+      "id": "unive-2018-san-mauro",
+      "citation": "Università Ca' Foscari Venezia, Il monastero perduto e ritrovato di Jesolo. Il campanile di San Mauro riemerge dopo gli scavi (news, 15 October 2018)",
+      "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=5906",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 2018 excavation confirmed the small three-apsed church of San Mauro found in 1954, found 15 burials, and exposed the foundations of its bell tower: a wide base of timber and large squared stones with perimeter walls 160 cm thick; the complex was abandoned in the 12th century.",
+          "locator": "whole notice",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Bell-tower foundations in the lagoon: timber raft plus squared stones, walls 1.6 m thick (C). Tower date not given."
+        }
+      ],
+      "limits": "Press release; no dating of the tower."
+    },
+    {
+      "id": "procuratoria-campanile",
+      "citation": "Procuratoria di San Marco, Campanile (web page)",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The campanile began in 888 as a watchtower ordered by Pietro Tribuno, was pulled down in 910 and replaced by a larger tower serving as lighthouse and bell tower; the foundations (piles 26 cm across and 1.5 m long, two layers of oak planks 12 cm thick, and a stone base 12 m square and 5 m high) were finished in 912; the walls rose from 939-942 and were concluded in 979-991 'up to the level of the bell chamber'; it was raised to 60 m in 1148-1156.",
+          "locator": "whole page",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000: free-standing square brick shaft, 12 m side, on the later site (footprint C). No height is modelled: no source gives one and grade D is not allowed after 900."
+        }
+      ],
+      "limits": "No primary citation; 'up to the level of the bell chamber' sits uneasily with the later raising to 60 m."
+    },
+    {
+      "id": "muve-palazzo-ducale-guide",
+      "citation": "Fondazione Musei Civici di Venezia, Palazzo Ducale guide (English, 2025)",
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "No trace remains of the 9th-century palace. The Old Castle (10th-11th century), protected by a canal, stout walls and massive corner towers, was an agglomeration of buildings housing public offices, courtrooms, prisons, the doge's apartments, stables and armouries, entered by a large fortified gateway where the Porta della Carta now stands. One of its corner towers stood at the corner between the waterfront and the canal-side fronts, where the Armoury rooms are now.",
+          "locator": "pp. 1, 15",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000 castle: walled precinct, corner towers including the south-east corner on the rio di Palazzo, gate on the north-west near the basilica (C)."
+        }
+      ],
+      "limits": "Museum guide without references."
+    },
+    {
+      "id": "gelichi-2010-reti-medievali",
+      "citation": "S. Gelichi, L'archeologia nella laguna veneziana e la nascita di una nuova città, Reti Medievali Rivista 11, 2 (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Of the 12 churches McCormick counted for an 8th-century church boom (from Dorigo), only 4 appear in Dorigo's list of documented foundations, 2 of them outside the historic centre; counted by the first secure document, churches attested in the 8th century are reduced to zero; with a one-century tolerance the list starts only in the 9th century. Gelichi speaks of a 'celebratory boom' in the narrative sources.",
+          "locator": "pp. 7-8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: no securely attested church in the Rialto group; any church there is tradition (D) or contested archaeology."
+        }
+      ],
+      "limits": "Methodological argument; relies on Baudo's unpublished thesis."
+    },
+    {
+      "id": "agazzi-2013-monasteri",
+      "citation": "M. Agazzi, Monasteri veneziani: da Castello a Torcello al Lido, Hortus Artium Medievalium 19 (2013)",
+      "url": "https://doi.org/10.1484/j.ham.1.103575",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "San Zaccaria and San Lorenzo, 9th-century female monasteries, stood in a discontinuous, mainly agricultural landscape later absorbed by the 12th-century town; De Min's excavation plan of San Lorenzo distinguishes 9th-century, 10th-11th-century and 12th-century phases; San Giovanni Evangelista at Torcello already existed at the start of the 11th century.",
+          "locator": "abstract and figs. 7-9",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Monastic churches sit inside gardens and vineyards, not in a dense town (C)."
+        }
+      ],
+      "limits": "Text extraction fragmentary; figures not seen."
+    },
+    {
+      "id": "di-lenardo-2025-saint-mark",
+      "citation": "I. di Lenardo et al., Reconstructing Saint Mark's Square in Venice: A 4D Model with Point Cloud Integration for Analyzing Historiographical Hypotheses, Heritage 8 (2025)",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The study tests historiographical reconstructions, including the plans of the first San Marco, against the current point cloud and grades their plausibility.",
+          "locator": "abstract",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Keep the four first-San-Marco readings of the ducal note; their extents (about 40-45 m for Dorigo with atrium, 55-60 m for Forlati) are the repo's earlier figure readings, not re-read here."
+        }
+      ],
+      "limits": "Only the abstract was re-read in this round; figure readings come from the repo's ducal note."
+    }
+  ]
+}
