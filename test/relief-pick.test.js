@@ -20,6 +20,17 @@ test('a site is picked where its projected outline holds the point or passes wit
   assert.equal(siteAtPoint({ x: 15, y: 20 }, [small, large], project, 1), undefined)
 })
 
+// At an overview a click on a sub-pixel church inside or beside a larger site, such as a
+// vineyard or a castrum, means the church: the nearer outline wins.
+test('of the sites within reach, the one whose outline passes nearest the point is picked', () => {
+  const field = square('field', 0, -0.04, 0.04)
+  const church = square('church', 0.0201, -0.0204, 0.0008)
+  assert.equal(siteAtPoint({ x: 20.5, y: 20 }, [field, church], project, 1)?.id, 'church')
+  assert.equal(siteAtPoint({ x: 21.4, y: 20 }, [field, church], project, 1)?.id, 'church')
+  // Near the field's own edge and farther from the church, the field.
+  assert.equal(siteAtPoint({ x: 0.3, y: 20 }, [church, field], project, 1)?.id, 'field')
+})
+
 test('a point in a site\'s hole or between a multipolygon\'s parts picks it only within reach', () => {
   const ring = (west, south, size) => [[west, south], [west + size, south], [west + size, south + size], [west, south + size], [west, south]]
   const walled = { id: 'walled', geometry: { type: 'Polygon', coordinates: [ring(0, -0.02, 0.02), ring(0.005, -0.015, 0.01)] } }
