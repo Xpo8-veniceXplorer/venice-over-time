@@ -1,0 +1,219 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut recheck · Castello",
+  "date": "2026-12-10",
+  "note": {
+    "en": "San Pietro’s shaft rises to 40 m around its upper part, whose 1.5 m inferred cap shows in five overview tiers from zoom 14 and reaches 46.5 m in the close roof mesh. Levi dates the tower to 1463–1473 and the remaking of its cupola to 1670. The English and Italian cards give the grades the tiles carry.",
+    "it": "La canna di San Pietro sale a 40 m attorno alla parte superiore, la cui copertura ipotizzata di 1,5 m compare in cinque fasce d’insieme da zoom 14 e arriva a 46,5 m nella mesh di dettaglio. Levi data il campanile al 1463–1473 e il rifacimento della calotta al 1670. Le schede in inglese e in italiano riportano i gradi presenti nelle tessere."
+  },
+  "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+  "rechecks": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-09.json",
+  "method": {
+    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded.",
+    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte."
+  },
+  "checked": {
+    "towers": [
+      {
+        "id": "osm-1388025222-2cfa74b0165dd266",
+        "name": "San Pietro di Castello, shaft",
+        "dated": "Levi pp. 94–95: 1463–1473.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35017/23462.pbf",
+          "editionsOfThisWall": "c1729..c1729",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..c1886",
+            "1913..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 28.54,
+          "rings": 1,
+          "openings": 1,
+          "openingAreasM2": [
+            30.83
+          ],
+          "eavesOrWallTopM": 40,
+          "taperRiseM": 0,
+          "grades": "CCDDCC",
+          "evidence": "c30",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "osm-render-height",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 8,
+          "ownAreaM2": 12.35,
+          "outlineAreaM2": 59.35,
+          "ownVertexHeightsM": [
+            40.125
+          ],
+          "otherTrianglesInOutline": 8,
+          "otherHeightsM": [
+            45,
+            46.5
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3589607,
+            45.4342797
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3589607%2C45.4342797%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388025222-2cfa74b0165dd266",
+              "cardTextSha256": "e794e9d2565adf13da99f73634fe5b1807e968b81e2a8051d5e0fb62fcc17457"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3589607%2C45.4342797%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388025222-2cfa74b0165dd266",
+              "cardTextSha256": "04c84e6a275c54bbf2d5c27be6e919aabb337cacd833ea3a70d39657ae1ef48b"
+            }
+          }
+        },
+        "opening": {
+          "openingM2": 30.83,
+          "filledBy": "osm-8149363962-cec2b5c6b68a35b6",
+          "openingNotUnderUpperM2": 0
+        }
+      },
+      {
+        "id": "osm-8149363962-cec2b5c6b68a35b6",
+        "name": "San Pietro di Castello, upper part",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35017/23462.pbf",
+          "editionsOfThisWall": "c1729..c1886",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1886",
+            "1913..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 30.83,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 45,
+          "taperRiseM": 1.5,
+          "grades": "CCDCCC",
+          "evidence": "c50",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "osm-height",
+          "z16CapTierTopsM": [
+            45.3,
+            45.6,
+            45.9,
+            46.2,
+            46.5
+          ]
+        },
+        "roofMesh": {
+          "ownTriangles": 4,
+          "ownAreaM2": 16.1,
+          "outlineAreaM2": 30.82,
+          "ownVertexHeightsM": [
+            45,
+            46.5
+          ],
+          "otherTrianglesInOutline": 5,
+          "otherHeightsM": [
+            40.125
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3589518,
+            45.4342397
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8149363962-cec2b5c6b68a35b6",
+              "cardTextSha256": "ba83ac52b8634fc27b4707901ae9a6b33af0c5944edb480ec296fa7ab7ba24a5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8149363962-cec2b5c6b68a35b6",
+              "cardTextSha256": "3f2330ac723a5024bfee3af229e92a4369e0ae0aef6d17a8be36c9784c78935d"
+            }
+          }
+        },
+        "cardNamesShaft": true,
+        "capTierCountsByZoom": {
+          "12": 2,
+          "13": 4,
+          "14": 5,
+          "15": 5,
+          "16": 5
+        },
+        "capTierTopM": 46.5,
+        "capTiersIn1500": 0
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1729&cam=12.3589416%2C45.4342489%2C17.6%2C60%2C330",
+      "/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+      "/it/?view=3d&era=c1729&cam=12.3589518%2C45.4342397%2C18%2C0%2C0"
+    ]
+  },
+  "sources": [
+    "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up",
+    "research/data/period-city/bell-towers.json",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/period-city/bell-tower-readings-1500.json": "b97946352d5657e9c21f96d76fb68dcdc7be036d",
+    "research/data/period-city/events.json": "370d0d20be83fa347d5501d3ae7400e782542618",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut recheck · Castello",
+    "date": "2026-12-10",
+    "note": {
+      "en": "San Pietro’s shaft rises to 40 m around its upper part, whose 1.5 m inferred cap shows in five overview tiers from zoom 14 and reaches 46.5 m in the close roof mesh. Levi dates the tower to 1463–1473 and the remaking of its cupola to 1670. The English and Italian cards give the grades the tiles carry.",
+      "it": "La canna di San Pietro sale a 40 m attorno alla parte superiore, la cui copertura ipotizzata di 1,5 m compare in cinque fasce d’insieme da zoom 14 e arriva a 46,5 m nella mesh di dettaglio. Levi data il campanile al 1463–1473 e il rifacimento della calotta al 1670. Le schede in inglese e in italiano riportano i gradi presenti nelle tessere."
+    },
+    "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-woodcut.json"
+  }
+}

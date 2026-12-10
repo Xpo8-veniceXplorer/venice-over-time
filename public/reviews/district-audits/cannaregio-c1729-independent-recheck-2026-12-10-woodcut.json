@@ -1,0 +1,349 @@
+{
+  "area": "cannaregio",
+  "edition": "c1729",
+  "key": "cannaregio/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The Madonna dell’Orto shaft keeps its opening, as from 1846, and its upper volume stands in it flat at 53.92 m with no dome. Santi Apostoli stands flat at 31.96 m with its footprint, height and roof graded D. San Geremia’s shaft is closed under a flat top at 45.39 m. Levi’s dates of 1424, about 1503 and 1672 put every drawn part before this edition.",
+    "it": "La canna della Madonna dell’Orto conserva l’apertura, come dal 1846, e il volume superiore vi sorge piano a 53,92 m senza cupola. I Santi Apostoli stanno piani a 31,96 m con sagoma, altezza e copertura di grado D. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. Le date di Levi, 1424, circa 1503 e 1672, pongono ogni parte disegnata prima di questa edizione."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+  "rechecks": "/reviews/district-audits/cannaregio-c1729-independent-i9.json",
+  "method": {
+    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded.",
+    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte."
+  },
+  "checked": {
+    "towers": [
+      {
+        "id": "osm-1625090162-dab9100e2c3cfa51",
+        "name": "the Madonna dell’Orto, shaft",
+        "dated": "Levi pp. 27–28: by 1424 at the latest.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35013/23459.pbf",
+          "editionsOfThisWall": "c1729..c1729",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 40.47,
+          "rings": 1,
+          "openings": 1,
+          "openingAreasM2": [
+            38.01
+          ],
+          "eavesOrWallTopM": 45.33,
+          "taperRiseM": 0,
+          "grades": "CCCDCC",
+          "evidence": "c37",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "heightSourceId": "2832774",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 10,
+          "ownAreaM2": 22.2,
+          "outlineAreaM2": 78.49,
+          "ownVertexHeightsM": [
+            45.4375
+          ],
+          "otherTrianglesInOutline": 11,
+          "otherHeightsM": [
+            54.0625
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3324639,
+            45.4466441
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3324639%2C45.4466441%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1625090162-dab9100e2c3cfa51",
+              "cardTextSha256": "ae448152cdba56d8b18c94a519e5619d885d939711bad8f77974e2d9638e6e97"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3324639%2C45.4466441%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1625090162-dab9100e2c3cfa51",
+              "cardTextSha256": "1ed6273a4ee965531d6ea6e6fd3af33a7b3dadde0406cbc7012c5ab80d55dfb4"
+            }
+          }
+        },
+        "opening": {
+          "note": "By design (bell-towers-1500.md) the shaft is closed only where its upper part is not drawn; in c1729 the upper volume is drawn in the opening, as from 1846.",
+          "openingM2": 38.01,
+          "upperVolumeM2": 39.44,
+          "openingNotUnderUpperM2": 0.593,
+          "sliverWidthM": "0.3–0.5",
+          "sliverLengthM": 3,
+          "sameIn": "1846–Today"
+        }
+      },
+      {
+        "id": "osm-8159542892-625d829f779bb33b",
+        "name": "the Madonna dell’Orto, upper volume",
+        "dated": "Levi p. 28: the reliquary dated 1503 found in the cupola, when the tower was perhaps completed.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35013/23459.pbf",
+          "editionsOfThisWall": "c1729..c1729",
+          "wallRunsInTiles": [
+            "c1729..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "c1729",
+          "z16AreaM2": 39.44,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 53.92,
+          "taperRiseM": 0,
+          "grades": "CCCDCC",
+          "evidence": "c53",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "heightSourceId": "2832593",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 5,
+          "ownAreaM2": 29.85,
+          "outlineAreaM2": 39.44,
+          "ownVertexHeightsM": [
+            54.0625
+          ],
+          "otherTrianglesInOutline": 6,
+          "otherHeightsM": [
+            45.4375
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3324751,
+            45.4466776
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3324751%2C45.4466776%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8159542892-625d829f779bb33b",
+              "cardTextSha256": "8d67b953047e5293971c1c18b5bae226aef3bf30d92b75827ad916fc7721a8e1"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3324751%2C45.4466776%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8159542892-625d829f779bb33b",
+              "cardTextSha256": "2b0d5c25aea8c834c1031a0d67ebd69c49cce93805810fa06ba20941250bbca0"
+            }
+          }
+        },
+        "domeDrawn": false
+      },
+      {
+        "id": "osm-8194664252-4d567bdc86541b55",
+        "name": "Santi Apostoli",
+        "dated": "Levi p. 19: bell chamber raised 1672.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35013/23461.pbf",
+          "editionsOfThisWall": "c1729..c1729",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 19.98,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 31.96,
+          "taperRiseM": 0,
+          "grades": "CDDDCC",
+          "evidence": "c57",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "heightSourceId": "2851222",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 6,
+          "ownAreaM2": 17.99,
+          "outlineAreaM2": 19.97,
+          "ownVertexHeightsM": [
+            32.0625
+          ],
+          "otherTrianglesInOutline": 0,
+          "otherHeightsM": []
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3365282,
+            45.4404152
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3365282%2C45.4404152%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8194664252-4d567bdc86541b55",
+              "cardTextSha256": "45abb68a24c82a5fe6162622515cf4635ce0d9dc99f0e2f44ace617e2c222182"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3365282%2C45.4404152%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-8194664252-4d567bdc86541b55",
+              "cardTextSha256": "99fcb1d69ab38172327135b9bb172286183d31e24cef5dffbf09d9dbb97fd555"
+            }
+          }
+        }
+      },
+      {
+        "id": "osm-1388432942-13e83a38078f3014",
+        "name": "San Geremia, shaft",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35011/23460.pbf",
+          "editionsOfThisWall": "1500..c1729",
+          "wallRunsInTiles": [
+            "1500..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 52.27,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 45.39,
+          "taperRiseM": 0,
+          "grades": "CCCDCC",
+          "evidence": "c34",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 4,
+          "ownAreaM2": 52.09,
+          "outlineAreaM2": 52.26,
+          "ownVertexHeightsM": [
+            45.5
+          ],
+          "otherTrianglesInOutline": 3,
+          "otherHeightsM": [
+            18.625,
+            20.1875,
+            21.1875
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.325541,
+            45.4429008
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.325541%2C45.4429008%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388432942-13e83a38078f3014",
+              "cardTextSha256": "a05f8d1fdb24fd5860f1e143301fedc05b0e0311fbf64b82fc2ab4d9a138cf64"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.325541%2C45.4429008%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388432942-13e83a38078f3014",
+              "cardTextSha256": "4581dadd223bd20c809f9e3f7f38140af06b8144a321f63f98e7c41301e4cf48"
+            }
+          }
+        }
+      }
+    ],
+    "roofUnit": {
+      "id": "roof-epfl1808-15843-block-69ed67561dbe8503",
+      "areaM2": 140.35,
+      "overlapWithShaftOutlineM2": 0,
+      "distanceFromShaftM": 2.47
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=c1729&cam=12.3324762%2C45.4466774%2C17.6%2C60%2C200",
+      "/?view=3d&era=c1729&cam=12.3324762%2C45.4466774%2C18%2C0%2C0",
+      "/?view=3d&era=c1729&cam=12.3255503%2C45.4428955%2C17.6%2C60%2C200"
+    ]
+  },
+  "sources": [
+    "https://archive.org/details/icampanilidivene00levi/page/n20/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n29/mode/1up",
+    "research/data/period-city/bell-towers.json",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/period-city/bell-tower-readings-1500.json": "b97946352d5657e9c21f96d76fb68dcdc7be036d",
+    "research/data/period-city/events.json": "370d0d20be83fa347d5501d3ae7400e782542618",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut recheck · Cannaregio",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The Madonna dell’Orto shaft keeps its opening, as from 1846, and its upper volume stands in it flat at 53.92 m with no dome. Santi Apostoli stands flat at 31.96 m with its footprint, height and roof graded D. San Geremia’s shaft is closed under a flat top at 45.39 m. Levi’s dates of 1424, about 1503 and 1672 put every drawn part before this edition.",
+      "it": "La canna della Madonna dell’Orto conserva l’apertura, come dal 1846, e il volume superiore vi sorge piano a 53,92 m senza cupola. I Santi Apostoli stanno piani a 31,96 m con sagoma, altezza e copertura di grado D. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. Le date di Levi, 1424, circa 1503 e 1672, pongono ogni parte disegnata prima di questa edizione."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-woodcut.json"
+  }
+}

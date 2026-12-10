@@ -1,0 +1,93 @@
+{
+  "area": "dorsoduro",
+  "edition": "1500",
+  "key": "dorsoduro/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut bridge recheck · Dorsoduro",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The woodcut draws an arch over the canal just behind the tall palace at the bend of the Grand Canal, on the canal that runs on past the church it labels S. pantaleon. The recorded outline is the Ponte Foscari, the only present-day bridge within 80 m, 224 m from the Rio Novo cut. 1500 draws it as an arched timber deck and Today is unchanged.",
+    "it": "La xilografia disegna un arco sul rio subito dietro l’alto palazzo alla volta del Canal Grande, sul rio che prosegue oltre la chiesa indicata S. pantaleon. La sagoma registrata è il ponte Foscari, l’unico ponte attuale entro 80 m, a 224 m dallo scavo del rio Novo. Il 1500 lo disegna come impalcato in legno ad arco e Oggi resta invariato."
+  },
+  "record": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "1b7109049c23de47ca1d51adb64baa39b792db30",
+  "rechecks": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-09.json",
+  "method": {
+    "en": "Read the recorded proof pixel on the museum’s full-resolution scan, converting proof pixels to scan pixels by × 9.3194 in x and × 9.3176 in y, at 0.35 to 2.2 times scan resolution with the recorded pixel marked, and read the nearest church label. Decoded the z14 basemap tiles in public/modern around the bridge, listed every transportation polygon of class bridge within 80 m and the named footways within 60 m. Measured the bridge’s distance to every canal cut after 1500 with the geometry test/bridges-1500.test.js uses. Ran the app in headless Chromium at 1080 × 740 for 1500 and Today, in plan at zoom 17 and at zoom 18 with 55° pitch and 20° bearing, queried the rendered city-1500-bridges and city-present-bridges features and their fill colours, and compared the screenshots. The bridge layer has no reader card, so no reader click applies. Compared cityStyle() output for every edition other than 1500, and the stepped deck builder’s output, with fc5aa371, the main commit before #367.",
+    "it": "Letto il pixel della prova registrato sulla scansione a piena risoluzione del museo, convertendo i pixel della prova in pixel della scansione con × 9,3194 in x e × 9,3176 in y, a 0,35–2,2 volte la risoluzione della scansione con il pixel registrato segnato, e letta l’iscrizione della chiesa più vicina. Decodificate le tessere z14 della mappa di base in public/modern attorno al ponte, elencati tutti i poligoni transportation di classe bridge entro 80 m e i percorsi pedonali con nome entro 60 m. Misurata la distanza del ponte da ogni scavo di rio posteriore al 1500 con la geometria usata da test/bridges-1500.test.js. Eseguita l’app in Chromium headless a 1080 × 740 per il 1500 e per Oggi, in pianta a zoom 17 e a zoom 18 con inclinazione di 55° e orientamento di 20°, interrogati gli elementi resi di city-1500-bridges e city-present-bridges e i loro colori di riempimento, e confrontate le schermate. Lo strato dei ponti non ha scheda di lettura, quindi nessun clic di lettura si applica. Confrontato l’output di cityStyle() per ogni edizione diversa dal 1500, e quello del costruttore degli impalcati a gradini, con fc5aa371, il commit di main precedente a #367."
+  },
+  "checked": {
+    "bridges": [
+      {
+        "id": "ponte-foscari",
+        "vpc": "2279",
+        "feature": 5694197862,
+        "pixel": [540, 684],
+        "result": "passed",
+        "print": {
+          "recorded": { "material": "unclear", "profile": "arched", "parapets": "unclear" },
+          "drawnExtentProofPx": { "x": [539, 548], "y": [683, 688] },
+          "reading": "A curved arch with a hatched underside crosses the canal that passes behind the tall block at the bend of the Grand Canal. The recorded pixel lies at the arch’s western end, within 2 proof pixels of the drawn arch. Upstream, the same canal passes the church inscribed S. pantaleon. No parapet or material can be read."
+        },
+        "basemap": {
+          "class": "bridge",
+          "namedFootway": "Ponte Foscari",
+          "namedFootwayDistanceM": 2.8,
+          "otherBridgesWithin80m": []
+        },
+        "grades": { "position": "C", "footprint": "C", "height": "C", "roof": "N", "material": "C", "colour": "C", "date": "B" },
+        "canalCutsAfter1500M": { "rio-novo-cut": 224, "rio-de-la-crea-reopened": 1154, "sacca-san-biagio-divided": 1223, "arsenale-isolotto-removed": 1957 },
+        "onLand1500DrawsOverWater": false,
+        "app": { "1500": { "layer": "city-1500-bridges", "fill": "#9a7a58", "deck": "smooth arched timber deck" }, "today": { "layer": "city-present-bridges", "fill": "#e4ded2", "deck": "stepped stone deck" } }
+      }
+    ],
+    "todayUnchanged": {
+      "cityStyleSha256Prefix": { "today": "a7388da08114b4a8", "1997": "d0e91a0713a9f641", "1913": "afc68b8612b12966", "c1886": "ca4108ef24abd65b", "c1863": "9103d6ccab6022db", "1846": "f83d757902008a11", "c1729": "8c596776702e3874" },
+      "sameAtPre367Commit": "fc5aa371",
+      "steppedDeckOutputUnchanged": true
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.325928%2C45.434767%2C17%2C0%2C0",
+      "/?view=3d&era=today&cam=12.325928%2C45.434767%2C17%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.325928%2C45.434767%2C18%2C55%2C20",
+      "/?view=3d&era=today&cam=12.325928%2C45.434767%2C18%2C55%2C20"
+    ],
+    "readerClicks": [],
+    "layerQueries": [
+      { "url": "/?view=3d&era=1500&cam=12.325928%2C45.434767%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [5694197862], "fill": "#9a7a58" },
+      { "url": "/?view=3d&era=1500&cam=12.325928%2C45.434767%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [5694197862], "fill": "#9a7a58" },
+      { "url": "/?view=3d&era=today&cam=12.325928%2C45.434767%2C18%2C55%2C20", "layer": "city-present-bridges", "renderedIds": [5694197862], "fill": "#e4ded2" }
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "research/data/period-city/bridges-1500/dorsoduro.json",
+    "research/notes/city/bridges-1500.md",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "research/data/period-city/bridges-1500": "3f2d3e8849c7c87b8de1b360de8d506ac3b271d3",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a",
+    "public/modern/14": "1f8654ce324232fe45456248d2521c528ebec4f9"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut bridge recheck · Dorsoduro",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The woodcut draws an arch over the canal just behind the tall palace at the bend of the Grand Canal, on the canal that runs on past the church it labels S. pantaleon. The recorded outline is the Ponte Foscari, the only present-day bridge within 80 m, 224 m from the Rio Novo cut. 1500 draws it as an arched timber deck and Today is unchanged.",
+      "it": "La xilografia disegna un arco sul rio subito dietro l’alto palazzo alla volta del Canal Grande, sul rio che prosegue oltre la chiesa indicata S. pantaleon. La sagoma registrata è il ponte Foscari, l’unico ponte attuale entro 80 m, a 224 m dallo scavo del rio Novo. Il 1500 lo disegna come impalcato in legno ad arco e Oggi resta invariato."
+    },
+    "record": "/reviews/district-audits/dorsoduro-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}

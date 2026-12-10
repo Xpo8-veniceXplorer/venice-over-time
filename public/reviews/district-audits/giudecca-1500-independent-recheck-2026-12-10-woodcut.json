@@ -1,0 +1,210 @@
+{
+  "area": "giudecca",
+  "edition": "1500",
+  "key": "giudecca/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut bridge recheck · Giudecca",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The fix holds K5, the long timber deck at proof pixel (182, 1300), as ambiguous between the Ponte di San Biagio (5775723462) and the Ponte Longo (5775726642). The print draws no canal between it and the arch held at (678, 1430), so the contested tower beside that arch decides both, and the gap on that tower now covers K5. In 1500 neither candidate is drawn at zoom 17 or 18, nor are the Ponte de la Croce and the Ponte Santa Eufemia, so the Giudecca draws no ordinary bridge. Today is unchanged and still draws all four.",
+    "it": "La correzione tiene sospeso K5, il lungo impalcato in legno al pixel (182, 1300) della prova, tra il ponte di San Biagio (5775723462) e il ponte Longo (5775726642). La stampa non disegna alcun rio tra esso e l’arco sospeso a (678, 1430), quindi il campanile conteso accanto a quell’arco decide entrambi, e la lacuna su quel campanile ora comprende K5. Nel 1500, a zoom 17 e 18, non è disegnato nessuno dei due candidati, né il ponte de la Croce né il ponte Santa Eufemia, quindi la Giudecca non disegna alcun ponte comune. Oggi resta invariato e li disegna ancora tutti e quattro."
+  },
+  "record": "/reviews/district-audits/giudecca-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "1699750e9ae160a5269ac5fbc0e2570d3f83149e",
+  "rechecks": "/reviews/district-audits/giudecca-1500-independent-final-recheck-i8.json",
+  "method": {
+    "en": "First pass, at 1b7109049c23de47ca1d51adb64baa39b792db30. Read the recorded proof pixels on the museum’s full-resolution scan, converting proof pixels to scan pixels by × 9.3194 in x and × 9.3176 in y, at 0.14 to 1 times scan resolution with the recorded pixels marked. Followed the Giudecca frontage on the print from the left border through K5, the held arch, the Auster wind head and the S. Zuan Batista campanile. Decoded the z14 basemap tiles in public/modern, listed every transportation polygon of class bridge on the Giudecca with its nearest named footway, and sampled the basemap water north to south at each candidate to confirm it lies at a canal mouth on the Giudecca Canal. Measured each bridge’s distance to every canal cut after 1500 with the geometry test/bridges-1500.test.js uses. Ran the app in headless Chromium at 1080 × 740 for 1500 and Today, in plan at zoom 17 and at zoom 18 with 55° pitch and 20° bearing, queried the rendered city-1500-bridges and city-present-bridges features and their fill colours, and compared the screenshots. The bridge layer has no reader card, so no reader click applies. Compared cityStyle() output for every edition other than 1500, and the stepped deck builder’s output, with fc5aa371, the main commit before #367. That pass failed K5. Re-check of the fix, at 1699750e9ae160a5269ac5fbc0e2570d3f83149e, covering K5 only. Read the commit’s diff to the bridge files, gap, dataset entry and note. Loaded src/bridges-1500.js and the city-1500-bridges filter from cityStyle(‘1500’) and looked for the four candidate ids. Ran npm test, repeated the style and deck comparisons, and ran the app from that commit at the four crossings with the same cameras and layer queries.",
+    "it": "Primo passaggio, su 1b7109049c23de47ca1d51adb64baa39b792db30. Letti i pixel della prova registrati sulla scansione a piena risoluzione del museo, convertendo i pixel della prova in pixel della scansione con × 9,3194 in x e × 9,3176 in y, a 0,14–1 volte la risoluzione della scansione con i pixel registrati segnati. Seguito il fronte della Giudecca nella stampa dal margine sinistro attraverso K5, l’arco sospeso, la testa del vento Auster e il campanile di S. Zuan Batista. Decodificate le tessere z14 della mappa di base in public/modern, elencati tutti i poligoni transportation di classe bridge della Giudecca con il percorso pedonale con nome più vicino, e campionata l’acqua della mappa di base da nord a sud presso ogni candidato per verificare che si trovi allo sbocco di un rio sul canale della Giudecca. Misurata la distanza di ogni ponte da ogni scavo di rio posteriore al 1500 con la geometria usata da test/bridges-1500.test.js. Eseguita l’app in Chromium headless a 1080 × 740 per il 1500 e per Oggi, in pianta a zoom 17 e a zoom 18 con inclinazione di 55° e orientamento di 20°, interrogati gli elementi resi di city-1500-bridges e city-present-bridges e i loro colori di riempimento, e confrontate le schermate. Lo strato dei ponti non ha scheda di lettura, quindi nessun clic di lettura si applica. Confrontato l’output di cityStyle() per ogni edizione diversa dal 1500, e quello del costruttore degli impalcati a gradini, con fc5aa371, il commit di main precedente a #367. Quel passaggio ha bocciato K5. Riverifica della correzione, su 1699750e9ae160a5269ac5fbc0e2570d3f83149e, limitata a K5. Letta la differenza del commit nei file dei ponti, nella lacuna, nella voce del dataset e nella nota. Caricati src/bridges-1500.js e il filtro di city-1500-bridges da cityStyle(‘1500’) e cercati i quattro identificativi candidati. Eseguito npm test, ripetuti i confronti di stile e di impalcato, ed eseguita l’app da quel commit ai quattro attraversamenti con le stesse inquadrature e interrogazioni degli strati."
+  },
+  "checked": {
+    "bridges": [
+      {
+        "id": "ponte-di-san-biagio",
+        "vpc": "1811",
+        "feature": 5775723462,
+        "pixel": [182, 1300],
+        "result": "failed",
+        "reviewedAt": "1b7109049c23de47ca1d51adb64baa39b792db30",
+        "outcome": "Held as vpc-1811 in 1699750e; see fixRecheck.",
+        "print": {
+          "recorded": { "material": "timber", "profile": "flat", "parapets": "rails" },
+          "reading": "A long, thin deck in two straight runs on clustered piles, with a rail of posts, crosses a wide canal mouth on the Giudecca Canal. No arch is drawn beneath it. The recorded pixel lies on the deck where the two runs meet. East of the canal stand two ranges with an arcaded, paved court and a wellhead. West of it a row of houses, a walled garden, an open-sided shed and an open yard run to the print’s left border."
+        },
+        "basemap": {
+          "class": "bridge",
+          "namedFootway": "Ponte di San Biagio",
+          "namedFootwayDistanceM": 7.2,
+          "outlineLengthM": 15,
+          "atCanalMouth": true
+        },
+        "grades": { "position": "C", "footprint": "C", "height": "C", "roof": "N", "material": "B", "colour": "C", "date": "B" },
+        "attributes": {
+          "position": "failed",
+          "footprint": "failed, same cause",
+          "height": "passed",
+          "roof": "passed",
+          "material": "passed",
+          "colour": "passed",
+          "date": "failed, same cause"
+        },
+        "canalCutsAfter1500M": { "sacca-san-biagio-divided": 385, "rio-novo-cut": 836, "rio-de-la-crea-reopened": 1825, "arsenale-isolotto-removed": 2493 },
+        "onLand1500DrawsOverWater": false,
+        "app": { "1500": { "layer": "city-1500-bridges", "fill": "#9a7a58", "deck": "flat timber deck" }, "today": { "layer": "city-present-bridges", "fill": "#e4ded2", "deck": "stepped stone deck" } }
+      }
+    ],
+    "holds": [
+      {
+        "id": "vpc-39",
+        "vpc": "39",
+        "reason": "ambiguous",
+        "pixel": [678, 1430],
+        "result": "passed",
+        "reading": "One arch over a canal mouth, just west of a spired bell tower under the inscription S +, with clouds and the Auster wind head immediately east of the tower.",
+        "candidates": [
+          { "id": 5836987022, "namedFootway": "Ponte de la Croce", "namedFootwayDistanceM": 1.7, "renderedIn1500": false, "renderedToday": true },
+          { "id": 5775723452, "namedFootway": "Ponte Santa Eufemia", "namedFootwayDistanceM": 0.8, "renderedIn1500": false, "renderedToday": true }
+        ]
+      },
+      {
+        "id": "vpc-1811",
+        "vpc": "1811",
+        "reason": "ambiguous",
+        "pixel": [182, 1300],
+        "result": "passed",
+        "reviewedAt": "1699750e9ae160a5269ac5fbc0e2570d3f83149e",
+        "reading": "The K5 deck, held in 1699750e. Its note keeps the print reading, drops the west-end claim and ties the crossing to the tower beside the held arch.",
+        "candidates": [
+          { "id": 5775723462, "namedFootway": "Ponte di San Biagio", "namedFootwayDistanceM": 7.2, "renderedIn1500": false, "renderedToday": true },
+          { "id": 5775726642, "namedFootway": "Ponte Longo", "namedFootwayDistanceM": 16.2, "outlineLengthM": 44, "renderedIn1500": false, "renderedToday": true, "canalCutsAfter1500M": { "sacca-san-biagio-divided": 913, "rio-novo-cut": 1164, "arsenale-isolotto-removed": 1988, "rio-de-la-crea-reopened": 2175 }, "onLand1500DrawsOverWater": false }
+        ]
+      }
+    ],
+    "frontageOrder": {
+      "reading": "Canal mouths on the present Giudecca Canal frontage, west to east, with their bridge outlines. Each outline lies at the shoreline in the basemap water.",
+      "crossings": [
+        { "name": "Ponte di San Biagio", "id": 5775723462, "lonLat": [12.320507, 45.428205] },
+        { "name": "Ponte Santa Eufemia", "id": 5775723452, "lonLat": [12.323442, 45.427094] },
+        { "name": "Ponte Picolo", "id": 5775723442, "lonLat": [12.32686, 45.42629] },
+        { "name": "Ponte Longo", "id": 5775726642, "lonLat": [12.32901, 45.425826], "outlineLengthM": 44 },
+        { "name": "Ponte de la Croce", "id": 5836987022, "lonLat": [12.333677, 45.425376] }
+      ],
+      "printCanalsBetweenK5AndHeldArch": 0,
+      "printSpacingK5ToHeldArchProofPx": 513,
+      "spacingM": { "sanBiagioToSantEufemia": 260, "ponteLongoToCroce": 368 }
+    },
+    "failures": [
+      {
+        "feature": "ponte-di-san-biagio",
+        "attributes": ["position", "footprint", "date"],
+        "foundAt": "1b7109049c23de47ca1d51adb64baa39b792db30",
+        "fixedAt": "1699750e9ae160a5269ac5fbc0e2570d3f83149e",
+        "status": "fixed",
+        "appEvidenceAtFoundHead": [
+          { "url": "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [5775723462], "fill": "#9a7a58" },
+          { "url": "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [5775723462], "fill": "#9a7a58" }
+        ],
+        "evidence": {
+          "en": "The identification of K5 depends on the contested tower that holds the arch at proof pixel (678, 1430). The print draws no canal between K5 and that arch. On the present frontage the mouths run San Biagio, Sant’Eufemia, Ponte Picolo, Ponte Longo and de la Croce. K5 is the Ponte di San Biagio only if the arch is the Sant’Eufemia crossing, the reading the hold declines to adopt. If the arch is the Ponte de la Croce, as Levi (1890, p. 28) and the bell-tower readings take the tower under S +, K5 is the Ponte Longo (5775726642), 715 m east of the drawn outline. The recorded reasoning does not settle it from the print. The land west of K5 runs to the print’s left border, so the print does not show K5’s canal at the west end of the island. The arcaded court and wellhead carry no inscription, and the name ‘San Biagio’ for them and for the crossing comes from the Giudecca frontage study. That study also names the held arch’s crossing the Sant’Eufemia crossing, and it placed both groups by Ughi’s later canal mouths without a 1500 control. Scale does not decide either. The 513 px between the two crossings is about 2.0 px per metre on the San Biagio reading and 1.4 on the Ponte Longo reading, against about 1.0 between San Giorgio and Sant’Elena at the same depth. The deck drawn much longer than today’s 15 m bridge fits the 44 m Ponte Longo no worse.",
+          "it": "L’identificazione di K5 dipende dal campanile conteso che tiene sospeso l’arco al pixel (678, 1430) della prova. La stampa non disegna alcun rio tra K5 e quell’arco. Sul fronte attuale gli sbocchi si susseguono San Biagio, Sant’Eufemia, ponte Picolo, ponte Longo e de la Croce. K5 è il ponte di San Biagio solo se l’arco è il ponte di Sant’Eufemia, la lettura che la sospensione non adotta. Se l’arco è il ponte de la Croce, come Levi (1890, p. 28) e le letture dei campanili intendono la torre sotto S +, K5 è il ponte Longo (5775726642), 715 m a est della sagoma disegnata. Il ragionamento registrato non lo risolve con la stampa. La terra a ovest di K5 arriva al margine sinistro della stampa, quindi la stampa non mostra il rio di K5 all’estremità occidentale dell’isola. La corte porticata e la vera da pozzo non portano iscrizione, e il nome ‘San Biagio’ per loro e per l’attraversamento viene dallo studio dei fronti della Giudecca. Lo stesso studio chiama ponte di Sant’Eufemia l’attraversamento dell’arco sospeso, e ha collocato entrambi i gruppi sugli sbocchi dei rii della pianta più tarda di Ughi, senza un controllo del 1500. Neppure la scala decide. I 513 px tra i due attraversamenti valgono circa 2,0 px per metro nella lettura di San Biagio e 1,4 in quella del ponte Longo, contro circa 1,0 tra San Giorgio e Sant’Elena alla stessa profondità. L’impalcato disegnato molto più lungo dei 15 m del ponte attuale si accorda non peggio con i 44 m del ponte Longo."
+        },
+        "proposedFix": {
+          "en": "Move K5 from bridges to holds as ambiguous, with candidates 5775723462 (Ponte di San Biagio) and 5775726642 (Ponte Longo). Add to the gap bridges-1500-giudecca-tower-identity that K5’s identity follows the tower’s. Drop ‘at the west end of the Giudecca’ from the reading, and update the counts in research/notes/city/bridges-1500.md (Giudecca 0 drawn, 2 held). If the coordinator instead settles the tower, draw K5 and the arch under that one reading and record the other as the alternative.",
+          "it": "Spostare K5 da bridges a holds come ambiguo, con candidati 5775723462 (ponte di San Biagio) e 5775726642 (ponte Longo). Aggiungere alla lacuna bridges-1500-giudecca-tower-identity che l’identità di K5 segue quella del campanile. Togliere ‘all’estremità occidentale della Giudecca’ dalla lettura e aggiornare i conteggi in research/notes/city/bridges-1500.md (Giudecca 0 disegnati, 2 sospesi). Se invece il coordinatore risolve la questione del campanile, disegnare K5 e l’arco secondo quell’unica lettura e registrare l’altra come alternativa."
+        }
+      }
+    ],
+    "fixRecheck": {
+      "head": "1699750e9ae160a5269ac5fbc0e2570d3f83149e",
+      "result": "passed",
+      "data": {
+        "giudeccaBridges": 0,
+        "giudeccaHolds": ["vpc-39 ambiguous [5836987022, 5775723452]", "vpc-1811 ambiguous [5775723462, 5775726642]"],
+        "drawnTotal": 35,
+        "city1500BridgesFilterIds": 35,
+        "inFilter": { "5775723462": false, "5775726642": false, "5836987022": false, "5775723452": false },
+        "k5NoteDropsWestEnd": true,
+        "gapCoversK5": true,
+        "noteCounts": "Giudecca 0 drawn, 2 held; total 35 drawn, 208 held; numbered entries 20 drawn, 149 held"
+      },
+      "npmTest": "971 tests, 971 pass, 0 fail",
+      "todayUnchanged": {
+        "cityStyleSha256Prefix": { "today": "a7388da08114b4a8", "1997": "d0e91a0713a9f641", "1913": "afc68b8612b12966", "c1886": "ca4108ef24abd65b", "c1863": "9103d6ccab6022db", "1846": "f83d757902008a11", "c1729": "8c596776702e3874" },
+        "sameAtPre367Commit": "fc5aa371",
+        "steppedDeckOutputUnchanged": true
+      }
+    },
+    "todayUnchanged": {
+      "cityStyleSha256Prefix": { "today": "a7388da08114b4a8", "1997": "d0e91a0713a9f641", "1913": "afc68b8612b12966", "c1886": "ca4108ef24abd65b", "c1863": "9103d6ccab6022db", "1846": "f83d757902008a11", "c1729": "8c596776702e3874" },
+      "sameAtPre367Commit": "fc5aa371",
+      "steppedDeckOutputUnchanged": true
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C17%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C18%2C55%2C20",
+      "/?view=3d&era=today&cam=12.320507%2C45.428205%2C18%2C55%2C20",
+      "/?view=3d&era=1500&cam=12.32901%2C45.425826%2C17%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.32901%2C45.425826%2C18%2C55%2C20",
+      "/?view=3d&era=today&cam=12.32901%2C45.425826%2C18%2C55%2C20",
+      "/?view=3d&era=1500&cam=12.333677%2C45.425376%2C17%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.333677%2C45.425376%2C18%2C55%2C20",
+      "/?view=3d&era=today&cam=12.333677%2C45.425376%2C18%2C55%2C20",
+      "/?view=3d&era=1500&cam=12.323442%2C45.427094%2C17%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.323442%2C45.427094%2C18%2C55%2C20",
+      "/?view=3d&era=today&cam=12.323442%2C45.427094%2C18%2C55%2C20"
+    ],
+    "readerClicks": [],
+    "layerQueries": [
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.320507%2C45.428205%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=today&cam=12.320507%2C45.428205%2C18%2C55%2C20", "layer": "city-present-bridges", "renderedIds": [5775723462], "fill": "#e4ded2" },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.32901%2C45.425826%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.32901%2C45.425826%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=today&cam=12.32901%2C45.425826%2C18%2C55%2C20", "layer": "city-present-bridges", "renderedIds": [5775726642], "fill": "#e4ded2" },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.333677%2C45.425376%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.333677%2C45.425376%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=today&cam=12.333677%2C45.425376%2C18%2C55%2C20", "layer": "city-present-bridges", "renderedIds": [5836987022], "fill": "#e4ded2" },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.323442%2C45.427094%2C17%2C0%2C0", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=1500&cam=12.323442%2C45.427094%2C18%2C55%2C20", "layer": "city-1500-bridges", "renderedIds": [] },
+      { "head": "1699750e", "url": "/?view=3d&era=today&cam=12.323442%2C45.427094%2C18%2C55%2C20", "layer": "city-present-bridges", "renderedIds": [5775723452], "fill": "#e4ded2" }
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "https://archive.org/details/icampanilidivene00levi",
+    "research/data/period-city/bridges-1500/giudecca.json",
+    "research/notes/city/bridges-1500.md",
+    "research/directory/gaps/bridges-1500.json",
+    "research/notes/city/bell-towers-1500.md",
+    "research/notes/districts/giudecca.md",
+    "research/data/district-work/giudecca-early.json",
+    "research/data/woodcut-controls.json",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "research/data/period-city/bridges-1500": "6a67699765196c7988514f3a758f8810b3fab4cb",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a",
+    "public/modern/14": "1f8654ce324232fe45456248d2521c528ebec4f9",
+    "research/directory/gaps/bridges-1500.json": "ca95ff39bf37af67c2d000039154d499232fec2a",
+    "research/data/district-work/giudecca-early.json": "e91f80bff466cadd37aaae1176c132455f20707e"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut bridge recheck · Giudecca",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The fix holds K5, the long timber deck at proof pixel (182, 1300), as ambiguous between the Ponte di San Biagio (5775723462) and the Ponte Longo (5775726642). The print draws no canal between it and the arch held at (678, 1430), so the contested tower beside that arch decides both, and the gap on that tower now covers K5. In 1500 neither candidate is drawn at zoom 17 or 18, nor are the Ponte de la Croce and the Ponte Santa Eufemia, so the Giudecca draws no ordinary bridge. Today is unchanged and still draws all four.",
+      "it": "La correzione tiene sospeso K5, il lungo impalcato in legno al pixel (182, 1300) della prova, tra il ponte di San Biagio (5775723462) e il ponte Longo (5775726642). La stampa non disegna alcun rio tra esso e l’arco sospeso a (678, 1430), quindi il campanile conteso accanto a quell’arco decide entrambi, e la lacuna su quel campanile ora comprende K5. Nel 1500, a zoom 17 e 18, non è disegnato nessuno dei due candidati, né il ponte de la Croce né il ponte Santa Eufemia, quindi la Giudecca non disegna alcun ponte comune. Oggi resta invariato e li disegna ancora tutti e quattro."
+    },
+    "record": "/reviews/district-audits/giudecca-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}

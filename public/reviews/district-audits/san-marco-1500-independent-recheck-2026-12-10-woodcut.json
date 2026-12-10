@@ -1,0 +1,553 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut bridge recheck · San Marco",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The seven 1500 bridges stand on the woodcut at their recorded proof pixels with the recorded profile and material, each on the present-day crossing its reading names. Della Paglia and de la Zecca are drawn as stepped stone decks and the other five as timber decks. Today is unchanged, and neither present-day bridge at the held Barcaroli arch is drawn.",
+    "it": "I sette ponti del 1500 compaiono nella xilografia ai pixel della prova registrati, con il profilo e il materiale registrati, ciascuno sull’attraversamento attuale indicato dalla sua lettura. Il ponte della Paglia e quello de la Zecca sono resi come impalcati in pietra a gradini, gli altri cinque come impalcati in legno. Oggi resta invariato, e nessuno dei due ponti attuali dell’arco dei Barcaroli, tenuto in sospeso, è disegnato."
+  },
+  "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "1b7109049c23de47ca1d51adb64baa39b792db30",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-i9.json",
+  "method": {
+    "en": "Cropped the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565) around each recorded proof pixel, at 9.3194 × 9.3176 full-resolution pixels per proof pixel, and read each crossing at one to four times. Decoded the shipped z14 basemap tiles and listed every transportation feature of class bridge and every named path, canal and place within 40–130 m of each recorded outline. Checked the 1500 layer filter, the stone list and the deck forms that src/bridges-1500.js exports, and measured each bridge’s distance to the canal cuts after 1500 in the event list. Opened the 1500 and Today editions in headless Chromium at zoom 18 in a 1080 × 740 viewport, at 50° pitch and, where roofs hid the canal, looking straight down or turned along it.",
+    "it": "Ritagliata la scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565) attorno a ciascun pixel della prova registrato, a 9,3194 × 9,3176 pixel della scansione per pixel della prova, e letto ogni attraversamento da una a quattro volte. Decodificate le tessere z14 della mappa di base pubblicate ed elencati tutti gli elementi di trasporto di classe bridge e tutti i percorsi, rii e luoghi con nome entro 40–130 m da ciascuna sagoma registrata. Verificati il filtro del livello del 1500, l’elenco dei ponti in pietra e le forme degli impalcati esportati da src/bridges-1500.js, e misurata la distanza di ciascun ponte dai rii scavati dopo il 1500 nell’elenco degli eventi. Aperte le edizioni 1500 e Oggi in Chromium senza interfaccia a zoom 18 in una finestra di 1080 × 740 pixel, con inclinazione di 50° e, dove i tetti nascondevano il rio, in vista zenitale o ruotata lungo il rio."
+  },
+  "checked": {
+    "woodcut": {
+      "source": "Cleveland Museum of Art 1949.565, full-resolution scan (CC0)",
+      "proofFrame": [
+        3400,
+        1637
+      ],
+      "fullResolutionPerProofPixel": [
+        9.3194,
+        9.3176
+      ]
+    },
+    "bridges": [
+      {
+        "id": "ponte-della-paglia",
+        "name": "Ponte della Paglia",
+        "features": [
+          4310142372
+        ],
+        "lonLat": [
+          12.340994,
+          45.433651
+        ],
+        "pixel": [
+          1520,
+          978
+        ],
+        "fullResolutionPixel": [
+          14165,
+          9113
+        ],
+        "print": {
+          "recorded": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "walls"
+          },
+          "observed": "A single arch with a voussoir ring and coursed ashlar on the eastern abutment, east of the Doge’s Palace where the Rio di Palazzo meets the basin. Ramps descend both ways under an open balustrade of short balusters with corner posts. Treads are not legible. The masonry carries the stone reading.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 4310142372,
+          "outlineCentreOffsetM": 2,
+          "named": "Ponte della Paglia, 4 m",
+          "canal": "Rio del Palazzo, 22 m",
+          "otherBridgesWithin120M": [
+            1388032252,
+            4528818612
+          ],
+          "inFilter": true,
+          "inStoneList": true
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNBCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 792,
+          "event": "arsenale-isolotto-removed"
+        },
+        "drawn": {
+          "1500": "stepped Istrian-stone deck",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-de-la-zecca",
+        "name": "Ponte de la Zecca",
+        "features": [
+          4528818572
+        ],
+        "lonLat": [
+          12.33906,
+          45.433005
+        ],
+        "pixel": [
+          1255,
+          990
+        ],
+        "fullResolutionPixel": [
+          11696,
+          9224
+        ],
+        "print": {
+          "recorded": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "walls"
+          },
+          "observed": "A heavy arch under a solid parapet band at the canal mouth east of the crenellated Terranova granaries, with stepped blocks at both ends. The masonry and stepped ends carry the stone reading.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 4528818572,
+          "outlineCentreOffsetM": 2,
+          "named": "unnamed; Rio dei Giardinetti 9 m, Zecca di Venezia 23 m",
+          "canal": "Rio dei Giardinetti, east mouth",
+          "otherBridgesWithin120M": [
+            5558029702
+          ],
+          "innerBridge5558029702InFilter": false,
+          "inFilter": true,
+          "inStoneList": true
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNBCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 954,
+          "event": "arsenale-isolotto-removed"
+        },
+        "drawn": {
+          "1500": "stepped Istrian-stone deck",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-alla-bocca-ovest-del-rio-dei-giardinetti",
+        "name": "Ponte alla bocca ovest del rio dei Giardinetti",
+        "features": [
+          5558029692
+        ],
+        "lonLat": [
+          12.337587,
+          45.432459
+        ],
+        "pixel": [
+          1121,
+          983
+        ],
+        "fullResolutionPixel": [
+          10447,
+          9159
+        ],
+        "print": {
+          "recorded": {
+            "material": "unclear",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "observed": "An arch with a balustrade of posts with ball finials at the mouth of the canal immediately west of the granaries. The canal runs on north behind it. The spandrel is hatched with no coursing, so the material is unclear. The narrow diagonal opening further west, at proof x ≈ 1,060, carries no water marks and reads as a calle.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5558029692,
+          "outlineCentreOffsetM": 1,
+          "named": "unnamed; Rio dei Giardinetti 2 m, Capitaneria di Porto 14 m",
+          "canal": "Rio dei Giardinetti, west mouth (its centreline runs south from 12.33745, 45.43306 through the outline to the basin)",
+          "otherBridgesWithin120M": [],
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNCCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 1080,
+          "event": "arsenale-isolotto-removed"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-san-moise",
+        "name": "Ponte San Moisè",
+        "features": [
+          5558045242
+        ],
+        "lonLat": [
+          12.335573,
+          45.433061
+        ],
+        "pixel": [
+          1009,
+          917
+        ],
+        "fullResolutionPixel": [
+          9403,
+          8544
+        ],
+        "print": {
+          "recorded": {
+            "material": "timber",
+            "profile": "ramped",
+            "parapets": "unclear"
+          },
+          "observed": "A thin double-line deck with a slight hump and no arch beneath it, crossing the canal just west of the label S. moisè and landing in the open ground before the church.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5558045242,
+          "outlineCentreOffsetM": 2,
+          "named": "unnamed; Campo San Moisè 7 m, Calle Larga XXII Marzo 7 m",
+          "canal": "Rio dei Barcaroli / Rio di San Moisè, 1 m",
+          "otherBridgesWithin120M": [
+            5563068742,
+            5602781242
+          ],
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNBCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 1000,
+          "event": "rio-novo-cut"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-manin",
+        "name": "Ponte Manin",
+        "features": [
+          5561287422
+        ],
+        "lonLat": [
+          12.335214,
+          45.437136
+        ],
+        "pixel": [
+          1188,
+          688
+        ],
+        "fullResolutionPixel": [
+          11071,
+          6411
+        ],
+        "print": {
+          "recorded": {
+            "material": "unclear",
+            "profile": "arched",
+            "parapets": "unclear"
+          },
+          "observed": "An arch across the mouth of the canal leaving the Grand Canal, between the first two buildings on either bank.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5561287422,
+          "outlineCentreOffsetM": 1,
+          "named": "Ponte Manin, 1 m",
+          "canal": "Rio de San Salvador, 6 m",
+          "otherBridgesWithin120M": [
+            5561305852
+          ],
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNCCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 953,
+          "event": "rio-novo-cut"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-del-lovo",
+        "name": "Ponte del Lovo",
+        "features": [
+          5561305852
+        ],
+        "lonLat": [
+          12.33582,
+          45.436545
+        ],
+        "pixel": [
+          1197,
+          721
+        ],
+        "fullResolutionPixel": [
+          11155,
+          6718
+        ],
+        "print": {
+          "recorded": {
+            "material": "unclear",
+            "profile": "arched",
+            "parapets": "unclear"
+          },
+          "observed": "The next arch on the same canal south of the Manin arch, with no crossing drawn between them, beside the church the woodcut labels S. salvator.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5561305852,
+          "outlineCentreOffsetM": 1,
+          "named": "Ponte del Lovo, 2 m; Scuola Grande di San Teodoro 18 m",
+          "canal": "Rio de San Salvador, 4 m",
+          "otherBridgesWithin120M": [
+            5561287422,
+            5561319292
+          ],
+          "next5561319292InFilter": false,
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNCCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 989,
+          "event": "rio-novo-cut"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      },
+      {
+        "id": "ponte-di-campo-san-maurizio",
+        "name": "Ponte di campo San Maurizio",
+        "features": [
+          5558138062
+        ],
+        "lonLat": [
+          12.331207,
+          45.433071
+        ],
+        "pixel": [
+          770,
+          773
+        ],
+        "fullResolutionPixel": [
+          7176,
+          7203
+        ],
+        "print": {
+          "recorded": {
+            "material": "unclear",
+            "profile": "arched",
+            "parapets": "unclear"
+          },
+          "observed": "An arch with a deck and ramp over the canal immediately west of the church whose label reads S. mau-ri-cio, with its spired bell tower behind.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5558138062,
+          "outlineCentreOffsetM": 1,
+          "named": "unnamed; Calle del Spezier 4 m, Campo San Maurizio 19 m, Chiesa di San Maurizio 30 m",
+          "canal": "Rio del Santissimo, 2 m",
+          "otherBridgesWithin120M": [
+            5558124992,
+            5602760612,
+            5602740122,
+            5558116322,
+            5602772322
+          ],
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNCCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 677,
+          "event": "rio-novo-cut"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      }
+    ],
+    "holds": [
+      {
+        "id": "vpc-473",
+        "name": "Ponte dei Barcaroli",
+        "pixel": [
+          1010,
+          849
+        ],
+        "fullResolutionPixel": [
+          9413,
+          7911
+        ],
+        "observed": "An arch over the canal north of San Moisè, as the hold says. It is not drawn.",
+        "candidates": [
+          5563032682,
+          5563068742
+        ],
+        "candidatesInFilter": false,
+        "drawn": {
+          "1500": "no deck on the canal between the San Moisè deck and the camera’s northern edge",
+          "today": "stepped Istrian-stone decks, as before PR #367"
+        },
+        "result": "passed"
+      }
+    ],
+    "layer": {
+      "onlyIn1500": true,
+      "todayFilterUnchanged": true,
+      "todayDeckPathUnchanged": "attachBridgeDecks passes no forms for Today, so every bridge keeps the stepped stone deck"
+    },
+    "nits": [
+      {
+        "id": "ponte-della-paglia",
+        "field": "print.parapets and reading",
+        "recorded": "parapets \"walls\"; reading \"solid parapets and a stepped approach\"",
+        "observed": "an open balustrade of short balusters with corner posts on the deck and both ramps; treads not legible",
+        "effect": "none on the map or the grades: parapets are not drawn and the stone reading rests on the masonry arch and ashlar abutment",
+        "proposedFix": "Set print.parapets to \"rails\" and read \"a single masonry arch with balustrades on its deck and ramps\" (it: \"un solo arco in muratura con balaustre sull’impalcato e sulle rampe\"); in the material reason, cite the voussoirs and coursed abutment instead of \"stepped approaches\".",
+        "applied": "Applied by the coordinator on the woodcut-1500-rechecks branch (PR #377): print.parapets is \"rails\", and the reading and material reason, in both languages, describe balustrades on the deck and ramps and the eastern abutment of coursed stone instead of \"stepped approaches\"."
+      }
+    ]
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.340994%2C45.433651%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.340994%2C45.433651%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.33906%2C45.433005%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.33906%2C45.433005%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.337587%2C45.432459%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.337587%2C45.432459%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.335573%2C45.433061%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.335573%2C45.433061%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.335214%2C45.437136%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.335214%2C45.437136%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.33582%2C45.436545%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.33582%2C45.436545%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.331207%2C45.433071%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.331207%2C45.433071%2C18%2C50%2C0",
+      "/?view=3d&era=1500&cam=12.33582%2C45.436545%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.331207%2C45.433071%2C18%2C55%2C200",
+      "/?view=3d&era=1500&cam=12.3350%2C45.4337%2C17.5%2C45%2C0",
+      "/?view=3d&era=today&cam=12.3350%2C45.4337%2C17.5%2C45%2C0"
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "research/data/period-city/bridges-1500/san-marco.json",
+    "research/notes/city/bridges-1500.md",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "research/data/period-city/bridges-1500": "3f2d3e8849c7c87b8de1b360de8d506ac3b271d3",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut bridge recheck · San Marco",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The seven 1500 bridges stand on the woodcut at their recorded proof pixels with the recorded profile and material, each on the present-day crossing its reading names. Della Paglia and de la Zecca are drawn as stepped stone decks and the other five as timber decks. Today is unchanged, and neither present-day bridge at the held Barcaroli arch is drawn.",
+      "it": "I sette ponti del 1500 compaiono nella xilografia ai pixel della prova registrati, con il profilo e il materiale registrati, ciascuno sull’attraversamento attuale indicato dalla sua lettura. Il ponte della Paglia e quello de la Zecca sono resi come impalcati in pietra a gradini, gli altri cinque come impalcati in legno. Oggi resta invariato, e nessuno dei due ponti attuali dell’arco dei Barcaroli, tenuto in sospeso, è disegnato."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}
