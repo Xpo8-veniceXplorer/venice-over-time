@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { contact, contributingGuides, repository, suggestEditMail, suggestEditURL } from '../src/contribute.js'
+import { contact, repository, suggestEditMail, suggestEditURL } from '../src/contribute.js'
 import { shell } from '../src/template.js'
 
 test('a suggested edit opens the correction form filled with the place, the edition and the view', () => {
@@ -42,10 +42,10 @@ test('a suggested edit by email carries the same place, edition and view, readab
 })
 
 test('the header links to the contributing guide in the reader’s language', () => {
-  for (const locale of ['en', 'it']) {
+  for (const [locale, guide] of [['en', 'CONTRIBUTING.md'], ['it', 'CONTRIBUTING.it.md']]) {
     const html = shell(locale)
     const guides = [...html.matchAll(/href="([^"]*CONTRIBUTING[^"]*)"/g)].map(([, href]) => href)
     assert.ok(guides.length > 0, locale)
-    for (const href of guides) assert.equal(href, contributingGuides[locale], locale)
+    for (const href of guides) assert.equal(href, repository + '/blob/main/' + guide, locale)
   }
 })
