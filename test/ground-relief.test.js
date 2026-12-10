@@ -151,7 +151,8 @@ test('two ponds touching at a corner each keep their shade inside their own bank
   for (const lines of [[a, b], [b, a]]) {
     const positions = []
     quayShadow(lines, positions)
-    assert.ok(positions.length > 0)
+    assert.ok(covered(positions, [0.5, 5]), 'the water at the foot of A’s west bank')
+    assert.ok(covered(positions, [-5, 10.5]), 'the water at the foot of B’s south bank')
     for (let i = 0; i < positions.length; i += 3) {
       const point = [positions[i], positions[i + 1]]
       assert.ok(inside(point, [0, 0, 10, 10]) || inside(point, [-10, 10, 0, 20]), `vertex at ${point} lies on dry ground`)
