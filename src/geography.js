@@ -381,6 +381,12 @@ export function mountMap(
     }
     onStatus('')
   }
+  // MapLibre keeps a style's terrain until the next style loads and draws it against the
+  // unloaded style, so the early relief comes off first.
+  function replaceStyle() {
+    if (primary.style && primary.getTerrain()) primary.setTerrain(null)
+    primary.setStyle(style(), { diff: false })
+  }
   function surveyFailure() {
     if (failed || view === 'today' || current.mode === 'early') return
     failed = true
@@ -414,7 +420,7 @@ export function mountMap(
         if (pendingStyle || !primary.style) {
           pendingStyle = false
           retireBlocks()
-          primary.setStyle(style(), { diff: false })
+          replaceStyle()
         }
         if (fittingNorthern) fitNorthern()
         status()
@@ -629,7 +635,7 @@ export function mountMap(
           if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
           if (primaryContextLost) pendingStyle = true
-          else primary.setStyle(style(), { diff: false })
+          else replaceStyle()
         }
         configureComparison()
       }

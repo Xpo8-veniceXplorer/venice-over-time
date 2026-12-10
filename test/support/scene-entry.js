@@ -73,6 +73,9 @@ class TestMap {
   getLayer(id) { return this.layers.get(id) ?? this.style.layers.find(layer => layer.id === id) }
   getFilter(id) { return this.getLayer(id)?.filter }
   addImage(id, image) { this.images.set(id, image) }
+  // geography.js takes the early relief off before it replaces a style.
+  getTerrain() { return this.terrain ?? null }
+  setTerrain(terrain) { this.terrain = terrain }
   isStyleLoaded() { return true }
   project() { return click }
   querySourceFeatures() { return [] }
