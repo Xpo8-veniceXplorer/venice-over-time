@@ -1,0 +1,44 @@
+name: Add a source · Proponi una fonte
+description: A dated plan, view, photograph, survey or record the atlas does not use yet. · Una pianta, veduta, fotografia, rilievo o documento datato che l'atlante non usa ancora.
+title: "Source: "
+labels: [new source]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A dated source the atlas does not use yet is the most valuable contribution. The research directory, `research/directory/` in this repository, lists the sources it already uses. · Una fonte datata che l'atlante non usa ancora è il contributo più prezioso. Il repertorio della ricerca, `research/directory/` in questo repository, elenca le fonti già usate.
+  - type: input
+    id: source-title
+    attributes:
+      label: Title · Titolo
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date · Data
+      description: When it was made, or the date it shows. · Quando fu realizzata, o la data che rappresenta.
+    validations:
+      required: true
+  - type: input
+    id: holder
+    attributes:
+      label: Holding institution · Istituzione che la conserva
+  - type: input
+    id: reference
+    attributes:
+      label: Link or reference · Link o segnatura
+    validations:
+      required: true
+  - type: textarea
+    id: shows
+    attributes:
+      label: What it shows · Che cosa mostra
+      description: The places, buildings or waterways, and which editions it could improve. · I luoghi, gli edifici o i canali, e quali edizioni potrebbe migliorare.
+    validations:
+      required: true
+  - type: input
+    id: rights
+    attributes:
+      label: Rights · Diritti
+      description: Its licence or reuse terms, if you know them. · La licenza o le condizioni di riuso, se le conosci.

@@ -1,0 +1,20 @@
+name: Report a bug · Segnala un errore del sito
+description: The viewer or the research pages do not work as they should. · Il visualizzatore o le pagine della ricerca non funzionano come dovrebbero.
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened? · Che cosa è successo?
+      description: What you did, what you expected and what you saw. · Che cosa hai fatto, che cosa ti aspettavi e che cosa hai visto.
+    validations:
+      required: true
+  - type: input
+    id: view
+    attributes:
+      label: View · Vista
+      description: A link to the view where it happens. · Un link alla vista in cui succede.
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device · Browser e dispositivo

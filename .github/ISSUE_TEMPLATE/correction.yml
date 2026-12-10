@@ -1,0 +1,39 @@
+name: Suggest a correction · Proponi una correzione
+description: Something on the map is wrong or missing for a place at a date. · Qualcosa sulla mappa è sbagliato o manca per un luogo a una data.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. "Suggest an edit" on a place card fills in the first three fields. Write in English or Italian. · Grazie. "Proponi una modifica" nella scheda di un luogo compila i primi tre campi. Scrivi in inglese o in italiano.
+  - type: input
+    id: place
+    attributes:
+      label: Place · Luogo
+      description: The place as the atlas names it. · Il luogo come lo chiama l'atlante.
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: Edition · Edizione
+      description: The date on the timeline, for example 1500 or c. 1729. · La data sulla linea del tempo, per esempio 1500 o c. 1729.
+    validations:
+      required: true
+  - type: input
+    id: view
+    attributes:
+      label: View · Vista
+      description: A link to the view that shows the problem. · Un link alla vista che mostra il problema.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing? · Che cosa è sbagliato o manca?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source · Fonte
+      description: A link, archive reference or citation that shows it, if you have one. A dated source is what lets a correction raise an evidence grade. · Un link, una segnatura d'archivio o una citazione che lo mostri, se ne hai una. Una fonte datata permette a una correzione di alzare il grado di evidenza.

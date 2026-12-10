@@ -18,7 +18,7 @@ test('place cards end with Suggest an edit, and an early area card without a pla
 
   await app.open('/?era=c840&place=ponte-di-rialto&view=3d')
   await settled('class="fix"')
-  assert.match(story.innerHTML, /<section class="fix">[\s\S]*href="https:\/\/github\.com\/[^"]+\/issues\/new\?title=Correction/)
+  assert.match(story.innerHTML, /<section class="fix">[\s\S]*href="https:\/\/github\.com\/[^"]+\/issues\/new\?template=correction\.yml&amp;title=Correction/)
 
   await app.open('/?era=421&area=lido-mainland-edge')
   await settled('data-early-reference')
