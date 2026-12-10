@@ -467,19 +467,25 @@ export function earlyStyle(eraId, {
       id: 'early-site-footprint', type: 'fill', source: 'early-sites', filter: hasVolume,
       paint: { 'fill-color': ['get', 'wall_colour'] },
     },
-    // Evidence markers: a pale halo lifts each outline off textured ground.
-    {
+    // Evidence markers: a pale halo lifts each outline off textured ground. Inside the built
+    // city a glow reads as a fault in the ground, so there the outline is a faint dashed line,
+    // as for an approximate location.
+    ...(builtCity ? [] : [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
       id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: siteMarker,
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),
         'line-blur': metres(10, 3), 'line-opacity': 0.6,
       },
-    },
+    })]),
     {
       id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: siteMarker,
       layout: { 'line-join': 'round' },
-      paint: { 'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6], 'line-opacity': 0.7 },
+      paint: {
+        'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6],
+        'line-opacity': builtCity ? 0.55 : 0.7,
+        ...(builtCity && { 'line-dasharray': [3, 2] }),
+      },
     },
     // A soft contact shadow seats each structure on its ground.
     {

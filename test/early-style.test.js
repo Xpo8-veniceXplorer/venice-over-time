@@ -115,6 +115,17 @@ test('the medieval city meets the water at built banks while lagoon shores stay 
   assert.ok(!earlyStyle('c1346', { terrainReference: true }).layers.some(layer => layer.id === 'early-quay-edge'))
 })
 
+test('evidence markers glow on the open lagoon but stay faint dashed outlines inside the medieval city', () => {
+  for (const era of earlyEditionIds) {
+    const style = withTextures(() => earlyStyle(era))
+    const builtCity = ['c1200', 'c1346'].includes(era)
+    const edge = style.layers.find(layer => layer.id === 'early-site-marker-edge')
+    assert.equal(style.layers.some(layer => layer.id === 'early-site-marker-halo'), !builtCity, era)
+    assert.equal('line-dasharray' in edge.paint, builtCity, era)
+    assert.equal(edge.paint['line-opacity'], builtCity ? 0.55 : 0.7, era)
+  }
+})
+
 test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
   const style = withTextures(() => earlyStyle('c1200'))
   const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value
