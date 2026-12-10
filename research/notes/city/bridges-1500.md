@@ -1,6 +1,6 @@
 # Ordinary bridges in 1500
 
-The 1500 edition draws an ordinary bridge only where Jacopo de’ Barbari’s woodcut of 1500 shows one. Each bridge is drawn on the outline of the present-day bridge at that crossing, from the basemap’s OpenFreeMap extract. The crossings drawn as landmarks (the timber Rialto, the Guglie crossing and the San Lorenzo bridge) stay out of this layer. The area files draw 15 bridges and hold 100 VPC entries, each with its reason. Per-district readings add to them. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/bridges-1500/) · [Loader](../../../src/bridges-1500.js)
+The 1500 edition draws an ordinary bridge only where Jacopo de’ Barbari’s woodcut of 1500 shows one. Each bridge is drawn on the outline of the present-day bridge at that crossing, from the basemap’s OpenFreeMap extract. The crossings drawn as landmarks (the timber Rialto, the Guglie crossing and the San Lorenzo bridge) stay out of this layer. The area files draw 33 bridges and hold 137 VPC entries, each with its reason. Per-district readings add to them. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/bridges-1500/) · [Loader](../../../src/bridges-1500.js)
 
 ## Method
 
@@ -46,15 +46,15 @@ Holds without a candidate are filed in the area of the nearest bridge on the pri
 | Area | Drawn | Held | Held by reason |
 | --- | ---: | ---: | --- |
 | Cannaregio | 6 | 53 | 36 not confirmed, 5 ambiguous, 5 VPC misidentifications, 5 duplicates, 1 not a bridge, 1 landmark |
-| Castello | 1 | 6 | 5 not confirmed, 1 ambiguous |
+| Castello | 18 | 34 | 24 not confirmed, 7 ambiguous, 2 not a bridge, 1 landmark |
 | Dorsoduro | 0 | 0 | |
 | Giudecca | 1 | 0 | |
-| San Marco | 6 | 23 | 20 not confirmed, 2 ambiguous, 1 not a bridge |
+| San Marco | 7 | 32 | 17 not confirmed, 11 ambiguous, 3 duplicates, 1 not a bridge |
 | San Polo | 0 | 4 | 3 not confirmed, 1 landmark |
 | Santa Croce | 1 | 14 | 14 not confirmed |
-| **Total** | **15** | **100** | |
+| **Total** | **33** | **137** | |
 
-All 74 named VPC entries are recorded: 13 drawn and 61 held. Of the numbered entries, 41 have been read: K214 in San Marco and K152 (Ponte Bembo) in Santa Croce are drawn, and 39 are held. The Cannaregio and Santa Croce reading used the museum’s full-resolution scan and a transfer fitted on 15 labelled churches and towers in the two areas, within about 7 proof pixels of the readings. The other numbered entries remain for the per-district work.
+All 74 named VPC entries are recorded: 15 drawn and 59 held. Of the numbered entries, 96 have been read: 18 are drawn and 78 held. The Cannaregio and Santa Croce reading used the museum’s full-resolution scan and a transfer fitted on 15 labelled churches and towers in the two areas, within about 7 proof pixels of the readings. The other numbered entries remain for the per-district work.
 
 ### Drawn
 
@@ -75,8 +75,28 @@ All 74 named VPC entries are recorded: 13 drawn and 61 held. Of the numbered ent
 | Ponte Madonna dell’Orto | Cannaregio | 183 | 1134, 396 | arch | medium |
 | Ponte San Canzian | Cannaregio | 189 | 1390, 563 | arch | medium |
 | Ponte Bembo | Santa Croce | 2294 (K152) | 808, 464 | arch | medium |
+| Ponte de Sant’Antonio | Castello | 456 | 1386, 679 | arch | medium |
+| Ponte de la Fava | Castello | 464 | 1361, 710 | arch | medium |
+| Ponte del Mondo Novo | Castello | 2375 (K233) | 1525, 762 | timber deck | medium |
+| Ponte de le Bande | Castello | 2377 (K235) | 1535, 784 | arch | medium |
+| Ponte de San Provolo | Castello | 2385 (K243) | 1642, 921 | arch with rails | medium |
+| Ponte de San Severo | Castello | 2393 (K251) | 1715, 873 | timber deck with rails | high |
+| Ponte del Vin | Castello | 2395 (K253) | 1668, 980 | arch | high |
+| Ponte Lion | Castello | 2399 (K257) | 1822, 881 | timber deck with rails | medium |
+| Ponte dei Greci | Castello | 2400 (K258) | 1832, 906 | timber deck with rails | medium |
+| Ponte de la Pietà | Castello | 2401 (K259) | 1861, 991 | arch | high |
+| Ponte del Sepolcro | Castello | 2402 (K260) | 1968, 1004 | arch | high |
+| Ponte drio la Pietà | Castello | 2403 (K261) | 1963, 963 | arch | medium |
+| Ponte de Sant’Antonin | Castello | 2404 (K262) | 1950, 907 | arch | medium |
+| Ponte al campo Santa Giustina | Castello | 2405 (K263) | 1917, 750 | timber deck | medium |
+| Ponte de Santa Giustina | Castello | 2406 (K264) | 1917, 732 | timber deck | medium |
+| Ponte de la Ca’ di Dio | Castello | 2413 (K271) | 2226, 1042 | timber deck with rails | high |
+| Ponte San Pietro | Castello | 2421 (K279) | 2847, 945 | long timber deck on piles, ramped, with rails | high |
+| Ponte di campo San Maurizio | San Marco | 2306 (K164) | 770, 773 | arch | medium |
 
 Medium confidence means the print clearly draws the bridge and the identification is probable. The arch read as the Ponte dei Barcaroli is held as ambiguous: the Ponte de Piscina, 35 m further south on the same canal, is an equal reading.
+
+The basemap gives two drawn crossings no name: they are recorded as the Ponte al campo Santa Giustina and the Ponte di campo San Maurizio, after the campo each one lands in.
 
 ### VPC misidentifications
 
@@ -89,10 +109,10 @@ Medium confidence means the print clearly draws the bridge and the identificatio
 
 ### Other holds
 
-- **Duplicates.** 159 repeats 150, 184 and 187 repeat 173, 179 repeats 175, and 459 repeats 461.
-- **Landmarks.** 108 Ponte di Rialto and 181 Ponte delle Guglie. The Guglie polygon falls on the bell tower of San Geremia.
-- **Ambiguous.** 472 Ponte de la Cortesia: the print draws one arch on the Rio de San Luca beside the church it labels S. Paterniano, and the present-day Ponte di San Paternian and Ponte de la Cortesia are 17 m apart. K237: an arch at proof pixel (1444, 784) north of the Basilica, which cannot be matched to one present-day crossing. In Cannaregio, 169 Ponte dei Lustraferi and 178 Ponte de l’Aseo trace one arch that either present-day bridge fits; 175 Ponte Sant’Antonio fits the Ponte Sant’Antonio or the Ponte Correr; and 458 Ponte de la Erbe and 461 Ponte del Cristo trace one arch that either fits.
-- **Not a bridge.** K215 falls on the façade of the Terranova granaries. The print draws one bridge on that canal, K214. K207 falls on an arched roof beside the church the woodcut labels Servi, with windows drawn beneath it.
+- **Duplicates.** 159 repeats 150, 184 and 187 repeat 173, 179 repeats 175, and 459 repeats 461. K163 and K165 repeat K164, and K240 repeats K239.
+- **Landmarks.** 108 Ponte di Rialto and 181 Ponte delle Guglie. The Guglie polygon falls on the bell tower of San Geremia. K254 is the San Lorenzo crossing, which the 1500 edition also draws as a landmark.
+- **Ambiguous.** 472 Ponte de la Cortesia: the print draws one arch on the Rio de San Luca beside the church it labels S. Paterniano, and the present-day Ponte di San Paternian and Ponte de la Cortesia are 17 m apart. K237: an arch at proof pixel (1444, 784) north of the Basilica, which cannot be matched to one present-day crossing. In Cannaregio, 169 Ponte dei Lustraferi and 178 Ponte de l’Aseo trace one arch that either present-day bridge fits; 175 Ponte Sant’Antonio fits the Ponte Sant’Antonio or the Ponte Correr; and 458 Ponte de la Erbe and 461 Ponte del Cristo trace one arch that either fits. In Castello and San Marco, the arches at San Zaninovo (K245), two on the Rio de San Martin (K266, K267), near San Daniele (K280), on the Rielo (K281) and west of San Domenico (K276, which may stand on the canal filled in 1807–09 as Via Garibaldi) each fit more than one present-day crossing. So do K191 on the canal towards Santo Stefano, 469 Ponte de le Pignate south of the Lovo, the two decks behind San Marco (K239, K241), the arches south of San Maurizio (476, 477) and those around Santa Maria Zobenigo (K128, K129, K167).
+- **Not a bridge.** K215 falls on the façade of the Terranova granaries. The print draws one bridge on that canal, K214. K207 falls on an arched roof beside the church the woodcut labels Servi, with windows drawn beneath it. K269 and K270 fall on the railing of the quay beside the Ca’ di Dio; the print draws one crossing there, at the canal mouth.
 - **Not confirmed.** The rest. Most fall on roofs or on a sheet join, and the VPC polygons near the Mercerie and Santa Maria Nova are 10–40 px from any drawn crossing. Two VPC polygons carry the one present-day Ponte dei Gesuiti (162, 172).
 
 ## Adding bridges in a per-district PR
