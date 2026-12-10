@@ -4,7 +4,7 @@ The woodcut view can show and search 582 present-day names on Jacopo de’ Barba
 
 ## Source
 
-The Venice Project Center’s *Venetian Historical Map Explorer* traces and names features on eight views and plans of Venice. Its repository is under CC0 1.0. The atlas pins `data/items.csv` and `data/placements.csv` at commit `319cba7b883454ee3f07c32db59cd1264f27d479`. The script checks their SHA-256 digests, `16c7c98f…ce64b1` and `feb95b31…70f0`, and caches them in the ignored `.cache/` folder. It uses names and tracings only. Their scans and tiles carry no recorded rights, and the atlas neither uses nor ships them. [VPC_Cartography](https://github.com/veniceprojectcenter/VPC_Cartography)
+The Venice Project Center’s *Venetian Historical Map Explorer* traces and names features on eight views and plans of Venice. Its repository is under CC0 1.0. The atlas pins `data/placements.csv` at commit `319cba7b883454ee3f07c32db59cd1264f27d479`, which carries each tracing with its item’s name. The script checks its SHA-256 digest, `feb95b31…70f0`, and caches it in the ignored `.cache/` folder. It uses names and tracings only. Their scans and tiles carry no recorded rights, and the atlas neither uses nor ships them. [VPC_Cartography](https://github.com/veniceprojectcenter/VPC_Cartography)
 
 Their de’ Barbari layer holds 1,001 tracings. The names are present-day names, and placeholders are common: 175 of 249 bridges are named like “Bridge K12”, 15 of 27 campi are numbered, and wells are named like “Castello 1”. Some names are junk, such as “?” or “Removed 4”, and some identifications are wrong. Their own audit, `docs/legacy-audit.md`, lists more. Every identification is a lead to confirm on our print, not evidence on its own.
 
