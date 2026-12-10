@@ -1,0 +1,603 @@
+{
+  "area": "cannaregio",
+  "edition": "1500",
+  "key": "cannaregio/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "On the museum’s full-resolution scan, the Madonna dell’Orto and Santi Apostoli towers stand flat-topped at their recorded pixels. The Madonna dell’Orto shaft is one closed 78.5 m² ring with a flat top at 45.33 m, and the cut roof unit clears it by 2.5 m. San Geremia’s shaft is closed under a flat top at 45.39 m. The six bridges the print draws stand on their named crossings as timber decks, and Today keeps its stone decks.",
+    "it": "Sulla scansione ad alta risoluzione del museo, i campanili della Madonna dell’Orto e dei Santi Apostoli hanno sommità piana ai pixel registrati. La canna della Madonna dell’Orto è un unico anello chiuso di 78,5 m² con sommità piana a 45,33 m, e l’unità di tetto tagliata ne resta a 2,5 m. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. I sei ponti disegnati dalla stampa stanno sui rispettivi attraversamenti come impalcati in legno, e oggi restano gli impalcati in pietra."
+  },
+  "record": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+  "rechecks": "/reviews/district-audits/cannaregio-1500-independent-i9.json",
+  "method": {
+    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded.",
+    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte."
+  },
+  "checked": {
+    "towers": [
+      {
+        "id": "osm-1625090162-dab9100e2c3cfa51",
+        "name": "the Madonna dell’Orto, shaft",
+        "woodcut": {
+          "proofPixel": [
+            1140,
+            374
+          ],
+          "recordedForm": "flat",
+          "inscription": "s. m. dl orto",
+          "fullResolution": true,
+          "seen": "A square shaft ending in an open arched belfry with a flat top and no cupola, under the inscription S. M. dl orto.",
+          "matchesRecord": true
+        },
+        "dated": "Levi pp. 27–28: largest bell dated 1424; reliquary dated 1503 found in the cupola. No events.json construction after 1500.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35013/23459.pbf",
+          "editionsOfThisWall": "1500..1500",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 78.49,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 45.33,
+          "taperRiseM": 0,
+          "grades": "CCCDCC",
+          "evidence": "c36",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "heightSourceId": "2832774",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 4,
+          "ownAreaM2": 77.75,
+          "outlineAreaM2": 78.49,
+          "ownVertexHeightsM": [
+            45.4375
+          ],
+          "otherTrianglesInOutline": 0,
+          "otherHeightsM": []
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3324759,
+            45.4466776
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3324759%2C45.4466776%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1625090162-dab9100e2c3cfa51",
+              "cardTextSha256": "3e47bffba9de0a084d6e0fc30a7bd41628adb841ee3866756c914f41f8979d9d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3324759%2C45.4466776%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1625090162-dab9100e2c3cfa51",
+              "cardTextSha256": "8e5a47df744a21353a496ec0aea156ced5289ef582105751e0e5b4c719a48219"
+            }
+          }
+        }
+      },
+      {
+        "id": "osm-8194664252-4d567bdc86541b55",
+        "name": "Santi Apostoli",
+        "woodcut": {
+          "proofPixel": [
+            1295,
+            525
+          ],
+          "recordedForm": "flat",
+          "inscription": "apostoli",
+          "fullResolution": true,
+          "seen": "A tall square shaft with a flat top and arched openings under its cornice, above the inscription apostoli.",
+          "matchesRecord": true
+        },
+        "dated": "Levi p. 19: the bell chamber raised in 1672 to Tirali’s design; the shaft is older. santi-apostoli-rebuilt (1575) applies to the church outline only.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35013/23461.pbf",
+          "editionsOfThisWall": "1500..1500",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 19.98,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 31.96,
+          "taperRiseM": 0,
+          "grades": "CDDDCC",
+          "evidence": "c56",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "heightSourceId": "2851222",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 6,
+          "ownAreaM2": 17.99,
+          "outlineAreaM2": 19.97,
+          "ownVertexHeightsM": [
+            32.0625
+          ],
+          "otherTrianglesInOutline": 0,
+          "otherHeightsM": []
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3365282,
+            45.4404152
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3365282%2C45.4404152%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-8194664252-4d567bdc86541b55",
+              "cardTextSha256": "a613d2f1e87407690b5eaf03efa8e836034336b6d6ca0f497b8d1dfc171e9112"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3365282%2C45.4404152%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-8194664252-4d567bdc86541b55",
+              "cardTextSha256": "ab39ef33aa52063c8a48336b03673b9808894fe6c377cf0ee531800cb4b8931b"
+            }
+          }
+        }
+      },
+      {
+        "id": "osm-1388432942-13e83a38078f3014",
+        "name": "San Geremia, shaft",
+        "woodcut": {
+          "proofPixel": [
+            715,
+            399
+          ],
+          "recordedForm": "flat",
+          "inscription": "s. geremia",
+          "fullResolution": false,
+          "seen": "A tall square shaft with a belfry and a flat top beside the church, above the inscription s. geremia.",
+          "matchesRecord": true
+        },
+        "dated": "The card dates the tower perhaps to the twelfth century. san-geremia-rebuilt (1753–1760) applies to the church outline only.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35011/23460.pbf",
+          "editionsOfThisWall": "1500..c1729",
+          "wallRunsInTiles": [
+            "1500..c1729",
+            "1846..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 52.27,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 45.39,
+          "taperRiseM": 0,
+          "grades": "CCCDCC",
+          "evidence": "c34",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "arpav-ctrn-edifici",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 4,
+          "ownAreaM2": 52.09,
+          "outlineAreaM2": 52.26,
+          "ownVertexHeightsM": [
+            45.5
+          ],
+          "otherTrianglesInOutline": 3,
+          "otherHeightsM": [
+            15.5,
+            17.0625,
+            17.125,
+            18.0625
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.325541,
+            45.4429008
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.325541%2C45.4429008%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388432942-13e83a38078f3014",
+              "cardTextSha256": "c44dd7dec5fe831e42368c344da19a79f4d5f2303292ae359ff532a94b1864c9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.325541%2C45.4429008%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388432942-13e83a38078f3014",
+              "cardTextSha256": "8b7d2f36feaf6fdbacdc42cfbe04a6ec2a5ae6835dbaecaf8b5e5443a6419807"
+            }
+          }
+        }
+      }
+    ],
+    "upperPartsNotDrawn": {
+      "osm-8159542892-625d829f779bb33b": "first drawn in c1729",
+      "osm-8158546582-c18749b537517295": "first drawn in 1846"
+    },
+    "roofUnit": {
+      "id": "roof-epfl1808-15843-block-69ed67561dbe8503",
+      "z16Tile": "public/city/tiles/16/35013/23459.pbf",
+      "areaBeforePr369M2": 197.17,
+      "areaM2": 140.35,
+      "polygons": 2,
+      "overlapWithShaftOutlineM2": 0,
+      "distanceFromShaftM": 2.47,
+      "removedUnderShaftM2": 27.06,
+      "removedBesideShaftM2": 29.76,
+      "removedBesideShaftNote": "A remainder east of the shaft that the bake’s cut-remainder rule (18 m² and about 3 m wide) drops; nothing else is drawn there in 1500."
+    },
+    "bridges": [
+      {
+        "id": "ponte-de-l-anconeta",
+        "name": "Ponte de l’Anconeta",
+        "basemapFeatures": [
+          5557016652
+        ],
+        "proofPixel": [
+          920,
+          412
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "The upper of two arches on the canal running north from the Grand Canal beside the inscription S. marcuola.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            13.8,
+            9.2
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de l'Anconeta(path/steps)@1m",
+            "transportation_name:Ponte de l'Anconeta(path/footway)@1m",
+            "waterway:Rio de San Marcuola(canal)@3m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-sant-alvise",
+        "name": "Ponte de Sant’Alvise",
+        "basemapFeatures": [
+          5565366632
+        ],
+        "proofPixel": [
+          995,
+          342
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal west of the spired tower inscribed S. aluise.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            10.1,
+            20.1
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte Sant'Alvise(path/steps)@4m",
+            "transportation_name:Ponte Sant'Alvise(path/footway)@4m",
+            "waterway:Rio di Sant' Alvise(canal)@5m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-dei-tre-archi",
+        "name": "Ponte dei Tre Archi",
+        "basemapFeatures": [
+          5565517692
+        ],
+        "proofPixel": [
+          607,
+          340
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "ramped",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "A flat deck on posts across the Cannaregio canal, reached by a ramp from the San Giobbe bank beside its bell tower.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            24.7,
+            25.5
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte dei Tre Archi(path/steps)@2m",
+            "transportation_name:Ponte dei Tre Archi(path/footway)@2m",
+            "waterway:Canale di Cannaregio(canal)@5m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d7050",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-madonna-dell-orto",
+        "name": "Ponte Madonna dell’Orto",
+        "basemapFeatures": [
+          5595523182
+        ],
+        "proofPixel": [
+          1134,
+          396
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal in front of the Gothic façade below the inscription S. M. dl orto.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            13,
+            18
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte Madonna dell'Orto(path/steps)@1m",
+            "transportation_name:Ponte Madonna dell'Orto(path/footway)@1m",
+            "water_name:Rio Madonna dell' Orto(lake)@7m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d7050",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-san-canzian",
+        "name": "Ponte San Canzian",
+        "basemapFeatures": [
+          5558474002
+        ],
+        "proofPixel": [
+          1390,
+          563
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal west of the tower above the inscription S. Cancian.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            13,
+            16.3
+          ],
+          "namedNearby": [
+            "waterway:Rio dei Santi Apostoli(canal)@1m",
+            "transportation_name:Ponte San Canzian(path/steps)@2m",
+            "transportation_name:Ponte San Canzian(path/footway)@2m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d7050",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-storto",
+        "name": "Ponte Storto",
+        "basemapFeatures": [
+          5557021322
+        ],
+        "proofPixel": [
+          909,
+          433
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "The lower of the two arches on the same canal, near the Grand Canal.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            13.4,
+            6.7
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte Storto(path/steps)@4m",
+            "transportation_name:Ponte Storto(path/footway)@4m",
+            "waterway:Rio de San Marcuola(canal)@10m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#856e52",
+          "deckCentreColourToday": "#939087"
+        }
+      }
+    ],
+    "bridgeChecks": {
+      "sampled": "6 of 6",
+      "canalCutsAfter1500": "test/bridges-1500.test.js passes: every bridge lies more than 15 m from rio-de-la-crea-reopened and the other canal cuts after 1500",
+      "todayUnchanged": "Today draws the same six outlines as grey stepped stone decks (#9c958b or #939087 at the centre)."
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.3324762%2C45.4466774%2C17.6%2C60%2C200",
+      "/?view=3d&era=1500&cam=12.3255503%2C45.4428955%2C17.6%2C60%2C200",
+      "/?view=3d&era=1500&cam=12.3365286%2C45.4404145%2C17.6%2C60%2C200",
+      "/?view=3d&era=1500&cam=12.329828%2C45.443776%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.328779%2C45.447099%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.320735%2C45.445573%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.332499%2C45.445957%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.338245%2C45.440364%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.329267%2C45.442955%2C18%2C0%2C0"
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "https://archive.org/details/icampanilidivene00levi/page/n20/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n29/mode/1up",
+    "research/data/period-city/bell-towers.json",
+    "research/data/period-city/bell-tower-readings-1500.json",
+    "research/data/period-city/bridges-1500/cannaregio.json",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/period-city/bell-tower-readings-1500.json": "b97946352d5657e9c21f96d76fb68dcdc7be036d",
+    "research/data/period-city/events.json": "370d0d20be83fa347d5501d3ae7400e782542618",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "research/data/period-city/bridges-1500/cannaregio.json": "d768dcf6cb579e487cc5ecaafc15fc8af85ccb20",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut recheck · Cannaregio",
+    "date": "2026-12-10",
+    "note": {
+      "en": "On the museum’s full-resolution scan, the Madonna dell’Orto and Santi Apostoli towers stand flat-topped at their recorded pixels. The Madonna dell’Orto shaft is one closed 78.5 m² ring with a flat top at 45.33 m, and the cut roof unit clears it by 2.5 m. San Geremia’s shaft is closed under a flat top at 45.39 m. The six bridges the print draws stand on their named crossings as timber decks, and Today keeps its stone decks.",
+      "it": "Sulla scansione ad alta risoluzione del museo, i campanili della Madonna dell’Orto e dei Santi Apostoli hanno sommità piana ai pixel registrati. La canna della Madonna dell’Orto è un unico anello chiuso di 78,5 m² con sommità piana a 45,33 m, e l’unità di tetto tagliata ne resta a 2,5 m. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. I sei ponti disegnati dalla stampa stanno sui rispettivi attraversamenti come impalcati in legno, e oggi restano gli impalcati in pietra."
+    },
+    "record": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}

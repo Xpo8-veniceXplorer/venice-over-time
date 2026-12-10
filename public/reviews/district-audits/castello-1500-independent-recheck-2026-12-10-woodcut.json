@@ -1,0 +1,1071 @@
+{
+  "area": "castello",
+  "edition": "1500",
+  "key": "castello/1500",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent woodcut recheck · Castello",
+  "date": "2026-12-10",
+  "note": {
+    "en": "The Ponte San Pietro fails: its 62 m outline exceeds the deck builder’s 60 m limit, so 1500 draws it flat in stone grey, as Today does, instead of the ramped timber deck its record gives. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
+    "it": "Il ponte di San Pietro non supera la verifica: la sua sagoma di 62 m eccede il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegna piano e grigio pietra, come oggi, invece dell’impalcato in legno a rampe indicato nella scheda. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
+  },
+  "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+  "rechecks": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-09.json",
+  "method": {
+    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded.",
+    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte."
+  },
+  "failures": [
+    {
+      "feature": "ponte-san-pietro",
+      "basemapFeature": 5558362292,
+      "attributes": [
+        "height",
+        "colour"
+      ],
+      "evidence": "The record gives a timber deck rising to a raised middle (print material timber, profile ramped; height C, material B, colour C as a weathered-timber tone). The outline is 62.23 m long on its axis. bridgeDeck in src/ground-relief.js lines 197–198 steps or curves only outlines of 3 to 60 m, and a timber profile needs a stepped outline, so the deck is built flat at 0.03 m in the stone deck colour #aaa398. From a vertical camera at zoom 18 the deck centre is #6e6c6b in 1500 and in Today alike, against #8d6f50 on the other 1500 timber decks. The same ring scaled to 50 m rises 1 m as timber.",
+      "proposedFix": "In bridgeDeck, let a timber profile apply at any length, for example const stepped = length >= 3 && (length <= 60 || Boolean(timber)), so timberRise caps the ramp at 1 m; add a 62 m ramped ring to the timber-deck test in test/bridges-1500.test.js. The bake does not read these files, so no re-bake is needed."
+    }
+  ],
+  "checked": {
+    "towers": [
+      {
+        "id": "osm-1388025222-2cfa74b0165dd266",
+        "name": "San Pietro di Castello, shaft",
+        "woodcut": {
+          "proofPixel": [
+            2901,
+            930
+          ],
+          "recordedForm": "dome",
+          "inscription": null,
+          "fullResolution": true,
+          "seen": "A tall square shaft with paired lancets in two orders and a domed top on the island, left of the inscription s. petri in castello.",
+          "matchesRecord": true
+        },
+        "dated": "Levi pp. 94–95: begun 1463, completed 1473, seen in the 1500 view. san-pietro-di-castello-rebuilt (1596–1619) applies to the church outline only.",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35017/23462.pbf",
+          "editionsOfThisWall": "1500..1500",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1729",
+            "1846..c1886",
+            "1913..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 28.54,
+          "rings": 1,
+          "openings": 1,
+          "openingAreasM2": [
+            30.83
+          ],
+          "eavesOrWallTopM": 40,
+          "taperRiseM": 0,
+          "grades": "CCDDCC",
+          "evidence": "c29",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "osm-render-height",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 8,
+          "ownAreaM2": 12.35,
+          "outlineAreaM2": 59.35,
+          "ownVertexHeightsM": [
+            40.125
+          ],
+          "otherTrianglesInOutline": 6,
+          "otherHeightsM": [
+            45.125
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3589607,
+            45.4342797
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3589607%2C45.4342797%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388025222-2cfa74b0165dd266",
+              "cardTextSha256": "5b4aba144b6a67231fca9e191c35e23e18bd8af24978a492e8a8d7d38ee20ed1"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3589607%2C45.4342797%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388025222-2cfa74b0165dd266",
+              "cardTextSha256": "b7bfd2bc254fa66970345c0e39da59fb91370012f9b628d3fd5497f37a3a033b"
+            }
+          }
+        },
+        "opening": {
+          "openingM2": 30.83,
+          "filledBy": "osm-8149363962-cec2b5c6b68a35b6",
+          "openingNotUnderUpperM2": 0
+        }
+      },
+      {
+        "id": "osm-8149363962-cec2b5c6b68a35b6",
+        "name": "San Pietro di Castello, upper part",
+        "wall": {
+          "z16Tile": "public/city/tiles/16/35017/23462.pbf",
+          "editionsOfThisWall": "1500..1500",
+          "wallRunsInTiles": [
+            "1500..1500",
+            "c1729..c1886",
+            "1913..1913",
+            "1997..1997",
+            "today..today"
+          ],
+          "firstEditionDrawn": "1500",
+          "z16AreaM2": 30.83,
+          "rings": 1,
+          "openings": 0,
+          "openingAreasM2": [],
+          "eavesOrWallTopM": 45,
+          "taperRiseM": 0,
+          "grades": "CCDDCC",
+          "evidence": "c49",
+          "heightSource": "period-city-persisted",
+          "heightMethod": "osm-height",
+          "z16CapTierTopsM": []
+        },
+        "roofMesh": {
+          "ownTriangles": 6,
+          "ownAreaM2": 28.71,
+          "outlineAreaM2": 30.82,
+          "ownVertexHeightsM": [
+            45.125
+          ],
+          "otherTrianglesInOutline": 5,
+          "otherHeightsM": [
+            40.125
+          ]
+        },
+        "reader": {
+          "pickLonLat": [
+            12.3589518,
+            45.4342397
+          ],
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-8149363962-cec2b5c6b68a35b6",
+              "cardTextSha256": "3bdda7d47f6792dafe8980f0e3c69b092390c8f35a77714a99b8e960e372219f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3589518%2C45.4342397%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-8149363962-cec2b5c6b68a35b6",
+              "cardTextSha256": "dfbbcd9f4052da28844885dbef1c371adb3e5d9df40e178853788d064b9f1a47"
+            }
+          }
+        },
+        "cardNamesShaft": true,
+        "roofNote": "Levi p. 95: round cupola remade in 1670; the walls end flat and the roof is D."
+      }
+    ],
+    "bridges": [
+      {
+        "id": "ponte-al-campo-santa-giustina",
+        "name": "Ponte al campo Santa Giustina",
+        "basemapFeatures": [
+          5560298732
+        ],
+        "proofPixel": [
+          1917,
+          750
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "The lower of two flat decks on posts west of the church inscribed S. iustina.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            15.9,
+            6.3
+          ],
+          "namedNearby": [
+            "waterway:Rio de Santa Giustina(canal)@8m",
+            "waterway:Rio del Fontego(canal)@12m",
+            "waterway:Rio de San Giovanni Laterano(canal)@15m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-cavallo",
+        "name": "Ponte Cavallo",
+        "basemapFeatures": [
+          5565422132
+        ],
+        "proofPixel": [
+          1556,
+          662
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal at the corner of the campo of Santi Giovanni e Paolo.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            22.6,
+            15.1
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte Cavallo(path/steps)@1m",
+            "transportation_name:Ponte Cavallo(path/footway)@1m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-la-ca-di-dio",
+        "name": "Ponte de la Ca’ di Dio",
+        "basemapFeatures": [
+          5557940692
+        ],
+        "proofPixel": [
+          2226,
+          1042
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "rails"
+        },
+        "confidence": "high",
+        "printAtPixel": "A flat deck on posts with a rail across the canal mouth on the waterfront.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            23.9,
+            20.5
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de la Ca' di Dio(path/steps)@5m",
+            "transportation_name:Ponte de la Ca' di Dio(path/footway)@5m",
+            "waterway:Rio della Ca'di Dio(canal)@6m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-la-fava",
+        "name": "Ponte de la Fava",
+        "basemapFeatures": [
+          5561363972
+        ],
+        "proofPixel": [
+          1361,
+          710
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch, the next crossing south of the Ponte de Sant’Antonio on the same canal.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0.1,
+          "outlineBoxM": [
+            15.5,
+            10
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de la Fava(path/steps)@1m",
+            "transportation_name:Ponte de la Fava(path/footway)@1m",
+            "waterway:Rio de la Fava(canal)@3m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-la-pieta",
+        "name": "Ponte de la Pietà",
+        "basemapFeatures": [
+          5557916902
+        ],
+        "proofPixel": [
+          1861,
+          991
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "An arch along the waterfront at a canal mouth.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            23,
+            9.6
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de la Pietà(path/steps)@2m",
+            "transportation_name:Ponte de la Pietà(path/footway)@2m",
+            "waterway:Rio dei Greci(canal)@13m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-le-bande",
+        "name": "Ponte de le Bande",
+        "basemapFeatures": [
+          5563558002
+        ],
+        "proofPixel": [
+          1535,
+          784
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal west of the church inscribed S. M. formosa, level with it.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            14.2,
+            11.7
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de le Bande(path/steps)@1m",
+            "transportation_name:Ponte de le Bande(path/footway)@1m",
+            "water_name:Rio del Mondo Novo(lake)@4m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#81735a",
+          "deckCentreColourToday": "#8a8b84"
+        }
+      },
+      {
+        "id": "ponte-de-san-provolo",
+        "name": "Ponte de San Provolo",
+        "basemapFeatures": [
+          5563498822
+        ],
+        "proofPixel": [
+          1642,
+          921
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "rails"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch with a railing of posts.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            16.3,
+            8.4
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de San Provolo(path/steps)@3m",
+            "transportation_name:Ponte de San Provolo(path/footway)@3m",
+            "waterway:Rio del Vin(canal)@3m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#4b6462",
+          "deckCentreColourToday": "#4e6a6c"
+        }
+      },
+      {
+        "id": "ponte-de-san-severo",
+        "name": "Ponte de San Severo",
+        "basemapFeatures": [
+          5560967632
+        ],
+        "proofPixel": [
+          1715,
+          873
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "rails"
+        },
+        "confidence": "high",
+        "printAtPixel": "A flat deck with a railing of posts beside the church inscribed S. Severo.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            13,
+            5.9
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de San Severo(path/footway)@0m",
+            "transportation_name:Ponte de San Severo(path/steps)@0m",
+            "waterway:Rio de San Severo(canal)@15m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#846e53",
+          "deckCentreColourToday": "#918f87"
+        }
+      },
+      {
+        "id": "ponte-de-sant-antonin",
+        "name": "Ponte de Sant’Antonin",
+        "basemapFeatures": [
+          5558307542
+        ],
+        "proofPixel": [
+          1950,
+          907
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch on the Rio de la Pietà upstream of the Ponte drio la Pietà.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            15.9,
+            9.2
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de Sant'Antonin(path/footway)@1m",
+            "transportation_name:Ponte de Sant'Antonin(path/steps)@1m",
+            "waterway:Rio di San Antonin(canal)@7m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-sant-antonio",
+        "name": "Ponte de Sant’Antonio",
+        "basemapFeatures": [
+          5558493272
+        ],
+        "proofPixel": [
+          1386,
+          679
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch over the canal with the church inscribed S. Lio to the east.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            11.3,
+            18
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de Sant'Antonio(path/steps)@2m",
+            "transportation_name:Ponte de Sant'Antonio(path/footway)@2m",
+            "waterway:Rio de la Fava(canal)@14m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-de-santa-giustina",
+        "name": "Ponte de Santa Giustina",
+        "basemapFeatures": [
+          4545113942
+        ],
+        "proofPixel": [
+          1917,
+          732
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "The upper of the two flat decks on posts west of S. iustina.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            16.8,
+            11.3
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte de Santa Giustina(path/steps)@1m",
+            "transportation_name:Ponte de Santa Giustina(path/footway)@1m",
+            "waterway:Rio de Santa Giustina(canal)@33m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8c7052",
+          "deckCentreColourToday": "#9a948a"
+        }
+      },
+      {
+        "id": "ponte-dei-greci",
+        "name": "Ponte dei Greci",
+        "basemapFeatures": [
+          5558306072
+        ],
+        "proofPixel": [
+          1832,
+          906
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "rails"
+        },
+        "confidence": "medium",
+        "printAtPixel": "A thin flat deck with rail posts.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            17.6,
+            14.7
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte dei Greci(path/footway)@3m",
+            "transportation_name:Ponte dei Greci(path/steps)@3m",
+            "waterway:Rio San Provolo(canal)@3m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#4f7371",
+          "deckCentreColourToday": "#5c8a86"
+        }
+      },
+      {
+        "id": "ponte-del-mondo-novo",
+        "name": "Ponte del Mondo Novo",
+        "basemapFeatures": [
+          5563558012
+        ],
+        "proofPixel": [
+          1525,
+          762
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "none"
+        },
+        "confidence": "medium",
+        "printAtPixel": "A thin flat plank deck without rails, north of the Ponte de le Bande on the same canal.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0.1,
+          "outlineBoxM": [
+            14.2,
+            10
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte del Mondo Novo(path/steps)@2m",
+            "transportation_name:Ponte del Mondo Novo(path/footway)@2m",
+            "transportation_name:Ponte del Mondo Novo(path/pedestrian)@7m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-del-sepolcro",
+        "name": "Ponte del Sepolcro",
+        "basemapFeatures": [
+          5557921322
+        ],
+        "proofPixel": [
+          1968,
+          1004
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "An arch along the waterfront at a canal mouth.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            20.5,
+            12.1
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte del Sepolcro(path/steps)@2m",
+            "transportation_name:Ponte del Sepolcro(path/footway)@2m",
+            "waterway:Rio de la Pietà(canal)@13m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-del-vin",
+        "name": "Ponte del Vin",
+        "basemapFeatures": [
+          4528818612
+        ],
+        "proofPixel": [
+          1668,
+          980
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "high",
+        "printAtPixel": "An arch along the waterfront at a canal mouth.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            18,
+            10.9
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte del Vin(path/steps)@1m",
+            "transportation_name:Ponte del Vin(path/footway)@1m",
+            "waterway:Rio del Vin(canal)@11m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-drio-la-pieta",
+        "name": "Ponte drio la Pietà",
+        "basemapFeatures": [
+          5558311132
+        ],
+        "proofPixel": [
+          1963,
+          963
+        ],
+        "recordedPrint": {
+          "material": "unclear",
+          "profile": "arched",
+          "parapets": "unclear"
+        },
+        "confidence": "medium",
+        "printAtPixel": "An arch upstream of the Ponte del Sepolcro.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0.1,
+          "outlineBoxM": [
+            12.6,
+            4.6
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte drio la Pietà(path/steps)@1m",
+            "transportation_name:Ponte drio la Pietà(path/footway)@1m",
+            "waterway:Rio de la Pietà(canal)@19m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-lion",
+        "name": "Ponte Lion",
+        "basemapFeatures": [
+          5560371492
+        ],
+        "proofPixel": [
+          1822,
+          881
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "flat",
+          "parapets": "rails"
+        },
+        "confidence": "medium",
+        "printAtPixel": "A thin flat deck with a rail post, the next crossing north of the Ponte dei Greci.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            16.3,
+            3.8
+          ],
+          "namedNearby": [
+            "transportation_name:Ponte Lion(path/steps)@2m",
+            "transportation_name:Ponte Lion(path/footway)@2m",
+            "waterway:Rio di San Lorenzo(canal)@8m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#9c958b"
+        }
+      },
+      {
+        "id": "ponte-san-pietro",
+        "name": "Ponte San Pietro",
+        "basemapFeatures": [
+          5558362292
+        ],
+        "proofPixel": [
+          2847,
+          945
+        ],
+        "recordedPrint": {
+          "material": "timber",
+          "profile": "ramped",
+          "parapets": "rails"
+        },
+        "confidence": "high",
+        "printAtPixel": "A long deck on piles with rails, rising from both banks to a raised middle and landing beside the church and bell tower of San Pietro.",
+        "printMatchesRecord": true,
+        "basemap": {
+          "class": "bridge",
+          "outlineCentreOffsetM": 0,
+          "outlineBoxM": [
+            60.7,
+            19.7
+          ],
+          "namedNearby": [
+            "waterway:Canale di San Pietro(canal)@11m",
+            "waterway:Rio de le Vergini(canal)@23m",
+            "transportation_name:Ponte San Pietro(path/footway)@26m"
+          ]
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "B",
+          "colour": "C",
+          "date": "B"
+        },
+        "app": {
+          "deckCentreColour1500": "#6e6c6b",
+          "deckCentreColourToday": "#6e6c6b"
+        }
+      }
+    ],
+    "bridgeChecks": {
+      "sampled": "18 of 18",
+      "failed": [
+        "ponte-san-pietro"
+      ],
+      "canalCutsAfter1500": "test/bridges-1500.test.js passes: every bridge lies more than 15 m from arsenale-isolotto-removed and the other canal cuts after 1500",
+      "todayUnchanged": "Today draws the same outlines as grey stepped stone decks; the Ponte San Pietro is flat and grey in both editions."
+    }
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.3589416%2C45.4342489%2C17.6%2C60%2C330",
+      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C17.5%2C55%2C20",
+      "/?view=3d&era=today&cam=12.358275%2C45.434488%2C17.5%2C55%2C20",
+      "/?view=3d&era=1500&cam=12.345779%2C45.43797%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.341128%2C45.439557%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.348083%2C45.433468%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.337596%2C45.437069%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.344408%2C45.434014%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.340608%2C45.43685%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.342166%2C45.434953%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.343255%2C45.436184%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.346063%2C45.435563%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.337805%2C45.437688%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.345811%2C45.438196%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.344336%2C45.43573%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.340415%2C45.437181%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.345411%2C45.433931%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.342284%2C45.433854%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.345666%2C45.434706%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.344408%2C45.436167%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C18%2C0%2C0"
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n96/mode/1up",
+    "research/data/period-city/bell-towers.json",
+    "research/data/period-city/bell-tower-readings-1500.json",
+    "research/data/period-city/bridges-1500/castello.json",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/period-city/bell-tower-readings-1500.json": "b97946352d5657e9c21f96d76fb68dcdc7be036d",
+    "research/data/period-city/events.json": "370d0d20be83fa347d5501d3ae7400e782542618",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "research/data/period-city/bridges-1500/castello.json": "14f980b70be369aa41219e5008f2a8cf17df3568",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a"
+  },
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent woodcut recheck · Castello",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The Ponte San Pietro fails: its 62 m outline exceeds the deck builder’s 60 m limit, so 1500 draws it flat in stone grey, as Today does, instead of the ramped timber deck its record gives. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
+      "it": "Il ponte di San Pietro non supera la verifica: la sua sagoma di 62 m eccede il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegna piano e grigio pietra, come oggi, invece dell’impalcato in legno a rampe indicato nella scheda. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
+    },
+    "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}
