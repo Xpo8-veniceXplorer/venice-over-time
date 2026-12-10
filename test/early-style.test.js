@@ -51,6 +51,113 @@ test('textures load as one version per zoom range, and only where the browser ca
   }
 })
 
+test('the medieval city’s open ground reads at street scale, with planted ground where records name it', () => {
+  const image = (layer, properties) => createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+    .value.evaluate({ zoom: 16 }, { type: 3, properties }).name
+  const passes = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 16 }, { type: 3, properties })
+  for (const era of ['c1200', 'c1346']) {
+    const style = withTextures(() => earlyStyle(era))
+    const layer = id => style.layers.find(item => item.id === id)
+    const site = id => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id).properties
+    assert.equal(image(layer('early-texture-ground'), {}), 'lagoon:ground', era)
+    assert.equal(layer('early-texture-settled'), undefined, era)
+    const garden = site('medieval-san-giorgio-monastic-ground')
+    const market = site('medieval-rialto-market-open')
+    assert.ok(passes(layer('early-site-texture-plot'), garden) && !passes(layer('early-site-texture-ground'), garden), era)
+    assert.ok(passes(layer('early-site-texture-ground'), market) && !passes(layer('early-site-texture-plot'), market), era)
+    assert.ok(passes(layer('early-block-texture-plot'), { kind: 'open-plot' }), era)
+    assert.ok(!passes(layer('early-block-texture-plot'), { kind: 'roof-unit' }), era)
+    // Over the plot tint and under the houses.
+    const ids = style.layers.map(item => item.id)
+    assert.ok(ids.indexOf('early-block-plots') < ids.indexOf('early-block-texture-plot-far'), era)
+    assert.ok(ids.indexOf('early-block-texture-plot') < ids.indexOf('early-block-volume'), era)
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840']) {
+    const ids = withTextures(() => earlyStyle(era)).layers.map(layer => layer.id)
+    assert.ok(ids.includes('early-texture-settled'), era)
+    assert.ok(!ids.some(id => /texture-(ground|plot)/.test(id)), era)
+  }
+  // The 1500 terrain reference keeps the settled texture.
+  const reference = withTextures(() => earlyStyle('c1346', { terrainReference: true })).layers.map(layer => layer.id)
+  assert.ok(reference.includes('early-texture-settled') && !reference.some(id => /texture-(ground|plot)/.test(id)))
+})
+
+test('the medieval city meets the water at built banks while lagoon shores stay soft', () => {
+  const passes = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 16 }, { type: 3, properties })
+  for (const era of ['c1200', 'c1346']) {
+    const style = withTextures(() => earlyStyle(era))
+    const layer = id => style.layers.find(item => item.id === id)
+    const zone = name => style.sources['early-landscape'].data.features.find(({ properties }) => properties.zone === name).properties
+    const city = [zone('rivoalto-south'), style.sources['early-landscape'].data.features
+      .find(({ properties }) => properties.zone.startsWith('built-ground-') && properties.classification === 'land').properties]
+    const torcello = zone('torcello-cathedral-ground')
+    for (const properties of city) {
+      assert.ok(passes(layer('early-quay-edge'), properties), `${era} ${properties.zone}`)
+      for (const id of ['early-shallows-0', 'early-shallows-5', 'early-ground-fade', 'early-landscape-ink']) {
+        assert.ok(!passes(layer(id), properties), `${era} ${id} ${properties.zone}`)
+      }
+      // The ground itself still draws.
+      assert.ok(passes(layer('early-ground'), properties), `${era} ${properties.zone}`)
+    }
+    const lagoonMarsh = style.sources['early-landscape'].data.features.find(({ properties }) =>
+      properties.classification === 'marsh' && !properties.zone.startsWith('built-ground-') && properties.zone !== 'rivoalto-flats').properties
+    for (const properties of [torcello, lagoonMarsh]) {
+      assert.ok(!passes(layer('early-quay-edge'), properties), `${era} ${properties.zone}`)
+      assert.ok(passes(layer('early-shallows-0'), properties) && passes(layer('early-ground-fade'), properties), `${era} ${properties.zone}`)
+    }
+    // At working water the Rivoalto flats lie submerged beside the banks: they keep their shallows towards
+    // open water but no longer fade over the built ground, and the bank shade shows over them.
+    const flats = zone('rivoalto-flats')
+    assert.equal(flats.classification, 'mudflat', era)
+    assert.ok(passes(layer('early-shallows-0'), flats) && !passes(layer('early-ground-fade'), flats), era)
+    assert.ok(!passes(layer('early-quay-mask'), flats), era)
+    // The bank shade draws over the ground, and the dry ground over its landward half.
+    for (const properties of [...city, torcello, lagoonMarsh]) assert.ok(passes(layer('early-quay-mask'), properties), properties.zone)
+    const ids = style.layers.map(item => item.id)
+    assert.ok(ids.indexOf('early-ground') < ids.indexOf('early-quay-edge'), era)
+    assert.equal(ids.indexOf('early-quay-mask'), ids.indexOf('early-quay-edge') + 1, era)
+    assert.ok(ids.indexOf('early-quay-mask') < ids.indexOf('early-texture-ground-far'), era)
+    // Inspection views keep their ink on the city and draw no bank shade.
+    const review = earlyStyle(era, { grade: 'position' })
+    assert.ok(passes(review.layers.find(item => item.id === 'early-landscape-ink'), city[0]), era)
+    assert.ok(!review.layers.some(item => item.id.startsWith('early-quay-')), era)
+    // Faded out zoomed out, where its minimum width would exceed the ground it edges.
+    const opacity = createExpression(layer('early-quay-edge').paint['line-opacity']).value
+    assert.equal(opacity.evaluate({ zoom: 13 }), 0)
+    assert.equal(opacity.evaluate({ zoom: 15 }), 1)
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840']) {
+    assert.ok(!withTextures(() => earlyStyle(era)).layers.some(layer => layer.id === 'early-quay-edge'), era)
+  }
+  assert.ok(!earlyStyle('c1346', { terrainReference: true }).layers.some(layer => layer.id === 'early-quay-edge'))
+})
+
+test('evidence markers glow on the open lagoon but stay faint dashed outlines inside the medieval city', () => {
+  const passes = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 16 }, { type: 3, properties })
+  const outline = (layer, properties) => createExpression(layer.paint['fill-outline-color']).value
+    .evaluate({ zoom: 16 }, { type: 3, properties })
+  const style = withTextures(() => earlyStyle('c1346'))
+  const layer = id => style.layers.find(item => item.id === id)
+  const site = id => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id).properties
+  const city = site('medieval-zanipolo-gothic-works')
+  for (const lagoon of [site('ammiana-benedictine-site'), site('medieval-murano-furnace-workshops'), site('medieval-sant-elena-site')]) {
+    assert.ok(passes(layer('early-site-marker-halo'), lagoon) && passes(layer('early-site-marker-edge'), lagoon), lagoon.id)
+    assert.ok(!passes(layer('early-site-marker-edge-city'), lagoon), lagoon.id)
+    assert.ok(Color.parse(outline(layer('early-site'), lagoon)).a > 0, lagoon.id)
+  }
+  assert.ok(!passes(layer('early-site-marker-halo'), city) && !passes(layer('early-site-marker-edge'), city))
+  assert.ok(passes(layer('early-site-marker-edge-city'), city))
+  assert.deepEqual(layer('early-site-marker-edge-city').paint['line-dasharray'], [3, 2])
+  // No solid fill outline under the dashes.
+  assert.equal(Color.parse(outline(layer('early-site'), city)).a, 0)
+  // Earlier editions and inspection views draw no dashed city edge, and inspection views keep the solid fill outline.
+  for (const other of [withTextures(() => earlyStyle('c700')), earlyStyle('c1346', { grade: 'position' })]) {
+    assert.ok(!other.layers.some(item => item.id === 'early-site-marker-edge-city'))
+  }
+  const review = earlyStyle('c1346', { grade: 'position' })
+  assert.ok(Color.parse(outline(review.layers.find(item => item.id === 'early-site'), city)).a > 0)
+})
+
 test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
   const style = withTextures(() => earlyStyle('c1200'))
   const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value
@@ -198,7 +305,8 @@ test('medieval canal mouths share the basin color and use separate bank lines', 
       const ink = layer('early-landscape-ink')
       assert.ok(!passes(ink, basin, 3) && !passes(ink, canal, 3) && !passes(ink, giudecca, 3))
       assert.equal(paint(layer('early-landscape'), 'fill-color', giudecca), color)
-      assert.ok(passes(ink, bank, 3))
+      // The city's own banks take the quay edge instead of ink.
+      assert.ok(passes(layer('early-quay-edge'), bank, 3) && !passes(ink, bank, 3))
       const waterways = ['medieval-grand-canal']
       if (era === 'c1200') waterways.push('medieval-cannaregio-channel')
       for (const id of waterways) {
