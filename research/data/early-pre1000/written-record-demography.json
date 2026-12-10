@@ -1,0 +1,1043 @@
+{
+  "id": "pre1000-written-record-demography",
+  "title": "Written record and population, 400 to c. 1100: source register",
+  "theme": "What chronicles, charters, tax and subscriber lists, fleets and modern estimates say about how many people and houses stood in the Rialto archipelago and the lagoon from c. 700 to c. 1100.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "john-deacon-monticolo-1890",
+      "citation": "Giovanni Diacono, Cronaca veneziana (Istoria Veneticorum), in G. Monticolo (ed.), Cronache veneziane antichissime I, Fonti per la storia d'Italia 9, Roma 1890",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Written c. 1000-1008, the chronicle calls Rivoalto the island to which peoples came last to live ('ad extremum licet populi ad habitandum confluerent') but now the richest, distinguished by the beauty of its churches and its houses ('non solum ecclesiarum set domorum decoritate').",
+          "locator": "p. 65 (island list, pp. 63-66)",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Supports a well-built Rialto at c. 1000; argues that Rialto was a late, small settlement at c. 700."
+        },
+        {
+          "claim": "After the eclipse of 5 May 840 the doge sent 60 warships ('sexaginta bellicosas naves') to Taranto; almost all the Venetians were captured or killed ('pene omnes Venetici capti et interfecti sunt'). A year earlier more than a hundred Venetians died fighting the Slav Diudit.",
+          "locator": "pp. 113-114",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Fleet of 60 warships in 840; with 20-50 men a ship (assumption, D) about 1,200-3,000 men from the whole duchy."
+        },
+        {
+          "claim": "Two 'zalandriae' were built c. 852, warships 'quales numquam apud Veneciam antea fuit': the earlier warships were smaller than Byzantine chelandia.",
+          "locator": "p. 115",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Caps the crew assumption for 840 below the 108-160 men of a Byzantine chelandion."
+        },
+        {
+          "claim": "Under Orso I (864-881) men received licence to reclaim marsh at Rivoalto and to build houses 'contra orientem', and the island of Dorsoduro was laid out on his advice.",
+          "locator": "pp. 126-127",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Eastern Rialto and Dorsoduro were still marsh at c. 840; growth there is after 864. Do not mass houses there at c. 840."
+        },
+        {
+          "claim": "Fleets: Orso I with 30 ships against Slav raiders (864-881); Pietro I Candiano with 12 ships (887); 33 'gumbariae' sent twice against the Narentans (948); 'omnis Veneticorum multitudo' sailed to Ravenna with almost 300 ships (959); ten ships 'hominibus onerate' detached in the Dalmatian expedition of 1000, whose total is not given.",
+          "locator": "pp. 122, 128, 136, 138, 158",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Fleet sizes per date for scene dressing (boats at the bank): tens of warships at c. 840-950; the 959 figure counts every boat of a festive convoy."
+        },
+        {
+          "claim": "A flood c. 885-886 entered all churches and houses ('omnes ecclesias sive domos penetrarent').",
+          "locator": "p. 128",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Houses stood low on the banks; floor levels near water level in c. 840-900."
+        },
+        {
+          "claim": "In the ninth year of his rule (896-897) Pietro Tribuno began to build a 'civitas' at Rivoalto; its wall ran 'a capite rivuli de Castello usque ad ecclesiam sancte Marie, que de Iubianico dicitur', and an iron chain ran from the wall's end to the bank of San Gregorio across the canal.",
+          "locator": "p. 131",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Bounds of the 897 civitas: from the head of the rio di Castello to Santa Maria Zobenigo; Monticolo's note reads 'Castello' as Olivolo."
+        },
+        {
+          "claim": "In 976 the rebels fired 'propinquas domos, quae e contra palatium citra rivolum consistebant'; the palace, San Marco, San Teodoro, Santa Maria Iubanico and 'plus quam trecente mansiones' burned that day.",
+          "locator": "p. 139",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "More than 300 houses in the ducal quarter by 976: the only house count before 1100. With Dorigo's location, at least 20-50 houses per ha over 6-15 ha."
+        },
+        {
+          "claim": "The opening calls the island Venice the land the people inhabit 'multitudine populi feliciter', the same topos as the Translatio Marci.",
+          "locator": "p. 59",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Rhetoric only; no modelling value."
+        }
+      ],
+      "limits": "Edition of 1890 with Monticolo's notes; the chronicle was written c. 1000-1008, so every statement about the 9th century is at one remove. Gives no measurements."
+    },
+    {
+      "id": "john-deacon-berto-1999-alim",
+      "citation": "Iohannes Diaconus, Istoria Veneticorum, ed. L. A. Berto (Bologna 1999), page 162 as transcribed by ALIM (Archivio della Latinità Italiana del Medioevo)",
+      "url": "http://alim.dfll.univr.it/alim/letteratura.nsf/(testiID)/E9D752B6083AB210C12572FF006CB530!opendocument",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Berto's critical text of the 976 revolt reads the same as Monticolo: 'propinquas domos, quae e contra palatium citra rivolum consistebant' and 'plus quam trecente mansiones eo die urerentur'; the doge's and his son's bodies were taken 'exigua nave ad macelli forum'.",
+          "locator": "Berto ed., p. 162, ch. 12-13",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Confirms the wording of the 300-house figure in the modern edition."
+        }
+      ],
+      "limits": "Only this page was read; Berto's translation and commentary were not."
+    },
+    {
+      "id": "chronicon-altinate-1845",
+      "citation": "La cronaca veneta detta Altinate (Chronicon Altinate, Origo civitatum Italiae seu Venetiarum), in Archivio storico italiano VIII, Firenze 1845",
+      "url": "https://archive.org/details/lacronacaveneta00zongoog",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Book III lists about 35 churches built in Rialto by named tribunician families 'qui de Civitate nova Eracliana et de Equilo castello exierunt, et in Rivoalto se congregaverunt', who 'fecerunt has totas ecclesias puleras, et palatia multa'. Among them San Marcuola (in Luprio), Santi Apostoli, Santa Sofia, San Tomà, San Benedetto, San Salvador, San Demetrio (San Bartolomeo), Santa Maria Zobenigo, San Maurizio, San Giorgio, San Servolo, San Vitale, San Samuele, Santa Margherita, San Pantalon, San Polo, San Giacomo, Sant'Agostin, Sant'Apollinare, San Silvestro, San Paternian, San Moisè (with a walled vineyard), San Zaccaria and Sant'Ilario (Giovanni Particiaco), San Teodoro and Santi Menna e Geminiano near the palace (Narses), San Giovanni in Bragora.",
+          "locator": "Liber tertius, pp. 81-83",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Tradition only: a list of candidate early churches for labels. It dates nothing; do not place churches from it in c. 700 or c. 840."
+        },
+        {
+          "claim": "After the fall of Cittanova all its inhabitants came to Rialto and 'aedificaverunt ecclesias multas et palacia pulchra', leaving only freedmen, slaves and vine-dressers behind.",
+          "locator": "pp. 93-94",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Tradition of migration into Rialto from Cittanova; no date or number."
+        },
+        {
+          "claim": "Torcello tradition: the tribune Aurius named settlement 'vici' after Altino's gates (Maiorbio, Constanciaco, Amianae) and the dwellings next to the basilica 'Rota'.",
+          "locator": "pp. 117-122",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Labels only (northern lagoon)."
+        }
+      ],
+      "limits": "A 12th-13th-century compilation; the church list is a family-glory tradition. Read in the 1845 edition, not Cessi's 1933 edition or Simonsfeld's MGH text."
+    },
+    {
+      "id": "dandolo-chronica-ris-12-1",
+      "citation": "Andrea Dandolo, Chronica per extensum descripta, ed. E. Pastorello, Rerum Italicarum Scriptores XII/1, Bologna 1938-1958",
+      "url": "https://archive.org/details/rerumitalicarums121card",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Dandolo copies John the Deacon for the 60 warships at Taranto and for the 976 fire ('plus quam iii[c] mansiones'), adding only that the arson followed Pietro Orseolo's advice 'ut ait Petrus Damianus'.",
+          "locator": "pp. 150, 179",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "Not an independent witness for the numbers; cite John the Deacon."
+        }
+      ],
+      "limits": "1340s chronicle; derivative for these events."
+    },
+    {
+      "id": "pactum-lotharii-840-fim",
+      "citation": "Pactum Lotharii, 22/23 February 840, Pavia, ed. Fontes Istrie medievalis 2, doc. 840_PL",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 'populus Veneticorum' is listed as the inhabitants of 18 places, Rivoalto and the castle of Olivolo first, then Murano, Malamocco, Albiola, Chioggia, Brondolo, Fossone, Loreo, Torcello, Ammiana, Burano, Cittanova, Fine, Equilo, Caorle, Grado and Cavarzere; the people of Chioggia are to return to their places to live (c. 32). No number of people, houses or ships is given.",
+          "locator": "preamble; cc. 24, 32",
+          "evidence": "document",
+          "grade": "A",
+          "modelUse": "Presence and rank of the communities at 840; no density value."
+        }
+      ],
+      "limits": "Two late copies; the FIM edition notes that later pacts were used to emend it."
+    },
+    {
+      "id": "placitum-rizana-804-fim",
+      "citation": "Placitum of Rižana (Risano), 804, ed. Fontes Istrie medievalis 2, doc. 804_PR",
+      "url": "https://fontesistrie.eu/804_PR",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The envoys chose 172 'homines capitaneos' from all the Istrian towns and castles; the Istrian towns paid 344 mancosi a year to the palace (Pola and Parenzo 66 each, Trieste 60); the fisc at Istrian Cittanova had more than 200 coloni. The Istrians say their Venetian and Dalmatian neighbours mock them.",
+          "locator": "text, cap. VIIII and complaint",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "Comparison only: a whole province sent 172 sworn men; no Venetian numbers."
+        }
+      ],
+      "limits": "Concerns Istria, not the lagoon."
+    },
+    {
+      "id": "saame-venezia-4-will-829",
+      "citation": "Will of Giustiniano Particiaco, [829] 31 August, Rialto, ed. SAAME, Documenti veneziani, Venezia 4 (CE I.53)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The doge's estate lies at Equilo, Cittanova, Litus Bovense, Torcello, Vinea Contra and in fifteen 'massariciae' in the county of Treviso, with houses, courts, gardens, vineyards, stables, mills and boats. In Rialto only 'portione solo terre vel case nostre ubi residere videmur' is named. 1,200 pounds are tied up 'si salva de navigacione reversa fuerint'; all slaves are freed.",
+          "locator": "text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Against density at c. 829: the doge, of perhaps the richest family of the duchy, held almost nothing in Rialto but his own house and ground."
+        }
+      ],
+      "limits": "Dating very uncertain (SAAME n. 1); 14th-century copy."
+    },
+    {
+      "id": "saame-venezia-5-will-853",
+      "citation": "Will of Orso, bishop of Olivolo, February 853, Rialto, ed. SAAME, Documenti veneziani, Venezia 5 (CE I.60)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "San Lorenzo is left 'cum casa, sol terre, cum vineas muris vallatas et per circuitum ibidem factum'; Orso built the cathedral of San Pietro and leaves 300 pounds of silver for its repair; San Severo is joined to San Lorenzo; the doge signs 'cum consensum populi Venecie'.",
+          "locator": "text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "San Lorenzo at c. 840-853: one house with walled vineyards, not a dense cluster."
+        }
+      ],
+      "limits": "11th-century copy; Pozza doubts the San Severo clause."
+    },
+    {
+      "id": "saame-venezia-22-decima-978",
+      "citation": "Decima list of Pietro I Orseolo, 978 January-August, Rialto, ed. SAAME, Documenti veneziani, Venezia 22 (CE II.57)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-22/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The doge and his primates demand the decima 'per unumquemque, qui datum non habebant': five names, paying in kind (scaramangia garments, 40 modia of lime). SAAME's note: the decimum was the only direct tax of the 10th-11th centuries and was paid once in a lifetime.",
+          "locator": "text and note 3",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "The tithe lists are arrears lists of a once-in-a-lifetime levy: never convert their counts into households."
+        }
+      ],
+      "limits": "Fragment; 14th-century copy."
+    },
+    {
+      "id": "saame-venezia-23-decima-978-979",
+      "citation": "Decima list of Vitale Candiano, 978-979, ed. SAAME, Documenti veneziani, Venezia 23 (CE II.58)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-23/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Eighteen payers who had not yet paid 'pro salvatione patrie'; several 'de Methamauco', one 'de Castello, habitator Methamauci', one 'de Aybolas'.",
+          "locator": "text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Locality tags show Malamocco still a large centre c. 979."
+        }
+      ],
+      "limits": "16th-century copy; date uncertain."
+    },
+    {
+      "id": "saame-venezia-24-decima-979-991",
+      "citation": "Decima list of Tribuno Memmo, 979-991, ed. SAAME, Documenti veneziani, Venezia 24 (CE II.59)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-24/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "About seventy payers (Castagnetti counts 73), many 'de Methamauco', one each of Torcello, Costanziaco, Murano ('de Amorianas'), Equilo and Ravenna; freedmen of named patrons; trades ('carbonario', 'texerio'); one 'de rivo de sancto Laurentio' and a freedman of a priest 'de sancto Iacobo'.",
+          "locator": "text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Freedmen and craftsmen among Rialto property holders: a mixed, partly servile urban population at c. 1000."
+        }
+      ],
+      "limits": "16th-century copy; the SAAME transcription repeats four entries."
+    },
+    {
+      "id": "saame-venezia-25-san-giorgio-982",
+      "citation": "Grant of San Giorgio to the monk Giovanni Morosini, 20 December 982, Rialto, ed. SAAME, Documenti veneziani, Venezia 25 (CE II.61)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-25/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The doge acts with the patriarch, bishops, 'cunctis primatibus seu et populo Venecie, quorum manus obtimorum partim' signed: about a hundred subscriptions (SAAME), 126 persons (Castagnetti), including two 'de Castello', one 'de Metamauco', one 'de Torcello' and one 'da Spinale'. The grant covers the church, a vineyard, marshes, a lake and a ducal mill, and two tide mills on the 'rivo Businiaco' whose millers live there.",
+          "locator": "text and note 7",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "San Giorgio at c. 1000: church, vineyard, marsh, lake and mills, not houses. A 'da Spinale' may point to Spinalunga (Giudecca); unverified."
+        }
+      ],
+      "limits": "Copy of 1063; subscriber order confused by the copyist."
+    },
+    {
+      "id": "tafel-thomas-1856-urkunden-1",
+      "citation": "G. L. F. Tafel and G. M. Thomas (eds.), Urkunden zur älteren Handels- und Staatsgeschichte der Republik Venedig I (814-1205), Wien 1856",
+      "url": "https://archive.org/details/bub_gb_8UHhAQi02TIC",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 960 decree against the slave trade prints about 44 subscribers; the 971 promise against selling timber and arms to the Saracens was made 'astante in eorum praesentia magna parte populi, maiores videlicet, mediocres et minores' and prints 79 subscriptions, one of them 'Joannis, filii Dominici Pauli de Dorsoduro'; three ships already hired for Tripoli and Mahdia were allowed to sail with small woodwork.",
+          "locator": "docs. XIII-XIV",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "A named resident of Dorsoduro in 971: Dorsoduro inhabited by c. 1000."
+        }
+      ],
+      "limits": "Edition from the Codex Trevisaneus; Castagnetti counts about 65 subscribers in 960 from Cessi's text, so this print is incomplete."
+    },
+    {
+      "id": "mgh-constitutiones-1-weiland-1893",
+      "citation": "L. Weiland (ed.), Constitutiones et acta publica imperatorum et regum I (911-1197), MGH Legum sectio IV, Hannover 1893",
+      "url": "https://archive.org/details/constitutioneset01weil",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The pacts list the 'populus Venetiarum' by place: 967 (doc. 14) Rialto, Olivolo, Murano, Malamocco, Albiola, Torcello, Ammiana, Burano, Cittanova, Equilo, Caorle, Bibione, Grado, Cavarzere, Loreo; 983 (doc. 18) drops Olivolo, Albiola and Bibione and adds Chioggia, Brondolo and Fine; 1094/5 (doc. 72) adds Pellestrina; 1111 (doc. 102) adds Mazzorbo, Costanziaco and 'Babienses'.",
+          "locator": "docs. 14, 18, 72, 102",
+          "evidence": "document",
+          "grade": "A",
+          "modelUse": "Olivolo counts as part of Rialto from 983; Mazzorbo and Costanziaco appear as communities only in the 12th century."
+        }
+      ],
+      "limits": "Lists of communities, not of people."
+    },
+    {
+      "id": "gloria-1877-codice-diplomatico-padovano",
+      "citation": "A. Gloria (ed.), Codice diplomatico padovano dal secolo sesto a tutto l'undecimo, Venezia 1877",
+      "url": "https://archive.org/details/codicediplomati00glorgoog",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "On 2 April 1067 the gastald Marino and 'toto populo de ambarum Clugias ... a maximo usque ad minimum' settle a boundary with 'Petro Ursiolo de confinio sancti Salvatoris': the earliest confinium found by Castagnetti.",
+          "locator": "doc. of 2 April 1067",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Parish districts (confinia) exist at Rialto by 1067, ten years before Dorigo's first mention."
+        }
+      ],
+      "limits": "OCR copy; the document number reads 199 in the scan, 197 in Castagnetti's citation."
+    },
+    {
+      "id": "dai-historywalks-translation",
+      "citation": "Constantine VII Porphyrogenitus, De Administrando Imperio, ch. 27-28, trans. R. J. H. Jenkins (Washington 1967), as reproduced by History Walks in Venice",
+      "url": "https://historywalksvenice.com/translation/de-administrando-imperio/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "c. 950: the doge's city lies in the sea; the Venetian 'cities' include 'the great trading station of Torcello' and 'Rivalto ... where the doge of Venice has his seat'. Refugees from Attila built huts on the islands. The Venetians pay 36 pounds of uncoined silver a year to the ruler of the kingdom of Italy.",
+          "locator": "ch. 27-28",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Torcello still the main trading place c. 950; Rialto the seat of power. No numbers of people or houses."
+        }
+      ],
+      "limits": "Constantinopolitan view, mixing legend with report."
+    },
+    {
+      "id": "translatio-marci-historywalks-latin",
+      "citation": "Translatio Marci evangelistae Venetias, ed. E. Colombi (Hagiographica 17, 2010), Latin text as reproduced by History Walks in Venice",
+      "url": "https://historywalksvenice.com/translation/translatio-marci-evangelistae-venetias-latin/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ten Venetian ships ('naves ... decem erant') carrying 'omnes pariter nobiles viri' were at Alexandria in 828; the relic was carried to the palace and up the 'cenaculi scala'. The islands are inhabited 'multitudine populi feliciter'.",
+          "locator": "II.3, IX.3, XVI.4",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "A trading fleet of about ten ships in 828; the palace had an upper floor."
+        }
+      ],
+      "limits": "Late 10th-century text by most datings."
+    },
+    {
+      "id": "honorantie-papie-acdh",
+      "citation": "Instituta regalia et ministeria camerae regum Longobardorum et Honorantiae civitatis Papiae (1010-1030), ch. 4-5, MGH SS 30.2 p. 1453, excerpt in the ACDH 'MMP' database",
+      "url": "https://mmp.acdh-dev.oeaw.ac.at/archiv/stelle/detail/971",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Of the Venetians: 'illa gens non arat, non seminat, non vindemiat'; they may buy grain and wine in every port; 'multi divites negociatores Venetorum' came to Pavia.",
+          "locator": "ch. 4-5, p. 1453",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "A population fed by trade, not by its own fields, c. 1000-1030: supports a dense, non-agrarian core; argues against large fields in the scene."
+        }
+      ],
+      "limits": "Excerpt only; the full chapter with the Venetian payments was not read."
+    },
+    {
+      "id": "annales-regni-francorum-kurze-1895",
+      "citation": "Annales regni Francorum, ed. F. Kurze, MGH SRG 6, Hannover 1895",
+      "url": "https://archive.org/details/annalesregnifran00anna",
+      "access": "partial",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "In 810 Pippin attacked 'Venetiam bello terra marique' and received Venetia and its dukes in surrender; in 811 Charlemagne gave Venetia back to Nicephorus. No number of people, ships or houses.",
+          "locator": "a. 810-811, pp. 132-133",
+          "evidence": "chronicle",
+          "grade": "-",
+          "modelUse": "No density value; dates the war that moved the seat to Rialto."
+        }
+      ],
+      "limits": "Frankish court view."
+    },
+    {
+      "id": "buringh-2021-dataset",
+      "citation": "E. Buringh, European urban population, 700-2000, DANS dataset, 2021",
+      "url": "https://doi.org/10.17026/dans-xzy-u62q",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Venice (Venezia) rows: 700 = 3k 'proxied' with the note 'wikipedia: probably founded c. 421'; 800 = 5k 'imputed' (note: 8th-century episcopal and ducal seat); 900 = 9k, 1000 = 17k, 1100 = 29k, 1200 = 47k, all 'imputed' with no note; 1300 = 90k from Russell's 324 ha and Chandler and Fox's 30k males.",
+          "locator": "rows 'Venezia' 700-1300",
+          "evidence": "estimate",
+          "grade": "-",
+          "modelUse": "Do not use as evidence: the 700 anchor is the 421 founding legend and every value from 800 to 1200 is interpolated."
+        },
+        {
+          "claim": "Comparison rows (same method): Torcello absent; Chioggia 1-3k; Pavia 3k (700), 13k (1000); Ravenna 12k; Verona 5k (700), 16k (1000); Amalfi 12k (1000).",
+          "locator": "rows for those towns",
+          "evidence": "estimate",
+          "grade": "-",
+          "modelUse": "Order-of-magnitude comparison only."
+        }
+      ],
+      "limits": "Read from the dataset file downloaded in round 1. Imputed values carry no Venice-specific evidence."
+    },
+    {
+      "id": "buringh-2021-article",
+      "citation": "E. Buringh, 'The Population of European Cities from 700 to 2000', Research Data Journal for the Humanities and Social Sciences 6 (2021)",
+      "url": "https://doi.org/10.1163/24523666-06010003",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Missing values are imputed by a uniform geometric growth rate between two dated values; a town's first mention gets a default of 1k (500-1,400 people). Proxies: 100 people per ha on average (50-200), 400-450 people per parish, 4-5.5 people per household or hearth, 5-6 inhabitants per potential soldier.",
+          "locator": "sections 3.1-3.2",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Conversion factors used in this note: 4-6 people per house, 400-450 per parish, 5-6 per man of fighting age."
+        }
+      ],
+      "limits": "Method paper; no Venice discussion."
+    },
+    {
+      "id": "chandler-1987-reba-2016-data",
+      "citation": "M. Reba, F. Reitsma and K. C. Seto, Chandler population data (digitized from T. Chandler, Four Thousand Years of Urban Growth, 1987), figshare 2016",
+      "url": "https://doi.org/10.6084/m9.figshare.2059494",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Chandler's Venice: 37,500 in 906; 45,000 in 1000; 55,000 in 1100; 60,000 in 1150; 70,000 in 1200; 110,000 in 1300. Comparison: Pavia 30,000 and Milan 30,000 in 1000; Amalfi 35,000 in 1000.",
+          "locator": "chandlerV2.csv, row 'Venice'",
+          "evidence": "estimate",
+          "grade": "D",
+          "modelUse": "Upper bound in the literature; 2.6 times Buringh at 1000. Method unknown, so no weight in the model."
+        }
+      ],
+      "limits": "Chandler's notes and sources for Venice were not read."
+    },
+    {
+      "id": "reba-2016-spatializing-urbanization",
+      "citation": "M. Reba, F. Reitsma and K. C. Seto, 'Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000', Scientific Data 3 (2016) 160034",
+      "url": "https://doi.org/10.1038/sdata.2016.34",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The dataset transcribes Chandler's and Modelski's tables as published; it adds geocoding and a certainty ranking for the location, not for the population figure.",
+          "locator": "Methods",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Chandler's numbers are reproduced, not checked."
+        }
+      ],
+      "limits": "Data descriptor."
+    },
+    {
+      "id": "treccani-venezia-enciclopedia-italiana",
+      "citation": "'Venezia', Enciclopedia Italiana, Roma 1937",
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-Italiana)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Venice had 133,000 inhabitants in 1338.",
+          "locator": "La popolazione",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Upper anchor for growth after 1100."
+        }
+      ],
+      "limits": "Encyclopaedia statement without method."
+    },
+    {
+      "id": "calaon-2013-torcello-abitata",
+      "citation": "D. Calaon, Quando Torcello era abitata, Regione del Veneto, Venezia 2013",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Of the 32 ha of the Torcello, Mazzorbo and Burano islands only about 8 ha were usable and just under 5 ha buildable; 5 ha hold at most 600 houses, equal to 2,500-3,000 inhabitants.",
+          "locator": "p. 73",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "4.2-5.0 people per house; up to 120 houses per ha of buildable ground in a dense 10th-11th-century lagoon centre."
+        }
+      ],
+      "limits": "Round-1 source of the northern-lagoon theme; the figure is the author's maximum."
+    },
+    {
+      "id": "castagnetti-1992-insediamenti-populi",
+      "citation": "A. Castagnetti, 'Insediamenti e populi', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Decima lists: 5 names (976-978), 18 (978-979, a third outside Rialto), 73 (979-991, 26% outside Rialto, two thirds of those from Malamocco), over 100 (994-1008, 30% outside Rialto). Payers live in the Rialto group, Malamocco and the Torcello group; only four in Equilo and Grado; none in Cittanova, Pellestrina, Chioggia, Loreo or Cavarzere. He assigns 121 named persons to Rialto and 41 elsewhere.",
+          "locator": "notes 163-169",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "About 70% of the named payers of the taxed area lived in the Rialto group at c. 1000."
+        },
+        {
+          "claim": "The Rialto area, 'in seguito al forte aumento di popolazione e di relativa concentrazione abitativa', was divided into confinia in the last decades of the 11th century.",
+          "locator": "par. 3",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Population growth and concentration in the 11th century: denser c. 1100 than c. 1000."
+        },
+        {
+          "claim": "In 1027-1028 a donation to Brondolo was subscribed by 125 people of Chioggia.",
+          "locator": "note 112",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "A major southern centre counted about a hundred household heads in the 1020s."
+        },
+        {
+          "claim": "John the Deacon's list of twelve settlements reflects the situation c. 1000 and omits Olivolo, Albiola, Brondolo, Fossone, Loreo, Ammiana, Burano and Fine.",
+          "locator": "par. 2",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Olivolo is part of Rialto by c. 1000."
+        }
+      ],
+      "limits": "Already in the directory; read again for the tax and assembly figures."
+    },
+    {
+      "id": "castagnetti-1992-famiglie",
+      "citation": "A. Castagnetti, 'Famiglie e affermazione politica', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/famiglie-e-affermazione-politica_%28Storia-di-Venezia%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Subscriber counts of public acts: thirty 'nobiles' backed the tribune Basilio in 832; about 65 subscribe in 960 (58 identifiable); about 80 in 971 (72 identifiable); 126 persons plus the doge and two bishops in 982; 87 identifiable in 998; 43 in 1024. Only 4 of the 58 of 960 reappear in 971.",
+          "locator": "sections on the documents of 960, 971 and 979-1031",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "The politically active men of the duchy numbered in the low hundreds at c. 1000; not a population count."
+        }
+      ],
+      "limits": "Counts of subscribers, who are an elite sample."
+    },
+    {
+      "id": "ortalli-1992-ducato-civitas-rivoalti",
+      "citation": "G. Ortalli, 'Il ducato e la civitas Rivoalti: tra carolingi, bizantini e sassoni', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/il-ducato-e-la-civitas-rivoalti-tra-carolingi-bizantini-e-sassoni_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Sixty warships went to Taranto in 840 and met disaster; the Saracens then took the Venetian merchant ships returning from Sicily; later fleets of 30 ships (Orso I), 12 (887), 33 gumbariae (947-948) and a festive convoy of 300 ships (959).",
+          "locator": "sections 2.1-2.5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Fleet series for the c. 840 and c. 1000 scenes."
+        },
+        {
+          "claim": "The 'populus' of chronicles and acts is a small, politically active part of the population, but the repeated 'mediocres' and 'minores' 'usque ad minimum' seem more real in Venice than elsewhere; he warns against exaggerating the size of the early economy.",
+          "locator": "section 3",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not equate assembly or subscriber numbers with population."
+        },
+        {
+          "claim": "The Hungarian raid of 899 led to the walls and the chain across the Grand Canal that 'fissarono l'immagine di Rialto quale città'.",
+          "locator": "section 2.5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The 897 civitas is a walled core around the palace."
+        }
+      ],
+      "limits": "Narrative synthesis."
+    },
+    {
+      "id": "dorigo-1992-edifici",
+      "citation": "W. Dorigo, 'Le espressioni d'arte: gli edifici', in Storia di Venezia II, Roma 1995",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 976 fire took 'trecente mansiones' between the two ducal chapels and Santa Maria Jubanico, exactly within the two ends of Pietro Tribuno's wall; the civitas was only 'una modesta porzione di terreno' on the left bank beside the Byzantine castle.",
+          "locator": "par. 1, notes 8-10",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Places the 300 houses in a strip about 600 m long from San Marco to Santa Maria Zobenigo; a modest depth means higher density."
+        },
+        {
+          "claim": "About forty 'pievi' rose around the Rialto meander in the 8th-10th centuries, out of 70 later attested, on about 300 ha: an average of about 75,000 m2 a pieve, far from all built.",
+          "locator": "par. 2",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Upper count of church hamlets by c. 1000; rests partly on tradition."
+        },
+        {
+          "claim": "In the 11th-12th centuries plots of 15-30 feet a side (25-80 m2) change hands, showing 'crescita notevole di popolazione'; elite houses had courts ringed by servants' 'domus de sezentibus'; a deed of 1069 calls a two-storey timber house 'mansionem ligneam'.",
+          "locator": "par. 5-6, notes 100, 121",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "A 'mansio' is a dwelling; servant houses count as houses; density rises sharply after 1000."
+        }
+      ],
+      "limits": "Already in the directory; read again for the 976 location and the pieve count."
+    },
+    {
+      "id": "lorenzoni-1992-monumenti",
+      "citation": "G. Lorenzoni, 'Espressioni d'arte: i principali monumenti architettonici', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "John the Deacon lived at Pietro II Orseolo's court and there is no reason to doubt his three hundred burned houses, which confirm an urban landscape bounded by walls from the end of the 9th century.",
+          "locator": "par. on Pietro Tribuno and 976, notes 52-58",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Accept the 300-house figure as reliable (B) for c. 976."
+        }
+      ],
+      "limits": "Already in the directory."
+    },
+    {
+      "id": "rando-1992-strutture-chiesa-locale",
+      "citation": "D. Rando, 'Le strutture della Chiesa locale', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_%28Storia-di-Venezia%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The diocese of Castello coincided largely with the civitas Rivoalti; its churches appear in papal privileges as 'semplici, indistinte ecclesiae', not as pievi with chapels; parish rights of single churches appear only from the mid-11th century. Torcello diocese had seven pievi in 1064; Malamocco had twelve plebani in 1044.",
+          "locator": "par. 4.1, notes 86-116",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Count churches, not pievi, at Rialto before 1100."
+        },
+        {
+          "claim": "Peripheral depopulation between the 9th and 11th centuries, as people gravitated to the central islands, hit Cittanova, Jesolo and Caorle hardest.",
+          "locator": "par. 3",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Rialto grew partly by drawing people from the other lagoon centres: lagoon totals grew less than Rialto's."
+        },
+        {
+          "claim": "She dates the 'confinia ecclesiae' to the third decade of the 11th century, citing Cessi, who signals them from 1084.",
+          "locator": "par. 4.1, note 127",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Conflicts with Castagnetti (1067) and Dorigo (1077); probably a slip."
+        }
+      ],
+      "limits": "Ecclesiastical structures, not numbers."
+    },
+    {
+      "id": "gasparri-1992-orseolo-comune",
+      "citation": "S. Gasparri, 'Dagli Orseolo al comune', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/dagli-orseolo-al-comune_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The assembly that elected the doge was in theory open to all free men of the duchy but in practice comprised mostly the inhabitants of Rialto.",
+          "locator": "par. 2",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Assembly sizes measure Rialto's free men, not the duchy's."
+        }
+      ],
+      "limits": "Political history; read for the assembly."
+    },
+    {
+      "id": "pozza-2019-dbi-pietro-tribuno",
+      "citation": "M. Pozza, 'Tribuno, Pietro', Dizionario Biografico degli Italiani 96, Roma 2019",
+      "url": "https://www.treccani.it/enciclopedia/pietro-tribuno_(Dizionario-Biografico)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "He reads the wall as running from the old Byzantine castle on the island of Olivolo to beyond San Marco ('di cui restano ancora resti') and the chain as stretched across the Giudecca canal; islands were joined and new churches begun, starting the civitas Rivoalti.",
+          "locator": "text",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "A third reading of the wall's course (Olivolo to beyond San Marco); its claim of surviving remains is unreferenced."
+        }
+      ],
+      "limits": "No source given for the surviving remains."
+    },
+    {
+      "id": "pozza-2019-dbi-pietro-tradonico",
+      "citation": "M. Pozza, 'Tradonico, Pietro', Dizionario Biografico degli Italiani 96, Roma 2019",
+      "url": "https://www.treccani.it/enciclopedia/pietro-tradonico_(Dizionario-Biografico)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The doge fitted out 60 galleys in 840 for the recovery of Taranto; the Venetians were defeated in 841 'con gravi perdite di uomini e di navi', and in 842 another fleet was beaten off Sansego.",
+          "locator": "text",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Dates the fleet to 840-841."
+        }
+      ],
+      "limits": "Biography."
+    },
+    {
+      "id": "pozza-2014-dbi-orso-i-particiaco",
+      "citation": "M. Pozza, 'Particiaco, Orso I', Dizionario Biografico degli Italiani 81, Roma 2014",
+      "url": "https://www.treccani.it/enciclopedia/orso-i-particiaco_(Dizionario-Biografico)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Under Orso I (864-881) 'la pressione demografica sollecitava lo sviluppo edilizio in seguito alla bonifica della parte orientale di Rialto e di Dorsoduro'.",
+          "locator": "text",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Population pressure and building growth start after 864: the c. 840 scene should be thinner than c. 880-900."
+        }
+      ],
+      "limits": "Inference from John the Deacon."
+    },
+    {
+      "id": "gullino-2013-dbi-pietro-ii-orseolo",
+      "citation": "G. Gullino, 'Orseolo, Pietro II', Dizionario Biografico degli Italiani 79, Roma 2013",
+      "url": "https://www.treccani.it/enciclopedia/pietro-ii-orseolo_(Dizionario-Biografico)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Dalmatian expedition of Ascension Day 1000 deployed 'forze quale mai s'era visto prima'; in 1003 the doge led a fleet to relieve Bari (10 August to 6 September). No ship numbers.",
+          "locator": "text",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No fleet size exists for 1000."
+        }
+      ],
+      "limits": "Biography."
+    },
+    {
+      "id": "bortolami-1992-agricoltura",
+      "citation": "S. Bortolami, 'L'agricoltura', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In the 11th-12th centuries gardens and vineyards of a few tens of feet a side stood beside the houses; this marginal agriculture was 'rapidamente battuta, specie nelle isole realtine, da un intenso sviluppo edilizio'. The Chioggia assembly of 1027-1028 counted just over a hundred heads of family ('esiguo numero').",
+          "locator": "par. 3, notes 50-57",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "House plots with small gardens, not fields, at c. 1000-1100; Chioggia about 100 households in the 1020s."
+        }
+      ],
+      "limits": "Agrarian history."
+    },
+    {
+      "id": "hocquet-1992-saline",
+      "citation": "J.-C. Hocquet, 'Le saline', in Storia di Venezia I, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "119 salt-work 'fondamenti' are known in the lagoon between the 10th and 15th centuries. Inside Venice there were salt pans at Castello before August 1046 and between the rio dell'Arsenal and the rio di Castello from 1106 to 1181; others in western Dorsoduro and on the margins of the marsh called Luprio. Salt pans were the first occupation of these zones and gave way to building within two centuries.",
+          "locator": "par. 1",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Show salt pans, not houses, in east Castello, west Dorsoduro and Luprio at c. 1000-1100."
+        }
+      ],
+      "limits": "Salt-works history."
+    },
+    {
+      "id": "west-harling-2013-venecie-due-sunt",
+      "citation": "V. Ortenberg West-Harling, '‘Venecie due sunt’: Venice and its grounding in the Adriatic and North Italian background', in M. Valenti and C. Wickham (eds.), Italia, 888-962: una svolta, Turnhout 2013, pp. 237-264",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.102113",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Many Venetian church dedications that look early (Old Testament prophets, eastern saints) turn out on close study to be later than the dogado, often after 1204.",
+          "locator": "p. 255",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not date a church early from its dedication."
+        }
+      ],
+      "limits": "Read as the accepted manuscript in ORA."
+    },
+    {
+      "id": "gelichi-2015-civitas-aput-rivoaltum",
+      "citation": "S. Gelichi, 'Venice in the early middle ages. The material structures and society of civitas aput Rivoaltum between the 9th and 10th centuries', in C. La Rocca and P. Majocchi (eds.), Urban Identities in Northern Italy (800-1100 ca.), Turnhout 2015, pp. 251-271",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.5.109864",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Backdating many Venetian churches to the 8th century rests on weak written evidence; the sources show a 'celebratory boom' rather than a foundation boom. Only during the 9th century did a diversified group of inhabited areas around Rivoalto come under the palace's control.",
+          "locator": "pp. 253-255",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not populate the c. 700 scene from church traditions; c. 840 is a set of separate inhabited areas."
+        },
+        {
+          "claim": "He places the licence to reclaim marsh and build houses towards the east under Giovanni, son of Orso (881-887).",
+          "locator": "p. 253",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Conflicts with the chronicle's text, which attaches it to Orso I (864-881)."
+        }
+      ],
+      "limits": "Read in the post-print in the IRIS repository via the Wayback Machine."
+    },
+    {
+      "id": "chelandion-wikipedia",
+      "citation": "'Chelandion', Wikipedia (English), drawing on J. H. Pryor and E. M. Jeffreys, The Age of the Dromon (2006)",
+      "url": "https://en.wikipedia.org/wiki/Chelandion",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A 10th-century Byzantine chelandion ousiakon carried an 'ousia' of 108 men; a pamphylon up to 120-160.",
+          "locator": "text",
+          "evidence": "comparison",
+          "grade": "-",
+          "modelUse": "Upper bound on crews; Venetian warships of 840 were smaller (John the Deacon on the zalandriae). Pointer only."
+        }
+      ],
+      "limits": "Wikipedia as a pointer; Pryor and Jeffreys not read."
+    }
+  ]
+}

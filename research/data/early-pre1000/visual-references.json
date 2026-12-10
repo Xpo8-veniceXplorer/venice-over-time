@@ -1,0 +1,1341 @@
+{
+  "id": "pre1000-visual-references",
+  "title": "Visual references for the lagoon before 1000: depictions, reconstructions, full-scale analogues and surviving buildings",
+  "theme": "Everything a 3D artist can look at for a pre-1000 lagoon scene, with the object's date, its reliability for Venice before 1000 and its licence.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "calaon-2018-engramma-pieno-vuoto",
+      "citation": "D. Calaon, \"Pieno/vuoto a Torcello e la Venezia delle origini. Interpretare gli spazi, interpretare le narrazioni\", La Rivista di Engramma 155 (April 2018), pp. 115–130",
+      "url": "https://engramma.it/eOS/index.php?id_articolo=3385",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Fig. 2 reproduces a drawing captioned 'Venezia in legno': a 16th-century drawing, probably a copy of an older medieval one, of a site that cannot be located exactly but is placed in the northern lagoon. Source given as Diplovatazio, Tractatus de Venetae urbis libertate, Marciana mss. lat. XIV, n. 77, cc. 22v–23r.",
+          "locator": "p. 123, fig. 2 caption",
+          "evidence": "depiction",
+          "grade": "D",
+          "modelUse": "Mood and massing reference only. Not a dated depiction of any pre-1000 place: no house in the model takes a dimension, count or position from it."
+        },
+        {
+          "claim": "In the reproduced detail (our reading) about twenty buildings crowd one shore: plank-walled houses of one and two storeys with small windows, steep gabled and hipped thatched roofs, a large timber church with a central belfry and a cross on its gable, a cross on a post, plank fences and dark boats with raised ends drawn up at the water.",
+          "locator": "fig. 2, own reading of the reproduction",
+          "evidence": "depiction",
+          "grade": "D",
+          "modelUse": "If shown at all, only as an illustration in the reader text, labelled as a 16th-century image. It agrees with the excavated picture (timber, thatch, boats at the door) but proves nothing about density."
+        },
+        {
+          "claim": "The author uses the drawing to illustrate that early Venice was a city of mud and timber; all known lagoon civil buildings had timber elevations, and stone or brick buildings were mostly churches built of reused material.",
+          "locator": "pp. 122–124",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "All ordinary buildings timber in every pre-1000 edition; masonry only for churches and named elite or ducal buildings."
+        },
+        {
+          "claim": "Fig. 3 is a 2017 working sketch of proto-urban Torcello: islands each with houses ranged round a court with a well, short jetties from house fronts, a church with cemetery and round baptistery, a glass kiln, a productive area, shipyards, a harbour with angled jetties, and separate islands of fields and trees.",
+          "locator": "p. 126, fig. 3",
+          "evidence": "reconstruction",
+          "grade": "D",
+          "modelUse": "Layout logic for a dense cluster: houses on the rim of each island facing water, a well in the court, a jetty per house, gardens and fields on their own islands. Positions are schematic."
+        }
+      ],
+      "limits": "The drawing's date, model and site are asserted in a caption without argument. Reproduction rights belong to the Marciana; the sketch is the author's."
+    },
+    {
+      "id": "mazzacane-1991-dbi-diplovatazio",
+      "citation": "A. Mazzacane, \"Diplovatazio (Diplovataccio), Tommaso\", Dizionario Biografico degli Italiani 40 (1991)",
+      "url": "https://www.treccani.it/enciclopedia/tommaso-diplovatazio_(Dizionario-Biografico)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Diplovatazio (Corfu 1468 – Pesaro 1541) moved to Venice in 1517, prepared the Tractatus from 1521, dedicated it to Doge Andrea Gritti and submitted it to the Council of Ten in September 1522. Marciana Lat. XIV, 77 (= 2991) is the redaction dedicated to Gritti; both his Venetian works stayed substantially unfinished. The entry does not mention any drawing.",
+          "locator": "section on the Venetian years",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "Dates the manuscript that holds the 'Venezia in legno' drawing to c. 1521–1522. The drawing is at least 500 years later than c. 840."
+        },
+        {
+          "claim": "The treatise was a repertory of documents for the government, built on a wide reading of old sources and on originals purged of medieval fables.",
+          "locator": "section on the Tractatus",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "Context for reading the drawing as an argument about Venice's free origins, not as a survey."
+        }
+      ],
+      "limits": "Biography of the author; says nothing about the illustrations or their sources."
+    },
+    {
+      "id": "trovo-2010-iuav-sistemi-fondali",
+      "citation": "F. Trovò, I sistemi fondali dell'architettura storica di Venezia, course slides, Università IUAV di Venezia, 2009–2010 (transcribed copy on readkong)",
+      "url": "https://it.readkong.com/page/i-sistemi-fondali-dell-architettura-storica-di-venezia-3676786",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The slides caption the Diplovatazio drawing as a 16th-century image of a lagoon settlement made only of timber, probably of the first period of urbanisation, and cite its earlier publication in Perocco and Salvadori, Civiltà di Venezia (1977), vol. 1, p. 340. They also reproduce two schematic drawings of early lagoon banks and settlement from Miozzi, Venezia nei secoli (1957), pp. 91 and 96.",
+          "locator": "slide captions",
+          "evidence": "depiction",
+          "grade": "D",
+          "modelUse": "Publication history of the drawing (1977). The Miozzi drawings are 20th-century illustrations, not evidence."
+        }
+      ],
+      "limits": "Teaching material on a third-party transcription site; only captions survive in the copy."
+    },
+    {
+      "id": "sansovino-1581-venetia",
+      "citation": "F. Sansovino, Venetia città nobilissima et singolare, Venice 1581 (Getty Research Institute copy, Internet Archive)",
+      "url": "https://archive.org/details/gri_venetiacitta00sans",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "421",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Sansovino tells the legend that in 421 Entinopo of Candia, a boat-builder, had his house and 24 other plank houses ('case di tavole') on the island of Rialto; a fire in his house led to the vow that founded San Giacomo, which he calls the first work in stone in the city.",
+          "locator": "book on the churches, San Giacomo di Rialto; repeated in the chronicle under 421",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Legend only. Do not build 25 plank houses at Rialto in 421; quote it in the reader text as a 16th-century tradition."
+        },
+        {
+          "claim": "Santa Maria della Carità was of planks round a shrine before the Giuliani built the church in 1119; in Sansovino's own day all roofs were tiled with doubled coppi.",
+          "locator": "Dorsoduro church entries (Santa Maria della Carità); book on private palaces",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "A 16th-century memory of timber chapels before c. 1100. The tiled roofscape is his present, not the early city."
+        }
+      ],
+      "limits": "Searched in the OCR text, not read through. A late compiler repeating legend."
+    },
+    {
+      "id": "calaon-2013-torcello-abitata",
+      "citation": "D. Calaon, Quando Torcello era abitata / When Torcello was inhabited, Regione del Veneto, Venezia 2013",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In two 1694 drawings of mud deposits round Torcello (ASVe, Savi ed Esecutori alle Acque, Diversi, rotolo 11, disegni 48 A and 48 B) only buildings relevant to the drawing were shown; in 48 A a group of three houses includes two timber houses with straw roofs coloured yellow and one of durable material coloured red.",
+          "locator": "pp. 88–91",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "Timber houses with yellow straw roofs still stood in the northern lagoon in 1694: a dated lagoon depiction of the house type. Also a warning that archive maps omit houses, so an empty map is not evidence of empty ground."
+        },
+        {
+          "claim": "The 10th–11th-century district beside the basilica was densely inhabited: two-storey timber houses at regular intervals round a campiello with a cistern-well built of reused Roman material, each with yards between and its own water access.",
+          "locator": "pp. 60–61",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cluster module for c. 1000 (theme northern-lagoon gives the numbers)."
+        }
+      ],
+      "limits": "Popular book; the 1694 drawings are seen only in reproduction. Text read from an extraction, pp. 60–61 and 88–91 only."
+    },
+    {
+      "id": "commons-classe-mosaic-milosevic",
+      "citation": "P. Milošević, photograph of the mosaic of Classe, Sant'Apollinare Nuovo, Ravenna, 2015, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Classe,_ancient_port_of_Ravenna_(Basilica_of_Sant%27Apollinare_Nuovo).jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The mosaic shows the port of Classe: three ships between two towers at the harbour mouth, one under a square sail, and a crenellated stone wall with a gate behind which stand buildings with red tiled roofs, an arcaded building and a domed one.",
+          "locator": "file page and image",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "The closest datable image of an upper-Adriatic port of the 6th century: hull shape and sail for seagoing ships in c540. Its tiled roofs and walls belong to a Roman city, not to a lagoon hamlet."
+        },
+        {
+          "claim": "The photograph is licensed CC BY-SA 4.0.",
+          "locator": "licence block",
+          "evidence": "depiction",
+          "grade": "-",
+          "modelUse": "May be shown in the atlas with attribution and share-alike."
+        }
+      ],
+      "limits": "Stylised and partly restored mosaic; the city is a symbol."
+    },
+    {
+      "id": "sapienza-restauri-musivi-santapollinare-nuovo",
+      "citation": "Sapienza Università di Roma, virtual exhibition I restauri musivi ravennati: Sant'Apollinare Nuovo",
+      "url": "https://mostrevirtuali.uniroma1.it/mostra/restaurimusiviravenna/it/10/santapollinare-nuovo",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The lower band of martyrs and virgins was added by Archbishop Agnellus in 556/569; the virgins set out from Classe, shown with walls, lighthouses and ships in the port. The 16th century filled losses with painted stucco and the 19th century re-made parts in tesserae.",
+          "locator": "Storia, Descrizione and Restauri sections",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "Date the Classe image c. 500–569 and treat details as possibly restored."
+        },
+        {
+          "claim": "The church has a cylindrical campanile of the 9th century with seven orders of windows.",
+          "locator": "Descrizione",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Round towers are a 9th-century upper-Adriatic type at Ravenna; no lagoon example of c. 840 is known from the sources read, so add none."
+        }
+      ],
+      "limits": "Short exhibition text; other Ravenna pages place the city images in Theodoric's phase."
+    },
+    {
+      "id": "commons-aquileia-fishing-jonah-mosaic",
+      "citation": "Moleskine, photograph of the fishing and Jonah mosaic, Theodorian south hall, Basilica of Aquileia, 2022, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Basilica_Patriarcale_(Aquileia)_-_Fishing_and_Jonah%27s_stories_mosaic_Seite.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The floor shows Jonah thrown from a boat into a sea full of fish, with fishing scenes; the photograph is CC BY-SA 4.0.",
+          "locator": "file page and image",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "Small open fishing boats with oarsmen and lines in the upper Adriatic of the 4th century: type reference for 421 and c540 fishing craft. Reusable with attribution and share-alike."
+        }
+      ],
+      "limits": "Oblique view; symbolic Christian imagery."
+    },
+    {
+      "id": "fondazione-aquileia-basilica",
+      "citation": "Fondazione Aquileia, \"Basilica\"",
+      "url": "https://www.fondazioneaquileia.it/it/cosa-vedere/basilica",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The floor mosaic belongs to the complex Bishop Theodore built after 313. Patriarch Maxentius in the early 9th century added a portico, originally two-storeyed, the projecting transept arms and the apse; Poppo's rebuilding was consecrated in 1031 and added a campanile 73 m high.",
+          "locator": "Basilica, pavimento musivo",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Date the fishing mosaic to the 310s. An upper-Adriatic church was being enlarged with a two-storey portico in the early 9th century, but the tall campanile is 11th-century: no tall tower in c840."
+        }
+      ],
+      "limits": "Foundation's visitor text without references."
+    },
+    {
+      "id": "mit-dome-san-clemente-translatio",
+      "citation": "MIT Libraries Dome, catalogue record \"Translation of the Relics of the Evangelist to Venice\" (Saint Mark mosaics of the chapel of San Clemente, San Marco)",
+      "url": "https://hdl.handle.net/1721.3/39548",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The mosaics on the vault of the San Clemente chapel show the removal of Mark's body and the transport of the relics; the record dates them 1100–1150 and marks the image all rights reserved.",
+          "locator": "record fields Date, Description, Rights",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "The earliest Venetian images of a Venetian ship carrying the relic of 828: a 12th-century view of what the voyage looked like. Ship form C at best for c. 840; cannot be reproduced from this record."
+        }
+      ],
+      "limits": "Catalogue record only; the image could not be viewed. Lorenzoni dates the chapel cycles to the mid-12th century."
+    },
+    {
+      "id": "lorenzoni-2000-eam-venezia",
+      "citation": "G. Lorenzoni, \"Venezia\", Enciclopedia dell'Arte Medievale (2000)",
+      "url": "https://www.treccani.it/enciclopedia/venezia_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Marble slabs with Carolingian motifs survive at San Marco, reused under Contarini with new carving on the reverse; plutei reused in the Contarini church attest the first church's decoration; a few sculptures from Sant'Ilario survive in the Museo Archeologico.",
+          "locator": "sections 'La città e l'area lagunare nell'Alto Medioevo' and 'Ipotesi sul primo S. Marco'",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Carved slabs with interlace and Carolingian motifs are dated texture references for the first San Marco (c. 832) and Sant'Ilario; they are interior furnishings and invisible at atlas scale."
+        },
+        {
+          "claim": "The Torcello presbytery screen has four plutei, two with peacocks and two with confronted lions, given to 11th-century Venetian carvers and possibly moved from San Marco in the late 14th century. The 639 church was perhaps the present size without apses, with a straight east end and a circular niched baptistery in front; Santa Fosca is traditionally 12th-century but Lorenzoni moves it to the Orseolo works after 1008.",
+          "locator": "section 'Torcello'",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Torcello's surviving fabric is a c. 1000–1100 reference, not a c. 840 one. For c. 840 show the earlier church with a flat east end and a round baptistery in front."
+        },
+        {
+          "claim": "The fire of 976 reached many houses near the centre of power and destroyed the upper, timber parts of San Marco; there is no archaeological evidence of the city begun in 897.",
+          "locator": "section 'Il centro politico del potere'",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Timber upper works even on the ducal church before 976; houses close round the ducal centre at c. 976."
+        }
+      ],
+      "limits": "Read to about 100,000 of 108,000 characters through a summarising fetch."
+    },
+    {
+      "id": "getty-carpaccio-hunting-lagoon",
+      "citation": "V. Carpaccio, Hunting on the Lagoon (recto), about 1490–1495, oil on panel, J. Paul Getty Museum 79.PB.72",
+      "url": "https://www.getty.edu/art/collection/object/103REK",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Groups of rowers and archers stand in shallow-bottomed boats hunting cormorants. Behind them (our reading of the image) a low island carries plank-walled buildings with steep thatched hipped roofs behind a timber bank, reed beds fill the horizon, reed fences enclose stretches of water and single poles stand in the shallows.",
+          "locator": "object description and image",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "The best single painted reference for lagoon margins: thatched timber huts on a revetted islet, reed beds, reed fish-fences and flat boats rowed standing. A 1490s scene, so C when carried back to c. 840."
+        },
+        {
+          "claim": "Wikimedia Commons marks the Getty's own reproduction of the panel public domain; the usage terms on the Getty page were not read in full.",
+          "locator": "Commons file description for the Getty image",
+          "evidence": "depiction",
+          "grade": "-",
+          "modelUse": "Can be shown and reused in the atlas with a credit line."
+        }
+      ],
+      "limits": "Late 15th-century artist's view of fowling grounds, not of a settlement."
+    },
+    {
+      "id": "cattaneo-1896-architecture-italy",
+      "citation": "R. Cattaneo, Architecture in Italy from the Sixth to the Eleventh Century, London 1896 (English edition of L'architettura in Italia dal secolo VI al Mille circa, 1888)",
+      "url": "https://archive.org/details/architectureinit00catt",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Chapters IV and V cover architecture in the lagoons from the 9th century to 976 and from 976 to the mid-11th century, with line drawings of the Grado cathedral and Santa Maria plans (dated 571–586), an 8th-century Grado ambo, Torcello parapets (one dated 874, others 1008), Torcello capitals (1008) and two Venetian well-heads dated to the late 8th (queried) and second half of the 9th century.",
+          "locator": "list of illustrations, figs. 12–15, 46, 154–166",
+          "evidence": "depiction",
+          "grade": "D",
+          "modelUse": "Public-domain line drawings of lagoon carving, reusable as texture and pattern sources. Their dates are Cattaneo's stylistic attributions (grade D)."
+        },
+        {
+          "claim": "Cattaneo describes a 9th-century well-head at Corte Battaggia ai Birri as a cylinder inside a cube pierced by eight arches, and another as a Roman cubic cippus turned into a well-mouth with small arcades.",
+          "locator": "pp. 302–305",
+          "evidence": "survival",
+          "grade": "D",
+          "modelUse": "A reused Roman cippus is a plausible well-head for c. 1000 (D). The repo already rules out Venetian-type well-heads in Rialto at c. 840."
+        }
+      ],
+      "limits": "Late 19th-century stylistic dating, superseded on several points (for example the Torcello plutei, which Lorenzoni gives to the 11th century)."
+    },
+    {
+      "id": "ongania-1889-vere-da-pozzo",
+      "citation": "F. Ongania (ed.), Raccolta delle vere da pozzo (marmi pluteali) in Venezia, Venezia 1889 (Getty Research Institute copy, Internet Archive)",
+      "url": "https://archive.org/details/gri_33125013354838",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A limited edition of 260 heliotype plates of Venetian well-heads and the courts they stand in, with a second portfolio reproducing Grevembroch's 18th-century watercolours of lost well-heads; Internet Archive marks it not in copyright.",
+          "locator": "prospectus and item metadata",
+          "evidence": "depiction",
+          "grade": "D",
+          "modelUse": "Public-domain photographs of Byzantine-style well-heads for texture. None is dated by excavation; use only for c. 1100 and later, and never in Rialto at c. 840."
+        }
+      ],
+      "limits": "Only the prospectus and metadata were read; the plates were not reviewed one by one."
+    },
+    {
+      "id": "commons-grado-capsella",
+      "citation": "Silver reliquary capsella, 4th–5th century, Treasury of Grado cathedral, photograph on Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Capsella_reliquiario_-_Tesoro_Duomo_Grado_-_1.jpg",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Grado reliquary is a silver capsella of the 4th–5th century; the file is marked public domain.",
+          "locator": "file description",
+          "evidence": "survival",
+          "grade": "-",
+          "modelUse": "No building or boat on it: of no use for the scene. Recorded so the reliquary lead is closed."
+        }
+      ],
+      "limits": "The upper-Adriatic reliquaries found show figures, not buildings."
+    },
+    {
+      "id": "museo-delta-antico-guide-2017",
+      "citation": "C. Buoite, L. Zamboni (eds.), Museo Delta Antico. Guida al museo, All'Insegna del Giglio, Sesto Fiorentino 2017 (preview)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2017/10/anteprima-Museo-Delta-Antico.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Comacchio museum's medieval panels were written by Sauro Gelichi; its graphic reconstructions were drawn by Inklink (Florence, Simone Boni) with Claudio Negrelli and are based on Soprintendenza and university research; reproduction for profit is forbidden.",
+          "locator": "credits page",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "The museum's reconstruction of 8th-century Comacchio is the nearest academic image of an emporium of the lagoon type. Use it as a reference to look at, not to reproduce."
+        }
+      ],
+      "limits": "The preview omits the medieval section, so the reconstruction itself was not seen."
+    },
+    {
+      "id": "rucco-2017-comacchio-port-3d",
+      "citation": "A. A. Rucco, M. Vianello, D. Vitelli, \"Geostatistical and deterministic predictive methods for a 3D reconstruction of the ancient morphology and the anthropic remains of the early medieval port of Comacchio\", Archeologia e Calcolatori 28.1 (2017), pp. 239–255",
+      "url": "https://doi.org/10.19282/ac.28.1.2017.14",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "More than 900 well-preserved posts, with floors of planks, wicker and branches, were found at Villaggio San Francesco in 1996; occupation in perishable materials began in the 7th century and the site lay on late Roman dunes in a lagoon cut by tidal channels.",
+          "locator": "pp. 239–240",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "An emporium contemporary with early Venice was built of posts and planks on dune islands: same material palette for c700 and c840 landings."
+        },
+        {
+          "claim": "The jetties were 20–30 cm vertical posts carrying horizontal plank walkways set 20–30 cm above the water level of the time; they extended dry land into the lagoon. On higher ground similar post rows with planks at ground level were foundations of massive buildings, one with a brick wall on small posts.",
+          "locator": "pp. 248–250, figs. 7–10",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Landing stage: posts 0.2–0.3 m thick, plank deck 0.2–0.3 m above mean water, running out from the bank. Grade C by regional analogy."
+        },
+        {
+          "claim": "The article is published under CC BY-NC-ND 4.0.",
+          "locator": "journal page",
+          "evidence": "reconstruction",
+          "grade": "-",
+          "modelUse": "Figures can be shown unaltered for non-commercial use; not reusable as textures."
+        }
+      ],
+      "limits": "Interpretive 3D models of post fields, not of standing buildings."
+    },
+    {
+      "id": "museo-torcello-percorsi",
+      "citation": "Museo di Torcello (Fondazione Musei Civici di Venezia), \"Percorsi e collezioni\"",
+      "url": "https://torcello.visitmuve.it/percorsi-e-collezioni/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The ground floor of the Palazzo del Consiglio shows stone and architectural fragments mostly from Torcello dated between the 6th and 10th centuries; the upper floor keeps paintings, mosaic fragments and sculpture from destroyed Torcello churches. The provenance of much archaeological material is uncertain.",
+          "locator": "Percorso di visita, Sezione archeologica",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "The place to photograph 6th–10th-century lagoon carving and building stone (permission needed). No model or diorama of the early settlement is listed."
+        }
+      ],
+      "limits": "Visitor page; no catalogue of objects."
+    },
+    {
+      "id": "chioggia-museo-laguna-sud",
+      "citation": "Ministero della cultura, \"Museo civico della laguna sud San Francesco fuori le mura\"",
+      "url": "https://cultura.gov.it/luogo/museo-civico-della-laguna-sud-san-francesco-fuori-le-mura",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The ground floor holds finds from the Bronze Age to the 6th century AD, with reconstruction models and photographs of the 1980s Corte Cavanella excavation: bank reinforcements and pile systems. The medieval section shows finds from the Torre delle Bebe; the top floor covers boatbuilding from 1700.",
+          "locator": "Descrizione",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "A model of a Roman-period bank revetment for 421 and c540 in the southern lagoon. No early medieval house or boat model is listed."
+        }
+      ],
+      "limits": "Ministry listing; the models were not seen."
+    },
+    {
+      "id": "venetia-1600-palazzo-ducale",
+      "citation": "Fondazione Musei Civici di Venezia, VENETIA 1600. Nascite e rinascite, Palazzo Ducale, from 4 September 2021",
+      "url": "https://palazzoducale.visitmuve.it/mostra/venetia-1600/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The exhibition presented the founding of 421 at Rialto as myth and the theft of Mark's body in 828 as legitimation; the page lists no archaeological section, model or reconstruction of the early lagoon. A related Ca' Foscari lecture by Diego Calaon (31 March 2022) dealt with early sites from Malamocco to Rivoalto.",
+          "locator": "sections II and IV; related events",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "No exhibition reconstruction of early Venice exists to reuse."
+        }
+      ],
+      "limits": "Exhibition page, not the catalogue."
+    },
+    {
+      "id": "dilenardo-2025-saint-marks-4d",
+      "citation": "I. di Lenardo et al., \"Reconstructing Saint Mark's Square in Venice: A 4D Model with Point Cloud Integration for Analyzing Historiographical Hypotheses\", Heritage 8:2 (2025), art. 75",
+      "url": "https://doi.org/10.3390/heritage8020075",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The paper models three phases of San Marco: 829/830 to 976, 976 to about 1060, and 1060–1063 to 1094. For the first two there are no sources that establish a reconstruction and no iconographic sources; they get uncertainty levels 7 and 6 of 7.",
+          "locator": "sections 3.2.4 and 4, fig. 19",
+          "evidence": "reconstruction",
+          "grade": "D",
+          "modelUse": "No image of the first San Marco exists. Any c840 or c1000 church is a hypothesis and should be shown as such."
+        },
+        {
+          "claim": "Forlati's domed cross-plan elevation of the first church, rebuilt in 3D, comes out taller than the present domes and is judged implausible against San Donato at Murano, which is much smaller.",
+          "locator": "section 3.2.4, figs. 4–5",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Keep any c840 San Marco well below the present dome height; San Donato's scale is the better guide. The article is CC BY 4.0."
+        }
+      ],
+      "limits": "Already cited by the c. 1200 note for the Piazza; here only for the early phases."
+    },
+    {
+      "id": "figshare-2025-saint-marks-models",
+      "citation": "B. Vaienti, I. di Lenardo, 3D models from \"Reconstructing Saint Mark's Square in Venice\", Figshare 2025",
+      "url": "https://doi.org/10.6084/m9.figshare.28113338",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1200"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The deposit holds OBJ and 3DM files of two phases of San Geminiano with the Procuratie and of the Fondaco di Terranova; it holds no model of the early San Marco phases, and the record states no licence.",
+          "locator": "item description, file list and licence field (API record)",
+          "evidence": "reconstruction",
+          "grade": "-",
+          "modelUse": "Nothing reusable for the pre-1000 editions; the licence must be asked before reuse for later editions."
+        }
+      ],
+      "limits": "Checked through the Figshare API record."
+    },
+    {
+      "id": "panarotto-2024-veniss",
+      "citation": "F. Panarotto, L. Galeazzo, G. Dellabartola, \"Integration of Historical Sources, HGIS and HBIM for Cultural Heritage Sites: The Digital Reconstruction of the Islands in the Venice Lagoon\", HEDIT 2024, Valencia",
+      "url": "https://doi.org/10.4995/hedit2024.2024.17727",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c1200"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The VeNiss project models the more than sixty lagoon islands in an interactive 3D web map from the 16th century onwards.",
+          "locator": "abstract",
+          "evidence": "reconstruction",
+          "grade": "-",
+          "modelUse": "Starts in the 16th century: no pre-1000 island model to reuse."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "balzani-2005-torcello-3d-scan",
+      "citation": "M. Balzani, M. Callieri et al., \"Using multiple scanning technologies for the 3D acquisition of Torcello's basilica\", 3D-ARCH 2005",
+      "url": "https://vcgdata.isti.cnr.it/Publications/2005/BCCCDMPPSTU05/torcello_3DARCH05.pdf",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "A 2005 campaign with the Patriarchate of Venice scanned the exterior façades and key interior elements of the Torcello basilica with triangulation and time-of-flight scanners and fused them into a multiresolution model.",
+          "locator": "abstract and introduction",
+          "evidence": "survival",
+          "grade": "A",
+          "modelUse": "A measured model of the post-1008 cathedral exists; ask ISTI-CNR and the Patriarchate for access before modelling Torcello for c. 1000 and c. 1100."
+        }
+      ],
+      "limits": "Only the opening pages read; data availability not stated."
+    },
+    {
+      "id": "sketchfab-torcello-well-head",
+      "citation": "Torcello Abitata, Archaeology of Venice's Origins (Ca' Foscari), \"Vera da Pozzo, Torcello\", Sketchfab, 2018",
+      "url": "https://sketchfab.com/3d-models/vera-da-pozzo-torcello-43fbb9b5553544a19471159077c93e67",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "A photogrammetric model (about 177,000 faces) of a Torcello well-head made from a Roman monument; not downloadable and with no Creative Commons licence.",
+          "locator": "model record",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Look-at reference for a c. 1000 well made of reused Roman stone. View or embed only; ask the project before any reuse."
+        }
+      ],
+      "limits": "No date or findspot given for the well-head."
+    },
+    {
+      "id": "sketchfab-torcello-excavation-2017",
+      "citation": "Torcello Abitata, Archaeology of Venice's Origins (Ca' Foscari), \"Torcello Archaeological Excavation, 2017\", Sketchfab",
+      "url": "https://sketchfab.com/3d-models/torcello-archaeological-excavation-2017-c921fe65d50d495d866b7d288fc78144",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A photogrammetric model of Area 5000, phase 3, a late medieval and 16th-century agricultural surface near Santa Maria Assunta, recorded on 24 July 2017; no Creative Commons licence.",
+          "locator": "model record",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Not a pre-1000 surface. Ground texture only, view only."
+        }
+      ],
+      "limits": "The project's other models (a 'wooden structure' test, finds) carry no description."
+    },
+    {
+      "id": "sketchfab-virtualgeo-casoni-caorle",
+      "citation": "Virtualgeo s.r.l., \"Casoni, Caorle, Province of Venice, Italy\", Sketchfab, 2015",
+      "url": "https://sketchfab.com/3d-models/casoni-caorle-province-of-venice-italy-4ed9066dac0b448e912be8f5c53aefe6",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "A drone-photogrammetry surface model (400,000 faces) of a group of reed-thatched casoni in the Caorle lagoon; not downloadable and without a Creative Commons licence. It points to R. Franzin (ed.), Casoni dalle lagune di Caorle e Bibione a Cavarzere.",
+          "locator": "model record",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Look-at reference for roof mass, ridge line and spacing of reed huts on a lagoon bank. View only."
+        }
+      ],
+      "limits": "A modern survival; no dimensions in the record."
+    },
+    {
+      "id": "bruzelius-2020-visualizing-venice",
+      "citation": "C. Bruzelius, \"The Digital Revolution and Modeling Time and Change in Historic Buildings and Cities: The Case of Visualizing Venice\", Oxford University Press 2020",
+      "url": "https://doi.org/10.1093/oso/9780190498900.003.0004",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c1200"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Visualizing Venice, begun in 2010 by Duke, IUAV and Padua, models growth and change in buildings and cities and builds public websites and exhibitions.",
+          "locator": "abstract",
+          "evidence": "reconstruction",
+          "grade": "-",
+          "modelUse": "No pre-1000 model is named in the abstract; nothing to reuse for these editions."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "archeodromo-poggibonsi-capanne",
+      "citation": "Archeodromo di Poggibonsi, \"Le capanne\"",
+      "url": "https://www.archeodromopoggibonsi.it/capanne",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The open-air museum rebuilds at full scale the 9th–10th-century village excavated by the University of Siena: a two-aisled boat-shaped longhouse about 16 × 8.5 m, rectangular mixed dwelling-workshops with central hearths, a granary raised on posts reached by a ladder, a forge under a lean-to and a henhouse modelled on Campus Galli.",
+          "locator": "C03, C32, C39, C01, C12 entries",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Construction and proportion reference for a Carolingian-period Italian timber house: earth-fast posts, wattle and daub, thatch, central hearth, raised store on posts."
+        }
+      ],
+      "limits": "A hilltop farming village in Tuscany, not a lagoon trading place."
+    },
+    {
+      "id": "valenti-2019-archeodromo",
+      "citation": "M. Valenti, \"Materialità, comunicazione, esperenzialità: l'Archeodromo a Poggibonsi (SI)\", Archeologia Pubblica, 2019",
+      "url": "https://hdl.handle.net/11365/1092060",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The excavated Carolingian phase had 17 structures: 6 dwellings, a store raised on posts, a rectangular store, a butchery, a smithy, possible pottery making, 2 pens, a farm court with dung heap, shelters, a garden, a probable henhouse and 2 haystacks, organised round a longhouse of the lord's agent; perishable building materials dominate.",
+          "locator": "section 4, 'L'Archeodromo oggi'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Against high density: a 9th–10th-century estate village had about 6 dwellings among 17 structures. A rural curtis is a poor model for the Rialto core but a fair one for estate islands."
+        }
+      ],
+      "limits": "Read through a text extraction; dimensions of the minor huts are not given."
+    },
+    {
+      "id": "commons-poggibonsi-archeodromo-ligadue",
+      "citation": "LigaDue, photograph of the Archeodromo, Fortezza di Poggio Imperiale, Poggibonsi, 2017, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:PoggibonsiFortezzaMediceaDiPoggioImperialeArcheodromo1.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Full-scale reconstructed 9th–10th-century timber houses with thatched roofs and daubed walls; CC BY-SA 4.0.",
+          "locator": "file page",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Reusable photograph for thatch thickness, eaves overhang and daub colour, with attribution and share-alike."
+        }
+      ],
+      "limits": "A modern reconstruction."
+    },
+    {
+      "id": "cividale-capanna-longobarda-2021",
+      "citation": "Museo Archeologico Nazionale di Cividale, \"Ricostruzione di una capanna longobarda\", 24 November 2021",
+      "url": "https://museoarcheologicocividale.beniculturali.it/ricostruzione-di-una-capanna-longobarda/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The association La Fara, with the museum, built a sunken-floored hut (Grubenhaus) of the kind used by the Lombards on arrival in Italy, with perishable structure and roof, using traditional techniques only, as a long-term experiment.",
+          "locator": "news item",
+          "evidence": "reconstruction",
+          "grade": "D",
+          "modelUse": "A Friulian Lombard type not attested in the lagoon: do not use sunken huts in the lagoon scenes."
+        }
+      ],
+      "limits": "Short announcement."
+    },
+    {
+      "id": "haithabu-siedlungsausschnitt",
+      "citation": "Wikinger Museum Haithabu, \"Über den rekonstruierten Siedlungsausschnitt\"",
+      "url": "https://haithabu.de/de/ueber-den-rekonstruierten-siedlungsausschnitt",
+      "access": "full",
+      "language": "de",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Seven houses and a landing stage were rebuilt in 2005–2008 in the centre of the Viking-age trading place, on one of the few excavated areas, from the archaeological evidence; about 95% of the area inside the semicircular wall is unexcavated but mapped by geophysics.",
+          "locator": "Einführung",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "A full-scale emporium street of the 9th–10th century with a jetty: comparison for how dense a contemporary trading place looked."
+        }
+      ],
+      "limits": "North-European emporium in a different climate."
+    },
+    {
+      "id": "haithabu-leaflet-2022",
+      "citation": "Stiftung Schleswig-Holsteinische Landesmuseen, Wikinger Häuser Haithabu, visitor leaflet with plan, 2022 (copy hosted by Historisches Museum Hellental)",
+      "url": "https://historisches-museum-hellental.de/files/historisches-museum-hellental/Startseite/Haithabu_Plan-whh.pdf",
+      "access": "full",
+      "language": "de",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The houses stand with their short sides to the main north–south path on raised plots, fenced with oak planks or wattle; paths near the shore were plank walkways of 9th-century type; houses had earth-fast posts, so they were stable but short-lived, and frequent fires meant many stood only a few years.",
+          "locator": "'Der Siedlungsausschnitt'",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Cluster rules: gable to the path or water, raised plots, plank or wattle fences, plank walks. Show houses of mixed age and some rebuilding."
+        },
+        {
+          "claim": "House 1 was built in 874 or shortly after, used about ten years, 12 × 5.5 m (about 66 m²); house 3 was built in 852, used four or five years, 12.1 × 6.5 m (79 m²); the hall is 10th-century, 16.1 × 6.7 m (108 m²). One house survived with its wattle walls and gable, so its wall height (about 2 m) and roof pitch (40°) are known exactly.",
+          "locator": "house panels 1, 3, 5, 7",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "A dated 9th-century wattle house: eaves about 2.0 m, roof pitch 40°, footprint 66–79 m². Use as a cross-check on the repo's 2.5–3.0 m eaves and 50° thatch."
+        },
+        {
+          "claim": "In the harbour many landing stages ran far into the Noor; they were lengthened as rubbish raised the bottom and were later joined into a large timber platform used as a market.",
+          "locator": "'Der Hafen'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Landing stages grow outwards and merge: a waterfront can be a continuous plank platform by c. 1000."
+        }
+      ],
+      "limits": "Visitor leaflet; the roof form is one of several possible reconstructions."
+    },
+    {
+      "id": "vianello-2023-shima-casoni",
+      "citation": "R. Vianello, \"Terracentric visions and the domestication of aquatic spaces: a case study of fishers' huts in the Venetian and Caorle lagoons\", Shima 17:2 (2023)",
+      "url": "https://doi.org/10.21463/shima.200",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In their original form the Caorle casoni had one room on an elliptical plan about 8 × 6 m, with a high pointed roof running down to the ground to form the walls, a single door usually to the west, a sand or clay floor and a central circular hearth without chimney; they stood on higher saltmarsh islands or small artificial mounds (mote).",
+          "locator": "pp. 130–131",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Lagoon reed hut: 8 × 6 m elliptical plan, roof to the ground, door away from the bora, on a mound. Use for fishers' and marsh huts, not for houses in the nuclei."
+        },
+        {
+          "claim": "Angelo dal Cortivo's map of 1527 of the coast between Livenza and Tagliamento shows numerous thatched fishers' huts along the lower Livenza and in the Caorle lagoon (citing Vallerani 2004); Carpaccio's Hunting on the Lagoon is the detailed visual evidence for wood and reed huts.",
+          "locator": "pp. 129, 131",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "Thatched huts dotted the lagoon margins in 16th-century maps: scatter a few huts on marsh islands outside the nuclei."
+        }
+      ],
+      "limits": "An anthropology article; the 1527 map was not seen."
+    },
+    {
+      "id": "parco-lagunare-casoni",
+      "citation": "Parco Lagunare (Caorle–Bibione), \"I casoni\"",
+      "url": "https://www.parcolagunare.it/visita-il-territorio/i-casoni/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The casone frame was inclined rafters of young elm or alder, roughly squared, resting at the ends, with cross-poles of willow to which dried marsh-reed bundles were tied in thick overlapping courses; the door was set into one end with a plank door, small low windows opened on the sides, and a square brick hearth without chimney let smoke out through the ridge. A plank loft covered two-thirds of the length. A reed roof made by skilled hands lasted up to twenty years; fires were frequent.",
+          "locator": "main text",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Reed thatch build-up, ridge vent and lifespan (up to 20 years) for every thatched roof in the pre-1000 scenes."
+        },
+        {
+          "claim": "At Bocca di Volta a 'village' of casoni on the right bank dates to the 17th century and some are still used by fishermen.",
+          "locator": "list of sites",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "A surviving cluster of reed huts on a lagoon bank: spacing reference for a fishing hamlet."
+        }
+      ],
+      "limits": "Park visitor text without references."
+    },
+    {
+      "id": "commons-casoni-caorle-impallomeni",
+      "citation": "A. Impallomeni, \"Casoni – Caorle\", photograph, 2013, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Casoni_-_Caorle.JPG",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "A casone in the Caorle lagoon seen across reed beds, its steep reed roof reaching almost to the ground; CC BY-SA 3.0.",
+          "locator": "file page and image",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Reusable colour and silhouette reference for weathered reed thatch in a lagoon setting."
+        }
+      ],
+      "limits": "Modern survival, not dated evidence."
+    },
+    {
+      "id": "commons-casone-valle-averto",
+      "citation": "Amelikamelik, \"Casone – Valle Averto\", photograph, 2011, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Casone-Valle_Averto.jpg",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "A reed-walled, reed-thatched A-frame hut at Valle Averto in the southern lagoon (WWF oasis), with a plank door opening and a small plank landing on posts in front; CC BY-SA 4.0.",
+          "locator": "file page and image",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Reusable reference for a small landing stage on posts in front of a reed hut. The photograph's colours are strongly tinted."
+        }
+      ],
+      "limits": "Probably a recent rebuild for visitors."
+    },
+    {
+      "id": "commons-cason-rubano",
+      "citation": "Filippof, \"Cason1\", Parco etnografico di Rubano (Padua), photograph, 2007, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Cason1.jpg",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A mainland Venetian casone with a very steep, thick hipped thatched roof over plastered walls, joined to a later tiled wing with a large chimney; CC BY-SA 3.0.",
+          "locator": "file page and image",
+          "evidence": "survival",
+          "grade": "D",
+          "modelUse": "Thatch thickness and hip form only; its plastered walls and chimney are later."
+        }
+      ],
+      "limits": "A rebuilt farmhouse in an ethnographic park."
+    },
+    {
+      "id": "pipan-2025-secovlje",
+      "citation": "P. Pipan, \"Solar salterns – salt-making areas and natural habitats\", Geografski vestnik 97:2 (2025)",
+      "url": "https://doi.org/10.3986/gv97202",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Salt-making at Piran is first recorded in the 13th century; only after 1377, following Pag, did salt-workers lay the petola mat at the bottom of the crystallisation pools to keep salt from mixing with mud. Salterns comprise salt fields, canals, embankments with stone walls, sluices, saltworks houses, paths and bridges; each salt field in Lera North has 24 crystallisation pools in three sections.",
+          "locator": "pp. 30–31, 35–36",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Salt pans before 1000 had mud floors, not the bright petola floors of today: draw grey-brown shallow rectangular pools in rows with low banks and a sluiced feeder canal."
+        },
+        {
+          "claim": "The article is CC BY-NC-ND 4.0.",
+          "locator": "journal page",
+          "evidence": "survival",
+          "grade": "-",
+          "modelUse": "Figures may be shown unaltered for non-commercial use only."
+        }
+      ],
+      "limits": "A geographer's study of a working saltern; the medieval layout is not reconstructed."
+    },
+    {
+      "id": "pomorski-muzej-salt-making",
+      "citation": "Pomorski muzej Sergej Mašera Piran, \"The Museum of Salt Making\"",
+      "url": "https://pomorskimuzej.si/en/the-museum-of-salt-making",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The museum stands in the abandoned Fontanigge area of the Sečovlje saltpans: four restored saltpan houses, three with family quarters on the first floor and one used for salt storage, and a restored salt pool in front.",
+          "locator": "main text",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Full-scale analogue for a saltworks with its workers' houses beside the pans. The houses are stone and much later; take the layout, not the buildings."
+        }
+      ],
+      "limits": "Museum page; no dates for the houses."
+    },
+    {
+      "id": "commons-barena-pra-lio-piccolo",
+      "citation": "Syrio, \"Barena tra Prà e Lio Piccolo 01\", photograph, 2026, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Barena_tra_Pr%C3%A0_e_Lio_Piccolo_01.jpg",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Saltmarsh (barena) in the northern lagoon between Prà and Lio Piccolo: low vegetated flats a few decimetres above the water, cut by shallow pools and creeks, with a single pole in the water; CC BY-SA 4.0.",
+          "locator": "file page and image",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Colour and relief reference for barene between the nuclei: flat olive-brown marsh, silver water, no trees. Reusable with attribution."
+        }
+      ],
+      "limits": "Today's marsh, after two millennia of sea-level rise."
+    },
+    {
+      "id": "medas-2008-piroga-piave",
+      "citation": "S. Medas, \"Rinvenimento di una piroga monossile altomedievale nel fiume Piave in territorio di Ponte di Piave (Treviso)\", 2008",
+      "url": "https://hdl.handle.net/11585/846888",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "An oak logboat found in the Piave at Ponte di Piave is 6.40 m long and 0.62–0.70 m wide, carefully built, and dated by radiocarbon and dendrochronology to the first half of the 9th century.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "Small boat for c840: a dugout 6.4 × 0.65 m. A for the find, C for its use in the lagoon."
+        }
+      ],
+      "limits": "Abstract only; a river find in the lagoon's hinterland."
+    },
+    {
+      "id": "medas-lezziero-2009-santerasmo-boat",
+      "citation": "S. Medas, A. Lezziero, \"Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant'Erasmo, laguna nord di Venezia\", 2009",
+      "url": "https://hdl.handle.net/11585/846843",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A flat-bottomed boat wreck from the Passaora canal at Sant'Erasmo survives over 2.50 × 0.80 m, with part of the bottom and five floor timbers; a spruce bottom plank is radiocarbon-dated to the 6th–7th century.",
+          "locator": "abstract",
+          "evidence": "dating",
+          "grade": "C",
+          "modelUse": "A planked flat-bottomed lagoon boat existed by the 6th–7th century: show flat-bottomed plank boats alongside dugouts in c540 and c700. Its full length is unknown."
+        }
+      ],
+      "limits": "Abstract only; no stratigraphic context."
+    },
+    {
+      "id": "commons-torcello-cathedral-santa-fosca-zairon",
+      "citation": "Zairon, \"Venezia Cattedrale di Santa Maria Assunta & Chiesa di Santa Fosca 1\", photograph, 2017, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Venezia_Cattedrale_di_Santa_Maria_Assunta_%26_Chiesa_di_Santa_Fosca_1.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Torcello cathedral and Santa Fosca seen together on Torcello; CC BY-SA 4.0.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Brick colour, roof slopes and massing of an 11th-century lagoon church group, for c. 1000 onwards. Reusable with attribution."
+        }
+      ],
+      "limits": "The fabric is mostly after 1008."
+    },
+    {
+      "id": "polacco-1996-eam-grado",
+      "citation": "R. Polacco, \"Grado\", Enciclopedia dell'Arte Medievale (1996)",
+      "url": "https://www.treccani.it/enciclopedia/grado_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Sant'Eufemia was begun by Niceta (454–484) and finished and dedicated by Elias in 579: a three-aisled basilica on ten pairs of columns, brick apse, with funerary chapels absorbed into it. Santa Maria delle Grazie, rebuilt and raised under Elias after a fire, is rectangular (about 20 × 12 m in the entry's damaged figures) with an internal apse and five pairs of columns. The baptistery is octagonal, 12 m across and 12 m high, with walls 70 cm thick, late 5th or early 6th century.",
+          "locator": "Sant'Eufemia, S. Maria delle Grazie and baptistery paragraphs",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "The surviving 6th-century lagoon church group: a three-aisled brick basilica with an octagonal baptistery about 12 × 12 m. Template for c540–c840 episcopal churches (C)."
+        },
+        {
+          "claim": "Grado's castrum, which Dandolo says the Aquileian refugees built on the shore after 421, measured 320 m by at most 90 m and is still recognisable.",
+          "locator": "castrum paragraph",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Scale of a walled lagoon refuge town: at most about 2.9 ha. A walled town is a Grado feature, not a Rivoalto one."
+        }
+      ],
+      "limits": "The entry's dimensions are partly garbled in the online text."
+    },
+    {
+      "id": "commons-grado-cathedral-qasinka",
+      "citation": "Qasinka, \"2025 Grado cathedral exterior\", photograph, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:2025_Grado_cathedral_exterior.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Exterior of Sant'Eufemia, Grado; released CC0.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Freely reusable image of a surviving 6th-century lagoon basilica for brick colour and wall texture."
+        }
+      ],
+      "limits": "The campanile and some façade work are later."
+    },
+    {
+      "id": "commons-grado-santa-maria-grazie",
+      "citation": "F. Giusto, \"Grado – Santa Maria delle Grazie\", photograph, 2008, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Grado-santa-maria-grazie.jpg",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Santa Maria delle Grazie, Grado, described on the file page as 4th–5th century; CC BY-SA 3.0.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Small brick basilica of the size a lagoon parish church might have had (about 20 × 12 m). Reusable with attribution."
+        }
+      ],
+      "limits": "Polacco dates the present structure to the late 6th century."
+    },
+    {
+      "id": "zuliani-1993-eam-caorle",
+      "citation": "F. Zuliani, \"Caorle\", Enciclopedia dell'Arte Medievale (1993)",
+      "url": "https://www.treccani.it/enciclopedia/caorle_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The year 1038 for the cathedral comes from Ughelli (1720) without a source; Zuliani proposes a complete rebuilding at the end of the 11th or start of the 12th century. A 9th-century church is proved by interlace pluteus fragments. The cylindrical campanile of stone base, brick shaft and conical spire is late 11th-century.",
+          "locator": "cathedral and campanile paragraphs",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Caorle's standing cathedral and round tower are post-1000. Do not use them as c840 references."
+        },
+        {
+          "claim": "Caorle was first named in the 840 pact, probably already a castrum and tribune's seat; its plan was a regular rectangular core with straight streets ringed by canals, probably walled in the 9th century.",
+          "locator": "settlement paragraph",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "A lagoon castrum of the 840 pact had a regular plan inside canals; no house evidence is given."
+        }
+      ],
+      "limits": "No house or timber evidence in the entry."
+    },
+    {
+      "id": "commons-caorle-campanile",
+      "citation": "Copholon, \"Campanile Duomo Caorle\", photograph, 2021, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Campanile_Duomo_Caorle.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The cylindrical bell tower and south side of Caorle cathedral; CC BY-SA 4.0.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Reference for c. 1100 at the earliest."
+        }
+      ],
+      "limits": "Late 11th-century tower."
+    },
+    {
+      "id": "longhena-campana-salmi-1935-ei-pomposa",
+      "citation": "M. Longhena, A. Campana, M. Salmi, \"Pomposa\", Enciclopedia Italiana (1935)",
+      "url": "https://www.treccani.it/enciclopedia/pomposa_%28Enciclopedia-Italiana%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The abbey stood on an old island between the Po di Volano and Po di Goro; its first notice is a letter of John VIII of 878. Between 751 and 874 the church took a form derived from the Ravenna basilicas: apse semicircular inside and polygonal outside, brick walls with decorative arcading, three naves of seven bays on reused columns and capitals, preceded by an atrium.",
+          "locator": "paragraphs on the abbey and church",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "The best surviving upper-Adriatic church of the c840 period: brick basilica, seven bays, polygonal apse, blind arcading, atrium. Template for a c840 lagoon monastery church (C)."
+        },
+        {
+          "claim": "The church was lengthened by two bays over the atrium at the end of the 10th century and reconsecrated in 1026, when Mazulo added a three-arched atrium; the campanile was founded in 1063; the 11th-century Palazzo della Ragione has loggias on two floors akin to the oldest Venetian building.",
+          "locator": "paragraphs on the 10th–11th centuries",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "The tall tower and the two-storey loggia building belong to c. 1100, not c840 or c. 1000."
+        }
+      ],
+      "limits": "A 1935 entry; later scholarship may revise the 751–874 bracket."
+    },
+    {
+      "id": "commons-pomposa-belltower-pece",
+      "citation": "M. Peče, \"Abbazia di Pomposa – Belltower\", photograph, 2024, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Abbazia_di_Pomposa_-_Belltower.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Pomposa's campanile; CC BY 4.0.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Brick texture and the 1063 tower, for c. 1100 only. Reusable with attribution."
+        }
+      ],
+      "limits": "Later than the pre-1000 editions."
+    },
+    {
+      "id": "commons-naya-murano-apse",
+      "citation": "C. Naya, \"Murano – Abside S. Donato\", photograph no. 216, 1880s, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._216_-_Murano_-_Abside_S._Donato_-_1880s.jpg",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The canal-facing apse of Santi Maria e Donato in the 1880s; public domain.",
+          "locator": "file page",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Free image of the 12th-century apse; di Lenardo uses San Donato's scale as the check on the first San Marco."
+        }
+      ],
+      "limits": "The apse is 12th-century; already modelled for c. 1200 in the repo."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pre1000-southern-lagoon-metamauco-site",
+    "areaEditions": ["lido-mainland-edge/c840", "lido-mainland-edge/c1200"],
+    "status": "contested",
+    "text": {
+      "en": "The site of Metamauco (old Malamocco), ducal seat 742–811 and the largest settlement outside Rialto around 1000, is unknown. John the Deacon puts it on an island girded by a shore; Constantine VII puts it near the mainland; Canal proposed Ca' Bianca on the Lido, Calaon a dispersed site near Fusina; present Malamocco has nothing before the 12th century. Fersuoch 2016, cited as excluding the Fusina area, was not read.",
+      "it": "Non si conosce il sito di Metamauco (Malamocco vecchia), sede ducale tra 742 e 811 e, intorno al Mille, il maggiore abitato fuori da Rialto. Giovanni Diacono la colloca su un'isola cinta da un lido; Costantino VII la dice vicina alla terraferma; Canal ha proposto Ca' Bianca al Lido, Calaon un abitato diffuso presso Fusina; la Malamocco attuale non restituisce nulla prima del XII secolo. Non è stato letto Fersuoch 2016, citato come contrario all'ipotesi di Fusina."
+    },
+    "settle": {
+      "en": "Fersuoch 2016 and Calaon's GIS results; targeted cores and a magnetometer survey between the old Malamocco port, Poveglia and present Malamocco.",
+      "it": "Fersuoch 2016 e i risultati GIS di Calaon; carotaggi mirati e una prospezione magnetometrica tra l'antico porto di Malamocco, Poveglia e la Malamocco attuale."
+    },
+    "notes": ["research/notes/early/pre1000/southern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-southern-lagoon-fusina-report",
+    "areaEditions": ["lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "status": "archive",
+    "text": {
+      "en": "The Fusina 1 harbour structure is known only through a thesis summary: no published plan, exact position or laboratory codes for the pile dates of 680–860 and 955–1230.",
+      "it": "La struttura portuale di Fusina 1 è nota solo dal riassunto di una tesi: mancano una pianta pubblicata, la posizione esatta e i codici di laboratorio delle datazioni dei pali (680–860 e 955–1230)."
+    },
+    "settle": {
+      "en": "The Soprintendenza reports NS2294–NS2295 (2013–2015) and Bressan 1997, with plan, sections and radiocarbon results.",
+      "it": "Le relazioni della Soprintendenza NS2294–NS2295 (2013–2015) e Bressan 1997, con pianta, sezioni e datazioni al radiocarbonio."
+    },
+    "notes": ["research/notes/early/pre1000/southern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-southern-lagoon-sant-ilario-plan",
+    "areaEditions": ["lido-mainland-edge/c840"],
+    "status": "source",
+    "text": {
+      "en": "For c. 1000: the size and plan of the older three-aisled church found at Sant'Ilario in 2023 and of the late-10th-century buildings found in 2024 are unpublished.",
+      "it": "Per il 1000 circa: non sono pubblicate le misure né la pianta della chiesa a tre navate più antica trovata a Sant'Ilario nel 2023 e degli edifici del tardo X secolo trovati nel 2024."
+    },
+    "settle": {
+      "en": "The excavation report or a paper by the Ca' Foscari team with a phased plan and dates.",
+      "it": "La relazione di scavo o un articolo del gruppo di Ca' Foscari con pianta per fasi e datazioni."
+    },
+    "notes": ["research/notes/early/pre1000/southern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-southern-lagoon-minor-communities",
+    "areaEditions": ["lido-mainland-edge/c840"],
+    "status": "source",
+    "text": {
+      "en": "For c. 840 and c. 1000: Albiola, Poveglia, Pellestrina and the San Servolo monastery are named in documents, but none has an excavated or located early medieval building, and no source gives their size.",
+      "it": "Per l'840 e il 1000 circa: Albiola, Poveglia, Pellestrina e il monastero di San Servolo compaiono nei documenti, ma nessuno ha un edificio altomedievale scavato o localizzato e nessuna fonte ne indica la consistenza."
+    },
+    "settle": {
+      "en": "The tithe documents behind Castagnetti's counts, read place by place; any Soprintendenza reports for Poveglia, San Servolo and Alberoni.",
+      "it": "I documenti delle decime su cui si basano i conteggi di Castagnetti, letti località per località; eventuali relazioni della Soprintendenza per Poveglia, San Servolo e Alberoni."
+    },
+    "notes": ["research/notes/early/pre1000/southern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-southern-lagoon-sw-margin",
+    "areaEditions": ["lido-mainland-edge/421", "lido-mainland-edge/c540", "lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "status": "source",
+    "text": {
+      "en": "The south-western lagoon margin before c. 1000 is drawn from few cores. The extent of the alder–ash wood and of the Brenta delta plain inside the scene box west of Fusina is unknown.",
+      "it": "Il margine sud-occidentale della laguna prima del 1000 circa è tracciato su pochi carotaggi. Non si conosce l'estensione del bosco di ontani e frassini e della piana deltizia del Brenta all'interno del riquadro della scena, a ovest di Fusina."
+    },
+    "settle": {
+      "en": "The dated core logs of Marcello and Spada 1968, Pirazzoli et al. 1981 and the CARG Chioggia-Malamocco database, plotted on the scene grid.",
+      "it": "I carotaggi datati di Marcello e Spada 1968, di Pirazzoli et al. 1981 e della banca dati CARG Chioggia-Malamocco, riportati sulla griglia della scena."
+    },
+    "notes": ["research/notes/early/pre1000/southern-lagoon.md"]
+  }
+]

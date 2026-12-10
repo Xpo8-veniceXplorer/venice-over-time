@@ -1,0 +1,1249 @@
+{
+  "id": "pre1000-southern-lagoon",
+  "title": "Central and southern lagoon, littorals and mainland edge, 5th century to c. 1100: source register",
+  "theme": "Settlement, monasteries, estates, salt works, embankments and ports in the central and southern lagoon, on the Lido and Pellestrina littorals, at Chioggia and Brondolo and along the mainland edge from Mestre to the Brenta, outside the Rialto archipelago, 5th century to c. 1100.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "moine-corro-primon-2017-paesaggi-artificiali",
+      "citation": "C. Moine, E. Corrò, S. Primon, Paesaggi artificiali a Venezia. Archeologia e geologia nelle terre del monastero di Sant'Ilario tra alto Medioevo ed Età Moderna, All'Insegna del Giglio, Sesto Fiorentino 2017 (author copy on the Ca' Foscari repository)",
+      "url": "https://iris.unive.it/retrieve/e4239ddc-99b2-7180-e053-3705fe0a3322/mira-libro-cianografica-compressed.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 2010–2011 trenches at Dogaletto found a wall of the 2nd–4th century AD, then a lime-burning plant of about the 7th century (dating called fragile) implying new buildings of the 7th–8th century; no context could be attributed to the 9th century. The oldest masonry (UTS 4000 phase 2) is only hypothetically late 9th century. Around 1000 the area was levelled and raised by about 1 m and a new masonry building with mosaic tesserae and lined privileged graves was built, with a better lime kiln.",
+          "locator": "§6.10, pp. 168–171",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Sant'Ilario c. 700: an unnamed small occupied site (no church). c. 840: a ducal chapel and early monastery, form unknown. c. 1000: a masonry church or funerary chapel with mosaic floor and brick-lined graves on ground raised about 1 m."
+        },
+        {
+          "claim": "The 1873 clearance exposed a three-aisled, three-apsed church 25.3 m long, 15 m wide at the front and 14 m at the apse, with two rows of six columns, a transverse screen two columns from the apse, a main door of about 2.2 m on the south side, a room on the north flank and a tower 10.2 × 8.4 m on a 3 m thick foundation of reused Istrian stone and Monselice trachyte on two layers of oak beams. The authors cannot date the church more closely than the later Middle Ages; others proposed the 11th or first half of the 12th century.",
+          "locator": "§4.1.3, pp. 86–93",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Do not use the 25.3 × 15 m basilica for c. 840. It is a c. 1100 candidate at best (grade C footprint, date contested). The 10.2 × 8.4 m tower is later (Ezzelino period tradition)."
+        },
+        {
+          "claim": "The 9th-century mosaic pavements (dated on style) lay higher than the 10th–11th-century levels and probably belonged to a different building in the north-east of the site; the first monastic church seems to have stood on raised made ground.",
+          "locator": "§9.1.4, pp. 207–208",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 840: place the first church on a low artificial mound; mosaic floor; footprint unknown (D)."
+        },
+        {
+          "claim": "In the early Middle Ages the Brenta did not reach the Sant'Ilario area; its main branch ran from Noventa past Saonara towards the lagoon at Chioggia/Brondolo (navigable until the 13th century). The estate was bounded by small rivers: the Una (on which the chapel stood), the Clarino to the north, the fossa Gambararia, Ruga, Luva and Seuco to the south and the Avesa to the south-east; they ran through freshwater then brackish marsh into the central-southern lagoon towards the Malamocco inlet. The Tergola was the only steady, navigable river and led towards the San Marco basin.",
+          "locator": "§9.1.1–9.1.4, pp. 204–207",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700–c. 1000 mainland edge: several small meandering streams, no large river mouth at Fusina or Sant'Ilario. The Brenta's lagoon mouth is in the far south near Brondolo."
+        },
+        {
+          "claim": "Cores in the lagoon now in front of the old estate found alder and ash stumps in growth position radiocarbon dated to the 6th–9th century; Temanza (1756) saw stumps over Roman burials near Fusina. The area was emerged woodland at least until the 9th century; between the 9th and 12th century the lagoon advanced and drowned it.",
+          "locator": "§9.1.2, p. 206",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 540–c. 840: draw wet alder–ash woodland on dry or freshwater ground in the strip of today's lagoon west and south-west of Fusina (Lago dei Teneri, Lago degli Stradoni, Torson). Thin it or drown it by c. 1000–c. 1100."
+        },
+        {
+          "claim": "The 819 grant was a coherent estate controlling many water routes to the central-southern lagoon, many joining the Canal Mazor towards the Malamocco inlet. From the 9th–10th century the monastery also held the corti of Pladano (with a chapel of San Pietro and one or more ports on the Tergola) and Ceresaria; a road is named in the Pladano bounds.",
+          "locator": "§9.1.3–9.1.4, pp. 206–207",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840–c. 1000: estate landscape of fields, vineyards, woods, pasture, fish ponds and fowling marsh; a small river port (landing) on the Tergola at Pladano by c. 1000."
+        },
+        {
+          "claim": "The only radiocarbon date for a Brenta channel near the monastery places its activation shortly after 1084; the first written mention of the Brenta cut is a document of 1143–1146. Between 1110 and 1178 the Pladano port lost importance, settlements and woods became marsh and the community moved to San Gregorio in Venice (documented from 1177).",
+          "locator": "§9.2.1–9.2.3, pp. 208–211",
+          "evidence": "dating",
+          "grade": "B",
+          "modelUse": "c. 1100: a new Brenta branch may already reach the Sant'Ilario area (after 1084). Before c. 1080 show none."
+        }
+      ],
+      "limits": "Monastic church of the 9th century not found. Excavated areas were marginal service zones. Dates of the 7th-century lime kiln are fragile."
+    },
+    {
+      "id": "corro-moine-primon-2015-reazioni",
+      "citation": "E. Corrò, C. Moine, S. Primon, Reazioni uguali e contrarie. Evoluzione paleoambientale e trasformazioni storiche intorno al monastero dei Sant'Ilario e Benedetto (Dogaletto di Mira), Reti Medievali Rivista 16/2 (2015), pp. 103–150",
+      "url": "http://www.rmoa.unina.it/3166/1/474-1647-2-PB.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Three dates on freshwater-marsh peats at Valle Averto, Torson di Sotto and Motte del Volpadego show river activity at the end of the 3rd and start of the 4th century, probably a Brenta branch through Sambruson; the inner lagoon margin then lay further east. Alder and ash trunks in growth position (Lago dei Teneri, Lago degli Stradoni, Torson di Sopra) date from the 5th to the 9th century.",
+          "locator": "§4, pp. 107–113, figs 3–6",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "421–c. 840: the south-western lagoon edge is further seaward than the 16th-century margin, with freshwater marsh and alder–ash wood where there is now open lagoon."
+        },
+        {
+          "claim": "Between the 9th and 12th century the lagoon advanced towards the mainland, the wood disappeared and the margin moved close to the Sant'Ilario site. From the 12th century Brenta sediment pushed the margin back to its 16th-century position.",
+          "locator": "§4, pp. 113–114, figs 6–7",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 1000–c. 1100: lagoon water and salt marsh reach within about 1–2 km of Sant'Ilario; wood mostly gone."
+        },
+        {
+          "claim": "In 1109–1110 the religious institutions and people left old Malamocco together: SS. Leone e Basso received San Servolo from the monks of Sant'Ilario, SS. Cornelio e Cipriano moved to Murano, the bishop moved to Chioggia and the people founded Malamocco Nuova. The study excludes a location of old Malamocco in the Sant'Ilario territory.",
+          "locator": "§6, pp. 131–132 and n. 76",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Metamauco c. 1000–c. 1100 held at least a cathedral, a monastery of SS. Leone e Basso and a monastery of SS. Cornelio e Cipriano. Do not put Metamauco on the mainland edge."
+        },
+        {
+          "claim": "In the later 12th century the monastery controlled San Leonardo in Fossamala and San Leone in Bucca Fluminis, both at river mouths into the lagoon.",
+          "locator": "pp. 134–135",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Not before c. 1100. San Leonardo in Fossamala belongs to c. 1200 at the earliest."
+        }
+      ],
+      "limits": "Lagoon-margin lines are indicative, drawn from few cores. Opened through the Internet Archive copy of the RM Open Archive file."
+    },
+    {
+      "id": "corro-moine-primon-2018-setting-the-scene",
+      "citation": "E. Corrò, C. Moine, S. Primon, Setting the Scene: The Role of Sant'Ilario Monastery in Early Medieval Venice in Light of Recent Landscape Studies, in S. Gelichi, S. Gasparri (eds), Venice and Its Neighbors from the 8th to 11th Century, Brill, Leiden 2018, pp. 116–141",
+      "url": "https://doi.org/10.1163/9789004353619_008",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "John the Deacon reports that in 978 Doge Pietro Orseolo sailed from Rialto to Sant'Ilario and rode on from there to Vercelli: the monastery was where lagoon boats met mainland horses. The chronicle describes a countryside facing salt water directly.",
+          "locator": "abstract",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000: Sant'Ilario needs a landing on the lagoon side and a road or track inland."
+        }
+      ],
+      "limits": "Only the abstract was read; the repository record has no file. The Italian book of 2017 covers the same research in full."
+    },
+    {
+      "id": "gasparri-2018-first-dukes",
+      "citation": "S. Gasparri, The First Dukes and the Origins of Venice, in S. Gelichi, S. Gasparri (eds), Venice and Its Neighbors from the 8th to 11th Century, Brill, Leiden 2018, pp. 5–26",
+      "url": "https://doi.org/10.1163/9789004353619_003",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "After the peace of Aachen (812) the Particiaci founded the ducal palace, San Marco and San Zaccaria at Rialto between 811 and 829, marginalising Olivolo and the more remote islands such as Torcello and Malamocco.",
+          "locator": "pp. 24–25",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: Malamocco is a former seat, still inhabited, no longer the political centre."
+        },
+        {
+          "claim": "The 819 donation, issued at Rialto, records the Particiaci's chapel of Sant'Ilario 'super flumine qui dicitur Une' with its territory, on their own land near the Brenta, given to found the monastery.",
+          "locator": "p. 25 and nn. 83–84",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: chapel on the river Una, inside a ducal family estate."
+        }
+      ],
+      "limits": "Author's offprint read on the Ca' Foscari repository through the Internet Archive. Political history; no topography of Malamocco."
+    },
+    {
+      "id": "rampazzo-2023-dogaletto",
+      "citation": "D. Rampazzo, Una nuova chiesa alto-medievale ai margini della Laguna. Le ultime scoperte dagli scavi a Dogaletto di Mira, La Pagina di Campalto, 2023",
+      "url": "https://hdl.handle.net/11573/1692231",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The August 2023 campaign found, beside piers of the 19th-century three-apsed basilica, an older and smaller three-aisled church with massive foundations of large stone blocks, including a reused Roman funerary stele; also a probable kitchen area, reused Roman material and small marble columns. The 2007 survey finds (glass, pottery, soapstone, mosaic tesserae) date from the 7th to the 10th century.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Sant'Ilario c. 1000: a small three-aisled church with stone foundations. Not yet dated in print; see the Comune di Mira summary for 'late 10th century'."
+        }
+      ],
+      "limits": "Popular article in a local newsletter; no plan, dimensions or dating evidence."
+    },
+    {
+      "id": "unive-2023-mira-chiesa",
+      "citation": "Università Ca' Foscari Venezia, Gli scavi archeologici a Mira rivelano una chiesa altomedievale, news release, 27 September 2023",
+      "url": "https://www.unive.it/pag/14024/?tx_news_pi1%5Bnews%5D=15018",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 2020 geophysical survey and 2023 excavation confirmed pier foundations of the 19th-century basilica and found a smaller, older three-aisled church on massive foundations of large stone blocks with a reused Roman stele. The monastery lay between Malcontenta and Gambarare.",
+          "locator": "release text",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 1000: second, older church at Sant'Ilario; three aisles; masonry foundations; size smaller than 25.3 × 15 m (exact size unpublished)."
+        }
+      ],
+      "limits": "Press release; no measurements or dates for the older church."
+    },
+    {
+      "id": "comune-mira-sito-ilario",
+      "citation": "Comune di Mira, Sito Archeologico Abbazia dei SS. Ilario e Benedetto, web page, updated 17 July 2025",
+      "url": "https://www.comune.mira.ve.it/vivere-il-comune/luoghi/sito-archeologico-abbazia-dei-ss-ilario-e-benedetto/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 2024 campaign found rooms used by the early medieval monastic community and, later, church buildings of the late 10th century with an extensive burial area, and refined the plan of the large church, here dated to the 12th century. Address Via Foscara, Malcontenta.",
+          "locator": "page text",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 1000: late-10th-century church and cemetery at Sant'Ilario. The large three-apsed basilica belongs to c. 1200, not c. 1100."
+        }
+      ],
+      "limits": "Municipal summary of unpublished results."
+    },
+    {
+      "id": "castagnetti-1992-insediamenti",
+      "citation": "A. Castagnetti, Insediamenti e «populi», in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Tithe lists: under Vitale Candiano (978–979) a third of 18 contributors lived outside Rialto, five of them at Malamocco and one at Albiola; under Tribuno Memo (979–991) 26% of 73 lived outside Rialto, two thirds of them at Malamocco; under Pietro II Orseolo (c. 1000) 30% of over a hundred were outside Rialto, a third of them at Malamocco. Pellestrina and Chioggia are absent.",
+          "locator": "text at nn. 164–166",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: Malamocco is the largest settlement after the Rialto group, with roughly 10–15% of the duchy's tithe-paying households near Rialto. Scale its massing to about a tenth to a seventh of Rialto's."
+        },
+        {
+          "claim": "John the Deacon (c. 1000) lists twelve settlements from north-east to south-west: Grado, Bibione, Caorle, Eraclea, Equilo, Torcello, Murano, Rialto, Malamocco, Poveglia, Chioggia Minore (probably at Sottomarina) and Chioggia Maggiore, plus the castrum of Cavarzere. Constantine VII's list of littorals ends with Malamocco, Albiola, Pellestrina, Chioggia, Brondolo, Fossone and Loreo.",
+          "locator": "text at nn. 24–35",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000: label or mass Poveglia and both Chioggias as inhabited; Albiola and Pellestrina as littoral communities."
+        },
+        {
+          "claim": "Sant'Ilario's 'delta' and Malamocco suffered severe degradation; the Rialto area ran from the littorals of Olivolo, Albiola and Malamocco to the mainland at Tessera, Campalto, Mestre and the Sant'Ilario delta.",
+          "locator": "text at nn. 9–11",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Mainland-edge places to label by c. 1000: Tessera, Campalto, Mestre, Sant'Ilario."
+        },
+        {
+          "claim": "Chioggia was the main southern centre, with salt making controlled largely by Venetian families and churches; in 1027/1028 a very large group of inhabitants of Chioggia Maggiore and Minore, 125 signatories, gave the Brondolo monastery a cut (taliadicia) on the Brenta dug by their forebears; in 1087 the populus of the two Chioggias paid 300 lire and 500 moggi of salt for a water. Brondolo's monastery of San Michele and SS. Trinità may date from the 8th century; in 954 it received the curtis of Bagnoli.",
+          "locator": "text at nn. 12–13, 106–112",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: Chioggia as two settlements (Maggiore and Minore) with salt pans and dug canals; 125 named men in 1027/1028 implies at least about 125 households, so at least about 500–700 people (estimate, D)."
+        },
+        {
+          "claim": "Before moving to Malamocco Nuova, the people of old Malamocco held common fishing waters from the old Malamocco port and Poveglia north to San Nicolò (documents of 1158–1180).",
+          "locator": "text at nn. 88–90",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Old Malamocco's waters lay between the Malamocco port, Poveglia and San Nicolò, which supports a location on the lagoon side of the Lido."
+        }
+      ],
+      "limits": "Encyclopedia chapter; locates no site by coordinates."
+    },
+    {
+      "id": "calaon-2006-prima-di-venezia",
+      "citation": "D. Calaon, Prima di Venezia. Terre, acque e insediamenti. Strumenti GIS per una comprensione delle trasformazioni territoriali tra tarda antichità e altomedioevo, PhD thesis (18th cycle), Università Ca' Foscari Venezia, 2006 (low-resolution copy), ch. 3",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-28df-7180-e053-3705fe0a3322/2006_PrimaDiVenezia_DC_PHD_lowdef.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "No remains of early medieval Metamauco are known. Excavation in front of Santa Maria Assunta at present Malamocco found the church built in the late 12th century over virgin ground, with no residual early medieval material; about a thousand sherds from the ex-Forte Austriaco clearance (1991) are mid-13th to 15th century, again with nothing earlier.",
+          "locator": "§3.6, pp. 78–79",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Present-day Malamocco village: show nothing before c. 1100. It is New Malamocco (first named before 1107)."
+        },
+        {
+          "claim": "Calaon proposes that early Metamauco was not one bounded town but a group of separate marsh islets and banks in one area, with the ducal residence and perhaps the parish church on the main one, at least two monasteries and a priory, houses, fishing and salt works on others, all linked by boats and landings; he favours the area of the Brenta (Medoacus) mouth on the south-western lagoon edge near Fusina and Sant'Ilario, also from the name Metamaucus < Medoacus.",
+          "locator": "§3.6, pp. 79–80",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "If Metamauco is drawn at all in c. 700–c. 840, use a scatter of small islet clusters with landings, not a walled town, and keep it a selectable hypothesis."
+        },
+        {
+          "claim": "Fusina 1, on the Canale dei Petroli at beacon 265 at the outlet of the Brenta canal, has over 900 piles 3–4 m below mean lagoon level, squared stone blocks laid flat and building debris over a 21 × 24 m grid. Calaon reads a pseudo-rectangular NW–SE building on piles (large posts over 18 cm) or jetties. Five pile dates are given as 955 ± 47, 998 ± 53, 1085 ± 30, 1230 ± 50 and 1443–1689 (Bressan 1997); pottery includes LR1, LR4 and Keay LII amphorae (5th–7th, perhaps 6th–8th century) and Günsenin I (9th–10th century).",
+          "locator": "§3.7, pp. 81–85",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Fusina 1: a timber-piled structure or jetty complex about 20 × 25 m. Its dated piles as printed here fall in the 10th–13th century, so it belongs to c. 1000–c. 1100 more securely than to c. 840."
+        },
+        {
+          "claim": "Site cd 179, 2,800 m south of Venice on the Canale dei Petroli, is a rectangle of 70 piles oriented NW–SE with planks, read as part of a jetty; two piles dated to the 6th–7th and the 9th–11th century.",
+          "locator": "§3.7, pp. 85–86",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700 or c. 1000: a small timber jetty in the open lagoon south of Venice; position only approximate."
+        },
+        {
+          "claim": "The 1998 works at San Servolo found more than 150 vertical piles in a mounded deposit of brick and pottery; two piles gave 3rd–5th century dates and the pottery is 1st–2nd century. San Servolo is the only southern-lagoon island named in early medieval sources: in 819 Abbot John asked to leave it for lack of space.",
+          "locator": "§3.11, pp. 96–97",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421: a timber landing or platform at San Servolo. c. 700–c. 819: a small monastery on a cramped island (footprint D). c. 840 to c. 1110: monks gone; the island is a dependency of Sant'Ilario."
+        },
+        {
+          "claim": "Near the Ottagono Abbandonato, 850 m west of the lagoon shore of Malamocco and about 2 km south of Poveglia, Canal reported 14 submerged structures, including brick piers on a 1.2 m grid and a complex of 75 × 60 m and 45 × 34 m, dated by unpublished finds to the 1st–4th century and by two pile dates to the 5th–4th century BC. Calaon judges the evidence unreliable.",
+          "locator": "§3.11, pp. 94–96",
+          "evidence": "excavation",
+          "grade": "D",
+          "modelUse": "Do not draw Roman port buildings at the Ottagono in 421 without a better source."
+        },
+        {
+          "claim": "The first secure salt works date from the 10th century: one near Murano before 958, and many near Chioggia from 991 on through the 11th century. Earlier southern-lagoon salt pans are plausible but unattested.",
+          "locator": "§3.12, pp. 99–101",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000–c. 1100: salt-pan grids round Chioggia. c. 700–c. 840: none drawn, or an optional low-confidence layer (D)."
+        },
+        {
+          "claim": "John the Deacon places a castrum at Brondolo under Duke Deusdedit (742–755), 'beyond the present bank of the river'; a monastery of San Michele is attested at Brondolo from c. 800 (gift of Duke Sergius of Senigallia) and received Bagnoli in 954. Calaon suggests Brondolo may be John's 'Chioggia Minor', where he places the monastery of San Michele.",
+          "locator": "§3.3, pp. 56–58",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Brondolo c. 840: a monastery and settlement at the Brenta mouth. Outside the current scene box; label only."
+        },
+        {
+          "claim": "Pepin's army reached Albiola, located by Dandolo 'on the banks of the Metamauco port' between Pellestrina and Malamocco, or at Pellestrina itself (Cessi). The portus Tarvisianus where the Byzantine fleet landed envoys in 807 is identified with the Mestre area.",
+          "locator": "§3.4, pp. 62–64",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Albiola: label at the Malamocco inlet's southern side (Alberoni). Mestre c. 840: a landing of Treviso on the lagoon edge."
+        },
+        {
+          "claim": "The monastery of SS. Cornelio e Cipriano at Malamocco was abandoned in 1108 because of 'maris incommodis' and daily land loss; the bishop of Malamocco moved shortly before 1107, when Bishop Stefano Badoer swore fidelity at 'Novo Metamauco'.",
+          "locator": "§3.6, pp. 78",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1100: old Metamauco is eroding and being abandoned; New Malamocco is just founded."
+        }
+      ],
+      "limits": "Doctoral thesis; several archaeological data are second-hand (Canal, Bressan) and unpublished in detail. The Fusina pile dates are reported without lab codes or calibration."
+    },
+    {
+      "id": "calaon-2021-ateneo-lecture",
+      "citation": "D. Calaon, lecture at the Ateneo Veneto, 2021, transcript (Trascrizione lezione Calaon)",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Calaon says Metamauco is not the Malamocco on the Lido, where stratigraphy stops at the 12th century, but probably a 'polyfocal' site joining Sant'Ilario and several places along the Medoacus; at Fusina 1, excavated in 1997, piles give a structure all radiocarbon dated to the 8th century, with decorated timbers recalling 9th-century sculpture.",
+          "locator": "transcript, pp. 16–17",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Supports a western (Brenta-mouth) Metamauco hypothesis; but the 8th-century Fusina date conflicts with the dates printed in his 2006 thesis."
+        }
+      ],
+      "limits": "Oral lecture transcript without references; dates are not given with lab data."
+    },
+    {
+      "id": "john-deacon-i7-settlements",
+      "citation": "John the Deacon, Istoria Veneticorum I.7 (c. 1000–1008), Latin text and English translation by R. Seindal, History Walks in Venice, 2026",
+      "url": "https://historywalksvenice.com/translation/the-settlements-of-the-lagoons-john-the-deacon/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Metamaucus is the ninth island: it 'non indiget aliqua urbium munitione, sed pulchro litore pene ex omni parti cingitur' (needs no town walls, being almost entirely girded by a fine shore) and has a bishop's see. Poveglia (Pupilia) is the tenth island, Minor Chioggia with the monastery of San Michele the eleventh, Greater Chioggia the twelfth.",
+          "locator": "ch. I.7",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000: Metamauco is an unwalled island town with a cathedral, ringed by beach or bank. Poveglia and two Chioggias are inhabited islands."
+        }
+      ],
+      "limits": "The English translation renders 'non indiget aliqua urbium munitione' as 'not without'; the Latin says it needs none. The list reflects c. 1000, not the 7th century."
+    },
+    {
+      "id": "john-deacon-ii24-41-obelerius",
+      "citation": "John the Deacon, Istoria Veneticorum II.24–27, 29, 41, Latin text and English translation by R. Seindal, History Walks in Venice, 2026",
+      "url": "https://historywalksvenice.com/translation/obelerius-and-beatus-john-the-deacon/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Pepin's Lombard army crossed the ports between the littorals with great difficulty and reached a place called Albiola, where the dukes stopped it (809–810). After the dukes Obelerius and Beatus, both of Metamauco, were removed, the Venetians chose to have the ducal seat on Rialto, where Agnellus had built the palace.",
+          "locator": "chs II.24, II.27, II.29",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 840: Metamauco is the home of a recently deposed ducal family; Albiola lies just inside a port through the littoral."
+        },
+        {
+          "claim": "Under Duke Giovanni (829–836), when the Metamaucenses went over to Obelerius, the loyal army stormed 'Metamaucensem insulam' and burned it completely ('prorsus incenderunt'); Obelerius's head was later hung on Metamauco island 'iuxta sancti Martini marginem'.",
+          "locator": "ch. II.41",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 840: Metamauco was burned about a decade earlier; a timber town being rebuilt. The Latin implies a church of San Martino on the island (our reading); the translator instead points to San Martino de Strata near Campalto."
+        },
+        {
+          "claim": "Around 805–810 Patriarch Fortunatus and Bishop Christopher, barred from Venetia, stayed at the church of San Cipriano, a pieve of the bishopric of Altino, 'apud Mistrinam' (at Mestre).",
+          "locator": "ch. II.25",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 840: a church of San Cipriano at Mestre on the mainland edge (position C at best, near the old centre of Mestre)."
+        }
+      ],
+      "limits": "Translation by a non-academic site, checked against Berto's 1999 edition by the translator; Latin given. The year of Pepin's campaign is blank in the text."
+    },
+    {
+      "id": "dai-27-28-historywalks",
+      "citation": "Constantine VII Porphyrogenitus, De Administrando Imperio chs 27–28 (c. 950), trans. R. J. H. Jenkins, reproduced with notes by History Walks in Venice, 2026",
+      "url": "https://historywalksvenice.com/translation/de-administrando-imperio/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Pepin blockaded the Venetians from the mainland at Aeibolas and prepared to ship horses to 'the island of Madamaucon (for this is an island near the mainland)'; the Venetians fenced the crossing with spars and resisted for six months. Because Madamaucon was close to the mainland, the doge's residence was moved to Rialto, 'as far off as one may see a man on horseback'.",
+          "locator": "ch. 28",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "Supports a Metamauco near the mainland shore rather than on the outer Lido; keep both hypotheses selectable."
+        },
+        {
+          "claim": "Chapter 27 lists the island 'cities' Madaucon, Ebola (Albiola), Pristinai (Pellestrina), Clugia, Brundon, Phosaon and Lauriton, and on the mainland Rialto among eight cities.",
+          "locator": "ch. 27",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 1000: Malamocco, Albiola, Pellestrina, Chioggia and Brondolo are all named communities."
+        }
+      ],
+      "limits": "Byzantine view from c. 950, partly legendary; the site's identifications are editorial."
+    },
+    {
+      "id": "piovanelli-2020-lido",
+      "citation": "A. Piovanelli, Le evidenze archeologiche del Lido di Venezia, MA thesis (supervisor S. Gelichi), Università Ca' Foscari Venezia, a.y. 2019/2020",
+      "url": "https://unitesi.unive.it/retrieve/e0487421-7a68-47bf-ae44-0e9b592d1aaa/866183-1224118.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At Fusina 1 (sites '29' and '40', Venice Ro-Port surveys 2013 and excavation January–May 2014, Soprintendenza report NS2295) a stone-slab pavement still in place was found, its largest slab 223 × 163 × 23 cm, on oak piles up to 50–60 cm across, with a plank-and-pile revetment against the channel and reused carved planks; sample piles date from AD 680 to 860 (the text also says end of 7th to start of 8th century). The site covers about 500 m² with 800–900 piles. Earlier dates from the 1990s campaign run from the 10th to the 13th century.",
+          "locator": "§3.5, pp. 152–168",
+          "evidence": "dating",
+          "grade": "B",
+          "modelUse": "c. 700 and c. 840: a stone-paved quay or harbour building on oak piles, about 500 m², at the old Medoacus mouth near Fusina, with a timber revetment. c. 1000–c. 1100: still in use. Footprint C, height and roof D."
+        },
+        {
+          "claim": "Canal placed the centre of Metamauco at Ca' Bianca–Terre Perse on the Lido; Calaon proposes a dispersed Metamauco near Fusina. A Soprintendenza check at Località Terre Perse (October 2006–February 2007) was negative; 36 of the 67 or so interventions in the Lido summary table were negative.",
+          "locator": "§2.6, pp. 54–58; §3.3, pp. 90–96",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not place Metamauco massing at Terre Perse or Ca' Bianca."
+        },
+        {
+          "claim": "The church of San Cipriano at Malamocco was given to Benedictine monks only in 1098; in September 1108 the doge let them move (to Murano) because of the sea and daily land loss, and in February 1109 the Benedictine nuns of SS. Basso e Leone moved to San Servolo for the same dangers.",
+          "locator": "§2.6, p. 55 (citing Fozzati and Pizzinato 2008)",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Old Metamauco c. 1100: a nunnery of SS. Basso e Leone, a church of San Cipriano with monks from 1098, the cathedral. Being abandoned 1107–1110."
+        },
+        {
+          "claim": "Canal placed the centre of Metamauco at Ca' Bianca–Terre Perse on the Lido; Calaon proposes a dispersed Metamauco near Fusina. A Soprintendenza check at Località Terre Perse (October 2006–February 2007) was negative; 36 of the 67 or so interventions in the Lido summary table were negative.",
+          "locator": "§2.2, pp. 29–30",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "c. 700–c. 1000: consider an extra small inlet through the Lido barrier north of Poveglia (D for position) and a port at Portosecco on Pellestrina."
+        },
+        {
+          "claim": "Present Malamocco: a 1990 excavation at Campo della Chiesa found a 12th–13th-century elite residence; recent works found only residual early medieval sherds in late medieval make-up; in the 16th century the village lay on two islets either side of a canal with houses along it and gardens behind.",
+          "locator": "§2.7, pp. 59–62; §3.7, pp. 179–180",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "New Malamocco belongs to c. 1200; nothing to draw there before c. 1100."
+        }
+      ],
+      "limits": "MA thesis compiling unpublished Soprintendenza reports; the Fusina radiocarbon results are given without lab codes."
+    },
+    {
+      "id": "archeosub-2003-parco-laguna",
+      "citation": "G. Tavan, Ora ci sono le condizioni per un parco archeologico/naturale della Laguna di Venezia, Il Gazzettino, 9 January 2003, reproduced on archeosub.it",
+      "url": "https://www.archeosub.it/articoli/laguna/lgnparco.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The lagoon has nearly 300 submerged or semi-submerged archaeological sites. Sample sites: Fusina (fill of sandy bed and foundations of a 'Roman' jetty, found 1994); San Marco in Boccalama (about 2 ha, monastery remains, a galley and a rascona, plague burials).",
+          "locator": "section 'I siti campione'",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Context only; the 'Roman' date of Fusina is superseded by the radiocarbon results."
+        }
+      ],
+      "limits": "Newspaper article."
+    },
+    {
+      "id": "archeosub-1996-anzio-fusina",
+      "citation": "Report of the 1st A.I.A.Sub conference, Anzio 1996 (L'Archeologo Subacqueo 1996–1997), on archeosub.it: L. Fozzati and F. Bressan, Fusina 1; L. Fozzati and M. D'Agostino, Venezia: territorio sommerso e tutela",
+      "url": "https://www.archeosub.it/aiasub/anzio.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Fozzati and Bressan read Fusina 1 as a production site for drinking-water supply after the Brenta mouth was diverted there after 1400, with butchered animal bone matching a recorded slaughterhouse. Fozzati and D'Agostino describe the Augustinian monastery of San Marco in Bocca Lama as dating 'at least to the year 1000', used as a plague cemetery in 1348.",
+          "locator": "section 'Tutela e conservazione'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Boccalama: a possible small island monastery by c. 1000–c. 1100 (date C, unverified in a document read here). Fusina's late medieval use does not exclude the earlier phase."
+        }
+      ],
+      "limits": "Conference summary; the 1996 reading predates the 2014 radiocarbon dates."
+    },
+    {
+      "id": "canal-2013-archeologia-laguna-notice",
+      "citation": "Notice of E. Canal, Archeologia della laguna di Venezia 1960–2010, Cierre, Verona 2013, on restovenezia.it",
+      "url": "http://www.restovenezia.it/20130930%20Libro%20Canal.htm",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "421",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Canal's survey from 1960 identified hundreds of lagoon sites, among them San Marco in Boccalama, 'the ancient port of Malamocco' and Roman towers at Tessera; it fed Dorigo's Venezia Origini (1983).",
+          "locator": "notice text",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Pointer only; the book itself was not read."
+        }
+      ],
+      "limits": "Book notice; the 500-page volume was not accessible."
+    },
+    {
+      "id": "busato-2023-civitas-clugia",
+      "citation": "D. Busato, Civitas Clugia. Le dinamiche insediative attraverso l'analisi del paesaggio antico di Chioggia tra tarda antichità e basso medioevo, MA thesis (supervisor S. Gelichi), Università Ca' Foscari Venezia, a.y. 2022/2023",
+      "url": "https://unitesi.unive.it/handle/20.500.14247/11922",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "If a settlement existed at Chioggia in the 7th century it was not significant, and this lasted until the 10th century. The first churches documented for the 10th–11th century are Santa Maria (later the cathedral) in Chioggia Maggiore, San Martino (by 1068) and San Matteo (1129) in Chioggia Minore, and the monastery of SS. Trinità and San Michele at Brondolo. Nothing is known of houses.",
+          "locator": "§§4.1–4.3, pp. 124–137",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Chioggia c. 700–c. 840: a small fishing and salt community at most (label). c. 1000: two hamlets with churches of Santa Maria and San Martino about 1 km from the port. c. 1100: a growing salt town."
+        },
+        {
+          "claim": "Salt works: before April 991 the Brondolo monastery rebuilt five salt works at Chioggia Minore; named salt works (fondamenti) of the 11th century include Anziriva (1065), Sablone (1081), Morario (1072), Codevigo (1079), Pietro Moro (1091), San Martino (1068) and Dosso Veglo (1068); in the 12th century Chioggia had about 70 salt-work units. In 1080 five abandoned salt pans are recorded, after high waters.",
+          "locator": "§2.6, pp. 67–69; §4.2, pp. 126–128",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000–c. 1100: blocks of rectangular salt pans on the lagoon side of Chioggia and along the Sottomarina littoral; far fewer at c. 1000 than c. 1100."
+        },
+        {
+          "claim": "The early medieval centre stood on sand dunes cut by canals at the edge of a wide lagoon; deep trenches behind the bishop's palace found a beach layer with late antique or early medieval sherds over fluvial sand. In the 10th–11th century the territory was marsh and reed bed with woods on higher ground (Silva Clozisica north of Brondolo, felled from 1016), vineyards, gardens and salt works on the littoral.",
+          "locator": "§2.6, pp. 67–68; §4.2.1, pp. 129–133",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Chioggia area c. 1000: dune ridges with vines and gardens, salt pans, reed marsh, woods on the mainland edge north of Brondolo."
+        },
+        {
+          "claim": "The 1997 trenches by the apse of San Michele di Brondolo found only a demolished E–W brick structure and two 'late antique or early medieval' bricks in the church foundations; no plan. Busato follows Fersuoch (2016) in excluding the Fusina-area hypotheses for old Malamocco.",
+          "locator": "§2.6.2, pp. 75–76; §4.1, p. 124 n. 427",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Brondolo: monastery position from the later church site (C); no form evidence."
+        }
+      ],
+      "limits": "MA thesis; read through a cached full text because the repository file is behind a bot check. Fersuoch 2016 was not seen."
+    },
+    {
+      "id": "gelichi-et-al-2017-mito",
+      "citation": "S. Gelichi, C. Negrelli, M. Ferri, S. Cadamuro, A. Cianciosi, E. Corrò, C. Moine, Archeologia per la storia di un mito. Le ricerche del Laboratorio di Archeologia Medievale, in L. Sperti (ed.), Giornata dell'archeologia, Edizioni Ca' Foscari, Venezia 2017, pp. 99–106 (CC BY 4.0)",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-189-8/978-88-6969-189-8-ch-07_Tq9yOXO.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 8th century is hard to analyse because material sources are few, scattered and mostly in the southern lagoon, on the mainland edge facing the Malamocco inlet. Only from the early 9th century do reclamations multiply at Rialto and Sant'Ilario is founded on a waterway giving access to the Venetian port.",
+          "locator": "pp. 102–103",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: give the south-western lagoon edge (Fusina, Sant'Ilario) a few small, dated activity sites rather than leaving it empty."
+        }
+      ],
+      "limits": "Short programme overview."
+    },
+    {
+      "id": "calaon-2016-isola-che-non-ce",
+      "citation": "D. Calaon, \"L'Isola che non c'è\". Narratives about 8th century Venice / Malamocco, paper at the 81st Annual Meeting of the Society for American Archaeology, Orlando 2016 (tDAR id 404421), abstract",
+      "url": "https://core.tdar.org/document/404421/lisola-che-non-ce-narratives-about-8th-century-venice-malamocco",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Calaon states that Malamocco's location has never been fixed and traditional methods have failed to describe the site; he proposes GIS analysis to locate it and comparison with other lagoon sites for a tentative material reconstruction.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Confirms that no published location exists; Metamauco stays a selectable hypothesis."
+        }
+      ],
+      "limits": "Abstract only; the paper's location result is not published there."
+    },
+    {
+      "id": "mestre-archeologica-2010",
+      "citation": "V. Ardizzon, L. Baracco, C. Colautti, E. Cunico (eds), Mestre Archeologica. Tracce di identità dal sottosuolo, Comune di Venezia, Regione del Veneto, Ministero per i Beni e le Attività Culturali, c. 2010",
+      "url": "http://www.restovenezia.it/MestreArcheologica.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Mestre's first castle, the Castelvecchio, was built around the 11th century by the bishop-count of Treviso. From the 10th century port quays were built on the Marzenego: the port of Cavergnago at the river mouth, the port of Mestre beside the Castelvecchio and probably a mooring by San Lorenzo on the south branch.",
+          "locator": "pp. 8, 22",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000: a river port with quays at Mestre and a landing at the Marzenego mouth (Cavergnago); c. 1100: add a small moated castle at the Marzenego fork."
+        }
+      ],
+      "limits": "Popular booklet without references; the year is inferred from the file."
+    },
+    {
+      "id": "discoverymestre-castelvecchio",
+      "citation": "A. Bon, Mille anni di storia nell'area del Castelvecchio, Discovery Mestre, 2026",
+      "url": "https://www.discoverymestre.com/mille-anni-di-storia-nellarea-del-castelvecchio/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Dorigo ('Mestre medioevale', Venezia Arti 5, 1991, p. 10) cites two 8th-century private charters (710 and 780) naming Mestre; Otto III's diploma of 13 November 994 names a royal manse 'inter Mestre et Paureliano et Brentulo'; in 1152 the bishop of Treviso held Mestre 'cum castro, portu, curte'. The first defences were a timber palisade, later a brick circuit with towers.",
+          "locator": "section 'Genesi e importanza strategica'",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Mestre c. 700: a named place (label). c. 1000: river port and pieve of San Lorenzo; c. 1100: palisaded castle. Castelvecchio site 12.2362, 45.4953 (Italian Wikipedia coordinates), just west of the scene box."
+        }
+      ],
+      "limits": "Local history website quoting Dorigo; the 710 and 780 charters were not checked."
+    },
+    {
+      "id": "rando-1992-chiesa-locale",
+      "citation": "D. Rando, Le strutture della Chiesa locale, in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_%28Storia-di-Venezia%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Rando follows Kehr and Cessi: the see of Malamocco was a new foundation, most plausibly of the mid-8th century when the ducal seat moved there, not a transfer of the bishop of Padua. Torcello and Malamocco were the largest lagoon dioceses, each with four to six politically and demographically significant settlements.",
+          "locator": "§§1, 3 and nn. 7–18, 69–73",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840 and c. 1000: Metamauco has a cathedral; the southern diocese holds 4–6 settlements of note (Metamauco, Albiola, Poveglia, Pellestrina, the two Chioggias, Brondolo, Loreo)."
+        },
+        {
+          "claim": "The pieve system spread in the Malamocco diocese: 12 plebani are named in 1044, and pievi are recorded for Chioggia Maggiore and Minore, Pellestrina and Loreo; in the 11th century the bishop of Malamocco could be received at Brondolo with 12 pievani.",
+          "locator": "§4.1 and nn. 98–103, 137",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000–c. 1100: about a dozen parish churches across the southern diocese; give each named community (Metamauco, Poveglia, Pellestrina, Chioggia Maggiore and Minore) one church."
+        },
+        {
+          "claim": "San Cipriano (of Malamocco) was a ducal capella, a title of the palace chapel, until 1098; at the end of the 11th century worsening water conditions destroyed Malamocco and its people moved to Malamocco Nuovo; the bishop moved first to Malamocco Nuovo then to Chioggia, the priory of San Cipriano to Murano (1108) and the monastery of SS. Leonardo ed Erasmo, SS. Basso e Leone to San Servolo.",
+          "locator": "§3 and nn. 75–77, 139",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Old Metamauco c. 1100 holds the cathedral, the San Cipriano church (a ducal chapel turned priory in 1098) and the SS. Basso e Leone nunnery. Show signs of flooding and abandonment."
+        },
+        {
+          "claim": "The Falier gave the church of San Benedetto, theirs by inheritance, to the Brondolo monastery in 1013.",
+          "locator": "§4.2 and n. 140",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Context: private family churches were common in the southern lagoon by c. 1000."
+        }
+      ],
+      "limits": "Institutional history; locates no church."
+    },
+    {
+      "id": "arf-806-811-historywalks",
+      "citation": "Annales regni Francorum, years 806–811 (ed. Kurze, MGH 1895), Latin text and English translation by R. Seindal, History Walks in Venice, 2026",
+      "url": "https://historywalksvenice.com/translation/annales-regni-francorum/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In 810 Pepin had Venetia attacked by land and sea, 'subiectaque Venetia ac ducibus eius in deditionem acceptis' (Venetia subdued and its dukes surrendered), then sent the fleet against Dalmatia; later that year Charlemagne returned Venetia to Nicephorus. In 809 a Byzantine fleet wintered in Venetia.",
+          "locator": "years 809–810",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 840: no physical consequence to draw, but the Frankish account contradicts John the Deacon's victory at Albiola; treat battle stories as contested."
+        }
+      ],
+      "limits": "Contemporary but partisan; gives no place in the lagoon."
+    },
+    {
+      "id": "dagostino-medas-2001-boccalama",
+      "citation": "M. D'Agostino, S. Medas, Il sito archeologico di San Marco in Boccalama e i relitti medievali, Quaderni Trimestrali Consorzio Venezia Nuova IX, 2–3 (2001), pp. 3–15, reproduced on archeosub.it",
+      "url": "https://www.archeosub.it/articoli/laguna/smbscavo.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "San Marco in Boccalama was an island in the central lagoon between the casse di colmata and Venice, near the Malamocco–Marghera canal, lost in the 16th century. A galley (radiocarbon late 13th to mid-14th century) and a rascona were sunk in the 14th century as caissons to raise its banks; the Augustinian monastery was abandoned a few decades later. No earlier date for the island is given.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Do not draw Boccalama in c. 1000 or c. 1100 on this evidence; it belongs to c. 1346."
+        }
+      ],
+      "limits": "Interim report; foundation date of the monastery not discussed."
+    },
+    {
+      "id": "lezziero-donnici-serandrei-2005-fossamala",
+      "citation": "A. Lezziero, S. Donnici, R. Serandrei Barbero, Evoluzione paleoambientale dell'area archeologica sommersa di S. Leonardo in Fossa Mala (Laguna di Venezia), Geografia Fisica e Dinamica Quaternaria, 2005",
+      "url": "https://gfdq.glaciologia.it/index.php/GFDQ/article/view/1285",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ten 6 m cores at the submerged site of San Leonardo in Fossa Mala show fluvial plain deposits, lagoon beach, then a salt marsh whose onset is dated 1750 ± 50 BP (3rd–4th century AD); the monastery was founded on this emerged marsh in the 11th century and inhabited until the 13th–14th century.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 1100: a small monastery island at San Leonardo in Fossa Mala beside today's Malamocco–Marghera canal (position from the site, C). 421–c. 1000: salt marsh there, no buildings."
+        }
+      ],
+      "limits": "Abstract only; uncalibrated dates without lab codes."
+    },
+    {
+      "id": "mic-beni-abbandonati-poveglia",
+      "citation": "Ministero della Cultura, DG ABAP, Isola di Poveglia e Ottagono, Beni culturali abbandonati, web page",
+      "url": "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The page repeats the chronicle tradition that Poveglia had a castle and helped Metamauco resist in 809–810, and that in 864 the families of 200 loyal servants of the murdered Doge Pietro Tradonico were settled there with lands and fishing waters; its people fished and made salt; its church was the pieve of San Vitale; the population was 'several hundred' before the War of Chioggia (1379–1380).",
+          "locator": "page text",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Poveglia c. 1000: an inhabited island with a pieve of San Vitale. The 864 settlement and the castle are late tradition, not shown as fact."
+        }
+      ],
+      "limits": "Heritage-register text without references; relies on late chronicles (Dandolo)."
+    },
+    {
+      "id": "saame-venezia-2-819",
+      "citation": "Documenti Veneziani: Venezia 2 (819 May, Rialto), donation of the chapel of Sant'Ilario to Abbot John of San Servolo, ed. after Lanfranchi and Strina 1965, SAAME",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Abbot John of San Servolo asked to move because his community lived 'in loco angusto … infra paludes' (in a cramped place among marshes) and lacked property; San Servolo was nevertheless kept by the abbey, which had to keep monks or clerics there to say the office.",
+          "locator": "text lines 1–12",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "San Servolo c. 700–c. 819: a small monastery on a cramped marsh island. c. 840–c. 1100: a church kept by a few monks or clerics of Sant'Ilario, not abandoned."
+        },
+        {
+          "claim": "The estate ran from the river Clarino to the canal Gambararia, the fossa Ruga and the canal of Luva into the Seuco and 'usque in palutibus aquis salsis'; and from the Clarino down to Aurilia (Oriago) and Finalibus, by the canal Avisa into the river Una, then into the salt marshes 'tribus millibus' (three miles). It was freed from public dues, including those of the dukes' millers, fishermen and coloni.",
+          "locator": "bounds clause and immunity clause",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Sant'Ilario c. 840: an estate several km across from Oriago to Gambarare, bounded by small canals, reaching about 3 miles of salt marsh on the lagoon side; with mills, fishermen and tenant farmers."
+        },
+        {
+          "claim": "SAAME's notes say the site is at Dogaletto (Mira), on a river island or ridge of an old Brenta course existing in Roman times, and that the 839 and 883 privileges confirming Pladano and Ceresaria are probably forgeries (Sopracasa 2004).",
+          "locator": "notes 6 and 8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not use the Pladano port as a c. 840 feature; treat it as uncertain before c. 1000."
+        }
+      ],
+      "limits": "14th-century copy of a 908 copy of a papyrus original."
+    },
+    {
+      "id": "fontes-istrie-840-pl",
+      "citation": "Pactum Lotharii, Pavia, 22/23 February 840, Fontes Istrie medievalis 2, doc. 840_PL (collated edition)",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The inhabitants listed are of Rivoalto, castrum Olivoli, Amoriani, Madamauci, Albiole, Clugie, Brunduli, Fossiones, Laureti, Torcelli, Amiane, Buriani, Civitas Nova, Fines, Equilo, Caprulae, Gradus and Caput Argelis. Chapter 24 confirms wood-cutting for the Rivoaltenses, Amorianenses, Methamaucenses, Albiolenses, Torcellenses and Commanenses 'sive per flumina sive per mare', and the reopening of rivers in the Treviso territory.",
+          "locator": "preamble and ch. 24",
+          "evidence": "document",
+          "grade": "A",
+          "modelUse": "c. 840: Metamauco, Albiola, Chioggia, Brondolo and Fossone are inhabited places (presence A). Metamauco and Albiola fetch timber from the Treviso mainland by river and sea, so they need boat landings."
+        },
+        {
+          "claim": "Chapter 32: 'de Clugiensibus, ut revertantur per loca sua ad habitandum' (the people of Chioggia are to return to their own places to live).",
+          "locator": "ch. 32",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: Chioggia's community had been displaced and was resettling; show it small."
+        }
+      ],
+      "limits": "Text survives only in 14th- and c. 1500 copies; places are names, not positions."
+    },
+    {
+      "id": "carg-148-149-chioggia",
+      "citation": "ISPRA and CNR-ISMAR, Note illustrative della Carta Geologica d'Italia 1:50.000, Foglio 148-149 Chioggia-Malamocco, 2007",
+      "url": "https://www.isprambiente.gov.it/Media/carg/note_illustrative/148-149_Chioggia.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A Brenta branch from Noventa by Camin, Saonara and Sant'Angelo was active in the first half of the 1st millennium BC, in Roman times and between the 5th and 9th century AD (Mozzi). Pirazzoli et al. place a watercourse discharging into the lagoon between Torson and the lagoon margin in AD 89–531 and 688–1025, so Brenta water could reach the lagoon through the Lugo and Giare ridges. The Stra–Mira–Oriago–Fusina ridge (dosso di Malcontenta) formed only after the 1143 diversion.",
+          "locator": "§2.1, pp. 30–31",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 540–c. 1000: a river mouth entering the lagoon south of Fusina near Torson–Lugo–Giare, not at Fusina. c. 1100: still no Fusina mouth."
+        },
+        {
+          "claim": "The top of the Malamocco Unit is late Roman and often shows soil formation indicating prolonged subaerial exposure; two old beach ridges lie behind the Pellestrina littoral (5–6,000 and about 4,500 years BP). In the Middle Ages marshes extended seaward so that near Alberoni and the Malamocco port, in the early 1300s, there were rii, barene, peat bogs, mudflats, ponds and beaches with rushes.",
+          "locator": "§V-5.1, p. 73; pp. 90–92",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "421–c. 700: more emerged ground behind the Pellestrina and Malamocco littorals than today. c. 1000–c. 1100: a broad belt of salt marsh and creek on the lagoon side of Alberoni."
+        },
+        {
+          "claim": "The Sottomarina littoral formed in the last 500 years after the Brenta and Bacchiglione were sent to Brondolo in 1540; the coast stayed on the Cavanella d'Adige–Sant'Anna–Chioggia line before then.",
+          "locator": "§2.2, p. 31",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700–c. 1100: the Chioggia shore lies close to the town; no wide Sottomarina beach."
+        }
+      ],
+      "limits": "Geological map notes; dates are uncalibrated or taken from earlier studies."
+    },
+    {
+      "id": "gelichi-et-al-2017-importare",
+      "citation": "S. Gelichi, C. Negrelli, M. Ferri, S. Cadamuro, A. Cianciosi, E. Grandi, Importare, produrre e consumare nella laguna di Venezia dal IV al XII secolo, in S. Gelichi, C. Negrelli (eds), Adriatico altomedievale (VI-XI secolo), Edizioni Ca' Foscari, Venezia 2017, pp. 23–114",
+      "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-02_R3x33qM.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Sant'Ilario trenches yielded amphorae from the 7th–8th to the 12th century: about 18 fragments of early medieval globular amphorae (some perhaps south Italian) and about 41 of Otranto-type amphorae, plus a rare Constantinopolitan Glazed White Ware sherd, the only glazed ware before 1000 in the lagoon. Amphorae from Fusina are also listed.",
+          "locator": "pp. 63–66, 72",
+          "evidence": "excavation",
+          "grade": "B",
+          "modelUse": "Sant'Ilario c. 700–c. 1000: an active consuming site tied to Adriatic trade; supports a landing and stores, not just a chapel."
+        }
+      ],
+      "limits": "Read the sections on Sant'Ilario and Fusina only."
+    },
+    {
+      "id": "corro-2013-frangia-lagunare-sud",
+      "citation": "E. Corrò, Valutazione delle potenzialità archeologiche della laguna di Venezia: la frangia lagunare sud in età post antica, Archeologia e Calcolatori 24 (2013), pp. 163–186",
+      "url": "https://www.archcalc.cnr.it/indice/PDF24/08_Corr%C3%B2.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A GIS census of the southern lagoon fringe (about 500 km² in the communes of Venezia, Mira, Dolo, Camponogara, Campagna Lupia, Campolongo Maggiore and Codevigo) for late antiquity to the late Middle Ages finds most medieval sites on or beside fluvial ridges; 63% of sites lie in the northern sector (Mira–Dolo), 30% in the central and 7% in the southern. The unit table lists 0–5 sites per archaeological unit, about two dozen in all.",
+          "locator": "§§2–4, pp. 165–178, Tab. 1",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Mainland edge south of Fusina c. 700–c. 1000: few, small sites strung along river ridges; low density. Do not fill the plain with houses."
+        },
+        {
+          "claim": "In the central sector the late antique and early medieval ground lies about 1 m below today's surface (dated trunks at Bondante); a peaty layer under the Giare ridge at 2.10–2.35 m depth gave 955 ± 55 BP.",
+          "locator": "§4, pp. 174–176",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 700–c. 1000: the plain round Lova and Giare was about 1 m lower than today relative to the present surface; keep it low, wet and partly wooded."
+        }
+      ],
+      "limits": "Potential-assessment study; sites are catalogued, not individually published."
+    },
+    {
+      "id": "mestreantica-campalto-tessera",
+      "citation": "L. Pellizzer, Campalto e Tessera: il paesaggio perduto della gronda lagunare, Mestre Antica, 24 August 2026",
+      "url": "https://www.mestreantica.it/approfondimenti/campalto-e-tessera-il-paesaggio-perduto-della-gronda-lagunare/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A document of 1078 (cited by Filiasi, Gallicciolli and Zanetti) records an 'aquimolum molendinum' in the marsh near Campalto, worked by the tide and linked by a channel to another mill of San Lorenzo; the church of San Martino di Strada stood on the road along the lagoon edge.",
+          "locator": "section on the Campo Alto mill",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "c. 1100: a tidal mill on a channel in the salt marsh off Campalto; San Martino di Strada as a roadside church label."
+        }
+      ],
+      "limits": "Local-history article citing 18th-century antiquarians; the 1078 deed was not seen."
+    },
+    {
+      "id": "tosi-et-al-2009-grl",
+      "citation": "L. Tosi, F. Rizzetto, M. Zecchin, G. Brancolini, L. Baradello, Morphostratigraphic framework of the Venice Lagoon (Italy) by very shallow water VHRS surveys: evidence of radical changes triggered by human-induced river diversions, Geophysical Research Letters 36(9) (2009)",
+      "url": "https://doi.org/10.1029/2008gl037136",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Buried channel-levee systems in the inner southern lagoon belong to Brenta deltas active from the Roman Empire until the late Middle Ages; deltaic structures were exposed at the surface until about 500 years ago and were buried by lagoon deposits after the 1540 diversion. Near the inner south-western margin fluvial sediments about 2 m below sea level date to about 2 ka BP.",
+          "locator": "paras 17–20, 24",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "421–c. 1100: the inner southern lagoon (Lugo–Giare–Valle Averto belt) is a delta plain of levees, channels and marsh, not open water."
+        }
+      ],
+      "limits": "Seismic study; chronology of individual channels is coarse."
+    },
+    {
+      "id": "roner-et-al-2017-holocene",
+      "citation": "M. Roner, M. Ghinassi, M. Fedi, L. Liccioli, L. G. Bellucci, L. Brivio, A. D'Alpaos, Latest Holocene depositional history of the southern Venice Lagoon, Italy, The Holocene (2017)",
+      "url": "https://doi.org/10.1177/0959683617708450",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Along a 5 km NE–SW transect of 25 cores in the southern lagoon, a freshwater palustrine environment evolved into a lagoon over the last 2000 years; the palustrine peat turned into salt marsh only in the 14th century.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 700–c. 1100: parts of today's southern lagoon were freshwater reed marsh, not salt marsh or tidal flat."
+        }
+      ],
+      "limits": "Abstract only; the transect position was not read."
+    },
+    {
+      "id": "lorenzoni-1992-monumenti",
+      "citation": "G. Lorenzoni, Espressioni d'arte: i principali monumenti architettonici, in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992, section 'S. Ilario'",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "From 883 the documents name two churches, Sant'Ilario and San Benedetto, 'in finibus Rivoaltensis iuxta fluvium Une', and two churches are still named in 1110 and 1136. The 9th-century mosaics belong to the ducal chapel; Lorenzoni reads the room on the north side of the later basilica as the old Sant'Ilario kept beside a new church.",
+          "locator": "section 'S. Ilario'",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Sant'Ilario c. 1000: two churches (Sant'Ilario and San Benedetto) in one precinct, not one basilica."
+        }
+      ],
+      "limits": "Written before the 2010–2024 excavations."
+    },
+    {
+      "id": "ortalli-1992-ducato",
+      "citation": "G. Ortalli, Il ducato e la «civitas Rivoalti»: tra Carolingi, Bizantini e Sassoni, in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/il-ducato-e-la-civitas-rivoalti-tra-carolingi-bizantini-e-sassoni_(Storia-di-Venezia)/",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 839 and 883 privileges for Sant'Ilario are strongly suspect or contaminated. In 853 Bishop Orso of Olivolo left a sack of pepper to Sant'Ilario; in 978 Pietro I Orseolo fled by boat to Sant'Ilario and on horseback to Vercelli, and in 979 Vitale Candiano abdicated and became a monk at Sant'Ilario. Obelerius came from Malamocco, where historians place the pro-Frankish, autonomist faction.",
+          "locator": "sections on the Particiaci and on 976–991, nn. 113, 133, 225",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Sant'Ilario c. 1000: a monastery used by doges as a refuge and burial place, with a landing and a road inland."
+        }
+      ],
+      "limits": "Read for Malamocco and Sant'Ilario passages only."
+    },
+    {
+      "id": "hocquet-1992-saline",
+      "citation": "J.-C. Hocquet, Le saline, in Storia di Venezia I. Origini – Età ducale, Istituto della Enciclopedia Italiana, Roma 1992",
+      "url": "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "494 notarial acts on salt works survive to 1199 and 119 salt-work units (fondamenti) are recorded. Before 1000 only the fondamento De Arcones (rebuilt shortly before March 958) and five salt pans made before April 991 on Brondolo's land at Chioggia Minore are attested; expansion began in the mid-10th century and became decisive in the 11th. Production was perhaps earlier in the north and the north led until about 1100; 12 of 16 fondamenti recorded in 1050–1074 lie in the southern bishopric.",
+          "locator": "§1 and tables 1–4",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: no salt-pan grids (none attested). c. 1000: salt works round Chioggia Maggiore and Minore only. c. 1100: add salt works north towards Pellestrina and in the Fogolane, and diked fields."
+        },
+        {
+          "claim": "Around 1000 the marshes round Chioggia's two nuclei were probably already largely taken by salt works (Hocquet's inference); the Fogolane began only about the mid-11th century and in 1015 were 2,000 iugeri of diked farmland.",
+          "locator": "§1 and tables 1–4",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Salt works may fringe Chioggia at c. 1000 as an inferred land use, not a documented layout."
+        },
+        {
+          "claim": "A fondamento was built by a company of 25–30 consortes inside a strong outer dike (virga madrigale): intake sluice (callio), a settling basin (morario), smaller basins (corboli), then the crystallising pans (salinae). The ducal fondamento Laguna had 49.5 salinae in two blocks either side of a central channel, each 80–82 passi long and 6–6.2 passi wide, with about 27 crystallisers each; a dike exposed to the sirocco was about 7.5 feet (about 2.6 m) wide at the base. Tide mills stood on fondamento dikes.",
+          "locator": "§2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Salt-work module for c. 1000–c. 1100: outer dike 2–3 m wide; pans about 140 × 10.5 m (our conversion at 1 Venetian passo ≈ 1.74 m) in two rows either side of a channel; one fondamento roughly 50 pans, about 300 × 150 m overall (our estimate)."
+        }
+      ],
+      "limits": "Synthesis of later documents; the fondamento Laguna dimensions come from 12th-century acts."
+    },
+    {
+      "id": "rampazzo-2024-fossamala",
+      "citation": "D. Rampazzo, San Leonardo in Fossa Mala: alla ricerca dell'isola scomparsa, La Pagina di Campalto 235 (2024), pp. 12–14, repository record",
+      "url": "https://iris.uniroma1.it/handle/11573/1727933",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "San Leonardo in Fossa Mala, near the Canale dei Petroli between Porto Marghera and the Malamocco inlet, held a medieval monastery active between the 11th and 14th centuries; it was found again in the 1970s and investigated in the 1980s, 1995 and 2019.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1100: optional small monastery island at San Leonardo in Fossa Mala."
+        }
+      ],
+      "limits": "Popular article; abstract only."
+    },
+    {
+      "id": "mozzi-et-al-2010-padua",
+      "citation": "P. Mozzi, S. Piovan, S. Rossato, M. Cucato, T. Abbà, A. Fontana, Palaeohydrography and early settlements in Padua (Italy), Il Quaternario / Alpine and Mediterranean Quaternary (ISSN 0394-3356), 2010",
+      "url": "https://amq.aiqua.it/index.php/amq/article/view/273",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A Brenta channel belt west of Padua was active in the 2nd millennium BC; one date suggests gravel deposition until the 2nd–5th century AD and another a residual channel fill of the 6th–8th century AD, so the Brenta may have crossed Padua into Roman times and the Bacchiglione took its present course through the city in the early Middle Ages.",
+          "locator": "abstract and §§4–5",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 540–c. 700: the Brenta's main flow was shifting away from the Padua–Medoacus line; supports a weak, southern Brenta outlet to the lagoon rather than a strong one at Fusina."
+        }
+      ],
+      "limits": "About Padua, upstream of the scene; single dates."
+    },
+    {
+      "id": "comune-chioggia-storia",
+      "citation": "Comune di Chioggia, La storia della città, web page, updated 16 September 2024",
+      "url": "https://www.comune.chioggia.ve.it/vivere-il-comune/benvenuti-a-chioggia/la-storia-della-citta/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The municipal history repeats the traditions that Chioggia was destroyed by Pepin in 810 and by the Hungarians in 902, and that it became a bishop's see in 1110, receiving from Malamocco the relics of Saints Felix and Fortunatus.",
+          "locator": "page text",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Context only. The 1110 transfer of the see from Malamocco to Chioggia agrees with Rando; the destructions are unreferenced tradition (the 840 pact's return clause is the documentary hint)."
+        }
+      ],
+      "limits": "Civic summary without references."
+    }
+  ]
+}

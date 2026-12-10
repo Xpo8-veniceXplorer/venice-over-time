@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/early-pre1000/island-geography.json",
+    "title": {
+      "en": "Source register: the islands of the Rialto archipelago before c. 1000",
+      "it": "Registro delle fonti: le isole dell'arcipelago realtino prima del 1000 circa"
+    },
+    "summary": {
+      "en": "Forty sources read on the emerged ground, island groups, channels, inner lakes and reclamation of the Rialto archipelago from late antiquity to c. 1100, each with its access level, relevance, editions and findings. Every finding gives the claim, a page locator, the kind of evidence, a grade and what a 3D builder does with it.",
+      "it": "Quaranta fonti consultate su terre emerse, gruppi di isole, canali, laghi interni e bonifiche dell'arcipelago realtino dalla tarda antichità al 1100 circa, ciascuna con livello di accesso, pertinenza, edizioni e risultati. Ogni risultato riporta l'affermazione, il rimando alla pagina, il tipo di fonte, il grado e l'uso che ne può fare chi costruisce il modello 3D."
+    },
+    "editions": ["c700", "c840"],
+    "areas": ["rivoalto", "castello", "san-marco", "cannaregio", "dorsoduro", "san-polo", "santa-croce", "giudecca"],
+    "licence": "CC-BY-4.0"
+  }
+]
