@@ -11,6 +11,7 @@ This plan adds to the [citywide plan](citywide-3d-delivery-plan.md) and changes 
 | Five island areas in eight editions from 1500 | Murano, Burano–Torcello, Sant'Erasmo, Lido and the minor islands in 1500, c. 1729, 1846, c. 1863, c. 1886, 1913, 1997 and Today. Review all **40 new area–editions**, or 45 if the c. 1600 edition ships. |
 | The islands before 1500 | In c. 1200 and c. 1346, add settlement groups on Murano, Burano, Mazzorbo, Torcello and Malamocco where documents support them. This reopens `northern-lagoon/c1200`, `northern-lagoon/c1346`, `lido-mainland-edge/c1200` and `lido-mainland-edge/c1346` for one more review. The editions from 421 to c. 840 stay as accepted. |
 | No modern building in a historical edition | No island shows an outline from after its edition's date. San Michele and Certosa do today (see [What exists today](#what-exists-today)). |
+| Ground that matches its date | Island ground uses the citywide period paving from the `period-paving` work, extended to the island areas, not a second paving system. |
 | Five island detailed sites | Each has a dated form or absence in every edition. See [Detailed sites](#detailed-sites). |
 
 ## What exists today
@@ -27,7 +28,7 @@ The 3D city is cut to one box, `cityModelBounds` in [`src/lagoon-coverage.js`](.
 
 Before 1500 the islands belong to two accepted areas, the northern lagoon and the Lido and mainland edge. Between them they hold the dated sites from 421 to c. 840. In c. 1200 and c. 1346 they hold Torcello's cathedral, bell tower and Santa Fosca, the apse of Santi Maria e Donato at Murano, the San Nicolò precinct on the Lido, and in c. 1346 a locator for Murano's glassmaking. From 1500 onward nothing outside the seven city areas is modeled.
 
-**A defect to fix first.** San Michele and the west of Certosa lie inside the city box but outside every production area. The bake gives them modern outlines with the storey rule in every edition. Decoding the z14 tiles on `main` at `3ac95752` shows 152 modern outlines on San Michele in each edition from 1500 to 1913. These are the merged cemetery island's buildings, while the woodcut register still labels San Cristoforo's convent on its own. The west of Certosa shows 6. No review sampled them, because review samples production areas only.
+**A defect to fix first.** San Michele and the west of Certosa lie inside the city box but outside every production area. The bake gives them modern outlines with the storey rule in every edition. Decoding the z14 tiles on `main` at `3ac95752` shows 152 modern outlines on San Michele in each edition from 1500 to 1913. These are the merged cemetery island's buildings, while the woodcut register still labels San Cristoforo's convent on its own. The west of Certosa shows 6. No review sampled them, because review samples production areas only. The San Michele work on branch `san-michele-cemetery` fixes San Michele and San Cristoforo: their dated ground, the removal of the modern cemetery from 1500 and c. 1729, and the two separate islands. Certosa joins the `sant-erasmo` area here, which fixes it.
 
 ## Production areas
 
@@ -35,7 +36,7 @@ From 1500 onward the islands split into five areas. Each follows an Austrian cad
 
 | Area key | Islands | Austrian cadastre group at ASVe |
 | --- | --- | --- |
-| `murano` | Murano, and San Michele with the former San Cristoforo | 11 Murano. San Michele probably 7 Giudecca e isole; to confirm. |
+| `murano` | Murano. San Michele and San Cristoforo stay with the San Michele work until it merges, then join this area. | 11 Murano |
 | `burano-torcello` | Burano, Mazzorbo, Torcello, San Francesco del Deserto and the small islands around them | 8 Burano |
 | `sant-erasmo` | Sant'Erasmo, Vignole, Lazzaretto Nuovo, Certosa and Sant'Andrea | 12 S. Erasmo con Vignole. Certosa to confirm. |
 | `lido` | The Lido from San Nicolò to the Alberoni, with Malamocco | 10 Malamocco |
@@ -67,7 +68,7 @@ The key sheets and numbered sheets sampled in the Murano, Burano and Malamocco g
 | 1846 | The Austrian sheets above, with their 1841 corrections | Footprints at A after a local fit with held-out checks | Catalogued and digitised. Publication waits on action 1. |
 | c. 1729 | The 1808 Napoleonic maps of the island communes at ASVe, carried back as the city does, and dated views of the islands from around 1700 | Block groups at C, and B where a dated view shows them | To locate. Ughi's plan stops at 45.4497° N. The EPFL 1808 parcels cover only the sestieri. |
 | c. 1600 | Scolari's plan of 1603–1655 and Sabbadino's lagoon surveys | Presence and outline | Check whether Scolari's plate shows the islands. [c. 1600 note](../research/notes/city/period-city-1600.md#source-image) |
-| 1500 | The de' Barbari woodcut, and Sabbadino's surveys of 1546–1557 for outlines | Murano and San Michele block groups. Bell towers and churches farther out. | The [label register](../research/data/woodcut-labels.json) already places 15 island labels: six at Murano, three at San Michele, one at San Cristoforo, three at San Secondo, and the bell towers of Burano and Mazzorbo. It has no control point north of 45.4427° N. Sabbadino is [action 2](human-actions.md#actions). |
+| 1500 | The de' Barbari woodcut, and Sabbadino's surveys of 1546–1557 for outlines | Murano block groups. Bell towers and churches farther out. | The [label register](../research/data/woodcut-labels.json) already places 15 island labels: six at Murano, three at San Michele, one at San Cristoforo, three at San Secondo, and the bell towers of Burano and Mazzorbo. It has no control point north of 45.4427° N. Sabbadino is [action 2](human-actions.md#actions). |
 | c. 1200, c. 1346 | The [northern-lagoon register](../research/notes/registers/northern-lagoon.md), Dorigo, Corner and the ASVe fonds of the Podestà di Murano and the island monasteries | Presence and date of settlement, churches and works | Registered for the northern lagoon. A Lido register is in open [PR #382](https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/382). |
 
 ## Detail each edition supports
@@ -79,7 +80,7 @@ The key sheets and numbered sheets sampled in the Murano, Burano and Malamocco g
 | 1913, c. 1886, c. 1863 | 1846 carried forward with each dated change | A where a correction sheet records the change, otherwise B or C |
 | 1846 | Each modern outline checked against the Austrian sheet after a local fit: kept, reshaped or removed. Buildings since demolished are traced. Heights carry back while the footprint is unchanged. | Footprint A, height C until a dated view confirms it |
 | c. 1729, c. 1600 | Block groups carried back from 1846, minus every change dated after the edition | C, or B where a dated view shows the block |
-| 1500 | Block groups on Murano and San Michele fitted to the woodcut. Churches, bell towers and settlement groups on Burano, Mazzorbo and Torcello, which the woodcut shows only at the horizon. Monastery islands from documented foundations and Sabbadino's outlines. | B for what the woodcut shows, otherwise C |
+| 1500 | Block groups on Murano fitted to the woodcut. Churches, bell towers and settlement groups on Burano, Mazzorbo and Torcello, which the woodcut shows only at the horizon. Monastery islands from documented foundations and Sabbadino's outlines. | B for what the woodcut shows, otherwise C |
 | c. 1346, c. 1200 | Settlement groups on Murano, Burano, Mazzorbo, Torcello and Malamocco, carried back from 1500 and limited by dated documents. The existing landmarks stay. | C |
 
 Unlike the city, the islands have no vector parcels for 1846. Checking modern outlines against the sheet, and tracing only what differs, avoids tracing every parcel from scratch.
@@ -89,7 +90,7 @@ Unlike the city, the islands have no vector parcels for 1846. Checking modern ou
 Propose five, and confirm them once the inventory is counted. Each needs a recognizable silhouette from three directions, a grounded position and a dated form or absence in every edition.
 
 1. **Santi Maria e Donato, Murano.** It is already modeled in [c. 1200 and c. 1346](../src/murano-donato.js). Carry it forward to Today.
-2. **San Michele in Isola.** Codussi's church and the two islands, San Michele and San Cristoforo, which later became one cemetery island. Date the joining from a primary record.
+2. **San Lazzaro degli Armeni.** The monastery and its bell tower, with the island's dated enlargements.
 3. **Torcello: the cathedral, bell tower and Santa Fosca.** They are already modeled in c. 1200 and c. 1346. Carry them forward to Today.
 4. **San Martino, Burano, with its bell tower.** The tower's lean is a dated change.
 5. **The port of San Nicolò.** San Nicolò al Lido and the Sant'Andrea fort across the inlet.
@@ -100,7 +101,7 @@ Propose five, and confirm them once the inventory is counted. Each needs a recog
 | --- | --- |
 | Widen the model to the island areas. The box sets the vector source bounds, the "outside Today" status, ground relief and the shore tiles. One wider box is simplest. Check that tile requests over open water return empty tiles, not errors. | [`src/lagoon-coverage.js`](../src/lagoon-coverage.js), [`src/city-style.js`](../src/city-style.js), [`src/geography.js`](../src/geography.js), [`src/ground-relief.js`](../src/ground-relief.js), [`scripts/shore-tiles.mjs`](../scripts/shore-tiles.mjs) |
 | Widen the extracts: CTRN buildings, modern water, LiDAR, aerial dates and the Landsat crop. The OpenStreetMap snapshot in `public/modern/14` already covers the lagoon, but the city extract reads only z14 columns 8750–8755 and rows 5864–5866. | [`scripts/ctrn_survey.py`](../scripts/ctrn_survey.py), [`scripts/city-extract.mjs`](../scripts/city-extract.mjs), [`scripts/modern-water.mjs`](../scripts/modern-water.mjs), [`scripts/fetch-veneto-lidar.py`](../scripts/fetch-veneto-lidar.py), [`scripts/venice-aerial-dates.py`](../scripts/venice-aerial-dates.py), [`scripts/surveys/satellite.py`](../scripts/surveys/satellite.py) |
-| Add the five areas. Outlines outside every area appear only from 1997, until an area replaces them. This fixes San Michele and Certosa. | [`research/data/production-areas.geojson`](../research/data/production-areas.geojson), [`scripts/period_city/bake.py`](../scripts/period_city/bake.py), [`scripts/period_city/modern.py`](../scripts/period_city/modern.py) |
+| Add the five areas. Each area draws its own stock in each edition, so Certosa loses its modern outlines before 1997. San Michele stays with the San Michele work. | [`research/data/production-areas.geojson`](../research/data/production-areas.geojson), [`scripts/period_city/bake.py`](../scripts/period_city/bake.py), [`scripts/period_city/modern.py`](../scripts/period_city/modern.py) |
 | Feed each island area's blocks and checked outlines to the bake, as the sestieri's are | [`scripts/period_city/bake.py`](../scripts/period_city/bake.py) |
 | Index every island group of the Austrian series | [`scripts/index-austrian-cadastre.py`](../scripts/index-austrian-cadastre.py) |
 | Fixed review cameras for each island area: an overview, a crossing from the city and a close landmark orbit | [`src/review-cameras.js`](../src/review-cameras.js) |
@@ -122,14 +123,14 @@ The [parallel-agent rules](../AGENTS.md#parallel-agents) apply. Each item below 
 
 **Wave 0. Unblock.** Four items in parallel.
 
-- **0a. Fix San Michele and Certosa.** Change the bake so that outlines outside every production area appear only from 1997. Add a test that fails on the current tiles: no building outside a production area may appear before 1997 without its own evidence. Check by decoding the z14 tiles again.
+- **0a. Fix Certosa.** Certosa's modern outlines leave the editions before 1997 when it joins `sant-erasmo`. Add a test that fails on the current tiles: no building in an island area may appear before its dated evidence allows. Check by decoding the z14 tiles again. San Michele is fixed by the San Michele work.
 - **0b. Index the island cadastre groups.** Extend the index script to groups 7, 8, 10, 11 and 12, regenerate the sheet register, and add the research-directory entries.
-- **0c. Add the areas and widen the model.** Add the five areas to `production-areas.geojson`, widen the bounds and the extracts, and add the review cameras. The coordinator adds the 40 area–edition keys.
+- **0c. Add the areas and widen the model.** Add the five areas to `production-areas.geojson` and to the coverage rows, widen the bounds and the extracts, and add the review cameras. The coordinator adds the 40 area–edition keys ([PR #388](https://github.com/AuvreyDurelle/vx-interactive-old-map/pull/388)).
 - **0d. Human action.** Widen the [action 1](human-actions.md#1-asve-austrian-cadastre-sheets) enquiry to the island groups before it is sent.
 
 **Wave 1. Research.** Five agents, one register for each island area. Modeling of an area starts once its register is adequate. No review gates it.
 
-**Wave 2. Murano pilot.** Build Murano and San Michele in every edition, from Today back to 1500. Time each unit as the [finish-date method](citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia) asks. Replace the allowances below with the measured rates.
+**Wave 2. Murano pilot.** Build Murano in every edition, from Today back to 1500. Time each unit as the [finish-date method](citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia) asks. Replace the allowances below with the measured rates.
 
 **Wave 3. The other four areas.** One agent for each area. Each builds Today and 1997 first, then 1846 to 1913, then c. 1729, c. 1600 and 1500.
 
@@ -152,7 +153,7 @@ These allowances are rough. They are scaled from the [citywide table](citywide-3
 | c. 1863 to 1913 | 15 artist-days | Corrections, the Lido resort and Murano's glassworks |
 | 1500, c. 1600, c. 1729 | 20 artist-days | Woodcut fits on Murano and carried-back block groups |
 | c. 1200 and c. 1346 | 8 artist-days | Settlement groups on five islands |
-| Five detailed sites | 12 artist-days | Three new forms, San Michele, San Martino and the Sant'Andrea fort, and later states for the three already modeled |
+| Five detailed sites | 12 artist-days | Three new forms, San Lazzaro, San Martino and the Sant'Andrea fort, and later states for the three already modeled |
 | **Artist total** | **95** | |
 
 ## Risks and open decisions
