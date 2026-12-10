@@ -331,14 +331,14 @@
   },
   "northern-lagoon/c540": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
+      "status": "passed",
+      "reviewer": "Independent second relief fix re-check · early rows (Claude Opus 5.5)",
       "date": "2026-12-10",
       "note": {
-        "en": "The warehouse and the two timber houses of the alternative reading now stand level with their shadows on the ground, at 14.4 m at low water and 10.6 m at working water (×20) on the surface of the Torcello port cell, and the Altinum hall is unchanged at 52.8, 49.0 and 45.2 m. At high water a single blending pixel of the warehouse’s terrace falls on the shore cell, which is then mudflat at the water, so all three buildings drop 6.8 m to the water in a hollow below the port cell that the archaeology record keeps as land at every level. Their ground then lies at −0.71 m ZMPS instead of −0.37 m at the other two levels, 0.34 m lower for no reason but the choice of water level.",
-        "it": "Il magazzino e le due case lignee della lettura alternativa poggiano ora in piano, con le ombre sul terreno, a 14,4 m con acqua bassa e a 10,6 m con acqua di riferimento (×20) sulla superficie dell’unità portuale di Torcello, e l’aula di Altino resta a 52,8, 49,0 e 45,2 m. Con acqua alta un solo pixel di interpolazione del piano del magazzino cade sull’unità della riva, che allora è velma al livello dell’acqua, perciò i tre edifici scendono di 6,8 m fino all’acqua, in una cavità sotto l’unità portuale che la scheda archeologica mantiene come terra emersa a ogni livello. Il loro terreno sta allora a −0,71 m ZMPS invece dei −0,37 m degli altri due livelli, 0,34 m più in basso solo per effetto della scelta del livello dell’acqua."
+        "en": "The warehouse and, in the alternative reading, both timber houses stand level on the surface of the Torcello port cell at 14.4, 10.6 and 6.8 m at low, working and high water (×20), −0.37 m ZMPS at every level, with no wall buried and their whole shadows on the ground. The relief changes only in a 76 × 47 m patch at the port and lowers no pixel; the water rises only at high water in the houses reading, as an 11 m² quay on the shore cell, and the default reading levels no house. The Altinum hall stays level at 52.8, 49.0 and 45.2 m.",
+        "it": "Il magazzino e, nella lettura alternativa, le due case lignee poggiano in piano sulla superficie dell’unità portuale di Torcello a 14,4, 10,6 e 6,8 m con acqua bassa, di riferimento e alta (×20), a −0,37 m ZMPS a ogni livello, senza muri sepolti e con le ombre interamente sul terreno. Il rilievo cambia solo in un’area di 76 × 47 m presso il porto e non abbassa alcun pixel; l’acqua si alza solo con acqua alta nella lettura delle case, come una banchina di 11 m² sull’unità della riva, e la lettura predefinita non livella alcuna casa. L’aula di Altino resta in piano a 52,8, 49,0 e 45,2 m."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix-recheck-2026-12-10.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix2-recheck-2026-12-10.json"
     },
     "research": {
       "status": "passed",
@@ -675,14 +675,14 @@
   },
   "rivoalto/c840": {
     "independent": {
-      "status": "corrections-required",
-      "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
+      "status": "passed",
+      "reviewer": "Independent second relief fix re-check · early rows (Claude Opus 5.5)",
       "date": "2026-12-10",
       "note": {
-        "en": "The fix stands all 13 extruded polygons of c840 level with their shadows on the ground at every water level, with the castrum, its towers and the first San Marco at 22.4, 18.0 and 13.8 m and Olivolo at 21.2, 16.8 and 13.2 m (×20). San Lorenzo, however, now stands at the water at all three levels, in a hollow 19.6, 15.2 and 11.0 m below the surface of the land it was built on, because 11 pixels of its shadow and blending margin fall on the flats and creek beside it. That puts the church’s ground at −0.99, −0.77 and −0.56 m ZMPS, 0.19 m below the excavated pile tops at low water, where the archaeology record places the pile tops below the church’s modelled ground and the research notes put floors at least 1 m above mean sea level.",
-        "it": "La correzione colloca in piano tutti i 13 poligoni estrusi del c. 840, con le ombre sul terreno, a ogni livello dell’acqua: il castrum, le sue torri e la prima San Marco a 22,4, 18,0 e 13,8 m e Olivolo a 21,2, 16,8 e 13,2 m (×20). San Lorenzo però sta ora al livello dell’acqua in tutti e tre gli scenari, in una cavità 19,6, 15,2 e 11,0 m sotto la superficie della terra su cui fu costruita, perché 11 pixel della sua ombra e del margine di interpolazione cadono sulla velma e sul rio accanto. Il terreno della chiesa scende così a −0,99, −0,77 e −0,56 m ZMPS, 0,19 m sotto le teste dei pali scavati con acqua bassa, mentre la scheda archeologica pone le teste dei pali sotto il terreno modellato della chiesa e le note di ricerca collocano i pavimenti almeno 1 m sopra il livello medio del mare."
+        "en": "San Lorenzo now stands level on the surface of its own land cell at 19.6, 15.2 and 11.0 m at low, working and high water (×20), −0.01 m ZMPS and 0.79 m above the excavated pile tops, and draws 85.5, 87.6 and 88.8% of its shadow, none of it more than 0.25 m off the ground. The castrum, its towers and the first San Marco in all four readings stand at 22.4, 18.0 and 13.8 m and Olivolo at 21.8, 17.4 and 13.2 m, with no wall buried. At zoom 14 the relief changes only within 32 m of these buildings and their shadows, lowers no pixel and raises the water only in a 22 m² quay on the flats beside San Lorenzo.",
+        "it": "San Lorenzo poggia ora in piano sulla superficie della propria unità di terra a 19,6, 15,2 e 11,0 m con acqua bassa, di riferimento e alta (×20), a −0,01 m ZMPS e 0,79 m sopra le teste dei pali scavati, e disegna l’85,5, l’87,6 e l’88,8% della sua ombra, senza che alcuna parte si scosti dal terreno di più di 0,25 m. Il castrum, le sue torri e la prima San Marco nelle quattro letture poggiano a 22,4, 18,0 e 13,8 m e Olivolo a 21,8, 17,4 e 13,2 m, senza muri sepolti. Allo zoom 14 il rilievo cambia solo entro 32 m da questi edifici e dalle loro ombre, non abbassa alcun pixel e alza l’acqua solo in una banchina di 22 m² sulla velma accanto a San Lorenzo."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-independent-relief-fix-recheck-2026-12-10.json"
+      "record": "/reviews/district-audits/rivoalto-c840-independent-relief-fix2-recheck-2026-12-10.json"
     },
     "research": {
       "status": "passed",
