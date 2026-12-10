@@ -529,6 +529,7 @@ const textures = {
         const x = next() * size
         const y = next() * size
         const r = (near ? 1.2 : 0.9) + next() * (near ? 1.4 : 0.8)
+        const crown = next() > 0.3 ? '#56663a' : '#6d7744'
         wrapped(size, x, y, r + 3, (cx, cy) => {
           context.globalAlpha = 0.28
           context.fillStyle = '#25301b'
@@ -536,7 +537,7 @@ const textures = {
           context.arc(cx + r * 0.6, cy - r * 0.55, r, 0, Math.PI * 2)
           context.fill()
           context.globalAlpha = 0.75
-          context.fillStyle = next() > 0.3 ? '#56663a' : '#6d7744'
+          context.fillStyle = crown
           context.beginPath()
           context.arc(cx, cy, r, 0, Math.PI * 2)
           context.fill()

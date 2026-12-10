@@ -99,6 +99,8 @@ const markerIds = [
 ]
 // Open sites whose records name planted ground: the 982 grant to San Giorgio names a vineyard.
 const gardenGroundIds = ['medieval-san-giorgio-monastic-ground']
+// Sites of the evidence markers that stand inside the c. 1200 and c. 1346 city. Lagoon markers keep their halo.
+const cityMarkerSites = ['medieval-castello', 'medieval-dorsoduro', 'medieval-zanipolo']
 
 // The bank tops of the c. 840 reclaimed patches are unknown, so high water shows them as markers.
 const reclaimedGroundIds = ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo'].map(site => site + '-reclaimed-ground')
@@ -162,15 +164,20 @@ export function earlyStyle(eraId, {
   const settledColor = medieval ? cityGround : colors.settled
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const groundColor = ['case', settled, settledColor, dune, colors.dune, classColor]
-  // In c. 1200 and c. 1346 the city meets the water at built banks, not tidal shores. The shallows,
-  // the ground fade and the ink stop at its edge, and a dark band marks the drop to the water instead.
-  const builtCity = !terrainReference && (eraId === 'c1200' || eraId === 'c1346')
+  // In the normal c. 1200 and c. 1346 scene the city meets the water at built banks, not tidal shores.
+  // The shallows, the ground fade and the ink stop at its edge, and a dark band marks the drop to the water instead.
+  const builtCity = painterly && !terrainReference && (eraId === 'c1200' || eraId === 'c1346')
+  // The city's zones in any class: at working water the Rivoalto flats and Olivolo lie submerged beside the built banks.
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const cityEdge = ['all', ['==', ['get', 'classification'], 'land'], ['any',
-    ['in', ['get', 'zone'], ['literal', ['san-marco-settlement-ground', ...cityZones]]],
-    ['==', ['index-of', 'built-ground-', ['get', 'zone']], 0]]]
+  const cityZone = ['any', ['in', ['get', 'zone'], ['literal', ['san-marco-settlement-ground', ...cityZones]]],
+    ['==', ['index-of', 'built-ground-', ['get', 'zone']], 0]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const cityEdge = ['all', ['==', ['get', 'classification'], 'land'], cityZone]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const shore = builtCity ? ['all', ground, ['!', cityEdge]] : ground
+  // Submerged city flats would bleed their colour over the banks beside them.
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const fade = builtCity ? ['all', ground, ['!', cityZone]] : ground
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
   const landscapeEdge = {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
@@ -247,10 +254,15 @@ export function earlyStyle(eraId, {
         'fill-antialias': false,
       },
     }))),
-    // Under the ground, so only the half over the water shows: about 1.5 m of shade at the
-    // foot of each built bank. The width is illustrative. It fades in at street scale, so
-    // zoomed out a pixel-wide minimum does not turn narrow strips of built ground into dark bars.
-    ...(builtCity ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+    {
+      id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
+      paint: { 'fill-color': groundColor },
+    },
+    // About 1.5 m of shade at the foot of each built bank, over open water and submerged flats.
+    // The dry ground is drawn again over it, so only the half beyond the bank shows. The width is
+    // illustrative. It fades in at street scale, so zoomed out a pixel-wide minimum does not turn
+    // narrow strips of built ground into dark bars.
+    ...(builtCity ? /** @type {import('maplibre-gl').LayerSpecification[]} */ ([{
       id: 'early-quay-edge', type: 'line', source: 'early-landscape', filter: cityEdge,
       layout: { 'line-join': 'round' },
       paint: {
@@ -258,23 +270,23 @@ export function earlyStyle(eraId, {
         'line-width': metres(3, 1),
         'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, 1],
       },
-    })] : []),
-    {
-      id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
+    }, {
+      id: 'early-quay-mask', type: 'fill', source: 'early-landscape',
+      filter: ['all', ground, ['!=', ['get', 'classification'], 'mudflat']],
       paint: { 'fill-color': groundColor },
-    },
+    }]) : []),
     // Faint, as mud seen through shallow water.
     ...textureLayer('mudflat', ['==', ['get', 'classification'], 'mudflat'], 0.4),
     ...textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
     ...textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled], ['!', dune]], 0.85),
     ...textureLayer('dune', dune, 0.9),
     // The medieval city's open ground reads at street scale; earlier settlements keep the calmer settled texture.
-    ...textureLayer(medieval ? 'ground' : 'settled', settled, 0.9),
+    ...textureLayer(builtCity ? 'ground' : 'settled', settled, 0.9),
     // Each ground class bleeds past its outline over its neighbours' texture, so
     // shores and class boundaries blend instead of meeting on a hard edge. The 10-pixel floor keeps
     // the blend visible zoomed out, where 26 m is a pixel or two.
     {
-      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: shore,
+      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: fade,
       layout: { 'line-join': 'round' },
       paint: { 'line-color': groundColor, 'line-width': metresAtLeast(26, 10), 'line-blur': metresAtLeast(26, 10), 'line-opacity': 0.75 },
     },
@@ -398,6 +410,9 @@ export function earlyStyle(eraId, {
   const separateBank = ['any', ['boolean', ['get', 'separateBankLine'], false],
     ['in', ['get', 'id'], ['literal', eraId === 'c1200'
       ? [...bankedWaterways, 'medieval-cannaregio-channel'] : bankedWaterways]]]
+  // Evidence markers inside the built city, in its normal scene.
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const cityMarker = ['all', siteMarker, ['in', ['get', 'site'], ['literal', builtCity ? cityMarkerSites : []]]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]
@@ -414,7 +429,7 @@ export function earlyStyle(eraId, {
     paint: {
       'fill-color': siteColor,
       ...(lateMedieval && { 'fill-opacity': ['case', ['boolean', ['get', 'terrainOverlay'], false], grade ? 0.5 : 0.16, 1] }),
-      'fill-outline-color': ['case', separateBank, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
+      'fill-outline-color': ['case', separateBank, 'transparent', cityMarker, 'transparent', siteMarker, 'rgba(91, 79, 63, 0.48)',
         ['match', ['get', 'kind'], 'water', bankColor, 'marsh', '#6f8565',
           'land', 'rgba(124, 129, 95, 0.5)', 'transparent']],
     },
@@ -470,23 +485,27 @@ export function earlyStyle(eraId, {
     // Evidence markers: a pale halo lifts each outline off textured ground. Inside the built
     // city a glow reads as a fault in the ground, so there the outline is a faint dashed line,
     // as for an approximate location.
-    ...(builtCity ? [] : [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
-      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: siteMarker,
+    {
+      id: 'early-site-marker-halo', type: 'line', source: 'early-sites', filter: ['all', siteMarker, ['!', cityMarker]],
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#f6eedb', 'line-width': metres(10, 3), 'line-offset': metres(5, 1.5),
         'line-blur': metres(10, 3), 'line-opacity': 0.6,
       },
-    })]),
+    },
     {
-      id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: siteMarker,
+      id: 'early-site-marker-edge', type: 'line', source: 'early-sites', filter: ['all', siteMarker, ['!', cityMarker]],
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6], 'line-opacity': 0.7 },
+    },
+    ...(builtCity ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+      id: 'early-site-marker-edge-city', type: 'line', source: 'early-sites', filter: cityMarker,
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': '#6a5641', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 17, 1.6],
-        'line-opacity': builtCity ? 0.55 : 0.7,
-        ...(builtCity && { 'line-dasharray': [3, 2] }),
+        'line-opacity': 0.55, 'line-dasharray': [3, 2],
       },
-    },
+    })] : []),
     // A soft contact shadow seats each structure on its ground.
     {
       id: 'early-site-shadow', type: 'line', source: 'early-sites', filter: hasVolume,
