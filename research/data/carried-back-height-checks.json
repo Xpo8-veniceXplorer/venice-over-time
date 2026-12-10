@@ -3,15 +3,15 @@
   "revision": "fc5aa371",
   "draws": "source-verification-8058ed684a30-1",
   "method": {
-    "en": "Each row is a sampled wall of the fixed draws in 1846, c. 1863, c. 1886 or 1913 whose frontage a dated source shows, identified by its position among named neighbours. Storeys seen are the rows of windows on the frontage, mezzanines included. A height from the 1808 storey rule implies its height divided by the rule’s 3.1 m storey. A height carried back from a modern survey or tag implies the storeys of the present building, taken from its OpenStreetMap building:levels tag. A row passes when the storeys seen and implied differ by at most one. Photographs and the 1890 engraved panorama are counted separately.",
-    "it": "Ogni riga è un muro campionato delle estrazioni fisse del 1846, del 1863 circa, del 1886 circa o del 1913 il cui fronte compare in una fonte datata, identificato dalla posizione tra vicini noti. I piani visti sono le file di finestre del fronte, ammezzati compresi. Un’altezza della regola dei piani del 1808 implica l’altezza divisa per il piano di 3,1 m della regola. Un’altezza riportata indietro da un rilievo o da un attributo moderno implica i piani dell’edificio attuale, presi dall’attributo building:levels di OpenStreetMap. Una riga è superata quando piani visti e impliciti differiscono al massimo di uno. Le fotografie e il panorama inciso del 1890 sono contati a parte."
+    "en": "Each row is a sampled wall of the fixed draws in 1846, c. 1863, c. 1886 or 1913 whose frontage a dated source shows, identified by its position among named neighbours. Draws are numbered from 1. Photograph rows are judged by height: the eaves height is estimated from the image, from the storeys of that building type, from neighbours of known height, or from the present CTRN eaves above the surveyed foot of a front that the image shows unchanged, and the row passes when the rendered height lies within about one ordinary storey (3.5 m) of that estimate. `datedBeforeNextEdition` says whether the holder’s date, or the end of its date range, falls before the edition’s next date. The rows on the 1890 engraved panorama keep the first pass’s storey count: a height from the 1808 storey rule implies its height divided by 3.1 m, a modern height the storeys of the present building, and they pass when storeys seen and implied differ by at most one. Photographs and the engraved panorama are counted separately. A failing row records the correction it needs under `fix`.",
+    "it": "Ogni riga è un muro campionato delle estrazioni fisse del 1846, del 1863 circa, del 1886 circa o del 1913 il cui fronte compare in una fonte datata, identificato dalla posizione tra vicini noti. Le estrazioni sono numerate da 1. Le righe su fotografia sono giudicate per altezza: la gronda è stimata dall’immagine, dai piani di quel tipo di edificio, da vicini di altezza nota o dalla gronda CTRN attuale sopra il piede rilevato di un fronte che l’immagine mostra invariato, e la riga è superata quando l’altezza resa è entro circa un piano ordinario (3,5 m) da quella stima. `datedBeforeNextEdition` indica se la data di chi conserva l’immagine, o la fine del suo intervallo, precede la data dell’edizione successiva. Le righe sul panorama inciso del 1890 mantengono il conteggio dei piani del primo passaggio: un’altezza della regola dei piani del 1808 implica l’altezza divisa per 3,1 m, un’altezza moderna i piani dell’edificio attuale, e sono superate quando piani visti e impliciti differiscono al massimo di uno. Le fotografie e il panorama inciso sono contati a parte. Una riga non superata registra in `fix` la correzione necessaria."
   },
   "summary": {
-    "rows": 14,
-    "walls": 12,
-    "photographs": { "rows": 6, "pass": 4, "fail": 2 },
-    "engravedView": { "rows": 8, "pass": 8, "fail": 0 },
-    "areas": ["cannaregio", "castello", "dorsoduro", "san-marco", "san-polo", "santa-croce"]
+    "rows": 21,
+    "walls": 18,
+    "photographs": {"rows": 13, "walls": 12, "pass": 10, "fail": 3, "wallsDatedBeforeNextEdition": 11, "byArea": {"castello": 1, "dorsoduro": 2, "giudecca": 1, "san-marco": 5, "san-polo": 2}},
+    "engravedView": {"rows": 8, "pass": 8, "fail": 0},
+    "areas": ["cannaregio", "castello", "dorsoduro", "giudecca", "san-marco", "san-polo", "santa-croce"]
   },
   "sources": {
     "loc-da-mula": {
@@ -55,59 +55,96 @@
       "holder": "Getty Research Institute, via the Internet Archive",
       "date": "1890",
       "url": "https://archive.org/details/gri_33125015066059"
+    },
+    "hallwyl-rialto-1880": {
+      "kind": "photograph",
+      "title": "Fotografi av Canal Grande och Rialtobron i Venedig (“Venezia, Canal Grande. Ponte di Rialto.”), LSH 103014",
+      "holder": "Hallwylska museet",
+      "date": "1880–1881",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotografi_av_Canal_Grande_och_Rialtobron_i_Venedig_-_Hallwylska_museet_-_103014.tif"
+    },
+    "hallwyl-panorama-salute-1883": {
+      "kind": "photograph",
+      "title": "Fotografi över Venedig (Naya no. 294, “Venezia. Panorama”), LSH 107355",
+      "holder": "Hallwylska museet",
+      "date": "1883",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotografi_%C3%B6ver_Venedig_-_Hallwylska_museet_-_107355.tif"
+    },
+    "rijksmuseum-desdemona": {
+      "kind": "photograph",
+      "title": "Façade van het Palazzo Contarini Fasan te Venetië (caption “Palazzo Desdemona”), RP-F-F17141",
+      "holder": "Rijksmuseum",
+      "date": "1851–1900",
+      "url": "https://id.rijksmuseum.nl/200325616"
+    },
+    "rijksmuseum-campanile-salute": {
+      "kind": "photograph",
+      "title": "Panoramafoto van de Fondamente Salute en Giudecca in Venetië, genomen vanaf de Campanile (caption “Venezia – Panorama dal campanile di S. Marco verso la Salute”), RP-F-F01002-I",
+      "holder": "Rijksmuseum",
+      "date": "1860–1881",
+      "url": "https://id.rijksmuseum.nl/200346245"
+    },
+    "loc-salute": {
+      "kind": "photograph",
+      "title": "Church of Salute, Venice, Italy (photochrom, print no. 1121, “Venezia. Santa Maria della Salute”)",
+      "holder": "Library of Congress, Photochrom Print Collection",
+      "date": "between ca. 1890 and ca. 1900",
+      "url": "https://lccn.loc.gov/2001701070"
+    },
+    "loc-rialto": {
+      "kind": "photograph",
+      "title": "The Rialto Bridge, Venice, Italy (photochrom, print no. 1102, “Venezia. Ponte di Rialto”)",
+      "holder": "Library of Congress, Photochrom Print Collection",
+      "date": "between ca. 1890 and ca. 1900",
+      "url": "https://lccn.loc.gov/2001701016"
     }
   },
   "checks": [
     {
       "wallId": "epfl1808-5291", "edition": "1913", "area": "dorsoduro", "draw": 6,
       "building": "Palazzo Barbarigo, Campo San Vio",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "loc-da-mula", "storeysSeen": 3, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "loc-da-mula", "storeysSeen": 3, "result": "pass", "estimatedM": 15.2, "differenceM": 2.8, "datedBeforeNextEdition": true,
       "note": {
-        "en": "The mosaic front beside Campo San Vio has a ground floor and two upper floors. Ongania’s 1890 panorama, page 13, draws the same three rows.",
-        "it": "Il fronte a mosaico accanto a campo San Vio ha un piano terra e due piani superiori. Il panorama di Ongania del 1890, pagina 13, disegna le stesse tre file."
+        "en": "The mosaic front beside Campo San Vio has a ground floor and two upper floors. Ongania’s 1890 panorama, page 13, draws the same three rows. Judged by height, the present CTRN record 2835807 on that front has its eaves 15.22 m above the foot; the 12.4 m wall is 2.8 m lower.",
+        "it": "Il fronte a mosaico accanto a campo San Vio ha un piano terra e due piani superiori. Il panorama di Ongania del 1890, pagina 13, disegna le stesse tre file. Giudicato per altezza, il record CTRN attuale 2835807 su quel fronte ha la gronda a 15,22 m sopra il piede; il muro di 12,4 m è più basso di 2,8 m."
       }
     },
     {
       "wallId": "epfl1808-15796", "edition": "1846", "area": "castello", "draw": 34,
       "building": "Prigioni Nuove, Riva degli Schiavoni",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "D" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "rijksmuseum-prigioni", "storeysSeen": 2, "result": "fail",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "D"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "rijksmuseum-prigioni", "storeysSeen": 2, "result": "pass", "estimatedM": 15.1, "differenceM": 2.7, "datedBeforeNextEdition": false,
       "note": {
-        "en": "The 1808 register lists the parcel as a prison. The photograph shows the rusticated arcade and one upper order with barred windows: two monumental storeys, not four house storeys. The present CTRN eaves of the modern outlines on the site are 10.73–15.82 m, so the 12.4 m placeholder is close in metres, but the storey rule does not describe this building. The height stays a D placeholder.",
-        "it": "Il catasto del 1808 registra la particella come prigione. La fotografia mostra il portico bugnato e un solo ordine superiore con finestre a grata: due piani monumentali, non quattro piani d’abitazione. Le gronde CTRN attuali delle sagome moderne sul sito sono di 10,73–15,82 m, perciò il valore provvisorio di 12,4 m è vicino in metri, ma la regola dei piani non descrive questo edificio. L’altezza resta un valore provvisorio di grado D."
+        "en": "The 1808 register lists the parcel as a prison. The photograph shows the rusticated arcade and one upper order with barred windows: two monumental storeys, not four house storeys, so the storey rule does not describe the building and the height stays a D placeholder. Judged by height, the row passes: the front stands about 15.1 m high (measured in the 1883 panorama used for 1913, and 14.42 m above the foot in the present CTRN record 2847378 on the Riva front), 2.7 m above the 12.4 m wall. The prison has stood unchanged since the seventeenth century, but the holder’s date range runs past c. 1863.",
+        "it": "Il catasto del 1808 registra la particella come prigione. La fotografia mostra il portico bugnato e un solo ordine superiore con finestre a grata: due piani monumentali, non quattro piani d’abitazione, perciò la regola dei piani non descrive l’edificio e l’altezza resta un valore provvisorio di grado D. Giudicata per altezza, la riga è superata: il fronte è alto circa 15,1 m (misurato nel panorama del 1883 usato per il 1913, e 14,42 m sopra il piede nel record CTRN attuale 2847378 sul fronte della Riva), 2,7 m sopra il muro di 12,4 m. La prigione è invariata dal Seicento, ma l’intervallo di date di chi conserva la fotografia va oltre il 1863 circa."
       }
     },
     {
       "wallId": "epfl1808-15796", "edition": "1913", "area": "castello", "draw": 11,
       "building": "Prigioni Nuove, Riva degli Schiavoni",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "D" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "hallwyl-panorama-1883", "storeysSeen": 2, "result": "fail",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "D"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "hallwyl-panorama-1883", "storeysSeen": 2, "result": "pass", "estimatedM": 15.1, "differenceM": 2.7, "datedBeforeNextEdition": true,
       "note": {
-        "en": "Seen from the San Giorgio campanile, the prison beyond the Ponte della Paglia still has its arcade and one upper order. As for 1846, the height stays a D placeholder.",
-        "it": "Vista dal campanile di San Giorgio, la prigione oltre il ponte della Paglia conserva il portico e un solo ordine superiore. Come per il 1846, l’altezza resta un valore provvisorio di grado D."
+        "en": "Seen from the San Giorgio campanile, the prison beyond the Ponte della Paglia still has its arcade and one upper order. From the Riva pavement to the top of its cornice the front measures 264 pixels against 446 for the Doge’s Palace beside it, whose present CTRN eaves are 25.54 m above the foot (record 2848386): about 15.1 m. The present CTRN record 2847378 on the Riva front gives 14.42 m. The 12.4 m wall is 2.7 m lower, within one ordinary storey, so the row passes by height. As for 1846, the height stays a D placeholder because the storey rule does not describe the building.",
+        "it": "Vista dal campanile di San Giorgio, la prigione oltre il ponte della Paglia conserva il portico e un solo ordine superiore. Dal selciato della Riva alla sommità del cornicione il fronte misura 264 pixel contro 446 per il Palazzo Ducale accanto, la cui gronda CTRN attuale è a 25,54 m sopra il piede (record 2848386): circa 15,1 m. Il record CTRN attuale 2847378 sul fronte della Riva dà 14,42 m. Il muro di 12,4 m è più basso di 2,7 m, entro un piano ordinario, perciò la riga è superata per altezza. Come per il 1846, l’altezza resta un valore provvisorio di grado D perché la regola dei piani non descrive l’edificio."
       }
     },
     {
       "wallId": "osm-19269990-9a1db32037494d5c", "edition": "1846", "area": "santa-croce", "draw": 27,
       "building": "Ca’ Pesaro",
-      "height": { "m": 30.43, "source": "period-city-event", "method": "arpav-ctrn-edifici", "grade": "C" },
-      "storeysImplied": 3, "impliedFrom": "present-building",
-      "source": "hallwyl-pesaro-1891", "storeysSeen": 4, "result": "pass",
+      "height": {"m": 30.43, "source": "period-city-event", "method": "arpav-ctrn-edifici", "grade": "C"},
+      "storeysImplied": 3, "impliedFrom": "present-building", "source": "hallwyl-pesaro-1891", "storeysSeen": 4, "result": "pass", "estimatedM": 30.4, "differenceM": 0.0, "datedBeforeNextEdition": false,
       "note": {
-        "en": "The rusticated base with its mezzanine and the two orders of the piani nobili are those of the present front, which OpenStreetMap tags with three levels; the four rows include the mezzanine. The palace was finished in 1710, so the 1891 front stands for 1846.",
-        "it": "La base bugnata con l’ammezzato e i due ordini dei piani nobili sono quelli del fronte attuale, che OpenStreetMap indica con tre piani; le quattro file comprendono l’ammezzato. Il palazzo fu completato nel 1710, perciò il fronte del 1891 vale per il 1846."
+        "en": "The rusticated base with its mezzanine and the two orders of the piani nobili are those of the present front, which OpenStreetMap tags with three levels; the four rows include the mezzanine. The palace was finished in 1710, so the 1891 front stands for 1846. The 1891 photograph is later than c. 1863, so this row does not count towards the photographed sample.",
+        "it": "La base bugnata con l’ammezzato e i due ordini dei piani nobili sono quelli del fronte attuale, che OpenStreetMap indica con tre piani; le quattro file comprendono l’ammezzato. Il palazzo fu completato nel 1710, perciò il fronte del 1891 vale per il 1846. La fotografia del 1891 è posteriore al 1863 circa, perciò questa riga non conta nel campione fotografato."
       }
     },
     {
       "wallId": "osm-20658890-97f298feafa50591", "edition": "1913", "area": "san-marco", "draw": 32,
       "building": "Procuratie Nuove",
-      "height": { "m": 20.53, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C" },
-      "storeysImplied": 3, "impliedFrom": "present-building",
-      "source": "hallwyl-piazza-1880", "storeysSeen": 3, "result": "pass",
+      "height": {"m": 20.53, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C"},
+      "storeysImplied": 3, "impliedFrom": "present-building", "source": "hallwyl-piazza-1880", "storeysSeen": 3, "result": "pass", "estimatedM": 20.5, "differenceM": 0.0, "datedBeforeNextEdition": true,
       "note": {
         "en": "The south side of the Piazza shows the ground arcade and two upper orders, as the present building tagged with three levels.",
         "it": "Il lato sud della piazza mostra il portico a terra e due ordini superiori, come l’edificio attuale indicato con tre piani."
@@ -116,20 +153,103 @@
     {
       "wallId": "osm-20658830-b818462088a70d73", "edition": "c1886", "area": "san-marco", "draw": 14,
       "building": "Ala Napoleonica",
-      "height": { "m": 20, "source": "period-city-persisted", "method": "osm-height", "grade": "C" },
-      "storeysImplied": 2.5, "impliedFrom": "present-building",
-      "source": "hallwyl-piazza-1880", "storeysSeen": 2, "result": "pass",
+      "height": {"m": 20, "source": "period-city-persisted", "method": "osm-height", "grade": "C"},
+      "storeysImplied": 2.5, "impliedFrom": "present-building", "source": "hallwyl-piazza-1880", "storeysSeen": 2, "result": "pass", "estimatedM": 20.0, "differenceM": 0.0, "datedBeforeNextEdition": true,
       "note": {
-        "en": "The west end of the Piazza shows the arcade, one upper order and the attic band with statues, as the present building tagged with 2.5 levels.",
-        "it": "Il lato ovest della piazza mostra il portico, un ordine superiore e l’attico con le statue, come l’edificio attuale indicato con 2,5 piani."
+        "en": "The west end of the Piazza shows the arcade, one upper order and the attic band with statues, as the present building tagged with 2.5 levels. The attic band continues the top cornice of the Procuratie Nuove, whose present CTRN eaves are 20.53 m.",
+        "it": "Il lato ovest della piazza mostra il portico, un ordine superiore e l’attico con le statue, come l’edificio attuale indicato con 2,5 piani. L’attico prosegue il cornicione superiore delle Procuratie Nuove, la cui gronda CTRN attuale è di 20,53 m."
+      }
+    },
+    {
+      "wallId": "epfl1808-15341", "edition": "1913", "area": "san-polo", "draw": 5,
+      "building": "Palazzo Donà a Sant’Aponal, between Palazzo Donà della Madonnetta and the Riva del Vin",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "source": "hallwyl-rialto-1880", "storeysSeen": 5, "estimatedM": 15.0, "differenceM": 2.6, "datedBeforeNextEdition": true, "result": "pass",
+      "note": {
+        "en": "Third front from Palazzo Papadopoli, after the Donà della Madonnetta: a water floor and four rows above, with Gothic windows and balconies on two of them. The present CTRN record 2841476 inside the parcel, the same five-level front, has its eaves 14.94 m above its foot. The 12.4 m wall is 2.6 m lower.",
+        "it": "Terzo fronte dopo palazzo Papadopoli, dopo il Donà della Madonnetta: un piano d’acqua e quattro file sopra, con finestre gotiche e poggioli su due di esse. Il record CTRN attuale 2841476 nella particella, lo stesso fronte di cinque livelli, ha la gronda a 14,94 m sopra il piede. Il muro di 12,4 m è più basso di 2,6 m."
+      }
+    },
+    {
+      "wallId": "epfl1808-6505", "edition": "c1886", "area": "san-marco", "draw": 4,
+      "building": "Palazzi Minotto and Barbarigo, between Ca’ Corner della Ca’ Granda and Santa Maria del Giglio",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "source": "hallwyl-panorama-salute-1883", "storeysSeen": 5, "estimatedM": 17.2, "differenceM": 4.8, "datedBeforeNextEdition": true, "result": "fail",
+      "fix": {
+        "status": "proposed", "heightM": 17.2, "grade": "C", "source": "hallwyl-panorama-salute-1883", "survey": "CTRN 2836139",
+        "en": "Draw the parcel at 17.2 m, the present eaves of the main front that the 1883 photograph shows with the same five levels, with the photograph and the CTRN record as its height sources, in 1846–1913. No bake override sets the height of a single 1808 parcel wall, so the fix waits for the next bake wave.",
+        "it": "Disegnare la particella a 17,2 m, la gronda attuale del fronte principale che la fotografia del 1883 mostra con gli stessi cinque livelli, con la fotografia e il record CTRN come fonti dell’altezza, nel 1846–1913. Nessuna eccezione della cottura fissa l’altezza di un singolo muro di particella del 1808, perciò la correzione attende la prossima tornata di cottura."
+      },
+      "note": {
+        "en": "The two fronts east of Ca’ Granda: a narrow house of four levels and a dormer, and a broader one of five levels with balconies, Gothic windows and a water door. The present CTRN records inside the parcel give 14.38 m (2834316) and 17.16 m (2836139) above the foot, matching the two fronts. The 12.4 m wall is 4.8 m below the main front, more than one ordinary storey.",
+        "it": "I due fronti a est di Ca’ Granda: una casa stretta di quattro livelli e un abbaino e una più larga di cinque livelli con poggioli, finestre gotiche e porta d’acqua. I record CTRN attuali nella particella danno 14,38 m (2834316) e 17,16 m (2836139) sopra il piede, come i due fronti. Il muro di 12,4 m è 4,8 m sotto il fronte principale, più di un piano ordinario."
+      }
+    },
+    {
+      "wallId": "epfl1808-4374", "edition": "c1886", "area": "san-marco", "draw": 23,
+      "building": "Palazzo Bembo, Riva del Carbon, beside Palazzo Dolfin Manin",
+      "height": {"m": 9.3, "source": "epfl-1808-parcels", "grade": "C"},
+      "source": "hallwyl-rialto-1880", "estimatedM": 18.9, "differenceM": 9.6, "datedBeforeNextEdition": true, "result": "fail",
+      "fix": {
+        "status": "proposed", "heightM": 18.9, "grade": "C", "source": "hallwyl-rialto-1880", "survey": "CTRN 2847603",
+        "en": "Draw the parcel at 18.9 m, the present eaves of the Gothic front that the photograph shows at the height of the Dolfin Manin cornice, with the photograph and the CTRN record as its height sources, in 1846–1913. No bake override sets the height of a single 1808 parcel wall, so the fix waits for the next bake wave.",
+        "it": "Disegnare la particella a 18,9 m, la gronda attuale del fronte gotico che la fotografia mostra all’altezza del cornicione di palazzo Dolfin Manin, con la fotografia e il record CTRN come fonti dell’altezza, nel 1846–1913. Nessuna eccezione della cottura fissa l’altezza di un singolo muro di particella del 1808, perciò la correzione attende la prossima tornata di cottura."
+      },
+      "note": {
+        "en": "Seen from downstream across the canal, the Gothic front between the Dolfin Manin portico and the Riva del Carbon reaches the main cornice of Sansovino’s palace next door; the mooring posts hide its lower floors, so its storeys are not counted. The present CTRN record 2847603, covering most of the parcel, has its eaves 18.89 m above the foot. The 9.3 m wall, three storeys of the 1808 rule, is about half that height.",
+        "it": "Visto da valle oltre il canale, il fronte gotico tra il portico di palazzo Dolfin Manin e la riva del Carbon arriva al cornicione principale del palazzo del Sansovino accanto; le paline nascondono i piani bassi, perciò i piani non sono contati. Il record CTRN attuale 2847603, che copre gran parte della particella, ha la gronda a 18,89 m sopra il piede. Il muro di 9,3 m, tre piani della regola del 1808, è circa la metà."
+      }
+    },
+    {
+      "wallId": "epfl1808-14780", "edition": "c1886", "area": "san-marco", "draw": 24,
+      "building": "Palazzo Venier Contarini, beside Palazzo Contarini Fasan",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "source": "rijksmuseum-desdemona", "storeysSeen": 3, "estimatedM": 14.0, "differenceM": 1.6, "datedBeforeNextEdition": true, "result": "pass",
+      "note": {
+        "en": "The brick front to the right of the Contarini Fasan: a water floor and two floors of ogee windows with balconies. Scaled from the gondolier at its foot, its eaves stand about 14 m above the quay, as the present CTRN record 2842464 (14.07 m above the foot) gives.",
+        "it": "Il fronte in mattoni a destra del Contarini Fasan: un piano d’acqua e due piani di finestre ad arco inflesso con poggioli. In scala con il gondoliere ai suoi piedi, la gronda è a circa 14 m sopra la riva, come il record CTRN attuale 2842464 (14,07 m sopra il piede)."
+      }
+    },
+    {
+      "wallId": "epfl1808-5606", "edition": "1913", "area": "dorsoduro", "draw": 9,
+      "building": "San Gregorio, beside the Salute",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "source": "loc-salute", "estimatedM": 14.9, "differenceM": 2.5, "datedBeforeNextEdition": true, "result": "pass",
+      "note": {
+        "en": "Across the Grand Canal, beyond the Salute steps, the brick church of San Gregorio shows its Gothic apse and nave, one tall order with lancet windows, about two and a half times the height of the two-storey house in front of it. The present CTRN record 2844915 on the nave has its eaves 14.88 m above the foot; the church is unchanged. The 12.4 m wall is 2.5 m lower.",
+        "it": "Oltre il Canal Grande, dopo la scalinata della Salute, la chiesa in mattoni di San Gregorio mostra l’abside gotica e la navata, un solo ordine alto con finestre a lancetta, circa due volte e mezzo la casa di due piani davanti. Il record CTRN attuale 2844915 sulla navata ha la gronda a 14,88 m sopra il piede; la chiesa è invariata. Il muro di 12,4 m è più basso di 2,5 m."
+      }
+    },
+    {
+      "wallId": "osm-19269990-0f41ec2fda59daaa", "edition": "1913", "area": "san-polo", "draw": 10,
+      "building": "Palazzo dei Camerlenghi",
+      "height": {"m": 16.43, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C"},
+      "source": "loc-rialto", "storeysSeen": 3, "estimatedM": 16.4, "differenceM": 0.0, "datedBeforeNextEdition": true, "result": "pass",
+      "note": {
+        "en": "Seen from upstream of the bridge, the palace shows its ground floor and two upper floors of arched windows under the cornice, the three orders of the present building, so the carried-back CTRN eaves describe the photographed front.",
+        "it": "Visto a monte del ponte, il palazzo mostra il piano terra e due piani superiori di finestre ad arco sotto il cornicione, i tre ordini dell’edificio attuale, perciò la gronda CTRN riportata indietro descrive il fronte fotografato."
+      }
+    },
+    {
+      "wallId": "osm-23828290-e5d7a6c83c9af12d", "edition": "c1863", "area": "giudecca", "draw": 18,
+      "building": "The row of houses on the Giudecca fondamenta west of the Redentore",
+      "height": {"m": 12.4, "source": "period-city-typology", "method": "footprint-area", "grade": "C"},
+      "source": "rijksmuseum-campanile-salute", "storeysSeen": "2–3", "estimatedM": 8.4, "differenceM": 4.0, "datedBeforeNextEdition": true, "result": "fail",
+      "fix": {
+        "status": "proposed", "heightM": 8.4, "grade": "C", "source": "rijksmuseum-campanile-salute", "survey": "CTRN records inside the outline",
+        "en": "The storey rule gives every stock outline over 180 m² four storeys, which the fondamenta houses do not have. Hold the wall in 1846 and c. 1863 with a `wall_variant` in `scripts/city-geography.py` at the median present CTRN eaves inside the outline, 8.4 m, citing the photograph. A height-only variant also needs its own evidence record, because the storey-rule note would no longer describe the height, so the fix waits for the next bake wave.",
+        "it": "La regola dei piani assegna quattro piani a ogni sagoma di più di 180 m², che le case della fondamenta non hanno. Tenere il muro nel 1846 e nel 1863 circa con una `wall_variant` in `scripts/city-geography.py` alla gronda CTRN attuale mediana nella sagoma, 8,4 m, citando la fotografia. Una variante della sola altezza richiede anche un proprio record di evidenza, perché la nota della regola dei piani non descriverebbe più l’altezza, perciò la correzione attende la prossima tornata di cottura."
+      },
+      "note": {
+        "en": "From the San Marco campanile, the fondamenta west of the Redentore is lined with houses of two and three storeys; none rises to the four storeys of the 12.4 m storey rule. The view is about a kilometre away, so the houses of this long outline are counted together rather than one by one. The present CTRN records inside the outline have a median eaves of 8.4 m above the foot (3.3–14.2 m, 12 records). The 12.4 m wall is about 4 m too high.",
+        "it": "Dal campanile di San Marco, la fondamenta a ovest del Redentore è fiancheggiata da case di due e tre piani; nessuna arriva ai quattro piani della regola di 12,4 m. La veduta è a circa un chilometro, perciò le case di questa lunga sagoma sono contate insieme e non una per una. I record CTRN attuali nella sagoma hanno una gronda mediana di 8,4 m sopra il piede (3,3–14,2 m, 12 record). Il muro di 12,4 m è alto circa 4 m di troppo."
       }
     },
     {
       "wallId": "epfl1808-3304", "edition": "1846", "area": "san-marco", "draw": 20,
       "building": "Palazzo Corner Martinengo (OpenStreetMap: Palazzo Cavalli), between Ca’ Farsetti and Palazzo Corner Valmarana",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 22, "storeysSeen": 3, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 22, "storeysSeen": 3, "result": "pass",
       "note": {
         "en": "Ongania names the front between Farsetti and Valmarana “Martinengo” and draws a ground floor, a piano nobile with a balconied polifora, a second floor and a roof terrace.",
         "it": "Ongania chiama “Martinengo” il fronte tra Farsetti e Valmarana e disegna piano terra, piano nobile con polifora e poggiolo, secondo piano e altana."
@@ -138,9 +258,8 @@
     {
       "wallId": "epfl1808-3304", "edition": "1913", "area": "san-marco", "draw": 33,
       "building": "Palazzo Corner Martinengo (OpenStreetMap: Palazzo Cavalli), between Ca’ Farsetti and Palazzo Corner Valmarana",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 22, "storeysSeen": 3, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 22, "storeysSeen": 3, "result": "pass",
       "note": {
         "en": "The same 1890 front as for 1846.",
         "it": "Lo stesso fronte del 1890 usato per il 1846."
@@ -149,9 +268,8 @@
     {
       "wallId": "epfl1808-8895", "edition": "1846", "area": "san-marco", "draw": 6,
       "building": "Palazzo Martinengo Volpi, San Benedetto",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 23, "storeysSeen": 4, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 23, "storeysSeen": 4, "result": "pass",
       "note": {
         "en": "Ongania’s “Martinengo — Banco di Napoli”, after Palazzo Tron, has a ground floor, a second row, a row of arched windows with a balcony and an attic row.",
         "it": "Il “Martinengo — Banco di Napoli” di Ongania, dopo palazzo Tron, ha piano terra, una seconda fila, una fila di finestre ad arco con poggiolo e una fila di sottotetto."
@@ -160,9 +278,8 @@
     {
       "wallId": "epfl1808-5287", "edition": "c1863", "area": "dorsoduro", "draw": 8,
       "building": "Palazzo Balbi Valier",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 14, "storeysSeen": 3, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 14, "storeysSeen": 3, "result": "pass",
       "note": {
         "en": "Ongania’s “Balbi-Valier, secolo XVIII” has an arched water door and two balconied upper floors.",
         "it": "Il “Balbi-Valier, secolo XVIII” di Ongania ha una porta d’acqua ad arco e due piani superiori con poggiolo."
@@ -171,9 +288,8 @@
     {
       "wallId": "epfl1808-2138", "edition": "c1863", "area": "dorsoduro", "draw": 28,
       "building": "Palazzo Caotorta Angaran",
-      "height": { "m": 9.3, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 3, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 19, "storeysSeen": 3, "result": "pass",
+      "height": {"m": 9.3, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 3, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 19, "storeysSeen": 3, "result": "pass",
       "note": {
         "en": "Ongania’s “Angaran”, upstream of Palazzo Balbi, is a three-storey front.",
         "it": "L’“Angaran” di Ongania, a monte di palazzo Balbi, è un fronte di tre piani."
@@ -182,9 +298,8 @@
     {
       "wallId": "osm-20223010-acec60adca61cc28", "edition": "1913", "area": "cannaregio", "draw": 33,
       "building": "Palazzo Civran, near the Rialto",
-      "height": { "m": 20.69, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "present-building",
-      "source": "ongania-1890", "page": 28, "storeysSeen": 4, "result": "pass",
+      "height": {"m": 20.69, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "present-building", "source": "ongania-1890", "page": 28, "storeysSeen": 4, "result": "pass",
       "note": {
         "en": "Ongania’s “Civran, arch. Massari 1701” has a rusticated ground floor with a mezzanine and two floors of pedimented windows, as the present building tagged with four levels.",
         "it": "Il “Civran, arch. Massari 1701” di Ongania ha un piano terra bugnato con ammezzato e due piani di finestre a timpano, come l’edificio attuale indicato con quattro piani."
@@ -193,9 +308,8 @@
     {
       "wallId": "epfl1808-11416", "edition": "1913", "area": "cannaregio", "draw": 54,
       "building": "Palazzo Zulian",
-      "height": { "m": 12.4, "source": "epfl-1808-parcels", "grade": "C" },
-      "storeysImplied": 4, "impliedFrom": "storey-rule",
-      "source": "ongania-1890", "page": 35, "storeysSeen": 5, "result": "pass",
+      "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
+      "storeysImplied": 4, "impliedFrom": "storey-rule", "source": "ongania-1890", "page": 35, "storeysSeen": 5, "result": "pass",
       "note": {
         "en": "Ongania’s “Zulian”, beside the Boldù palace, has five rows of windows including a mezzanine.",
         "it": "Lo “Zulian” di Ongania, accanto al palazzo Boldù, ha cinque file di finestre compreso un ammezzato."
@@ -204,17 +318,170 @@
     {
       "wallId": "osm-19269990-0f41ec2fda59daaa", "edition": "1913", "area": "san-polo", "draw": 10,
       "building": "Palazzo dei Camerlenghi",
-      "height": { "m": 16.43, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C" },
-      "storeysImplied": 3, "impliedFrom": "present-building",
-      "source": "ongania-1890", "page": 28, "storeysSeen": 3, "result": "pass",
+      "height": {"m": 16.43, "source": "period-city-persisted", "method": "arpav-ctrn-edifici", "grade": "C"},
+      "storeysImplied": 3, "impliedFrom": "present-building", "source": "ongania-1890", "page": 28, "storeysSeen": 3, "result": "pass",
       "note": {
         "en": "Ongania draws three floors of arched windows, as the present building tagged with three levels.",
         "it": "Ongania disegna tre piani di finestre ad arco, come l’edificio attuale indicato con tre piani."
       }
     }
   ],
+  "candidates": {
+    "note": {
+      "en": "The sampled 1846–1913 walls whose outline lies within 40 m of the Grand Canal, the Giudecca Canal or the Bacino, the frontages that dated photographs show most often: 116 rows on 102 walls, as [edition, area, draw, wall, frontage, nearest named building, status]. Status is the result of the row in `checks`, or `open` where no dated photograph has yet been matched to the wall. `leads` records the views already tried for some open walls.",
+      "it": "I muri campionati del 1846–1913 la cui sagoma è entro 40 m dal Canal Grande, dal canale della Giudecca o dal Bacino, i fronti che le fotografie datate mostrano più spesso: 116 righe su 102 muri, come [edizione, area, estrazione, muro, fronte, edificio con nome più vicino, stato]. Lo stato è l’esito della riga in `checks`, oppure `open` dove nessuna fotografia datata è ancora stata associata al muro. `leads` registra le vedute già provate per alcuni muri aperti."
+    },
+    "rows": [
+      ["1846", "giudecca", 5, "osm-23828290-e5d7a6c83c9af12d", "Giudecca Canal", "", "open"],
+      ["1846", "giudecca", 8, "osm-23827960-855e5ef537ef8dad", "Giudecca Canal", "Fortuny Showroom and Factory", "open"],
+      ["1846", "giudecca", 16, "osm-1388412270-311173ca3e88306d", "Giudecca Canal", "near Fortuny Showroom and Factory", "open"],
+      ["1846", "giudecca", 25, "osm-1388416750-a8d7fb3bdbb22618", "Giudecca Canal", "", "open"],
+      ["c1863", "giudecca", 8, "osm-7917866772-002a9f6df5aa6ee0", "Giudecca Canal", "near Palazzo Foscari", "open"],
+      ["c1863", "giudecca", 18, "osm-23828290-e5d7a6c83c9af12d", "Giudecca Canal", "", "photograph-fail"],
+      ["c1863", "giudecca", 20, "osm-23758100-d94ba8a939d19c94", "Giudecca Canal", "", "open"],
+      ["c1863", "giudecca", 22, "osm-20804210-838f8c9966d06045", "Giudecca Canal", "near Casa dei Tre Oci", "open"],
+      ["c1863", "giudecca", 30, "osm-1388010670-41c9e4e511090d9f", "Giudecca Canal", "near Hotel Cipriani", "open"],
+      ["c1886", "giudecca", 3, "osm-23827960-2972fd9a38716d9a", "Giudecca Canal", "", "open"],
+      ["c1886", "giudecca", 7, "osm-19269850-1aab6469954cccf9", "Giudecca Canal", "", "open"],
+      ["c1886", "giudecca", 9, "osm-23828290-ba67c136cd577d96", "Giudecca Canal", "", "open"],
+      ["c1886", "giudecca", 13, "osm-23827960-6b061abae9ccf5c1", "Giudecca Canal", "", "open"],
+      ["c1886", "giudecca", 14, "osm-20804210-70cc195585cf7d99", "Giudecca Canal", "", "open"],
+      ["c1886", "giudecca", 15, "osm-19269850-34c2fe9d9ecd434e", "Giudecca Canal", "Hotel Cipriani", "open"],
+      ["1913", "giudecca", 6, "osm-23828290-ba67c136cd577d96", "Giudecca Canal", "", "open"],
+      ["1913", "giudecca", 28, "osm-19269850-1aab6469954cccf9", "Giudecca Canal", "", "open"],
+      ["1846", "cannaregio", 12, "epfl1808-12524", "Grand Canal", "near Palazzo Correr Contarini Zorzi", "open"],
+      ["1846", "cannaregio", 49, "osm-8158546910-4ba142f332fd5cd9", "Grand Canal", "Chiesa dei Santi Geremia e Lucia", "open"],
+      ["1846", "cannaregio", 52, "epfl1808-13981", "Grand Canal", "Palazzo della Regione Veneto", "open"],
+      ["c1863", "cannaregio", 18, "osm-8158546910-70c04e93bb9a8675", "Grand Canal", "Chiesa dei Santi Geremia e Lucia", "open"],
+      ["c1863", "cannaregio", 54, "osm-8158546910-2ef31744a0d1f477", "Grand Canal", "Chiesa dei Santi Geremia e Lucia", "open"],
+      ["c1863", "cannaregio", 66, "epfl1808-14044", "Grand Canal", "Scuola dei Morti", "open"],
+      ["c1886", "cannaregio", 22, "osm-560545670-d3fdc0042a99290a", "Grand Canal", "Palazzo della Regione Veneto", "open"],
+      ["c1886", "cannaregio", 68, "epfl1808-13886", "Grand Canal", "", "open"],
+      ["c1886", "cannaregio", 72, "epfl1808-12556", "Grand Canal", "near Palazzo Querini Papozze", "open"],
+      ["1913", "cannaregio", 13, "osm-8158546910-70c04e93bb9a8675", "Grand Canal", "Chiesa dei Santi Geremia e Lucia", "open"],
+      ["1913", "cannaregio", 14, "epfl1808-11419", "Grand Canal", "near Palazzo Zulian Priuli", "open"],
+      ["1913", "cannaregio", 20, "epfl1808-12519", "Grand Canal", "Palazzo Correr Contarini Zorzi", "open"],
+      ["1913", "cannaregio", 23, "epfl1808-13929", "Grand Canal", "near Chiesa di Santa Maria di Nazareth", "open"],
+      ["1913", "cannaregio", 33, "osm-20223010-acec60adca61cc28", "Grand Canal", "Palazzo Civran", "engraving-pass"],
+      ["1913", "cannaregio", 54, "epfl1808-11416", "Grand Canal", "Palazzo Zulian Priuli", "engraving-pass"],
+      ["1846", "dorsoduro", 5, "osm-18047380-908f3e9ca01f1eef", "Grand Canal", "near Palazzo Balbi", "open"],
+      ["1846", "dorsoduro", 7, "epfl1808-4735", "Grand Canal", "Palazzo Moro", "open"],
+      ["1846", "dorsoduro", 21, "epfl1808-16003", "Grand Canal", "", "open"],
+      ["1846", "dorsoduro", 22, "epfl1808-5581-relation-32", "Grand Canal", "near Museum Cafe Peggy Guggenheim", "open"],
+      ["c1863", "dorsoduro", 8, "epfl1808-5287", "Grand Canal", "Palazzo Balbi Valier", "engraving-pass"],
+      ["c1863", "dorsoduro", 28, "epfl1808-2138", "Grand Canal", "Palazzo Caotorta Angaran", "engraving-pass"],
+      ["c1886", "dorsoduro", 20, "osm-18047380-bf5cba1378f1b392", "Grand Canal", "Palazzo Loredan dell'Ambasciatore", "open"],
+      ["1913", "dorsoduro", 6, "epfl1808-5291", "Grand Canal", "Palazzo Barbarigo", "photograph-pass"],
+      ["1913", "dorsoduro", 9, "epfl1808-5606", "Grand Canal", "Chiesa di San Gregorio", "photograph-pass"],
+      ["1846", "san-marco", 5, "epfl1808-8427", "Grand Canal", "near Palazzo Corner Spinelli", "open"],
+      ["1846", "san-marco", 6, "epfl1808-8895", "Grand Canal", "Palazzo D'Anna Viaro Martinengo Volpi di Misurata", "engraving-pass"],
+      ["1846", "san-marco", 9, "osm-19269730-e560c7aec90fdf59", "Grand Canal", "near Palazzo Querini Benzon", "open"],
+      ["1846", "san-marco", 15, "epfl1808-14780", "Grand Canal", "Palazzo Venier Contarini", "open"],
+      ["1846", "san-marco", 20, "epfl1808-3304", "Grand Canal", "Palazzo Cavalli", "engraving-pass"],
+      ["1846", "san-marco", 24, "osm-3321261780-d48f751e50147856", "Grand Canal", "Chiesa di San Samuele", "open"],
+      ["c1863", "san-marco", 19, "osm-1388006700-23c82af9fe860342", "Grand Canal", "Chiesa di San Bartolomeo", "open"],
+      ["c1863", "san-marco", 27, "osm-19269990-dfcfdded584827dd", "Grand Canal", "Chiesa di San Samuele", "open"],
+      ["c1863", "san-marco", 36, "osm-3321261780-d48f751e50147856", "Grand Canal", "Chiesa di San Samuele", "open"],
+      ["c1863", "san-marco", 37, "epfl1808-6650", "Grand Canal", "", "open"],
+      ["c1886", "san-marco", 4, "epfl1808-6505", "Grand Canal", "Palazzo Minotto-Barbarigo", "photograph-fail"],
+      ["c1886", "san-marco", 7, "osm-4494298920-31d0cd4733efcb23", "Grand Canal", "near Chiesa di San Bartolomeo", "open"],
+      ["c1886", "san-marco", 23, "epfl1808-4374", "Grand Canal", "Palazzo Bembo", "photograph-fail"],
+      ["c1886", "san-marco", 24, "epfl1808-14780", "Grand Canal", "Palazzo Venier Contarini", "photograph-pass"],
+      ["c1886", "san-marco", 30, "epfl1808-14935", "Grand Canal", "near Palazzo Ferro Fini", "open"],
+      ["1913", "san-marco", 33, "epfl1808-3304", "Grand Canal", "Palazzo Cavalli", "engraving-pass"],
+      ["1846", "san-polo", 14, "epfl1808-15226", "Grand Canal", "near Palazzo Lanfranchi", "open"],
+      ["1846", "san-polo", 20, "epfl1808-15226", "Grand Canal", "near Palazzo Lanfranchi", "open"],
+      ["1846", "san-polo", 27, "epfl1808-15339", "Grand Canal", "near Palazzo Papadopoli", "open"],
+      ["c1863", "san-polo", 17, "epfl1808-15226", "Grand Canal", "near Palazzo Lanfranchi", "open"],
+      ["c1863", "san-polo", 18, "epfl1808-615", "Grand Canal", "Palazzo Tiepolo Passi", "open"],
+      ["c1863", "san-polo", 23, "epfl1808-14892", "Grand Canal", "", "open"],
+      ["c1863", "san-polo", 24, "epfl1808-301", "Grand Canal", "Palazzetto Iona", "open"],
+      ["c1886", "san-polo", 1, "epfl1808-112", "Grand Canal", "", "open"],
+      ["c1886", "san-polo", 5, "osm-19269730-8ebdaa058a5d5507", "Grand Canal", "Chiesa di San Silvestro", "open"],
+      ["c1886", "san-polo", 8, "epfl1808-15225", "Grand Canal", "Palazzo Giustinian Businello", "open"],
+      ["c1886", "san-polo", 12, "epfl1808-150", "Grand Canal", "Mercato del Pesce al Minuto", "open"],
+      ["c1886", "san-polo", 20, "epfl1808-823", "Grand Canal", "", "open"],
+      ["c1886", "san-polo", 27, "epfl1808-81", "Grand Canal", "", "open"],
+      ["1913", "san-polo", 5, "epfl1808-15341", "Grand Canal", "Palazzo Donà a Sant'Aponal", "photograph-pass"],
+      ["1913", "san-polo", 7, "epfl1808-301", "Grand Canal", "Palazzetto Iona", "open"],
+      ["1913", "san-polo", 10, "osm-19269990-0f41ec2fda59daaa", "Grand Canal", "Palazzo dei Camerlenghi", "photograph-pass"],
+      ["1913", "san-polo", 12, "epfl1808-14684", "Grand Canal", "Chiesa di San Giacomo Apostolo", "open"],
+      ["1913", "san-polo", 14, "epfl1808-292", "Grand Canal", "Palazzo Morosini Brandolin", "open"],
+      ["1913", "san-polo", 26, "epfl1808-297", "Grand Canal", "near Palazzetto Iona", "open"],
+      ["1846", "santa-croce", 7, "epfl1808-1162", "Grand Canal", "", "open"],
+      ["1846", "santa-croce", 8, "epfl1808-1163", "Grand Canal", "", "open"],
+      ["1846", "santa-croce", 15, "epfl1808-1450", "Grand Canal", "near Palazzo Giovannelli", "open"],
+      ["1846", "santa-croce", 21, "epfl1808-2522", "Grand Canal", "Palazzo Emo Diedo", "open"],
+      ["1846", "santa-croce", 27, "osm-19269990-9a1db32037494d5c", "Grand Canal", "Ca' Pesaro", "photograph-pass"],
+      ["1846", "santa-croce", 28, "osm-1388417330-5e41a04c513e187e", "Grand Canal", "Chiesa di San Simeon Piccolo", "open"],
+      ["1846", "santa-croce", 31, "epfl1808-2524", "Grand Canal", "near Palazzo Emo Diedo", "open"],
+      ["c1863", "santa-croce", 2, "epfl1808-1456", "Grand Canal", "", "open"],
+      ["c1863", "santa-croce", 12, "epfl1808-1082", "Grand Canal", "", "open"],
+      ["c1863", "santa-croce", 14, "epfl1808-1243", "Grand Canal", "", "open"],
+      ["c1863", "santa-croce", 18, "epfl1808-854", "Grand Canal", "", "open"],
+      ["c1863", "santa-croce", 20, "epfl1808-1200", "Grand Canal", "near San Giovanni Decollato", "open"],
+      ["c1863", "santa-croce", 21, "epfl1808-861", "Grand Canal", "", "open"],
+      ["c1863", "santa-croce", 28, "epfl1808-1133", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 4, "epfl1808-1156", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 5, "epfl1808-1609", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 13, "epfl1808-2628", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 20, "epfl1808-1456", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 24, "epfl1808-1115", "Grand Canal", "", "open"],
+      ["c1886", "santa-croce", 29, "epfl1808-2524", "Grand Canal", "near Palazzo Emo Diedo", "open"],
+      ["1913", "santa-croce", 3, "epfl1808-1572", "Grand Canal", "near Palazzo Donà Balbi", "open"],
+      ["1913", "santa-croce", 16, "epfl1808-1091", "Grand Canal", "", "open"],
+      ["1913", "santa-croce", 31, "epfl1808-1100", "Grand Canal", "near Fondaco del Megio", "open"],
+      ["1846", "castello", 34, "epfl1808-15796", "Riva degli Schiavoni", "Palazzo delle Prigioni", "photograph-pass"],
+      ["c1886", "castello", 11, "osm-8147253520-a9faac01ad3dbda2", "Riva degli Schiavoni", "Chiesa di Santa Maria della Pieta", "open"],
+      ["1913", "castello", 11, "epfl1808-15796", "Riva degli Schiavoni", "Palazzo delle Prigioni", "photograph-pass"],
+      ["1846", "san-marco", 3, "osm-8136903510-2a3382cff14794a6", "San Giorgio Maggiore", "Monastero di San Giorgio Maggiore", "open"],
+      ["1846", "san-marco", 18, "osm-20717560-2857f2d69a0ff883", "San Giorgio Maggiore", "Monastero di San Giorgio Maggiore", "open"],
+      ["1846", "san-marco", 28, "osm-20717560-3da07eb436e1d220", "San Giorgio Maggiore", "Monastero di San Giorgio Maggiore", "open"],
+      ["c1863", "san-marco", 38, "osm-2063332422-cf0164ae50bc9d32", "San Giorgio Maggiore", "Biblioteca Nazionale Marciana", "open"],
+      ["c1886", "san-marco", 3, "osm-8136903582-759ebab5a96ade17", "San Giorgio Maggiore", "Monastero di San Giorgio Maggiore", "open"],
+      ["1913", "san-marco", 39, "osm-19270040-af8ec0097bbbd802", "San Giorgio Maggiore", "Monastero di San Giorgio Maggiore", "open"],
+      ["1846", "dorsoduro", 1, "epfl1808-16009", "Zattere", "", "open"],
+      ["1846", "dorsoduro", 10, "epfl1808-5369", "Zattere", "", "open"],
+      ["1846", "dorsoduro", 11, "epfl1808-4919", "Zattere", "", "open"],
+      ["1846", "dorsoduro", 18, "epfl1808-4954", "Zattere", "Palazzo Clary", "open"],
+      ["c1886", "dorsoduro", 7, "osm-19270180-f8fcbad13acb8e48", "Zattere", "Santa Maria del Rosario", "open"],
+      ["c1886", "dorsoduro", 15, "osm-18047380-a60c8ae33a4f6db9", "Zattere", "", "open"],
+      ["c1886", "dorsoduro", 29, "epfl1808-4930", "Zattere", "", "open"],
+      ["1913", "dorsoduro", 19, "epfl1808-16009", "Zattere", "", "open"]
+    ],
+    "leads": {
+      "epfl1808-15225": {
+        "en": "c. 1886. Hallwyl LSH 103014 (1880–1881) shows the San Polo bank from the Donà palaces to the Riva del Vin, but this front cannot be singled out; its present CTRN eaves are 17.7 m.",
+        "it": "1886 circa. La Hallwyl LSH 103014 (1880–1881) mostra la riva di San Polo dai palazzi Donà alla riva del Vin, ma questo fronte non si distingue; la gronda CTRN attuale è di 17,7 m."
+      },
+      "osm-23828290-ba67c136cd577d96": {
+        "en": "c. 1886 and 1913. Rijksmuseum RP-F-F01002-I (1860–1881) and Library of Congress 2001700986 (1890–1900) show two- and three-storey houses on the fondamenta east of the Redentore, too far away to single out this house.",
+        "it": "1886 circa e 1913. Rijksmuseum RP-F-F01002-I (1860–1881) e Library of Congress 2001700986 (1890–1900) mostrano case di due e tre piani sulla fondamenta a est del Redentore, troppo lontane per distinguere questa casa."
+      },
+      "epfl1808-1100": {
+        "en": "1913. Rijksmuseum RP-F-F01093-CW (c. 1870–1890) shows the Fondaco del Megio only in part, behind a column, beside the Fondaco dei Turchi.",
+        "it": "1913. Rijksmuseum RP-F-F01093-CW (1870–1890 circa) mostra il Fondaco del Megio solo in parte, dietro una colonna, accanto al Fondaco dei Turchi."
+      },
+      "epfl1808-2138": {
+        "en": "c. 1863. Rijksmuseum RP-F-F01002-N (1860–1881) is taken from beside Palazzo Balbi, with the Caotorta Angaran behind the camera; its present CTRN eaves are 17.2 m against the 9.3 m wall, so a view from upstream is needed.",
+        "it": "1863 circa. Rijksmuseum RP-F-F01002-N (1860–1881) è ripresa accanto a palazzo Balbi, con il Caotorta Angaran alle spalle del fotografo; la gronda CTRN attuale è di 17,2 m contro il muro di 9,3 m, perciò serve una veduta da monte."
+      },
+      "epfl1808-6650": {
+        "en": "c. 1863. Rijksmuseum RP-F-F01002-M (1860–1881) shows the Riva del Ferro too foreshortened to count this narrow front; its present CTRN eaves are 17.3 m against the 9.3 m wall.",
+        "it": "1863 circa. Rijksmuseum RP-F-F01002-M (1860–1881) mostra la riva del Ferro troppo di scorcio per contare questo fronte stretto; la gronda CTRN attuale è di 17,3 m contro il muro di 9,3 m."
+      },
+      "epfl1808-12519": {
+        "en": "1913. Present CTRN eaves 18.5 m against the 12.4 m wall; no dated photograph of the Cannaregio bank by San Geremia identified.",
+        "it": "1913. Gronda CTRN attuale di 18,5 m contro il muro di 12,4 m; nessuna fotografia datata della riva di Cannaregio a San Geremia identificata."
+      },
+      "epfl1808-615": {
+        "en": "c. 1863. Present CTRN eaves 16.0–17.7 m against the 12.4 m wall; no dated view of the San Tomà bank before 1886 identified.",
+        "it": "1863 circa. Gronda CTRN attuale di 16,0–17,7 m contro il muro di 12,4 m; nessuna veduta datata della riva di San Tomà anteriore al 1886 identificata."
+      }
+    }
+  },
   "open": {
-    "en": "The aim of at least 30 photographed walls across the seven areas is not met: six rows rest on photographs and eight on the 1890 engraved panorama, and no Giudecca wall is identified in a dated source yet. The other sampled walls on the Grand Canal, Giudecca Canal and Riva frontages remain to be checked.",
-    "it": "L’obiettivo di almeno 30 muri fotografati nelle sette aree non è raggiunto: sei righe si basano su fotografie e otto sul panorama inciso del 1890, e nessun muro della Giudecca è ancora identificato in una fonte datata. Restano da verificare gli altri muri campionati sui fronti del Canal Grande, del canale della Giudecca e della Riva."
+    "en": "The aim of at least 30 photographed walls across the seven areas, two on the Giudecca, is not met: 11 walls in five areas are checked against photographs dated before the edition’s next date, one on the Giudecca and none in Cannaregio or Santa Croce. The three failures (Palazzi Minotto and Barbarigo, Palazzo Bembo and the Giudecca fondamenta row) have proposed corrections that wait for a bake wave. The open candidates and the views already tried are listed under `candidates`.",
+    "it": "L’obiettivo di almeno 30 muri fotografati nelle sette aree, due sulla Giudecca, non è raggiunto: 11 muri in cinque aree sono verificati su fotografie datate prima dell’edizione successiva, uno sulla Giudecca e nessuno a Cannaregio o a Santa Croce. I tre esiti negativi (palazzi Minotto e Barbarigo, palazzo Bembo e la fila della fondamenta della Giudecca) hanno correzioni proposte che attendono una tornata di cottura. I candidati aperti e le vedute già provate sono elencati in `candidates`."
   }
 }
