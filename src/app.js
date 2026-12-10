@@ -370,6 +370,13 @@ async function showTrace(target, opener) {
     infoControl.showModal()
   }
 }
+function closeSplit() {
+  if (!state.todaySplit) return
+  state.todaySplit = false
+  $('notice').textContent = t.splitLost
+  record(false)
+  refresh()
+}
 async function renderMap() {
   const currentRevision = ++revision
   const era = findEra()
@@ -420,7 +427,13 @@ async function renderMap() {
             ([module, { withRelief }]) => (earlyRenderer = {
               ...module, earlyStyle: (eraId, options) => withRelief(module.earlyStyle(eraId, options), eraId, options),
             }))),
-          (legacyCity || todaySplit) && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          // An early edition needs the city renderer only for the split, so a failed load closes the split and keeps its map.
+          todaySplit && !legacyCity && !reconstruction &&
+            import('./reconstruction.js').then(module => (reconstruction = module), error => {
+              console.error(error)
+              closeSplit()
+            }),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
           // A failed load leaves the map usable and each record entry point retries.
           legacyCity && !inspector && loadInspector().catch(error => console.error(error)),
@@ -451,13 +464,7 @@ async function renderMap() {
         renderers,
         onSelect: selectPlace,
         onStatus: mapStatus,
-        onSplitLost() {
-          if (!state.todaySplit) return
-          state.todaySplit = false
-          $('notice').textContent = t.splitLost
-          record(false)
-          refresh()
-        },
+        onSplitLost: closeSplit,
         onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)

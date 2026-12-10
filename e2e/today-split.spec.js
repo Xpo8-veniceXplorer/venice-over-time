@@ -176,3 +176,16 @@ test('the 1500 courtyard marker stays off Today’s side of the divider', async 
   await page.keyboard.press('End')
   await expect(courtyard).toBeVisible()
 })
+
+test('a failed Today renderer closes the split and keeps the early city', async ({ page }) => {
+  await page.goto('/?era=c700&view=3d')
+  await settled(page)
+  await page.route('**/assets/reconstruction-*.js', route => route.abort('failed'))
+  await page.locator('#split-today').click()
+  await expect(page.locator('#notice')).toContainText('could not draw both cities')
+  await expect(page.locator('#divider')).toBeHidden()
+  expect(params(page).has('split')).toBe(false)
+  await settled(page)
+  await expect(page.locator('#geography canvas')).toHaveCount(1)
+  await expect(page.locator('#map-status')).toBeHidden()
+})
