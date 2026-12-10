@@ -1,0 +1,63 @@
+# A pull request from an outside author merges only once a maintainer approves
+# it (CONTRIBUTING.md). maintainer-approval passes at once on a pull request a
+# maintainer or the agents' account opened. Otherwise it passes when a
+# maintainer's latest review approves the current head commit and no
+# maintainer's latest review requests changes. Dependabot counts as outside.
+# It is a required check beside ci-ok, in its own workflow so that a review
+# re-runs only this check, never the build.
+#
+# Like every pull_request workflow, it runs the pull request's own copy of this
+# file. It stops an agent merging an outside pull request by mistake. It does
+# not stop a fork that rewrites it, so review every change to .github/.
+name: Approval
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+concurrency:
+  group: approval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  maintainer-approval:
+    runs-on: ubuntu-slim
+    timeout-minutes: 2
+    permissions:
+      pull-requests: read
+    env:
+      MAINTAINERS: AuvreyDurelle MustafaFahmy93
+      # The agents' own GitHub account, once it exists (AGENTS.md). Its pull
+      # requests need no approval, but its reviews never count as one.
+      AGENT_ACCOUNTS: ''
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+      PR: ${{ github.event.pull_request.number }}
+      REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          for login in $MAINTAINERS $AGENT_ACCOUNTS; do
+            if [ "$login" = "$AUTHOR" ]; then
+              echo "$AUTHOR opened this pull request, so it needs no outside approval"
+              exit 0
+            fi
+          done
+          reviews=$(gh api --paginate "repos/$REPO/pulls/$PR/reviews" \
+            --jq '.[] | select(.state != "COMMENTED" and .state != "PENDING") | "\(.user.login) \(.state) \(.commit_id)"')
+          printf '%s\n' "$reviews" | awk -v maintainers="$MAINTAINERS" -v head="$HEAD" '
+            BEGIN { n = split(maintainers, list, " "); for (i = 1; i <= n; i++) maintainer[list[i]] = 1 }
+            ($1 in maintainer) { state[$1] = $2; commit[$1] = $3 }
+            END {
+              for (who in state) {
+                if (state[who] == "CHANGES_REQUESTED") { print who " requested changes"; exit 1 }
+                if (state[who] == "APPROVED" && commit[who] == head) approver = who
+              }
+              if (approver != "") { print "Approved by " approver " at " head; exit 0 }
+              print "An outside pull request needs an approving review from a maintainer (" maintainers ") on its latest commit, " head
+              exit 1
+            }'
