@@ -25,7 +25,7 @@ class Carried(unittest.TestCase):
         self.assertTrue(bake.carried_tower(slots({}), SHAFT, 0))
         self.assertTrue(bake.carried_tower(slots({}), SHAFT, 1))
         self.assertFalse(bake.carried_tower(slots({}), SHAFT, 2))
-        # The cupola above the shaft is carried back to c. 1729 only.
+        # The upper volume above the shaft, whose dome the model omits, is carried back to c. 1729 only.
         self.assertFalse(bake.carried_tower(slots({}), 'osm-8159542892-625d829f779bb33b', 0))
         self.assertTrue(bake.carried_tower(slots({}), 'osm-8159542892-625d829f779bb33b', 1))
 
