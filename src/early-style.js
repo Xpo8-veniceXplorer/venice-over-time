@@ -99,8 +99,10 @@ const markerIds = [
 ]
 // Open sites whose records name planted ground: the 982 grant to San Giorgio names a vineyard.
 const gardenGroundIds = ['medieval-san-giorgio-monastic-ground']
-// Sites of the evidence markers that stand inside the c. 1200 and c. 1346 city. Lagoon markers keep their halo.
-const cityMarkerSites = ['medieval-castello', 'medieval-dorsoduro', 'medieval-zanipolo']
+// Evidence markers that stand inside the c. 1346 city. Lagoon markers, Sant’Elena’s islet among them, keep their halo.
+const cityMarkerIds = [
+  'medieval-riva-schiavoni-early-quay', 'medieval-zattere-timber-yard', 'medieval-zanipolo-gothic-works', 'medieval-san-biagio-granary',
+]
 
 // The bank tops of the c. 840 reclaimed patches are unknown, so high water shows them as markers.
 const reclaimedGroundIds = ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo'].map(site => site + '-reclaimed-ground')
@@ -412,7 +414,7 @@ export function earlyStyle(eraId, {
       ? [...bankedWaterways, 'medieval-cannaregio-channel'] : bankedWaterways]]]
   // Evidence markers inside the built city, in its normal scene.
   /** @type {import('maplibre-gl').ExpressionSpecification} */
-  const cityMarker = ['all', siteMarker, ['in', ['get', 'site'], ['literal', builtCity ? cityMarkerSites : []]]]
+  const cityMarker = ['all', siteMarker, ['in', ['get', 'id'], ['literal', builtCity ? cityMarkerIds : []]]]
   const gradeProperty = grade + '_grade'
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const siteColor = materialOrColourGrade ? ['case', ['has', gradeProperty], gradeColor(gradeProperty), naturalSiteColor]

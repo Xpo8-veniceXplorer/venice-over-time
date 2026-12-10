@@ -140,7 +140,7 @@ test('evidence markers glow on the open lagoon but stay faint dashed outlines in
   const layer = id => style.layers.find(item => item.id === id)
   const site = id => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id).properties
   const city = site('medieval-zanipolo-gothic-works')
-  for (const lagoon of [site('ammiana-benedictine-site'), site('medieval-murano-furnace-workshops')]) {
+  for (const lagoon of [site('ammiana-benedictine-site'), site('medieval-murano-furnace-workshops'), site('medieval-sant-elena-site')]) {
     assert.ok(passes(layer('early-site-marker-halo'), lagoon) && passes(layer('early-site-marker-edge'), lagoon), lagoon.id)
     assert.ok(!passes(layer('early-site-marker-edge-city'), lagoon), lagoon.id)
     assert.ok(Color.parse(outline(layer('early-site'), lagoon)).a > 0, lagoon.id)
@@ -150,7 +150,7 @@ test('evidence markers glow on the open lagoon but stay faint dashed outlines in
   assert.deepEqual(layer('early-site-marker-edge-city').paint['line-dasharray'], [3, 2])
   // No solid fill outline under the dashes.
   assert.equal(Color.parse(outline(layer('early-site'), city)).a, 0)
-  // Earlier editions and inspection views keep the glow on every marker.
+  // Earlier editions and inspection views draw no dashed city edge, and inspection views keep the solid fill outline.
   for (const other of [withTextures(() => earlyStyle('c700')), earlyStyle('c1346', { grade: 'position' })]) {
     assert.ok(!other.layers.some(item => item.id === 'early-site-marker-edge-city'))
   }
