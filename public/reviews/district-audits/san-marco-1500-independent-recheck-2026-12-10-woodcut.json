@@ -495,7 +495,8 @@
         "recorded": "parapets \"walls\"; reading \"solid parapets and a stepped approach\"",
         "observed": "an open balustrade of short balusters with corner posts on the deck and both ramps; treads not legible",
         "effect": "none on the map or the grades: parapets are not drawn and the stone reading rests on the masonry arch and ashlar abutment",
-        "proposedFix": "Set print.parapets to \"rails\" and read \"a single masonry arch with balustrades on its deck and ramps\" (it: \"un solo arco in muratura con balaustre sull’impalcato e sulle rampe\"); in the material reason, cite the voussoirs and coursed abutment instead of \"stepped approaches\"."
+        "proposedFix": "Set print.parapets to \"rails\" and read \"a single masonry arch with balustrades on its deck and ramps\" (it: \"un solo arco in muratura con balaustre sull’impalcato e sulle rampe\"); in the material reason, cite the voussoirs and coursed abutment instead of \"stepped approaches\".",
+        "applied": "Applied by the coordinator on the woodcut-1500-rechecks branch (PR #377): print.parapets is \"rails\", and the reading and material reason, in both languages, describe balustrades on the deck and ramps and the eastern abutment of coursed stone instead of \"stepped approaches\"."
       }
     ]
   },
