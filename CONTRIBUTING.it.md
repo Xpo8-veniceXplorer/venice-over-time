@@ -6,8 +6,8 @@ Venezia nel tempo è un atlante aperto di Venezia dal 421 a oggi. Ogni edificio,
 
 ## Come aiutare
 
-- **Proporre una correzione.** Apri un luogo sulla mappa e scegli **Proponi una modifica**. Si apre il modulo di correzione con il luogo, l'edizione e la vista già compilati. Scrivi che cosa è sbagliato o manca e, se puoi, quale fonte lo mostra.
-- **Proporre una fonte.** Una pianta, una veduta, una fotografia, un rilievo o un documento datato che l'atlante non usa ancora è il contributo più prezioso. Apri una segnalazione con il modulo **Proponi una fonte** e indica titolo, data, istituzione che la conserva, link o segnatura e diritti.
+- **Proporre una correzione.** Apri un luogo sulla mappa e scegli **Proponi una modifica**. Si apre il modulo di correzione con il luogo, l'edizione e la vista già compilati. Scrivi che cosa è sbagliato o manca e, se puoi, quale fonte lo mostra. Non hai un account GitHub? La stessa scheda propone un'email a [contact@venicexplorer.com](mailto:contact@venicexplorer.com) con il luogo, l'edizione e la vista già compilati, e una persona la registra come segnalazione per te.
+- **Proporre una fonte.** Una pianta, una veduta, una fotografia, un rilievo o un documento datato che l'atlante non usa ancora è il contributo più prezioso. Apri una segnalazione con il modulo **Proponi una fonte** e indica titolo, data, istituzione che la conserva, link o segnatura e diritti. Puoi allegare foto o scansioni alla segnalazione.
 - **Segnalare un errore del sito.** Se il visualizzatore o le pagine della ricerca non funzionano, apri una segnalazione con il modulo **Segnala un errore del sito**.
 - **Modificare i dati o il codice.** Fai un fork del repository, fai la modifica su un ramo e apri una pull request. Le sezioni seguenti spiegano come.
 
@@ -30,7 +30,7 @@ Una modifica che alza un grado richiede la fonte che la giustifica. [Evidence an
 
 Le fonti datate diventano dati in `research/data/`: piante georeferenziate, contorni ricalcati, eventi datati e schede di evidenza. Il bake della città trasforma quei dati e la mappa moderna nei muri, nelle altezze e nei tetti di ogni edizione, in `public/city/tiles/` e `public/roofscape/`. Il visualizzatore in `src/` li disegna. [Rebuilding the dated geography](research/notes/city/city-geography.md) riporta i comandi del bake, che richiedono [uv](https://docs.astral.sh/uv/) e Python 3.13.
 
-Non serve eseguire il bake. Se la tua pull request cambia uno dei suoi dati di partenza, un manutentore rifà il bake nel turno successivo, e la tua modifica viene unita insieme ai nuovi tile e tetti.
+Non serve eseguire il bake. Se la tua pull request cambia uno dei suoi dati di partenza, una volta approvata un agente applica i tuoi file di dati a `main`, rifà il bake con gli script di `main` e apre una pull request con i nuovi tile e tetti che ti riconosce il contributo. Quella pull request viene unita al posto della tua.
 
 ## Lavorare sul codice
 
@@ -52,11 +52,13 @@ npm test
 npm run build
 ```
 
+Scrivi in italiano o in inglese. Ogni nuovo file di ricerca o link citato richiede una voce in [`research/directory/`](research/directory/) con il testo in entrambe le lingue, e `npm test` indica quelle che mancano. Se scrivi in una sola lingua, lascia il test in errore: un agente aggiunge l'altra lingua alla tua pull request prima che venga unita, quindi quando la apri consenti le modifiche ai manutentori.
+
 Per le modifiche al visualizzatore, esegui anche i test nel browser che lo riguardano (`npm run test:e2e`, dopo `npx playwright install chromium`), che la CI non esegue, e riporta i risultati nella pull request. Non includere nei commit output di build, log o screenshot.
 
 ## Revisione
 
-Un revisore indipendente, cioè qualcuno che non ha fatto la modifica, controlla ogni pull request sulle sue fonti. Poi il titolare del progetto, [AuvreyDurelle](https://github.com/AuvreyDurelle), approva e unisce ogni pull request di chi contribuisce dall'esterno. Le correzioni sono riconosciute nella pull request e nella sua cronologia.
+Un revisore indipendente, cioè qualcuno che non ha fatto la modifica, controlla ogni pull request sulle sue fonti e riporta nella pull request ciò che trova. Poi un manutentore, [AuvreyDurelle](https://github.com/AuvreyDurelle) o [MustafaFahmy93](https://github.com/MustafaFahmy93), approva e unisce ogni pull request di chi contribuisce dall'esterno. Il controllo `maintainer-approval` la trattiene fino ad allora. Le correzioni sono riconosciute nella pull request e nella sua cronologia.
 
 ## Licenza dei contributi
 

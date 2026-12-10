@@ -6,8 +6,8 @@ Venice Over Time is an open atlas of Venice from 421 to today. Every building, c
 
 ## Ways to help
 
-- **Suggest a correction.** Open a place on the map and choose **Suggest an edit**. It opens the correction form with the place, the edition and the view already filled in. Say what is wrong or missing and, if you can, which source shows it.
-- **Add a source.** A dated plan, view, photograph, survey or written record that the atlas does not use yet is the most valuable contribution. Open an issue with the **Add a source** form and give the title, date, holding institution, a link or reference, and its rights.
+- **Suggest a correction.** Open a place on the map and choose **Suggest an edit**. It opens the correction form with the place, the edition and the view already filled in. Say what is wrong or missing and, if you can, which source shows it. No GitHub account? The same card offers an email to [contact@venicexplorer.com](mailto:contact@venicexplorer.com) with the place, edition and view filled in, and a person files it as an issue for you.
+- **Add a source.** A dated plan, view, photograph, survey or written record that the atlas does not use yet is the most valuable contribution. Open an issue with the **Add a source** form and give the title, date, holding institution, a link or reference, and its rights. You can attach photos or scans to the issue.
 - **Report a bug.** If the viewer or the research pages misbehave, open an issue with the **Report a bug** form.
 - **Change the data or the code.** Fork the repository, make the change on a branch and open a pull request. The sections below explain how.
 
@@ -30,7 +30,7 @@ A change that raises a grade needs the source that justifies it. [Evidence and a
 
 Dated sources become data in `research/data/`: registered plans, traced outlines, dated events and evidence records. The city bake turns that data and the modern map into the walls, heights and roofs of each edition, in `public/city/tiles/` and `public/roofscape/`. The viewer in `src/` draws them. [Rebuilding the dated geography](research/notes/city/city-geography.md) gives the bake commands, which need [uv](https://docs.astral.sh/uv/) and Python 3.13.
 
-You don't need to run the bake. If your pull request changes an input to it, a maintainer re-bakes in the next wave, and your change merges together with the new tiles and roofs.
+You don't need to run the bake. If your pull request changes an input to it, then once it is approved an agent applies your data files to `main`, re-bakes them with `main`'s own scripts and opens a pull request with the new tiles and roofs that credits you. That pull request merges in place of yours.
 
 ## Working on the code
 
@@ -52,11 +52,13 @@ npm test
 npm run build
 ```
 
+Write in English or Italian. Each new research file or cited link needs an entry in [`research/directory/`](research/directory/) with its text in both languages, and `npm test` names any that is missing. If you write only one language, leave the test failing: an agent adds the other language to your pull request before it merges, so allow edits by maintainers when you open it.
+
 For changes to the viewer, also run the browser tests that cover it (`npm run test:e2e`, after `npx playwright install chromium`), which CI does not run, and quote their results in the pull request. Do not commit build output, logs or screenshots.
 
 ## Review
 
-An independent reviewer, someone who did not make the change, checks every pull request against its sources. The project owner, [AuvreyDurelle](https://github.com/AuvreyDurelle), then approves and merges each pull request from an outside contributor. Corrections are credited in the pull request and its history.
+An independent reviewer, someone who did not make the change, checks every pull request against its sources and posts what it finds in the pull request. A maintainer, [AuvreyDurelle](https://github.com/AuvreyDurelle) or [MustafaFahmy93](https://github.com/MustafaFahmy93), then approves and merges each pull request from an outside contributor. The `maintainer-approval` check holds it until then. Corrections are credited in the pull request and its history.
 
 ## Licence of contributions
 
