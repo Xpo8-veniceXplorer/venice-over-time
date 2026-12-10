@@ -4,8 +4,8 @@
  "kind": "bake-outcome",
  "base": "213dc3043dc5f7c0206ebee0ff4a17c64f98bd85",
  "note": {
-  "en": "Outcome of the I11 city bake: the card corrections of the independent I9 and I10 re-checks of 10 December 2026 (the *-independent-recheck-2026-12-10-i9-i10.json records with status corrections-required), the coordinator’s items for Palazzo Dolfin Manin and the height-check record, and the three card observations of the Dorsoduro and Giudecca re-check. Each entry names its source and finding, its cause and its outcome, and each changed wall as [id, edition, before, after]. A before or after value gives the wall height in metres, its height_source and height method, its six grades in the order position, footprint, height, roof, appearance, date, its evidence key and, in brackets, the events it cites. Before values are the base commit’s committed z16 tiles and records. perRow lists the changed walls by area–edition and kind (citation and label are reader changes that the baked event tables drive); acceptedRowsTouched lists the area–editions whose independent stage passed that change, with their kinds and causes; renumbered counts the wall–editions whose evidence key changed only because records were added; surfaces lists the event surfaces of src/evidence-revisions.js that change; holds lists what was checked and left, with the reason. No wall geometry changed; one wall’s height changed.",
-  "it": "Esito della rielaborazione della città I11: le correzioni delle schede delle riverifiche indipendenti I9 e I10 del 10 dicembre 2026 (i record *-independent-recheck-2026-12-10-i9-i10.json con stato corrections-required), le voci del coordinatore per palazzo Dolfin Manin e per il registro delle verifiche delle altezze, e le tre osservazioni sulle schede della riverifica di Dorsoduro e della Giudecca. Ogni voce indica la fonte e il rilievo, la causa e l’esito, e ogni muro cambiato come [id, edizione, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, il suo height_source e il metodo dell’altezza, i sei gradi nell’ordine posizione, sagoma, altezza, tetto, aspetto, data, la chiave dell’evidenza e, tra parentesi, gli eventi citati. I valori prima sono le tessere z16 e i record del commit di base. perRow elenca i muri cambiati per zona–edizione e tipo (citation e label sono modifiche del lettore guidate dalle tabelle degli eventi elaborate); acceptedRowsTouched elenca le zone–edizioni con fase indipendente approvata che cambiano, con tipi e cause; renumbered conta le edizioni di muro la cui chiave dell’evidenza è cambiata solo per l’aggiunta di record; surfaces elenca le superfici degli eventi di src/evidence-revisions.js che cambiano; holds elenca ciò che è stato verificato e lasciato, con la ragione. Nessuna geometria di muro è cambiata; è cambiata l’altezza di un solo muro."
+  "en": "Outcome of the I11 city bake: the card corrections of the independent I9 and I10 re-checks of 10 December 2026 (the *-independent-recheck-2026-12-10-i9-i10.json records with status corrections-required), the coordinator’s items for Palazzo Dolfin Manin and the height-check record, the three card observations of the Dorsoduro and Giudecca re-check, and the coordinator’s follow-up decisions on unlinked primary records and repeated links. Each entry names its source and finding, its cause and its outcome, and each changed wall as [id, edition, before, after]. A before or after value gives the wall height in metres, its height_source and height method, its six grades in the order position, footprint, height, roof, appearance, date, its evidence key and, in brackets, the events it cites. Before values are the base commit’s committed z16 tiles and records. perRow lists the changed walls by area–edition and kind (citation and label are reader changes that the baked event tables drive); acceptedRowsTouched lists the area–editions whose independent stage passed that change, with their kinds and causes; renumbered counts the wall–editions whose evidence key changed only because records were added; surfaces lists the event surfaces of src/evidence-revisions.js that change; holds lists what was checked and left, with the reason. No wall geometry changed; one wall’s height changed.",
+  "it": "Esito della rielaborazione della città I11: le correzioni delle schede delle riverifiche indipendenti I9 e I10 del 10 dicembre 2026 (i record *-independent-recheck-2026-12-10-i9-i10.json con stato corrections-required), le voci del coordinatore per palazzo Dolfin Manin e per il registro delle verifiche delle altezze, le tre osservazioni sulle schede della riverifica di Dorsoduro e della Giudecca, e le decisioni successive del coordinatore sulle fonti primarie senza collegamento e sui collegamenti ripetuti. Ogni voce indica la fonte e il rilievo, la causa e l’esito, e ogni muro cambiato come [id, edizione, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, il suo height_source e il metodo dell’altezza, i sei gradi nell’ordine posizione, sagoma, altezza, tetto, aspetto, data, la chiave dell’evidenza e, tra parentesi, gli eventi citati. I valori prima sono le tessere z16 e i record del commit di base. perRow elenca i muri cambiati per zona–edizione e tipo (citation e label sono modifiche del lettore guidate dalle tabelle degli eventi elaborate); acceptedRowsTouched elenca le zone–edizioni con fase indipendente approvata che cambiano, con tipi e cause; renumbered conta le edizioni di muro la cui chiave dell’evidenza è cambiata solo per l’aggiunta di record; surfaces elenca le superfici degli eventi di src/evidence-revisions.js che cambiano; holds elenca ciò che è stato verificato e lasciato, con la ragione. Nessuna geometria di muro è cambiata; è cambiata l’altezza di un solo muro."
  },
  "bake": {
   "chain": [
@@ -20,9 +20,9 @@
    "scripts/period-city-draws.mjs",
    "scripts/listed-facade-exposure.mjs --write"
   ],
-  "passes": "One: the first --write left research/data/domestic-facade-retirements.json unchanged. Before the bake the committed event tables were given the new fields (sources, basis) by a scratch step, because the bake’s node step loads the reader; the bake then rewrote both.",
+  "passes": "Two runs of the full chain, each reaching a fixed point at its first --write, which left research/data/domestic-facade-retirements.json unchanged. Before the first run the committed event tables were given the new fields (sources, basis) by a scratch step, because the bake’s node step loads the reader; the bake then rewrote both. The second run, for the follow-up on unlinked primary records, changed only the event tables and the recorded hash of events.json.",
   "wallTime": "About 5 minutes for the full chain: 31 s for the parcel export, 74 s for the city bake.",
-  "changed": "parcels-1846.geojson.gz (484 parcel notes, nothing else) and its summary’s gzip size; tile-evidence.json, event-surfaces.json and bake-overrides.json (parcelWalls 15,186 to 15,187: the Santa Chiara run splits by edition); 31 building tiles; two roof chunks.",
+  "changed": "parcels-1846.geojson.gz (484 parcel notes, nothing else) and its summary’s gzip size; tile-evidence.json, event-surfaces.json and bake-overrides.json (parcelWalls 15,186 to 15,187: the Santa Chiara run splits by edition); 31 building tiles; two roof chunks; and, because events.json gained the Italian notes of four primary records, the events.json hash recorded in canals-c1200.geojson.gz, canals-c1346.geojson.gz and medieval-blocks-summary.json (with the two canal hashes), whose features are unchanged.",
   "unchanged": "The 1500 and c. 1729 block exports, the c. 1200 and c. 1346 exports, the modern heights, public/city/shore, public/reviews/building-draws.json and the district audit pins, research/data/domestic-facade-retirements.json, and every wall geometry.",
   "notRun": {
    "scripts.period_city.medieval_edges": "Its inputs did not change (as in the I9 and I10 bakes)."
@@ -43,7 +43,7 @@
  },
  "causes": {
   "event-citations": "Every event card cites every linked source of its event, its primary record first, in the order of research/data/period-city/events.json: the bake writes them as `sources` in the events of tile-evidence.json and the rows of event-surfaces.json (linked_sources in scripts/period_city/bake.py), and the reader cites them all (src/event-citations.js, used by src/pipeline-evidence.js and src/evidence-revisions.js). The hand lists of src/event-corroboration.js and datedBy in src/pipeline-evidence.js are removed: every account they cited is a linked source of its event in events.json.",
-  "event-labels": "Each dated-change row is labelled by the basis of its date, which the bake writes as `basis` (basis in scripts/period_city/bake.py): “Primary record” (“Fonte primaria”) where the event has a primary record with a link, “Two independent sources” where two independent secondary sources support it with no corroboration pending, and “Primary record or independent corroboration needed” otherwise. Grade A no longer takes “Contemporary written record”: the primary record of arsenale-dry-docks is a pair of dated works plans (Menichelli, figs. 15–16), not a written text.",
+  "event-labels": "Each dated-change row is labelled by the basis of its date, which the bake writes as `basis` (basis in scripts/period_city/bake.py), with `primaryLinked` for a primary record: “Primary record” (“Fonte primaria”) where the event has a primary record with a link; “Primary record, cited by the sources below” (“Fonte primaria, citata dalle fonti qui sotto”) where its primary record has no link, which the card then cites first by its title and its note, saying who cites it and that it was not inspected; “Two independent sources” where two independent secondary sources support it with no corroboration pending; and “Primary record or independent corroboration needed” otherwise. Any primary record counts, linked or not, as in test/dated-change-rule.test.js. Grade A no longer takes “Contemporary written record”: the primary record of arsenale-dry-docks is a pair of dated works plans (Menichelli, figs. 15–16), not a written text.",
   "storey-singular": "A storey count of one reads “1 storey” and “1 piano” in the parcel export’s height notes (storey_count in scripts/period_city/parcels_1846.py), which the 1846–1913 walls and the parcel records carry.",
   "grisostomo-tower": "The San Giovanni Grisostomo bell-tower card (research/data/period-city/bell-towers.json, c. 1729–1913) says that Levi (1890, §77, p. 47) has the tower finished only in Stringa’s time, without a year, and that Stringa’s edition of Sansovino (1604, book III, c. 143) has it just finished; its date row cites Stringa through the event.",
   "san-rocco-card": "San Rocco’s c. 1729 card gives the restructuring as 1725–32, the event’s range (research/data/period-city/church-rebuilds.json, editions.c1729).",
@@ -456,6 +456,27 @@
    ]
   },
   {
+   "source": "coordinator follow-up, decision 1",
+   "entry": "primary records without a link",
+   "cause": "event-labels",
+   "outcome": "applied",
+   "detail": "Any primary record makes the basis primary, linked or not. The four baked events whose primary record has no link (giardini-napoleonici-reclamation, procuratie-nuove-site-cleared, via-eugenia-fill, fondamente-nove-sacche-filled) keep date grade B and now read “Primary record, cited by the sources below”: the card cites the record first by its title and its note, which events.json now gives in English and Italian and which says who cites it and that it was not inspected, without a link (a source without a URL is written as text, not as a link), then the linked sources. The bake refuses an unlinked primary record whose note is not bilingual."
+  },
+  {
+   "source": "coordinator follow-up, decision 3",
+   "entry": "research/directory/datasets/i10-bake.json, height-overrides.json entry",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "The entry now describes four walls, with Palazzo Dolfin Manin at 18.09 m from the I11 bake, in both languages. No other entry of that file changed."
+  },
+  {
+   "source": "coordinator follow-up, decision 4",
+   "entry": "the 1808 cadastre twice on fill cards",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "src/city-evidence.js merges a revision’s sources with its events’ through uniqueLinks, so the 20 fill surfaces whose primary record is the 1808 cadastre list it once, as the atlas source cadastre-1808. Every list on the 938 event cards checked now holds each link once (140 lists repeated one before)."
+  },
+  {
    "source": "coordinator, bookkeeping",
    "entry": "height lists",
    "cause": "photo-heights",
@@ -505,6 +526,10 @@
     1,
     5
    ],
+   "giardini-napoleonici-reclamation": [
+    1,
+    2
+   ],
    "granai-di-terranova-demolished": [
     1,
     2
@@ -530,6 +555,10 @@
     2
    ],
    "procuratie-nuove-built": [
+    1,
+    2
+   ],
+   "procuratie-nuove-site-cleared": [
     1,
     2
    ],
@@ -823,7 +852,7 @@
    ],
    "via-eugenia-fill": [
     1,
-    3
+    4
    ],
    "via-xxii-marzo-cut": [
     1,
@@ -850,6 +879,14 @@
    "cotonificio-veneziano": [
     "lead",
     "primary-record"
+   ],
+   "giardini-napoleonici-reclamation": [
+    "lead",
+    "primary-cited"
+   ],
+   "procuratie-nuove-site-cleared": [
+    "lead",
+    "primary-cited"
    ],
    "railway-bridge-1846": [
     "contemporary-record",
@@ -962,6 +999,10 @@
    "trinita-cleared-for-salute": [
     "lead",
     "primary-record"
+   ],
+   "via-eugenia-fill": [
+    "lead",
+    "primary-cited"
    ],
    "via-xxii-marzo-cut": [
     "contemporary-record",
@@ -1365,12 +1406,13 @@
     "c1729"
    ],
    "kinds": [
-    "citation"
+    "citation",
+    "label"
    ],
    "citedBefore": 1,
-   "citedAfter": 3,
+   "citedAfter": 4,
    "labelBefore": "lead",
-   "labelAfter": "lead"
+   "labelAfter": "primary-cited"
   },
   {
    "id": "fondamente-nove-sacche-filled-before",
@@ -1379,12 +1421,13 @@
     "1500"
    ],
    "kinds": [
-    "citation"
+    "citation",
+    "label"
    ],
    "citedBefore": 1,
-   "citedAfter": 2,
+   "citedAfter": 3,
    "labelBefore": "lead",
-   "labelAfter": "lead"
+   "labelAfter": "primary-cited"
   },
   {
    "id": "teatro-san-benedetto-built-site",
@@ -1541,8 +1584,8 @@
  ],
  "counts": {
   "citation": {
-   "features": 546,
-   "featureEditions": 1162
+   "features": 552,
+   "featureEditions": 1171
   },
   "grade": {
    "features": 1,
@@ -1553,8 +1596,8 @@
    "featureEditions": 4
   },
   "label": {
-   "features": 271,
-   "featureEditions": 492
+   "features": 309,
+   "featureEditions": 565
   },
   "renumbered": {
    "features": 86,
@@ -1570,8 +1613,8 @@
   }
  },
  "totals": {
-  "features": 1035,
-  "featureEditions": 3099
+  "features": 1041,
+  "featureEditions": 3108
  },
  "perRow": {
   "cannaregio/1500": {
@@ -2989,6 +3032,38 @@
     "roof-epfl1808-15776-block-211fe7eb92271002",
     "roof-epfl1808-16017-block-46b529a4bef9a850",
     "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-5924-block-d80b37c4592ee163",
+    "roof-epfl1808-5925-block-d80b37c4592ee163",
+    "roof-epfl1808-5954-block-ff1fa645af32e145",
+    "roof-epfl1808-5959-block-ff1fa645af32e145",
+    "roof-epfl1808-6113-block-a55627f953008b2c",
+    "roof-epfl1808-6175-block-ff1fa645af32e145",
+    "roof-epfl1808-6205-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6206-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6208-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6218-way-2406-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6219-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6220-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6262-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6263-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6264-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6272-block-449c354610901f39",
+    "roof-epfl1808-6274-block-449c354610901f39",
+    "roof-epfl1808-6294-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6295-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6297-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6303-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6312-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6322-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6323-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6331-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6332-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6334-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6341-block-1af8d05af47819fc",
+    "roof-epfl1808-6342-block-1af8d05af47819fc",
+    "roof-epfl1808-6343-block-1af8d05af47819fc",
+    "roof-epfl1808-6347-block-de56ed546a71744c",
+    "roof-epfl1808-6350-block-de56ed546a71744c",
     "roof-epfl1808-9471-block-0a5b38bc10aba4be",
     "roof-epfl1808-9473-block-0a5b38bc10aba4be",
     "roof-epfl1808-9475-block-0a5b38bc10aba4be",
@@ -3448,6 +3523,38 @@
     "roof-epfl1808-15776-block-211fe7eb92271002",
     "roof-epfl1808-16017-block-46b529a4bef9a850",
     "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-5924-block-d80b37c4592ee163",
+    "roof-epfl1808-5925-block-d80b37c4592ee163",
+    "roof-epfl1808-5954-block-ff1fa645af32e145",
+    "roof-epfl1808-5959-block-ff1fa645af32e145",
+    "roof-epfl1808-6113-block-a55627f953008b2c",
+    "roof-epfl1808-6175-block-ff1fa645af32e145",
+    "roof-epfl1808-6205-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6206-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6208-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6218-way-2406-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6219-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6220-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6262-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6263-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6264-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6272-block-449c354610901f39",
+    "roof-epfl1808-6274-block-449c354610901f39",
+    "roof-epfl1808-6294-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6295-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6297-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6303-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6312-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6322-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6323-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6331-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6332-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6334-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6341-block-1af8d05af47819fc",
+    "roof-epfl1808-6342-block-1af8d05af47819fc",
+    "roof-epfl1808-6343-block-1af8d05af47819fc",
+    "roof-epfl1808-6347-block-de56ed546a71744c",
+    "roof-epfl1808-6350-block-de56ed546a71744c",
     "roof-epfl1808-9471-block-0a5b38bc10aba4be",
     "roof-epfl1808-9473-block-0a5b38bc10aba4be",
     "roof-epfl1808-9475-block-0a5b38bc10aba4be",
@@ -5751,6 +5858,44 @@
     "santa-chiara-plans",
     "storey-singular"
    ]
+  },
+  "undefined/1500": {
+   "citation": [
+    "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+    "roof-epfl1808-6171-block-ff1fa645af32e145",
+    "roof-epfl1808-6171-way-85-block-ff1fa645af32e145",
+    "san-marco-1500-ospizio-orseolo",
+    "san-marco-1500-procurators-range",
+    "san-marco-1500-west-wing-south"
+   ],
+   "label": [
+    "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+    "roof-epfl1808-6171-block-ff1fa645af32e145",
+    "roof-epfl1808-6171-way-85-block-ff1fa645af32e145",
+    "san-marco-1500-ospizio-orseolo",
+    "san-marco-1500-procurators-range",
+    "san-marco-1500-west-wing-south"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "undefined/c1729": {
+   "citation": [
+    "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+    "roof-epfl1808-6171-block-ff1fa645af32e145",
+    "roof-epfl1808-6171-way-85-block-ff1fa645af32e145"
+   ],
+   "label": [
+    "roof-epfl1808-15794-block-bcf4f1e435781cc7",
+    "roof-epfl1808-6171-block-ff1fa645af32e145",
+    "roof-epfl1808-6171-way-85-block-ff1fa645af32e145"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
   }
  },
  "acceptedRowsTouched": {
@@ -6190,37 +6335,13 @@
  },
  "holds": [
   {
-   "name": "Archival primary records without a link",
-   "ids": [
-    "giardini-napoleonici-reclamation",
-    "procuratie-nuove-site-cleared",
-    "via-eugenia-fill",
-    "fondamente-nove-sacche-filled"
-   ],
-   "reason": "These four baked events are graded B on an archival primary record (ASVe, Senate or Savi ed esecutori alle acque) that has no link and that the atlas has not inspected; it is known through the secondary source that cites it. Under the rule of this wave a primary record needs a link, so their rows keep “Primary record or independent corroboration needed” and cite their linked secondary sources. Whether a cited but uninspected archival record should label the row is a decision for the event audit."
-  },
-  {
    "name": "The 1808 cadastre as the primary record of later changes",
    "ids": [
     "rio-de-l-isola-san-giacomo-fill",
     "rio-novo-cut",
     "stazione-marittima-first-basin"
    ],
-   "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it. For a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the 1808 cadastre only shows the earlier state, and the Stazione Marittima’s Gazzetta report of 1880 does not date the start of the works. The label follows the rule; the event audit may want to separate a primary record that dates both ends from one that brackets one."
-  },
-  {
-   "name": "The 1808 cadastre twice on fill cards",
-   "ids": [
-    "rio-barba-frutariol-fill-before"
-   ],
-   "reason": "On the 20 event surfaces whose primary record is the 1808 cadastre, the attribute and source lists show the cadastre twice: as the atlas source cadastre-1808 and as the event’s own primary record, which src/city-evidence.js adds back from the event. This is as at the base commit. Wall cards list each link once: an event source that a row already cites under another ID is not repeated (uniqueLinks in src/event-citations.js)."
-  },
-  {
-   "name": "Height-overrides directory entry",
-   "ids": [
-    "research/directory/datasets/i10-bake.json"
-   ],
-   "reason": "Its summary of research/data/period-city/height-overrides.json describes three walls; the file now has four. The entry is the I10 bake agent’s file, which this wave may not edit, and no entry may be listed twice, so it is left for the coordinator."
+   "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it, although for a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the record dates one end only. The coordinator accepted this: the label states the kind of source, and the C grade and its note carry the uncertainty."
   },
   {
    "name": "Santa Maria della Fava, Corner p. 92",
@@ -6240,10 +6361,10 @@
  "selfCheck": {
   "scope": "Every wall–edition of the z16 tiles and every event surface, not a sample.",
   "automated": {
-   "script": "Scratch checks, not committed: the base commit’s committed z16 tiles and records compared with the I11 tiles wall–edition by wall–edition (geometry as tile coordinates, height, source, grades, events, resolved record), each changed wall assigned to its area by its largest overlap with research/data/production-areas.geojson (San Giorgio to San Marco and the Stazione Marittima to Santa Croce, as src/city-evidence.js groups them), and every event card rendered with featureCard to find repeated links. The committed test/i11-rebake.test.js renders a card for every baked event and every event surface in both languages and fails on the base commit’s tiles and records (9 of 9 tests).",
+   "script": "Scratch checks, not committed: the base commit’s committed z16 tiles and records compared with the I11 tiles wall–edition by wall–edition (geometry as tile coordinates, height, source, grades, events, resolved record), each changed wall assigned to its area by its largest overlap with research/data/production-areas.geojson (San Giorgio to San Marco and the Stazione Marittima to Santa Croce, as src/city-evidence.js groups them), and every event card rendered with featureCard to find repeated links. The committed test/i11-rebake.test.js renders a card for every baked event and every event surface in both languages. Its first nine tests failed on the base commit’s tiles and records (9 of 9), and the follow-up tests for unlinked primary records and repeated links failed on 422119ee before the follow-up (4 of 11 failed).",
    "counts": {
-    "wallEditions": 3099,
-    "features": 1035
+    "wallEditions": 3108,
+    "features": 1041
    },
    "failures": {}
   }
