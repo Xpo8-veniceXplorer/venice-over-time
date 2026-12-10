@@ -1046,26 +1046,52 @@ def san_polo_market_stock():
 
 
 RIALTO_CUTOUT = ROOT / 'research/data/period-city/rialto-cutout.json'
+# The plans of the San Stae, Salute and Redentore models, by the editions that draw each model.
+LANDMARK_CUTOUTS = json.loads((ROOT / 'research/data/period-city/landmark-cutouts.json').read_text())['sites']
+
+
+def landmark_models():
+    """The model clearances of each edition (research/data/period-city/landmark-cutouts.json)."""
+    models = defaultdict(list)
+    for site in LANDMARK_CUTOUTS.values():
+        for era in site['editions']:
+            models[SLOT[era]].append(project(shape(site['polygon'])))
+    return {edition: unary_union(models[edition]) for edition in SLOTS}
+
+
+def strip(part):
+    """A cut part that opening by the 3 m width reduces to less than half, as for a church parcel's remainder."""
+    return part.buffer(-bake.CUT_HALF_WIDTH).buffer(bake.CUT_HALF_WIDTH).area < 0.5 * part.area
 
 
 def extract_buildings(extract):
     bounds = project(box(*BOUNDS))
+    models = landmark_models()
     cutouts = [
-        (0, project(Point(12.33905, 45.43404)).buffer(12)),   # Campanile
-        (0, project(Point(12.33064, 45.44132)).buffer(22)),   # San Stae
-        (0, project(box(12.34978, 45.43469, 12.35042, 45.43499))),  # Arsenale gate
-        (0, polygon([(36.4723, 38.512), (37.066, 38.4299), (36.9067, 38.0023),
-                     (36.3145, 38.1057)])),  # Fondaco dei Tedeschi
-        (0, project(Point(12.33472, 45.43063)).buffer(39)),   # Salute site
-        (0, project(Point(12.33238, 45.42495)).buffer(34)),   # Redentore site
-        # The entrance and stairs extend north of the main church volume.
-        (1, affinity.translate(affinity.rotate(box(-15, 20, 15, 40), -9, origin=(0, 0)),
-                               *metric(12.33238, 45.42495))),
+        (0, 7, project(Point(12.33905, 45.43404)).buffer(12)),   # Campanile
+        (0, 7, project(box(12.34978, 45.43469, 12.35042, 45.43499))),  # Arsenale gate
+        (0, 7, polygon([(36.4723, 38.512), (37.066, 38.4299), (36.9067, 38.0023),
+                        (36.3145, 38.1057)])),  # Fondaco dei Tedeschi
+        # San Stae, the Salute and the Redentore clear the plan of their models, so the neighbours' walls end straight
+        # where the model begins. In 1500 the Trinità stands on the Salute site, and the Redentore site has no model.
+        *((edition, edition, models[edition]) for edition in SLOTS),
+        (0, 0, project(Point(12.33472, 45.43063)).buffer(39)),   # Salute site
+        (0, 0, project(Point(12.33238, 45.42495)).buffer(34)),   # Redentore site
         # The stone Rialto's footprint after the ramp, end-landing, end-flight and axis correction (stoneRialto in
         # src/landmark-bridges.js, bearing 40): F-RIALTO2's polygon, unbuffered. It contains the OSM outline, and a
         # buffer above 0.05 m would trim ctrn-2847779-7af0516f14ca3c0f at the San Marco landing in Today.
-        (0, project(Polygon(json.loads(RIALTO_CUTOUT.read_text())['polygon']['coordinates'][0]))),
+        (0, 7, project(Polygon(json.loads(RIALTO_CUTOUT.read_text())['polygon']['coordinates'][0]))),
     ]
+    # In 1997 and Today the bell towers drawn on their 1808 parcels clear the modern outlines they overlap
+    # (bell-towers.json, volumes; continuity-route-2026-12.json, bell-tower-roof-overlap).
+    with gzip.open(ROOT / 'research/data/period-city/parcels-1846.geojson.gz', 'rt') as source:
+        shapes = {item['properties']['id']: item['geometry'] for item in json.load(source)['features']}
+    for gid, eras in sorted(bake.BELL_TOWERS['volumes'].items()):
+        for edition in (6, 7):
+            # Today's roof beside San Bartolomeo's tower parcel 14856 carries the Rialto coppi faces, which
+            # src/rialto-coppi-faces.json keys by their exact triangles, so it stays until those are keyed again.
+            if edition in map(SLOT.get, eras) and (gid, edition) != ('14856', 7):
+                cutouts.append((edition, edition, project(shape(shapes[f'epfl1808-{gid}']))))
     # These bridge footprints occupy water and are modeled independently. The narrow
     # masks extend only to the immediate approaches and are active during absences.
     for x, y, bearing, length, width in [
@@ -1075,15 +1101,15 @@ def extract_buildings(extract):
     ]:
         center = project(Point(x, y))
         span = affinity.rotate(box(-length / 2, -width / 2, length / 2, width / 2), -bearing)
-        cutouts.append((0, affinity.translate(span, center.x, center.y)))
+        cutouts.append((0, 7, affinity.translate(span, center.x, center.y)))
     masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
-                                [geometry for first, geometry in cutouts if first <= index])
+                                [geometry for first, last, geometry in cutouts if first <= index <= last])
              for index in SLOTS}
     # The 1846–1913 parcels take the dated masks and landmark cutouts, but not the stock-only masks.
     parcel_masks.update({index: unary_union(
         [geometry for first, last, geometry in build_masks if first <= index <= last and
          not any(geometry is mask for _, _, mask in stock_only_masks)] +
-        [geometry for first, geometry in cutouts if first <= index]) for index in SLOTS})
+        [geometry for first, last, geometry in cutouts if first <= index <= last]) for index in SLOTS})
     # Building parts with credible heights take precedence over their parent outlines
     # so roofs are built once per patch. Many untagged records carry a fallback of 1 m.
     records = sorted(union_by_id(extract['building']),
@@ -1185,6 +1211,9 @@ def extract_buildings(extract):
             for first, last, fragment in runs:
                 for part in features(fragment, 'Polygon'):
                     start = 1 if first == 0 and redentore_1500_fragment(building_id, part) else first
+                    # A strip left along a landmark model is an offset between the modern outline and the model.
+                    if part.distance(models[first]) < 0.01 and strip(part):
+                        continue
                     if part.area >= 18 and start <= last:
                         building(start, last, part, height, index % 6, building_id, anchor,
                                  height_grade='D', height_source='atlas-modern-massing')
@@ -1569,6 +1598,63 @@ def giudecca_grades(evidence, mask):
     return plan
 
 
+HEIGHT_OVERRIDES = ROOT / 'research/data/period-city/height-overrides.json'
+
+
+def height_overrides(evidence):
+    """The heights read from dated photographs for single walls whose building is unchanged
+    (research/data/period-city/height-overrides.json), as a restyle plan. Each wall keeps its record: the height takes
+    the photograph and the survey as its sources and the reading as its note, which the shared note also carries."""
+    data = json.loads(HEIGHT_OVERRIDES.read_text())
+    for identifier, source in data['sources'].items():
+        evidence.cite(identifier, source['title'], source['url'])
+    standing = {}
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall':
+            for variant in props.get('ordinary_variants', [props]):
+                for edition in between(variant['first'], variant['last']):
+                    standing.setdefault((props['building_id'], edition), {**props, **variant})
+    plan = defaultdict(dict)
+    for row in data['walls']:
+        for era, grade in row['editions'].items():
+            key = standing[row['id'], SLOT[era]]['evidence_id']
+            record = evidence.records[key]
+            note = {language: f'{text} {row["note"][language]}' for language, text in record['note'].items()}
+            sources = dict(record['sources'], height=sorted({evidence.source(source) for source in row['sources']}))
+            notes = {**record.get('notes', {}), 'height': row['note']}
+            changes = dict(height_grade=grade, height_method='dated-photograph',
+                           evidence_id=evidence.registered(key.rstrip('0123456789'), record['kind'], note, sources, notes))
+            plan[row['id']][SLOT[era]] = (changes, row['heightM'])
+    return plan
+
+
+STUCKY = 'osm-20804210-f6726d0537930a01'
+
+
+def stucky_1997(evidence):
+    """The Molino Stucky in 1997, which both orthophotos of the post-1997 inventory show (post-1997.json,
+    molino-stucky-hotel), as a restyle plan: the held envelope of 1913 and Today, its height a placeholder."""
+    note = dict(
+        en='The Molino Stucky stands in 1997: the black-and-white MASE orthophoto of 1994 and the colour one of 2000 '
+           'both show the mill, before its conversion into the hotel that opened in 2007. The Giudecca scene of 1997 '
+           'draws only the land under it, so the modern outline is carried back as an envelope, at the 11 m massing '
+           'that 1913 and Today also draw. That massing is a placeholder: the CTRN records inside the outline put the '
+           'lower median of their eaves at 21.93 m, so the height is graded D. The date is graded B from the two '
+           'orthophotos.',
+        it='Il Molino Stucky esiste nel 1997: l’ortofoto MASE in bianco e nero del 1994 e quella a colori del 2000 '
+           'mostrano entrambe il mulino, prima della trasformazione nell’albergo aperto nel 2007. La scena della '
+           'Giudecca del 1997 disegna solo il terreno su cui sorge, perciò la sagoma moderna è riportata come '
+           'ingombro, con la volumetria di 11 m che disegnano anche il 1913 e oggi. Quella volumetria è provvisoria: '
+           'i record CTRN nella sagoma danno una mediana inferiore delle gronde di 21,93 m, perciò l’altezza ha grado '
+           'D. La data ha grado B per le due ortofoto.')
+    outline = ['osm-openfreemap-2026-11-15']
+    key = evidence.key('y', 'city-1997', note, dict(
+        position=outline, footprint=outline, height=['arpav-ctrn-edifici', *outline], roof=outline,
+        appearance=outline, date=['aima-1996-08', 'mase-1998-07-09']))
+    return {STUCKY: {6: (dict(height_grade='D', date_grade='B', height_method='held-envelope', evidence_id=key), 11)}}
+
+
 def lost_buildings(evidence, pipelines):
     """The lost buildings of Piazza San Marco traced for 1500 and c. 1729. Each stands as a wall with its traced height,
     roof form and grades, and cuts the roof units it meets (research/notes/city/period-city.md#lost-buildings-of-piazza-san-marco)."""
@@ -1664,9 +1750,38 @@ def transport():
     for index, end in enumerate([(20.48, 41.25), (20.88, 40.95), (21.15, 41.36)]):
         surface(f'rail-yard-track-{index}', 'track', 3, 5,
                 line([(16.0, 44.27), (17.71, 43.51), end]))
-    for index, end in enumerate([(12.22, 33.52), (14.19, 32.04)]):
-        surface(f'rail-port-track-{index}', 'track', 4, 5,
-                line([(17.66, 43.28), (17.23, 41.54), (15.88, 39.86), end]))
+    # The port line of the Stazione Marittima, in service from 1 May 1880, as the registered Wagner & Debes (c. 1886) and
+    # Baedeker (1913) plans draw it: off the main line round the bastion, across the mouth of the Canale di Santa Chiara,
+    # past the west side of the military hospital to a junction, then one line down the Molo di Levante and one on Campo
+    # di Marte beside the Canale Scomenzera. The plans register to 63 and 71 m at P90, so the lines keep their order and
+    # sides on the ground the bake draws in these editions. Their Molo di Ponente line is not drawn: that mole is water
+    # here. No deck is drawn where the line crosses the canal mouth and the head of the Canale Scomenzera.
+    port_trunk = [(16.696, 43.982), (16.776, 43.938), (16.852, 43.89), (16.923, 43.838), (16.988, 43.782), (17.047, 43.724),
+                  (17.1, 43.662), (17.147, 43.598), (17.187, 43.532), (17.22, 43.464), (17.245, 43.394), (17.264, 43.324),
+                  (17.275, 43.252), (17.279, 43.18), (17.45, 42.1), (17.467, 41.941), (17.467, 41.782), (17.45, 41.623),
+                  (17.417, 41.466), (17.367, 41.311), (17.302, 41.158), (17.22, 41.01), (17.123, 40.866), (17.012, 40.728),
+                  (15.92, 40.05)]
+    port_split = (15.25, 39.2)
+    surface('rail-port-track-0', 'track', 4, 5, line([port_split, (14.5, 38.65), (13.83, 38.0), (10.32, 33.6)]))
+    surface('rail-port-track-1', 'track', 4, 5, line([
+        *port_trunk, port_split, (14.78, 38.35), (14.5, 37.94), (14.75, 37.65), (14.71, 37.6), (14.65, 37.4),
+        (14.68, 37.1), (14.66, 36.7), (14.2, 36.4), (13.6, 36.0), (13.0, 35.2), (12.3, 34.4), (11.7, 33.7)]))
+    # Both plans draw the line across the north-west wing of the 1808 parcel on the island of Santa Chiara
+    # (epfl1808-2706), with open quay between it and the lagoon and the hospital east of it. The Stazione Marittima works
+    # cleared that ground, so it stands open in c. 1886 and 1913 and the parcel cites them there.
+    port_ground = unary_union([line(port_trunk[-4:]).buffer(4, cap_style='flat'),
+                               polygon([(17.22, 41.2), *port_trunk[-4:], (14.8, 40.0), (14.8, 40.4), (15.6, 41.2)])])
+    build_masks.append((4, 5, port_ground))
+    bake.EVENT_CUTS['stazione-marittima-first-basin'] = (port_ground, dict(
+        en='In c. 1886 and 1913 the parcel is cut back: the registered Wagner & Debes (c. 1886) and Baedeker (1913) '
+           'plans draw the port railway of the Stazione Marittima, in service from 1880, across its north-west wing, '
+           'with open quay between the line and the lagoon and the buildings they label Ospitale Militare east of it. '
+           'The wall draws the part east of the railway, at the height estimated for the whole parcel.',
+        it='Nel 1886 circa e nel 1913 la particella è ridotta: le piante registrate di Wagner & Debes (1886 circa) e '
+           'del Baedeker (1913) disegnano la ferrovia del porto della Stazione Marittima, in servizio dal 1880, '
+           'attraverso la sua ala nord-occidentale, con una banchina libera tra la linea e la laguna e a est della '
+           'linea gli edifici che indicano come Ospitale Militare. Il muro disegna la parte a est della ferrovia, con '
+           'l’altezza stimata per l’intera particella.'))
     surface('rio-terra-san-leonardo', 'street', 2, 7,
             line([(25.84, 43.67), (27.38, 43.74), (27.84, 43.81), (28.5, 43.98)]))
     surface('via-eugenia', 'street', 2, 3,
@@ -1684,6 +1799,7 @@ if __name__ == '__main__':
     junghans_volumes()
     # The dated event water masks the stock as well as the parcels, so it is added before extraction.
     pipelines = bake.Context(project, geographic)
+    pipelines.landmark_models = landmark_models()
     event_water = bake.event_surfaces(pipelines, surface)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
     # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.
@@ -1796,6 +1912,10 @@ if __name__ == '__main__':
     for row in giudecca_mask['retirements']:
         for identifier in row['ids']:
             plan_retired[identifier].add(SLOT[row['edition']])
+    # The registered c. 1886 and 1913 plans draw the port railway and the hospital garden where these two modern outlines
+    # stand west of Santa Chiara (continuity-route-2026-12.json, port-railway-through-water-and-houses).
+    for identifier in ('osm-18047380-c6a7c35a000da3e1', 'osm-18047380-9a2ed2e37e71f527'):
+        plan_retired[identifier].update({4, 5})
     bake.retire(buildings, plan_retired)
     dorsoduro = json.loads((ROOT / 'research/data/district-work/dorsoduro-1846-dispositions.json').read_text())
     omit_stock(dorsoduro['sites'], 2)
@@ -1881,6 +2001,8 @@ if __name__ == '__main__':
             props['height'] = round(props['base'] - 0.95 + rises[props['building_id']], 2)
     # The Giudecca grade records come last, so nothing overwrites them, and their keys are written with the rest.
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
+    bake.restyle(buildings, height_overrides(evidence))
+    bake.restyle(buildings, stucky_1997(evidence))
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)
     evidence.write(catalogue)

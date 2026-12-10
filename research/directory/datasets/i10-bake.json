@@ -1,0 +1,32 @@
+[
+  {
+    "path": "research/data/period-city/height-overrides.json",
+    "title": {
+      "en": "Heights read from dated photographs for single walls",
+      "it": "Altezze lette su fotografie datate per singoli muri"
+    },
+    "summary": {
+      "en": "The heights that the city bake gives three walls whose carried-back height failed against a dated photograph: Palazzi Minotto and Barbarigo at 17.2 m and Palazzo Bembo at 18.9 m in 1846–1913, height B in c. 1886 from Hallwyl photographs of 1883 and 1880–81 and C in the other editions, and the Giudecca fondamenta row west of the Redentore at 8.4 m, C, from a distant Rijksmuseum panorama of 1860–1881 and the present CTRN records. Each row gives the wall, the grade in each edition, the photograph and the survey as height sources, and the bilingual note that the wall's card shows.",
+      "it": "Le altezze che l’elaborazione della città assegna a tre muri la cui altezza riportata all’indietro non corrispondeva a una fotografia datata: i palazzi Minotto e Barbarigo a 17,2 m e palazzo Bembo a 18,9 m nel 1846–1913, con altezza di grado B nel 1886 circa dalle fotografie Hallwyl del 1883 e del 1880–81 e C nelle altre edizioni, e la fila della fondamenta della Giudecca a ovest del Redentore a 8,4 m, grado C, da un panorama lontano del Rijksmuseum del 1860–1881 e dai record CTRN attuali. Ogni riga indica il muro, il grado in ciascuna edizione, la fotografia e il rilievo come fonti dell’altezza e la nota bilingue che la scheda del muro mostra."
+    },
+    "editions": ["1846", "c1863", "c1886", "1913"],
+    "areas": ["giudecca", "san-marco"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/landmark-cutouts.json",
+    "title": {
+      "en": "San Stae, Salute and Redentore model clearances",
+      "it": "Sgomberi dei modelli di San Stae, della Salute e del Redentore"
+    },
+    "summary": {
+      "en": "The plans of the San Stae, Salute and Redentore models that the city bake and the 1997 pipeline keep clear of ordinary walls, in place of the 22 m, 39 m and 34 m circles that cut the neighbours' walls into arcs: the inferred medieval San Stae in 1500, and San Stae with Rossi's façade, the Salute and the Redentore from c. 1729. Each records the model, its editions, anchor, bearing, local frame and polygon, made from every triangle of the model's meshes, straightened and grown to hold every vertex, plus 0.25 m.",
+      "it": "Le piante dei modelli di San Stae, della Salute e del Redentore che l’elaborazione della città e la pipeline del 1997 mantengono libere da muri ordinari, al posto dei cerchi di 22, 39 e 34 m che tagliavano ad arco i muri vicini: il San Stae medievale ipotizzato nel 1500, e San Stae con la facciata del Rossi, la Salute e il Redentore dal 1729 circa. Ciascuna registra il modello, le edizioni, il punto di ancoraggio, l’orientamento, il sistema locale e il poligono, ricavato da tutti i triangoli delle mesh del modello, raddrizzato e allargato fino a contenerne ogni vertice, più 0,25 m."
+    },
+    "editions": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
+    "areas": ["dorsoduro", "giudecca", "santa-croce"],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  }
+]

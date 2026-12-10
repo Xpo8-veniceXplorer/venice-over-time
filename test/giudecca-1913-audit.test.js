@@ -75,9 +75,12 @@ test('Giudecca draw 9 uses an interior view target on its exact active wall', ()
     p.building_id === id && p.tier === 'wall' && p.first <= 5 && p.last >= 5)
   assert.equal(walls.length, 1)
   const rings = walls[0].loadGeometry()
-  assert.ok(rings.flat().every(({ x, y }) => x > 0 && x < 4096 && y > 0 && y < 4096))
-  assert.equal(-signedClearance(tilePoint(anchor), rings).toFixed(2), viewerTarget.savedAnchorOutsideMeters)
-  assert.equal(+signedClearance(tilePoint(target.center), rings).toFixed(2), viewerTarget.insideMeters)
+  // The audit measured the fragment that the Redentore's 34 m circle left. The I10 bake clears the model's plan instead
+  // (bake-i10-corrections.json), so the whole building stands, reaching into the next tile, and both points lie inside it.
+  assert.equal(viewerTarget.savedAnchorOutsideMeters, 18.57)
+  assert.ok(rings.flat().some(({ x }) => x > 4096))
+  assert.equal(+signedClearance(tilePoint(anchor), rings).toFixed(2), 4.01)
+  assert.equal(+signedClearance(tilePoint(target.center), rings).toFixed(2), 2)
 })
 
 test('Giudecca eastern shore model omissions preserve the fixed sample and unresolved attributes', () => {

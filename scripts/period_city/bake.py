@@ -580,6 +580,9 @@ class Context:
         self.institutional = {gid: sorted(values & INSTITUTIONAL.keys()) for gid, values in qualities.items()
                               if values & INSTITUTIONAL.keys() and gid not in self.religious}
         areas = json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']
+        # The plans of the landmark models that each edition draws, which scripts/city-geography.py sets
+        # (research/data/period-city/landmark-cutouts.json).
+        self.landmark_models = {}
         self.coverage = union_all([project(shape(item['geometry'])) for item in areas
                                    if item['properties']['name'] in SESTIERI])
         self.san_giorgio = union_all([project(shape(item['geometry'])) for item in areas
@@ -1164,6 +1167,14 @@ DEMOLITION_SITES = {'granai-di-terranova-demolished': 180833795, 'santa-croce-ch
 # Where the present site polygon misses the demolished building, the 1808 Sommarioni name its parcels:
 # geometry 15982 "Chiesa di San Basilio" and 15983 "Campanile della Chiesa suddetta".
 DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
+# The railway's own ground clears the 1808 houses lying mostly inside it, as the traced c. 1886 yard does for the first
+# station: the 1846 formation from the bridge's opening, and the c. 1863 yard that Ettling draws from its reclamation
+# (event ID -> the feature of its geometryRef; public/reviews/district-audits/continuity-route-2026-12.json,
+# port-railway-through-water-and-houses).
+RAIL_CLEARANCES = {'railway-bridge-1846': 'railway-1846', 'santa-lucia-rail-yard': 'cannaregio-santa-lucia-first-rail-yard'}
+# Ground that a dated event cleared, which cuts the parcels in its later editions like a street, with a sentence for
+# the card of each parcel it cuts. scripts/city-geography.py adds them: event ID -> (geometry, {'en': ..., 'it': ...}).
+EVENT_CUTS = {}
 STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
                'via-xxii-marzo-cut': ((465403738, 0), (1101581806, 4))}
 
@@ -1196,6 +1207,13 @@ STOREY_NOTES = {
         'Most of this outline stands on ground that the 1808 cadastre does not map as land, so no 1808 parcel replaces it.',
         'La sagoma ricade per lo più su un terreno che il catasto del 1808 non indica come terraferma: nessuna particella del 1808 la sostituisce.'),
 }
+
+
+def inside_model(context, geometry, edition):
+    """Whether a church, bell-tower or chapel parcel lies mostly inside a landmark model of the edition, which draws
+    that church, so none of the parcel stands (continuity-route-2026-12.json, circular-landmark-masks)."""
+    model = context.landmark_models.get(edition)
+    return model is not None and geometry.intersection(model).area >= 0.5 * geometry.area
 
 
 def church_remainders(parts):
@@ -2198,11 +2216,18 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
     cannaregio = json.loads((ROOT / station['file']).read_text())['features']
     removals['santa-lucia-first-station'] = [project(shape(item['geometry'])) for item in cannaregio
                                              if item['properties']['id'] in station['ids']]
+    for event_id, feature_id in RAIL_CLEARANCES.items():
+        ref, = (ref for ref in context.events[event_id]['geometryRef'] if ref['type'] == 'repo' and feature_id in ref['ids'])
+        # The bake writes public/city/revisions.geojson, so it reads that file's features from this run.
+        items = periods if ref['file'] == 'public/city/revisions.geojson' else json.loads((ROOT / ref['file']).read_text())['features']
+        removals[event_id] = [project(make_valid(shape(item['geometry']))) for item in items
+                              if item['properties']['id'] == feature_id]
     for event_id in sites:
         removals[event_id] = [*removals.get(event_id, []), sites[event_id]]
     cuts = {event_id: union_all([context.way(way).buffer(width, cap_style='flat') if width else context.way(way)
                                  for way, width in ways]) for event_id, ways in STREET_CUTS.items()}
     cuts.update(cleared)
+    cuts.update({event_id: geometry for event_id, (geometry, _) in EVENT_CUTS.items()})
     for event_id in [*removals, *cuts]:
         evidence.event(context.events[event_id])
 
@@ -2281,6 +2306,9 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
             cited = frozenset(event_id for event_id in removed[identifier]
                               if edition in context.slots(event_id, 'before'))
             if any(edition in context.slots(event_id, 'after') for event_id in removed[identifier]):
+                visible = None
+            elif religious and inside_model(context, geometry, edition):
+                dropped['landmarkModel'].add(identifier)
                 visible = None
             else:
                 tree = cutters[edition]
@@ -2383,6 +2411,8 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
             } if remnant else note
             if remnant:
                 dropped['remnant'].add(identifier)
+            for event_id in sorted(cited & EVENT_CUTS.keys()):
+                text = {language: f'{text[language]} {EVENT_CUTS[event_id][1][language]}' for language in text}
             key = evidence.key('w', 'tower', text, sources) if gid in context.towers else evidence.key('p', 'parcel', text, sources)
             for part in parts:
                 building(first, last, part, height, tone(identifier), identifier, part.representative_point(),
@@ -2519,6 +2549,10 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and not omitted_churches.is_empty and \
                     parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
+                continue
+            if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and \
+                    inside_model(context, parcel_shapes[parcel], edition):
+                hidden[edition]['landmark-model'] += 1
                 continue
             # A church parcel that lies mostly inside a present church standing as the earlier church stands with it.
             # Where the present outline stands in for the church, the parcel is that church, which the outline draws, so
