@@ -3,7 +3,7 @@ import { appearanceSection } from './appearance-reader.js'
 import { evidenceAttributes } from './evidence-editions.js'
 import { places } from './catalog.js'
 import { copy } from './copy.js'
-import { earlyCoverageRows } from './early-editions.js'
+import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlyLandmarksForEra } from './early-landmark-history.js'
 import { earlyLandscape, earlyLandscapeSources, earlySeaLevels, isRivoalto421Terrain, isRivoalto540Terrain, rivoalto540Limit } from './early-landscape.js'
 import { earlyPiazzaFindings, earlyPiazzaId } from './early-piazza.js'
@@ -302,6 +302,7 @@ export function earlyEditionNotes(era, locale) {
     ${roofTerraceNotes(era.id, locale)}
     <h3>${h(t.early.sources)}</h3>${sourceList(era.citations, locale)}
     <h3>${h(t.early.water)}</h3>${waterEvidence(era.id, locale)}
+    ${reliefEditions.includes(era.id) ? `<h3>${h(t.early.relief)}</h3><p>${h(t.early.reliefNote(reliefExaggeration))}</p>` : ''}
     ${era.id === pact.era ? pactRegister(locale) : ''}
     ${era.id === 'c1346' ? paolinoRegister(locale) : ''}
     <h3>${h(t.rights)}</h3><p>${h((locale === 'it' && era.rightsIt) || era.rights)}</p></div>`

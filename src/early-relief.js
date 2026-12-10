@@ -1,14 +1,14 @@
 import maplibregl from 'maplibre-gl'
 import { Group } from 'three'
 import model from '../research/data/early-lagoon/geometry.json' with { type: 'json' }
+import { reliefEditions, reliefExaggeration } from './early-editions.js'
 
 // Relief for the lagoon editions before 900 in the 3D view. Each cell of the lagoon model
 // stands at its schematic surface above the edition's water. Water and the flats under it lie
 // level. The whole lagoon spans under 3 m of height, under 2 pixels at neighbourhood zoom, so
 // the heights are exaggerated. Each cell climbs to its height up a bank inside its own outline,
 // so no water runs up a bank. The bank slope is illustrative. The browser draws the height tiles.
-export const reliefEditions = ['421', 'c540', 'c700', 'c840']
-export const reliefExaggeration = 20
+export { reliefEditions, reliefExaggeration }
 // Exaggerated metres of rise per metre inland. An island narrower than twice a bank's reach
 // rises to a ridge rather than a level top.
 export const bankSlope = 0.6

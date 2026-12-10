@@ -95,6 +95,10 @@ const editionData = [
 ]
 
 export const earlyEditionIds = editionData.map(({ id }) => id)
+// In the 3D view the lagoon editions before 900 stand on relief this many times taller than
+// the lagoon model's heights (early-relief.js).
+export const reliefEditions = ['421', 'c540', 'c700', 'c840']
+export const reliefExaggeration = 20
 
 /** @param {'en' | 'it'} locale */
 export function earlyEditions(locale = 'en') {

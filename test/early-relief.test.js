@@ -157,3 +157,14 @@ test('an extrusion\'s shadow falls on the ground at the mean of its outer ring',
   const mean = [12.3998, 45.5463]
   assert.equal(footprintGround('c540', 'working')(ring), reliefHeight('c540', 'working', mean))
 })
+
+test('the edition notes before 900 say how far the relief is exaggerated, in both languages', async () => {
+  const { earlyEditions } = await import('../src/early-editions.js')
+  const { earlyEditionNotes } = await import('../src/early-reader.js')
+  for (const [locale, phrase] of [['en', `exaggerated ${reliefExaggeration} times`], ['it', `esagerate ${reliefExaggeration} volte`]]) {
+    for (const era of earlyEditions(/** @type {'en' | 'it'} */ (locale))) {
+      const notes = earlyEditionNotes(era, locale)
+      assert.equal(notes.includes(phrase), reliefEditions.includes(era.id), `${locale} ${era.id}`)
+    }
+  }
+})
