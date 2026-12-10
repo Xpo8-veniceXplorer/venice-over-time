@@ -186,8 +186,8 @@
         "position": {
           "grade": "C",
           "reason": {
-            "en": "Drawn on the present-day outline of the crossing, identified by the church the woodcut labels beside it and by the canal it crosses. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
-            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dalla chiesa che la xilografia indica accanto e dal canale che attraversa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+            "en": "Drawn on the present-day outline of the crossing, identified by the building the woodcut labels Ca de dio beside the canal mouth and by the canal it crosses. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dall’edificio che la xilografia indica come Ca de dio accanto allo sbocco del rio e dal canale che attraversa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
           }
         },
         "footprint": {
@@ -1329,12 +1329,12 @@
       ],
       "print": {
         "material": "timber",
-        "profile": "flat",
+        "profile": "ramped",
         "parapets": "rails"
       },
       "reading": {
-        "en": "A long flat deck on piles with rails across the Canale di San Pietro, landing on the island beside the church and bell tower of San Pietro. VPC numbers it K279.",
-        "it": "Un lungo impalcato piano su pali con parapetti sul canale di San Pietro, che approda sull’isola accanto alla chiesa e al campanile di San Pietro. VPC lo numera K279."
+        "en": "A long timber deck on piles with rails across the Canale di San Pietro, rising from both banks to a raised middle and landing on the island beside the church and bell tower of San Pietro. VPC numbers it K279.",
+        "it": "Un lungo impalcato in legno su pali con parapetti sul canale di San Pietro, che sale da entrambe le rive verso un tratto centrale rialzato e approda sull’isola accanto alla chiesa e al campanile di San Pietro. VPC lo numera K279."
       },
       "confidence": "high",
       "grades": {
@@ -1355,8 +1355,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The print shows a flat deck but gives no measurement. The low rise is illustrative.",
-            "it": "La stampa mostra un impalcato piano ma non dà misure. La lieve alzata è indicativa."
+            "en": "The print shows the deck rising from both banks to a raised middle but gives no measurement. The rise is illustrative.",
+            "it": "La stampa mostra l’impalcato che sale da entrambe le rive verso un tratto centrale rialzato, ma non dà misure. L’alzata è indicativa."
           }
         },
         "roof": {
@@ -1369,8 +1369,8 @@
         "material": {
           "grade": "B",
           "reason": {
-            "en": "The woodcut shows a thin flat deck with no arch beneath it, read as timber. The first Venetian bridges were flat timber decks on piles without steps. The height and width are illustrative.",
-            "it": "La xilografia mostra un impalcato sottile e piano, senza arco, letto come legno. I primi ponti veneziani erano impalcati piani in legno su pali, senza gradini. Altezza e larghezza sono indicative."
+            "en": "The woodcut shows a thin deck on piles with no arch beneath it, read as timber. The first Venetian bridges were timber decks on piles without steps. The height and width are illustrative.",
+            "it": "La xilografia mostra un impalcato sottile su pali, senza arco, letto come legno. I primi ponti veneziani erano impalcati in legno su pali, senza gradini. Altezza e larghezza sono indicative."
           }
         },
         "colour": {
