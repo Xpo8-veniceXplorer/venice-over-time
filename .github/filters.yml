@@ -1,0 +1,25 @@
+# Read by ci.yml. One filter per area; a change anywhere in its list runs the job.
+# The four checks read nearly the whole repo: the tests read docs/, README.md and
+# LICENSE as well as the code, research and public files. Mockups and the
+# contributor and agent guides match nothing and run nothing.
+app:
+  - 'src/**'
+  - 'scripts/**'
+  - 'test/**'
+  - 'e2e/**'
+  - 'research/**'
+  - 'public/**'
+  - 'docs/**'
+  - 'it/**'
+  - 'assets/**'
+  - 'index.html'
+  - 'README.md'
+  - 'LICENSE'
+  - '*.js'
+  - 'jsconfig.json'
+  - 'package.json'
+  - 'package-lock.json'
+  - '.github/filters.yml'
+  - '.github/workflows/ci.yml'
+workflows:
+  - '.github/**'

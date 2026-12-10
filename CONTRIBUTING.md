@@ -30,7 +30,7 @@ npm ci
 npm run dev
 ```
 
-Before you open a pull request, run the four checks. They are the merge gate:
+Run the four checks before you open a pull request. GitHub Actions runs them again on every pull request, and its `ci-ok` check must pass before the pull request can merge:
 
 ```sh
 npm run lint
@@ -39,7 +39,7 @@ npm test
 npm run build
 ```
 
-For changes to the viewer, also run the browser tests that cover it (`npm run test:e2e`, after `npx playwright install chromium`). Quote the check results in the pull request. Do not commit build output, logs or screenshots.
+For changes to the viewer, also run the browser tests that cover it (`npm run test:e2e`, after `npx playwright install chromium`), which CI does not run, and quote their results in the pull request. Do not commit build output, logs or screenshots.
 
 ## Review
 
