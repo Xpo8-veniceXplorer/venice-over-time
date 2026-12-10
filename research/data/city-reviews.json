@@ -1,14 +1,14 @@
 {
   "castello/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut recheck · Castello",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · Castello",
       "date": "2026-12-10",
       "note": {
-        "en": "The Ponte San Pietro first failed: its 62 m outline exceeded the deck builder’s 60 m limit, so 1500 drew it flat in stone grey. The builder now keeps a timber profile at any length, and 1500 draws a timber deck rising 1 m, the ramped timber height, while Today keeps its flat stone deck. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
-        "it": "Il ponte di San Pietro inizialmente non superava la verifica: la sua sagoma di 62 m eccedeva il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegnava piano e grigio pietra. Il generatore ora mantiene il profilo in legno a qualsiasi lunghezza, e il 1500 disegna un impalcato in legno che sale di 1 m, l’altezza della rampa in legno, mentre Oggi mantiene l’impalcato piano in pietra. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
+        "en": "I9 changed the dated-change rows of 13 walls and no wall, roof or tile. The Sant’Antonin and San Lio rows give their new grade B with both independent accounts, but San Severo’s row cites Cicogna’s 1829 note, the new primary record, under the label “Primary record or independent corroboration needed”, and the 3 San Francesco di Paola rows print 1604, which only Stringa’s uncited 1604 edition of Sansovino gives. The 3 text-only cards read correctly in both languages.",
+        "it": "I9 ha cambiato le righe dei cambiamenti datati di 13 muri e nessun muro, tetto o tessera. Le righe di Sant’Antonin e di San Lio danno il nuovo grado B con entrambe le fonti indipendenti, ma la riga di San Severo cita la nota di Cicogna del 1829, la nuova fonte primaria, sotto la dicitura «Serve una fonte primaria o una conferma indipendente», e le 3 righe di San Francesco di Paola riportano il 1604, che dà solo l’edizione del Sansovino curata da Stringa nel 1604, non citata. Le 3 schede cambiate solo nel testo si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-polo/1846": {
@@ -61,14 +61,14 @@
   },
   "san-marco/1846": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
-        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+        "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded C here, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 567 text-only cards reads correctly in both languages.",
+        "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado C in questa edizione, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 567 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-1846-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-1846-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "cannaregio/1846": {
@@ -265,14 +265,14 @@
   },
   "san-marco/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut bridge recheck · San Marco",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
       "date": "2026-12-10",
       "note": {
-        "en": "The seven 1500 bridges stand on the woodcut at their recorded proof pixels with the recorded profile and material, each on the present-day crossing its reading names. Della Paglia and de la Zecca are drawn as stepped stone decks and the other five as timber decks. Today is unchanged, and neither present-day bridge at the held Barcaroli arch is drawn.",
-        "it": "I sette ponti del 1500 compaiono nella xilografia ai pixel della prova registrati, con il profilo e il materiale registrati, ciascuno sull’attraversamento attuale indicato dalla sua lettura. Il ponte della Paglia e quello de la Zecca sono resi come impalcati in pietra a gradini, gli altri cinque come impalcati in legno. Oggi resta invariato, e nessuno dei due ponti attuali dell’arco dei Barcaroli, tenuto in sospeso, è disegnato."
+        "en": "I9 changed the dated-change rows of 11 walls and the Teatro San Benedetto site, and no wall, roof or tile. The San Beneto and San Zulian rows give their new grade B with both independent accounts, but the Teatro site shows date grade B under the label “Primary record or independent corroboration needed” and cites only the Italian encyclopaedia, and the 7 San Samuele and Santa Maria del Giglio rows print 1683, which only Corner (1758) gives and the cards do not cite. A sample of 10 of the 93 text-only cards reads correctly in both languages.",
+        "it": "I9 ha cambiato le righe dei cambiamenti datati di 11 muri e del sito del Teatro San Benedetto, e nessun muro, tetto o tessera. Le righe di San Beneto e di San Zulian danno il nuovo grado B con entrambe le fonti indipendenti, ma il sito del Teatro mostra il grado della data B sotto la dicitura «Serve una fonte primaria o una conferma indipendente» e cita solo l’enciclopedia in italiano, e le 7 righe di San Samuele e di Santa Maria del Giglio riportano il 1683, che dà solo Corner (1758) e che le schede non citano. Un campione di 10 delle 93 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "giudecca/today": {
@@ -780,13 +780,13 @@
   "san-marco/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
-        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
+        "en": "I10 clipped two modern outlines where they ran into bell towers in 1997: osm-20717560-38a9d00bae9546e7 lost the 9.6 m² inside San Moisè’s tower (86.95 m² to 77.09 m²) and osm-20223010-1bb264d8757bf4cf lost 0.06 m² beside San Bartolomeo’s. Both now stand clear of their towers, roofs included, and leave no gap; a strip 0.4 m wide of the San Moisè outline stays along the tower’s north face, the outline’s own extent. The 3 text-only cards now read l’85%, l’84% and l’87% in Italian and match the English.",
+        "it": "I10 ha ritagliato due sagome moderne dove entravano nei campanili nel 1997: osm-20717560-38a9d00bae9546e7 ha perso i 9,6 m² dentro il campanile di San Moisè (da 86,95 m² a 77,09 m²) e osm-20223010-1bb264d8757bf4cf 0,06 m² accanto a quello di San Bartolomeo. Ora entrambe stanno fuori dai campanili, tetti compresi, e non lasciano vuoti; una striscia larga 0,4 m della sagoma di San Moisè resta lungo la faccia nord del campanile, ed è l’estensione propria della sagoma. Le 3 schede cambiate solo nel testo ora dicono l’85%, l’84% e l’87% in italiano e corrispondono all’inglese."
       },
-      "record": "/reviews/district-audits/san-marco-1997-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-1997-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/1997": {
@@ -1095,14 +1095,14 @@
       }
     },
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
-        "it": "Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+        "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded C here, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 562 text-only cards reads correctly in both languages.",
+        "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado C in questa edizione, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 562 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-1913-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-polo/1997": {
@@ -1257,14 +1257,14 @@
   },
   "castello/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut recheck · Castello",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · Castello",
       "date": "2026-12-10",
       "note": {
-        "en": "San Pietro’s shaft rises to 40 m around its upper part, whose 1.5 m inferred cap shows in five overview tiers from zoom 14 and reaches 46.5 m in the close roof mesh. Levi dates the tower to 1463–1473 and the remaking of its cupola to 1670. The English and Italian cards give the grades the tiles carry.",
-        "it": "La canna di San Pietro sale a 40 m attorno alla parte superiore, la cui copertura ipotizzata di 1,5 m compare in cinque fasce d’insieme da zoom 14 e arriva a 46,5 m nella mesh di dettaglio. Levi data il campanile al 1463–1473 e il rifacimento della cupola al 1670. Le schede in inglese e in italiano riportano i gradi presenti nelle tessere."
+        "en": "I9 changed the dated-change rows of 5 walls and no wall, roof or tile. The 4 San Lio rows give its new grade B for 1783 with the encyclopaedia and Selvatico and Lazari (1852), but San Severo’s row cites Cicogna’s 1829 note, the new primary record, under the label “Primary record or independent corroboration needed”. The 5 text-only cards read correctly in both languages.",
+        "it": "I9 ha cambiato le righe dei cambiamenti datati di 5 muri e nessun muro, tetto o tessera. Le 4 righe di San Lio danno il nuovo grado B per il 1783 con l’enciclopedia e con Selvatico e Lazari (1852), ma la riga di San Severo cita la nota di Cicogna del 1829, la nuova fonte primaria, sotto la dicitura «Serve una fonte primaria o una conferma indipendente». Le 5 schede cambiate solo nel testo si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "castello/c1863": {
@@ -1293,50 +1293,50 @@
   },
   "san-marco/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Salvador’s short proxy, Santo Stefano’s undrawn lantern and the distinct sacred rooms with courtyard at San Maurizio agree with the historical evidence. San Bartolomeo’s card identifies the 1808 outline and the regional eaves.",
-        "it": "La bassa sagoma di San Salvador, il ferale non ricostruito di Santo Stefano e i locali sacri con cortile di San Maurizio concordano con le fonti. La scheda di San Bartolomeo distingue la sagoma del 1808 dalla gronda rilevata."
+        "en": "I9 changed only the Teatro San Benedetto site here: its range now ends in 1755 and its date grade rose from C to B, and no wall, roof or tile changed. The site still stands open in c. 1729 and the 1808 theatre parcel first appears in 1846, but its card shows date grade B under the label “Primary record or independent corroboration needed” and cites only the Italian encyclopaedia, not the 1847 guide (p. 398) or Groppo (1766), which support 1755. A sample of 10 of the 96 text-only cards reads correctly in both languages.",
+        "it": "Qui I9 ha cambiato solo il sito del Teatro San Benedetto: il suo intervallo ora finisce nel 1755 e il grado della data è salito da C a B, mentre nessun muro, tetto o tessera è cambiato. Il sito resta libero nel 1729 circa e la particella del teatro del 1808 compare dal 1846, ma la scheda mostra il grado della data B sotto la dicitura «Serve una fonte primaria o una conferma indipendente» e cita solo l’enciclopedia in italiano, non la guida del 1847 (p. 398) né Groppo (1766), che sostengono il 1755. Un campione di 10 delle 96 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-c1729-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-marco/c1863": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
-        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+        "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded C here, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 567 text-only cards reads correctly in both languages.",
+        "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado C in questa edizione, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 567 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-c1863-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-marco/c1886": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Salvador’s flat 12 m proxy stays below the documented 14 m. Santo Stefano’s missing lantern and the 63 m historical estimate for San Giorgio are disclosed. The 68.8 m San Giorgio model carries historical height and roof D. Zobenigo’s 1805 base stands at 8 m.",
-        "it": "La sagoma piana di San Salvador arriva a 12 m, sotto i 14 m documentati. Le schede spiegano il ferale mancante di Santo Stefano e i 63 m stimati per San Giorgio. Il modello di San Giorgio di 68,8 m ha altezza e copertura storiche di grado D. La base di Zobenigo del 1805 arriva a 8 m."
+        "en": "I10 raised Palazzi Minotto and Barbarigo (epfl1808-6505) from 12.4 m to 17.2 m and Palazzo Bembo (epfl1808-4374) from 9.3 m to 18.9 m, graded B here, the edition of the photographs, and both heights match the 1883 and 1880–81 Hallwyl photographs and CTRN records 2836139 (17.16 m) and 2847603 (18.89 m), with their roofs raised with them and no overlap with their neighbours. I9 moved the end of the Ala Napoleonica’s range on 4 walls from 1866 to 1847, as the 1847 Venezia e le sue lagune supports, but the cards cite only the Correr page, which gives neither 1810 nor 1847. A sample of 10 of the 562 text-only cards reads correctly in both languages.",
+        "it": "I10 ha alzato i palazzi Minotto e Barbarigo (epfl1808-6505) da 12,4 m a 17,2 m e palazzo Bembo (epfl1808-4374) da 9,3 m a 18,9 m, con grado B in questa edizione, quella delle fotografie, ed entrambe le altezze corrispondono alle fotografie Hallwyl del 1883 e del 1880–81 e ai record CTRN 2836139 (17,16 m) e 2847603 (18,89 m), con i tetti alzati insieme ai muri e senza sovrapposizioni con i vicini. I9 ha spostato la fine dell’intervallo dell’Ala Napoleonica su 4 muri dal 1866 al 1847, come sostiene Venezia e le sue lagune del 1847, ma le schede citano solo la pagina del Correr, che non dà né il 1810 né il 1847. Un campione di 10 delle 562 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-marco-c1886-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-c1886-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-marco/today": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final evidence review · San Marco",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9 and I10 recheck · San Marco",
+      "date": "2026-12-10",
       "note": {
-        "en": "The San Moisè and San Bartolomeo cards distinguish their 1808 parcel outlines from the supplied regional survey heights. Both show the complete foot, eaves and relative-height measurements.",
-        "it": "Le schede di San Moisè e San Bartolomeo distinguono le sagome catastali del 1808 dalle quote del rilievo regionale. Entrambe riportano piede, gronda e altezza relativa."
+        "en": "I10 clipped two modern outlines where they ran into bell towers in Today: osm-20717560-38a9d00bae9546e7 lost the 9.6 m² inside San Moisè’s tower (86.95 m² to 77.09 m²) and osm-20223010-1bb264d8757bf4cf lost 0.06 m² beside San Bartolomeo’s. Both now stand clear of their towers, roofs included, and leave no gap; a strip 0.4 m wide of the San Moisè outline stays along the tower’s north face, the outline’s own extent. The 3 text-only cards now read l’85%, l’84% and l’87% in Italian and match the English.",
+        "it": "I10 ha ritagliato due sagome moderne dove entravano nei campanili nell’edizione di oggi: osm-20717560-38a9d00bae9546e7 ha perso i 9,6 m² dentro il campanile di San Moisè (da 86,95 m² a 77,09 m²) e osm-20223010-1bb264d8757bf4cf 0,06 m² accanto a quello di San Bartolomeo. Ora entrambe stanno fuori dai campanili, tetti compresi, e non lasciano vuoti; una striscia larga 0,4 m della sagoma di San Moisè resta lungo la faccia nord del campanile, ed è l’estensione propria della sagoma. Le 3 schede cambiate solo nel testo ora dicono l’85%, l’84% e l’87% in italiano e corrispondono all’inglese."
       },
-      "record": "/reviews/district-audits/san-marco-today-independent-i9.json"
+      "record": "/reviews/district-audits/san-marco-today-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "dorsoduro/c1200": {
