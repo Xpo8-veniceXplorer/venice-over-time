@@ -442,6 +442,15 @@ The I8 bake applies one rule to every bell tower from 1500 to 1913, and to the s
 - **San Severo, the Scuola Dalmata and San Maurizio.** San Severo's prisons, built after the church was razed in 1829, stand in for it in 1500 and c. 1729 (an entry on the demolition event, mapped by the 1808 church parcel). The Scuola Dalmata's outline is left open in 1500, as at the Fava. San Maurizio's c. 1729 stand-in grades its footprint D, and its annexed rooms are drawn as their own 1808 roof unit.
 - **Giudecca.** The Zitelle cards and the Ponte Longo outlines follow [Giudecca period mask](#giudecca-period-mask).
 
+### The I9 bake
+
+The I9 bake publishes the second pass of the [event source audit](event-sources-audit.md) and the corrected Italian wording of the bake's cards. It changes no wall, roof or tile: the walls, heights, grades and evidence keys are byte-identical to the I8 bake's. [`bake-i9-corrections.json`](../../../public/reviews/district-audits/bake-i9-corrections.json) lists every changed feature by area–edition and kind, with the accepted rows it touches.
+
+- **Dated events.** In 20 accepted area–editions, the cards of 54 walls give the new range, date grade or primary record of the event they cite, in the note and the dated-change row. The walls keep their editions and their six grades: those whose event rose to date grade B stand in for the building before it and grade their own date. The Teatro San Benedetto's site in 1500 and c. 1729 takes date grade B and the year 1755.
+- **San Marcuola.** Its rebuilding now starts in 1728, so c. 1729 falls inside the works. The bake still draws the earlier church in c. 1729, and its cards still say Massari rebuilt it from 1730. This stays open, as for Santa Fosca and San Vidal.
+- **Wording.** The cards of 2,730 features in 44 area–editions change their wording: the Italian article before a percentage, *l’unità di tetto*, *la particella*, *la CTRN* and *l’ottavo piano*, the singular for a height taken from one similar surveyed footprint in both languages, the Italian coordinates of four c. 1346 palaces, and Santa Maria della Carità's name in c. 1200 and c. 1346.
+- **Not baked.** The Giudecca 1997 notes reach the reader from their own file. `medieval_edges` was not run, because its inputs did not change. On main's code it already rewrites four Arsenale zones and Castello's c. 1200 and c. 1346 edges, which a later wave should review before it regenerates them.
+
 ### Tower measurements after the independent rechecks
 
 The regional survey distinguishes elevation at the foot, eaves elevation and relative building height. Levi often gives an overall tower height. The map cards identify the surveyed unit and show the measurements available for it. Where the historical form differs, the edition record gives the source for the difference and grades the reconstructed height or roof separately. [Tower records by parcel and outline](../../data/period-city/bell-towers.json)
