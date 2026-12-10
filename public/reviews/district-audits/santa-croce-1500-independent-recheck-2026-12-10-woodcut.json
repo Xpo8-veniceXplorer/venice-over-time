@@ -1,0 +1,138 @@
+{
+  "area": "santa-croce",
+  "edition": "1500",
+  "key": "santa-croce/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent woodcut bridge recheck · Santa Croce",
+  "date": "2026-12-10",
+  "note": {
+    "en": "Ponte Bembo stands on the woodcut at its recorded proof pixel as an arch over the canal west of the church labelled S. Io. dego., the first crossing south of the Grand Canal on the print and today. The 1500 edition draws it as a timber deck rising without steps, and Today is unchanged.",
+    "it": "Il ponte Bembo compare nella xilografia al pixel della prova registrato, come un arco sul rio a ovest della chiesa indicata come S. Io. dego., il primo attraversamento a sud del Canal Grande nella stampa e oggi. L’edizione del 1500 lo rende come un impalcato in legno che sale senza gradini, e Oggi resta invariato."
+  },
+  "record": "/reviews/district-audits/santa-croce-1500-independent-recheck-2026-12-10-woodcut.json",
+  "reviewedHead": "1b7109049c23de47ca1d51adb64baa39b792db30",
+  "rechecks": "/reviews/district-audits/santa-croce-1500-independent-i9.json",
+  "method": {
+    "en": "Cropped the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565) around each recorded proof pixel, at 9.3194 × 9.3176 full-resolution pixels per proof pixel, and read each crossing at one to four times. Decoded the shipped z14 basemap tiles and listed every transportation feature of class bridge and every named path, canal and place within 40–130 m of each recorded outline. Checked the 1500 layer filter, the stone list and the deck forms that src/bridges-1500.js exports, and measured each bridge’s distance to the canal cuts after 1500 in the event list. Opened the 1500 and Today editions in headless Chromium at zoom 18 in a 1080 × 740 viewport, at 50° pitch, looking north along the canal.",
+    "it": "Ritagliata la scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565) attorno a ciascun pixel della prova registrato, a 9,3194 × 9,3176 pixel della scansione per pixel della prova, e letto ogni attraversamento da una a quattro volte. Decodificate le tessere z14 della mappa di base pubblicate ed elencati tutti gli elementi di trasporto di classe bridge e tutti i percorsi, rii e luoghi con nome entro 40–130 m da ciascuna sagoma registrata. Verificati il filtro del livello del 1500, l’elenco dei ponti in pietra e le forme degli impalcati esportati da src/bridges-1500.js, e misurata la distanza di ciascun ponte dai rii scavati dopo il 1500 nell’elenco degli eventi. Aperte le edizioni 1500 e Oggi in Chromium senza interfaccia a zoom 18 in una finestra di 1080 × 740 pixel, con inclinazione di 50°, guardando a nord lungo il rio."
+  },
+  "checked": {
+    "woodcut": {
+      "source": "Cleveland Museum of Art 1949.565, full-resolution scan (CC0)",
+      "proofFrame": [
+        3400,
+        1637
+      ],
+      "fullResolutionPerProofPixel": [
+        9.3194,
+        9.3176
+      ]
+    },
+    "bridges": [
+      {
+        "id": "ponte-bembo",
+        "name": "Ponte Bembo",
+        "features": [
+          5570865992
+        ],
+        "lonLat": [
+          12.327341,
+          45.441444
+        ],
+        "pixel": [
+          808,
+          464
+        ],
+        "fullResolutionPixel": [
+          7530,
+          4323
+        ],
+        "print": {
+          "recorded": {
+            "material": "unclear",
+            "profile": "arched",
+            "parapets": "unclear"
+          },
+          "observed": "An arch over the canal that runs south from the Grand Canal, on the west side of the church with a bell tower labelled S. Io. dego., with S. mar cula labelled across the Grand Canal and S. Iacobo further south. No crossing is drawn between the Grand Canal and this arch.",
+          "profileMatches": true,
+          "materialMatches": true
+        },
+        "basemap": {
+          "feature": 5570865992,
+          "outlineCentreOffsetM": 1,
+          "named": "Ponte Bembo, 0 m; Campo San Zan Degolà 5 m",
+          "canal": "Rio de San Zan Degolà",
+          "otherBridgesWithin120M": [
+            5693999192,
+            5570865982
+          ],
+          "noBridgeBetweenItAndTheGrandCanal": true,
+          "next5570865982": "Ponte del Savio, 107 m south, not in the filter",
+          "inFilter": true,
+          "inStoneList": false
+        },
+        "gradesOrder": [
+          "position",
+          "footprint",
+          "height",
+          "roof",
+          "material",
+          "colour",
+          "date"
+        ],
+        "grades": "CCCNCCB",
+        "gradesFollowRules": true,
+        "nearestCanalCutAfter1500M": {
+          "metres": 592,
+          "event": "rio-de-la-crea-reopened"
+        },
+        "drawn": {
+          "1500": "timber deck rising without steps, with a thin fascia",
+          "today": "stepped Istrian-stone deck, as before PR #367"
+        },
+        "result": "passed"
+      }
+    ],
+    "layer": {
+      "onlyIn1500": true,
+      "todayFilterUnchanged": true,
+      "todayDeckPathUnchanged": "attachBridgeDecks passes no forms for Today, so every bridge keeps the stepped stone deck"
+    },
+    "nits": []
+  },
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=1500&cam=12.327341%2C45.441444%2C18%2C50%2C0",
+      "/?view=3d&era=today&cam=12.327341%2C45.441444%2C18%2C50%2C0"
+    ]
+  },
+  "sources": [
+    "https://www.clevelandart.org/art/1949.565",
+    "https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif",
+    "research/data/period-city/bridges-1500/santa-croce.json",
+    "research/notes/city/bridges-1500.md",
+    "research/data/period-city/events.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "72e5f0c4995b39a83f87bc13fedaf4b0fd7bcf04",
+    "public/roofscape": "d8b3f1a1f3ff432d23456de2dc39b33de342364b",
+    "research/data/period-city/tile-evidence.json": "c9c02f4825375aa36e399776e74775376529cdc6",
+    "src/review-reader.js": "8de436710c4b0cbbeadfe1420f8a2555425f0281",
+    "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
+    "research/data/period-city/bridges-1500": "3f2d3e8849c7c87b8de1b360de8d506ac3b271d3",
+    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
+    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a",
+    "public/modern": "131f9506469efdcd9b06f26498d1385d0b71ba22"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent woodcut bridge recheck · Santa Croce",
+    "date": "2026-12-10",
+    "note": {
+      "en": "Ponte Bembo stands on the woodcut at its recorded proof pixel as an arch over the canal west of the church labelled S. Io. dego., the first crossing south of the Grand Canal on the print and today. The 1500 edition draws it as a timber deck rising without steps, and Today is unchanged.",
+      "it": "Il ponte Bembo compare nella xilografia al pixel della prova registrato, come un arco sul rio a ovest della chiesa indicata come S. Io. dego., il primo attraversamento a sud del Canal Grande nella stampa e oggi. L’edizione del 1500 lo rende come un impalcato in legno che sale senza gradini, e Oggi resta invariato."
+    },
+    "record": "/reviews/district-audits/santa-croce-1500-independent-recheck-2026-12-10-woodcut.json"
+  }
+}
