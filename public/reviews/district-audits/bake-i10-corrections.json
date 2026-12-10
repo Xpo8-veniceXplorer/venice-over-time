@@ -1,0 +1,2232 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i10-corrections",
+ "kind": "bake-outcome",
+ "base": "23bb810da0afa858dbb784ae421cad3a146b8038",
+ "note": {
+  "en": "Outcome of the I10 city bake: the bake items of the visual continuity route (public/reviews/district-audits/continuity-route-2026-12.json: port-railway-through-water-and-houses, molino-stucky-missing-1997, circular-landmark-masks, bell-tower-roof-overlap) and the three carried-back heights that failed against dated photographs (research/data/carried-back-height-checks.json). Each entry names its source and finding, its cause and its outcome, and each changed wall as [id, editions, before, after]. A before or after value gives the wall height in metres, its height_source, its six grades in the order position, footprint, height, roof, appearance, date, its evidence key and, in brackets, the events it cites; absent means the wall draws nothing in that edition. Before values come from a bake of the base commit, whose tiles, roofs and records match those committed there except the four San Marcuola cards of c16d65d9, which this bake also publishes. perRow lists the changed walls by area–edition and kind; acceptedRowsTouched lists the accepted area–editions that change, with their kinds and causes; renumbered counts the wall–editions whose evidence key changed only because records were added; holds lists what was checked and left, with the reason.",
+  "it": "Esito della rielaborazione della città I10: le voci di elaborazione del percorso di continuità visiva (public/reviews/district-audits/continuity-route-2026-12.json: port-railway-through-water-and-houses, molino-stucky-missing-1997, circular-landmark-masks, bell-tower-roof-overlap) e le tre altezze riportate all’indietro che non corrispondevano a fotografie datate (research/data/carried-back-height-checks.json). Ogni voce indica la fonte e il rilievo, la causa e l’esito, e ogni muro cambiato come [id, edizioni, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, la sua height_source, i sei gradi nell’ordine posizione, sagoma, altezza, tetto, aspetto, data, la chiave di evidenza e, tra parentesi quadre, gli eventi che cita; absent significa che il muro non disegna nulla in quell’edizione. I valori prima vengono da un’elaborazione del commit di base, le cui tessere, coperture e schede coincidono con quelle lì pubblicate tranne le quattro schede di San Marcuola di c16d65d9, che questa elaborazione pubblica a sua volta. perRow elenca i muri cambiati per area ed edizione e per tipo; acceptedRowsTouched elenca le aree-edizioni accettate che cambiano, con tipi e cause; renumbered conta le combinazioni muro-edizione la cui chiave di evidenza cambia solo perché si sono aggiunte schede; holds elenca ciò che è stato verificato e lasciato, con il motivo."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "passes": "One: the first --write left research/data/domestic-facade-retirements.json unchanged. The last five steps were run twice more after code changes (the tower clip and its Rialto exception), each leaving the record unchanged.",
+  "wallTime": "308 s for the full chain; 115–119 s for the last five steps.",
+  "unchanged": "parcels-1846.geojson.gz, the 1500 and c. 1729 block exports, the c. 1200 and c. 1346 exports, public/city/shore, public/reviews/building-draws.json and the district audit pins, research/data/domestic-facade-retirements.json.",
+  "notRun": {
+   "scripts.period_city.medieval_edges": "Its inputs did not change (as in the I9 bake)."
+  },
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "kinds": {
+  "added": "The wall draws in an edition where it drew nothing.",
+  "removed": "The wall draws nothing in an edition where it stood.",
+  "geometry": "The footprint changes.",
+  "height": "The height changes.",
+  "grade": "A grade changes.",
+  "source": "The height source or method changes.",
+  "event": "The events the card cites change.",
+  "text": "The card’s note or sources change."
+ },
+ "causes": {
+  "railway": "The port line redrawn from the registered Wagner & Debes (c. 1886) and Baedeker (1913) plans in transport() of scripts/city-geography.py, with the quay west of the military hospital left open (a c. 1886–1913 mask cited as the Stazione Marittima works) and the two modern outlines on the plans’ railway and garden retired there; and the railway’s own ground clearing the 1808 houses lying mostly inside it (RAIL_CLEARANCES in scripts/period_city/bake.py): the 1846 formation (railway-bridge-1846) and the c. 1863 yard traced from Ettling (santa-lucia-rail-yard).",
+  "molino-stucky": "The mill envelope no longer held back in 1997 (HELD_ENVELOPES in scripts/giudecca_1997.py), with a 1997 card of its own (stucky_1997 in scripts/city-geography.py).",
+  "landmark-plans": "The 22 m, 39 m and 34 m circles and the Redentore entrance rectangle replaced by the plans of the San Stae, Salute and Redentore models (research/data/period-city/landmark-cutouts.json) in the bake and in landmarkMasks of research/data/period-city/post-1997.json; a strip left along a model and a church parcel lying mostly inside one are not drawn. The 1997 heights of the restored outlines follow the 1997 pipeline.",
+  "tower-volumes": "In 1997 and Today the bell towers drawn on their 1808 parcels clear the modern outlines they overlap (bell-towers.json, volumes).",
+  "photo-heights": "Heights read from dated photographs (research/data/period-city/height-overrides.json, height_overrides in scripts/city-geography.py).",
+  "pipeline-medians": "The 1997 pipeline’s type and block medians, which move as the restored outlines beside the three churches attach more CTRN records (research/data/period-city/modern-summary.json).",
+  "san-marcuola-card": "c16d65d9, “Give both start years of San Marcuola’s rebuilding on its earlier-church card”, which changed research/data/period-city/church-rebuilds.json without a bake."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/continuity-route-2026-12.json",
+   "entry": "findings[0] port-railway-through-water-and-houses",
+   "cause": "railway",
+   "outcome": "applied",
+   "detail": "Both registered plans draw the port line off the main line round the bastion, across the mouth of the Canale di Santa Chiara, past the west side of the buildings they label Ospitale Militare, then fanning out: one line down the Molo di Levante and one on Campo di Marte beside the Canale Scomenzera towards the Magazzini Generali. The tracks were wrong: they ran through the hospital and, for about 250 m, lengthwise in the Scomenzera. The plans register to 63 and 71 m at P90 and lie about 45 m east of the modelled canal at Campo di Marte, so the lines were placed by their order and sides on the ground the bake draws: rail-port-track-1 from the south main track through the junction (12.31592, 45.44005) to Campo di Marte, stopping at the north edge of the modelled Santa Marta houses (12.3117, 45.4337); rail-port-track-0 from the split (12.31525, 45.4392) down the centre of the Molo di Levante. The plans draw open quay where the north-west wing of the 1808 parcel on the island of Santa Chiara (epfl1808-2706) stood, so a c. 1886–1913 mask clears it and the parcel cites stazione-marittima-first-basin there, with a sentence on its card; the main block east of the line stands. Two modern outlines on the plans’ railway and hospital garden (osm-18047380-c6a7c35a000da3e1, -9a2ed2e37e71f527) are retired in c. 1886 and 1913, and two small sheds on the quay (-7f226e4c69548c8c, -971572b36e8f495e) fall under the mask. At the station the houses were wrong: the 1846 line, open from January 1846 (railway-bridge-1846, date A), covers 80% of epfl1808-13941, which is removed from 1846; epfl1808-13943, a house with shipbuilding premises on Calle dello Squero, lies 58% inside the yard Ettling draws (cannaregio-santa-lucia-first-rail-yard) and is removed from c. 1863, citing santa-lucia-rail-yard in 1846. The 20 other 1846 parcels inside that yard, already removed from c. 1863 for the first station, now cite the yard too. A sample every metre along every track finds no wall of its editions except the schematic train shed atlas-transport-2, into which the yard tracks run (test/i10-rebake.test.js).",
+   "changes": [
+    [
+     "epfl1808-13931",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p34 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p36 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13934",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13935",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13939",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p56 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13941",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p7",
+     "absent"
+    ],
+    [
+     "epfl1808-13942",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13943",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p56",
+     "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13943",
+     "c1863–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p56",
+     "absent"
+    ],
+    [
+     "epfl1808-13944",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13945",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13947",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13948",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13950",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13951",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-13965",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15869",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15869-relation-563",
+     "1846",
+     "12.4 m epfl-1808-parcels CCCCCC p56 [santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15869-way-23336",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15869-way-23540",
+     "1846",
+     "6.2 m epfl-1808-parcels CCCCCC p32 [santa-lucia-first-station]",
+     "6.2 m epfl-1808-parcels CCCCCC p34 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15873-way-18307",
+     "1846",
+     "9.3 m epfl-1808-parcels CCDCCC p137 [santa-lucia-church-demolished,santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCDCCC p138 [santa-lucia-church-demolished,santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-15873-way-18308",
+     "1846",
+     "12.4 m epfl-1808-parcels CCDCCC p162 [santa-lucia-church-demolished,santa-lucia-first-station]",
+     "12.4 m epfl-1808-parcels CCDCCC p163 [santa-lucia-church-demolished,santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "epfl1808-2706",
+     "c1886–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "12.4 m epfl-1808-parcels CCCCCC p190 [stazione-marittima-first-basin]"
+    ],
+    [
+     "epfl1808-unassigned-way-23559",
+     "1846",
+     "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+     "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+    ],
+    [
+     "osm-18047380-7f226e4c69548c8c",
+     "c1886–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-18047380-971572b36e8f495e",
+     "c1886–1913",
+     "9.3 m period-city-typology CCCCDD s9",
+     "absent"
+    ],
+    [
+     "osm-18047380-9a2ed2e37e71f527",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ],
+    [
+     "osm-18047380-c6a7c35a000da3e1",
+     "c1886–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "absent"
+    ]
+   ],
+   "surfaces": [
+    [
+     "rail-port-track-0",
+     "c1886–1913",
+     "track from (12.31766, 45.44328) to (12.31222, 45.43352), 250 m of it in the Canale Scomenzera",
+     "track from the split down the Molo di Levante to (12.31032, 45.4336), all on ground"
+    ],
+    [
+     "rail-port-track-1",
+     "c1886–1913",
+     "track through epfl1808-2706, two modern outlines and the Santa Marta houses to (12.31419, 45.43204)",
+     "track from the main line to Campo di Marte, crossing about 107 m of water at the canal mouth and 38 m at the head of the Scomenzera"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/continuity-route-2026-12.json",
+   "entry": "findings[1] molino-stucky-missing-1997",
+   "cause": "molino-stucky",
+   "outcome": "applied",
+   "detail": "The mill stands in 1997 on the 11 m envelope that 1913 and Today draw. Its card says that the MASE orthophotos of 1994 and 2000 both show it (date B) and that the CTRN records inside the outline put the lower median of their eaves at 21.93 m, so the 11 m massing is a placeholder (height D). Position, footprint, roof and appearance are C. The post-1997 inventory note of molino-stucky-hotel now says so.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1997",
+     "absent",
+     "11 m period-city-1997 CCDCCB y118"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/continuity-route-2026-12.json",
+   "entry": "findings[3] circular-landmark-masks",
+   "cause": "landmark-plans",
+   "outcome": "applied",
+   "detail": "Each clearance is the plan of the model the edition draws: every triangle of its meshes, straightened to 0.5 m and grown to hold every vertex, plus 0.25 m (San Stae with Rossi’s façade, the Salute and the Redentore from c. 1729; the inferred medieval San Stae in 1500). The walls the circles cut into arcs now end straight at the model: osm-19269730-0dea2483dbda9d5b, -851620fa213be462, -6bfe1bc016e5b557, osm-23828290-631e6af086a09453, osm-19269850-a0fa32e2eb24a983 and osm-1388010670-43eb866cb603c690, with the houses and the Scuola dei Battiloro beside San Stae, the Salute’s convent (epfl1808-16015) and the friary beside the Redentore, in every edition that draws the model. A cut piece of an outline that opening by 3 m halves (a strip along the model) is not drawn, nor is a church parcel lying mostly inside a model (the Salute’s epfl1808-16014 and San Stae’s epfl1808-15925 and its polygon way-21524), which the model draws. In 1997 the Giudecca scene building giudecca-building-osm-138803429 lies 3.7 m from the Redentore’s plan and stays; 1913 and Today now also draw the friary buildings on the church’s east side, which the circle had cleared.",
+   "changes": [
+    [
+     "epfl1808-1010",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "9.3 m epfl-1808-parcels CCCCCC p19"
+    ],
+    [
+     "epfl1808-1012",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "9.3 m epfl-1808-parcels CCCCCC p19"
+    ],
+    [
+     "epfl1808-1014",
+     "1846–1913",
+     "absent",
+     "18.6 m epfl-1808-parcels CCDCCC p22"
+    ],
+    [
+     "epfl1808-1015",
+     "1846–1913",
+     "absent",
+     "9.3 m epfl-1808-parcels CCDCCC p23"
+    ],
+    [
+     "epfl1808-1017",
+     "1846–1913",
+     "18.6 m epfl-1808-parcels CCCCCC p23",
+     "18.6 m epfl-1808-parcels CCCCCC p25"
+    ],
+    [
+     "epfl1808-1018",
+     "1846–1913",
+     "18.6 m epfl-1808-parcels CCCCCC p23",
+     "18.6 m epfl-1808-parcels CCCCCC p25"
+    ],
+    [
+     "epfl1808-1019",
+     "1846–1913",
+     "absent",
+     "18.6 m epfl-1808-parcels CCCCCC p25"
+    ],
+    [
+     "epfl1808-1023",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "9.3 m epfl-1808-parcels CCCCCC p19"
+    ],
+    [
+     "epfl1808-1025",
+     "1846–1913",
+     "18.6 m epfl-1808-parcels CCCCCC p38",
+     "18.6 m epfl-1808-parcels CCCCCC p40"
+    ],
+    [
+     "epfl1808-1026",
+     "1846–1913",
+     "18.6 m epfl-1808-parcels CCCCCC p23",
+     "18.6 m epfl-1808-parcels CCCCCC p25"
+    ],
+    [
+     "epfl1808-1027",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "9.3 m epfl-1808-parcels CCCCCC p19"
+    ],
+    [
+     "epfl1808-15924",
+     "1846–1913",
+     "absent",
+     "18.6 m epfl-1808-parcels CCCCCC p40"
+    ],
+    [
+     "epfl1808-16015",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "12.4 m epfl-1808-parcels CCCCCC p9"
+    ],
+    [
+     "epfl1808-5608-way-31406",
+     "1846–1913",
+     "absent",
+     "6.2 m epfl-1808-parcels CCCCCC p8"
+    ],
+    [
+     "epfl1808-5608-way-586",
+     "1846–1913",
+     "9.3 m epfl-1808-parcels CCCCCC p7",
+     "9.3 m epfl-1808-parcels CCCCCC p7"
+    ],
+    [
+     "epfl1808-5765",
+     "1846–1913",
+     "12.4 m epfl-1808-parcels CCCCCC p13",
+     "12.4 m epfl-1808-parcels CCCCCC p13"
+    ],
+    [
+     "osm-1388010670-43eb866cb603c690",
+     "1997",
+     "3.71 m period-city-1997 CCCCCC y13",
+     "4.9 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-1388010670-43eb866cb603c690",
+     "c1729–1913",
+     "6.2 m period-city-typology CCCCDD s0",
+     "12.4 m period-city-typology CCCCDD s4"
+    ],
+    [
+     "osm-1388010670-43eb866cb603c690",
+     "today",
+     "4.9 m period-city-today CBCCCC t1",
+     "4.9 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-1388015090-5091efac9d583dfd",
+     "1997",
+     "18.41 m period-city-1997 CCCCCC y9",
+     "18.41 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-1388015090-5091efac9d583dfd",
+     "today",
+     "19.42 m period-city-today CBCCCC t1",
+     "19.42 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-0dea2483dbda9d5b",
+     "1997",
+     "13.06 m period-city-1997 DDCDDD y9",
+     "13.06 m period-city-1997 DDCDDD y9"
+    ],
+    [
+     "osm-19269730-0dea2483dbda9d5b",
+     "today",
+     "13.06 m period-city-today CBCCCC t1",
+     "13.06 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-43641e1626dac55f",
+     "1997",
+     "8.26 m period-city-1997 CCCCCC y9",
+     "8.26 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269730-43641e1626dac55f",
+     "today",
+     "8.26 m period-city-today CBCCCC t1",
+     "8.26 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-6bfe1bc016e5b557",
+     "1997",
+     "8.96 m period-city-1997 CCCCCC y9",
+     "8.96 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269730-6bfe1bc016e5b557",
+     "c1729",
+     "12.4 m period-city-kept CCCCCC f7",
+     "12.4 m period-city-kept CCCCCC f7"
+    ],
+    [
+     "osm-19269730-6bfe1bc016e5b557",
+     "today",
+     "8.96 m period-city-today CBCCCC t1",
+     "8.96 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-851620fa213be462",
+     "1997",
+     "13.25 m period-city-1997 CCCCCC y9",
+     "13.25 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269730-851620fa213be462",
+     "today",
+     "13.25 m period-city-today CBCCCC t1",
+     "13.25 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-915d4d7ee4f7cd3d",
+     "1997",
+     "9.16 m period-city-1997 DDCDDD y9",
+     "13.82 m period-city-1997 DDCDDD y9"
+    ],
+    [
+     "osm-19269730-915d4d7ee4f7cd3d",
+     "today",
+     "15.45 m period-city-today CBCCCC t1",
+     "15.45 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-be7ca3fb069a1dab",
+     "1997",
+     "absent",
+     "10.01 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-19269730-be7ca3fb069a1dab",
+     "today",
+     "absent",
+     "10.01 m period-city-today CBCCCC t22"
+    ],
+    [
+     "osm-19269850-a0fa32e2eb24a983",
+     "1997",
+     "8.49 m period-city-1997 CCCCCC y9",
+     "8.34 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269850-a0fa32e2eb24a983",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology CCCCDD s4"
+    ],
+    [
+     "osm-19269850-a0fa32e2eb24a983",
+     "today",
+     "8.34 m period-city-today CBCCCC t1",
+     "8.34 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-23828290-631e6af086a09453",
+     "1997",
+     "8.69 m period-city-1997 CCCCCC y9",
+     "8.69 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-23828290-631e6af086a09453",
+     "c1729–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "12.4 m period-city-typology CCCCDD s4"
+    ],
+    [
+     "osm-23828290-631e6af086a09453",
+     "today",
+     "8.69 m period-city-today CBCCCC t1",
+     "8.69 m period-city-today CBCCCC t1"
+    ],
+    [
+     "roof-epfl1808-1010-block-9dfb2199c8bb307c",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b11",
+     "6.2 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1010-block-9dfb2199c8bb307c",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b56",
+     "9.3 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1012-block-9dfb2199c8bb307c",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b11",
+     "6.2 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1012-block-9dfb2199c8bb307c",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b56",
+     "9.3 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1014-block-9dfb2199c8bb307c",
+     "c1729",
+     "absent",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1015-block-9dfb2199c8bb307c",
+     "1500",
+     "absent",
+     "6.2 m period-city-blocks CCCCCC b12"
+    ],
+    [
+     "roof-epfl1808-1015-block-9dfb2199c8bb307c",
+     "c1729",
+     "absent",
+     "9.3 m period-city-blocks CCCCCC b57"
+    ],
+    [
+     "roof-epfl1808-1017-block-61d76e10e97ff501",
+     "1500",
+     "15.5 m period-city-blocks CCCCCC b11",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1017-block-61d76e10e97ff501",
+     "c1729",
+     "18.6 m period-city-blocks CCCCCC b56",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1018-block-61d76e10e97ff501",
+     "1500",
+     "15.5 m period-city-blocks CCCCCC b11",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1018-block-61d76e10e97ff501",
+     "c1729",
+     "18.6 m period-city-blocks CCCCCC b56",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1019-block-61d76e10e97ff501",
+     "1500",
+     "absent",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1019-block-61d76e10e97ff501",
+     "c1729",
+     "absent",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1023-block-61d76e10e97ff501",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b11",
+     "6.2 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1023-block-61d76e10e97ff501",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b56",
+     "9.3 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1025-block-61d76e10e97ff501",
+     "1500",
+     "15.5 m period-city-blocks CCCCCC b11",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1025-block-61d76e10e97ff501",
+     "c1729",
+     "18.6 m period-city-blocks CCCCCC b56",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1026-block-61d76e10e97ff501",
+     "1500",
+     "15.5 m period-city-blocks CCCCCC b11",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1026-block-61d76e10e97ff501",
+     "c1729",
+     "18.6 m period-city-blocks CCCCCC b56",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-1027-block-61d76e10e97ff501",
+     "1500",
+     "6.2 m period-city-blocks CCCCCC b11",
+     "6.2 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-1027-block-61d76e10e97ff501",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b56",
+     "9.3 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-15924-block-9dfb2199c8bb307c",
+     "1500",
+     "absent",
+     "15.5 m period-city-blocks CCCCCC b11"
+    ],
+    [
+     "roof-epfl1808-15924-block-9dfb2199c8bb307c",
+     "c1729",
+     "absent",
+     "18.6 m period-city-blocks CCCCCC b56"
+    ],
+    [
+     "roof-epfl1808-5608-way-31406-block-efd0bd334e673609",
+     "c1729",
+     "absent",
+     "6.2 m period-city-blocks CCCCCC b57"
+    ],
+    [
+     "roof-epfl1808-5608-way-586-block-efd0bd334e673609",
+     "c1729",
+     "9.3 m period-city-blocks CCCCCC b57",
+     "9.3 m period-city-blocks CCCCCC b57"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/continuity-route-2026-12.json",
+   "entry": "findings[5] bell-tower-roof-overlap",
+   "cause": "tower-volumes",
+   "outcome": "applied",
+   "detail": "The 9.74 m² of osm-20717560-38a9d00bae9546e7 inside campanile-epfl1808-15819 is a simple clip, and the same cause clears every other modern outline overlapping a tower volume in 1997 and Today, except beside parcel 14856 in Today (holds).",
+   "changes": [
+    [
+     "osm-18047380-a8a411566ec3f090",
+     "1997",
+     "9.67 m period-city-1997 CCCCCC y9",
+     "9.67 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-18047380-a8a411566ec3f090",
+     "today",
+     "9.67 m period-city-today CBCCCC t1",
+     "9.67 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-7aad62cd199cbb16",
+     "1997",
+     "9.93 m period-city-1997 CCCCCC y1",
+     "9.93 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-19269730-7aad62cd199cbb16",
+     "today",
+     "9.93 m period-city-today CBCCCC t1",
+     "9.93 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-19269730-88496c0519f0da8e",
+     "1997",
+     "13.58 m period-city-1997 CCCCCC y9",
+     "13.58 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269730-8aa949210b964557",
+     "1997",
+     "10.71 m period-city-1997 CCCCCC y9",
+     "10.71 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-19269730-8aa949210b964557",
+     "today",
+     "10.71 m period-city-today CBCCCC t1",
+     "10.71 m period-city-today CBCCCC t1"
+    ],
+    [
+     "osm-20223010-1bb264d8757bf4cf",
+     "1997",
+     "14.5 m period-city-1997 CCCCCC y0",
+     "14.5 m period-city-1997 CCCCCC y0"
+    ],
+    [
+     "osm-20223010-1bb264d8757bf4cf",
+     "today",
+     "14.5 m period-city-today CBCCCC t0",
+     "14.5 m period-city-today CBCCCC t0"
+    ],
+    [
+     "osm-20223010-54bfc881731a438c",
+     "1997",
+     "14.12 m period-city-1997 CCCCCC y9",
+     "14.12 m period-city-1997 CCCCCC y9"
+    ],
+    [
+     "osm-20717560-38a9d00bae9546e7",
+     "1997",
+     "13.53 m period-city-1997 CCCCCC y1",
+     "13.53 m period-city-1997 CCCCCC y1"
+    ],
+    [
+     "osm-20717560-38a9d00bae9546e7",
+     "today",
+     "13.53 m period-city-today CBCCCC t1",
+     "13.53 m period-city-today CBCCCC t1"
+    ]
+   ]
+  },
+  {
+   "source": "research/data/carried-back-height-checks.json",
+   "entry": "checks: epfl1808-6505 c1886, epfl1808-4374 c1886, osm-23828290-e5d7a6c83c9af12d c1863 (result fail)",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "A small input, research/data/period-city/height-overrides.json, gives each wall its height, the height grade in each edition, the photograph and the CTRN survey as its height sources and a bilingual note, which the bake writes as the height note and adds to the card’s note; the wall keeps its record otherwise. Palazzi Minotto and Barbarigo 17.2 m and Palazzo Bembo 18.9 m in 1846–1913: B in c. 1886, the edition of the Hallwyl photographs of 1883 and 1880–81, whose readings are sound (five levels counted against CTRN 2836139; the Gothic front level with the Dolfin Manin cornice and CTRN 2847603), and C in 1846, c. 1863 and 1913, to which it is carried for the unchanged Gothic fronts. The Giudecca fondamenta row 8.4 m in 1846–1913, C: the Rijksmuseum panorama of 1860–1881 is about a kilometre away, so it gives storeys for the row, not a height for one wall, and the height is the median eaves of the 12 CTRN records inside the outline.",
+   "changes": [
+    [
+     "epfl1808-4374",
+     "1846,c1863,1913",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "18.9 m epfl-1808-parcels CCCCCC p257"
+    ],
+    [
+     "epfl1808-4374",
+     "c1886",
+     "9.3 m epfl-1808-parcels CCCCCC p19",
+     "18.9 m epfl-1808-parcels CCBCCC p257"
+    ],
+    [
+     "epfl1808-6505",
+     "1846,c1863,1913",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "17.2 m epfl-1808-parcels CCCCCC p256"
+    ],
+    [
+     "epfl1808-6505",
+     "c1886",
+     "12.4 m epfl-1808-parcels CCCCCC p9",
+     "17.2 m epfl-1808-parcels CCBCCC p256"
+    ],
+    [
+     "osm-23828290-e5d7a6c83c9af12d",
+     "1846–1913",
+     "12.4 m period-city-typology CCCCDD s4",
+     "8.4 m period-city-typology CCCCDD s14"
+    ]
+   ]
+  },
+  {
+   "source": "research/data/period-city/modern-summary.json",
+   "entry": "city1997 attachment",
+   "cause": "pipeline-medians",
+   "outcome": "applied",
+   "detail": "Restoring the outlines beside San Stae, the Salute and the Redentore attaches 16 more CTRN records in 1997 (25,310 to 25,326) and moves the type and block medians that walls without a record of their own take: 13.1 to 13.14 m, 9.93 to 10.82 m and 8.45 to 8.34 m. No grade changes.",
+   "changes": [
+    [
+     "osm-1388006700-01534c03730679b8",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388006700-c4062ad48b74eeee",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388414470-80e08a8fde85bbe1",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388414470-9af35792af106c87",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388438570-08f92d28b0e6a782",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388438570-a80649499bea3733",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-1388438570-ec16f7a33c05ef6b",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-18047380-bea3403cfe045797",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-19269850-8f63d52bff5da220",
+     "1997",
+     "8.45 m period-city-1997 CCCCCC y27",
+     "8.34 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-19269990-29f7e2495dab44cd",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-19269990-55dba2dc75e5ec98",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-19269990-7d12b2b93aa272b9",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-19270040-33930369ba740883",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-19270040-fe4d9fbc854d19a0",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-20717560-6d04054484c6e6ba",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-20717560-923622d1846a227b",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-20717560-a1c10f4d0a3f1975",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-20717560-b6d9f45ee039e3b7",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y60",
+     "10.82 m period-city-1997 DDCDDD y60"
+    ],
+    [
+     "osm-20717560-c65322dd1bf1bacc",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-20901570-772a75566c814add",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-20901590-0206aeeb9aa1545a",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-20901590-27ad43ecc13200f5",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-20901590-3bc86551b1cd21f5",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-23757980-9e366a6097606679",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-23758130-4e817393f5011036",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-23758130-6578b66d05e976c4",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-23758130-748d375a1ba7d36c",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-23758130-ab590d35790bad5b",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-23758210-037309a5f8820ed2",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-23758210-62038d25704fc95a",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-23758210-738fc76e66233a2c",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-23758210-8fcc7be92bcb35df",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-23758210-c63174c2a885949d",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-560545670-51f036daf61210a9",
+     "1997",
+     "13.1 m period-city-1997 CCCCCC y27",
+     "13.14 m period-city-1997 CCCCCC y27"
+    ],
+    [
+     "osm-66393180-211bc5c74b3c3911",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-66393180-9c78ca9547879563",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ],
+    [
+     "osm-66393180-9d07364b1e96df21",
+     "1997",
+     "9.93 m period-city-1997 DDCDDD y27",
+     "10.82 m period-city-1997 DDCDDD y27"
+    ]
+   ]
+  },
+  {
+   "source": "research/data/period-city/church-rebuilds.json",
+   "entry": "c16d65d9",
+   "cause": "san-marcuola-card",
+   "outcome": "applied",
+   "detail": "The four earlier-church records of San Marcuola (e4, e84, e85, e86) give both start years of Massari’s rebuilding, 1728 by Corner and 1730 by the encyclopaedia, in place of “rebuilt from 1730”. Text only.",
+   "changes": [
+    [
+     "osm-1388003650-eb77f12c87d9143e",
+     "1500–c1729",
+     "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]",
+     "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]"
+    ],
+    [
+     "osm-1388008450-6c17ff8955fed05a",
+     "1500–c1729",
+     "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]",
+     "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]"
+    ],
+    [
+     "roof-epfl1808-15844-block-b0993cf24b8fd902",
+     "1500–c1729",
+     "9 m period-city-blocks CCCCCC e84 [san-marcuola-rebuilt]",
+     "9 m period-city-blocks CCCCCC e84 [san-marcuola-rebuilt]"
+    ],
+    [
+     "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+     "1500–c1729",
+     "9 m period-city-blocks CCCCCC e85 [san-marcuola-rebuilt]",
+     "9 m period-city-blocks CCCCCC e85 [san-marcuola-rebuilt]"
+    ],
+    [
+     "roof-epfl1808-15845-block-b0993cf24b8fd902",
+     "1500–c1729",
+     "9 m period-city-blocks CCCCCC e86 [san-marcuola-rebuilt]",
+     "9 m period-city-blocks CCCCCC e86 [san-marcuola-rebuilt]"
+    ]
+   ]
+  }
+ ],
+ "counts": {
+  "added": {
+   "features": 12,
+   "featureEditions": 31
+  },
+  "event": {
+   "features": 20,
+   "featureEditions": 20
+  },
+  "geometry": {
+   "features": 37,
+   "featureEditions": 109
+  },
+  "grade": {
+   "features": 2,
+   "featureEditions": 2
+  },
+  "height": {
+   "features": 43,
+   "featureEditions": 63
+  },
+  "removed": {
+   "features": 6,
+   "featureEditions": 15
+  },
+  "source": {
+   "features": 3,
+   "featureEditions": 12
+  },
+  "text": {
+   "features": 9,
+   "featureEditions": 27
+  }
+ },
+ "totals": {
+  "features": 119,
+  "featureEditions": 234
+ },
+ "perRow": {
+  "cannaregio/1500": {
+   "text": [
+    "osm-1388003650-eb77f12c87d9143e",
+    "osm-1388008450-6c17ff8955fed05a",
+    "roof-epfl1808-15844-block-b0993cf24b8fd902",
+    "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+    "roof-epfl1808-15845-block-b0993cf24b8fd902"
+   ]
+  },
+  "cannaregio/1846": {
+   "event": [
+    "epfl1808-13931",
+    "epfl1808-13934",
+    "epfl1808-13935",
+    "epfl1808-13939",
+    "epfl1808-13942",
+    "epfl1808-13943",
+    "epfl1808-13944",
+    "epfl1808-13945",
+    "epfl1808-13947",
+    "epfl1808-13948",
+    "epfl1808-13950",
+    "epfl1808-13951",
+    "epfl1808-13965",
+    "epfl1808-15869",
+    "epfl1808-15869-relation-563",
+    "epfl1808-15869-way-23336",
+    "epfl1808-15869-way-23540",
+    "epfl1808-15873-way-18307",
+    "epfl1808-15873-way-18308",
+    "epfl1808-unassigned-way-23559"
+   ],
+   "removed": [
+    "epfl1808-13941"
+   ]
+  },
+  "cannaregio/1913": {
+   "removed": [
+    "epfl1808-13941",
+    "epfl1808-13943"
+   ]
+  },
+  "cannaregio/1997": {
+   "geometry": [
+    "osm-19269730-7aad62cd199cbb16",
+    "osm-19269730-8aa949210b964557"
+   ]
+  },
+  "cannaregio/c1729": {
+   "text": [
+    "osm-1388003650-eb77f12c87d9143e",
+    "osm-1388008450-6c17ff8955fed05a",
+    "roof-epfl1808-15844-block-b0993cf24b8fd902",
+    "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+    "roof-epfl1808-15845-block-b0993cf24b8fd902"
+   ]
+  },
+  "cannaregio/c1863": {
+   "removed": [
+    "epfl1808-13941",
+    "epfl1808-13943"
+   ]
+  },
+  "cannaregio/c1886": {
+   "removed": [
+    "epfl1808-13941",
+    "epfl1808-13943"
+   ]
+  },
+  "cannaregio/today": {
+   "geometry": [
+    "osm-19269730-7aad62cd199cbb16",
+    "osm-19269730-8aa949210b964557"
+   ]
+  },
+  "dorsoduro/1846": {
+   "added": [
+    "epfl1808-5608-way-31406"
+   ],
+   "geometry": [
+    "epfl1808-16015",
+    "epfl1808-5608-way-586",
+    "epfl1808-5765"
+   ]
+  },
+  "dorsoduro/1913": {
+   "added": [
+    "epfl1808-5608-way-31406"
+   ],
+   "geometry": [
+    "epfl1808-16015",
+    "epfl1808-5608-way-586",
+    "epfl1808-5765"
+   ]
+  },
+  "dorsoduro/1997": {
+   "added": [
+    "osm-19269730-be7ca3fb069a1dab"
+   ],
+   "geometry": [
+    "osm-1388015090-5091efac9d583dfd",
+    "osm-18047380-a8a411566ec3f090",
+    "osm-19269730-43641e1626dac55f",
+    "osm-19269730-6bfe1bc016e5b557",
+    "osm-19269730-851620fa213be462"
+   ],
+   "height": [
+    "osm-1388006700-01534c03730679b8",
+    "osm-1388006700-c4062ad48b74eeee",
+    "osm-1388414470-80e08a8fde85bbe1",
+    "osm-1388414470-9af35792af106c87",
+    "osm-1388438570-08f92d28b0e6a782",
+    "osm-1388438570-a80649499bea3733",
+    "osm-1388438570-ec16f7a33c05ef6b",
+    "osm-18047380-bea3403cfe045797",
+    "osm-19270040-33930369ba740883",
+    "osm-19270040-fe4d9fbc854d19a0",
+    "osm-20901570-772a75566c814add",
+    "osm-20901590-0206aeeb9aa1545a",
+    "osm-23757980-9e366a6097606679",
+    "osm-23758210-037309a5f8820ed2",
+    "osm-23758210-62038d25704fc95a",
+    "osm-23758210-738fc76e66233a2c",
+    "osm-23758210-8fcc7be92bcb35df",
+    "osm-23758210-c63174c2a885949d",
+    "osm-560545670-51f036daf61210a9"
+   ]
+  },
+  "dorsoduro/c1729": {
+   "added": [
+    "roof-epfl1808-5608-way-31406-block-efd0bd334e673609"
+   ],
+   "geometry": [
+    "osm-19269730-6bfe1bc016e5b557",
+    "roof-epfl1808-5608-way-586-block-efd0bd334e673609"
+   ]
+  },
+  "dorsoduro/c1863": {
+   "added": [
+    "epfl1808-5608-way-31406"
+   ],
+   "geometry": [
+    "epfl1808-16015",
+    "epfl1808-5608-way-586",
+    "epfl1808-5765"
+   ]
+  },
+  "dorsoduro/c1886": {
+   "added": [
+    "epfl1808-5608-way-31406"
+   ],
+   "geometry": [
+    "epfl1808-16015",
+    "epfl1808-5608-way-586",
+    "epfl1808-5765"
+   ]
+  },
+  "dorsoduro/today": {
+   "added": [
+    "osm-19269730-be7ca3fb069a1dab"
+   ],
+   "geometry": [
+    "osm-1388015090-5091efac9d583dfd",
+    "osm-18047380-a8a411566ec3f090",
+    "osm-19269730-43641e1626dac55f",
+    "osm-19269730-6bfe1bc016e5b557",
+    "osm-19269730-851620fa213be462"
+   ]
+  },
+  "giudecca/1846": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "source": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "text": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ]
+  },
+  "giudecca/1913": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "source": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "text": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ]
+  },
+  "giudecca/1997": {
+   "added": [
+    "osm-20804210-f6726d0537930a01"
+   ],
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-8f63d52bff5da220",
+    "osm-19269850-a0fa32e2eb24a983"
+   ]
+  },
+  "giudecca/c1729": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983"
+   ],
+   "text": [
+    "osm-1388010670-43eb866cb603c690"
+   ]
+  },
+  "giudecca/c1863": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "source": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "text": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ]
+  },
+  "giudecca/c1886": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "source": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "text": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ]
+  },
+  "giudecca/today": {
+   "geometry": [
+    "osm-1388010670-43eb866cb603c690",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-23828290-631e6af086a09453"
+   ],
+   "height": [
+    "osm-19269850-a0fa32e2eb24a983"
+   ]
+  },
+  "san-marco/1846": {
+   "height": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "source": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "text": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ]
+  },
+  "san-marco/1913": {
+   "height": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "source": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "text": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ]
+  },
+  "san-marco/1997": {
+   "geometry": [
+    "osm-20223010-1bb264d8757bf4cf",
+    "osm-20717560-38a9d00bae9546e7"
+   ]
+  },
+  "san-marco/c1863": {
+   "height": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "source": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "text": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ]
+  },
+  "san-marco/c1886": {
+   "grade": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "height": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "source": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ],
+   "text": [
+    "epfl1808-4374",
+    "epfl1808-6505"
+   ]
+  },
+  "san-marco/today": {
+   "geometry": [
+    "osm-20223010-1bb264d8757bf4cf",
+    "osm-20717560-38a9d00bae9546e7"
+   ]
+  },
+  "san-polo/1997": {
+   "geometry": [
+    "osm-19269730-88496c0519f0da8e",
+    "osm-20223010-54bfc881731a438c"
+   ]
+  },
+  "santa-croce/1500": {
+   "added": [
+    "roof-epfl1808-1015-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1019-block-61d76e10e97ff501",
+    "roof-epfl1808-15924-block-9dfb2199c8bb307c"
+   ],
+   "geometry": [
+    "roof-epfl1808-1010-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1012-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1017-block-61d76e10e97ff501",
+    "roof-epfl1808-1018-block-61d76e10e97ff501",
+    "roof-epfl1808-1023-block-61d76e10e97ff501",
+    "roof-epfl1808-1025-block-61d76e10e97ff501",
+    "roof-epfl1808-1026-block-61d76e10e97ff501",
+    "roof-epfl1808-1027-block-61d76e10e97ff501"
+   ]
+  },
+  "santa-croce/1846": {
+   "added": [
+    "epfl1808-1014",
+    "epfl1808-1015",
+    "epfl1808-1019",
+    "epfl1808-15924"
+   ],
+   "geometry": [
+    "epfl1808-1010",
+    "epfl1808-1012",
+    "epfl1808-1017",
+    "epfl1808-1018",
+    "epfl1808-1023",
+    "epfl1808-1025",
+    "epfl1808-1026",
+    "epfl1808-1027"
+   ]
+  },
+  "santa-croce/1913": {
+   "added": [
+    "epfl1808-1014",
+    "epfl1808-1015",
+    "epfl1808-1019",
+    "epfl1808-15924"
+   ],
+   "geometry": [
+    "epfl1808-1010",
+    "epfl1808-1012",
+    "epfl1808-1017",
+    "epfl1808-1018",
+    "epfl1808-1023",
+    "epfl1808-1025",
+    "epfl1808-1026",
+    "epfl1808-1027",
+    "epfl1808-2706"
+   ],
+   "removed": [
+    "osm-18047380-7f226e4c69548c8c",
+    "osm-18047380-971572b36e8f495e",
+    "osm-18047380-9a2ed2e37e71f527",
+    "osm-18047380-c6a7c35a000da3e1"
+   ]
+  },
+  "santa-croce/1997": {
+   "geometry": [
+    "osm-19269730-0dea2483dbda9d5b",
+    "osm-19269730-915d4d7ee4f7cd3d"
+   ],
+   "height": [
+    "osm-19269730-915d4d7ee4f7cd3d",
+    "osm-19269990-29f7e2495dab44cd",
+    "osm-19269990-55dba2dc75e5ec98",
+    "osm-19269990-7d12b2b93aa272b9",
+    "osm-20717560-6d04054484c6e6ba",
+    "osm-20717560-923622d1846a227b",
+    "osm-20717560-a1c10f4d0a3f1975",
+    "osm-20717560-b6d9f45ee039e3b7",
+    "osm-20717560-c65322dd1bf1bacc",
+    "osm-20901590-27ad43ecc13200f5",
+    "osm-20901590-3bc86551b1cd21f5",
+    "osm-23758130-4e817393f5011036",
+    "osm-23758130-6578b66d05e976c4",
+    "osm-23758130-748d375a1ba7d36c",
+    "osm-23758130-ab590d35790bad5b",
+    "osm-66393180-211bc5c74b3c3911",
+    "osm-66393180-9c78ca9547879563",
+    "osm-66393180-9d07364b1e96df21"
+   ]
+  },
+  "santa-croce/c1729": {
+   "added": [
+    "roof-epfl1808-1014-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1015-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1019-block-61d76e10e97ff501",
+    "roof-epfl1808-15924-block-9dfb2199c8bb307c"
+   ],
+   "geometry": [
+    "roof-epfl1808-1010-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1012-block-9dfb2199c8bb307c",
+    "roof-epfl1808-1017-block-61d76e10e97ff501",
+    "roof-epfl1808-1018-block-61d76e10e97ff501",
+    "roof-epfl1808-1023-block-61d76e10e97ff501",
+    "roof-epfl1808-1025-block-61d76e10e97ff501",
+    "roof-epfl1808-1026-block-61d76e10e97ff501",
+    "roof-epfl1808-1027-block-61d76e10e97ff501"
+   ]
+  },
+  "santa-croce/c1863": {
+   "added": [
+    "epfl1808-1014",
+    "epfl1808-1015",
+    "epfl1808-1019",
+    "epfl1808-15924"
+   ],
+   "geometry": [
+    "epfl1808-1010",
+    "epfl1808-1012",
+    "epfl1808-1017",
+    "epfl1808-1018",
+    "epfl1808-1023",
+    "epfl1808-1025",
+    "epfl1808-1026",
+    "epfl1808-1027"
+   ]
+  },
+  "santa-croce/c1886": {
+   "added": [
+    "epfl1808-1014",
+    "epfl1808-1015",
+    "epfl1808-1019",
+    "epfl1808-15924"
+   ],
+   "geometry": [
+    "epfl1808-1010",
+    "epfl1808-1012",
+    "epfl1808-1017",
+    "epfl1808-1018",
+    "epfl1808-1023",
+    "epfl1808-1025",
+    "epfl1808-1026",
+    "epfl1808-1027",
+    "epfl1808-2706"
+   ],
+   "removed": [
+    "osm-18047380-7f226e4c69548c8c",
+    "osm-18047380-971572b36e8f495e",
+    "osm-18047380-9a2ed2e37e71f527",
+    "osm-18047380-c6a7c35a000da3e1"
+   ]
+  },
+  "santa-croce/today": {
+   "geometry": [
+    "osm-19269730-0dea2483dbda9d5b",
+    "osm-19269730-915d4d7ee4f7cd3d"
+   ]
+  }
+ },
+ "acceptedRowsTouched": {
+  "cannaregio/1500": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 5
+   },
+   "causes": [
+    "san-marcuola-card"
+   ]
+  },
+  "cannaregio/1846": {
+   "beyondText": true,
+   "kinds": [
+    "event",
+    "removed"
+   ],
+   "counts": {
+    "event": 20,
+    "removed": 1
+   },
+   "causes": [
+    "railway"
+   ]
+  },
+  "cannaregio/1913": {
+   "beyondText": true,
+   "kinds": [
+    "removed"
+   ],
+   "counts": {
+    "removed": 2
+   },
+   "causes": [
+    "railway"
+   ]
+  },
+  "cannaregio/1997": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "tower-volumes"
+   ]
+  },
+  "cannaregio/c1729": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 5
+   },
+   "causes": [
+    "san-marcuola-card"
+   ]
+  },
+  "cannaregio/c1863": {
+   "beyondText": true,
+   "kinds": [
+    "removed"
+   ],
+   "counts": {
+    "removed": 2
+   },
+   "causes": [
+    "railway"
+   ]
+  },
+  "cannaregio/c1886": {
+   "beyondText": true,
+   "kinds": [
+    "removed"
+   ],
+   "counts": {
+    "removed": 2
+   },
+   "causes": [
+    "railway"
+   ]
+  },
+  "cannaregio/today": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "tower-volumes"
+   ]
+  },
+  "dorsoduro/1846": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 3
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "dorsoduro/1913": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 3
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "dorsoduro/1997": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry",
+    "height"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 5,
+    "height": 19
+   },
+   "causes": [
+    "landmark-plans",
+    "pipeline-medians",
+    "tower-volumes"
+   ]
+  },
+  "dorsoduro/c1729": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 2
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "dorsoduro/c1863": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 3
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "dorsoduro/c1886": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 3
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "dorsoduro/today": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 5
+   },
+   "causes": [
+    "landmark-plans",
+    "tower-volumes"
+   ]
+  },
+  "giudecca/1846": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 3,
+    "source": 1,
+    "text": 2
+   },
+   "causes": [
+    "landmark-plans",
+    "photo-heights"
+   ]
+  },
+  "giudecca/1913": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 3,
+    "source": 1,
+    "text": 2
+   },
+   "causes": [
+    "landmark-plans",
+    "photo-heights"
+   ]
+  },
+  "giudecca/1997": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry",
+    "height"
+   ],
+   "counts": {
+    "added": 1,
+    "geometry": 3,
+    "height": 3
+   },
+   "causes": [
+    "landmark-plans",
+    "molino-stucky",
+    "pipeline-medians"
+   ]
+  },
+  "giudecca/c1729": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height",
+    "text"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 2,
+    "text": 1
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "giudecca/c1863": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 3,
+    "source": 1,
+    "text": 2
+   },
+   "causes": [
+    "landmark-plans",
+    "photo-heights"
+   ]
+  },
+  "giudecca/c1886": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 3,
+    "source": 1,
+    "text": 2
+   },
+   "causes": [
+    "landmark-plans",
+    "photo-heights"
+   ]
+  },
+  "giudecca/today": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height"
+   ],
+   "counts": {
+    "geometry": 3,
+    "height": 1
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "san-marco/1846": {
+   "beyondText": true,
+   "kinds": [
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "height": 2,
+    "source": 2,
+    "text": 2
+   },
+   "causes": [
+    "photo-heights"
+   ]
+  },
+  "san-marco/1913": {
+   "beyondText": true,
+   "kinds": [
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "height": 2,
+    "source": 2,
+    "text": 2
+   },
+   "causes": [
+    "photo-heights"
+   ]
+  },
+  "san-marco/1997": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "tower-volumes"
+   ]
+  },
+  "san-marco/c1863": {
+   "beyondText": true,
+   "kinds": [
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "height": 2,
+    "source": 2,
+    "text": 2
+   },
+   "causes": [
+    "photo-heights"
+   ]
+  },
+  "san-marco/c1886": {
+   "beyondText": true,
+   "kinds": [
+    "grade",
+    "height",
+    "source",
+    "text"
+   ],
+   "counts": {
+    "grade": 2,
+    "height": 2,
+    "source": 2,
+    "text": 2
+   },
+   "causes": [
+    "photo-heights"
+   ]
+  },
+  "san-marco/today": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "tower-volumes"
+   ]
+  },
+  "san-polo/1997": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "tower-volumes"
+   ]
+  },
+  "santa-croce/1500": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 3,
+    "geometry": 8
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "santa-croce/1846": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 4,
+    "geometry": 8
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "santa-croce/1913": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry",
+    "removed"
+   ],
+   "counts": {
+    "added": 4,
+    "geometry": 9,
+    "removed": 4
+   },
+   "causes": [
+    "landmark-plans",
+    "railway"
+   ]
+  },
+  "santa-croce/1997": {
+   "beyondText": true,
+   "kinds": [
+    "geometry",
+    "height"
+   ],
+   "counts": {
+    "geometry": 2,
+    "height": 18
+   },
+   "causes": [
+    "landmark-plans",
+    "pipeline-medians"
+   ]
+  },
+  "santa-croce/c1729": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 4,
+    "geometry": 8
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "santa-croce/c1863": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry"
+   ],
+   "counts": {
+    "added": 4,
+    "geometry": 8
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  },
+  "santa-croce/c1886": {
+   "beyondText": true,
+   "kinds": [
+    "added",
+    "geometry",
+    "removed"
+   ],
+   "counts": {
+    "added": 4,
+    "geometry": 9,
+    "removed": 4
+   },
+   "causes": [
+    "landmark-plans",
+    "railway"
+   ]
+  },
+  "santa-croce/today": {
+   "beyondText": true,
+   "kinds": [
+    "geometry"
+   ],
+   "counts": {
+    "geometry": 2
+   },
+   "causes": [
+    "landmark-plans"
+   ]
+  }
+ },
+ "renumbered": {
+  "p": 13764
+ },
+ "holds": [
+  {
+   "name": "No deck on the port line",
+   "ids": [
+    "rail-port-track-1"
+   ],
+   "reason": "The line still crosses about 107 m of water at the mouth of the Canale di Santa Chiara and 38 m at the head of the Canale Scomenzera, where the plans draw it on a narrow strip of ground and the bake draws the present water. A deck surface (rail-port-deck, c. 1886–1913) needs its own entry in src/evidence-revisions.js, which this wave may not edit; test/city-evidence.test.js requires one for every revision feature."
+  },
+  {
+   "name": "Lines of the plans not drawn",
+   "ids": [
+    "rail-port-track-0",
+    "rail-port-track-1"
+   ],
+   "reason": "The Molo di Ponente line is not drawn: that mole is water here in c. 1886 and 1913 (western-docks-before-twentieth-century-extensions). The Campo di Marte line stops where the modelled Santa Marta houses begin and does not reach the Magazzini Generali. The 1913 loop round the Forte della Stazione and the Stazione Marittima sidings are not drawn."
+  },
+  {
+   "name": "Yard tracks into the train shed",
+   "ids": [
+    "rail-yard-track-0",
+    "rail-yard-track-1",
+    "atlas-transport-2"
+   ],
+   "reason": "The yard tracks run into the schematic station shed of c. 1886 and 1913, as tracks into a train shed do. Kept."
+  },
+  {
+   "name": "Tower volume 14856 in Today",
+   "ids": [
+    "campanile-epfl1808-14856",
+    "osm-20223010-54bfc881731a438c",
+    "osm-19269730-88496c0519f0da8e"
+   ],
+   "reason": "Clearing the tower parcel changes the Today roof whose triangles src/rialto-coppi-faces.json keys for the Rialto coppi, so the 3.86 m² and 7.19 m² overlaps stay in Today until those faces are keyed again; 1997 is cleared. The same parcel overlaps osm-20223010-54bfc881731a438c by 3.86 m² in 1500 and c. 1729, editions the finding did not scan; clearing it there changed the pinned 1500 coppi faces too."
+  },
+  {
+   "name": "Molino Stucky height",
+   "ids": [
+    "osm-20804210-f6726d0537930a01"
+   ],
+   "reason": "The 11 m envelope stands in 1913 (D), 1997 (D) and Today, where its record grades it C because it agrees with the OpenStreetMap storey count, though the CTRN records inside the outline put the lower median of their eaves at 21.93 m. Today’s held massing and grade need a decision; bake-overrides.json modernKept still names the agreeing estimate for 1997, which the 1997 card supersedes."
+  },
+  {
+   "name": "Giudecca 1913 audit, draw 9",
+   "ids": [
+    "osm-1388010670-43eb866cb603c690"
+   ],
+   "reason": "The audit row (public/reviews/district-audits/giudecca-1913.json, ordinary[8]) and its card in src/giudecca-1913-audit.js describe the 24.7 m² fragment that the Redentore circle left, with the frozen anchor 18.57 m outside it. The building now stands whole: the anchor lies 4.01 m inside and the corrected target 2.00 m inside (test/giudecca-1913-audit.test.js updated). The row and the card text need updating by the coordinator. The restored building takes the storey rule’s four storeys, 12.4 m, in c. 1729–1913, against 4.9 m from CTRN in 1997 and Today; no dated view of it was read."
+  },
+  {
+   "name": "Editions without a photograph reading",
+   "ids": [
+    "epfl1808-6505",
+    "epfl1808-4374",
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "reason": "The 1500 and c. 1729 roof units of the two palazzi and the Giudecca row in 1500 and c. 1729 keep their earlier heights: no view of those dates was read. The rows of research/data/carried-back-height-checks.json still record the fixes as proposed."
+  },
+  {
+   "name": "Circles kept in 1500",
+   "ids": [
+    "santa-maria-della-salute",
+    "il-redentore"
+   ],
+   "reason": "In 1500 the Trinità model stands at the Salute and no model at the Redentore, so the 39 m and 34 m circles still clear those sites in 1500."
+  },
+  {
+   "name": "Findings that are not bake inputs",
+   "ids": [
+    "dogana-belvedere-only-c1729",
+    "ordinary-bridges-c1729-1997"
+   ],
+   "reason": "The Dogana belvedere is drawn by src/reconstruction.js and the ordinary bridges need a dated reading; neither is an input of this bake."
+  }
+ ],
+ "selfCheck": {
+  "scope": "Every changed wall–edition of the bake, not a sample.",
+  "automated": {
+   "script": "Scratch checks, not committed: the base commit’s code baked from 23bb810d and compared with its committed tiles (only the San Marcuola records differ); the base and I10 intermediates compared wall by wall with each evidence key resolved to its record; each changed wall assigned to its area by its largest overlap with research/data/production-areas.geojson; every track sampled every metre against the walls of its editions; every wall vertex tested against the model plans; tower volumes tested against the walls of their editions. The committed test/i10-rebake.test.js repeats the track, model, tower, Stucky and height checks on the z16 tiles and fails on the base commit’s tiles.",
+   "counts": {
+    "wallEditions": 234,
+    "features": 119,
+    "renumbered": 13764
+   },
+   "failures": {}
+  },
+  "visual": "The cameras of the continuity record for each finding were opened before and after in Google Chrome (Playwright, headless, 1280 × 800) against the local build: the port line runs on open ground past the hospital and the Scomenzera holds no track; the Stucky stands in 1997; the walls beside San Stae, the Salute and the Redentore end straight at the models. Screenshots are not committed."
+ }
+}
