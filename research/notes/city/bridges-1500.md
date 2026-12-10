@@ -90,6 +90,6 @@ Medium confidence means the print clearly draws the bridge and the identificatio
 
 1. Take the area’s holds and the VPC numbered entries that fall in it. Read them on the museum’s full-resolution TIFF, four times the shipped level 13, where the small bridges of northern Cannaregio should be legible. [Source TIFF](https://openaccess-cdn.clevelandart.org/1949.565/1949.565_full.tif)
 2. Register the area’s sheet locally first: a few labelled churches in the same sheet give a much closer transfer than the citywide fit.
-3. For each bridge confirmed on the print, identify the present-day crossing by name or surroundings, then move the record from `holds` to `bridges` in the area’s file with its feature id, `lonLat`, the proof pixel read and the three grades with reasoning.
+3. For each bridge confirmed on the print, identify the present-day crossing by name or surroundings, then move the record from `holds` to `bridges` in the area’s file with its feature id, `lonLat`, the proof pixel read and the seven attribute grades (position, footprint, height, roof, material, colour and date), each with its reasoning in English and Italian.
 4. Record a bridge over a canal filled since 1500 as a hold with reason `no-present-outline`. Never draw a bridge on a canal cut after 1500.
 5. Run `node --test test/bridges-1500.test.js`. The test checks the fields, the basemap feature and position, the layer filter, the canal cuts and the landmark crossings. The change needs no re-bake: the bake does not read these files.
