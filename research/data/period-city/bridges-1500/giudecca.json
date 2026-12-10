@@ -4,50 +4,50 @@
   "edition": "1500",
   "bridges": [
     {
-      "id": "ponte-de-la-croce",
-      "name": "Ponte de la Croce",
+      "id": "ponte-di-san-biagio",
+      "name": "Ponte di San Biagio",
       "features": [
-        5836987022
+        5775723462
       ],
       "lonLat": [
-        12.333677,
-        45.425376
+        12.320507,
+        45.428205
       ],
-      "vpc": "39",
+      "vpc": "1811",
       "pixel": [
-        678,
-        1430
+        182,
+        1300
       ],
       "print": {
-        "material": "unclear",
-        "profile": "arched",
-        "parapets": "unclear"
+        "material": "timber",
+        "profile": "flat",
+        "parapets": "rails"
       },
       "reading": {
-        "en": "An arch over the canal just west of the bell tower the woodcut labels S. + (Santa Croce) on the Giudecca, with a fenced garden beyond it.",
-        "it": "Un arco sul rio appena a ovest del campanile che la xilografia indica come S. + (Santa Croce) alla Giudecca, con un orto recintato oltre."
+        "en": "A long, flat timber deck on piles with a rail, across the canal mouth at the west end of the Giudecca, immediately west of the San Biagio ranges with their arcaded court and wellhead. It is the San Biagio crossing of the Giudecca notes. The print draws it far longer than today’s 15 m bridge. VPC numbers it K5.",
+        "it": "Un lungo impalcato piano in legno su pali, con ringhiera, sulla bocca del rio all’estremità occidentale della Giudecca, subito a ovest dei corpi di San Biagio con la corte porticata e la vera da pozzo. È il ponte di San Biagio delle note sulla Giudecca. La stampa lo disegna molto più lungo del ponte attuale di 15 m. Il VPC lo numera K5."
       },
-      "confidence": "high",
+      "confidence": "medium",
       "grades": {
         "position": {
           "grade": "C",
           "reason": {
-            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
-            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
           }
         },
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
-            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and draws the deck far longer than today’s bridge, but it gives no measured span or width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e disegna l’impalcato molto più lungo del ponte attuale, ma non dà luce né larghezza misurate, quindi si assume che l’impronta del 1500 coincida con quella attuale."
           }
         },
         "height": {
           "grade": "C",
           "reason": {
-            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
-            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+            "en": "The print shows a flat deck on piles but gives no measurement. The low rise is illustrative.",
+            "it": "La stampa mostra un impalcato piano su pali ma non dà misure. La lieve alzata è indicativa."
           }
         },
         "roof": {
@@ -58,10 +58,10 @@
           }
         },
         "material": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
-            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+            "en": "The woodcut shows a thin, flat deck on piles with no arch beneath it, read as timber. The first Venetian bridges were flat timber decks on piles without steps. The height and width are illustrative.",
+            "it": "La xilografia mostra un impalcato sottile e piano su pali, senza arco, letto come legno. I primi ponti veneziani erano impalcati piani in legno su pali, senza gradini. Altezza e larghezza sono indicative."
           }
         },
         "colour": {
@@ -81,5 +81,25 @@
       }
     }
   ],
-  "holds": []
+  "holds": [
+    {
+      "id": "vpc-39",
+      "name": "Ponte de la Croce",
+      "vpc": "39",
+      "pixel": [
+        678,
+        1430
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws one arch over a canal mouth on the Giudecca at proof pixel [678, 1430], just west of a spired bell tower under the inscription S +. Levi (1890, p. 28) and the atlas’s bell-tower readings take that tower for Santa Croce della Giudecca, which would make the arch the Ponte de la Croce (5836987022). The atlas’s Giudecca frontage study names the crossing there the Sant’Eufemia crossing, and its 1500 Sant’Eufemia bell-tower model takes the spire for Sant’Eufemia’s. The arch’s place along the island fits that reading, which would make it the Ponte Santa Eufemia (5775723452), about 800 m west. The arch is held until the tower is settled.",
+        "it": "La stampa disegna un arco sullo sbocco di un rio alla Giudecca al pixel [678, 1430] della prova, appena a ovest di un campanile cuspidato sotto l’iscrizione S +. Levi (1890, p. 28) e le letture dei campanili dell’atlante vi riconoscono Santa Croce della Giudecca, e l’arco sarebbe allora il ponte de la Croce (5836987022). Lo studio dei fronti della Giudecca dell’atlante chiama quell’attraversamento ponte di Sant’Eufemia, e il suo modello del campanile di Sant’Eufemia del 1500 vi riconosce la cuspide di Sant’Eufemia. La posizione dell’arco lungo l’isola si accorda con questa lettura: sarebbe allora il ponte Santa Eufemia (5775723452), circa 800 m a ovest. L’arco resta sospeso finché il campanile non è chiarito."
+      },
+      "candidates": [
+        5836987022,
+        5775723452
+      ]
+    }
+  ]
 }
