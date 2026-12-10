@@ -8,8 +8,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The ASVe map of 27 March 1590 of the properties along the lagoon from the Sacca della Misericordia to the Arsenale, drawn for the building of the Fondamente Nuove (Miscellanea mappe 1042, scale 100 passi to 60 mm), has a catalogue record but no image online. It is the dated companion to the undated Laguna dis. 150 and could date the shore that drawing shows.",
-      "it": "La mappa dell’ASVe del 27 marzo 1590 dei beni lungo la laguna dalla Sacca della Misericordia all’Arsenale, disegnata per la costruzione delle Fondamente Nuove (Miscellanea mappe 1042, scala di 100 passi per 60 mm), ha una scheda di catalogo ma nessuna immagine in rete. È la compagna datata del disegno Laguna 150, che non ha data, e potrebbe datare la riva che quel disegno mostra."
+      "en": "The ASVe map of 27 March 1590 of the properties along the lagoon from the Sacca della Misericordia to the Arsenale, drawn for the building of the Fondamente Nuove (Miscellanea mappe 1042, scale 100 passi to 60 mm), has a catalogue record but no image online. By the catalogue’s description it covers the same reach as the undated Laguna dis. 150, so it could date the shore that drawing shows.",
+      "it": "La mappa dell’ASVe del 27 marzo 1590 dei beni lungo la laguna dalla Sacca della Misericordia all’Arsenale, disegnata per la costruzione delle Fondamente Nuove (Miscellanea mappe 1042, scala di 100 passi per 60 mm), ha una scheda di catalogo ma nessuna immagine in rete. Secondo la descrizione del catalogo copre lo stesso tratto del disegno Laguna 150, che non ha data, e potrebbe quindi datare la riva che quel disegno mostra."
     },
     "settle": {
       "en": "A reproduction of Miscellanea mappe 1042 with written permission, compared with Laguna dis. 150.",
@@ -28,8 +28,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Savi ed esecutori alle acque, Disegni, Laguna, dis. 150 is a scaled sixteenth-century plan of the north edge from the Arsenal to the Sacca della Misericordia. It shows the properties’ red edges, the Crociferi among them, behind a straight line that reads as the planned quay. It can be viewed in the ASVe catalogue but has not been registered, and it is dated only to the sixteenth century.",
-      "it": "Il disegno Laguna 150 dei Savi ed esecutori alle acque è una pianta cinquecentesca in scala del margine nord dall’Arsenale alla Sacca della Misericordia. Mostra in rosso i confini delle proprietà, tra cui quella dei Crociferi, dietro una linea diritta che si legge come la fondamenta in progetto. Si può vedere nel catalogo dell’ASVe ma non è stato georeferenziato, ed è datato solo al secolo XVI."
+      "en": "Savi ed esecutori alle acque, Disegni, Laguna, dis. 150 is a scaled sixteenth-century plan of the north edge from the Arsenal to the Sacca della Misericordia. It shows the properties’ red edges, the Crociferi among them. A straight line that reads as the planned quay runs in front of them only from the Rio di Santa Giustina to the Sacca; from the Arsenal past San Francesco della Vigna and the Santa Giustina nuns the edges meet the water with no line. It can be viewed in the ASVe catalogue but has not been registered, and it is dated only to the sixteenth century.",
+      "it": "Il disegno Laguna 150 dei Savi ed esecutori alle acque è una pianta cinquecentesca in scala del margine nord dall’Arsenale alla Sacca della Misericordia. Mostra in rosso i confini delle proprietà, tra cui quella dei Crociferi. Una linea diritta che si legge come la fondamenta in progetto corre davanti a essi solo dal rio di Santa Giustina alla Sacca; dall’Arsenale, oltre San Francesco della Vigna e le monache di Santa Giustina, i confini toccano l’acqua senza alcuna linea. Si può vedere nel catalogo dell’ASVe ma non è stato georeferenziato, ed è datato solo al secolo XVI."
     },
     "settle": {
       "en": "A registration of the drawing’s red edges with held-out residuals, a date from Miscellanea mappe 1042 or the Savi ed esecutori alle acque papers, and the archive’s permission to publish geometry drawn from it.",
@@ -86,7 +86,6 @@
   {
     "id": "cannaregio-reg-scalzi-1650-front",
     "areaEditions": [
-      "cannaregio/1500",
       "cannaregio/c1729"
     ],
     "places": [
@@ -95,11 +94,11 @@
     "status": "source",
     "text": {
       "en": "Lorenzo Borlini’s Piovego sheet of 18 January 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) sets the front the Discalced Carmelites were about to build on the Santa Lucia fondamenta back from the Grand Canal by about 18, 19 and 17 Venetian feet at the left corner, the centre and the right corner. The inch figures are uncertain, and the line has not been placed on the map or compared with the present façade of 1683–89.",
-      "it": "Il foglio del Piovego di Lorenzo Borlini del 18 gennaio 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) arretra dal Canal Grande la facciata che i Carmelitani Scalzi stavano per costruire sulla fondamenta di Santa Lucia di circa 18, 19 e 17 piedi veneti all’angolo sinistro, al centro e all’angolo destro. Le frazioni sono incerte, e la linea non è stata collocata sulla mappa né confrontata con la facciata attuale del 1683–89."
+      "it": "Il foglio del Piovego di Lorenzo Borlini del 18 gennaio 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) colloca a circa 18, 19 e 17 piedi veneti dal bordo del Canal Grande, all’angolo sinistro, al centro e all’angolo destro, la facciata che i Carmelitani Scalzi stavano per costruire sulla fondamenta di Santa Lucia. Le once sono incerte, e la linea non è stata collocata sulla mappa né confrontata con la facciata attuale del 1683–89."
     },
     "settle": {
       "en": "A palaeographic reading of the three distances and a comparison with the fondamenta in front of the Scalzi on Ughi’s plan and today.",
-      "it": "Una lettura paleografica delle tre distanze e un confronto con la fondamenta davanti agli Scalzi nella pianta di Ughi e oggi."
+      "it": "Una lettura paleografica delle tre distanze e un confronto con la fondamenta davanti agli Scalzi nella pianta di Ughi e in quella attuale."
     },
     "notes": [
       "research/notes/registers/cannaregio.md"
