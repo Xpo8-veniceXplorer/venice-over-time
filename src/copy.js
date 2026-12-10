@@ -54,6 +54,8 @@ export const copy = {
     coverage: 'Beyond the surviving map image, the muted map shows the modern lagoon.',
     outside: 'The map centre is outside the surviving map image. The muted map shows the modern lagoon.',
     outsideModel: 'The map centre is outside the modelled area. The muted map shows the modern lagoon.',
+    outsideToday: 'Today’s 3D city covers the historic centre. Beyond it, the Today side shows the modern lagoon.',
+    splitLost: 'This device could not draw both cities, so the split with Today has closed.',
     retry: 'Retry',
     reader: 'Read the landmark index',
     return: 'Back to the map',
@@ -215,6 +217,8 @@ export const copy = {
       'Il centro della mappa è fuori dall’area coperta dalla carta storica. I colori tenui mostrano la laguna attuale.',
     outsideModel:
       'Il centro della mappa è fuori dall’area ricostruita. I colori tenui mostrano la laguna attuale.',
+    outsideToday: 'La città 3D di oggi copre il centro storico. Oltre, il lato di oggi mostra la laguna attuale.',
+    splitLost: 'Questo dispositivo non riesce a disegnare entrambe le città, quindi il confronto con oggi si è chiuso.',
     retry: 'Riprova',
     reader: 'Leggi l’indice dei luoghi',
     return: 'Torna alla mappa',

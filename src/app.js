@@ -305,15 +305,16 @@ function mapStatus(code) {
       ? ' <button data-source>' + t.openSource + '</button>'
       : ` <a href="${h(source)}" target="_blank" rel="noopener">${t.openSource}</a>`
   }
-  $('divider').hidden = state.view !== 'split' || fallback
+  const todaySplit = state.view === '3d' && state.todaySplit && era.id !== 'today'
+  $('divider').hidden = (state.view !== 'split' && !todaySplit) || fallback
   $('historic-tag').hidden =
     !['3d', 'flat', 'split', 'historic'].includes(state.view) || fallback
-  $('today-tag').hidden = !['today', 'split'].includes(state.view) && !fallback
+  $('today-tag').hidden = !['today', 'split'].includes(state.view) && !todaySplit && !fallback
   $('map-status').hidden = !code
   $('map-status').innerHTML = code
     ? h(era.mode === 'early' && ['baseFailed', 'cityFailed'].includes(code) ? t.early.mapFailed : t[code]) +
       sourceAction +
-      (['outside', 'outsideModel'].includes(code)
+      (['outside', 'outsideModel', 'outsideToday'].includes(code)
         ? ''
         : ' <button data-retry>' +
           t.retry +
@@ -405,8 +406,10 @@ async function renderMap() {
       }
       const early = era.mode === 'early' || state.terrainReference
       const legacyCity = city && !early
+      const todaySplit = city && state.todaySplit && era.id !== 'today'
       const earlyDetails = city && !state.terrainReference && ['c540', 'c840', 'c1200', 'c1346'].includes(era.id)
-      if (!geography || (early && !earlyRenderer) || (legacyCity && !reconstruction) || (earlyDetails && !earlyReconstruction)) {
+      if (!geography || (early && !earlyRenderer) || ((legacyCity || todaySplit) && !reconstruction) ||
+          (earlyDetails && !earlyReconstruction)) {
         if (map) map.waitForScene()
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
@@ -416,7 +419,7 @@ async function renderMap() {
             ([module, { withRelief }]) => (earlyRenderer = {
               ...module, earlyStyle: (eraId, options) => withRelief(module.earlyStyle(eraId, options), eraId, options),
             }))),
-          legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
+          (legacyCity || todaySplit) && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
           // A failed load leaves the map usable and each record entry point retries.
           legacyCity && !inspector && loadInspector().catch(error => console.error(error)),
@@ -431,6 +434,8 @@ async function renderMap() {
         cityStyle: legacyCity ? reconstruction.cityStyle : undefined,
         createPeriodSceneLayer: legacyCity ? reconstruction.createPeriodSceneLayer
           : earlyDetails ? earlyReconstruction.createPeriodSceneLayer : undefined,
+        today: todaySplit
+          ? { cityStyle: reconstruction.cityStyle, createPeriodSceneLayer: reconstruction.createPeriodSceneLayer } : undefined,
       }
       if (map) {
         map.update(state, era, visiblePlaces, renderers)
@@ -445,6 +450,13 @@ async function renderMap() {
         renderers,
         onSelect: selectPlace,
         onStatus: mapStatus,
+        onSplitLost() {
+          if (!state.todaySplit) return
+          state.todaySplit = false
+          $('notice').textContent = t.splitLost
+          record(false)
+          refresh()
+        },
         onInspect(layer, properties, opener) {
           if (layer === 'bovolo-courtyard') return openBovolo()
           if (layer === 'early-site') return openEarlyReview(properties.id)
