@@ -89,6 +89,83 @@
 .woodcut-pin:hover .woodcut-pin-name,
 .woodcut-pin:focus-visible .woodcut-pin-name { opacity: 1; }
 
+/* Present-day names on the print: a search and a toggle under the print tools, with the status note below. */
+.woodcut-side {
+  position: absolute; z-index: 1; inset-block-start: 62px; inset-inline-end: 14px;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  width: min(272px, calc(100% - 28px)); pointer-events: none;
+}
+@media (min-width: 761px) {
+  .woodcut-side { inset-block-start: 66px; inset-inline-end: calc(var(--right) + 29px); }
+}
+.woodcut-side > * { pointer-events: auto; }
+.woodcut-side .woodcut-note { position: static; }
+.woodcut-find {
+  box-sizing: border-box; width: 100%; padding: 6px; border-radius: 16px;
+  background: var(--chrome); color: #2f3a37; box-shadow: 0 5px 24px #2a261f22, 0 1px 4px #2a261f1c;
+}
+.woodcut-find-row { display: flex; gap: 6px; }
+.woodcut-search {
+  display: flex; flex: 1; min-width: 0; align-items: center; gap: 6px; padding: 0 9px;
+  border: 1px solid var(--hairline); border-radius: 11px; background: #fff;
+}
+.woodcut-search:focus-within { outline: 3px solid #126baf; outline-offset: 1px; }
+.woodcut-search .icon { flex: none; width: 15px; height: 15px; color: #6b6355; }
+.woodcut-search input {
+  width: 100%; min-width: 0; height: 34px; border: 0; background: transparent; color: var(--ink);
+  font: inherit; font-size: 12.5px;
+}
+.woodcut-search input:focus-visible { outline: none; }
+.woodcut-names {
+  appearance: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px;
+  border: 1px solid var(--hairline); border-radius: 11px; background: #fff; color: #095b5e;
+  font: inherit; font-size: 12px; font-weight: 750; cursor: pointer;
+}
+.woodcut-names .icon { width: 15px; height: 15px; }
+.woodcut-names[aria-pressed="true"] { border-color: #0e7478; background: #0e7478; color: #fff; }
+.woodcut-names:disabled { background: #fff; border-color: var(--hairline); color: #8fa3a2; cursor: default; }
+.woodcut-names:focus-visible { outline: 3px solid #126baf; outline-offset: 1px; }
+.woodcut-results {
+  max-height: min(300px, 45cqh); margin: 6px 0 0; padding: 0; overflow: auto; list-style: none;
+  color: #5b5346; font-size: 12px;
+}
+.woodcut-results li:not(:has(button)) { padding: 6px 9px; }
+.woodcut-results button {
+  display: block; width: 100%; padding: 7px 9px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 650; line-height: 1.3; text-align: start; cursor: pointer;
+}
+.woodcut-results button:is(:hover, :focus-visible) { background: #f3efe6; }
+.woodcut-results button:focus-visible { outline: 2px solid #126baf; outline-offset: -2px; }
+.woodcut-names-credit {
+  display: block; padding: 5px 4px 0; color: #6b5b43; font-size: 9.5px; line-height: 1.35; text-decoration: none;
+}
+.woodcut-names-credit:hover { text-decoration: underline; }
+.woodcut-closer { display: block; padding: 6px 4px 0; color: #4a4134; font-size: 11px; font-weight: 650; }
+.woodcut-closer[hidden] { display: none; }
+.woodcut-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Each label is a small pill whose dot marks the traced feature; the dot's colour gives its kind. */
+.woodcut-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.woodcut-label {
+  --dot: #7a5a2e;
+  position: absolute; inset-block-start: 0; left: 0; display: flex; align-items: center; gap: 4px;
+  box-sizing: border-box; height: 20px; padding: 0 7px 0 4px; border-radius: 10px;
+  background: #fffdf8e6; color: #2b2620; box-shadow: 0 1px 3px #2a261f40;
+  font-size: 11px; font-weight: 650; letter-spacing: -0.005em; line-height: 1; white-space: nowrap;
+}
+.woodcut-label::before {
+  content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot);
+  box-shadow: 0 0 0 1px #fffdf8;
+}
+.woodcut-label:is([data-type="church"], [data-type="convent"], [data-type="scuola"]) { --dot: #9b3d24; }
+.woodcut-label:is([data-type="canal"], [data-type="filled-canal"], [data-type="bridge"]) { --dot: #0e6a78; }
+.woodcut-label:is([data-type="campo"], [data-type="wellhead"], [data-type="flagstaff"]) { --dot: #56632f; }
+.woodcut-label[data-type="peak"] { --dot: #5b6170; }
+.woodcut-label[data-type="convent"]::before { border-radius: 1.5px; }
+.woodcut-label[data-type="bell-tower"]::before { width: 4px; height: 10px; border-radius: 1px; --dot: #9b3d24; }
+.woodcut-label.is-chosen { z-index: 1; background: #a84a30; color: #fff; box-shadow: 0 0 0 4px #a84a3033, 0 2px 6px #503a2e80; }
+.woodcut-label.is-chosen::before { background: #fff; box-shadow: none; }
+
 .woodcut-locator {
   inset-block-end: 46px; inset-inline-start: 14px; width: min(214px, 58%); overflow: hidden;
   border-radius: 16px;

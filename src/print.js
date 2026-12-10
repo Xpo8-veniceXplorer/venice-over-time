@@ -1,5 +1,6 @@
 import OpenSeadragon from 'openseadragon'
 import woodcutControls from '../research/data/woodcut-controls.json' with { type: 'json' }
+import woodcutLabels from '../research/data/woodcut-labels.json' with { type: 'json' }
 import { modernStyle } from './modern.js'
 import { releasePath } from './release-path.js'
 import { icon } from './markup.js'
@@ -11,6 +12,16 @@ const points = controls.filter(({ marker }) => marker).map(({ id, name, pixel: [
   id, name, x: x / proof.width, y: y / proof.height,
 }))
 
+// Present-day names traced by the Venice Project Center (research/data/woodcut-labels.json). Labels of a lower
+// tier come first and win where two would overlap. Each tier appears once the print is shown at least this
+// many screen pixels per proof pixel, so the whole print keeps only its main churches.
+const tierScale = [0.5, 1, 1.8]
+const tiers = { church: 0, scuola: 0, canal: 1, 'bell-tower': 1, convent: 1, campo: 1, peak: 2, bridge: 2, 'filled-canal': 2, wellhead: 2, flagstaff: 2 }
+const mainCanals = new Set(['Grand Canal', 'Cannaregio Canal'])
+const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '').toLowerCase()
+// On the print a church, convent or bell tower shows only its dedication; the dot's shape gives the kind.
+const dedication = /^(?:(?:Church|Convent|Bell tower) of (?:the )?|(?:Chiesa|Convento|Campanile) (?:di|dei|della|delle|del|dello) |(?:Chiesa|Convento|Campanile) dell')/
+
 const words = {
   en: {
     print: '1500 woodcut of Venice. Use the arrow keys to pan and + or − to zoom.',
@@ -18,6 +29,9 @@ const words = {
     locator: 'Modern locator', link: 'Open in OpenStreetMap', unknown: 'Unlocated on this print',
     failed: 'Print detail unavailable.', mapFailed: 'Modern map unavailable.',
     alt: 'Six-sheet bird’s-eye woodcut of Venice, seen from the lagoon toward the Alps.',
+    names: 'Names', namesTitle: 'Show present-day names on the print', find: 'Find a name on the print',
+    findShort: 'Find a name', none: 'No names match.', shown: 'Shown on the print:', closer: 'Zoom in to read the names.',
+    namesCredit: 'Present-day names · Venice Project Center · CC0',
   },
   it: {
     print: 'Xilografia di Venezia del 1500. Sposta la veduta con le frecce e usa + o − per lo zoom.',
@@ -25,6 +39,9 @@ const words = {
     locator: 'Mappa di oggi', link: 'Apri in OpenStreetMap', unknown: 'Posizione sulla stampa non identificata',
     failed: 'Dettaglio della stampa non disponibile.', mapFailed: 'Mappa di oggi non disponibile.',
     alt: 'Veduta di Venezia a volo d’uccello in sei fogli, dalla laguna verso le Alpi.',
+    names: 'Nomi', namesTitle: 'Mostra sulla stampa i nomi di oggi', find: 'Cerca un nome sulla stampa',
+    findShort: 'Cerca un nome', none: 'Nessun nome corrisponde.', shown: 'Mostrato sulla stampa:', closer: 'Ingrandisci per leggere i nomi.',
+    namesCredit: 'Nomi di oggi · Venice Project Center · CC0',
   },
 }
 
@@ -40,13 +57,25 @@ export function mountPrint(container, {place, locale, onSelect}) {
       <button type="button" disabled data-zoom="0.625" aria-label="${t.zoomOut}" title="${t.zoomOut}">${icon('minus')}</button>
       <button type="button" disabled data-fit>${icon('fit')}<span>${t.fit}</span></button>
     </div>
+    <div class="woodcut-side">
+      <div class="woodcut-find">
+        <div class="woodcut-find-row">
+          <label class="woodcut-search">${icon('search')}<input type="search" disabled autocomplete="off" spellcheck="false" placeholder="${t.findShort}" aria-label="${t.find}"></label>
+          <button type="button" class="woodcut-names" disabled aria-pressed="true" title="${t.namesTitle}">${icon('list')}<span>${t.names}</span></button>
+        </div>
+        <ul class="woodcut-results" hidden></ul>
+        <small class="woodcut-closer" hidden>${t.closer}</small>
+        <a class="woodcut-names-credit" href="https://github.com/veniceprojectcenter/VPC_Cartography" target="_blank" rel="noreferrer">${t.namesCredit}</a>
+        <div class="woodcut-live" role="status"></div>
+      </div>
+      <p class="woodcut-note" role="status" hidden></p>
+    </div>
     <details class="woodcut-locator">
       <summary>${icon('near')}<span>${t.locator}</span></summary>
       <div class="woodcut-map"></div>
       <a class="woodcut-place" target="_blank" rel="noreferrer"></a>
       <small class="woodcut-map-credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a></small>
     </details>
-    <p class="woodcut-note" role="status" hidden></p>
     <a class="woodcut-credit" href="https://www.clevelandart.org/art/1949.565" target="_blank" rel="noreferrer">Jacopo de’ Barbari · Cleveland Museum of Art · CC0</a>`
   container.replaceChildren(root)
 
@@ -58,6 +87,22 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const mapHost = locator.querySelector('div')
   const placeLink = /** @type {HTMLAnchorElement} */ (locator.querySelector('.woodcut-place'))
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const find = root.querySelector('.woodcut-find')
+  const query = /** @type {HTMLInputElement} */ (find.querySelector('input'))
+  const namesButton = /** @type {HTMLButtonElement} */ (find.querySelector('.woodcut-names'))
+  const results = find.querySelector('ul')
+  const live = find.querySelector('.woodcut-live')
+  const closer = /** @type {HTMLElement} */ (find.querySelector('.woodcut-closer'))
+  const labels = woodcutLabels.labels.map(label => ({
+    ...label, text: label.name[locale] ?? label.name.en, key: fold(label.name.en + ' ' + label.name.it),
+    short: (label.name[locale] ?? label.name.en).replace(dedication, ''),
+    tier: mainCanals.has(label.name.en) || label.vpc === '1217' ? 0 : tiers[label.type],
+    element: /** @type {HTMLSpanElement | null} */ (null), location: null, point: null, width: 0,
+  })).sort((a, b) => a.tier - b.tier)
+  /** @type {HTMLDivElement | null} */
+  let layer = null
+  let namesOn = true
+  let chosenLabel = null
   let selected = place
   let disposed = false
   let map
@@ -137,6 +182,121 @@ export function mountPrint(container, {place, locale, onSelect}) {
     positionPins()
   }
 
+  // Labels keep clear of each other and of the visible pins, in tier order. A label chosen in the search
+  // always shows, even with the names turned off.
+  function layoutLabels() {
+    if (!layer) return
+    const scale = viewer.world.getItemAt(0).viewportToImageZoom(viewer.viewport.getZoom(true)) * 8192 / proof.width
+    const { clientWidth: width, clientHeight: height } = viewer.container
+    const shown = labels.filter(label => {
+      if (label !== chosenLabel && !(namesOn && scale >= tierScale[label.tier])) return false
+      label.point = viewer.viewport.pixelFromPoint(label.location, true)
+      return label.point.x > -20 && label.point.x < width && label.point.y > -10 && label.point.y < height + 10
+    })
+    // A chosen label shows its full name. Measure new or changed labels in a single layout pass.
+    const changed = shown.filter(label => label.element?.textContent !== (label === chosenLabel ? label.text : label.short))
+    for (const label of changed) {
+      if (!label.element) {
+        label.element = document.createElement('span')
+        label.element.className = 'woodcut-label'
+        label.element.dataset.type = label.type
+        layer.append(label.element)
+      }
+      label.element.textContent = label === chosenLabel ? label.text : label.short
+      label.element.hidden = false
+    }
+    for (const label of changed) label.width = label.element.offsetWidth
+    const boxes = overlays.filter(pin => pin.button.style.visibility !== 'hidden').flatMap(pin => {
+      const { x, y } = viewer.viewport.pixelFromPoint(pin.location, true)
+      return pin === lookup() ? [[x - 14, y - 14, x + 14, y + 14], [x - 80, y + 8, x + 80, y + 40]] : [[x - 12, y - 12, x + 12, y + 12]]
+    })
+    const placed = new Set()
+    for (const label of chosenLabel && shown.includes(chosenLabel) ? [chosenLabel, ...shown] : shown) {
+      if (placed.has(label)) continue
+      const { x, y } = label.point
+      const box = [x - 10, y - 11, x - 6 + label.width, y + 11]
+      if (label !== chosenLabel && boxes.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1])) continue
+      boxes.push(box)
+      placed.add(label)
+      label.element.style.transform = `translate(${Math.round(x - 8)}px, ${Math.round(y - 10)}px)`
+    }
+    for (const label of labels) {
+      if (!label.element) continue
+      label.element.hidden = !placed.has(label)
+      label.element.classList.toggle('is-chosen', label === chosenLabel)
+    }
+    closer.hidden = !namesOn || scale >= tierScale[0]
+  }
+
+  // Search both languages. Names with a word starting with the first term come first, then lower tiers.
+  function matches(text) {
+    const terms = fold(text).split(/\s+/).filter(Boolean)
+    if (!terms.length) return []
+    const starts = label => fold(label.text).split(/[\s(,]+/).some(word => word.startsWith(terms[0])) ? 0 : 1
+    return labels.filter(label => terms.every(term => label.key.includes(term)))
+      .map(label => ({ label, rank: starts(label) }))
+      .sort((a, b) => a.rank - b.rank || a.label.tier - b.label.tier || a.label.text.length - b.label.text.length ||
+        a.label.text.localeCompare(b.label.text, locale))
+      .slice(0, 8).map(({ label }) => label)
+  }
+
+  function showResults() {
+    const found = matches(query.value)
+    results.replaceChildren(...(found.length ? found : [null]).map(label => {
+      const item = document.createElement('li')
+      if (!label) { item.textContent = t.none; return item }
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label.text
+      button.addEventListener('click', () => choose(label))
+      item.append(button)
+      return item
+    }))
+    results.hidden = !query.value.trim()
+  }
+
+  function choose(label) {
+    chosenLabel = label
+    query.value = label.text
+    results.hidden = true
+    query.focus()
+    live.textContent = `${t.shown} ${label.text}`
+    const close = viewer.world.getItemAt(0).imageToViewportZoom(2.4 * proof.width / 8192)
+    viewer.viewport.zoomTo(Math.min(viewer.viewport.getMaxZoom(), Math.max(viewer.viewport.getZoom(), close)), null, reduced)
+    viewer.viewport.panTo(label.location, reduced)
+    viewer.viewport.applyConstraints(reduced)
+    layoutLabels()
+  }
+
+  query.addEventListener('input', () => {
+    if (!query.value.trim() && chosenLabel) { chosenLabel = null; live.textContent = ''; layoutLabels() }
+    showResults()
+  })
+  query.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && !results.hidden) results.querySelector('button')?.focus()
+    else if (event.key === 'Enter') { const [first] = matches(query.value); if (first) choose(first) }
+    else if (event.key === 'Escape' && !results.hidden) results.hidden = true
+    else return
+    event.preventDefault()
+  })
+  results.addEventListener('keydown', event => {
+    const buttons = [...results.querySelectorAll('button')]
+    const index = buttons.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement))
+    if (event.key === 'ArrowDown') buttons[Math.min(index + 1, buttons.length - 1)]?.focus()
+    else if (event.key === 'ArrowUp') (index > 0 ? buttons[index - 1] : query).focus()
+    else if (event.key === 'Escape') { results.hidden = true; query.focus() }
+    else return
+    event.preventDefault()
+  })
+  find.addEventListener('focusout', (/** @type {FocusEvent} */ event) => {
+    if (!find.contains(/** @type {Node} */ (event.relatedTarget))) results.hidden = true
+  })
+  namesButton.addEventListener('click', () => {
+    namesOn = !namesOn
+    namesButton.setAttribute('aria-pressed', String(namesOn))
+    layoutLabels()
+  })
+
   viewer.addOnceHandler('open', () => {
     viewer.viewport.setMargins(margins())
     for (const button of buttons) button.disabled = false
@@ -144,6 +304,13 @@ export function mountPrint(container, {place, locale, onSelect}) {
     const sheet = document.createElement('div')
     sheet.className = 'woodcut-sheet'
     viewer.addOverlay({element: sheet, location: image.getBounds()})
+    // The label layer sits under OpenSeadragon's overlays, so pins stay on top.
+    layer = document.createElement('div')
+    layer.className = 'woodcut-labels'
+    layer.setAttribute('aria-hidden', 'true')
+    viewer.canvas.insertBefore(layer, /** @type {any} */ (viewer).overlaysContainer)
+    for (const label of labels) label.location = image.imageToViewportCoordinates(label.at[0] * 8192, label.at[1] * 3943)
+    query.disabled = namesButton.disabled = false
     for (const point of points) {
       const button = document.createElement('button')
       const label = document.createElement('span')
@@ -163,6 +330,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
       overlays.push({...point, button, location})
     }
     focus()
+    layoutLabels()
   })
   viewer.addHandler('canvas-click', event => {
     const pin = event.originalTarget?.closest('[data-print-place]')
@@ -172,6 +340,8 @@ export function mountPrint(container, {place, locale, onSelect}) {
     }
   })
   viewer.addHandler('animation', positionPins)
+  viewer.addHandler('animation', layoutLabels)
+  viewer.addHandler('animation-finish', layoutLabels)
   // The zoom and centre read here are the targets of the move just started.
   const headed = () => {
     if (resizing) return
@@ -195,6 +365,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     viewer.viewport.setMargins(margins())
     if (whole) viewer.viewport.goHome(true)
     positionPins()
+    layoutLabels()
   }))
   viewer.addOnceHandler('tile-drawn', () => { root.querySelector('img').hidden = true })
   viewer.addHandler('tile-load-failed', () => { printFailed = true; report() })
