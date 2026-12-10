@@ -584,6 +584,11 @@ export function mountMap(
       return todayFailure()
     }
     comparison = today
+    // The Today map follows the edition's camera on every frame. Its roof, facade and shadow loaders refresh on
+    // moveend, so they wait for the end of the edition's move instead of reloading for each followed frame.
+    const fire = today.fire.bind(today)
+    today.fire = (event, properties) =>
+      /** @type {any} */ (event)?.type === 'moveend' && /** @type {any} */ (event).following ? today : fire(event, properties)
     todayBusy = true
     host.setAttribute('aria-busy', 'true')
     today.getCanvas().tabIndex = -1
@@ -664,11 +669,12 @@ export function mountMap(
   }
   primary.on('move', event => {
     if (event.originalEvent) fittingNorthern = false
-    comparison?.jumpTo(camera())
+    comparison?.jumpTo(camera(), { following: true })
     positionPins()
     onCamera(camera(), false, fittingNorthern)
   })
   primary.on('moveend', () => {
+    if (city) comparison?.jumpTo(camera())
     onCamera(camera(), true, fittingNorthern)
     status()
   })
