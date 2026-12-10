@@ -61,8 +61,8 @@
     ],
     "status": "contested",
     "text": {
-      "en": "On the Giudecca the woodcut draws a spired bell tower under the inscription S +, with an arch over a canal mouth just west of it (proof pixels about 678–770, 1410–1430). Levi (1890, p. 28) and the bell-tower readings take the tower for Santa Croce della Giudecca. The Giudecca frontage study and the 1500 Sant’Eufemia bell-tower model read it as Sant’Eufemia’s, and its place along the island fits that reading. The arch is held between the Ponte de la Croce and the Ponte Santa Eufemia, about 800 m apart.",
-      "it": "Alla Giudecca la xilografia disegna un campanile cuspidato sotto l’iscrizione S +, con un arco sullo sbocco di un rio appena a ovest (pixel della prova circa 678–770, 1410–1430). Levi (1890, p. 28) e le letture dei campanili vi riconoscono Santa Croce della Giudecca. Lo studio dei fronti della Giudecca e il modello del campanile di Sant’Eufemia del 1500 lo leggono come quello di Sant’Eufemia, e la sua posizione lungo l’isola si accorda con questa lettura. L’arco resta sospeso tra il ponte de la Croce e il ponte Santa Eufemia, a circa 800 m di distanza."
+      "en": "On the Giudecca the woodcut draws a spired bell tower under the inscription S +, with an arch over a canal mouth just west of it (proof pixels about 678–770, 1410–1430). Levi (1890, p. 28) and the bell-tower readings take the tower for Santa Croce della Giudecca. The Giudecca frontage study names the crossing beside it the Sant’Eufemia crossing, and the 1500 Sant’Eufemia bell-tower model takes the spire for Sant’Eufemia’s; the tower’s place along the island fits that reading. The arch is held between the Ponte de la Croce and the Ponte Santa Eufemia, about 800 m apart.",
+      "it": "Alla Giudecca la xilografia disegna un campanile cuspidato sotto l’iscrizione S +, con un arco sullo sbocco di un rio appena a ovest (pixel della prova circa 678–770, 1410–1430). Levi (1890, p. 28) e le letture dei campanili vi riconoscono Santa Croce della Giudecca. Lo studio dei fronti della Giudecca chiama l’attraversamento accanto ponte di Sant’Eufemia, e il modello del campanile di Sant’Eufemia del 1500 vi riconosce la cuspide di Sant’Eufemia; la posizione del campanile lungo l’isola si accorda con questa lettura. L’arco resta sospeso tra il ponte de la Croce e il ponte Santa Eufemia, a circa 800 m di distanza."
     },
     "settle": {
       "en": "A reading of the Giudecca on a second impression of the woodcut, or a dated plan or description, that ties the tower under the S + inscription to Santa Croce or to Sant’Eufemia.",
@@ -72,6 +72,25 @@
       "research/notes/city/bridges-1500.md",
       "research/notes/city/bell-towers-1500.md",
       "research/notes/districts/giudecca.md"
+    ]
+  },
+  {
+    "id": "bridges-1500-san-polo-dorsoduro-crossing-identity",
+    "areaEditions": [
+      "san-polo/1500",
+      "dorsoduro/1500"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "In San Polo and Dorsoduro the woodcut draws arches and decks that each fit two to four present-day crossings, or none closely enough to name: in San Polo on the Rio de San Tomà (K162), beside San Boldo (K177), between San Boldo and San Cassiano (K179), west of Sant’Aponal (K196) and beside San Cassiano (K211); in Dorsoduro by San Sebastiano (K12), west of the Carmini (K15), beside San Pantalon (K118), on the canal south past San Rocco (K121 and K122, one bridge drawn with both faces or two) and, below the sheet join in the south, by the Carità (K19), San Vio (K20), between San Vio and Spirito Santo (K113) and between Spirito Santo and the Trinità (K127, a flat deck). All are held off the 1500 map.",
+      "it": "A San Polo e a Dorsoduro la xilografia disegna archi e impalcati che corrispondono ciascuno a due–quattro attraversamenti attuali, o a nessuno abbastanza da vicino da nominarlo: a San Polo sul rio de San Tomà (K162), accanto a San Boldo (K177), tra San Boldo e San Cassiano (K179), a ovest di Sant’Aponal (K196) e accanto a San Cassiano (K211); a Dorsoduro presso San Sebastiano (K12), a ovest dei Carmini (K15), accanto a San Pantalon (K118), sul rio che scende oltre San Rocco (K121 e K122, un ponte disegnato con le due facce o due ponti) e, sotto la giuntura dei fogli a sud, presso la Carità (K19), San Vio (K20), tra San Vio e lo Spirito Santo (K113) e tra lo Spirito Santo e la Trinità (K127, un impalcato piano). Restano tutti fuori dalla mappa del 1500."
+    },
+    "settle": {
+      "en": "A dated record or plan of these crossings before 1500, or a closer reading that ties each arch or deck to one present-day bridge, for example from a second impression of the woodcut. For southern Dorsoduro, a reading that carries the canals across the sheet join.",
+      "it": "Un documento o una pianta datati di questi attraversamenti anteriori al 1500, o una lettura più precisa che leghi ciascun arco o impalcato a un solo ponte attuale, per esempio da una seconda impressione della xilografia. Per il sud di Dorsoduro, una lettura che segua i rii oltre la giuntura dei fogli."
+    },
+    "notes": [
+      "research/notes/city/bridges-1500.md"
     ]
   }
 ]
