@@ -1690,9 +1690,6 @@ dialog input {
   .brand-mark {
     display: none;
   }
-  .mast-actions button span {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -2184,7 +2181,14 @@ dialog input {
   }
 }
 
-/* Open source: the correction prompt on each place card and the credit line. */
+/* Open source: the header links and the correction prompt on each place card. */
+.mast-actions .contribute {
+  border-color: var(--navy);
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
 .fix {
   margin: 16px 2px 4px;
   padding: 14px;
@@ -2203,6 +2207,35 @@ dialog input {
 .fix .notes {
   border: 1px solid var(--line);
   background: #fff;
+}
+/* Narrower headers drop the separate GitHub link; the guide stays one tap away. */
+.mast-actions .contribute .icon {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .mast-actions .github {
+    display: none;
+  }
+  /* Share keeps its name for screen readers; the copy notice reports the result. */
+  #share span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .mast-actions .contribute {
+    padding: 0 9px;
+  }
+  .mast-actions .contribute .icon {
+    display: block;
+  }
+  .mast-actions .contribute span {
+    display: none;
+  }
 }
 
 /* The research menu: the research directory, the reader and the project's documents. */
