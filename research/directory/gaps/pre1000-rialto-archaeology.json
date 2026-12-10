@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pre1000-rialto-archaeology-olivolo-monograph",
+    "areaEditions": ["rivoalto/c540", "rivoalto/c700", "rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "Only the front matter of the 2025 Olivolo monograph was read. Its revised sequence, the 2021 georadar survey and the new continuous cores would fix the island outline, the levels and the plan of the early buildings at San Pietro di Castello.",
+      "it": "Della monografia su Olivolo del 2025 sono state lette solo le pagine introduttive. La sequenza riveduta, le indagini georadar del 2021 e i nuovi carotaggi continui permetterebbero di fissare il profilo dell’isola, le quote e la pianta degli edifici più antichi di San Pietro di Castello."
+    },
+    "settle": {
+      "en": "Read chapters 1–2 and 7 of Dadà and Negrelli (eds) 2025 and take the phase plans, levels and core logs.",
+      "it": "Leggere i capitoli 1-2 e 7 di Dadà e Negrelli (a cura di) 2025 e ricavarne le piante di fase, le quote e le stratigrafie dei carotaggi."
+    },
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md"]
+  },
+  {
+    "id": "pre1000-rialto-archaeology-piazza-campaign",
+    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "The 2023–2025 trenches in Piazza San Marco are known only from press reports. The 7th–8th-century date of the San Geminiano burials and the pre-1000 date of the fortified walls at the Piazzetta are provisional, and no plan has been published.",
+      "it": "I saggi del 2023-2025 in piazza San Marco sono noti solo da articoli di stampa. La datazione al VII-VIII secolo delle sepolture di San Geminiano e quella anteriore al Mille dei muri fortificati della Piazzetta sono provvisorie, e non è stata pubblicata alcuna pianta."
+    },
+    "settle": {
+      "en": "The Soprintendenza's publication of the campaign, with radiocarbon dates of the burials, mortar dates of the walls and trench plans.",
+      "it": "La pubblicazione della campagna da parte della Soprintendenza, con le datazioni al radiocarbonio delle sepolture, quelle delle malte dei muri e le piante dei saggi."
+    },
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md"]
+  },
+  {
+    "id": "pre1000-rialto-archaeology-unpublished-reports",
+    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "status": "archive",
+    "text": {
+      "en": "Most early city excavations are unpublished or known from short notes: ex-Cinema San Marco, Teatro Malibran, Hotel Santa Chiara, Manifattura Tabacchi, Bacchini delle Palme, San Polo 1777 and the Giudecca reports of 2021. None gives a dated extent of used ground.",
+      "it": "La maggior parte degli scavi urbani che hanno raggiunto le fasi altomedievali è inedita o nota da brevi notizie: ex cinema San Marco, teatro Malibran, hotel Santa Chiara, Manifattura Tabacchi, Bacchini delle Palme, San Polo 1777 e le relazioni del 2021 sulla Giudecca. Nessuno fornisce un’estensione datata dei terreni usati."
+    },
+    "settle": {
+      "en": "The Soprintendenza's reports and the published chapters by Valle (ex-Cinema San Marco, 2022), Bortoletto and Asta (San Polo 1777, NAVe 3) and Bortoletto (Archeologia Veneta 32 and 34), with plans and levels.",
+      "it": "Le relazioni depositate in Soprintendenza e i contributi editi di Valle (ex cinema San Marco, 2022), Bortoletto e Asta (San Polo 1777, NAVe 3) e Bortoletto (Archeologia Veneta 32 e 34), con piante e quote."
+    },
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md"]
+  },
+  {
+    "id": "pre1000-rialto-archaeology-ninth-century-land",
+    "areaEditions": ["rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "No traced outline exists of the land emerged in the 9th century. Ammerman's island map, reproduced by Gelichi in 2015, and Gelichi's 2020 map of natural deposits emerged in the 9th century were seen but not traced.",
+      "it": "Non esiste un tracciato delle terre emerse nel IX secolo. La carta delle isole di Ammerman, riprodotta da Gelichi nel 2015, e la carta di Gelichi del 2020 dei depositi naturali emersi nel IX secolo sono state consultate ma non ridisegnate."
+    },
+    "settle": {
+      "en": "Georeference and trace both maps, with the method behind Gelichi's 2020 figure, and compare them with the dated sites.",
+      "it": "Georeferenziare e ridisegnare le due carte, insieme al metodo su cui si basa la figura di Gelichi del 2020, e confrontarle con i siti datati."
+    },
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md"]
+  },
+  {
+    "id": "pre1000-rialto-archaeology-density",
+    "areaEditions": ["rivoalto/c840"],
+    "status": "contested",
+    "text": {
+      "en": "How built-up the archipelago was at c. 840 and c. 1000 is contested. Calaon calls the 9th–10th-century city dense and entirely timber; Gelichi and colleagues see separate inhabited areas growing slowly, and every excavated site with a readable use shows gardens, ponds or pens. No house cluster before 1100 has been excavated in the archipelago.",
+      "it": "Quanto fosse costruito l’arcipelago intorno all’840 e al Mille è controverso. Calaon descrive la città dei secoli IX-X come densa e interamente lignea; Gelichi e colleghi vi vedono nuclei abitati separati e in lenta crescita, e ogni scavo di cui si legge l’uso mostra orti, piscine o recinti. Nell’arcipelago non è stato scavato alcun gruppo di case anteriore al 1100."
+    },
+    "settle": {
+      "en": "An excavated or published house cluster of the 9th–11th century in the city, with plot widths and the share of open ground, or the publication of the Malibran house phase.",
+      "it": "Un gruppo di case dei secoli IX-XI scavato o pubblicato in città, con larghezza dei lotti e quota di spazi aperti, oppure la pubblicazione della fase abitativa del Malibran."
+    },
+    "notes": ["research/notes/early/pre1000/rialto-archaeology.md"]
+  }
+]

@@ -1,0 +1,1241 @@
+{
+  "id": "pre1000-houses-and-building",
+  "title": "Ordinary buildings and how they were built in the lagoon, 6th to 11th century: source register",
+  "theme": "Houses, warehouses and workshops in the Venetian lagoon and the upper Adriatic from the 6th to the 11th century, with Italian and northern European comparanda: plans, storeys, walls, floors, roofs, wells, plots, landings, revetments, reclamation boxes and the Venetian deed vocabulary.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "calaon-2018-engramma-pieno-vuoto",
+      "citation": "D. Calaon, 'Pieno/vuoto a Torcello e la Venezia delle origini. Interpretare gli spazi, interpretare le narrazioni', La Rivista di Engramma 155 (April 2018), pp. 115-130",
+      "url": "https://engramma.it/eOS/index.php?id_articolo=3385",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "From the known data, 100% of the lagoon's civil buildings (houses, warehouses, workshops) had timber superstructures; walls were of planks, boards and posts, often finished with clays, insulation and plaster. The few buildings wholly of brick and stone were mostly churches, built of reused material.",
+          "locator": "p. 124",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Every ordinary house, warehouse and workshop is timber with plastered or clay-finished walls. Masonry only for churches and named elite or public buildings."
+        },
+        {
+          "claim": "At Torcello in the 9th and 10th centuries houses and yards all faced water (the lagoon or inner canals) and were reached by landing stages or banks. There were no bridges, only rafts, walkways and boats.",
+          "locator": "p. 123",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Each house has its own landing on a canal or the lagoon. No bridges before c. 1000. Walkways and plank landings only."
+        },
+        {
+          "claim": "Calaon's preliminary reconstruction of Torcello reads as a settlement dense with buildings, 'full' of houses, workshops and craft structures over the whole walkable ground; the water around was full of fish ponds, salt pans and banks, and of boats. The church interiors and churchyards are the main open spaces.",
+          "locator": "pp. 125-127",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "On the dry ground of an excavated nucleus, fill the walkable area with houses and workshops; keep open space mainly at the church and its churchyard. Show fish ponds, salt pans and banks in the water around."
+        },
+        {
+          "claim": "Timber houses have been wrongly read as huts of refugees; timber building was common to all early medieval Europe and the lagoon centres resembled Carolingian northern emporia more than Byzantine cities.",
+          "locator": "pp. 120, 125",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Model houses as well-built, finished timber houses, not as crude huts."
+        }
+      ],
+      "limits": "A short interpretive essay without measurements. Figure 2 (Diplovatazio drawing) belongs to the visual-references theme."
+    },
+    {
+      "id": "calaon-2021-ateneo-lecture",
+      "citation": "D. Calaon, 'Acqua, legno e schiavi', lecture transcript, Ateneo Veneto, 2021",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The excavated Torcello houses have two rooms, one always facing a canal where the boat was tied; a clay base with the hearth on the ground floor; 'probably two storeys', with the sockets of the stair rising to the first floor found, so people lived upstairs and the ground floor served work. Houses were plastered.",
+          "locator": "transcript, section 'Capanna / Casa'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Type house with an upper floor reached by an internal timber stair; ground floor for work and the hearth; plastered walls; one room opening on the canal."
+        },
+        {
+          "claim": "Calaon's sketch plan of Torcello shows the houses arranged fairly orderly in lines, with the church area, the cemetery and kiln areas; there were no bridges and no streets, every house faced water.",
+          "locator": "transcript, section 'Com'era fatto Torcello?'",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Lay houses in ordered rows along the water, without streets or bridges."
+        },
+        {
+          "claim": "The Torcello house belonged to a planned high-density settlement laid out from above, by the bishop; Calaon suggests something similar happened at Rialto about a century later under a duke.",
+          "locator": "transcript, section 'Siti Rurali'",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Supports a planned, regular cluster module round the ducal centre at c. 840 and later, at grade D."
+        },
+        {
+          "claim": "The 6th-7th-century Torcello warehouses resemble those of Classe: partly masonry, partly plastered timber superstructure, fronting the water with porticoes; built on more than 1 m of caranto fill brought from Altino along a bank of at least 200-300 m.",
+          "locator": "transcript, section 'Emporion Mega'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Warehouse type for c. 540 and c. 700 at Torcello: long porticoed building on the bank, brick footing, plastered timber walls."
+        },
+        {
+          "claim": "Timber house structures with 6th-9th-century phases were found at Ca' Vendramin Calergi and in many Grand Canal excavations, including Ca' Foscari.",
+          "locator": "transcript, section on archaeology",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Timber houses are expected along the Grand Canal banks from c. 700."
+        }
+      ],
+      "limits": "Oral lecture transcript; figures are described but not reproduced; no dimensions given."
+    },
+    {
+      "id": "calaon-sainati-granzo-2014-torcello-scavata-2",
+      "citation": "D. Calaon, C. Sainati, A. Granzo, 'La sequenza e le fasi archeologiche dello scavo', in D. Calaon, E. Zendri, G. Biscontin (eds), Torcello scavata. Patrimonio condiviso 2 (Venezia 2014)",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Area 1000, Period VII (late 9th or early 10th to end of 11th century): the house plan is rectangular, 9 x 5 m, split into two rooms of 4.5 x 5 m by a wall of timber poles, with a door between. Six posts 30-40 cm across at the corners and mid long sides suggest an upper floor. Walls of close-set poles finished with reed matting (incannucciati) and plaster. Plank floor over the clay make-up. Hearth of reused bricks on a brick-rubble bed. The north side faced the canal, entered from a moored boat. Dating: Period VII as published in 2014; the excavators' revised sequence, reported in Forti's thesis (§4.11.1.5), puts these houses in the 11th–13th century, so the date is contested.",
+          "locator": "pp. 72-75",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Type house for c. 1000: 9 x 5 m, two equal rooms, two storeys at grade C, plastered reed-and-post walls, gable or long side to the canal."
+        },
+        {
+          "claim": "The excavators interpret the two-storey house as service rooms (tool and boat-gear store) and kitchen on the ground floor, living rooms on the first floor away from the damp. Corner posts were repaired by doubling with a second post set on a stone pad.",
+          "locator": "p. 74",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Two-storey type house c. 1000; ground floor partly open to the water side."
+        },
+        {
+          "claim": "At least three houses were located and the layout of the well system suggests at least five or six around it. Plots were divided by small drainage gullies round the houses and by reused stones set upright like boundary stones; the outside areas were yards, rich in food waste.",
+          "locator": "pp. 74-75",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cluster module: 5-6 houses round one well; plot edges marked by gullies and upright stones; yards between houses."
+        },
+        {
+          "claim": "The reorganisation began with a cistern pit about 2.10 m deep over 25 x 40 m, an inverted truncated pyramid lined with pure clay and filled with beach sand; the central bell-shaped shaft (1.75 m high inside, 1.4 m across) was of split reused Roman sesquipedalian bricks on a marl slab about 2 m square. The well-head was not found. The island was enlarged at least 2.5 m northwards with clay fill. The 25 × 40 m extent is larger than the 20 × 15 m trench, so it is extrapolated; the published 350 m³ of sand at 2.1 m depth fits an inverted pyramid of about 450–500 m² at the top.",
+          "locator": "pp. 72-73",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Place a Venetian-type cistern well (clay-sealed sand filter, brick shaft) at the centre of the c. 1000 Torcello cluster. Well-head form unknown: use a low brick curb, grade D."
+        },
+        {
+          "claim": "Area 1000, Period VIII (late 7th or early 8th to end of 9th century): a compact clay platform with post holes for a canopy (tettoia) in a semi-open craft area that occupied much of the island, crossed by drainage gullies.",
+          "locator": "p. 70",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700-840 Torcello: open-sided timber work sheds on clay platforms beside houses."
+        },
+        {
+          "claim": "Area 5000, Period IV: after the 6th-7th-century warehouse was robbed, a rectangular dwelling built wholly in perishable materials stood on its footings, its post holes wedged with reused bricks, with paired layers of pure yellow clay alternating with black occupation layers.",
+          "locator": "pp. 59-60",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "c. 700 Torcello houses: post-built, clay floors renewed repeatedly, no masonry footing."
+        },
+        {
+          "claim": "Area 7000, Period III (later medieval): a timber shed with posts up to 30 cm across whose walls, leaving no trace, were probably reed matting; agricultural or fishing use, perhaps seasonal.",
+          "locator": "p. 95",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Small reed-walled sheds near the bank as a secondary building type."
+        }
+      ],
+      "limits": "Read through a text extraction of the chapter; the plans (figs 15-20) were not seen. No roof, wall height or upper floor survives; two storeys is the excavators' inference from post size and stair sockets."
+    },
+    {
+      "id": "calaon-2014b-torcello-magazzini-insediamento",
+      "citation": "D. Calaon, 'Età tardo antica e altomedioevo: magazzini, élites e insediamento', in D. Calaon, E. Zendri, G. Biscontin (eds), Torcello scavata. Patrimonio condiviso 2 (Venezia 2014), pp. 209-224",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-a21f-7180-e053-3705fe0a3322/Cap%203%264%20from%20Torcello%20scavata.%20Patrimonio%20Condiviso_2_Calaon_Biscontin_Zendri_reduced%20208_393-2.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A 'type' house of the 10th-11th century at Torcello occupied about 80-100 m2 including its yard. Undeveloped 'public' spaces, small squares (campielli) with a well, measured 300-500 m2; each well served about 5-10 houses.",
+          "locator": "pp. 218-219",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Cluster module: house plus yard 80-100 m2; campiello 300-500 m2 with one well per 5-10 houses."
+        },
+        {
+          "claim": "Of the 32 ha of the Torcello-Burano-Mazzorbo islands, only about 20% (about 8 ha) was high enough to cultivate in the modern period; of that, 15-20% was probably port or craft ground, 15% fields or pasture and 5% religious buildings, leaving just under 5 ha buildable, on which no more than 600 houses fit, giving at most 2,500-3,000 people, which Calaon calls an overestimate.",
+          "locator": "p. 219",
+          "evidence": "estimate",
+          "grade": "D",
+          "modelUse": "Upper bound for the built core of a lagoon nucleus at c. 1000: about 120 houses per ha of buildable ground (600 on 5 ha). Use as a ceiling, not a target."
+        },
+        {
+          "claim": "The Area 5000 warehouse is dated to the 6th-7th century; its closest comparison is Classe warehouse 17, with an external portico on piers no more than 1.5-2 m wide on the canal, a covered quay for loading boats. A second portico on a road may lie behind; a 7th-century road was found behind the trench.",
+          "locator": "pp. 214-216",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Warehouse type c. 540-c. 700: long building with a 1.5-2 m portico on the canal side."
+        },
+        {
+          "claim": "The 7th-8th-century houses excavated in 2012 were wholly of timber without brick footings, with dense series of clay floors; brick-footed structures near the cathedral first read as houses are probably warehouses. As at Classe, houses gradually appeared among the warehouses.",
+          "locator": "pp. 216-218",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700: ordinary houses timber on clay floors, no brick footings; brick footings mark warehouses or elite buildings."
+        }
+      ],
+      "limits": "The archived PDF is truncated; text was recovered from its readable streams. Figures 3-5 (reconstruction of the timber houses and well, land-use hypothesis) were not seen."
+    },
+    {
+      "id": "calaon-2013-torcello-abitata",
+      "citation": "D. Calaon, Quando Torcello era abitata / When Torcello was inhabited (Regione del Veneto, Venezia 2013)",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In the 10th-11th-century district beside the basilica, single-family timber houses of high quality faced the campiello at regular intervals: two-storey buildings with four rooms, the two lower rooms for storage of craft or trade goods and for the hearth, family rooms probably upstairs; yards between buildings; every building faced the canal with a water door, the only route between sectors. Calaon calls them a prototype of the Venetian merchant house-warehouse (casa-fondaco).",
+          "locator": "pp. 60-61",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Type house c. 1000: two storeys, four rooms (two down, two up), water door on the canal, yard beside it."
+        },
+        {
+          "claim": "Torcello at its height in the 10th-11th century was mostly a city of timber and mud: timber houses and mud banks, a network of canals full of boats, densely populated marsh islands with houses of posts and planks, many workshops and inner gardens grouped around churches.",
+          "locator": "p. 56",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000 northern lagoon: dense timber houses, workshops and gardens round the churches."
+        },
+        {
+          "claim": "Savi ed Esecutori alle Acque drawing 48/A of 1694 shows a group of three houses near Torcello: two timber structures with straw roofs, coloured yellow, and one of durable material, coloured red.",
+          "locator": "pp. 90-91",
+          "evidence": "depiction",
+          "grade": "C",
+          "modelUse": "Survival of straw-roofed timber houses in the northern lagoon into the 17th century; thatch colour yellow-straw on such drawings."
+        }
+      ],
+      "limits": "Popular book; the round-1 summary covers pp. 60-73. Read here for pp. 55-61 and 87-91 only."
+    },
+    {
+      "id": "dorigo-1995-treccani-edifici",
+      "citation": "W. Dorigo, 'Le espressioni d'arte: gli edifici', in Storia di Venezia II (Istituto della Enciclopedia Italiana, Roma 1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Through the whole 9th century building was rather primitive, of timber with straw or shingle (scandole) roofs, as notarial acts document; chronicles say even churches were once 'de parè, zoè de ligname'. Of 57 very early deeds with building information before 1100, only four (1013, 1038, 1069, 1070) show a building with an upper floor (solariato) and only three (1038, 1048, 1086) show masonry.",
+          "locator": "text at n. 6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Share of ordinary buildings with an upper floor before 1100 about 7% of documented buildings; masonry about 5%. Roofs straw or shingle."
+        },
+        {
+          "claim": "The city grew through 'poche domus maiores a due piani e una moltitudine di case lignee e paliadiciae pedeplanae': a few two-storey great houses and a crowd of timber houses and single-storey straw-thatched ones.",
+          "locator": "text before n. 9 (civitas Veneciarum)",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Massing mix: most houses one storey and thatched; a few two-storey great houses per nucleus."
+        },
+        {
+          "claim": "The fires of 1106-1167 spread because timber buildings were close together and roofed with straw, like some surviving valley casoni, or at most with timber shingles; the first known tile kiln, at San Gregorio, paid 12,000 coppi a year in 1197.",
+          "locator": "text at nn. 96-97",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "No tiled roofs on ordinary houses before the 12th century; straw-thatch and shingle only; houses close-set by c. 1100."
+        },
+        {
+          "claim": "In 1069 Giovanni Aurio built on San Benetto monastery land 'unam mansionem ligneam in qua sunt duo solarii et una porticus per latitudinem ipsius mansionis constructa': a timber house with two floors above ground and a portico across its whole Canal front. A 1086 house at San Zulian also had a portico along the rio.",
+          "locator": "text at nn. 133-134",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Elite timber house c. 1069-1100: up to three levels with a full-width ground-floor portico on the water. Do not apply before 1069."
+        },
+        {
+          "claim": "Plots were rectangles with one front on the Canal or a rio, building at first very modest at the front, gardens behind, a court, one or two calli on the long sides and a bank (ripa) on the façade. 12th-century deeds trade plots of 15, 20 and 30 feet a side (25, 36, 80 m2) and domucellae often without walls or tiles. Plot corners were marked by stone posts (S. Stin 1038).",
+          "locator": "text at nn. 85-89",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Plot module: water front, house at the front, court and garden behind, calle on a long side; corner stones at plot angles."
+        },
+        {
+          "claim": "In the domus a statio of the late 12th-13th century the upper floor (domus in solario) was the dwelling and the ground floor (pedeplana) served trade and storage (fonticus); the curia behind held oven, kitchen, well and store, and an outdoor stair to the upper floor; around the court stood the servants' domus de sezentibus, single-storey and long timber. Plots of these houses were about 17.8 x 26.6 m (60 x 90 Roman feet).",
+          "locator": "text at nn. 114-122",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Elite plot c. 1100 onward: about 18 x 27 m; main house on the water, court with outdoor stair, single-storey timber service rows round the court. Projecting this back before 1100 is grade D."
+        },
+        {
+          "claim": "Early foundations were shallow: the ducal castle's west wall has no foundation and the 10th-century campanile block stood on alder, elm and oak piles no longer than 1.5 m; deep piled foundations became necessary only in the 11th-12th century with the marine transgression.",
+          "locator": "text at nn. 90-92",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "No deep piled foundations under ordinary houses before c. 1100; timber posts set in clay make-up."
+        },
+        {
+          "claim": "Frontage access: a junctorium (mooring place) 'ad naves jungendas' and a stepped bank (ripa gradata) before the façade, often a cavana (boat house) opening on the water by an arch (deed of 1038).",
+          "locator": "text at n. 115",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000 house fronts: mooring post, stepped bank, sometimes a boat shed."
+        }
+      ],
+      "limits": "Dorigo's own deed catalogue (Venezia romanica, 2003) was not read; the 57 deeds are his count. Most house-plan detail is 12th-13th century."
+    },
+    {
+      "id": "negrelli-2021-tecniche-costruttive-comacchio",
+      "citation": "C. Negrelli, 'Tecniche costruttive altomedievali in alto Adriatico: un inquadramento delle strutture del Villaggio San Francesco', in S. Gelichi, C. Negrelli, E. Grandi (eds), Un emporio e la sua cattedrale. Gli scavi di piazza XX Settembre e Villaggio San Francesco a Comacchio (All'Insegna del Giglio, Firenze 2021), ch. 31, from p. 609; and the volume's concluding synthesis",
+      "url": "https://iris.unive.it/retrieve/e4239dde-98c9-7180-e053-3705fe0a3322/Un%20emporio%20e%20la%20sua%20cattedrale-32dpi.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At Comacchio's port the roofs must have been of thatch (tetti straminei), because roof tiles and shingle traces are almost wholly absent.",
+          "locator": "section 31.5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Roof covering c. 700-840 in the lagoon emporia: thatch. No tile; shingle unattested archaeologically."
+        },
+        {
+          "claim": "Comacchio structure 1 (area 2000, 8th-9th century), probably a warehouse: rectangular, about 8.5 m long and over 2.8 m wide (perhaps over 4 m, a 1:2 module), walls of close-set vertical timbers in a shallow trench held by a horizontal sill on the inside (palisade technique), three internal rooms, part plank floor; possibly a cruck-like roof with rafters to the ground, which allows spans of 6-7 m.",
+          "locator": "sections 31.1, 31.5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Warehouse type c. 700-840: 8-9 x 4 m, vertical-plank palisade walls, low eaves, steep thatched roof."
+        },
+        {
+          "claim": "Upper Adriatic comparanda: Ca' Vendramin Calergi timber building with a short side of about 6 m (8.5-9 m if measured to the perimeter gully), 7th-9th century on Negrelli's reading; a 9th-century Murano building on a sandy-silt plinth with burnt beams in a 20 cm trench; Jesolo modules of 5-6 m; Concordia house about 5.5 x 15.5-16 m in three rooms; Oderzo Building II, 12 x 6 m with posts 2.4 m apart and 30 x 30 cm squared uprights, 8th-9th century on Negrelli's reading.",
+          "locator": "section 31.3",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Ordinary house widths 5-6 m and lengths 9-16 m in the 7th-9th-century upper Adriatic."
+        },
+        {
+          "claim": "An early medieval building at Torcello (1994-2000 excavations east of the cathedral) was roughly elliptical, about 9 x 4.5 m, with perimeter posts and a slightly raised interior, read as a casone-type hut with a gabled roof and wattle walls, dated between the late 6th and late 9th century.",
+          "locator": "section 31.3 (citing Bortoletto 2014, pp. 149-156)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Second house form for c. 700-840: rounded-ended timber house about 9 x 4.5 m."
+        },
+        {
+          "claim": "Timber-framed walls on continuous masonry plinths (late Roman tradition) occur at Torcello, San Pietro di Castello and Rimini, seem confined to middle and high status contexts and are not attested after the early 8th century; the type returns only in the 10th-11th century (e.g. Ravenna Via Traversari, 9th-10th century, on reused brick).",
+          "locator": "section 31.3",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Brick plinths under timber walls only for c. 540-c. 700 elite or public buildings and for a few c. 1000 elite houses."
+        },
+        {
+          "claim": "Mainland comparanda: Sant'Agata Bolognese phase 1 (c. 930-970) 4.5 x 12.5 m, tripartite, posts with sills and probably wattle walls, gabled roof on a ridge; phase 2 (late 10th-early 11th century) modular row units of 6 x 9 m; Piadena building I 5.4 x 6.6 m with a two-pitched roof perhaps on trusses; Nogara building A about 9 x 6 m (9th century). Raised clay and silt make-up under floors is a constant of upper Adriatic houses; oak dominates in house timbers.",
+          "locator": "sections 31.3-31.5",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "c. 1000 row-house module about 6 x 9 m; houses on raised clay platforms; oak posts."
+        },
+        {
+          "claim": "Reclamation infrastructure: palisades of posts and wattle (volparoni) and pointed posts or planks driven deep, holding fill boxes, at Murano from the 5th century through the early middle ages.",
+          "locator": "section 31.6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Bank revetments of posts with woven branches; fill boxes behind them."
+        },
+        {
+          "claim": "In the volume's synthesis of the finds, window glass at Comacchio occurs only in the Piazza XX Settembre excavation, in direct relation to the church complex.",
+          "locator": "concluding synthesis of the volume, on the glass (summarising Ferri, ch. 18)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "No glazed windows on houses before 1000; window glass belongs to churches."
+        }
+      ],
+      "limits": "Read the chapter and searched the volume's text for roof terms; the excavation reports of areas 2000 and 5000 were not read in full. Plans not seen."
+    },
+    {
+      "id": "rucco-2021-comacchio-bonifiche",
+      "citation": "A. A. Rucco, 'Comacchio (FE): geoarcheologia delle bonifiche tra l'alto Medioevo e il Novecento', in E. Corro, G. Vinci (eds), Palinsesti programmati nell'Alto Adriatico? (Edizioni Ca' Foscari, Venezia 2021), pp. 59-72",
+      "url": "https://doi.org/10.30687/978-88-6969-480-6/003",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At Villaggio San Francesco, Comacchio, the 1996 records identify over 900 posts in that district alone. Reclamation used fill boxes (cassonatura) topped with a walkable plank deck level with the post heads, and coarse fills; fills structured the inner areas while ground was gained over water by timber jetties and quays.",
+          "locator": "pp. 67-69",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium waterfronts c. 700-840: plank decks on posts and jetties projecting over water rather than fill; fill boxes behind."
+        }
+      ],
+      "limits": "Section drawings only; no plan of the whole district. CC BY 4.0."
+    },
+    {
+      "id": "calaon-2017-lm70-acqua-legno",
+      "citation": "D. Calaon, 'Acqua, legno e forza lavoro: così nacque Venezia', Ligabue Magazine 70 (2017), pp. 158-183",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-2e6e-7180-e053-3705fe0a3322/2017_LM70_Calaon.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At the 8th-century port of Comacchio 25-30 large posts (15-20 trees) were used for every 16 m2 of jetties and quays; the port covered about 75,000 m2.",
+          "locator": "p. 165",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Density of posts under landing stages: about 1.5-2 posts per m2."
+        },
+        {
+          "claim": "Torcello's 11th-century timber dwelling units were laid out around the cistern well (fig. 34); the wooden walls were finished with clays, insulation and plaster.",
+          "locator": "pp. 163, 183 (figs 33-35)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cluster of timber houses round a well, plastered walls."
+        }
+      ],
+      "limits": "Magazine article; repeats the Engramma text in part."
+    },
+    {
+      "id": "gelichi-2010-reti-medievali",
+      "citation": "S. Gelichi, 'L'archeologia nella laguna veneziana e la nascita di una nuova città', Reti Medievali Rivista 11/2 (2010)",
+      "url": "https://doi.org/10.6092/1593-2214/53",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At Ca' Vendramin Calergi the sequence begins no earlier than the 8th century with a timber dwelling with horizontal timbers and built hearths, near the Canal, similar in form, technique and size to the timber houses of the Po plain (Fidenza, Ferrara, Bologna, Concordia, Oderzo); Gelichi rejects its reading as a lagoon 'casone'.",
+          "locator": "p. 9 and n. 31",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Rialto houses c. 840 follow mainland early medieval timber house types, not the later casone."
+        },
+        {
+          "claim": "Gelichi accepts a nucleated settlement model with two strong points (Olivolo and the Partecipazi seat) developing in an initially scattered form, but places it in the 9th century.",
+          "locator": "p. 8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840 Rialto: scattered clusters around Olivolo and the ducal seat, not a continuous town."
+        }
+      ],
+      "limits": "Read through a full-text extraction; figures not seen."
+    },
+    {
+      "id": "fozzati-bortoletto-2022-ateneo",
+      "citation": "L. Fozzati, M. Bortoletto, 'Le più antiche strutture urbanistiche', Ateneo Veneto CCIX (2022)",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At Ca' Vendramin Calergi the first building was an early medieval dwelling in perishable material, dated 7th-8th century, on a natural rise on the bank of a then wider Grand Canal.",
+          "locator": "p. 115",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "First Grand Canal houses stand on natural levee rises, set back from a wider canal."
+        },
+        {
+          "claim": "Most Grand Canal excavations lay beyond the natural levee, inside reclaimed intertidal ground enclosed by an artificial bank at the low-tide line; once filled and consolidated this became building land on which a house front stood directly at the tide edge (Bacchini delle Palme, San Pietro di Castello, ex-Cinema San Marco).",
+          "locator": "pp. 116-117",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 840-1000: house fronts brought forward onto reclaimed boxes so that the façade stands at the water's edge."
+        },
+        {
+          "claim": "At Murano (ex Conterie, 2010) a first enclosure of the site dates to the 6th century; from the 7th to the 9th century reclamation widened the dry ground towards the canal; from the 9th century fill boxes joined the islets, and the area was fully reclaimed by the threshold of the 11th century and then built over.",
+          "locator": "p. 117",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Murano: islets joined only from the 9th century; built-over ground by c. 1000."
+        }
+      ],
+      "limits": "Synthesis of excavations largely unpublished in detail."
+    },
+    {
+      "id": "agazzi-2023-medieval-rialto",
+      "citation": "M. Agazzi, 'The Medieval Rialto: The Transformation of an Area in the Developing City', in M. Agazzi, G. Guidarelli, M. Pilutti Namer (eds), Layers of Venice (Edizioni Ca' Foscari, Venezia 2023), pp. 3-16",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 1051 Gradenigo division split a property at the Rialto into four narrow, long strips whose short sides together fronted the canale de Rivo alto for 78 feet (over 23 m). It held stationes, solarii (multi-storey buildings), mansiones, empty plots, a vegetable garden and a vineyard, with private and shared calli.",
+          "locator": "pp. 4-6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Plot module at Rialto c. 1050: strips about 6 m wide on the water, long and narrow, mixing buildings, empty ground and gardens."
+        },
+        {
+          "claim": "In 1070 the patriarch of Grado's domus maior at San Silvestro had heated rooms (caminatae) with its solarium and other heated rooms on several floors; the San Silvestro vineyard was parcelled but still unbuilt in 1098.",
+          "locator": "p. 6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Domus maior c. 1070: multi-storey with chimneys. Open vineyard ground persists in the centre at c. 1100."
+        }
+      ],
+      "limits": "Relies on Dorigo 2003 for most documents. Text CC BY 4.0."
+    },
+    {
+      "id": "naniero-edilizia-minore-venezia",
+      "citation": "M. Naniero, Edilizia minore a Venezia, XIII-XIV secolo (PhD thesis, Universita Ca' Foscari Venezia)",
+      "url": "https://iris.unive.it/handle/10579/5624",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1100",
+        "c1200"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Houses, great and small, could be single-storey (pedeplane) or of several floors (solariate). The two-storey domus maior, later called a statio, had service rooms, stores (hospicia), workrooms and shops on the ground floor; an outdoor stair, at first timber and later stone, rose from the curia beside the anditus to the upper hall.",
+          "locator": "section on scale, barbacani, revetenes",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Vocabulary: pedeplana = ground floor only; solariata = with an upper floor; domus maior = two-storey great house with outdoor stair from the court."
+        },
+        {
+          "claim": "Padua 9th-century documents describe houses 'cum muro et petras circumdata et in parte solariata et curte et puteo': walled, partly with an upper floor, with a court and a well, which Chavarria Arnau reads as two-storey status houses with walled gardens, frequent in Italian cities from the 9th century.",
+          "locator": "section on the portico (citing Chavarria Arnau, Case solariate e domus incastellate, p. 24)",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Elite houses c. 840-1000 in the region: partly two-storey, in walled plots with court and well."
+        }
+      ],
+      "limits": "The thesis is about the 13th-14th century; only the vocabulary and earlier comparisons were used. Page numbers not recorded from the text extraction."
+    },
+    {
+      "id": "saame-venezia-4-will-829",
+      "citation": "SAAME, Documenti veneziani, Venezia 4: will of Doge Giustiniano Particiaco, [829] August 31 (ed. Lanfranchi-Strina 1965)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The will orders San Marco to be built with stones left over from Jesolo and from the 'casa Theophilato de Torcello', and leaves the 'solo terre vel case nostre ubi residere videmur' to the widow; on the Cittanova estates it lists houses and stables the doge had built ('casas, stabulis que nos edifficare iussimus').",
+          "locator": "edition text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: at least one elite house at Torcello had enough stone to be quarried for a church; masonry elite houses existed but were exceptional."
+        }
+      ],
+      "limits": "Dating very uncertain (SAAME note 1); 14th-century copy."
+    },
+    {
+      "id": "saame-venezia-5-will-853",
+      "citation": "SAAME, Documenti veneziani, Venezia 5: will of Orso Particiaco, bishop of Olivolo, 853 February (ed. Gaeta 1959)",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "San Lorenzo is left 'cum casa, sol terre, cum vineas muris vallatas et per circuitum ibidem factum': a church with a house, its ground and vineyards enclosed by walls built around them.",
+          "locator": "edition text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840-850 San Lorenzo: a house beside the church in a walled vineyard enclosure; walls round vineyards, not round houses."
+        }
+      ],
+      "limits": "Pozza doubts the full genuineness of the document (SAAME note 5)."
+    },
+    {
+      "id": "valenti-sevegnago-2020-poggibonsi",
+      "citation": "M. Valenti, D. Sevegnago, 'Poggio Imperiale a Poggibonsi (SI). Campagne di scavo 2017-2018', Bollettino di Archeologia On Line X, 2019/3-4 (2020), pp. 189-208",
+      "url": "https://bollettinodiarcheologiaonline.cultura.gov.it/wp-content/uploads/2020/07/Valenti_Sevegnago_18-6-2020.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 9th-10th-century curtis village at Poggibonsi centred on a lord's longhouse of 17 x 8.5 m (about 144 m2), with earth walls on posts about 0.35 m across and a two-pitched roof of straw or other plant material; three rooms (domestic 8.5 x 6.7 m, storage 6 x 3.6 m, mixed 4.7 x 2.2 m). Around it: smaller huts for dependants, a butchery, a kiln, a forge and a granary of about 8.5 x 5.5 m.",
+          "locator": "pp. 189-191",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison for an elite house c. 840: about 17 x 8.5 m, thatched (storeys not stated), with small dependants' huts round it."
+        },
+        {
+          "claim": "The site's 5th-century houses were earth-walled with tile roofs; Lombard phases (7th-8th century) had sunken huts, then ground-level huts.",
+          "locator": "p. 189",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Tile roofs disappear from ordinary houses between the 5th and 7th century on the mainland."
+        }
+      ],
+      "limits": "Inland hill-top village, not a lagoon emporium; used for the elite house and the curtis layout only."
+    },
+    {
+      "id": "santangeli-valenzani-1999-foro-nerva",
+      "citation": "R. Santangeli Valenzani, 'Strade, case e orti nell'alto Medioevo nell'area del foro di Nerva', Melanges de l'Ecole francaise de Rome. Moyen Age 111/1 (1999), pp. 163-169",
+      "url": "https://doi.org/10.3406/mefr.1999.3683",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In the first half of the 9th century two stone domus with a first floor and a portico on the street, aristocratic residences, were built at the Forum of Nerva, with a hut as an example of the humbler dwelling; the buildings were probably surrounded by cultivated plots and were abandoned in the 11th century.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison: 9th-century two-storey elite houses (domus solaratae) with a front portico stand among gardens and huts."
+        }
+      ],
+      "limits": "Abstract only; dimensions taken from the Spolia report."
+    },
+    {
+      "id": "spolia-1997-foro-nerva-case",
+      "citation": "Spolia, report on R. Santangeli Valenzani, 'Case e strade nell'altomedioevo', lecture at the Deutsches Archaeologisches Institut, Rome, 30 January 1997",
+      "url": "http://www.spolia.it/online/it/argomenti/archeologia/archeologia_societa_medievale/1998/case.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Forum of Nerva building 1 measured about 10 x 20 m with a portico of four round arches on the street and a stair block on the east side implying two storeys; building 2 had an external stair and a concrete vault over the first floor; walls of reused peperino laid largely without mortar; the excavator links upper floors to the domus solaratae of the documents.",
+          "locator": "whole report",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison for a domus maior: about 10 x 20 m, two storeys, front portico, external stair."
+        }
+      ],
+      "limits": "Secondary report of a lecture; Roman urban context, stone not timber."
+    },
+    {
+      "id": "brogiolo-brescia-altomedievale",
+      "citation": "G. P. Brogiolo, 'Brescia altomedievale alla luce dell'archeologia', Commentari dell'Ateneo di Brescia (offprint)",
+      "url": "https://www.ateneo.brescia.it/controlpanel/uploads/altre-pubblicazioni/A-I-06%20Brogiolo.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In Lombard Brescia the many Roman domus were replaced by huts (capanne), with burials and craft activity beside them, read as a servile population of the ducal and royal courts; in the Santa Giulia area the royal curtis held servants' huts and workshops. Between the 8th and 10th century at least five masonry houses were built along a new street in front of the Capitolium basilica.",
+          "locator": "pp. 70-72",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison: 7th-8th-century towns of timber huts; masonry houses reappear from the 8th-10th century as a small minority."
+        }
+      ],
+      "limits": "A synthesis without house dimensions; the year of the offprint was not printed in the copy read."
+    },
+    {
+      "id": "vianello-2023-shima-casoni",
+      "citation": "R. Vianello, 'Terracentric visions and the domestication of aquatic spaces: a case study of fishers' huts in the Venetian and Caorle lagoons', Shima 17/2 (2023)",
+      "url": "https://doi.org/10.21463/shima.200",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The original Caorle casoni were single-room huts on an elliptical plan about 8 m long and 6 m wide, with a high pointed roof running down to the ground and forming the walls, one door usually on the west, a sand or clay floor and a central round hearth without chimney; built of marsh reed and wood on raised mounds (mote). A 1527 map by Angelo dal Cortivo shows thatched fishers' huts along the lower Livenza and the Caorle lagoon.",
+          "locator": "pp. 128-131",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Fishers' shelters and seasonal huts on outlying barene: about 8 x 6 m, reed roof to the ground. Not the type for settled houses."
+        }
+      ],
+      "limits": "Ethnographic; the casone form is documented from the 16th century, and Gelichi and Negrelli warn against projecting it back."
+    },
+    {
+      "id": "monetti-zatta-casone-veneto",
+      "citation": "P. Monetti, P. Zatta, 'Tecnica costruttiva del casone veneto', Gastrosofia (2016), after P. Zatta (ed.), Ambiente e Natura in Saccisica e dintorni (2005)",
+      "url": "https://www.gastrosofia.it/architettura/casone/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Casone roofs of reed bundles tied to a lath grid of willow and poplar need steep pitches to shed water; in the Padua and Venice areas casoni never reached two storeys because a stair and floors able to carry concentrated loads would be needed; the roof was built without nails on paired raking beams and a ridge beam; fire was the main hazard and floors were of smoothed clay.",
+          "locator": "whole article",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Reed roofs: steep, nail-free, hipped or gabled; single storey with loft. A two-storey house implies a heavier frame than a casone."
+        }
+      ],
+      "limits": "Popular article on 18th-20th-century rural casoni; no pitch angle given."
+    },
+    {
+      "id": "baldacci-carta-tetti-italia",
+      "citation": "O. Baldacci, 'Saggio di carta della distribuzione di alcuni tipi di tetti in Italia', Bollettino della Societa Geografica Italiana (1950s; the copy read cites works to 1952)",
+      "url": "https://www.bsgi.it/index.php/bsgi/article/download/5699/5017/17950",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Straw roofs in the Alps are pitched normally at 65 and even 70 degrees; tile (coppi) roofs at 20-30 degrees; reed and plant roofs in north-east Sardinia at 40-50 degrees. In the Veneto plain the covering is marsh reed (Phragmites), in the Padovano casoni and along the lagoons of Marano and Grado. Straw roofs were once almost general in the Veneto plain, in towns as well as the country (citing Bancalari).",
+          "locator": "pp. 96-99",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Thatch pitch range 45-65 degrees; tiles 20-30 degrees. Reed, not cereal straw, in the lagoon."
+        },
+        {
+          "claim": "In northern Italy the four-pitched (hipped) roof is associated mainly with plant and shingle coverings; the steepest pitches go with straw, shingles and slate, while stone slabs and tiles need low pitches. Alpine shingles are usually rectangular, about 30 x 50 cm; a 1231 charter of Oulx orders poor and old houses to be covered with shingles before winter.",
+          "locator": "pp. 104-106, 118",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Thatched roofs may be hipped as well as gabled. Shingle roofs steep (about 40-50 degrees by analogy, grade D)."
+        }
+      ],
+      "limits": "Mid-20th-century geography of surviving roofs; projected back by analogy only. Page numbers are the journal's as printed in the copy read."
+    },
+    {
+      "id": "haithabu-museum-house-1",
+      "citation": "Wikinger Museum Haithabu, 'Haus 1: Herberge' (reconstruction page, Stiftung Schleswig-Holsteinische Landesmuseen)",
+      "url": "https://haithabu.de/de/haus-1-herberge_copy",
+      "access": "full",
+      "language": "de",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Hedeby house 1 (built 874 or shortly after, used about ten years) measures about 12 x 5.5 m (66 m2), with posts of split planks and clay-daubed wattle walls; because the wattle of the walls and of the gable triangle survived, the wall height of about 2 m and the roof pitch of 40 degrees could be reconstructed precisely.",
+          "locator": "page text",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "General analogy only: a 9th-century emporium house with a measured eaves height of about 2 m and roof pitch of 40 degrees."
+        }
+      ],
+      "limits": "Northern emporium; general analogy only. Roof covering not stated."
+    },
+    {
+      "id": "croix-et-al-2020-ribe",
+      "citation": "S. Croix, K. M. Frei, S. M. Sindbaek, M. Sovso, 'Individual geographic mobility in a Viking-Age emporium: burial practices and strontium isotope analyses of Ribe's earliest inhabitants', PLOS ONE 15/8 (2020), e0237850",
+      "url": "https://doi.org/10.1371/journal.pone.0237850",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Ribe's main settlement area of the 8th-9th century consisted of narrow rectangular building plots in two rows either side of a street, a dense settlement with trade, craft and houses of a resident population.",
+          "locator": "introduction and fig. 1",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "General analogy: emporia were laid out in narrow regular plots from the start."
+        }
+      ],
+      "limits": "Northern emporium; article is about burials. CC BY 4.0. Plot widths not given in the part read."
+    },
+    {
+      "id": "cresti-eam-casa-alto-medioevo",
+      "citation": "F. Cresti, 'Casa', Enciclopedia dell'Arte Medievale (Istituto della Enciclopedia Italiana, 1993), section 'Alto Medioevo'",
+      "url": "https://www.treccani.it/enciclopedia/casa_(Enciclopedia-dell%27-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Codex traditionum Ecclesiae Ravennatis (compiled probably at the end of the 10th century) describes 7th-10th-century houses in the central-northern Adriatic as mostly masonry of reused brick and stone with extensive timber for floors, partitions and stairs, often masonry to ground-floor level with a light timber upper storey. Most houses cited had two floors: store (canapha), kitchen and bath below, triclinium and cubicula above, sometimes an entrance (andron) and a stable. The plot with house, small rear court and appurtenances measured about 200-300 m2; these were middle to upper-status urban houses.",
+          "locator": "section 'Alto Medioevo'",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Elite or upper-status house type c. 700-1000 in the exarchate tradition: two storeys, masonry or brick-footed ground floor with timber upper floor, plot 200-300 m2 with a rear court."
+        },
+        {
+          "claim": "In 6th-8th-century Italian towns the Roman domus and insula system was abandoned; poor dwellings were cut out of older buildings (Luni, Siena). Northern European early medieval houses were mostly rectangular, 8-12 m long, of timber and straw on earth-fast posts.",
+          "locator": "section 'Alto Medioevo'",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Ordinary house lengths of 8-12 m are the European norm for the period."
+        }
+      ],
+      "limits": "Encyclopaedia synthesis; the Ravenna houses are a documented upper stratum, not the ordinary lagoon house."
+    },
+    {
+      "id": "calaon-2006-prima-di-venezia",
+      "citation": "D. Calaon, Prima di Venezia. Altino, Cittanova e la laguna sud: strumenti diagnostici (GIS e DTM) per la lettura dei paesaggi tardoantichi e altomedievali (PhD thesis, Universita Ca' Foscari Venezia, 2006)",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-28df-7180-e053-3705fe0a3322/2006_PrimaDiVenezia_DC_PHD_lowdef.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At Torcello, 6th-7th-century houses where the basilica later stood were largely of perishable material (timber and incannucciato) with a few courses of brick as footings, beaten earth floors and hearths lit directly on the floor (after Ammerman and McClennen 2001). Late 7th-early 8th-century buildings at Torcello had stone foundations in compacted pits, with no timber in the foundations; widespread timber in foundations dates from the full middle ages (after Bortoletto 2000).",
+          "locator": "pp. 79-80 and 202 of the text extraction (sections 2.1 and 3)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 540-c. 700 houses: reed-and-post walls on a low brick sill, earth floors. No piled foundations."
+        },
+        {
+          "claim": "At Comacchio (Santa Maria in Aula Regia, 2001) two dwelling phases of the 7th and late 7th-early 8th century show a timber house with load-bearing posts, sometimes in groups of three, and lighter screens and partitions of smaller posts; hearths on the beaten clay. Comacchio in the 8th-9th century lay on sandy dunes split by canals like islands, with houses, gardens and orchards alternating in open areas north and south of the episcopal core.",
+          "locator": "pp. 278-285 of the text extraction (section 4.2)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium nucleus: houses alternating with gardens and orchards, not a continuous built mass."
+        },
+        {
+          "claim": "At Cittanova a precise series of lots was laid out by small drainage ditches perpendicular to the main waterway (after Salvatori 1989).",
+          "locator": "section 2.2, around n. on Salvatori 1989",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Plot module: long lots perpendicular to the main canal, bounded by small ditches."
+        },
+        {
+          "claim": "At the Comacchio port, timber jetties ran from dry ground on planks laid on small posts and over water on stronger regularly spaced posts; elsewhere small posts held planks as a waterfront, the space behind filled with brick rubble and decked with planks, sometimes re-decked at a higher level.",
+          "locator": "section 4.3 (Mazzavillani 1996)",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Landing stages and waterfronts: plank decks on posts; raised re-decking."
+        }
+      ],
+      "limits": "Read through a full-text extraction; page numbers are approximate locations in the extraction, not the thesis pagination."
+    },
+    {
+      "id": "cremaschi-nicosia-2010-corso-porta-reno",
+      "citation": "M. Cremaschi, C. Nicosia, 'Corso Porta Reno, Ferrara (Northern Italy): a study in the formation processes of urban deposits', Alpine and Mediterranean Quaternary 23 (2010)",
+      "url": "https://amq.aiqua.it/index.php/amq/article/view/272",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At Corso Porta Reno, Ferrara (8th to late 13th century), the earliest structures were read by the excavators as open-sided temporary sheds, followed by huts with a raised living space above an open-sided ground floor used for storage, then timber-framed houses possibly with an upper storey for domestic use, repeatedly destroyed and rebuilt, until a brick house in the late 13th century. Before that, buildings were mostly two-storey timber houses with an open ground floor; ground-floor hearths were frequent and often moved.",
+          "locator": "introduction and discussion",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Delta-town analogy for flood-prone ground: living space raised over an open or storage ground floor. Supports two-level timber houses in the lagoon by c. 1000."
+        },
+        {
+          "claim": "Many of the clean silt 'refloorings' are natural flood deposits between occupation layers; floods reached the house floors seasonally.",
+          "locator": "discussion",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Explains why upper floors and raised clay floors were useful on wet ground."
+        }
+      ],
+      "limits": "River-delta town on the Po, not a lagoon; the excavation report (Gadd and Ward-Perkins 1991) was not read."
+    },
+    {
+      "id": "gliozzo-ferri-braschi-2025-olivolo",
+      "citation": "E. Gliozzo, M. Ferri, E. Braschi, 'The glass assemblage from San Pietro in Castello: tracing glass technology and innovations in the Venetian lagoon', Archaeological and Anthropological Sciences (2025)",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Olivolo Period 3 (early 8th to early 9th century): a substantial structure of at least two rooms, likely with a wooden superstructure and clay-packed floors, set on foundations of bricks, roof tiles and reused stone blocks.",
+          "locator": "introduction and archaeological background",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Elite or public building at Olivolo c. 700-840: timber walls on a footing of reused brick, tile and stone. Tiles reused in footings, not proven on its roof."
+        }
+      ],
+      "limits": "A glass study; only the archaeological background was read for buildings."
+    },
+    {
+      "id": "eamta-water-reed-guidance",
+      "citation": "East Anglian Master Thatchers Association, 'Guidance construction specifications for Water Reed Thatch fixed new to a roof frame' (guidance note)",
+      "url": "https://eamta.co.uk/media/cm3dhnkx/guidance-construction-specifications-for-water-reed-thatch-fixed-new-to-a-roof-frame.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Water reed (Phragmites) thatch coats are 250-380 mm thick depending on reed length; on roof frames of 50 degrees or more a coat lasts 40-80 years; performance falls off incrementally on slacker pitches.",
+          "locator": "table, rows 'Optimum thicknesses' and 'Life-cycle performance'",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Reed thatch: 0.3 m thick at the eaves; pitch 50 degrees or more for a durable roof."
+        }
+      ],
+      "limits": "Modern craft guidance, used only for the physics of reed thatch."
+    },
+    {
+      "id": "svbrg-roof-coverings",
+      "citation": "Somerset Vernacular Building Research Group, 'Roof coverings for vernacular buildings'",
+      "url": "https://svbrg.org.uk/roofcoverings.php",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Thatch: recommended pitch 50 degrees, minimum 45, maximum 60; water reed about 300 mm thick, long straw about 400 mm. Plain tiles need at least 35 degrees, slates and pantiles 22.5 degrees.",
+          "locator": "thatch and slates sections",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Thatch pitch 45-60 degrees, default 50."
+        }
+      ],
+      "limits": "English vernacular guidance; already cited by the round-1 settlement note."
+    },
+    {
+      "id": "augenti-2019-magazzini-classe",
+      "citation": "A. Augenti, 'I magazzini del Porto di Classe', Antiquite Tardive (Brepols, 2019)",
+      "url": "https://www.brepolsonline.net/content/journals/10.1484/J.AT.5.119550",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The paper analyses the warehouses of the port of Classe, 5th-9th century; in the 7th century, as Mediterranean trade faded, the port was progressively abandoned and houses and wooden dwellings were built within and on top of the old warehouses.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700: former warehouses on the waterfront reused or replaced by timber houses, as at Torcello Area 5000."
+        }
+      ],
+      "limits": "Abstract only; dimensions of warehouse 17 known here only through Calaon 2014b."
+    },
+    {
+      "id": "augenti-cirelli-marino-2009-case-magazzini-classe",
+      "citation": "A. Augenti, E. Cirelli, D. Marino, 'Case e magazzini a Classe tra VII e VIII secolo: nuovi dati dal quartiere portuale (scavi 2002-2005)', in G. Volpe, P. Favia (eds), V Congresso Nazionale di Archeologia Medievale (Firenze 2009), pp. 138-144",
+      "url": "https://cris.unibo.it/handle/11585/86128",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The 2002-2005 Classe sequence shows the port warehouses progressively dismantled and transformed into smaller houses and warehouses between the 7th and 8th century.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Warehouse-to-house transition c. 650-750; smaller buildings replace large ones."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "gelichi-2022-comacchio-urbanism",
+      "citation": "S. Gelichi, 'Comacchio and Early Medieval Urbanism in Italy', in Journal of Urban Archaeology (Brepols, 2022), pp. 111–126",
+      "url": "https://doi.org/10.1484/J.JUA.5.131736",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Comacchio was built on a group of small islands; Gelichi states that it is not possible at present to establish how much of this space was settled or what the density of occupation was. The settlement had no walls or clear perimeter.",
+          "locator": "section on the settlement sequence",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Evidence against fixing a density for an emporium nucleus: even the best-excavated comparison gives none."
+        },
+        {
+          "claim": "West of the centre, much of the area was port infrastructure (timber bank protection, platforms, gangways, warehouses) with almost no domestic artefacts; at Villaggio San Francesco timber structures for storage and handling of goods date to the 8th century and were abandoned in the late 9th century.",
+          "locator": "section on Villaggio San Francesco",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium edges at c. 700-840: zones of warehouses and gangways without houses; such zones can lapse by c. 900."
+        }
+      ],
+      "limits": "Read through a full-text extraction; figures (including fig. 7.13, early medieval residential buildings) not seen."
+    },
+    {
+      "id": "gelichi-ferri-moine-2017-venezia-ix-x",
+      "citation": "S. Gelichi, M. Ferri, C. Moine, 'Venezia e la laguna tra IX e X secolo: strutture materiali, insediamenti, economie', in S. Gasparri, S. Gelichi (eds), The Age of Affirmation. Venice, the Adriatic and the Hinterland between the 9th and 10th Centuries (SCISAM 8, Brepols, Turnhout 2017)",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Written references to wells or cisterns in Venice begin only in the 11th century: 1038 (putheo et putheale with its vera, perhaps in a court), 1048 (San Mattio: a house, a court, a cavana and a well), 1061 (a stone well on empty land), 1096 (a well with well-head beside a house with land and oven at San Tomà). No written reference to wells or water storage is known for the early middle ages.",
+          "locator": "pp. 112-115",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Well-heads in courts are documented from 1038; at c. 1000 they are plausible, before c. 950 not attested in Rialto."
+        },
+        {
+          "claim": "None of the decorated well-heads traditionally dated before 1000 can be traced to its original site, and their stylistic dates conflict.",
+          "locator": "pp. 115-116",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Do not place carved early-medieval well-heads in the c. 840 scene."
+        }
+      ],
+      "limits": "Read for the wells section only; the copy is the publisher's PDF for private use."
+    },
+    {
+      "id": "cianciosi-2021-pozzo-alla-veneziana",
+      "citation": "A. Cianciosi, 'Il pozzo alla veneziana: una soluzione complessa per un'esigenza quotidiana. Revisione dei dati archeologici sull'approvvigionamento idrico nei centri lagunari durante il Medioevo. Il caso di Jesolo (VE)', Archeologia Medievale XLVIII (2021), pp. 371-388",
+      "url": "https://iris.unive.it/retrieve/b0897dc7-135a-4c6f-916d-6dcdeb3138b8/Archeologia%20Medievale%202021_Cianciosi.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Torcello well-cistern (25 x 40 m basin) was most plausibly founded around 1000, together with the timber houses round it: the clay lining of the basin was continuous with the clay foundation layer of the timber buildings. It was later altered to add two filter boxes and was still in use in the 13th century. The oldest well at Murano Conterie (10th-11th century) had a shaft of brick rubble bound with clay, 120 cm across, on six sesquipedalian bricks over a clay lining, in a round pit about 2.5 m across. North of San Mauro at Jesolo a well-cistern belongs to the 10th-11th-century phase; the late antique wells of the Equilo mansio were of reused brick.",
+          "locator": "pp. 375-379 and figs 6, 8, 13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Venetian well-cisterns appear with the timber-house clusters of about 1000 (Torcello, Murano, Jesolo); place them at c. 1000, not c. 840."
+        },
+        {
+          "claim": "The Ca' Vendramin Calergi well, the oldest in the historic centre, is dated to the 11th-12th century; it stood in a yard in front of a masonry building, with a bank sloping to the Grand Canal to the south.",
+          "locator": "p. 374",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "No well at Ca' Vendramin before c. 1050."
+        }
+      ],
+      "limits": "Much Jesolo data is still unpublished; dates are by phase, not absolute. The 'around 1000' reading for Torcello is Cianciosi's, from the published section."
+    },
+    {
+      "id": "meadows-2012-keeping-the-sea-out",
+      "citation": "J. Meadows, N. Martinelli, O. Pignatelli, R. Cester, L. Fozzati, B. Kromer, 'Keeping the Sea Out: Early Medieval Structures at Ca' Foscari University, Venice, Italy', Radiocarbon 54/3-4 (2012), pp. 567-579",
+      "url": "https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The earliest Ca' Foscari layers were redeposited natural sediment packed into wattle structures, the reclamation method described by Cassiodorus in 537-538 and known from several other city sites; the ground level was raised and extended several times with successive wattle structures before a stone waterfront was built.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Bank edges c. 700-840: wattle-box revetments stepping out into the canal; stone waterfronts later."
+        }
+      ],
+      "limits": "Abstract only; dates are in the existing c. 700 and c. 840 note."
+    },
+    {
+      "id": "zanetto-2017-tradizioni-costruttive",
+      "citation": "S. Zanetto, Tradizioni costruttive nell'alto e medio Adriatico (secoli VII-XI). Eredita e innovazione nell'alto Medioevo (All'Insegna del Giglio, Firenze 2017)",
+      "url": "https://www.insegnadelgiglio.it/prodotto/tradizioni-costruttive-nell-alto-medioevo/",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The book studies building techniques of the 7th-11th century through high-status churches and complexes (Aquileia, Torcello, San Marco, San Zaccaria, San Nicolo di Lido, Istria, Dalmatia), arguing that quality masonry in this period was almost confined to bishops', dukes' and princes' religious commissions.",
+          "locator": "publisher's description and table of contents",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Masonry vocabulary belongs to churches; it does not inform ordinary houses."
+        }
+      ],
+      "limits": "Book not read; publisher's description and contents only. Calaon cites it as 2018; the publisher gives 2017."
+    },
+    {
+      "id": "polacco-eam-grado",
+      "citation": "R. Polacco, 'Grado', Enciclopedia dell'Arte Medievale (Istituto della Enciclopedia Italiana, 1996)",
+      "url": "https://www.treccani.it/enciclopedia/grado_(Enciclopedia-dell'-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Grado's castrum, still recognisable, was 320 m long and at most 90 m wide; the article describes churches, the baptistery and the episcopal history but no early medieval houses.",
+          "locator": "main text",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "No house evidence for Grado: do not use Grado as a house comparison."
+        }
+      ],
+      "limits": "Art-historical entry; no domestic archaeology."
+    },
+    {
+      "id": "jurkovic-terrier-maric-2011-guran",
+      "citation": "M. Jurkovic, J. Terrier, I. Maric, 'Agglomeration haut-medievale de Guran', Histria antiqua 20 (2011)",
+      "url": "https://hrcak.srce.hr/en/clanak/118478",
+      "access": "abstract",
+      "language": "fr",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Guran in south Istria, a fortified settlement founded in the 8th-9th century (radiocarbon), had buildings inside its enclosure; the built fabric densified against the wall only from the 14th century.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Istrian comparison: Carolingian-age settlements were loosely built; densification came much later."
+        }
+      ],
+      "limits": "Abstract only; inland fortified village, a weak comparison for the lagoon."
+    },
+    {
+      "id": "gelichi-2008-eels-of-venice",
+      "citation": "S. Gelichi, 'The Eels of Venice. The long eighth century of the emporia of the northern region along the Adriatic coast', in Brepols (2008)",
+      "url": "https://iris.unive.it/bitstream/10278/3823/1/Brepols_05_Gelichi1.pdf",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Comacchio emerged near the Po mouths in the 7th-8th century; its archaeology shows rapid evolution, commercial and craft specialisation and an original settlement structure, closer in kind and date to the northern European emporia.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Supports the emporium (not walled town) model for lagoon nuclei."
+        }
+      ],
+      "limits": "Only the repository abstract was reachable here; the Cittanova house reading is taken from the existing c. 700 and c. 840 note."
+    }
+  ]
+}
