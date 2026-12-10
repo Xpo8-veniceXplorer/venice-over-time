@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/early-pre1000/rialto-archaeology.json",
+    "title": {
+      "en": "Source register: archaeology of the Rialto archipelago before c. 1100",
+      "it": "Registro delle fonti: archeologia dell’arcipelago realtino prima del 1100 circa"
+    },
+    "summary": {
+      "en": "Forty-one sources read for the archaeology of the historic centre and its islands from the 5th century to c. 1100, each with its access level, relevance, editions and findings. Every finding gives the claim, a page locator, the kind of evidence, a grade and what a 3D builder does with it.",
+      "it": "Quarantuno fonti consultate sull’archeologia del centro storico e delle sue isole dal V secolo al 1100 circa, ciascuna con livello di accesso, pertinenza, edizioni e risultati. Ogni risultato riporta l’affermazione, il rimando alla pagina, il tipo di fonte, il grado e l’uso che ne può fare chi costruisce il modello 3D."
+    },
+    "editions": ["421", "c540", "c700", "c840"],
+    "areas": ["rivoalto", "castello", "san-marco", "cannaregio", "dorsoduro", "san-polo", "santa-croce", "giudecca"],
+    "licence": "CC-BY-4.0"
+  }
+]

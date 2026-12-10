@@ -1,0 +1,1160 @@
+{
+  "id": "pre1000-comparanda-density",
+  "title": "How dense comparable settlements were, 7th-11th centuries: source register",
+  "theme": "Measured densities, plot sizes, built areas and population estimates of comparable 7th-11th-century towns and emporia, and the methods that convert built area to people, to calibrate the Rialto archipelago and Torcello at c. 840 and c. 1000.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "cesaretti-2016-population-area",
+      "citation": "R. Cesaretti, J. Lobo, L. M. A. Bettencourt, S. G. Ortman and M. E. Smith, 'Population-Area Relationship for Medieval European Cities', PLoS ONE 11(10): e0162678 (2016), CC BY 4.0",
+      "url": "https://doi.org/10.1371/journal.pone.0162678",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "For 173 western European cities c. 1300 (most over 5,000 people), settled area in hectares scales with population as ln(area) = -2.125 + 0.714 ln(population); for northern Italy (30 cities) ln(area) = -2.23 + 0.72 ln(population). Larger cities were denser.",
+          "locator": "Table 1, pp. 13-15",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Density rule of thumb: the pooled fit gives about 60 people/ha at 1,000 people, about 80/ha at 3,000, about 95/ha at 5,000 and about 120/ha at 10,000 (own arithmetic from Table 1). At 5 people a house that is 12-24 houses per ha of settled ground."
+        },
+        {
+          "claim": "Settled area was measured as the built-up area including extramural suburbs, not the walled area; Bristol is 130 ha settled against 55 ha walled.",
+          "locator": "pp. 17-18, Fig. 5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Apply the densities to gross settled ground (houses, yards, lanes, small gardens), not to house plots alone."
+        },
+        {
+          "claim": "Newly planned settlements were laid out without demographic pressure and filled in over time; old, walled and capital cities were denser.",
+          "locator": "p. 9",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "A young settlement such as Rialto at c. 840 should sit at the low end of the density range; the walled civitas at c. 1000 can sit higher."
+        }
+      ],
+      "limits": "Data are for c. 1300 and mostly for towns over 5,000 people; values for 1,000-3,000 people are extrapolations of the fitted line."
+    },
+    {
+      "id": "feveile-2012-ribe",
+      "citation": "C. Feveile, 'Ribe: emporia and town in the 8th and 9th century', in S. Gelichi and R. Hodges (eds), From one sea to another. Trading places in the European and Mediterranean Early Middle Ages (SCISAM 3), Brepols, Turnhout 2012, pp. 111-122 (post-print on IRIS Ca' Foscari)",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.101090",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Between 704 and 710 (dendro-dated) a regular system of plots was laid out on both sides of a narrow street along the river; at least 40-50 plots are estimated; the system lasted with small changes to the mid or later 9th century.",
+          "locator": "pp. 113-114, fig. 4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Analogy for a planned waterside strip: 40-50 plots in one row-pair along a bank is a plausible upper size for one planned quarter in an 8th-century emporium."
+        },
+        {
+          "claim": "For most of the 8th century the plots carried only tents, small huts and fences, the workshop area being used seasonally; regular buildings stood on the plots only from about 780-790.",
+          "locator": "p. 114",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Against density: a planned plot row need not carry a house on every plot. At c. 700, show some plots as open work yards with sheds."
+        },
+        {
+          "claim": "Feveile cannot say whether the permanent settlement behind the workshops was loose like an agrarian settlement or dense like Haithabu: 'We really don't know'. More than 10,000 m2 have been excavated.",
+          "locator": "p. 118",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Caution: even a well-excavated emporium does not yield a house density for its residential zone."
+        },
+        {
+          "claim": "From the mid-9th century until the 1050s Ribe almost vanishes from the record; a town ditch and then a moat (7-8 m wide) bounded it in the first half of the 9th century.",
+          "locator": "pp. 118-120",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporia could contract sharply within decades; do not assume continuous growth between editions."
+        }
+      ],
+      "limits": "No plot widths, house counts or population are given in the chapter."
+    },
+    {
+      "id": "willemsen-2012-dorestad",
+      "citation": "A. Willemsen, 'Dorestad, a medieval metropolis', in S. Gelichi and R. Hodges (eds), From one sea to another, Brepols, Turnhout 2012, pp. 65-80 (post-print on IRIS Ca' Foscari)",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.101088",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Dorestad was 'a conglomerate of nuclei and less densely populated areas', strung along the Kromme Rijn for several kilometres and at most 500 m wide; near the river 'business houses' stood close together, further back larger town farms stood further apart in bigger yards, with at least three cemeteries between quarters.",
+          "locator": "pp. 69-70",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Analogy for Rialto at c. 840: a linear waterside settlement of separate nuclei, dense only in the first row on the water, with farm-like plots behind and open ground between nuclei."
+        },
+        {
+          "claim": "The riverside was reclaimed with refuse and a zone of jetties and platforms up to 200 m wide, built from c. 650 and extended to a straight line by c. 725 and on to after 825; 150,000-200,000 timber poles stood in the harbour zone. Over 35 ha were excavated.",
+          "locator": "pp. 66, 70-71",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Waterfront platforms and jetties can occupy as much ground as the houses; model landings and platforms as a continuous band, not one landing per house only, in a major emporium."
+        },
+        {
+          "claim": "Population swelled in the trading season and fell in winter.",
+          "locator": "p. 71",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Seasonal huts and moored boats can add to the summer scene; resident counts are lower."
+        }
+      ],
+      "limits": "Popularising chapter; gives no population or house counts."
+    },
+    {
+      "id": "gelichi-et-al-2012-comacchio",
+      "citation": "S. Gelichi, D. Calaon, E. Grandi and C. Negrelli, 'The history of a forgotten town: Comacchio and its archaeology', in S. Gelichi and R. Hodges (eds), From one sea to another, Brepols, Turnhout 2012, pp. 169-206 (post-print on IRIS Ca' Foscari)",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.101092",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The port site at Villaggio San Francesco occupied an estimated 80,000 m2 on two sand islands divided by a channel; 'the total extent of the settlement seems to have been about 8 hectares', with a waterfront of 200-300 m read from air photos; the excavated trench is about 4 x 10 m.",
+          "locator": "§3.3, §3.5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comacchio's port zone: about 8 ha and a 200-300 m waterfront, comparable to Torcello's 200-300 m quay. A port zone of this size is mostly platforms, warehouses and slipways, not houses."
+        },
+        {
+          "claim": "90% of the potsherds in the port zone are amphorae and containers, with almost no cooking or table wares; the waterside buildings were timber warehouses. Households lay elsewhere, on 'the many little islands in the lagoon'.",
+          "locator": "§3.3, §4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Do not fill a port quay with houses: show warehouses on the quay and houses on separate islets."
+        },
+        {
+          "claim": "'The extent of this site is not precisely determinable, and may never be'; like Venice, Comacchio was dispersed, an aggregate of islands conceived as one unit, with no wall separating inside from outside.",
+          "locator": "§4.1",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Model Comacchio-like emporia, and Rialto at c. 840, as island nuclei with water between, not one continuous built area."
+        },
+        {
+          "claim": "In the second half of the 7th century houses on the episcopal island were replaced by a craft workshop of about 8 x 4 m excavated (a quarter of the building); the port ended in a fire of the late 9th or early 10th century, perhaps the Venetian sack of 932.",
+          "locator": "§2.2, §3.4, §4.5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Land use on an island changed between houses, crafts and church ground within decades."
+        }
+      ],
+      "limits": "No house counts or population are given; the 8 ha figure covers the port zone, not the whole settlement."
+    },
+    {
+      "id": "illarionov-2008-hedeby-population",
+      "citation": "S. A. Illarionov, 'Srednevekovyi Khaitkhabu: chislennost' i sostav naseleniia' [Medieval Hedeby: population size and composition], article in issue 18 (2008), text on SciUp.org, summarising H. Jankuhn, Haithabu (Neumünster 1972), p. 253",
+      "url": "https://sciup.org/srednevekovyj-hajthabuchislennost-i-sostav-naselenija-14913451",
+      "access": "full",
+      "language": "ru",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Jankuhn estimated Hedeby's population at its 10th-century peak at about 1,000 people, on 24 ha inside the semicircular rampart.",
+          "locator": "opening paragraphs, n. 1",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Northern emporium benchmark: about 1,000 people on 24 ha, about 40 people per ha of enclosed ground, or about 8 households of 5 per ha (own arithmetic)."
+        },
+        {
+          "claim": "The article converts this to 'up to 400 people per square kilometre'; 1,000 people on 24 ha is in fact about 4,200 per km2.",
+          "locator": "same paragraph",
+          "evidence": "estimate",
+          "grade": "-",
+          "modelUse": "Use Jankuhn's two numbers, not the article's density figure."
+        },
+        {
+          "claim": "About 95% of the inhabitants are thought to have been craftsmen (Steuer); merchants lived in better houses near the harbour.",
+          "locator": "middle section",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Better houses on the waterfront, crafts behind: the same gradient as Dorestad."
+        }
+      ],
+      "limits": "A secondary Russian summary; it relies on Jankuhn and Steuer and adds no new data. Its density conversion is wrong by a factor of ten."
+    },
+    {
+      "id": "macleod-1998-birka",
+      "citation": "M. A. MacLeod, 'The Moot Question of Urbanism: Recent Excavations at Birka', Northern Studies 33 (1998), pp. 11-24",
+      "url": "https://www.ssns.org.uk/wp-content/uploads/2019/09/MacLeod_1998_Vol_33_pp_11_24.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 1990-1995 Black Earth excavation covered one plot bounded north and south by narrow lanes and half of the next; the site was planned from its foundation in the third quarter of the 8th century and plot boundaries were kept for up to two and a half centuries; new plots were laid out as the shore receded.",
+          "locator": "pp. 12-16",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Analogy: narrow plots running down to the water between lanes; plots extend onto newly emerged ground, as Venetian plots extended onto reclaimed ground."
+        },
+        {
+          "claim": "Each plot carried two parallel buildings at a time; the central buildings were 4-5 m wide with a length:width ratio of 1.5-2:1 (about 6-10 m long), unlike rural longhouses.",
+          "locator": "pp. 13-17",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Two buildings per plot is a plausible pairing (house plus workshop) for a dense waterside plot; house about 4.5 x 8 m."
+        },
+        {
+          "claim": "The site was 'densely occupied and multifunctional', supporting a population of 700-1,000 per generation (Ambrosiani 1985), against about 17 per generation at earlier Helgö.",
+          "locator": "pp. 16-17",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Birka benchmark: 700-1,000 people for a planned emporium of the 9th century."
+        }
+      ],
+      "limits": "Short interim summary; gives no total area or plot widths."
+    },
+    {
+      "id": "skre-2011-kaupang-things",
+      "citation": "D. Skre (ed.), Things from the Town: Artefacts and Inhabitants in Viking-Age Kaupang (Kaupang Excavation Project 3), Aarhus University Press 2011, publisher's summary on Project MUSE",
+      "url": "https://muse.jhu.edu/book/110557",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Some 400-600 people 'lived closely together' in the town c. AD 800-930; of six buildings excavated, some were only temporarily used by craftsmen and others were permanently occupied houses.",
+          "locator": "summary",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Small-emporium benchmark: 400-600 residents. Mixed permanent houses and seasonal workshop buildings."
+        }
+      ],
+      "limits": "Only the summary was read; the area and plot sizes are in volume 1 (Skre ed. 2007), not read."
+    },
+    {
+      "id": "blackmore-2014-lundenwic",
+      "citation": "L. Blackmore, 'London in the Not-so-Dark Ages', Gresham College lecture, 13 October 2014, transcript",
+      "url": "https://www.gresham.ac.uk/watch-now/london-not-so-dark-ages",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The core of Lundenwic covered some 55-60 ha; activity peaked AD 730-770; fires in 764, 798 and 801; activity fell sharply in the 9th century.",
+          "locator": "transcript",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Largest English wic: 55-60 ha gross. Peak density is an 8th-century state, not a 9th-century one."
+        },
+        {
+          "claim": "About 60 timber buildings were found on the 2,500 m2 Royal Opera House site across all phases (c. 670-850). Early in the 8th century 'occupation became denser - the open yards became more enclosed'; later 'the overall density of buildings remained the same' with less space between them, but most buildings still had yards.",
+          "locator": "transcript",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Even the densest excavated wic quarter kept a yard with most buildings. Use yards behind every house in dense clusters."
+        },
+        {
+          "claim": "A 3 m road was laid out on a plan; buildings on the road came to align with it; alleys and paths behind evolved into an irregular grid; the land was divided into plots by fences.",
+          "locator": "transcript",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Front row aligned to the main axis (for Venice, the water), back buildings irregular."
+        }
+      ],
+      "limits": "Popular lecture; the building total is for all phases, so the number standing at one time is not given. No population estimate."
+    },
+    {
+      "id": "vch-york-1961-before-conquest",
+      "citation": "P. M. Tillott (ed.), A History of the County of York: the City of York (Victoria County History), London 1961, 'York before the Norman Conquest', pp. 2-24, British History Online",
+      "url": "https://www.british-history.ac.uk/vch/yorks/city-of-york/pp2-24",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Domesday gives 189 inhabited mansiones in the archbishop's shire and 1,418 in five of the king's six shires in 1066, so about 1,800 in all; with at least 5-6 people a mansio, since a mansio might hold more than one house, 8,000-9,000 people is 'a reasonable conjecture'. The Ramsey monk's 30,000 is an overestimate.",
+          "locator": "'The City in the 11th Century'",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "A dated house count for a c. 1000 town: about 1,800 dwellings. Multiplier 5-6 people a dwelling."
+        },
+        {
+          "claim": "By 1086 the archbishop's 189 had shrunk to 100; 540 messuages were uninhabited and 400 more partly so.",
+          "locator": "same section",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "House counts can halve within a generation after war or disaster."
+        }
+      ],
+      "limits": "Older synthesis; the area of the city is not given here (see Hall et al. 2004)."
+    },
+    {
+      "id": "hall-et-al-2004-york-ay84",
+      "citation": "R. A. Hall, D. W. Rollason, M. Blackburn et al., Aspects of Anglo-Scandinavian York (The Archaeology of York 8/4), York Archaeological Trust and CBA, York 2004",
+      "url": "https://www.collections.yorkarchaeologicaltrust.co.uk/files/original/74470/GB2837-PUB-AY-08-04_Aspects-of-Anglo-Scandinavian-York_Hall-Rollason-Blackburn-Parsons-Fellows-Jensen-Hall-Kenward-OConnor-Tweddle-Mainman-Rogers.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The defended area of Jorvik available for occupation is estimated at about 82 ha (fortress 20 ha, 35 ha between fortress and rivers, colonia 27 ha), excluding the Walmgate bridgehead (6 ha) and extramural ribbon settlement.",
+          "locator": "Hall, 'Settlement layout' (defended limits)",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "With about 1,800-1,875 Domesday dwellings (VCH; Rollason) this gives about 22-23 dwellings and 110 people per ha of defended ground at c. 1066 (own arithmetic), suburbs excluded."
+        },
+        {
+          "claim": "Plots in the Coppergate, Ousegate and Pavement area were laid out in the early 10th century as long narrow plots 'typically about 5.5m (16ft 6in.) wide', densely built at the street frontage with intensively used yards behind.",
+          "locator": "Hall, 'Settlement layout'; environmental chapter on Coppergate",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Dense-row module for c. 1000: plot frontage 5.5 m, one house on the frontage, yard behind. A planned Venetian strip at the same date can use 5.5-8 m frontages."
+        },
+        {
+          "claim": "Domesday records William de Percy holding seven dwellings in a frontage of 50 ft (about 15 m).",
+          "locator": "Rollason, 'Society and economy of York'",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Upper limit of crowding in a booming 11th-century town: about 2 m of frontage per dwelling, i.e. back-to-back or rear dwellings. Use only in the densest c. 1100 strip, if at all."
+        },
+        {
+          "claim": "Tait's Domesday populations: York 9,000 or more, Norwich about 6,600, Lincoln over 5,500, Thetford 4,750. York was not a densely settled urban area in the 8th or 9th century.",
+          "locator": "Rollason; Afterword",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Large towns of c. 1066 held 5,000-9,000 people. Dense packing is a 10th-11th-century development, not 8th-9th."
+        }
+      ],
+      "limits": "English, not Mediterranean, town; the 82 ha is the defended area, not the measured built-up area."
+    },
+    {
+      "id": "vasle-hamwic-2009",
+      "citation": "J. Richards et al., 'Southampton - Hamwic, Hampshire', site entry 4.4.53 in Viking and Anglo-Saxon Landscape and Economy (VASLE), Internet Archaeology 25 (2009)",
+      "url": "https://intarch.ac.uk/journal/issue25/2/4.4.53.html",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Hamwic covered at least 42 ha with a regular grid of gravel streets inside a boundary ditch; timber houses and workshops stood in individual properties; only about 4.5% of its extent had been excavated. Founded c. 700, largely abandoned by 900.",
+          "locator": "site entry",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Emporium benchmark: 42 ha gross. Population figures for it rest on a 4.5% sample."
+        }
+      ],
+      "limits": "Short database entry; no population or plot widths."
+    },
+    {
+      "id": "ivison-2007-amorium",
+      "citation": "E. A. Ivison, 'Amorium in the Byzantine Dark Ages (seventh to ninth centuries)', in J. Henning (ed.), Post-Roman Towns, Trade and Settlement in Europe and Byzantium 2: Byzantium, Pliska, and the Balkans, De Gruyter, Berlin 2007, pp. 25-60",
+      "url": "https://pdfs.semanticscholar.org/892a/186d754cf0957b954438e34b4125a604af95.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Amorium's Lower City walls of the Dark Ages enclosed some 75 ha, built de novo over about 3 km; excavation sampled only parts of it.",
+          "locator": "p. 26; section on the Lower City walls",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "A Byzantine provincial capital of the 7th-9th century enclosed 75 ha; the enclosed area is not the built area."
+        },
+        {
+          "claim": "Medieval sources give 70,000 (Theophanes Continuatus) or 30,000 (Mas'udi) killed in the sack of 838; Treadgold proposed 30,000 inhabitants from them, but Ivison says 'no great reliance should be placed upon them'; the population also swelled with refugees during raids.",
+          "locator": "pp. 31-32",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Do not use chronicle casualty figures to size a settlement: 30,000 on 75 ha would be 400 people per ha, far above any measured early medieval town."
+        },
+        {
+          "claim": "In the bathhouse district occupation 'became denser over time': monumental spaces were subdivided by partition walls into small units of cobble and mud brick, fronting small courtyards and narrow alleys with lines of stone troughs, and some units were small workshops.",
+          "locator": "p. 48",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Dark Age density grew by subdivision of existing plots, with courtyards kept; a parallel for infill of Venetian estate courts after c. 1000."
+        }
+      ],
+      "limits": "No population or house counts from archaeology; the site is inland and stone-built, unlike the lagoon."
+    },
+    {
+      "id": "carriero-2011-napoli",
+      "citation": "L. Carriero, Napoli tra X e XII secolo. Note di storia economica e sociale, tesi di perfezionamento, Scuola Normale Superiore, Pisa, a.a. 2010/2011",
+      "url": "https://ricerca.sns.it/retrieve/e3aacdfd-ef7e-4c98-e053-3705fe0acb7e/Carriero_Leonardo.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "From the 10th century Naples reached about 20,000 inhabitants ('quindici ventimila' elsewhere), second only to Rome in the western Mediterranean; the estimate is Arthur's, from recent excavations.",
+          "locator": "ch. I and II.1, n. 148",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Upper benchmark for a Byzantine-Italian port city at c. 1000: 15,000-20,000 people inside a Roman circuit."
+        },
+        {
+          "claim": "The wall circuit was about 4.5 km (Kreutz, Capasso, accepted by Arthur and Skinner), against 2.6 km at Salerno and 3.1 km at Benevento.",
+          "locator": "ch. I.1, nn. 34-37",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "A 4.5 km circuit encloses roughly 125-160 ha (own arithmetic, square to circle), so about 100-160 people per ha inside the walls (D)."
+        },
+        {
+          "claim": "10th-12th-century charters show houses with upper floors reached by timber outdoor stairs and balconies, small gardens beside houses, pools (piscinae) shared for irrigation and household use, vacant plots (terra vacua) where houses had stood, and, in the densest quarters, quarrels over space and gardens moved onto roofs ('orti pensili').",
+          "locator": "ch. I.1, II.2-II.4, III.2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Even a dense 10th-century city kept house gardens and vacant plots; crowding pushed building upward. Use small gardens beside most houses at c. 1000, not a solid built mass."
+        }
+      ],
+      "limits": "Thesis; the population figure is borrowed from Arthur and not re-derived. Naples was a Roman city in stone, unlike the lagoon."
+    },
+    {
+      "id": "barbiera-et-al-2022-provence-households",
+      "citation": "I. Barbiera, M. Castiglioni and G. Dalla-Zuanna, 'Demography, Peasantry, and Family in Early Medieval Provence, 813-814', Population (English edition) 77/2 (2022), pp. 263-288",
+      "url": "https://doi.org/10.3917/popu.2202.0263",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Mean persons per inhabited farm: 8 in the Saint-Victor (Marseille) polyptych of 813-814, against 4.7 on the Farfa farms of the Abruzzi and 5.7 at Saint-Germain-des-Prés (Ring 1979; Herlihy 1985). With life expectancy at birth of 20, even high fertility gives only about 4.8 persons per nuclear family (Burch 1972).",
+          "locator": "section on household structure",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "People per house: 4.5-5 for a nuclear household (central Italian Farfa 4.7); 6-8 only where a dwelling held an extended or working group. Use 5 per ordinary house, 10-20 per elite court."
+        },
+        {
+          "claim": "127 of 272 farms in the polyptych are listed as empty (apste).",
+          "locator": "section on the source",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Counted holdings are not occupied houses; a share can stand empty."
+        }
+      ],
+      "limits": "Rural Provençal and comparative data, not urban; the Farfa figure is quoted, not re-analysed."
+    },
+    {
+      "id": "meneghini-roma-fori",
+      "citation": "R. Meneghini (ed.), 'Roma medioevale e i Fori Imperiali', exhibition text, Mercati di Traiano - Museo dei Fori Imperiali, Roma (undated, after 2011)",
+      "url": "https://www.mercatiditraiano.it/sites/default/files/storage/original/application/43c90381557a4fdadec07f2b5faff2bd.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Rome fell from 800,000-1,000,000 to about 50,000 people in the 5th century; from the later 6th century for several centuries its population oscillated between 30,000 and 50,000, inside the 17 km Aurelian circuit, in a 'leopard-spot' pattern of separate nuclei.",
+          "locator": "pp. 1-2",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "The largest early medieval Italian city had 30,000-50,000 people spread as separate nuclei inside a vast circuit: the gross density inside the walls is meaningless; nuclei with open ground between them is the norm."
+        },
+        {
+          "claim": "In the first half of the 10th century the Forum of Trajan was drained with thousands of cubic metres of earth and potsherds over the mud, and an aristocrat (Kaloleus) settled his consorteria there in a new housing quarter; it and the Nerva houses were 'separated by orti e aree incolte'.",
+          "locator": "pp. 5-6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Elite-led reclamation creating a planned quarter, with gardens and waste ground between quarters, is a 10th-century Italian pattern: a close analogy for Rialto estates and Torcello's planned district."
+        },
+        {
+          "claim": "In the 10th century a cluster of small thatched single-storey houses of one or two rooms, with walls of unfired clay blocks and reused marble (domus terrineae), grew on a former vineyard and orchard in the Forum of Caesar; this was the commonest house of the lower and middle strata in Rome.",
+          "locator": "p. 6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Even in Rome the ordinary house c. 950 was a small thatched one- or two-room house; houses colonise former vineyards in clusters."
+        }
+      ],
+      "limits": "Museum text without footnotes; figures come from Meneghini and Santangeli Valenzani 2004."
+    },
+    {
+      "id": "gelichi-2009-fine-transizione",
+      "citation": "S. Gelichi, 'Alla fine di una transizione? L'Italia settentrionale nel primo Alto Medioevo tra città, villaggi e economie', Territorio, Sociedad y Poder, Anejo 2 (2009), pp. 143-158",
+      "url": "https://iris.unive.it/retrieve/e4239ddb-5caf-7180-e053-3705fe0a3322/9486-15639-1-SM.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Cittanova and Comacchio show 'un'area accentrata' (the seat of ecclesiastical and public power) and 'un abitato sparso' (along the canal at Cittanova, on islets at Comacchio); Gelichi thinks Venice was probably similar.",
+          "locator": "n. 37",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Model each lagoon centre at c. 700-840 as one compact church-and-power nucleus plus a scatter of house groups along canals or on islets, not a uniform carpet."
+        },
+        {
+          "claim": "Early medieval northern Italian cities had more empty, unbuilt areas inside the walls than in antiquity, often in the inner parts of the old insulae; houses moved to line the streets and resulted from subdivision of ancient plots; timber building was widespread.",
+          "locator": "§2, nn. 19-22",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Houses front the routes (for Venice, the water), with open ground in the block interiors."
+        }
+      ],
+      "limits": "Synthesis without measurements or population figures."
+    },
+    {
+      "id": "marasovic-2012-split-palace",
+      "citation": "K. Marasović and T. Marasović, 'Naseljavanje Dioklecijanove palače' (Settling in Diocletian's Palace), 2012, abstract on CROSBI (bib.irb.hr)",
+      "url": "https://bib.irb.hr/datoteka/620442.K-T-Marasovic-Naseljavanje_Dioklecijanove_palace.pdf",
+      "access": "abstract",
+      "language": "hr",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Through gradual building over several centuries the Roman grid inside the palace was subdivided, the street network thickened, and the palace became a town of more than 400 houses, excluding church property; only when all the space inside was filled did the first suburb begin, to the north-west round St Cyprian.",
+          "locator": "abstract",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ceiling for a walled Adriatic town filled to capacity: more than 400 houses on the palace's about 3.8 ha (Schrunk and Studer-Karlen), over 100 houses per ha, reached only after centuries of infill. Do not apply this to open lagoon ground at c. 840."
+        },
+        {
+          "claim": "Three house types: houses inside vaulted Roman rooms, houses leaning on Roman walls, and houses built new in the Roman streets.",
+          "locator": "abstract",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Dense Adriatic towns grew by infill against existing walls; the lagoon had no such stone framework."
+        }
+      ],
+      "limits": "Only the Croatian abstract was read; the date by which the 400 houses stood is not given in it (the process ran over several centuries)."
+    },
+    {
+      "id": "schrunk-studer-2013-spalatum",
+      "citation": "I. Schrunk and M. Studer-Karlen, 'Spalatum (Split, Spalato): Diocletian's Palace', in R. S. Bagnall et al. (eds), The Encyclopedia of Ancient History, Blackwell, Oxford 2013, pp. 6340-6342 (repository copy on SONAR)",
+      "url": "https://sonar.rero.ch/documents/307072/files/Studer_Spalatum_split_2012.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The palace is an irregular rectangle with walls of 215.5 m (east and west), 175 m (north) and 181 m (south); it was urbanised by the 6th century and, by the traditional but debatable account of Thomas the Archdeacon, settled by refugees from Salona in the 7th century.",
+          "locator": "pp. 1-2",
+          "evidence": "survival",
+          "grade": "A",
+          "modelUse": "Palace area about 3.8 ha (own arithmetic: 215.5 x 178 m), the denominator for Split's house count."
+        }
+      ],
+      "limits": "Encyclopedia entry on the Roman building; nothing on medieval houses."
+    },
+    {
+      "id": "otten-2017-pergamon",
+      "citation": "T. Otten, 'Pergamon', in P. Niewöhner (ed.), The Archaeology of Byzantine Anatolia: From the End of Late Antiquity until the Coming of the Turks, Oxford University Press, New York 2017, abstract",
+      "url": "https://doi.org/10.1093/acprof:oso/9780190610463.003.0018",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In the 7th century the Hellenistic acropolis was newly fortified; the middle Byzantine period shows 'a near total absence of any datable finds' until the second half of the 11th century; only in the late Byzantine period was the fortress interior 'densely built up'.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Against density: a well-studied Byzantine provincial town was nearly invisible archaeologically from the 8th to the mid-11th century. Dense packing there is a late Byzantine state."
+        }
+      ],
+      "limits": "Abstract only; no figures."
+    },
+    {
+      "id": "sanders-2002-corinth",
+      "citation": "G. D. R. Sanders, 'Corinth', in A. E. Laiou (ed.), The Economic History of Byzantium from the Seventh through the Fifteenth Century, Dumbarton Oaks Studies 39, Washington DC 2002, vol. 2, pp. 647-654 (course copy of the Dumbarton Oaks e-text)",
+      "url": "http://archive.eclass.uth.gr/eclass/modules/document/file.php/SEAD152/%CE%86%CF%81%CE%B8%CF%81%CE%B1%20%CF%83%CE%B5%20%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%B1%20pdf/Sanders-Corinth.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Corinth may have grown from about 2,000-3,000 people in the early 9th century to a peak of perhaps 15,000-20,000 in the 12th, most of the growth in the later 11th and early 12th centuries.",
+          "locator": "pp. 653-654",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "A Byzantine regional centre held only 2,000-3,000 people c. 840, and grew several-fold after 1050: the same shape of curve proposed for Rialto."
+        },
+        {
+          "claim": "The estimate rests on early 19th-century Peloponnesian household counts (Leake, Pouqueville): towns of about 11,000 people in 2,500 houses or families, 5,000 in 1,100, 2,500 in 560 and 1,400 in 310. 'Practically no information exists to indicate the population of Byzantine towns'.",
+          "locator": "pp. 653-654",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Multiplier check: these counts give 4.4-4.5 people per house (own arithmetic), close to the Farfa 4.7."
+        },
+        {
+          "claim": "The late antique wall of the early 5th century enclosed only 1.5 km2; by the mid-6th century the old centre had lost its functions and was used for burials from the late 6th century.",
+          "locator": "p. 648",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Enclosed area (150 ha) bears no relation to the 9th-century population; never derive density from a wall circuit."
+        }
+      ],
+      "limits": "The population curve is the author's rough estimate by analogy, not a count."
+    },
+    {
+      "id": "west-2024-rizana-translation",
+      "citation": "C. West, 'The Rižana Dispute of 804: an English translation', Earlier medieval history (blog, University of Edinburgh), 6 June 2024, translating the Placitum of Rižana (ed. Krahwinkler 2004; Manaresi no. 17)",
+      "url": "https://blogs.ed.ac.uk/cwest3/2024/06/06/the-rizana-dispute-of-804/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Under Byzantine rule the Istrian cities paid the palace 344 mancuses in all: Pola 66, Parenzo (Poreč) 66, Trieste 60, Rovigno 40, Albona 30, Montona 30, Pedena 20, Pinguente 20 and Cittanova (Novigrad in Istria, not the Venetian Cittanova) 12; 172 capitanei were chosen from the cities and forts to testify.",
+          "locator": "translation, list of payments",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Relative size of upper-Adriatic towns c. 800: the largest Istrian civitates paid five times as much as Istrian Novigrad. No town was large; the capitanei averaged about 17-20 per place (own arithmetic)."
+        },
+        {
+          "claim": "The duke held the public fisc at Istrian Cittanova (Novigrad) 'with more than two hundred' coloni; the townsmen complain he put foreigners in their houses and gardens.",
+          "locator": "translation",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Istrian town houses had gardens attached in 804."
+        }
+      ],
+      "limits": "A blog translation of a document known only from a 15th-16th-century copy; it gives no house counts."
+    },
+    {
+      "id": "mccormick-2012-comparing",
+      "citation": "M. McCormick, 'Comparing and connecting: Comacchio and the early medieval trading towns', in S. Gelichi and R. Hodges (eds), From one sea to another, Brepols, Turnhout 2012, pp. 477-502 (post-print on IRIS Ca' Foscari)",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.101105",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Emporia 'tended to be relatively isolated from densely populated areas'; Comacchio was tiny beside Ravenna, where Cosentino suggests some 10,000 people still lived.",
+          "locator": "near nn. 7 and 11",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Benchmark: Ravenna, the exarchal capital, about 10,000 people in the 8th century; a lagoon emporium of the same period was much smaller."
+        },
+        {
+          "claim": "Emporia differ in size and structure, polyfocal (the early Venetian nuclei, apparently Comacchio) versus mononucleic; Haithabu is physically bigger than Birka; ramparts came late in an emporium's life and mark its size only then.",
+          "locator": "near nn. 12-13 and conclusion",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Model the Venetian archipelago as polyfocal: several nuclei, each with its own density, not a single town outline."
+        }
+      ],
+      "limits": "Agenda-setting essay; no new measurements."
+    },
+    {
+      "id": "van-es-verwers-2009-dorestad3",
+      "citation": "W. A. van Es and W. J. H. Verwers, Excavations at Dorestad 3. Hoogstraat 0, II-IV (Nederlandse Oudheden 16), Rijksdienst voor het Cultureel Erfgoed, Amersfoort 2009",
+      "url": "https://english.cultureelerfgoed.nl/site/binaries/site-content/collections/documents/2009/01/01/excavations-at-dorestad-3/no16-excavations-at-dorestad-3.pdf",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The riverbed was divided into parcels generally about 9 m wide (8.40-9.70 m; a target of about 30 feet, 9.20-9.40 m), each carrying a dam 6-7 m wide of wattle-fenced compartments filled with sods, with a space of at least 4 m left open beside every dam.",
+          "locator": "ch. V 2.2-2.4, pp. 93-100, table 14",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Waterfront plot module: frontage about 9 m, of which 6-7 m is filled causeway and 3-4 m open water slip. Directly comparable to Venetian reclamation by fill boxes."
+        },
+        {
+          "claim": "Houses stood in rows parallel to the river, long axis roughly perpendicular to the bank, one house site opposite each dam; the land parcels were continued into the riverbed.",
+          "locator": "ch. V 3.1-3.2, pp. 100-101",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Front row: one gable-end-on house per 9 m of bank, with its own causeway or landing in front. Gives about 11 houses per 100 m of waterfront per row."
+        },
+        {
+          "claim": "Comparable riverbed raising works covered more than 1 ha at De Woerd and at least 10 ha in northern Dorestad.",
+          "locator": "pp. 320-321",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Reclamation in front of an emporium could reach several hectares within a few generations."
+        }
+      ],
+      "limits": "Read in part (parcellation and comparison chapters); no population estimate found in the parts read."
+    },
+    {
+      "id": "willemsen-kik-2025-palma35",
+      "citation": "A. Willemsen and H. Kik (eds), Dorestad and Everything After. Ports, townscapes and travellers in Europe, 800-1100 (PALMA 35), Sidestone Press, Leiden 2025, CC BY-NC-ND 4.0; chapters by I. Leroy (pp. 15-28), A. Augenti (pp. 45-58) and P. van Lieshout, R. Rijntjes and A. Willemsen (pp. 73-86)",
+      "url": "https://doi.org/10.59641/n6q2k3l4m5",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Rome c. 1000: a KNIR workshop settled on 'about 25,000' people, with 15,000 the low and 35,000 the high estimate, the same as estimates for 800; the method is an estimated number of houses times an estimated number of people per house, since neither people nor hearths were counted.",
+          "locator": "van Lieshout, Rijntjes and Willemsen, p. 77",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Benchmark: the largest Italian city c. 1000 held 15,000-35,000 people, comparable to the upper range proposed for the whole Rialto archipelago. Method: houses x people per house is the standard and only route."
+        },
+        {
+          "claim": "In 10th-century Rome houses were spread along the routes in 'village-like groups', each family taking its own piece of land; houses were embedded in orchards with provision for livestock; about twenty two-storey domus solaratae are known from texts or excavation; simple one-storey houses stood on the Forum of Caesar.",
+          "locator": "van Lieshout, Rijntjes and Willemsen, p. 77",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Even Rome c. 1000 was village-like clusters with orchards. Two-storey houses were a countable elite minority."
+        },
+        {
+          "claim": "Ravenna's late antique wall enlarged the city from 33 to 166 ha; Classe declined slowly from the 7th century into a looser fabric, its population concentrating round the surviving churches; Classe supplied a bandon of 200 soldiers.",
+          "locator": "Augenti, pp. 46, 52",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "A failing port city thins into church-centred clusters: the c. 540-700 pattern for Classe, and a caution for any lagoon centre in decline (Cittanova, Torcello after 1000)."
+        },
+        {
+          "claim": "At Quentovic (La Calotterie) the Carolingian settlement was 'structured into housing plots comprising one to three buildings', with pits and one to seven wells, along sunken paths and wattle-revetted channels; 16 plots identified, none fully excavated, showing 'a dense use of a well-structured space'.",
+          "locator": "Leroy, p. 21",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium plot module: one to three buildings per plot round a yard with wells, plots along drained channels."
+        }
+      ],
+      "limits": "Only three chapters were read; the Rome figure is a workshop consensus for an exhibition."
+    },
+    {
+      "id": "ward-perkins-1995-ferrara-eam",
+      "citation": "B. Ward-Perkins, 'Ferrara', in Enciclopedia dell'Arte Medievale, Istituto della Enciclopedia Italiana, Roma 1995 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/ferrara_(Enciclopedia-dell%27-Arte-Medievale)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Byzantine castrum of Ferrara (traditionally founded by the exarch Smaragdus in the early 7th century; a ducatus Ferrariae by 757) was horseshoe-shaped on an area of 6,000-7,000 m2, split by one main street with three narrow blocks on each side; the first wall enclosed only the castrum.",
+          "locator": "historical section",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "A Byzantine-Italian delta castrum of the 7th-8th century covered well under 1 ha: the walled nucleus of a new delta town was tiny."
+        },
+        {
+          "claim": "Houses developed outside the walls along the river bank to the west in the 9th and 10th centuries; they were timber with straw roofs; canals and farmland lay inside the later ditch-and-timber defensive line; the burgi were unwalled.",
+          "locator": "historical section",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Delta-town growth c. 840-1000: a ribbon of thatched timber houses along the bank beyond the nucleus, with fields and canals still inside the defended area."
+        }
+      ],
+      "limits": "Encyclopedia entry; the castrum had not been satisfactorily excavated when written."
+    },
+    {
+      "id": "bsc-bari-case-x-xii",
+      "citation": "Politecnico di Bari, Banca dati dei Sistemi Costruttivi (BSC), 'I documenti privati e le case dei ceti medi di Bari: secoli X-XII', web page (M. Mastrorilli, 2000-2001), summarising the Codice diplomatico barese",
+      "url": "http://rilievo.stereofot.it/bsc/abc/euro/ita/pug/ba/bari/case/case_bv_docxxii.html",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "10th-century private houses in Bari were modest, with an upper floor and a small court with a well, often built against one another; a 1010 deed describes a 'casile paleario' (a straw hut) with its own small plot and a shared well, and a one-room ground-floor house roofed with boards; a two-foot passage (stricta) was to be left between houses for rainwater.",
+          "locator": "section 'Le case sono addossate'",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Even in a Byzantine provincial capital c. 1000, straw huts and one-room houses stood beside better houses; gaps between houses could be as little as 0.6 m."
+        },
+        {
+          "claim": "Residential areas had 'spazi ristretti' and relatively high density, with disputes over shared walls and projecting upper storeys, yet 'corti, orti e giardini' lay between the building blocks and the viridarium was a normal part of a house in property divisions.",
+          "locator": "sections on disputes and on prices",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Dense quarters still kept small courts and gardens: allow 20-40% open ground even in the densest c. 1000 strip."
+        }
+      ],
+      "limits": "Unsigned web synthesis; dates and deeds are given but not their edition numbers. Bari was a stone-built walled city."
+    },
+    {
+      "id": "scull-2013-ipswich",
+      "citation": "C. Scull, 'The Buttermarket cemetery and the origins of Ipswich in the seventh century AD', Proceedings of the Suffolk Institute of Archaeology and History 43/1 (2013), pp. 43-51",
+      "url": "https://suffolkinstitute.pdfsrv.co.uk/customers/Suffolk%20Institute/2017/04/24/Volume%2043%20Part%201%20(2013)_The%20Buttermarket%20Cemetery%20&%20the%20Origins%20of%20Ipswich%20in%20the%20Seventh%20Century%20AD%20by%20Christopher%20Scull_43%20to%2051.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "At its greatest extent the pre-Viking settlement at Ipswich covered around 50 ha, of which about 3-4% has been excavated.",
+          "locator": "p. 43",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium benchmark: about 50 ha at its 8th-9th-century peak."
+        },
+        {
+          "claim": "From the cemetery size and its radiocarbon-modelled duration, the 7th-century population contributing to it was 'probably in the low hundreds', seven to eleven times a single high-status household.",
+          "locator": "pp. 44-46",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Method example: a cemetery-based estimate gives a founding emporium of a few hundred people, before its expansion after c. 700."
+        }
+      ],
+      "limits": "About the 7th-century origins; no density figure for the 8th-9th-century town."
+    },
+    {
+      "id": "hodges-2012-adriatic",
+      "citation": "R. Hodges, 'Adriatic sea trade in an European perspective', in S. Gelichi and R. Hodges (eds), From one sea to another, Brepols, Turnhout 2012, pp. 207-234 (post-print on IRIS Ca' Foscari)",
+      "url": "https://doi.org/10.1484/M.SCISAM-EB.1.101093",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "'Like most ancient cities in the 7th century Butrint was reduced to little more than a castle'; its first mid-Byzantine community (9th century) lived in two towers of the lower city's sea walls. San Vincenzo al Volturno expanded to 5-6 ha in the 780s.",
+          "locator": "sections on Butrint and San Vincenzo",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Against density: southern Adriatic Byzantine towns of the 7th-9th century were tiny; a great monastery covered 5-6 ha, the size of a whole lagoon nucleus."
+        }
+      ],
+      "limits": "Synthesis on trade; little on settlement size."
+    },
+    {
+      "id": "archeurope-hamwic",
+      "citation": "D. Beard, 'Hamwic (Saxon Southampton)', Early Medieval Archaeology (archeurope.com), web page summarising M. Brisbane, 'Hamwic (Saxon Southampton): an 8th century port and production centre', in R. Hodges and B. Hobley (eds), The Rebirth of Towns in the West AD 700-1050 (CBA RR 68), 1988",
+      "url": "http://early-med.archeurope.com/emporia/hamwic/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "At Six Dials, near the northern edge of Hamwic, excavation unexpectedly found dense occupation of buildings of uniform size, 4-5 m wide and up to 12 m long, none of higher status, some of them workshops.",
+          "locator": "section 'The Six Dials Area'",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Emporium house size: 4-5 x 10-12 m, the same range as the lagoon T1 house; density extended to the edge of the settlement."
+        }
+      ],
+      "limits": "Secondary web summary; no plot or population figures."
+    },
+    {
+      "id": "sindbaek-2022-northern-emporium",
+      "citation": "S. M. Sindbæk, 'Emporia, high-definition archaeology, and Ribe', in S. M. Sindbæk (ed.), Northern Emporium 1. The Making of Viking-age Ribe, Jutland Archaeological Society, Aarhus 2022, ch. 1",
+      "url": "http://jyskarkaeologiskselskab.dk/wp-content/uploads/2022/07/Northern-Emporium-1-Chapter-1.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ribe's best-preserved remains run along some 200 m of the north bank of the Ribe Å, with up to 2.5 m of stratigraphy on each side of a market street, in a system of plots laid out soon after activity began; the excavators describe 'a streetscape of densely packed buildings, incessantly renewed and repaired'.",
+          "locator": "pp. 11-13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "A whole emporium core can be a single 200 m strip along a river: comparable to the 200-300 m Torcello quay and the Comacchio waterfront."
+        },
+        {
+          "claim": "Whether the earliest phase had high-density housing or an open market of small temporary buildings was an open research question (Croix 2015 argued for high density).",
+          "locator": "research questions",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Even at Ribe the density of the first generation is contested; treat early lagoon density as uncertain too."
+        }
+      ],
+      "limits": "Introductory chapter; results are in later chapters not read."
+    },
+    {
+      "id": "broshi-1979-palestine",
+      "citation": "M. Broshi, 'The Population of Western Palestine in the Roman-Byzantine Period', Bulletin of the American Schools of Oriental Research 236 (1979), pp. 1-10",
+      "url": "https://homepages.uc.edu/~martinj/Latin/Roman_Population/Broschi-%20Polulation%20of%20Western%20Palestine%20in%20the%20Roman-Byzantine%20Period.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The maximum population of an ancient walled or densely populated city can be estimated at 400-500 persons per ha of built-up area, a coefficient matching 'old cities' such as Damascus and Aleppo; Jacoby gave Constantinople in 541 an overall 250 per ha including public and open space; modern analogies give five, and Broshi uses six, persons per house.",
+          "locator": "pp. 1-2, nn. 1, 6",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Ceiling, not a target: 400-500 people per ha belongs to multi-storey stone cities. Single-storey timber lagoon houses with yards and landings cannot approach it; any model figure above about 150 people (30 houses) per ha of settled ground needs special justification."
+        }
+      ],
+      "limits": "Eastern Mediterranean stone cities; the coefficient is a maximum."
+    },
+    {
+      "id": "coates-stephens-1996-rome-housing",
+      "citation": "R. Coates-Stephens, 'Housing in early medieval Rome, 500-1000 AD', Papers of the British School at Rome 64 (1996), abstract",
+      "url": "https://doi.org/10.1017/s0068246200010394",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Written sources show houses were as widespread as Rome's many churches, scattered across the monumental centre, Trastevere, the Aventine, the Caelian and the east of the city; the population spread into the Campo Marzio only from the 10th century; houses often reused Roman buildings.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Early medieval urban houses were scattered in many small nuclei, with concentration into one dense district a 10th-century development."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "holt-2000-society-population",
+      "citation": "R. Holt, 'Society and population 600-1300', in D. M. Palliser (ed.), The Cambridge Urban History of Britain I, 600-1540, Cambridge University Press 2000, ch. 5, abstract",
+      "url": "https://doi.org/10.1017/chol9780521444613.006",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "By 800 Hamwic, perhaps half the size of contemporary London, had a regular street grid over some 40 ha and was 'fairly densely settled' by a population 'that could have been reckoned in thousands'; many inhabitants may have been transients. Former Roman civitas centres with palaces or churches held 'some hundreds of individuals'.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Benchmarks c. 800: an emporium of about 40 ha held low thousands (about 25-75 people per ha); a central place with a palace or church but no emporium held hundreds."
+        }
+      ],
+      "limits": "Abstract only; the chapter's method is not visible."
+    },
+    {
+      "id": "salvatori-1990-cittanova",
+      "citation": "S. Salvatori, 'Civitas Nova Eracliana: risultati delle campagne 1987-1988 e prospettive generali', Antichità Altoadriatiche (1990), OpenstarTs, Università di Trieste",
+      "url": "https://hdl.handle.net/10077/27495",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The regular lineations on the 1977 air photograph, read by Tozzi as the planned grid of a Byzantine new town, are Roman and late antique agricultural drainage ditches (1st c. BC to 5th-6th c. AD); the southern area yields no early medieval or medieval settlement at all.",
+          "locator": "section on surface survey and ditch sections",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Against density: Cittanova had no gridded town. Do not model any lagoon-edge centre as a planned grid before 1000."
+        },
+        {
+          "claim": "Early medieval material occurs only in the northern zone, from the canale Ramo to the Agenzia Moizzi baptistery area; there the canal was narrowed in the 6th-7th century with a palisade, fill behind it, and a timber quay on piles.",
+          "locator": "section on trenches 1000 and 4000",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cittanova at c. 700: one church-and-quay nucleus with timber houses along a short reach of the canal."
+        },
+        {
+          "claim": "Conclusion: instead of a Byzantine city, 'un piccolo borgo altomedievale con strutture abitative prevalentemente lignee', short-lived and without appreciable urban outcome; chronicle claims must not be turned into urban size.",
+          "locator": "Conclusioni",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Cittanova, a ducal seat c. 700-800, was a small village: a strong check on any large house count for 7th-8th-century lagoon centres."
+        }
+      ],
+      "limits": "Interim synthesis of surveys and four trenches; the northern zone was badly damaged by 1950s-60s works."
+    },
+    {
+      "id": "guarnieri-et-al-2017-ravenna",
+      "citation": "C. Guarnieri, G. Montevecchi and C. Negrelli, 'Ravenna, una città in declino? Contesti altomedievali di ambito urbano', in S. Gelichi and C. Negrelli (eds), Adriatico altomedievale (VI-XI secolo). Scambi, porti, produzioni, Edizioni Ca' Foscari, Venezia 2017, pp. 115-158",
+      "url": "https://edizionicafoscari.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-03_SNTuKa7.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "At via P. Traversari in north-west Ravenna a residential sequence runs from the 7th to the 9th century with further phases in the 9th-10th: small rectangular rooms, at most with an adjoining room, of brick pieces on heavy foundations; such middle-level houses were previously a gap in the Ravenna record.",
+          "locator": "pp. 151-152",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Even in the exarchal capital, 7th-10th-century houses were small one- or two-room units; Ravenna's 166 ha circuit was far from filled."
+        }
+      ],
+      "limits": "Mostly a ceramic study; read for the housing and conclusions only."
+    },
+    {
+      "id": "ambrosiani-1990-birka-black-earth",
+      "citation": "B. Ambrosiani, 'Den Svarta jorden i Birka - en nyckel till förståelsen av stad och omland under vikingatiden', Fornvännen 85 (1990), pp. 1-7",
+      "url": "https://pub.raa.se/dokumentation/85651c11-d49f-4c7f-ac8a-e57257c8e956/original/1",
+      "access": "full",
+      "language": "sv",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Stolpe in 1871-95 excavated some 1,100 graves but only about 2,500 m2 of the Black Earth settlement; street pattern and building types were still unknown in 1990.",
+          "locator": "abstract, p. 1",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "The cemetery sample is far larger than the settlement sample: population estimates for Birka rest on graves, not on house counts."
+        }
+      ],
+      "limits": "Research proposal; no density or population figure of its own."
+    },
+    {
+      "id": "cuscito-1998-parenzo-eam",
+      "citation": "G. Cuscito, 'Parenzo', in Enciclopedia dell'Arte Medievale, Istituto della Enciclopedia Italiana, Roma 1998 (Treccani online)",
+      "url": "https://www.treccani.it/enciclopedia/parenzo_%28Enciclopedia-dell%27-Arte-Medievale%29/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Poreč on its small peninsula kept 'sicure tracce della limitazione romana' (decumanus, cardo, insulae) with only negligible later alterations; walls existed at least from the 4th-5th century; no early medieval house is described, and the first secular houses noted are of the 12th-13th century.",
+          "locator": "topography section",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Istrian towns kept a Roman frame within small walled peninsulas; their early medieval houses are archaeologically invisible, so their density cannot be measured either."
+        }
+      ],
+      "limits": "Art-historical entry; no figures."
+    },
+    {
+      "id": "matejcic-porec-guide",
+      "citation": "S. Matejčić, Poreč monuments: a guide, Poreč Tourist Board (undated)",
+      "url": "https://www.myporec.com/downloadf/en.pdf",
+      "access": "partial",
+      "language": "en",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The town's urban layout lies on a peninsula of 400 x 200 m, drawn out in antiquity.",
+          "locator": "introduction",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Poreč, among the two largest Istrian payers in 804 (66 mancuses), occupied at most about 8 ha (own arithmetic)."
+        }
+      ],
+      "limits": "Tourist guide; dimensions rounded."
+    }
+  ]
+}
