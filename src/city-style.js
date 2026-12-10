@@ -114,7 +114,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
       'source-layer': 'shore',
       minzoom: 14,
       paint: {
-        'line-color': mix(water, waterShade, 0.5),
+        // Dark enough to edge every bank, with the pale kerb above it.
+        'line-color': mix(water, waterShade, 0.85),
         'line-width': metres(1, 0.5),
         'line-offset': metres(0.5, 0.25),
       },
