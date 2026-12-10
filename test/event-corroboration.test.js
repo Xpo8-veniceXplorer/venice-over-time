@@ -7,6 +7,7 @@ import test from 'node:test'
 import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import events from '../research/data/period-city/events.json' with { type: 'json' }
+import tileEvidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { revisions } from '../src/evidence-revisions.js'
 import { evidenceSources } from '../src/evidence-sources.js'
@@ -35,6 +36,15 @@ test('each corroborating account is an independent secondary source of a B event
     for (const [title, url] of sources) {
       assert.ok(linked.slice(1).some(source => source.title === title && source.url === url), `${id}: ${title}`)
     }
+  }
+})
+
+test('every baked event that rests on two independent sources lists the ones the bake does not cite', () => {
+  for (const [id, baked] of Object.entries(tileEvidence.events)) {
+    const event = byId[id]
+    if (event.primaryRecord !== null || event.corroborationPending !== undefined) continue
+    const uncited = event.secondarySources.filter(source => source.independent && source.url !== baked.source.url)
+    assert.deepEqual(eventCorroboration[/** @type {keyof typeof eventCorroboration} */ (id)], uncited.map(({ title, url }) => [title, url]), id)
   }
 })
 
