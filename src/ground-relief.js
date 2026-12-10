@@ -107,13 +107,21 @@ export function quayShadow(lines, positions) {
   const z = shadowLift - quayDepth
   const runs = lines.map(line => line.filter((point, i) => i === 0 || point[0] !== line[i - 1][0] || point[1] !== line[i - 1][1]))
     .filter(run => run.length > 1)
-  // A run carries on into the run that starts where it ends, or into itself where it closes.
+  // A closed run carries on into itself. An open run carries on into the one open run that starts
+  // where it ends; where several meet, the corner stays unclipped.
   const key = (/** @type {number[]} */ [x, y]) => `${x},${y}`
-  const before = new Map(runs.map(run => [key(run.at(-1)), run.at(-2)]))
-  const after = new Map(runs.map(run => [key(run[0]), run[1]]))
+  const closed = (/** @type {number[][]} */ run) => key(run[0]) === key(run.at(-1))
+  /** @type {Map<string, number[] | null>} */
+  const before = new Map()
+  /** @type {Map<string, number[] | null>} */
+  const after = new Map()
+  for (const run of runs.filter(run => !closed(run))) {
+    before.set(key(run.at(-1)), before.has(key(run.at(-1))) ? null : run.at(-2))
+    after.set(key(run[0]), after.has(key(run[0])) ? null : run[1])
+  }
   for (const run of runs) {
     // The run, between the points before and after it where it carries on.
-    const points = [before.get(key(run[0])), ...run, after.get(key(run.at(-1)))]
+    const points = closed(run) ? [run.at(-2), ...run, run[1]] : [before.get(key(run[0])), ...run, after.get(key(run.at(-1)))]
     /** How far a point lies out over the water from the bank that ends at points[i]. */
     const out = (/** @type {number} */ i) => {
       const [ax, ay] = points[i - 1]

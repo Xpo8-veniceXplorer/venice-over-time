@@ -143,6 +143,22 @@ test('in a narrow wedge of water the shade stops at the next bank, wherever the 
   }
 })
 
+test('two ponds touching at a corner each keep their shade inside their own banks', () => {
+  // Both close where they touch: A's north-west corner and B's south-east corner.
+  const a = [[0, 10], [10, 10], [10, 0], [0, 0], [0, 10]]
+  const b = [[0, 10], [-10, 10], [-10, 20], [0, 20], [0, 10]]
+  const inside = ([x, y], [west, south, east, north]) => x > west - 1e-9 && x < east + 1e-9 && y > south - 1e-9 && y < north + 1e-9
+  for (const lines of [[a, b], [b, a]]) {
+    const positions = []
+    quayShadow(lines, positions)
+    assert.ok(positions.length > 0)
+    for (let i = 0; i < positions.length; i += 3) {
+      const point = [positions[i], positions[i + 1]]
+      assert.ok(inside(point, [0, 0, 10, 10]) || inside(point, [-10, 10, 0, 20]), `vertex at ${point} lies on dry ground`)
+    }
+  }
+})
+
 test('the shade lies on the water at the foot of the wall, as wide as the drop swept along the key light', () => {
   const north = []
   const east = []
