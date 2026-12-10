@@ -1,7 +1,7 @@
 {
  "note": {
-  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower. shaft names another outline of the same tower that draws its shaft beside an upper part.",
-  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile. shaft indica un’altra sagoma dello stesso campanile che ne disegna la canna accanto a una parte superiore."
+  "en": "The citywide bell-tower rule of the I8 bake (.worktrees brief i8-list, “One citywide tower rule”), applied to every bell-tower feature from 1500 to 1913 and to the standing towers that 1997 and Today did not draw. A tower that still stands takes its walls from its own CTRN eaves record, or from OpenStreetMap where it has none, and is carried back only with persistence evidence. A tower that no longer stands, or whose earlier form differed, takes a printed height only where the source gives an eaves or shaft height; otherwise it stands in at height D. A printed overall height is never drawn as a full-width shaft. No tower takes a house roof: its top is flat at the eaves with the roof graded D, or a pyramidal cap where a source gives the tower as pointed with its overall height. No tower is drawn twice: an 1808 bell-tower parcel that a drawn tower outline overlaps is left out. parcels lists the 1808 bell-tower parcels with a source of their own; a tower parcel not listed is a placeholder at its storey estimate, graded D. outlines lists the modern outlines that are bell towers, with any edition text and grades of their own. volumes lists the standing towers that no modern outline draws, drawn on their 1808 parcel at their CTRN eaves in the editions given. An outline’s osm gives the way version that the pinned extract of 15 November 2026 drew, with its tagged height, roof and lowest level: the walls stand at the tagged height less the tagged roof, and a tagged pyramidal roof is drawn above them where the tower is carried back as itself. height gives a printed height where no survey record measures the tower. shaft names another outline of the same tower that draws its shaft beside an upper part. carried lists the editions before 1846 in which an outline stands as the tower although the edition’s 1808 roof units leave its ground open, or its church was rebuilt after the edition: 1500 on a positive reading of the woodcut (bell-tower-readings-1500.json), c. 1729 on a dated source, and never before a dated construction of the tower itself. holds lists the towers that the 1500 woodcut shows but the 1500 edition does not draw, with the reason.",
+  "it": "La regola unica dei campanili dell’elaborazione I8, applicata a ogni campanile dal 1500 al 1913 e ai campanili ancora in piedi che il 1997 e l’oggi non disegnavano. Un campanile ancora in piedi prende i muri dal proprio record di gronda CTRN, o da OpenStreetMap se non ne ha, ed è riportato indietro solo con prove di permanenza. Un campanile scomparso, o la cui forma precedente era diversa, prende un’altezza stampata solo se la fonte dà una gronda o un’altezza della canna; altrimenti è una sagoma sostitutiva con altezza D. Un’altezza complessiva stampata non è mai disegnata come canna a piena larghezza. Nessun campanile ha un tetto da casa: la sommità è piana alla gronda con la copertura di grado D, o una cuspide piramidale dove una fonte dà il campanile a punta con la sua altezza complessiva. Nessun campanile è disegnato due volte: una particella del campanile del 1808 su cui cade la sagoma di un campanile disegnato è esclusa. parcels elenca le particelle dei campanili del 1808 con una fonte propria; una particella di campanile non elencata è provvisoria alla stima dei piani, con grado D. outlines elenca le sagome moderne che sono campanili, con testo e gradi propri per edizione. volumes elenca i campanili in piedi che nessuna sagoma moderna disegna, disegnati sulla particella del 1808 alla gronda CTRN nelle edizioni indicate. osm di una sagoma dà la versione della way che l’estrazione fissata del 15 novembre 2026 disegnava, con altezza, tetto e livello più basso indicati: i muri stanno all’altezza indicata meno il tetto, e un tetto a piramide indicato è disegnato sopra di essi dove il campanile è riportato indietro come tale. height dà un’altezza stampata dove nessun record del rilievo misura il campanile. shaft indica un’altra sagoma dello stesso campanile che ne disegna la canna accanto a una parte superiore. carried elenca le edizioni anteriori al 1846 in cui una sagoma sta come campanile anche se le unità di tetto del 1808 lasciano libero il suo terreno, o se la sua chiesa fu ricostruita dopo l’edizione: il 1500 su una lettura positiva della xilografia (bell-tower-readings-1500.json), il c. 1729 su una fonte datata, e mai prima di una costruzione datata del campanile stesso. holds elenca i campanili che la xilografia del 1500 mostra ma che l’edizione del 1500 non disegna, con il motivo."
  },
  "sources": {
   "levi-1890": {
@@ -353,7 +353,41 @@
     "it": "San Pietro di Castello"
    },
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n95/mode/1up",
+   "carried": [
+    "1500",
+    "c1729"
+   ],
    "editions": {
+    "1500": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     },
+     "note": {
+      "en": "The 1500 woodcut shows the tower on the island of San Pietro as a tall square shaft with paired lancets and a domed top (bell-tower-readings-1500.json). Levi (1890, pp. 94–95) says the present tower was begun in 1463 and completed in 1473, the year inscribed over its door, and that it can be seen in the 1500 view, so its shaft is carried back to 1500.",
+      "it": "La xilografia del 1500 mostra il campanile sull’isola di San Pietro come un’alta canna quadrata con bifore e sommità a calotta (bell-tower-readings-1500.json). Levi (1890, pp. 94–95) dice che il campanile attuale fu cominciato nel 1463 e compiuto nel 1473, anno inciso sopra la porta, e che si vede nella veduta del 1500, perciò la sua canna è riportata al 1500."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "height": "D"
+     },
+     "notes": {
+      "height": {
+       "en": "The shaft is drawn to 40 m, the tagged base of the upper part. Levi (1890, p. 94) gives San Pietro di Castello’s tower an overall height of 70 m. OpenStreetMap way 814936396 v1 puts the top at 46.5 m and the base of the upper part at 40 m. No survey record resolves this difference, so the height is graded D.",
+       "it": "La canna è disegnata fino a 40 m, la quota indicata per la base della parte superiore. Levi (1890, p. 94) indica 70 m per l’altezza complessiva del campanile di San Pietro di Castello. La way 814936396 v1 di OpenStreetMap pone la sommità a 46,5 m e la base della parte superiore a 40 m. Nessuna misura di rilievo risolve la discrepanza, perciò l’altezza ha grado D."
+      }
+     },
+     "note": {
+      "en": "Levi (1890, pp. 94–95) dates the present tower to 1463–1473 and the remaking of its round cupola to 1670, so its shaft is carried back to c. 1729.",
+      "it": "Levi (1890, pp. 94–95) data il campanile attuale al 1463–1473 e il rifacimento della calotta rotonda al 1670, perciò la sua canna è riportata al c. 1729."
+     }
+    },
     "1846": {
      "grades": {
       "height": "D"
@@ -707,7 +741,31 @@
     "en": "Levi (1890, pp. 27–28) describes a 56 m tower with a brick cupola and a statue of the Redeemer. CTRN 2832774 measures the shaft at 45.33 m and CTRN 2832593 measures the eaves of the upper part at 53.92 m. The two readings measure different stages of the same tower. The model omits the dome and statue.",
     "it": "Levi (1890, pp. 27–28) descrive un campanile di 56 m con cupola in laterizio e statua del Redentore. Il record CTRN 2832774 rileva la canna a 45,33 m e il record CTRN 2832593 la gronda della parte superiore a 53,92 m. I due rilievi misurano livelli diversi dello stesso campanile. Il modello omette cupola e statua."
    },
-   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up"
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up",
+   "carried": [
+    "1500",
+    "c1729"
+   ],
+   "editions": {
+    "1500": {
+     "note": {
+      "en": "The 1500 woodcut shows this tower beside the church under the inscription s. m. dl orto: a square shaft with a crenellated flat top and no cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) dates the tower to the beginning of the fifteenth century at the latest, since its largest bell bears the year 1424, and reports the date 1503 found in the cupola, when the tower was perhaps completed. So the shaft is carried back to 1500 at its surveyed eaves, and the upper part with the cupola is not.",
+      "it": "La xilografia del 1500 mostra questo campanile accanto alla chiesa sotto la scritta s. m. dl orto: una canna quadrata con sommità piana merlata e senza cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) data il campanile al più tardi agli inizi del Quattrocento, perché la campana maggiore reca l’anno 1424, e riferisce la data 1503 trovata nella cupola, quando il campanile ebbe forse compimento. Perciò la canna è riportata al 1500 alla sua gronda rilevata, e la parte superiore con la cupola no."
+     },
+     "notes": {
+      "roof": {
+       "en": "The woodcut shows a crenellated flat top. The battlements are not drawn: the walls end flat at the surveyed eaves, so the roof is graded D.",
+       "it": "La xilografia mostra una sommità piana merlata. La merlatura non è disegnata: i muri finiscono piani alla gronda rilevata, perciò la copertura ha grado D."
+      }
+     }
+    },
+    "c1729": {
+     "note": {
+      "en": "Levi (1890, pp. 27–28) dates the tower to the beginning of the fifteenth century at the latest and its cupola to about 1503, so both parts are carried back to c. 1729.",
+      "it": "Levi (1890, pp. 27–28) data il campanile al più tardi agli inizi del Quattrocento e la cupola verso il 1503, perciò entrambe le parti sono riportate al c. 1729."
+     }
+    }
+   }
   },
   "osm-1629510362-14bba8ce62308626": {
    "name": {
@@ -1688,7 +1746,18 @@
     "en": "Levi (1890, pp. 27–28) describes a 56 m tower with a brick cupola and a statue of the Redeemer. CTRN 2832774 measures the shaft at 45.33 m and CTRN 2832593 measures the eaves of the upper part at 53.92 m. The two readings measure different stages of the same tower. The model omits the dome and statue.",
     "it": "Levi (1890, pp. 27–28) descrive un campanile di 56 m con cupola in laterizio e statua del Redentore. Il record CTRN 2832774 rileva la canna a 45,33 m e il record CTRN 2832593 la gronda della parte superiore a 53,92 m. I due rilievi misurano livelli diversi dello stesso campanile. Il modello omette cupola e statua."
    },
-   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up"
+   "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n28/mode/1up",
+   "carried": [
+    "c1729"
+   ],
+   "editions": {
+    "c1729": {
+     "note": {
+      "en": "Levi (1890, pp. 27–28) dates the tower to the beginning of the fifteenth century at the latest and its cupola to about 1503, so both parts are carried back to c. 1729.",
+      "it": "Levi (1890, pp. 27–28) data il campanile al più tardi agli inizi del Quattrocento e la cupola verso il 1503, perciò entrambe le parti sono riportate al c. 1729."
+     }
+    }
+   }
   },
   "osm-8166372842-9cd9f51fe56ae781": {
    "name": {
@@ -1883,6 +1952,8 @@
     "record": "2851222",
     "eaves": 31.96,
     "editions": [
+     "1500",
+     "c1729",
      "1846",
      "c1863",
      "c1886",
@@ -1890,7 +1961,33 @@
     ]
    },
    "leviUrl": "https://archive.org/details/icampanilidivene00levi/page/n20/mode/1up",
+   "carried": [
+    "1500",
+    "c1729"
+   ],
    "editions": {
+    "1500": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "The 1500 woodcut shows a tall square tower with a flat top beside the church, above the inscription apostoli (bell-tower-readings-1500.json). Levi (1890, p. 19) says the bell chamber was raised in 1672 to Andrea Tirali’s design, so in 1500 the shaft stood without it. The upper part mapped by OpenStreetMap stands in for the shaft on its own smaller outline, flat at the eaves of the wider shaft that CTRN 2851222 surveys at 31.96 m. The shaft’s footprint and its height before 1672 are unknown, so the footprint, height and roof are graded D.",
+      "it": "La xilografia del 1500 mostra un alto campanile quadrato con sommità piana accanto alla chiesa, sopra la scritta apostoli (bell-tower-readings-1500.json). Levi (1890, p. 19) dice che la cella campanaria fu alzata nel 1672 su disegno di Andrea Tirali, perciò nel 1500 la canna stava senza di essa. La parte superiore cartografata da OpenStreetMap rappresenta la canna sulla propria sagoma ridotta, piana alla gronda della canna più larga che il record CTRN 2851222 rileva a 31,96 m. La sagoma della canna e la sua altezza prima del 1672 sono ignote, perciò sagoma, altezza e copertura hanno grado D."
+     }
+    },
+    "c1729": {
+     "grades": {
+      "footprint": "D",
+      "height": "D",
+      "roof": "D"
+     },
+     "note": {
+      "en": "Levi (1890, p. 19) dates the raising of the bell chamber to 1672, so the tower is carried back to c. 1729. CTRN 2851222 gives 31.96 m at the eaves of the wider shaft. The upper part mapped by OpenStreetMap begins at 42 m and stands in for the tower on its own smaller outline. This proxy ends flat at the surveyed shaft eaves. Levi (1890, p. 19) prints 87 m overall, and the church account gives 47 m. The historical footprint, height and roof are graded D.",
+      "it": "Levi (1890, p. 19) data al 1672 il sopralzo della cella campanaria, perciò il campanile è riportato al c. 1729. Il record CTRN 2851222 rileva a 31,96 m la gronda della canna più larga. La parte superiore cartografata da OpenStreetMap comincia a 42 m e rappresenta il campanile sulla propria sagoma ridotta. La sagoma sostitutiva termina piana alla gronda rilevata della canna. Levi (1890, p. 19) riporta 87 m complessivi, mentre la voce sulla chiesa dà 47 m. Sagoma, altezza e copertura storiche hanno grado D."
+     }
+    },
     "1846": {
      "grades": {
       "footprint": "D",
@@ -2066,6 +2163,497 @@
    "c1729",
    "1997",
    "today"
+  ]
+ },
+ "holds": {
+  "note": {
+   "en": "Bell towers that the 1500 woodcut shows (bell-tower-readings-1500.json) but that the 1500 edition does not draw, each with the reason under reasons and any note of its own. vpc is the Venice Project Center item. A hold is lifted by a source that places the tower or by a separate outline for it.",
+   "it": "Campanili che la xilografia del 1500 mostra (bell-tower-readings-1500.json) ma che l’edizione del 1500 non disegna, ciascuno con il motivo in reasons e con un’eventuale nota propria. vpc è la voce del Venice Project Center. Una sospensione cade con una fonte che collochi il campanile o con una sagoma separata per esso."
+  },
+  "reasons": {
+   "lost": {
+    "en": "The tower or its church was demolished, and no dated source gives the tower’s footprint, so the bake has nothing to place.",
+    "it": "Il campanile o la sua chiesa furono demoliti, e nessuna fonte datata dà la sagoma del campanile, perciò l’elaborazione non ha nulla da collocare."
+   },
+   "no-outline": {
+    "en": "The modern extract has no separate outline for a bell tower at this church, so the bake has no footprint to carry back. This record does not check whether the tower still stands.",
+    "it": "L’estrazione moderna non ha una sagoma separata per un campanile di questa chiesa, perciò l’elaborazione non ha una sagoma da riportare indietro. Questo record non verifica se il campanile sia ancora in piedi."
+   },
+   "later": {
+    "en": "The standing tower was built or rebuilt after 1500, so its outline is not the tower that the woodcut shows, and no source places the earlier one.",
+    "it": "Il campanile in piedi fu costruito o ricostruito dopo il 1500, perciò la sua sagoma non è quella del campanile che mostra la xilografia, e nessuna fonte colloca quello precedente."
+   },
+   "identity": {
+    "en": "The reading does not settle which church the tower belongs to.",
+    "it": "La lettura non stabilisce a quale chiesa appartenga il campanile."
+   },
+   "water": {
+    "en": "The 1500 edition draws the ground under the standing tower as lagoon.",
+    "it": "L’edizione del 1500 disegna come laguna il terreno sotto il campanile in piedi."
+   }
+  },
+  "towers": [
+   {
+    "vpc": "-KCz8ZVXwfrDl_02C1eG",
+    "name": {
+     "en": "Santa Marta",
+     "it": "Santa Marta"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "1240",
+    "name": {
+     "en": "Santa Chiara",
+     "it": "Santa Chiara"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "322",
+    "name": {
+     "en": "Sant’Andrea della Zirada",
+     "it": "Sant’Andrea della Zirada"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-KCz9EqYKZ8oodiyI-5i",
+    "name": {
+     "en": "San Sebastiano",
+     "it": "San Sebastiano"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4c_ZYFj4kxisMzZTAp",
+    "name": {
+     "en": "San Trovaso",
+     "it": "San Trovaso"
+    },
+    "reason": "later",
+    "outline": "osm-8183839752-b69c2c595f5e1506",
+    "note": {
+     "en": "Levi (1890, pp. 39–40) records an inscription of 1690 on the base of the present tower, which says it was rebuilt from ruin.",
+     "it": "Levi (1890, pp. 39–40) riporta un’iscrizione del 1690 sulla base del campanile attuale, che dice che fu ricostruito dalle rovine."
+    }
+   },
+   {
+    "vpc": "1246",
+    "name": {
+     "en": "Corpus Domini",
+     "it": "Corpus Domini"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "1568",
+    "name": {
+     "en": "Santa Croce",
+     "it": "Santa Croce"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "Levi (1890, p. 29) says an engraving of 1800 shows the tower behind the choir, toward the fondamenta. He places it only in words.",
+     "it": "Levi (1890, p. 29) dice che un’incisione del 1800 mostra il campanile dietro il coro, verso la fondamenta. Lo colloca solo a parole."
+    }
+   },
+   {
+    "vpc": "1245",
+    "name": {
+     "en": "Santa Lucia",
+     "it": "Santa Lucia"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "-K4cZkf5UGBQd_elwqzt",
+    "name": {
+     "en": "Santa Maria della Carità",
+     "it": "Santa Maria della Carità"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "Levi (1890, pp. 73–74) says the tower fell into the Grand Canal on 27 March 1744 and that it rose where the public street beside the church now runs, near the apse. He places it only in words.",
+     "it": "Levi (1890, pp. 73–74) dice che il campanile precipitò nel Canal Grande il 27 marzo 1744 e che sorgeva dove ora è la strada pubblica a fianco della chiesa, presso l’abside. Lo colloca solo a parole."
+    }
+   },
+   {
+    "vpc": "1565",
+    "name": {
+     "en": "Santa Margherita",
+     "it": "Santa Margherita"
+    },
+    "reason": "later",
+    "outline": "osm-1388423982-c5d66f61fa2e476d",
+    "note": {
+     "en": "Levi (1890, p. 70) says the tower, built in 1305, was renewed in the first half of the seventeenth century and completed in 1647. The present outline is what remains of it after its partial demolition of 1808.",
+     "it": "Levi (1890, p. 70) dice che il campanile, eretto nel 1305, fu rinnovato nella prima metà del Seicento e compiuto nel 1647. La sagoma attuale è ciò che ne resta dopo la demolizione parziale del 1808."
+    }
+   },
+   {
+    "vpc": "-K4wpzWwZv-RzNzGt4-q",
+    "name": {
+     "en": "San Simeon Piccolo",
+     "it": "San Simeon Piccolo"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "330",
+    "name": {
+     "en": "San Pantalon",
+     "it": "San Pantalon"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4cW6he7E9iPtkwyBIX",
+    "name": {
+     "en": "San Vidal or San Samuele",
+     "it": "San Vidal o San Samuele"
+    },
+    "reason": "identity",
+    "outline": "osm-8134783002-d09649f52c7fdf02",
+    "note": {
+     "en": "The woodcut shows one spired tower on this stretch of the Grand Canal’s east bank, opposite the Carità, with the inscription s. samuel on the roofs just north of it. San Samuele has no separate outline in the modern extract. Levi (1890, p. 108) says San Vidal’s earlier tower fell in the earthquake of 1347 and the present one dates back at least to the sixteenth century.",
+     "it": "La xilografia mostra un solo campanile con cuspide su questo tratto della riva orientale del Canal Grande, di fronte alla Carità, con la scritta s. samuel sui tetti subito a nord. San Samuele non ha una sagoma separata nell’estrazione moderna. Levi (1890, p. 108) dice che il campanile precedente di San Vidal cadde nel terremoto del 1347 e che l’attuale risale almeno al Cinquecento."
+    }
+   },
+   {
+    "vpc": "1557",
+    "name": {
+     "en": "San Maurizio",
+     "it": "San Maurizio"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1560",
+    "name": {
+     "en": "San Giovanni Evangelista",
+     "it": "San Giovanni Evangelista"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-KCz8Gm2qM7jFi82KsCb",
+    "name": {
+     "en": "San Stin",
+     "it": "San Stin"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "The 1808 register lists parcel 15918 as the sacristy and bell tower. In 1500 it stands as an ordinary roof unit, because the tower rule takes only parcels listed as a tower alone.",
+     "it": "Il catasto del 1808 registra la particella 15918 come sacrestia e campanile. Nel 1500 sta come unità di tetto ordinaria, perché la regola dei campanili prende solo le particelle registrate come solo campanile."
+    }
+   },
+   {
+    "vpc": "1270",
+    "name": {
+     "en": "San Leonardo",
+     "it": "San Leonardo"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1554",
+    "name": {
+     "en": "Sant’Angelo",
+     "it": "Sant’Anzolo"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "1575",
+    "name": {
+     "en": "Santa Croce della Giudecca",
+     "it": "Santa Croce della Giudecca"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "-K4cc2a9sB9lFm5Cyd2N",
+    "name": {
+     "en": "San Girolamo",
+     "it": "San Girolamo"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1552",
+    "name": {
+     "en": "San Zan Degolà",
+     "it": "San Zan Degolà"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1551",
+    "name": {
+     "en": "Sant’Agostin",
+     "it": "Sant’Agostin"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "The 1808 register lists parcel 15921 as the cemetery and bell tower. In 1500 it stands as an ordinary roof unit, because the tower rule takes only parcels listed as a tower alone.",
+     "it": "Il catasto del 1808 registra la particella 15921 come cimitero e campanile. Nel 1500 sta come unità di tetto ordinaria, perché la regola dei campanili prende solo le particelle registrate come solo campanile."
+    }
+   },
+   {
+    "vpc": "-K4cUpxL92CG07oHXyfE",
+    "name": {
+     "en": "San Marcuola",
+     "it": "San Marcuola"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4cVmqYtDm6dalHT9SX",
+    "name": {
+     "en": "San Beneto",
+     "it": "San Beneto"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-KJAi-lkYV6ChVxcb0-G",
+    "name": {
+     "en": "San Fantin",
+     "it": "San Fantin"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1548",
+    "name": {
+     "en": "San Boldo",
+     "it": "San Boldo"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "The 1808 register maps the tower on parcel 827. In 1500 the carried-back modern outline osm-19269730-119dc34f8d71f249, 23 m high, covers most of that parcel, so the parcel draws no wall. Whether that outline is what survives of the tower is not checked here.",
+     "it": "Il catasto del 1808 colloca il campanile sulla particella 827. Nel 1500 la sagoma moderna riportata indietro osm-19269730-119dc34f8d71f249, alta 23 m, ne copre la maggior parte, perciò la particella non disegna alcun muro. Qui non si verifica se quella sagoma sia ciò che resta del campanile."
+    }
+   },
+   {
+    "vpc": "1271",
+    "name": {
+     "en": "Santa Maria Maddalena",
+     "it": "Santa Maria Maddalena"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1547",
+    "name": {
+     "en": "Santa Maria Mater Domini",
+     "it": "Santa Maria Mater Domini"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "197",
+    "name": {
+     "en": "Sant’Alvise",
+     "it": "Sant’Alvise"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4cVhyPzymGAFLXmbVD",
+    "name": {
+     "en": "San Luca",
+     "it": "San Luca"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4XVpazZtiKZ0rOYs5Z",
+    "name": {
+     "en": "San Cassiano",
+     "it": "San Cassiano"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4cWf9HCfc3tym2msVx",
+    "name": {
+     "en": "San Felice",
+     "it": "San Felice"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-KCzBzw2kgfZL9FTO3zL",
+    "name": {
+     "en": "San Giovanni Grisostomo",
+     "it": "San Giovanni Grisostomo"
+    },
+    "reason": "later",
+    "outline": "osm-1629510362-14bba8ce62308626",
+    "note": {
+     "en": "Levi (1890, p. 47) says the old tower was pulled down by the Senate in 1531 to widen the street. The present tower is dated by its completion of 1590 (san-giovanni-grisostomo-campanile-built).",
+     "it": "Levi (1890, p. 47) dice che il campanile antico fu abbattuto dal Senato nel 1531 per allargare la via. Il campanile attuale è datato dal suo compimento del 1590 (san-giovanni-grisostomo-campanile-built)."
+    }
+   },
+   {
+    "vpc": "329",
+    "name": {
+     "en": "San Giovanni Battista della Giudecca",
+     "it": "San Zuane Battista della Giudecca"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "1498",
+    "name": {
+     "en": "San Zulian",
+     "it": "San Zulian"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1497",
+    "name": {
+     "en": "San Lio",
+     "it": "San Lio"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "-K4StrRctf4TOqjJelx2",
+    "name": {
+     "en": "Santa Marina",
+     "it": "Santa Marina"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "-Otdhm_xIRazqe5SR_Ne",
+    "name": {
+     "en": "the Crociferi (the Gesuiti)",
+     "it": "i Crociferi (i Gesuiti)"
+    },
+    "reason": "water",
+    "outline": "osm-1388042320-4dca5faee7e96da0",
+    "note": {
+     "en": "The woodcut shows the church of the Crociferi on the shore with a short tower, beside the inscription crosechieri. The 1500 edition draws the 100 m band behind today’s Fondamente Nove as lagoon (fondamente-nove-sacche-filled), and the present tower lies in it. Checking that band against the woodcut at the Crociferi is a separate change.",
+     "it": "La xilografia mostra la chiesa dei Crociferi sulla riva con un campanile basso, accanto alla scritta crosechieri. L’edizione del 1500 disegna come laguna la fascia di 100 m dietro le attuali Fondamente Nove (fondamente-nove-sacche-filled), e il campanile attuale vi cade dentro. Verificare quella fascia con la xilografia ai Crociferi è un intervento a parte."
+    }
+   },
+   {
+    "vpc": "1496",
+    "name": {
+     "en": "San Zan Novo",
+     "it": "San Zan Novo"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1495",
+    "name": {
+     "en": "San Provolo",
+     "it": "San Provolo"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "198",
+    "name": {
+     "en": "San Michele in Isola",
+     "it": "San Michele in Isola"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1494",
+    "name": {
+     "en": "San Severo",
+     "it": "San Severo"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "-KEC9_UTOnmipw8VCyhC",
+    "name": {
+     "en": "San Giovanni in Bragora",
+     "it": "San Zuane in Bragora"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "1305",
+    "name": {
+     "en": "the Celestia",
+     "it": "la Celestia"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "1275",
+    "name": {
+     "en": "San Martin",
+     "it": "San Martin"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "VPC lists the tower among the demolished ones.",
+     "it": "Il VPC elenca il campanile tra quelli demoliti."
+    }
+   },
+   {
+    "vpc": "561",
+    "name": {
+     "en": "a church west of San Domenico",
+     "it": "una chiesa a ovest di San Domenico"
+    },
+    "reason": "lost",
+    "note": {
+     "en": "VPC calls it San Nicolò di Castello, but Levi (1890, p. 88) says that tower is not seen in the 1500 view.",
+     "it": "Il VPC lo chiama San Nicolò di Castello, ma Levi (1890, p. 88) dice che quel campanile non si vede nella veduta del 1500."
+    }
+   },
+   {
+    "vpc": "1306",
+    "name": {
+     "en": "San Daniele",
+     "it": "San Daniele"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "560",
+    "name": {
+     "en": "San Domenico di Castello",
+     "it": "San Domenego di Castello"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "-OfOjkaU-icqw6XVxFjM",
+    "name": {
+     "en": "Le Vergini",
+     "it": "Le Vergini"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "534",
+    "name": {
+     "en": "Sant’Antonio di Castello",
+     "it": "Sant’Antonio di Castello"
+    },
+    "reason": "lost"
+   },
+   {
+    "vpc": "559",
+    "name": {
+     "en": "Sant’Anna di Castello",
+     "it": "Sant’Anna di Castello"
+    },
+    "reason": "lost"
+   }
   ]
  }
 }

@@ -272,6 +272,15 @@ def levi_page(row):
     return 'levi-1890-' + row['leviUrl'].split('/page/')[1].split('/')[0]
 
 
+def carried_tower(slots, identifier, edition):
+    """Whether a bell-tower outline stands in 1500 or c. 1729 although the edition's roof units leave its ground open or
+    its church was rebuilt after the edition: its entry lists the edition under `carried`, on a positive reading of the 1500
+    woodcut (bell-tower-readings-1500.json) or a dated source, and no dated event of its own puts its construction after the
+    edition (bell-towers.json). `slots` is Context.slots."""
+    row = TOWER_OUTLINES.get(identifier, {})
+    return ERA[edition] in row.get('carried', ()) and not ('event' in row and edition in slots(row['event'], 'before'))
+
+
 def tower_record(gid, edition, height, sources, events, volume=False):
     """The record of a bell-tower parcel of the 1808 register in an edition under the citywide tower rule
     (bell-towers.json): its height, grade changes, note, sources and drawing properties. A standing tower with a CTRN
@@ -1380,8 +1389,10 @@ class Carryback:
         the wall is not a bell tower that keeps its own carry-back (research/data/period-city/church-rebuilds.json)."""
         site = next((event_id for event_id, geometry in self.church_sites.items()
                      if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        # A bell tower that the edition carries back as itself keeps its own carry-back too (bell-towers.json, carried).
         if site is None or edition not in self.context.slots(site, 'before') or \
-                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}):
+                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}) or \
+                carried_tower(self.context.slots, identifier, edition):
             return None
         return site
 
@@ -2376,8 +2387,10 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             kind = carryback.kind(identifier, edition, footprint, stock_heights[identifier], bespoke, extra, special)
             # A church, tower or monument is carried back only where the edition's roof units show built ground.
             # The block export leaves later constructions, such as the Procuratie Nuove in 1500, open. Off the register
-            # land, as on the Giudecca, no roof unit exists and a dated construction stands from its date.
-            if kind.startswith(('event:', 'persisted:')) and context.register_share(footprint) >= REGISTER_SHARE and sum(
+            # land, as on the Giudecca, no roof unit exists and a dated construction stands from its date. A bell tower
+            # that the woodcut or a dated source shows standing is carried back all the same (bell-towers.json, carried).
+            if kind.startswith(('event:', 'persisted:')) and context.register_share(footprint) >= REGISTER_SHARE and \
+                    not carried_tower(context.slots, identifier, edition) and sum(
                     footprint.intersection(trees[edition].geometries[i]).area
                     for i in trees[edition].query(footprint, predicate='intersects')) < 0.5 * footprint.area:
                 kind = 'retired'
