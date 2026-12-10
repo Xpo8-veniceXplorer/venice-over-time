@@ -1,0 +1,6251 @@
+{
+ "schema": "bake-outcome/1",
+ "id": "bake-i11-corrections",
+ "kind": "bake-outcome",
+ "base": "213dc3043dc5f7c0206ebee0ff4a17c64f98bd85",
+ "note": {
+  "en": "Outcome of the I11 city bake: the card corrections of the independent I9 and I10 re-checks of 10 December 2026 (the *-independent-recheck-2026-12-10-i9-i10.json records with status corrections-required), the coordinator’s items for Palazzo Dolfin Manin and the height-check record, and the three card observations of the Dorsoduro and Giudecca re-check. Each entry names its source and finding, its cause and its outcome, and each changed wall as [id, edition, before, after]. A before or after value gives the wall height in metres, its height_source and height method, its six grades in the order position, footprint, height, roof, appearance, date, its evidence key and, in brackets, the events it cites. Before values are the base commit’s committed z16 tiles and records. perRow lists the changed walls by area–edition and kind (citation and label are reader changes that the baked event tables drive); acceptedRowsTouched lists the area–editions whose independent stage passed that change, with their kinds and causes; renumbered counts the wall–editions whose evidence key changed only because records were added; surfaces lists the event surfaces of src/evidence-revisions.js that change; holds lists what was checked and left, with the reason. No wall geometry changed; one wall’s height changed.",
+  "it": "Esito della rielaborazione della città I11: le correzioni delle schede delle riverifiche indipendenti I9 e I10 del 10 dicembre 2026 (i record *-independent-recheck-2026-12-10-i9-i10.json con stato corrections-required), le voci del coordinatore per palazzo Dolfin Manin e per il registro delle verifiche delle altezze, e le tre osservazioni sulle schede della riverifica di Dorsoduro e della Giudecca. Ogni voce indica la fonte e il rilievo, la causa e l’esito, e ogni muro cambiato come [id, edizione, prima, dopo]. Un valore prima o dopo dà l’altezza del muro in metri, il suo height_source e il metodo dell’altezza, i sei gradi nell’ordine posizione, sagoma, altezza, tetto, aspetto, data, la chiave dell’evidenza e, tra parentesi, gli eventi citati. I valori prima sono le tessere z16 e i record del commit di base. perRow elenca i muri cambiati per zona–edizione e tipo (citation e label sono modifiche del lettore guidate dalle tabelle degli eventi elaborate); acceptedRowsTouched elenca le zone–edizioni con fase indipendente approvata che cambiano, con tipi e cause; renumbered conta le edizioni di muro la cui chiave dell’evidenza è cambiata solo per l’aggiunta di record; surfaces elenca le superfici degli eventi di src/evidence-revisions.js che cambiano; holds elenca ciò che è stato verificato e lasciato, con la ragione. Nessuna geometria di muro è cambiata; è cambiata l’altezza di un solo muro."
+ },
+ "bake": {
+  "chain": [
+   "scripts.period_city.parcels_1846",
+   "scripts.period_city.blocks",
+   "scripts.period_city.medieval_canals",
+   "scripts.period_city.medieval_blocks",
+   "scripts.period_city.modern",
+   "scripts/city-geography.py --keep-buildings",
+   "scripts/roofscape-build.py",
+   "scripts/shore-tiles.mjs",
+   "scripts/period-city-draws.mjs",
+   "scripts/listed-facade-exposure.mjs --write"
+  ],
+  "passes": "One: the first --write left research/data/domestic-facade-retirements.json unchanged. Before the bake the committed event tables were given the new fields (sources, basis) by a scratch step, because the bake’s node step loads the reader; the bake then rewrote both.",
+  "wallTime": "About 5 minutes for the full chain: 31 s for the parcel export, 74 s for the city bake.",
+  "changed": "parcels-1846.geojson.gz (484 parcel notes, nothing else) and its summary’s gzip size; tile-evidence.json, event-surfaces.json and bake-overrides.json (parcelWalls 15,186 to 15,187: the Santa Chiara run splits by edition); 31 building tiles; two roof chunks.",
+  "unchanged": "The 1500 and c. 1729 block exports, the c. 1200 and c. 1346 exports, the modern heights, public/city/shore, public/reviews/building-draws.json and the district audit pins, research/data/domestic-facade-retirements.json, and every wall geometry.",
+  "notRun": {
+   "scripts.period_city.medieval_edges": "Its inputs did not change (as in the I9 and I10 bakes)."
+  },
+  "python": "3.13, shapely 2.2.0, pyproj 3.8.0, -B"
+ },
+ "kinds": {
+  "added": "The wall draws in an edition where it drew nothing.",
+  "removed": "The wall draws nothing in an edition where it stood.",
+  "geometry": "The footprint changes.",
+  "height": "The height changes.",
+  "grade": "A grade changes.",
+  "source": "The height source or method changes.",
+  "event": "The events the card cites change.",
+  "text": "The card’s note, heading or sources change.",
+  "citation": "The sources that the card cites for its dated events change.",
+  "label": "The label of a dated-change row on the card changes."
+ },
+ "causes": {
+  "event-citations": "Every event card cites every linked source of its event, its primary record first, in the order of research/data/period-city/events.json: the bake writes them as `sources` in the events of tile-evidence.json and the rows of event-surfaces.json (linked_sources in scripts/period_city/bake.py), and the reader cites them all (src/event-citations.js, used by src/pipeline-evidence.js and src/evidence-revisions.js). The hand lists of src/event-corroboration.js and datedBy in src/pipeline-evidence.js are removed: every account they cited is a linked source of its event in events.json.",
+  "event-labels": "Each dated-change row is labelled by the basis of its date, which the bake writes as `basis` (basis in scripts/period_city/bake.py): “Primary record” (“Fonte primaria”) where the event has a primary record with a link, “Two independent sources” where two independent secondary sources support it with no corroboration pending, and “Primary record or independent corroboration needed” otherwise. Grade A no longer takes “Contemporary written record”: the primary record of arsenale-dry-docks is a pair of dated works plans (Menichelli, figs. 15–16), not a written text.",
+  "storey-singular": "A storey count of one reads “1 storey” and “1 piano” in the parcel export’s height notes (storey_count in scripts/period_city/parcels_1846.py), which the 1846–1913 walls and the parcel records carry.",
+  "grisostomo-tower": "The San Giovanni Grisostomo bell-tower card (research/data/period-city/bell-towers.json, c. 1729–1913) says that Levi (1890, §77, p. 47) has the tower finished only in Stringa’s time, without a year, and that Stringa’s edition of Sansovino (1604, book III, c. 143) has it just finished; its date row cites Stringa through the event.",
+  "san-rocco-card": "San Rocco’s c. 1729 card gives the restructuring as 1725–32, the event’s range (research/data/period-city/church-rebuilds.json, editions.c1729).",
+  "santa-chiara-plans": "An event cut now names the plan that shows it in each edition, which the cut parcel’s footprint cites (EVENT_CUTS and cut_plans in scripts/period_city/bake.py; transport() in scripts/city-geography.py): the Stazione Marittima cut of epfl1808-2706 cites wagner-debes-c1886 in c. 1886 and the 1913 Baedeker plan (atlas source 1913) in 1913.",
+  "photo-heights": "research/data/period-city/height-overrides.json: Palazzo Dolfin Manin (epfl1808-6639) at 18.09 m, graded like Palazzo Bembo; the fondamenta row’s note restates its CTRN count; and a storey-rule wall whose height a dated photograph replaces takes the heading “Ordinary building, height from a dated photograph” (record kind photographed, height_overrides in scripts/city-geography.py).",
+  "stucky-flights": "The Molino Stucky 1997 card names the MASE flights of August 1996 and 9 July 1998 (stucky_1997 in scripts/city-geography.py)."
+ },
+ "entries": [
+  {
+   "source": "public/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Marcuola (1728–1736, Corner p. 259) and Santa Fosca (1679–1741, Corner p. 265) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Marcuola (1728–1736, Corner p. 259) and Santa Fosca (1679–1741, Corner p. 265) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1886-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1913-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1997-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-today-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the San Giovanni Grisostomo bell tower (1590–1604, Stringa 1604, book III, c. 143) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Francesco di Paola (1588–1604, Stringa 1604, Lib. II, c. 114r) and San Severo (Tassini 1872 beside Cicogna) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Severo (Tassini 1872 beside Cicogna) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Samuele (1683–1685, Corner p. 209) and Santa Maria del Giglio (1680–1683, Corner pp. 206–207), and the Teatro San Benedetto site (the 1847 account, p. 398, and the English encyclopaedia) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the Teatro San Benedetto site now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1846-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the Ala Napoleonica (1810–1847, Venezia e le sue lagune 1847, p. 374, and the Procuratie Nuove encyclopaedia page) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1863-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the Ala Napoleonica (1810–1847, Venezia e le sue lagune 1847, p. 374, and the Procuratie Nuove encyclopaedia page) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1886-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the Ala Napoleonica (1810–1847, Venezia e le sue lagune 1847, p. 374, and the Procuratie Nuove encyclopaedia page) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of the Ala Napoleonica (1810–1847, Venezia e le sue lagune 1847, p. 374, and the Procuratie Nuove encyclopaedia page) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Rocco (1725–1732, Corner p. 379) and San Giacomo di Rialto (1600–1601, Corner p. 370) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/san-polo-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (dated-change row)",
+   "cause": "event-citations",
+   "outcome": "applied",
+   "detail": "The dated-change and date rows of San Rocco (1725–1732, Corner p. 379) and San Giacomo di Rialto (1600–1601, Corner p. 370) now cite every linked source of the event in events.json, including the account that gives the changed year. No hand list is needed: each account is a linked source of its event."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures[0] osm-66393180-280d4d832f960219",
+   "cause": "event-labels",
+   "outcome": "applied",
+   "detail": "san-severo-demolished rests on Cicogna’s note of 1829, a primary record with a link, so its row reads “Primary record” (“Fonte primaria”), and it cites Tassini (1872) and the encyclopaedia beside it."
+  },
+  {
+   "source": "public/reviews/district-audits/castello-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures[0] osm-66393180-280d4d832f960219",
+   "cause": "event-labels",
+   "outcome": "applied",
+   "detail": "As in 1500."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures teatro-san-benedetto-built-site",
+   "cause": "event-labels",
+   "outcome": "applied",
+   "detail": "The site’s dated change cites the Italian and English encyclopaedias, the 1847 account (p. 398) and Groppo (1766), and reads “Two independent sources”, matching its date grade B. test/i11-rebake.test.js checks every event surface, not only events that walls cite."
+  },
+  {
+   "source": "public/reviews/district-audits/san-marco-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures teatro-san-benedetto-built-site",
+   "cause": "event-labels",
+   "outcome": "applied",
+   "detail": "The site’s dated change cites the Italian and English encyclopaedias, the 1847 account (p. 398) and Groppo (1766), and reads “Two independent sources”, matching its date grade B. test/i11-rebake.test.js checks every event surface, not only events that walls cite."
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-c1886-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures epfl1808-2706",
+   "cause": "santa-chiara-plans",
+   "outcome": "applied",
+   "detail": "The footprint row cites Wagner & Debes (wagner-debes-c1886) beside the Catasto napoleonico, and the Stazione Marittima row reads “Primary record”: the event has the Gazzetta di Venezia of 18 April 1880 as its primary record. The run of c. 1886–1913 splits into one per edition, with the same footprint and height.",
+   "changes": [
+    [
+     "epfl1808-2706",
+     "c1886",
+     "12.4 m epfl-1808-parcels CCCCCC p190 [stazione-marittima-first-basin]",
+     "12.4 m epfl-1808-parcels CCCCCC p190 [stazione-marittima-first-basin]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/santa-croce-1913-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures epfl1808-2706",
+   "cause": "santa-chiara-plans",
+   "outcome": "applied",
+   "detail": "The footprint row cites the Baedeker plan (1913) beside the Catasto napoleonico, and the Stazione Marittima row reads “Primary record”: the event has the Gazzetta di Venezia of 18 April 1880 as its primary record. The run of c. 1886–1913 splits into one per edition, with the same footprint and height.",
+   "changes": [
+    [
+     "epfl1808-2706",
+     "1913",
+     "12.4 m epfl-1808-parcels CCCCCC p190 [stazione-marittima-first-basin]",
+     "12.4 m epfl-1808-parcels CCCCCC p191 [stazione-marittima-first-basin]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (17 walls, 1 storeys)",
+   "cause": "storey-singular",
+   "outcome": "applied",
+   "detail": "The 17 walls read “1 storey” and “1 piano”. The rule changed 484 parcel notes in the export, among them sottoportico notes of the footprint-area form (“footprint area: 1 storeys”), which the re-check did not list."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (17 walls, 1 storeys)",
+   "cause": "storey-singular",
+   "outcome": "applied",
+   "detail": "The 17 walls read “1 storey” and “1 piano”. The rule changed 484 parcel notes in the export, among them sottoportico notes of the footprint-area form (“footprint area: 1 storeys”), which the re-check did not list."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1886-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (17 walls, 1 storeys)",
+   "cause": "storey-singular",
+   "outcome": "applied",
+   "detail": "The 17 walls read “1 storey” and “1 piano”. The rule changed 484 parcel notes in the export, among them sottoportico notes of the footprint-area form (“footprint area: 1 storeys”), which the re-check did not list."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1913-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures (17 walls, 1 storeys)",
+   "cause": "storey-singular",
+   "outcome": "applied",
+   "detail": "The 17 walls read “1 storey” and “1 piano”. The rule changed 484 parcel notes in the export, among them sottoportico notes of the footprint-area form (“footprint area: 1 storeys”), which the re-check did not list."
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1629510362-14bba8ce62308626 (Levi)",
+   "cause": "grisostomo-tower",
+   "outcome": "applied",
+   "detail": "The card no longer says that Levi gives the tower completed in 1590. It says that Levi (§77, p. 47) has it finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished; the date row cites Stringa.",
+   "changes": [
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "c1729",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1629510362-14bba8ce62308626 (Levi)",
+   "cause": "grisostomo-tower",
+   "outcome": "applied",
+   "detail": "The card no longer says that Levi gives the tower completed in 1590. It says that Levi (§77, p. 47) has it finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished; the date row cites Stringa.",
+   "changes": [
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "1846",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1629510362-14bba8ce62308626 (Levi)",
+   "cause": "grisostomo-tower",
+   "outcome": "applied",
+   "detail": "The card no longer says that Levi gives the tower completed in 1590. It says that Levi (§77, p. 47) has it finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished; the date row cites Stringa.",
+   "changes": [
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "c1863",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-c1886-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1629510362-14bba8ce62308626 (Levi)",
+   "cause": "grisostomo-tower",
+   "outcome": "applied",
+   "detail": "The card no longer says that Levi gives the tower completed in 1590. It says that Levi (§77, p. 47) has it finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished; the date row cites Stringa.",
+   "changes": [
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "c1886",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/cannaregio-1913-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1629510362-14bba8ce62308626 (Levi)",
+   "cause": "grisostomo-tower",
+   "outcome": "applied",
+   "detail": "The card no longer says that Levi gives the tower completed in 1590. It says that Levi (§77, p. 47) has it finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished; the date row cites Stringa.",
+   "changes": [
+    [
+     "osm-1629510362-14bba8ce62308626",
+     "1913",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]",
+     "25.26 m period-city-persisted arpav-ctrn-edifici CCDCCC c38 [san-giovanni-grisostomo-campanile-built]"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/san-polo-c1729-independent-recheck-2026-12-10-i9-i10.json",
+   "entry": "failures osm-1388437500-a4595043605d1312 (restructuring of 1726–32)",
+   "cause": "san-rocco-card",
+   "outcome": "applied",
+   "detail": "The c. 1729 card says the restructuring of 1725–32 had begun. The apse parts’ note, which reports that the encyclopaedia (“the source”) gives the restructuring as 1726–32, is kept: it quotes that source, which the card cites.",
+   "changes": [
+    [
+     "osm-1388437500-a4595043605d1312",
+     "c1729",
+     "9 m period-city-event atlas-church-type CCCCCC e22 [san-rocco-rebuilt]",
+     "9 m period-city-event atlas-church-type CCCCCC e22 [san-rocco-rebuilt]"
+    ],
+    [
+     "roof-epfl1808-15937-block-577cb208c5b9024e",
+     "c1729",
+     "9 m period-city-blocks atlas-church-type CCCCCC e99 [san-rocco-rebuilt]",
+     "9 m period-city-blocks atlas-church-type CCCCCC e99 [san-rocco-rebuilt]"
+    ]
+   ]
+  },
+  {
+   "source": "coordinator brief, item 6",
+   "entry": "Palazzo Dolfin Manin (epfl1808-6639)",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "The Hallwyl photograph of 1880–81 that raised Palazzo Bembo shows Dolfin Manin’s cornice level with Bembo’s. CTRN 2846311, on the canal front (24% of the parcel), gives 18.09 m above the foot, and 2844665 behind it (54%) 19.03 m. The wall stands at 18.09 m in 1846–1913, graded B in c. 1886 and C in the other editions, with the photograph and the survey as its height sources; research/data/carried-back-height-checks.json has its row (draw null, a neighbour outside the draws).",
+   "changes": [
+    [
+     "epfl1808-6639",
+     "1846",
+     "12.4 m epfl-1808-parcels BACCCC p214",
+     "18.09 m epfl-1808-parcels dated-photograph BACCCC p259"
+    ],
+    [
+     "epfl1808-6639",
+     "c1863",
+     "12.4 m epfl-1808-parcels BACCCC p214",
+     "18.09 m epfl-1808-parcels dated-photograph BACCCC p259"
+    ],
+    [
+     "epfl1808-6639",
+     "c1886",
+     "12.4 m epfl-1808-parcels BACCCC p214",
+     "18.09 m epfl-1808-parcels dated-photograph BABCCC p259"
+    ],
+    [
+     "epfl1808-6639",
+     "1913",
+     "12.4 m epfl-1808-parcels BACCCC p214",
+     "18.09 m epfl-1808-parcels dated-photograph BACCCC p259"
+    ]
+   ]
+  },
+  {
+   "source": "coordinator brief, item 7",
+   "entry": "research/data/carried-back-height-checks.json, the three fix rows",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "Each fix row gives its grades by edition from height-overrides.json (grades, in place of grade C) and says in both languages that the I10 bake applied it, in place of “waits for the next bake wave”. The summary and the open text count the Dolfin Manin row."
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-*-independent-recheck-2026-12-10-i9-i10.json (branch recheck-i9-i10-south), via the coordinator",
+   "entry": "fondamenta row heading and CTRN count (osm-23828290-e5d7a6c83c9af12d)",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "The card heading reads “Ordinary building, height from a dated photograph” (“Edificio ordinario, altezza da una fotografia datata”) in 1846–1913. Recounted on the drawn outline: the 12 present CTRN records whose centre lies inside it have a median eaves of 8.42 m above the foot (3.29–14.15 m); the 14 that touch it give the same median; the 10 lying at least four-fifths inside it give 8.78 m. The re-check’s 13–28 records do not come from the drawn outline. The wall keeps 8.4 m, within half a metre of each count and within the two and three storeys of the panorama, and the note says so. Palazzo Dolfin Manin and the other override walls are parcels, whose heading names the 1808 cadastre, not the storey rule.",
+   "changes": [
+    [
+     "osm-23828290-e5d7a6c83c9af12d",
+     "1846",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14"
+    ],
+    [
+     "osm-23828290-e5d7a6c83c9af12d",
+     "c1863",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14"
+    ],
+    [
+     "osm-23828290-e5d7a6c83c9af12d",
+     "c1886",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14"
+    ],
+    [
+     "osm-23828290-e5d7a6c83c9af12d",
+     "1913",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14",
+     "8.4 m period-city-typology dated-photograph CCCCDD s14"
+    ]
+   ]
+  },
+  {
+   "source": "public/reviews/district-audits/giudecca-1997-independent-recheck-2026-12-10-i9-i10.json (branch recheck-i9-i10-south), via the coordinator",
+   "entry": "Molino Stucky 1997 card",
+   "cause": "stucky-flights",
+   "outcome": "applied",
+   "detail": "The card names the MASE flights of August 1996 and 9 July 1998, one before the edition and one after it, in place of the series years 1994 and 2000. Date grade B stands.",
+   "changes": [
+    [
+     "osm-20804210-f6726d0537930a01",
+     "1997",
+     "11 m period-city-1997 held-envelope CCDCCB y118",
+     "11 m period-city-1997 held-envelope CCDCCB y118"
+    ]
+   ]
+  },
+  {
+   "source": "coordinator, bookkeeping",
+   "entry": "height lists",
+   "cause": "photo-heights",
+   "outcome": "applied",
+   "detail": "A feature is listed under height only where its wall height changes: only epfl1808-6639, in four editions."
+  }
+ ],
+ "events": {
+  "citation": {
+   "ala-napoleonica-built": [
+    1,
+    3
+   ],
+   "anconetta-oratory-demolished": [
+    1,
+    2
+   ],
+   "angelo-raffaele-rebuilt": [
+    1,
+    2
+   ],
+   "ca-pesaro-built": [
+    1,
+    2
+   ],
+   "campo-manin-san-paternian": [
+    1,
+    3
+   ],
+   "carmini-campanile-rebuilt": [
+    1,
+    2
+   ],
+   "corpus-domini-demolished": [
+    1,
+    6
+   ],
+   "cotonificio-veneziano": [
+    1,
+    6
+   ],
+   "dogana-da-mar-built": [
+    1,
+    3
+   ],
+   "fenice-first-theatre": [
+    1,
+    5
+   ],
+   "granai-di-terranova-demolished": [
+    1,
+    2
+   ],
+   "incurabili-church-demolished": [
+    1,
+    2
+   ],
+   "libreria-sansoviniana-built": [
+    1,
+    3
+   ],
+   "macello-san-giobbe": [
+    1,
+    3
+   ],
+   "palazzo-grassi-built": [
+    1,
+    2
+   ],
+   "palazzo-mocenigo-san-stae-enlarged": [
+    1,
+    2
+   ],
+   "procuratie-nuove-built": [
+    1,
+    2
+   ],
+   "procuratie-vecchie-rebuilt": [
+    1,
+    2
+   ],
+   "railway-bridge-1846": [
+    1,
+    3
+   ],
+   "rielo-de-la-lanza-fill": [
+    1,
+    3
+   ],
+   "rielo-de-san-sebastian-fill": [
+    1,
+    3
+   ],
+   "rielo-de-san-toma-fill": [
+    1,
+    4
+   ],
+   "rielo-de-santi-apostoli-fill": [
+    1,
+    3
+   ],
+   "rio-de-la-mandola-fill": [
+    1,
+    3
+   ],
+   "rio-de-la-pergola-fill": [
+    1,
+    4
+   ],
+   "rio-de-san-leonardo-east-fill": [
+    1,
+    4
+   ],
+   "rio-de-san-leonardo-west-fill": [
+    1,
+    4
+   ],
+   "rio-de-san-paternian-fill": [
+    1,
+    3
+   ],
+   "rio-de-sant-antonin-fill": [
+    1,
+    3
+   ],
+   "rio-de-sant-isepo-fill": [
+    1,
+    2
+   ],
+   "rio-dei-assassini-fill": [
+    1,
+    3
+   ],
+   "rio-dei-franceschi-fill": [
+    1,
+    3
+   ],
+   "rio-del-bagatin-fill": [
+    1,
+    3
+   ],
+   "rio-del-parucheta-fill": [
+    1,
+    3
+   ],
+   "rio-del-persemolo-fill": [
+    1,
+    3
+   ],
+   "san-barnaba-rebuilt": [
+    1,
+    2
+   ],
+   "san-bartolomeo-rebuilt": [
+    1,
+    2
+   ],
+   "san-basilio-demolished": [
+    1,
+    2
+   ],
+   "san-boldo-demolished": [
+    2,
+    3
+   ],
+   "san-canciano-nave-raised": [
+    1,
+    2
+   ],
+   "san-felice-rebuilt": [
+    1,
+    2
+   ],
+   "san-francesco-della-vigna-rebuilt": [
+    1,
+    2
+   ],
+   "san-francesco-di-paola-rebuilt": [
+    1,
+    3
+   ],
+   "san-geminiano-demolished": [
+    1,
+    4
+   ],
+   "san-geminiano-rebuilt": [
+    2,
+    3
+   ],
+   "san-geremia-rebuilt": [
+    1,
+    2
+   ],
+   "san-giacomo-di-rialto-replanned": [
+    1,
+    2
+   ],
+   "san-giorgio-campanile-rebuilt": [
+    1,
+    3
+   ],
+   "san-giorgio-maggiore-church": [
+    1,
+    4
+   ],
+   "san-giovanni-grisostomo-campanile-built": [
+    1,
+    2
+   ],
+   "san-giovanni-in-bragora-rebuilt": [
+    1,
+    2
+   ],
+   "san-marcuola-rebuilt": [
+    1,
+    3
+   ],
+   "san-mattio-demolished": [
+    1,
+    4
+   ],
+   "san-maurizio-rebuilt": [
+    1,
+    3
+   ],
+   "san-moise-rebuilt": [
+    1,
+    3
+   ],
+   "san-rocco-rebuilt": [
+    1,
+    2
+   ],
+   "san-salvador-campanile-completed": [
+    1,
+    2
+   ],
+   "san-samuele-restructured": [
+    1,
+    2
+   ],
+   "san-severo-demolished": [
+    1,
+    3
+   ],
+   "san-stin-demolished": [
+    1,
+    2
+   ],
+   "san-trovaso-rebuilt": [
+    1,
+    2
+   ],
+   "san-vidal-rebuilt": [
+    1,
+    3
+   ],
+   "san-vio-chapel-built": [
+    1,
+    2
+   ],
+   "san-vio-demolished": [
+    1,
+    2
+   ],
+   "sant-angelo-demolished": [
+    1,
+    3
+   ],
+   "sant-antonin-campanile-completed": [
+    1,
+    2
+   ],
+   "santa-croce-church-demolished": [
+    1,
+    2
+   ],
+   "santa-fosca-rebuilt": [
+    1,
+    2
+   ],
+   "santa-lucia-church-demolished": [
+    1,
+    5
+   ],
+   "santa-lucia-first-station": [
+    1,
+    2
+   ],
+   "santa-lucia-rail-yard": [
+    1,
+    2
+   ],
+   "santa-maria-dei-servi-demolished": [
+    1,
+    4
+   ],
+   "santa-maria-del-giglio-restored": [
+    1,
+    2
+   ],
+   "santa-maria-della-fava-rebuilt": [
+    2,
+    3
+   ],
+   "santa-maria-in-broglio-demolished": [
+    1,
+    2
+   ],
+   "santa-maria-nova-demolished": [
+    3,
+    4
+   ],
+   "santa-marina-demolished": [
+    1,
+    5
+   ],
+   "santa-marta-cubo-court-opened": [
+    1,
+    5
+   ],
+   "santa-ternita-campanile-collapse": [
+    1,
+    2
+   ],
+   "stazione-marittima-first-basin": [
+    1,
+    4
+   ],
+   "strada-nova-cut": [
+    1,
+    3
+   ],
+   "teatro-san-cassiano-demolished": [
+    1,
+    3
+   ],
+   "teatro-san-giovanni-grisostomo-built": [
+    1,
+    4
+   ],
+   "teatro-san-luca-built": [
+    1,
+    3
+   ],
+   "teatro-san-moise-built": [
+    1,
+    3
+   ],
+   "teatro-san-samuele-built": [
+    1,
+    3
+   ],
+   "teatro-sant-angelo-built": [
+    1,
+    3
+   ],
+   "trinita-cleared-for-salute": [
+    1,
+    2
+   ],
+   "umilta-demolished": [
+    1,
+    2
+   ],
+   "via-eugenia-fill": [
+    1,
+    3
+   ],
+   "via-xxii-marzo-cut": [
+    1,
+    3
+   ],
+   "zecca-rebuilt": [
+    1,
+    2
+   ],
+   "zitelle-church-built": [
+    1,
+    3
+   ]
+  },
+  "label": {
+   "campo-manin-san-paternian": [
+    "contemporary-record",
+    "primary-record"
+   ],
+   "corpus-domini-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "cotonificio-veneziano": [
+    "lead",
+    "primary-record"
+   ],
+   "railway-bridge-1846": [
+    "contemporary-record",
+    "primary-record"
+   ],
+   "rielo-de-la-lanza-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rielo-de-san-sebastian-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rielo-de-san-toma-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rielo-de-santi-apostoli-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-la-mandola-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-la-pergola-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-san-leonardo-east-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-san-leonardo-west-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-san-paternian-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-de-sant-antonin-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-dei-assassini-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-dei-franceschi-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-del-bagatin-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-del-parucheta-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "rio-del-persemolo-fill": [
+    "lead",
+    "primary-record"
+   ],
+   "san-mattio-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "san-severo-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-lucia-church-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-lucia-first-station": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-maria-dei-servi-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-maria-nova-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-marina-demolished": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-marta-cubo-court-opened": [
+    "lead",
+    "primary-record"
+   ],
+   "santa-ternita-campanile-collapse": [
+    "contemporary-record",
+    "primary-record"
+   ],
+   "stazione-marittima-first-basin": [
+    "lead",
+    "primary-record"
+   ],
+   "strada-nova-cut": [
+    "contemporary-record",
+    "primary-record"
+   ],
+   "trinita-cleared-for-salute": [
+    "lead",
+    "primary-record"
+   ],
+   "via-xxii-marzo-cut": [
+    "contemporary-record",
+    "primary-record"
+   ]
+  }
+ },
+ "surfaces": [
+  {
+   "id": "rio-barba-frutariol-fill-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rielo-del-forner-fill-before",
+   "area": "castello",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-ognissanti-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-sechi-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-san-silvestro-fill-before",
+   "area": "san-polo",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 4,
+   "labelBefore": "corroborated",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-sant-aponal-fill-before",
+   "area": "san-polo",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 4,
+   "labelBefore": "corroborated",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-pensieri-fill-before",
+   "area": "santa-croce",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rielo-de-san-sebastian-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-ca-canal-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-saloni-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-nomboli-fill-before",
+   "area": "san-polo",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 4,
+   "labelBefore": "corroborated",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-le-carampane-fill-before",
+   "area": "san-polo",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 4,
+   "labelBefore": "corroborated",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-l-isola-san-giacomo-fill-before",
+   "area": "santa-croce",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-sant-isepo-fill-before",
+   "area": "castello",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 2,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "rio-dei-do-ponti-cristo-fill-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-dei-do-ponti-drio-la-chiesa-fill-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "rio-morto-farsetti-fill-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-la-carita-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-le-colonne-fill-before",
+   "area": "san-marco",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-la-crea-fill-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 5,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-gesu-e-maria-fill-before",
+   "area": "santa-croce",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 2,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "rio-de-sant-agnese-south-fill-before",
+   "area": "dorsoduro",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-sant-andrea-piazzale-roma-fill-before",
+   "area": "santa-croce",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 5,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "via-eugenia-fill-before",
+   "area": "castello",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "fondamente-nove-sacche-filled-before",
+   "area": "cannaregio",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 2,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "teatro-san-benedetto-built-site",
+   "area": "san-marco",
+   "editions": [
+    "1500",
+    "c1729"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "corroborated"
+  },
+  {
+   "id": "teatro-san-cassiano-rebuilt-site",
+   "area": "santa-croce",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 3,
+   "labelBefore": "corroborated",
+   "labelAfter": "corroborated"
+  },
+  {
+   "id": "teatro-san-cassiano-rebuilt-site-c1729",
+   "area": "santa-croce",
+   "editions": [
+    "c1729"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 2,
+   "citedAfter": 3,
+   "labelBefore": "corroborated",
+   "labelAfter": "corroborated"
+  },
+  {
+   "id": "teatro-san-giovanni-grisostomo-built-site",
+   "area": "cannaregio",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "teatro-san-luca-built-site",
+   "area": "san-marco",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "teatro-san-moise-built-site",
+   "area": "san-marco",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "teatro-san-samuele-built-site",
+   "area": "san-marco",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "teatro-sant-angelo-built-site",
+   "area": "san-marco",
+   "editions": [
+    "1500"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  },
+  {
+   "id": "rio-novo-cut-before",
+   "area": "santa-croce",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 4,
+   "labelBefore": "lead",
+   "labelAfter": "primary-record"
+  },
+  {
+   "id": "rio-de-la-crea-reopened-before",
+   "area": "cannaregio",
+   "editions": [
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997"
+   ],
+   "kinds": [
+    "citation"
+   ],
+   "citedBefore": 1,
+   "citedAfter": 3,
+   "labelBefore": "lead",
+   "labelAfter": "lead"
+  }
+ ],
+ "counts": {
+  "citation": {
+   "features": 546,
+   "featureEditions": 1162
+  },
+  "grade": {
+   "features": 1,
+   "featureEditions": 1
+  },
+  "height": {
+   "features": 1,
+   "featureEditions": 4
+  },
+  "label": {
+   "features": 271,
+   "featureEditions": 492
+  },
+  "renumbered": {
+   "features": 86,
+   "featureEditions": 328
+  },
+  "source": {
+   "features": 1,
+   "featureEditions": 4
+  },
+  "text": {
+   "features": 410,
+   "featureEditions": 1623
+  }
+ },
+ "totals": {
+  "features": 1035,
+  "featureEditions": 3099
+ },
+ "perRow": {
+  "cannaregio/1500": {
+   "citation": [
+    "osm-1388003650-eb77f12c87d9143e",
+    "osm-1388006700-0fafba4055cbb96f",
+    "osm-1388008450-6c17ff8955fed05a",
+    "osm-1388438570-094b99d10c83be2b",
+    "osm-1388438570-9e09b6bef728d926",
+    "osm-1388438570-a4492a8291ce3a87",
+    "osm-1388438570-f01e3d5e4d884675",
+    "osm-19269730-1c789dc784a60408",
+    "osm-19270040-85106279bfcba219",
+    "osm-19270230-c1337699f15b621a",
+    "osm-20223010-6acf68f2ee728ea3",
+    "osm-23733090-7343bc12bf7fc1d0",
+    "osm-23757980-bff3c35153824ed4",
+    "osm-23757980-efa7dc2f3ff355a4",
+    "osm-3321261780-67d0a36116ca0a69",
+    "osm-560545670-28e159c94f7aa91f",
+    "osm-560545670-3e98f239776bc09e",
+    "osm-560545670-cb4c2e8dd4719353",
+    "osm-560545670-f6c0dd0a45244a4d",
+    "osm-8158546642-a39f496389bde33d",
+    "osm-8158546910-25947115b8edbbc4",
+    "osm-8158546910-279bbc2ac400d567",
+    "osm-8158546910-2ef31744a0d1f477",
+    "osm-8158546910-4ba142f332fd5cd9",
+    "osm-8158546910-6b7adfbc159847f9",
+    "osm-8158546910-70c04e93bb9a8675",
+    "osm-8158546910-7716514f02ce6340",
+    "osm-8158546910-d81e5ecd2cfc71ce",
+    "roof-epfl1808-10750-block-c649657539742614",
+    "roof-epfl1808-10764-block-c649657539742614",
+    "roof-epfl1808-10765-block-7b48cde070dea732",
+    "roof-epfl1808-10765-block-7b48cde070dea732-b8cee80e7e052679",
+    "roof-epfl1808-10775-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323-11b2ab5fa449bef7",
+    "roof-epfl1808-10871-block-133cb7bbcefb8251",
+    "roof-epfl1808-10872-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033-9493e298c96bf0de",
+    "roof-epfl1808-10896-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10897-block-a602ad4bdc586a1a-40128101e12b3373",
+    "roof-epfl1808-10898-way-20840-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10899-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10901-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10902-block-a602ad4bdc586a1a",
+    "roof-epfl1808-12079-block-6dbd0b5dce319b87",
+    "roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12435-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12436-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12438-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12452-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12453-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12531-block-b323010096a82c7c",
+    "roof-epfl1808-12533-block-b323010096a82c7c",
+    "roof-epfl1808-12535-block-b323010096a82c7c",
+    "roof-epfl1808-12546-block-41193de5e227f62d",
+    "roof-epfl1808-12547-block-41193de5e227f62d",
+    "roof-epfl1808-12548-block-41193de5e227f62d",
+    "roof-epfl1808-12591-block-6f577156b096b053",
+    "roof-epfl1808-12592-block-6f577156b096b053",
+    "roof-epfl1808-12596-block-6f577156b096b053",
+    "roof-epfl1808-12597-block-d96051abede74697",
+    "roof-epfl1808-12598-block-d96051abede74697",
+    "roof-epfl1808-15739-block-3283283ab90f3d3e",
+    "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+    "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
+    "roof-epfl1808-15841-block-aaea983d124a5bf0",
+    "roof-epfl1808-15844-block-b0993cf24b8fd902",
+    "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+    "roof-epfl1808-15845-block-b0993cf24b8fd902",
+    "roof-epfl1808-15871-block-8d428797e2af8cce",
+    "roof-epfl1808-15871-way-18722-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-relation-458-block-8d428797e2af8cce",
+    "roof-epfl1808-15873-way-18307-block-fc53b56142266bef",
+    "roof-epfl1808-15873-way-18308-block-fc53b56142266bef",
+    "roof-epfl1808-15878-way-22000-block-1e3fc3a14440d947",
+    "roof-epfl1808-7919-block-49c7256ab9ddb893",
+    "roof-epfl1808-7922-block-49c7256ab9ddb893",
+    "roof-epfl1808-7924-block-49c7256ab9ddb893",
+    "roof-epfl1808-7942-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7943-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7944-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36-54a337bfeaad7b36",
+    "roof-epfl1808-7983-block-8d4cb40b450254e7",
+    "roof-epfl1808-7983-way-13337-block-8d4cb40b450254e7",
+    "roof-epfl1808-8254-block-80da522ebe40dec9",
+    "roof-epfl1808-8256-block-80da522ebe40dec9",
+    "roof-epfl1808-8258-block-80da522ebe40dec9",
+    "roof-epfl1808-8260-block-80da522ebe40dec9",
+    "roof-epfl1808-8261-block-80da522ebe40dec9",
+    "roof-epfl1808-8262-block-80da522ebe40dec9",
+    "roof-epfl1808-8263-block-80da522ebe40dec9",
+    "roof-epfl1808-8265-block-80da522ebe40dec9",
+    "roof-epfl1808-8266-block-80da522ebe40dec9",
+    "roof-epfl1808-8267-block-80da522ebe40dec9",
+    "roof-epfl1808-8268-block-80da522ebe40dec9"
+   ],
+   "label": [
+    "roof-epfl1808-10750-block-c649657539742614",
+    "roof-epfl1808-10764-block-c649657539742614",
+    "roof-epfl1808-10765-block-7b48cde070dea732",
+    "roof-epfl1808-10765-block-7b48cde070dea732-b8cee80e7e052679",
+    "roof-epfl1808-10775-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323-11b2ab5fa449bef7",
+    "roof-epfl1808-10871-block-133cb7bbcefb8251",
+    "roof-epfl1808-10872-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033-9493e298c96bf0de",
+    "roof-epfl1808-10896-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10897-block-a602ad4bdc586a1a-40128101e12b3373",
+    "roof-epfl1808-10898-way-20840-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10899-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10901-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10902-block-a602ad4bdc586a1a",
+    "roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12435-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12436-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12438-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12452-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12453-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12531-block-b323010096a82c7c",
+    "roof-epfl1808-12533-block-b323010096a82c7c",
+    "roof-epfl1808-12535-block-b323010096a82c7c",
+    "roof-epfl1808-12546-block-41193de5e227f62d",
+    "roof-epfl1808-12547-block-41193de5e227f62d",
+    "roof-epfl1808-12548-block-41193de5e227f62d",
+    "roof-epfl1808-12591-block-6f577156b096b053",
+    "roof-epfl1808-12592-block-6f577156b096b053",
+    "roof-epfl1808-12596-block-6f577156b096b053",
+    "roof-epfl1808-12597-block-d96051abede74697",
+    "roof-epfl1808-12598-block-d96051abede74697",
+    "roof-epfl1808-15871-block-8d428797e2af8cce",
+    "roof-epfl1808-15871-way-18722-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-relation-458-block-8d428797e2af8cce",
+    "roof-epfl1808-15873-way-18307-block-fc53b56142266bef",
+    "roof-epfl1808-15873-way-18308-block-fc53b56142266bef",
+    "roof-epfl1808-15878-way-22000-block-1e3fc3a14440d947",
+    "roof-epfl1808-7919-block-49c7256ab9ddb893",
+    "roof-epfl1808-7922-block-49c7256ab9ddb893",
+    "roof-epfl1808-7924-block-49c7256ab9ddb893",
+    "roof-epfl1808-7942-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7943-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7944-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36-54a337bfeaad7b36",
+    "roof-epfl1808-7983-block-8d4cb40b450254e7",
+    "roof-epfl1808-7983-way-13337-block-8d4cb40b450254e7",
+    "roof-epfl1808-8254-block-80da522ebe40dec9",
+    "roof-epfl1808-8256-block-80da522ebe40dec9",
+    "roof-epfl1808-8258-block-80da522ebe40dec9",
+    "roof-epfl1808-8260-block-80da522ebe40dec9",
+    "roof-epfl1808-8261-block-80da522ebe40dec9",
+    "roof-epfl1808-8262-block-80da522ebe40dec9",
+    "roof-epfl1808-8263-block-80da522ebe40dec9",
+    "roof-epfl1808-8265-block-80da522ebe40dec9",
+    "roof-epfl1808-8266-block-80da522ebe40dec9",
+    "roof-epfl1808-8267-block-80da522ebe40dec9",
+    "roof-epfl1808-8268-block-80da522ebe40dec9"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "cannaregio/1846": {
+   "citation": [
+    "epfl1808-11558",
+    "epfl1808-12079",
+    "epfl1808-13931",
+    "epfl1808-13933",
+    "epfl1808-13934",
+    "epfl1808-13935",
+    "epfl1808-13939",
+    "epfl1808-13942",
+    "epfl1808-13943",
+    "epfl1808-13944",
+    "epfl1808-13945",
+    "epfl1808-13947",
+    "epfl1808-13948",
+    "epfl1808-13950",
+    "epfl1808-13951",
+    "epfl1808-13952",
+    "epfl1808-13953",
+    "epfl1808-13954",
+    "epfl1808-13955",
+    "epfl1808-13956",
+    "epfl1808-13958",
+    "epfl1808-13959",
+    "epfl1808-13961",
+    "epfl1808-13962",
+    "epfl1808-13963",
+    "epfl1808-13963-way-23535",
+    "epfl1808-13965",
+    "epfl1808-13966",
+    "epfl1808-13967",
+    "epfl1808-13968",
+    "epfl1808-13969",
+    "epfl1808-13970",
+    "epfl1808-13973",
+    "epfl1808-13974",
+    "epfl1808-13975",
+    "epfl1808-13976",
+    "epfl1808-13977",
+    "epfl1808-13978",
+    "epfl1808-13979",
+    "epfl1808-13980",
+    "epfl1808-13981",
+    "epfl1808-13985",
+    "epfl1808-13985-way-23894",
+    "epfl1808-13986",
+    "epfl1808-13987",
+    "epfl1808-13988",
+    "epfl1808-13989",
+    "epfl1808-13991",
+    "epfl1808-13992",
+    "epfl1808-13993",
+    "epfl1808-13995",
+    "epfl1808-15868",
+    "epfl1808-15869",
+    "epfl1808-15869-relation-563",
+    "epfl1808-15869-way-23336",
+    "epfl1808-15869-way-23540",
+    "epfl1808-15870",
+    "epfl1808-15873-way-18307",
+    "epfl1808-15873-way-18308",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879",
+    "epfl1808-7983",
+    "epfl1808-7983-way-13337",
+    "epfl1808-unassigned-way-23559",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-18047380-4d563db149ddc73c",
+    "osm-20804400-6c3f26713462f57d",
+    "osm-22910980-0bb2f2f07be5b31a",
+    "osm-22910980-2d16e583bac8814c",
+    "osm-22910980-4d458d13a08fb59c",
+    "osm-22910980-653dd583fcf61898",
+    "osm-22910980-6f2ce7d43bcf15df",
+    "osm-22910980-7ecaeea10d986122",
+    "osm-22910980-7f425845a766ff79",
+    "osm-22910980-8c10fc3d3540542e",
+    "osm-22910980-962b025b44228378",
+    "osm-22910980-c107302d6a4765a5",
+    "osm-22910980-c5506e03b0e18c5a",
+    "osm-22910980-c760c7e66a2cdf69",
+    "osm-22910980-d39250af4297df4b",
+    "osm-22910980-def9c42aac5b03e0",
+    "osm-22910980-dfbd011653d0d116",
+    "osm-22910980-f22cb5c8eb4048c8",
+    "osm-22910980-f34d98975923bc14",
+    "osm-22910980-fdae5695d9dab900",
+    "osm-22910980-feb9d4f183a0264f",
+    "osm-23257450-28fb00a7ed86eedc",
+    "osm-23257450-29753f458bf8e4c5",
+    "osm-23257450-3ea483cec7b8f974",
+    "osm-23257520-9934ac90104b1d6f",
+    "osm-3460643740-87a4c7d97d6d2ea5"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "grisostomo-tower",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-10204",
+    "epfl1808-10273",
+    "epfl1808-10394",
+    "epfl1808-10468",
+    "epfl1808-10480",
+    "epfl1808-10483",
+    "epfl1808-10492",
+    "epfl1808-10558",
+    "epfl1808-10589",
+    "epfl1808-10681",
+    "epfl1808-10837",
+    "epfl1808-10853",
+    "epfl1808-10868",
+    "epfl1808-10879",
+    "epfl1808-10893",
+    "epfl1808-10909",
+    "epfl1808-10925",
+    "epfl1808-10973",
+    "epfl1808-10994",
+    "epfl1808-10999",
+    "epfl1808-11003",
+    "epfl1808-11006",
+    "epfl1808-11013",
+    "epfl1808-11015",
+    "epfl1808-11035",
+    "epfl1808-11045",
+    "epfl1808-11172",
+    "epfl1808-11191",
+    "epfl1808-11240",
+    "epfl1808-11271",
+    "epfl1808-11328",
+    "epfl1808-11340",
+    "epfl1808-11356",
+    "epfl1808-11365",
+    "epfl1808-11427",
+    "epfl1808-11460",
+    "epfl1808-11465",
+    "epfl1808-11478",
+    "epfl1808-11520",
+    "epfl1808-11547",
+    "epfl1808-11562",
+    "epfl1808-11589",
+    "epfl1808-11624",
+    "epfl1808-11638",
+    "epfl1808-11639",
+    "epfl1808-11647",
+    "epfl1808-11739",
+    "epfl1808-11741",
+    "epfl1808-11795",
+    "epfl1808-11819",
+    "epfl1808-11839",
+    "epfl1808-11840",
+    "epfl1808-11882",
+    "epfl1808-11900",
+    "epfl1808-11915",
+    "epfl1808-11924",
+    "epfl1808-11951",
+    "epfl1808-12035",
+    "epfl1808-12049",
+    "epfl1808-12099",
+    "epfl1808-12117",
+    "epfl1808-12131",
+    "epfl1808-12220",
+    "epfl1808-12277",
+    "epfl1808-12460",
+    "epfl1808-12471",
+    "epfl1808-12483",
+    "epfl1808-12488",
+    "epfl1808-12499",
+    "epfl1808-12534",
+    "epfl1808-12567",
+    "epfl1808-12690",
+    "epfl1808-12725",
+    "epfl1808-12772",
+    "epfl1808-12781",
+    "epfl1808-12787",
+    "epfl1808-12794",
+    "epfl1808-12807",
+    "epfl1808-12832",
+    "epfl1808-12844",
+    "epfl1808-12853",
+    "epfl1808-12876",
+    "epfl1808-12945",
+    "epfl1808-12956",
+    "epfl1808-12967",
+    "epfl1808-13017",
+    "epfl1808-13029",
+    "epfl1808-13032",
+    "epfl1808-13069",
+    "epfl1808-13223",
+    "epfl1808-13237",
+    "epfl1808-13329",
+    "epfl1808-13333",
+    "epfl1808-13347",
+    "epfl1808-13367",
+    "epfl1808-13524",
+    "epfl1808-13532",
+    "epfl1808-13534",
+    "epfl1808-13576",
+    "epfl1808-13719",
+    "epfl1808-13720",
+    "epfl1808-13723",
+    "epfl1808-13724",
+    "epfl1808-13725",
+    "epfl1808-13726",
+    "epfl1808-13729",
+    "epfl1808-13732",
+    "epfl1808-13733",
+    "epfl1808-13734",
+    "epfl1808-13735",
+    "epfl1808-13956",
+    "epfl1808-14042",
+    "epfl1808-7776",
+    "epfl1808-7782",
+    "epfl1808-7786",
+    "epfl1808-7795",
+    "epfl1808-7809",
+    "epfl1808-7837",
+    "epfl1808-7852",
+    "epfl1808-7863",
+    "epfl1808-7866",
+    "epfl1808-7977",
+    "epfl1808-7993",
+    "epfl1808-8077",
+    "epfl1808-8143",
+    "epfl1808-8152",
+    "epfl1808-8185",
+    "epfl1808-8219",
+    "epfl1808-8222",
+    "epfl1808-8239",
+    "epfl1808-8264",
+    "epfl1808-8275",
+    "epfl1808-8306",
+    "epfl1808-8330",
+    "epfl1808-8350",
+    "epfl1808-8399",
+    "epfl1808-8401",
+    "epfl1808-8420",
+    "epfl1808-8423",
+    "epfl1808-8449",
+    "epfl1808-8468",
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "label": [
+    "epfl1808-11558",
+    "epfl1808-13931",
+    "epfl1808-13933",
+    "epfl1808-13934",
+    "epfl1808-13935",
+    "epfl1808-13939",
+    "epfl1808-13942",
+    "epfl1808-13944",
+    "epfl1808-13945",
+    "epfl1808-13947",
+    "epfl1808-13948",
+    "epfl1808-13950",
+    "epfl1808-13951",
+    "epfl1808-13952",
+    "epfl1808-13953",
+    "epfl1808-13954",
+    "epfl1808-13955",
+    "epfl1808-13956",
+    "epfl1808-13958",
+    "epfl1808-13959",
+    "epfl1808-13961",
+    "epfl1808-13962",
+    "epfl1808-13963",
+    "epfl1808-13963-way-23535",
+    "epfl1808-13965",
+    "epfl1808-13966",
+    "epfl1808-13967",
+    "epfl1808-13968",
+    "epfl1808-13969",
+    "epfl1808-13970",
+    "epfl1808-13973",
+    "epfl1808-13974",
+    "epfl1808-13975",
+    "epfl1808-13976",
+    "epfl1808-13977",
+    "epfl1808-13978",
+    "epfl1808-13979",
+    "epfl1808-13980",
+    "epfl1808-13981",
+    "epfl1808-13985",
+    "epfl1808-13985-way-23894",
+    "epfl1808-13986",
+    "epfl1808-13987",
+    "epfl1808-13988",
+    "epfl1808-13989",
+    "epfl1808-13991",
+    "epfl1808-13992",
+    "epfl1808-13993",
+    "epfl1808-13995",
+    "epfl1808-15868",
+    "epfl1808-15869",
+    "epfl1808-15869-relation-563",
+    "epfl1808-15869-way-23336",
+    "epfl1808-15869-way-23540",
+    "epfl1808-15870",
+    "epfl1808-15873-way-18307",
+    "epfl1808-15873-way-18308",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879",
+    "epfl1808-7983",
+    "epfl1808-7983-way-13337",
+    "epfl1808-unassigned-way-23559"
+   ],
+   "renumbered": [
+    "epfl1808-7843",
+    "epfl1808-8291",
+    "epfl1808-unassigned-way-21989"
+   ]
+  },
+  "cannaregio/1913": {
+   "citation": [
+    "epfl1808-10193",
+    "epfl1808-10221",
+    "epfl1808-10223",
+    "epfl1808-10230",
+    "epfl1808-10244",
+    "epfl1808-10250",
+    "epfl1808-10255",
+    "epfl1808-10258",
+    "epfl1808-10322",
+    "epfl1808-10352",
+    "epfl1808-10356",
+    "epfl1808-10362",
+    "epfl1808-10366",
+    "epfl1808-10370",
+    "epfl1808-10372",
+    "epfl1808-10472",
+    "epfl1808-10823",
+    "epfl1808-11558",
+    "epfl1808-15829",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-18047380-4d563db149ddc73c",
+    "osm-20804400-6c3f26713462f57d",
+    "osm-22910980-0bb2f2f07be5b31a",
+    "osm-22910980-2d16e583bac8814c",
+    "osm-22910980-4d458d13a08fb59c",
+    "osm-22910980-653dd583fcf61898",
+    "osm-22910980-6f2ce7d43bcf15df",
+    "osm-22910980-7ecaeea10d986122",
+    "osm-22910980-7f425845a766ff79",
+    "osm-22910980-8c10fc3d3540542e",
+    "osm-22910980-962b025b44228378",
+    "osm-22910980-c107302d6a4765a5",
+    "osm-22910980-c5506e03b0e18c5a",
+    "osm-22910980-c760c7e66a2cdf69",
+    "osm-22910980-d39250af4297df4b",
+    "osm-22910980-def9c42aac5b03e0",
+    "osm-22910980-dfbd011653d0d116",
+    "osm-22910980-f22cb5c8eb4048c8",
+    "osm-22910980-f34d98975923bc14",
+    "osm-22910980-fdae5695d9dab900",
+    "osm-22910980-feb9d4f183a0264f",
+    "osm-23257450-28fb00a7ed86eedc",
+    "osm-23257450-29753f458bf8e4c5",
+    "osm-23257450-3ea483cec7b8f974",
+    "osm-23257520-9934ac90104b1d6f",
+    "osm-3460643740-87a4c7d97d6d2ea5"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "grisostomo-tower",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-10204",
+    "epfl1808-10273",
+    "epfl1808-10394",
+    "epfl1808-10468",
+    "epfl1808-10480",
+    "epfl1808-10483",
+    "epfl1808-10492",
+    "epfl1808-10558",
+    "epfl1808-10589",
+    "epfl1808-10681",
+    "epfl1808-10837",
+    "epfl1808-10853",
+    "epfl1808-10868",
+    "epfl1808-10879",
+    "epfl1808-10893",
+    "epfl1808-10909",
+    "epfl1808-10925",
+    "epfl1808-10973",
+    "epfl1808-10994",
+    "epfl1808-10999",
+    "epfl1808-11003",
+    "epfl1808-11006",
+    "epfl1808-11013",
+    "epfl1808-11015",
+    "epfl1808-11035",
+    "epfl1808-11045",
+    "epfl1808-11172",
+    "epfl1808-11191",
+    "epfl1808-11240",
+    "epfl1808-11271",
+    "epfl1808-11328",
+    "epfl1808-11340",
+    "epfl1808-11356",
+    "epfl1808-11365",
+    "epfl1808-11427",
+    "epfl1808-11460",
+    "epfl1808-11465",
+    "epfl1808-11478",
+    "epfl1808-11520",
+    "epfl1808-11547",
+    "epfl1808-11562",
+    "epfl1808-11589",
+    "epfl1808-11624",
+    "epfl1808-11638",
+    "epfl1808-11639",
+    "epfl1808-11647",
+    "epfl1808-11739",
+    "epfl1808-11741",
+    "epfl1808-11795",
+    "epfl1808-11819",
+    "epfl1808-11839",
+    "epfl1808-11840",
+    "epfl1808-11882",
+    "epfl1808-11900",
+    "epfl1808-11915",
+    "epfl1808-11924",
+    "epfl1808-11951",
+    "epfl1808-12035",
+    "epfl1808-12049",
+    "epfl1808-12099",
+    "epfl1808-12117",
+    "epfl1808-12131",
+    "epfl1808-12220",
+    "epfl1808-12277",
+    "epfl1808-12460",
+    "epfl1808-12471",
+    "epfl1808-12483",
+    "epfl1808-12488",
+    "epfl1808-12499",
+    "epfl1808-12534",
+    "epfl1808-12567",
+    "epfl1808-12690",
+    "epfl1808-12725",
+    "epfl1808-12772",
+    "epfl1808-12781",
+    "epfl1808-12787",
+    "epfl1808-12794",
+    "epfl1808-12807",
+    "epfl1808-12832",
+    "epfl1808-12844",
+    "epfl1808-12853",
+    "epfl1808-12876",
+    "epfl1808-12945",
+    "epfl1808-12956",
+    "epfl1808-12967",
+    "epfl1808-13017",
+    "epfl1808-13029",
+    "epfl1808-13032",
+    "epfl1808-13069",
+    "epfl1808-13223",
+    "epfl1808-13237",
+    "epfl1808-13329",
+    "epfl1808-13333",
+    "epfl1808-13347",
+    "epfl1808-13367",
+    "epfl1808-13524",
+    "epfl1808-13532",
+    "epfl1808-13534",
+    "epfl1808-13576",
+    "epfl1808-13719",
+    "epfl1808-13720",
+    "epfl1808-13723",
+    "epfl1808-13724",
+    "epfl1808-13725",
+    "epfl1808-13726",
+    "epfl1808-13729",
+    "epfl1808-13732",
+    "epfl1808-13733",
+    "epfl1808-13734",
+    "epfl1808-13735",
+    "epfl1808-14042",
+    "epfl1808-7776",
+    "epfl1808-7782",
+    "epfl1808-7786",
+    "epfl1808-7795",
+    "epfl1808-7809",
+    "epfl1808-7837",
+    "epfl1808-7852",
+    "epfl1808-7863",
+    "epfl1808-7866",
+    "epfl1808-7977",
+    "epfl1808-7993",
+    "epfl1808-8077",
+    "epfl1808-8143",
+    "epfl1808-8152",
+    "epfl1808-8185",
+    "epfl1808-8219",
+    "epfl1808-8222",
+    "epfl1808-8239",
+    "epfl1808-8264",
+    "epfl1808-8275",
+    "epfl1808-8306",
+    "epfl1808-8330",
+    "epfl1808-8350",
+    "epfl1808-8399",
+    "epfl1808-8401",
+    "epfl1808-8420",
+    "epfl1808-8423",
+    "epfl1808-8449",
+    "epfl1808-8468",
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "label": [
+    "epfl1808-10193",
+    "epfl1808-10221",
+    "epfl1808-10223",
+    "epfl1808-10230",
+    "epfl1808-10244",
+    "epfl1808-10250",
+    "epfl1808-10255",
+    "epfl1808-10258",
+    "epfl1808-10322",
+    "epfl1808-10352",
+    "epfl1808-10356",
+    "epfl1808-10362",
+    "epfl1808-10366",
+    "epfl1808-10370",
+    "epfl1808-10372",
+    "epfl1808-10472",
+    "epfl1808-10823",
+    "epfl1808-11558",
+    "epfl1808-15829",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879"
+   ],
+   "renumbered": [
+    "epfl1808-7843",
+    "epfl1808-8291",
+    "epfl1808-unassigned-way-21989"
+   ]
+  },
+  "cannaregio/1997": {
+   "citation": [
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "cannaregio/c1729": {
+   "citation": [
+    "osm-1388003650-eb77f12c87d9143e",
+    "osm-1388006700-0fafba4055cbb96f",
+    "osm-1388008450-6c17ff8955fed05a",
+    "osm-1388438570-094b99d10c83be2b",
+    "osm-1388438570-9e09b6bef728d926",
+    "osm-1388438570-a4492a8291ce3a87",
+    "osm-1388438570-f01e3d5e4d884675",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-19270040-85106279bfcba219",
+    "osm-19270230-c1337699f15b621a",
+    "osm-20223010-6acf68f2ee728ea3",
+    "osm-23733090-7343bc12bf7fc1d0",
+    "osm-23757980-bff3c35153824ed4",
+    "osm-23757980-efa7dc2f3ff355a4",
+    "osm-3321261780-67d0a36116ca0a69",
+    "osm-560545670-28e159c94f7aa91f",
+    "osm-560545670-3e98f239776bc09e",
+    "osm-560545670-cb4c2e8dd4719353",
+    "osm-560545670-f6c0dd0a45244a4d",
+    "osm-8158546642-a39f496389bde33d",
+    "osm-8158546910-25947115b8edbbc4",
+    "osm-8158546910-279bbc2ac400d567",
+    "osm-8158546910-2ef31744a0d1f477",
+    "osm-8158546910-4ba142f332fd5cd9",
+    "osm-8158546910-6b7adfbc159847f9",
+    "osm-8158546910-70c04e93bb9a8675",
+    "osm-8158546910-7716514f02ce6340",
+    "osm-8158546910-d81e5ecd2cfc71ce",
+    "roof-epfl1808-10750-block-c649657539742614",
+    "roof-epfl1808-10764-block-c649657539742614",
+    "roof-epfl1808-10765-block-7b48cde070dea732",
+    "roof-epfl1808-10765-block-7b48cde070dea732-b8cee80e7e052679",
+    "roof-epfl1808-10775-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323-11b2ab5fa449bef7",
+    "roof-epfl1808-10871-block-133cb7bbcefb8251",
+    "roof-epfl1808-10872-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033-9493e298c96bf0de",
+    "roof-epfl1808-10896-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10897-block-a602ad4bdc586a1a-40128101e12b3373",
+    "roof-epfl1808-10898-way-20840-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10899-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10901-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10902-block-a602ad4bdc586a1a",
+    "roof-epfl1808-12079-block-6dbd0b5dce319b87",
+    "roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12435-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12436-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12438-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12452-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12453-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12531-block-b323010096a82c7c",
+    "roof-epfl1808-12533-block-b323010096a82c7c",
+    "roof-epfl1808-12535-block-b323010096a82c7c",
+    "roof-epfl1808-12546-block-41193de5e227f62d",
+    "roof-epfl1808-12547-block-41193de5e227f62d",
+    "roof-epfl1808-12548-block-41193de5e227f62d",
+    "roof-epfl1808-12591-block-6f577156b096b053",
+    "roof-epfl1808-12592-block-6f577156b096b053",
+    "roof-epfl1808-12596-block-6f577156b096b053",
+    "roof-epfl1808-12597-block-d96051abede74697",
+    "roof-epfl1808-12598-block-d96051abede74697",
+    "roof-epfl1808-15739-block-3283283ab90f3d3e",
+    "roof-epfl1808-15739-way-13499-block-3283283ab90f3d3e",
+    "roof-epfl1808-15739-way-13505-block-3283283ab90f3d3e",
+    "roof-epfl1808-15841-block-aaea983d124a5bf0",
+    "roof-epfl1808-15844-block-b0993cf24b8fd902",
+    "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+    "roof-epfl1808-15845-block-b0993cf24b8fd902",
+    "roof-epfl1808-15871-block-8d428797e2af8cce",
+    "roof-epfl1808-15871-way-18722-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-relation-458-block-8d428797e2af8cce",
+    "roof-epfl1808-15873-way-18307-block-fc53b56142266bef",
+    "roof-epfl1808-15873-way-18308-block-fc53b56142266bef",
+    "roof-epfl1808-15878-way-22000-block-1e3fc3a14440d947",
+    "roof-epfl1808-7773-block-d32f8aaf950cf98d",
+    "roof-epfl1808-7919-block-49c7256ab9ddb893",
+    "roof-epfl1808-7922-block-49c7256ab9ddb893",
+    "roof-epfl1808-7924-block-49c7256ab9ddb893",
+    "roof-epfl1808-7942-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7943-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7944-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36-54a337bfeaad7b36",
+    "roof-epfl1808-7983-block-8d4cb40b450254e7",
+    "roof-epfl1808-7983-way-13337-block-8d4cb40b450254e7",
+    "roof-epfl1808-8254-block-80da522ebe40dec9",
+    "roof-epfl1808-8256-block-80da522ebe40dec9",
+    "roof-epfl1808-8258-block-80da522ebe40dec9",
+    "roof-epfl1808-8260-block-80da522ebe40dec9",
+    "roof-epfl1808-8261-block-80da522ebe40dec9",
+    "roof-epfl1808-8262-block-80da522ebe40dec9",
+    "roof-epfl1808-8263-block-80da522ebe40dec9",
+    "roof-epfl1808-8265-block-80da522ebe40dec9",
+    "roof-epfl1808-8266-block-80da522ebe40dec9",
+    "roof-epfl1808-8267-block-80da522ebe40dec9",
+    "roof-epfl1808-8268-block-80da522ebe40dec9"
+   ],
+   "label": [
+    "roof-epfl1808-10750-block-c649657539742614",
+    "roof-epfl1808-10764-block-c649657539742614",
+    "roof-epfl1808-10765-block-7b48cde070dea732",
+    "roof-epfl1808-10765-block-7b48cde070dea732-b8cee80e7e052679",
+    "roof-epfl1808-10775-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323",
+    "roof-epfl1808-10782-block-279baa2343c4e323-11b2ab5fa449bef7",
+    "roof-epfl1808-10871-block-133cb7bbcefb8251",
+    "roof-epfl1808-10872-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033",
+    "roof-epfl1808-10873-block-679358b706097033-9493e298c96bf0de",
+    "roof-epfl1808-10896-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10897-block-a602ad4bdc586a1a-40128101e12b3373",
+    "roof-epfl1808-10898-way-20840-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10899-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10901-block-a602ad4bdc586a1a",
+    "roof-epfl1808-10902-block-a602ad4bdc586a1a",
+    "roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12435-block-8ec9dcd721b68fb8",
+    "roof-epfl1808-12436-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12438-block-ee9c62b9255e02b1",
+    "roof-epfl1808-12452-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12453-block-3bfbab40907ee8f7",
+    "roof-epfl1808-12531-block-b323010096a82c7c",
+    "roof-epfl1808-12533-block-b323010096a82c7c",
+    "roof-epfl1808-12535-block-b323010096a82c7c",
+    "roof-epfl1808-12546-block-41193de5e227f62d",
+    "roof-epfl1808-12547-block-41193de5e227f62d",
+    "roof-epfl1808-12548-block-41193de5e227f62d",
+    "roof-epfl1808-12591-block-6f577156b096b053",
+    "roof-epfl1808-12592-block-6f577156b096b053",
+    "roof-epfl1808-12596-block-6f577156b096b053",
+    "roof-epfl1808-12597-block-d96051abede74697",
+    "roof-epfl1808-12598-block-d96051abede74697",
+    "roof-epfl1808-15871-block-8d428797e2af8cce",
+    "roof-epfl1808-15871-way-18722-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-block-8d428797e2af8cce",
+    "roof-epfl1808-15872-relation-458-block-8d428797e2af8cce",
+    "roof-epfl1808-15873-way-18307-block-fc53b56142266bef",
+    "roof-epfl1808-15873-way-18308-block-fc53b56142266bef",
+    "roof-epfl1808-15878-way-22000-block-1e3fc3a14440d947",
+    "roof-epfl1808-7919-block-49c7256ab9ddb893",
+    "roof-epfl1808-7922-block-49c7256ab9ddb893",
+    "roof-epfl1808-7924-block-49c7256ab9ddb893",
+    "roof-epfl1808-7942-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7943-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7944-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36",
+    "roof-epfl1808-7948-block-e9b3c4a22bd0fe36-54a337bfeaad7b36",
+    "roof-epfl1808-7983-block-8d4cb40b450254e7",
+    "roof-epfl1808-7983-way-13337-block-8d4cb40b450254e7",
+    "roof-epfl1808-8254-block-80da522ebe40dec9",
+    "roof-epfl1808-8256-block-80da522ebe40dec9",
+    "roof-epfl1808-8258-block-80da522ebe40dec9",
+    "roof-epfl1808-8260-block-80da522ebe40dec9",
+    "roof-epfl1808-8261-block-80da522ebe40dec9",
+    "roof-epfl1808-8262-block-80da522ebe40dec9",
+    "roof-epfl1808-8263-block-80da522ebe40dec9",
+    "roof-epfl1808-8265-block-80da522ebe40dec9",
+    "roof-epfl1808-8266-block-80da522ebe40dec9",
+    "roof-epfl1808-8267-block-80da522ebe40dec9",
+    "roof-epfl1808-8268-block-80da522ebe40dec9"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "grisostomo-tower"
+   ],
+   "text": [
+    "osm-1629510362-14bba8ce62308626"
+   ]
+  },
+  "cannaregio/c1863": {
+   "citation": [
+    "epfl1808-11558",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-18047380-4d563db149ddc73c",
+    "osm-20804400-6c3f26713462f57d",
+    "osm-22910980-0bb2f2f07be5b31a",
+    "osm-22910980-2d16e583bac8814c",
+    "osm-22910980-4d458d13a08fb59c",
+    "osm-22910980-653dd583fcf61898",
+    "osm-22910980-6f2ce7d43bcf15df",
+    "osm-22910980-7ecaeea10d986122",
+    "osm-22910980-7f425845a766ff79",
+    "osm-22910980-8c10fc3d3540542e",
+    "osm-22910980-962b025b44228378",
+    "osm-22910980-c107302d6a4765a5",
+    "osm-22910980-c5506e03b0e18c5a",
+    "osm-22910980-c760c7e66a2cdf69",
+    "osm-22910980-d39250af4297df4b",
+    "osm-22910980-def9c42aac5b03e0",
+    "osm-22910980-dfbd011653d0d116",
+    "osm-22910980-f22cb5c8eb4048c8",
+    "osm-22910980-f34d98975923bc14",
+    "osm-22910980-fdae5695d9dab900",
+    "osm-22910980-feb9d4f183a0264f",
+    "osm-23257450-28fb00a7ed86eedc",
+    "osm-23257450-29753f458bf8e4c5",
+    "osm-23257450-3ea483cec7b8f974",
+    "osm-23257520-9934ac90104b1d6f",
+    "osm-3460643740-87a4c7d97d6d2ea5"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "grisostomo-tower",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-10204",
+    "epfl1808-10273",
+    "epfl1808-10394",
+    "epfl1808-10468",
+    "epfl1808-10480",
+    "epfl1808-10483",
+    "epfl1808-10492",
+    "epfl1808-10558",
+    "epfl1808-10589",
+    "epfl1808-10681",
+    "epfl1808-10837",
+    "epfl1808-10853",
+    "epfl1808-10868",
+    "epfl1808-10879",
+    "epfl1808-10893",
+    "epfl1808-10909",
+    "epfl1808-10925",
+    "epfl1808-10973",
+    "epfl1808-10994",
+    "epfl1808-10999",
+    "epfl1808-11003",
+    "epfl1808-11006",
+    "epfl1808-11013",
+    "epfl1808-11015",
+    "epfl1808-11035",
+    "epfl1808-11045",
+    "epfl1808-11172",
+    "epfl1808-11191",
+    "epfl1808-11240",
+    "epfl1808-11271",
+    "epfl1808-11328",
+    "epfl1808-11340",
+    "epfl1808-11356",
+    "epfl1808-11365",
+    "epfl1808-11427",
+    "epfl1808-11460",
+    "epfl1808-11465",
+    "epfl1808-11478",
+    "epfl1808-11520",
+    "epfl1808-11547",
+    "epfl1808-11562",
+    "epfl1808-11589",
+    "epfl1808-11624",
+    "epfl1808-11638",
+    "epfl1808-11639",
+    "epfl1808-11647",
+    "epfl1808-11739",
+    "epfl1808-11741",
+    "epfl1808-11795",
+    "epfl1808-11819",
+    "epfl1808-11839",
+    "epfl1808-11840",
+    "epfl1808-11882",
+    "epfl1808-11900",
+    "epfl1808-11915",
+    "epfl1808-11924",
+    "epfl1808-11951",
+    "epfl1808-12035",
+    "epfl1808-12049",
+    "epfl1808-12099",
+    "epfl1808-12117",
+    "epfl1808-12131",
+    "epfl1808-12220",
+    "epfl1808-12277",
+    "epfl1808-12460",
+    "epfl1808-12471",
+    "epfl1808-12483",
+    "epfl1808-12488",
+    "epfl1808-12499",
+    "epfl1808-12534",
+    "epfl1808-12567",
+    "epfl1808-12690",
+    "epfl1808-12725",
+    "epfl1808-12772",
+    "epfl1808-12781",
+    "epfl1808-12787",
+    "epfl1808-12794",
+    "epfl1808-12807",
+    "epfl1808-12832",
+    "epfl1808-12844",
+    "epfl1808-12853",
+    "epfl1808-12876",
+    "epfl1808-12945",
+    "epfl1808-12956",
+    "epfl1808-12967",
+    "epfl1808-13017",
+    "epfl1808-13029",
+    "epfl1808-13032",
+    "epfl1808-13069",
+    "epfl1808-13223",
+    "epfl1808-13237",
+    "epfl1808-13329",
+    "epfl1808-13333",
+    "epfl1808-13347",
+    "epfl1808-13367",
+    "epfl1808-13524",
+    "epfl1808-13532",
+    "epfl1808-13534",
+    "epfl1808-13576",
+    "epfl1808-13719",
+    "epfl1808-13720",
+    "epfl1808-13723",
+    "epfl1808-13724",
+    "epfl1808-13725",
+    "epfl1808-13726",
+    "epfl1808-13729",
+    "epfl1808-13732",
+    "epfl1808-13733",
+    "epfl1808-13734",
+    "epfl1808-13735",
+    "epfl1808-14042",
+    "epfl1808-7776",
+    "epfl1808-7782",
+    "epfl1808-7786",
+    "epfl1808-7795",
+    "epfl1808-7809",
+    "epfl1808-7837",
+    "epfl1808-7852",
+    "epfl1808-7863",
+    "epfl1808-7866",
+    "epfl1808-7977",
+    "epfl1808-7993",
+    "epfl1808-8077",
+    "epfl1808-8143",
+    "epfl1808-8152",
+    "epfl1808-8185",
+    "epfl1808-8219",
+    "epfl1808-8222",
+    "epfl1808-8239",
+    "epfl1808-8264",
+    "epfl1808-8275",
+    "epfl1808-8306",
+    "epfl1808-8330",
+    "epfl1808-8350",
+    "epfl1808-8399",
+    "epfl1808-8401",
+    "epfl1808-8420",
+    "epfl1808-8423",
+    "epfl1808-8449",
+    "epfl1808-8468",
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "label": [
+    "epfl1808-11558",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879"
+   ],
+   "renumbered": [
+    "epfl1808-7843",
+    "epfl1808-8291",
+    "epfl1808-unassigned-way-21989"
+   ]
+  },
+  "cannaregio/c1886": {
+   "citation": [
+    "epfl1808-10193",
+    "epfl1808-10221",
+    "epfl1808-10223",
+    "epfl1808-10230",
+    "epfl1808-10244",
+    "epfl1808-10250",
+    "epfl1808-10255",
+    "epfl1808-10258",
+    "epfl1808-10322",
+    "epfl1808-10352",
+    "epfl1808-10356",
+    "epfl1808-10362",
+    "epfl1808-10366",
+    "epfl1808-10370",
+    "epfl1808-10372",
+    "epfl1808-10472",
+    "epfl1808-10823",
+    "epfl1808-11558",
+    "epfl1808-15829",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879",
+    "osm-1629510362-14bba8ce62308626",
+    "osm-18047380-4d563db149ddc73c",
+    "osm-20804400-6c3f26713462f57d",
+    "osm-22910980-0bb2f2f07be5b31a",
+    "osm-22910980-2d16e583bac8814c",
+    "osm-22910980-4d458d13a08fb59c",
+    "osm-22910980-653dd583fcf61898",
+    "osm-22910980-6f2ce7d43bcf15df",
+    "osm-22910980-7ecaeea10d986122",
+    "osm-22910980-7f425845a766ff79",
+    "osm-22910980-8c10fc3d3540542e",
+    "osm-22910980-962b025b44228378",
+    "osm-22910980-c107302d6a4765a5",
+    "osm-22910980-c5506e03b0e18c5a",
+    "osm-22910980-c760c7e66a2cdf69",
+    "osm-22910980-d39250af4297df4b",
+    "osm-22910980-def9c42aac5b03e0",
+    "osm-22910980-dfbd011653d0d116",
+    "osm-22910980-f22cb5c8eb4048c8",
+    "osm-22910980-f34d98975923bc14",
+    "osm-22910980-fdae5695d9dab900",
+    "osm-22910980-feb9d4f183a0264f",
+    "osm-23257450-28fb00a7ed86eedc",
+    "osm-23257450-29753f458bf8e4c5",
+    "osm-23257450-3ea483cec7b8f974",
+    "osm-23257520-9934ac90104b1d6f",
+    "osm-3460643740-87a4c7d97d6d2ea5"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "grisostomo-tower",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-10204",
+    "epfl1808-10273",
+    "epfl1808-10394",
+    "epfl1808-10468",
+    "epfl1808-10480",
+    "epfl1808-10483",
+    "epfl1808-10492",
+    "epfl1808-10558",
+    "epfl1808-10589",
+    "epfl1808-10681",
+    "epfl1808-10837",
+    "epfl1808-10853",
+    "epfl1808-10868",
+    "epfl1808-10879",
+    "epfl1808-10893",
+    "epfl1808-10909",
+    "epfl1808-10925",
+    "epfl1808-10973",
+    "epfl1808-10994",
+    "epfl1808-10999",
+    "epfl1808-11003",
+    "epfl1808-11006",
+    "epfl1808-11013",
+    "epfl1808-11015",
+    "epfl1808-11035",
+    "epfl1808-11045",
+    "epfl1808-11172",
+    "epfl1808-11191",
+    "epfl1808-11240",
+    "epfl1808-11271",
+    "epfl1808-11328",
+    "epfl1808-11340",
+    "epfl1808-11356",
+    "epfl1808-11365",
+    "epfl1808-11427",
+    "epfl1808-11460",
+    "epfl1808-11465",
+    "epfl1808-11478",
+    "epfl1808-11520",
+    "epfl1808-11547",
+    "epfl1808-11562",
+    "epfl1808-11589",
+    "epfl1808-11624",
+    "epfl1808-11638",
+    "epfl1808-11639",
+    "epfl1808-11647",
+    "epfl1808-11739",
+    "epfl1808-11741",
+    "epfl1808-11795",
+    "epfl1808-11819",
+    "epfl1808-11839",
+    "epfl1808-11840",
+    "epfl1808-11882",
+    "epfl1808-11900",
+    "epfl1808-11915",
+    "epfl1808-11924",
+    "epfl1808-11951",
+    "epfl1808-12035",
+    "epfl1808-12049",
+    "epfl1808-12099",
+    "epfl1808-12117",
+    "epfl1808-12131",
+    "epfl1808-12220",
+    "epfl1808-12277",
+    "epfl1808-12460",
+    "epfl1808-12471",
+    "epfl1808-12483",
+    "epfl1808-12488",
+    "epfl1808-12499",
+    "epfl1808-12534",
+    "epfl1808-12567",
+    "epfl1808-12690",
+    "epfl1808-12725",
+    "epfl1808-12772",
+    "epfl1808-12781",
+    "epfl1808-12787",
+    "epfl1808-12794",
+    "epfl1808-12807",
+    "epfl1808-12832",
+    "epfl1808-12844",
+    "epfl1808-12853",
+    "epfl1808-12876",
+    "epfl1808-12945",
+    "epfl1808-12956",
+    "epfl1808-12967",
+    "epfl1808-13017",
+    "epfl1808-13029",
+    "epfl1808-13032",
+    "epfl1808-13069",
+    "epfl1808-13223",
+    "epfl1808-13237",
+    "epfl1808-13329",
+    "epfl1808-13333",
+    "epfl1808-13347",
+    "epfl1808-13367",
+    "epfl1808-13524",
+    "epfl1808-13532",
+    "epfl1808-13534",
+    "epfl1808-13576",
+    "epfl1808-13719",
+    "epfl1808-13720",
+    "epfl1808-13723",
+    "epfl1808-13724",
+    "epfl1808-13725",
+    "epfl1808-13726",
+    "epfl1808-13729",
+    "epfl1808-13732",
+    "epfl1808-13733",
+    "epfl1808-13734",
+    "epfl1808-13735",
+    "epfl1808-14042",
+    "epfl1808-7776",
+    "epfl1808-7782",
+    "epfl1808-7786",
+    "epfl1808-7795",
+    "epfl1808-7809",
+    "epfl1808-7837",
+    "epfl1808-7852",
+    "epfl1808-7863",
+    "epfl1808-7866",
+    "epfl1808-7977",
+    "epfl1808-7993",
+    "epfl1808-8077",
+    "epfl1808-8143",
+    "epfl1808-8152",
+    "epfl1808-8185",
+    "epfl1808-8219",
+    "epfl1808-8222",
+    "epfl1808-8239",
+    "epfl1808-8264",
+    "epfl1808-8275",
+    "epfl1808-8306",
+    "epfl1808-8330",
+    "epfl1808-8350",
+    "epfl1808-8399",
+    "epfl1808-8401",
+    "epfl1808-8420",
+    "epfl1808-8423",
+    "epfl1808-8449",
+    "epfl1808-8468",
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "label": [
+    "epfl1808-10193",
+    "epfl1808-10221",
+    "epfl1808-10223",
+    "epfl1808-10230",
+    "epfl1808-10244",
+    "epfl1808-10250",
+    "epfl1808-10255",
+    "epfl1808-10258",
+    "epfl1808-10322",
+    "epfl1808-10352",
+    "epfl1808-10356",
+    "epfl1808-10362",
+    "epfl1808-10366",
+    "epfl1808-10370",
+    "epfl1808-10372",
+    "epfl1808-10472",
+    "epfl1808-10823",
+    "epfl1808-11558",
+    "epfl1808-15829",
+    "epfl1808-15878",
+    "epfl1808-15878-relation-528",
+    "epfl1808-15879"
+   ],
+   "renumbered": [
+    "epfl1808-7843",
+    "epfl1808-8291",
+    "epfl1808-unassigned-way-21989"
+   ]
+  },
+  "cannaregio/today": {
+   "citation": [
+    "osm-1629510362-14bba8ce62308626"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "castello/1500": {
+   "citation": [
+    "osm-1388003650-6d4bc59b3a524acc",
+    "osm-19269990-145fcf2e24038fb4",
+    "osm-19269990-82220044770e4996",
+    "osm-19270180-05d198e5baca1903",
+    "osm-20658830-9ee7c5e5dddcbdc8",
+    "osm-20717560-6f1ee1e060f70ed5",
+    "osm-21069800-541e9bfcce813cd4",
+    "osm-23733090-3425befb6244493d",
+    "osm-4101059602-c39ff7ebe8f23baa",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-66393180-280d4d832f960219",
+    "osm-66393180-2fd0bdf890b6ba8a",
+    "osm-8201913272-c7f36ff22039708b",
+    "roof-epfl1808-15762-block-6d73611fce83f78d",
+    "roof-epfl1808-15774-block-c9d881116028f070",
+    "roof-epfl1808-15776-block-211fe7eb92271002",
+    "roof-epfl1808-15781-way-3451-block-6c89d49cdc3d6265",
+    "roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7",
+    "roof-epfl1808-16017-block-46b529a4bef9a850",
+    "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-5924-block-d80b37c4592ee163",
+    "roof-epfl1808-5925-block-d80b37c4592ee163",
+    "roof-epfl1808-5954-block-ff1fa645af32e145",
+    "roof-epfl1808-5959-block-ff1fa645af32e145",
+    "roof-epfl1808-6113-block-a55627f953008b2c",
+    "roof-epfl1808-6172-block-ff1fa645af32e145",
+    "roof-epfl1808-6173-block-ff1fa645af32e145",
+    "roof-epfl1808-6174-block-ff1fa645af32e145",
+    "roof-epfl1808-6175-block-ff1fa645af32e145",
+    "roof-epfl1808-6205-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6206-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6208-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6218-way-2406-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6219-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6220-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6262-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6263-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6264-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6272-block-449c354610901f39",
+    "roof-epfl1808-6274-block-449c354610901f39",
+    "roof-epfl1808-6294-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6295-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6297-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6303-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6312-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6322-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6323-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6331-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6332-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6334-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6341-block-1af8d05af47819fc",
+    "roof-epfl1808-6342-block-1af8d05af47819fc",
+    "roof-epfl1808-6343-block-1af8d05af47819fc",
+    "roof-epfl1808-6347-block-de56ed546a71744c",
+    "roof-epfl1808-6350-block-de56ed546a71744c",
+    "roof-epfl1808-9471-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9473-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9475-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9483-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9484-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9486-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9490-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9502-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9506-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9509-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9511-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9512-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9513-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9534-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070-162f7e28440cf616",
+    "roof-epfl1808-9536-block-c9d881116028f070"
+   ],
+   "label": [
+    "osm-66393180-280d4d832f960219",
+    "roof-epfl1808-15774-block-c9d881116028f070",
+    "roof-epfl1808-15776-block-211fe7eb92271002",
+    "roof-epfl1808-16017-block-46b529a4bef9a850",
+    "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-9471-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9473-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9475-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9483-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9484-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9486-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9490-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9502-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9506-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9509-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9511-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9512-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9513-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9534-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070-162f7e28440cf616",
+    "roof-epfl1808-9536-block-c9d881116028f070"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "castello/1846": {
+   "citation": [
+    "epfl1808-15776",
+    "osm-1388013470-63df927853c7e429",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "label": [
+    "epfl1808-15776",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784"
+   ],
+   "text": [
+    "epfl1808-10003",
+    "epfl1808-10017",
+    "epfl1808-10048",
+    "epfl1808-10091",
+    "epfl1808-14077",
+    "epfl1808-14093",
+    "epfl1808-14097",
+    "epfl1808-14127",
+    "epfl1808-14155",
+    "epfl1808-14185",
+    "epfl1808-14186",
+    "epfl1808-14188",
+    "epfl1808-14190",
+    "epfl1808-14226",
+    "epfl1808-14244",
+    "epfl1808-14248",
+    "epfl1808-14254",
+    "epfl1808-14283",
+    "epfl1808-14297",
+    "epfl1808-14305",
+    "epfl1808-14349",
+    "epfl1808-14370",
+    "epfl1808-14407",
+    "epfl1808-14465",
+    "epfl1808-14483",
+    "epfl1808-14484",
+    "epfl1808-14573",
+    "epfl1808-14580",
+    "epfl1808-14582",
+    "epfl1808-14591",
+    "epfl1808-14595",
+    "epfl1808-14597",
+    "epfl1808-14598",
+    "epfl1808-14599",
+    "epfl1808-14602",
+    "epfl1808-14603",
+    "epfl1808-14604",
+    "epfl1808-15755-way-3967",
+    "epfl1808-5870",
+    "epfl1808-5920",
+    "epfl1808-5960",
+    "epfl1808-6202",
+    "epfl1808-6207",
+    "epfl1808-6221",
+    "epfl1808-6305",
+    "epfl1808-6309",
+    "epfl1808-7310",
+    "epfl1808-7326-way-5963",
+    "epfl1808-7327",
+    "epfl1808-7369",
+    "epfl1808-7378",
+    "epfl1808-7401",
+    "epfl1808-7406",
+    "epfl1808-7418",
+    "epfl1808-7424",
+    "epfl1808-7425",
+    "epfl1808-7426",
+    "epfl1808-7427",
+    "epfl1808-7433",
+    "epfl1808-7434",
+    "epfl1808-7437",
+    "epfl1808-7439",
+    "epfl1808-7443",
+    "epfl1808-7450",
+    "epfl1808-7451",
+    "epfl1808-7453",
+    "epfl1808-7454",
+    "epfl1808-7456",
+    "epfl1808-7488",
+    "epfl1808-7490",
+    "epfl1808-7560",
+    "epfl1808-7580",
+    "epfl1808-7581",
+    "epfl1808-7592",
+    "epfl1808-7594",
+    "epfl1808-7615",
+    "epfl1808-7640",
+    "epfl1808-7733",
+    "epfl1808-8541-way-12932",
+    "epfl1808-8592",
+    "epfl1808-8597",
+    "epfl1808-8642",
+    "epfl1808-8643",
+    "epfl1808-8647",
+    "epfl1808-8650",
+    "epfl1808-8657",
+    "epfl1808-8671",
+    "epfl1808-8683",
+    "epfl1808-8726",
+    "epfl1808-8731",
+    "epfl1808-8758",
+    "epfl1808-8775",
+    "epfl1808-8778",
+    "epfl1808-8813",
+    "epfl1808-8815",
+    "epfl1808-8816",
+    "epfl1808-8912",
+    "epfl1808-8940",
+    "epfl1808-8970",
+    "epfl1808-8974",
+    "epfl1808-8976",
+    "epfl1808-9000",
+    "epfl1808-9184",
+    "epfl1808-9200-way-4143",
+    "epfl1808-9210",
+    "epfl1808-9235",
+    "epfl1808-9293",
+    "epfl1808-9403",
+    "epfl1808-9445",
+    "epfl1808-9460",
+    "epfl1808-9477",
+    "epfl1808-9479",
+    "epfl1808-9487",
+    "epfl1808-9489",
+    "epfl1808-9612",
+    "epfl1808-9659",
+    "epfl1808-9690",
+    "epfl1808-9723",
+    "epfl1808-9763",
+    "epfl1808-9788",
+    "epfl1808-9848",
+    "epfl1808-9852",
+    "epfl1808-9952"
+   ],
+   "renumbered": [
+    "epfl1808-5784-way-31494",
+    "epfl1808-7435",
+    "epfl1808-7693",
+    "epfl1808-8523",
+    "epfl1808-8667",
+    "epfl1808-8691",
+    "epfl1808-8692",
+    "epfl1808-8693",
+    "epfl1808-8701",
+    "epfl1808-8765",
+    "epfl1808-8793",
+    "epfl1808-8812",
+    "epfl1808-8814",
+    "epfl1808-8829",
+    "epfl1808-8835",
+    "epfl1808-8864",
+    "epfl1808-8872",
+    "epfl1808-8874",
+    "epfl1808-8875",
+    "epfl1808-8885",
+    "epfl1808-8910",
+    "epfl1808-8929",
+    "epfl1808-9189",
+    "epfl1808-9228",
+    "epfl1808-9230",
+    "epfl1808-9234",
+    "epfl1808-9236",
+    "epfl1808-9244",
+    "epfl1808-9245",
+    "epfl1808-9246",
+    "epfl1808-9249",
+    "epfl1808-9252",
+    "epfl1808-9279",
+    "epfl1808-9669",
+    "epfl1808-9706",
+    "epfl1808-unassigned-way-30427"
+   ]
+  },
+  "castello/1913": {
+   "citation": [
+    "osm-1388013470-63df927853c7e429",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "label": [
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784"
+   ],
+   "text": [
+    "epfl1808-10003",
+    "epfl1808-10017",
+    "epfl1808-10048",
+    "epfl1808-10091",
+    "epfl1808-14077",
+    "epfl1808-14093",
+    "epfl1808-14097",
+    "epfl1808-14127",
+    "epfl1808-14155",
+    "epfl1808-14185",
+    "epfl1808-14186",
+    "epfl1808-14188",
+    "epfl1808-14190",
+    "epfl1808-14226",
+    "epfl1808-14244",
+    "epfl1808-14248",
+    "epfl1808-14254",
+    "epfl1808-14283",
+    "epfl1808-14297",
+    "epfl1808-14305",
+    "epfl1808-14349",
+    "epfl1808-14370",
+    "epfl1808-14407",
+    "epfl1808-14465",
+    "epfl1808-14483",
+    "epfl1808-14484",
+    "epfl1808-14573",
+    "epfl1808-14580",
+    "epfl1808-14582",
+    "epfl1808-14591",
+    "epfl1808-14595",
+    "epfl1808-14597",
+    "epfl1808-14598",
+    "epfl1808-14599",
+    "epfl1808-14602",
+    "epfl1808-14603",
+    "epfl1808-14604",
+    "epfl1808-15755-way-3967",
+    "epfl1808-5870",
+    "epfl1808-5920",
+    "epfl1808-5960",
+    "epfl1808-6202",
+    "epfl1808-6207",
+    "epfl1808-6221",
+    "epfl1808-6305",
+    "epfl1808-6309",
+    "epfl1808-7310",
+    "epfl1808-7326-way-5963",
+    "epfl1808-7327",
+    "epfl1808-7369",
+    "epfl1808-7378",
+    "epfl1808-7401",
+    "epfl1808-7406",
+    "epfl1808-7418",
+    "epfl1808-7424",
+    "epfl1808-7425",
+    "epfl1808-7426",
+    "epfl1808-7427",
+    "epfl1808-7433",
+    "epfl1808-7434",
+    "epfl1808-7437",
+    "epfl1808-7439",
+    "epfl1808-7443",
+    "epfl1808-7450",
+    "epfl1808-7451",
+    "epfl1808-7453",
+    "epfl1808-7454",
+    "epfl1808-7456",
+    "epfl1808-7488",
+    "epfl1808-7490",
+    "epfl1808-7560",
+    "epfl1808-7580",
+    "epfl1808-7581",
+    "epfl1808-7592",
+    "epfl1808-7594",
+    "epfl1808-7615",
+    "epfl1808-7640",
+    "epfl1808-7733",
+    "epfl1808-8541-way-12932",
+    "epfl1808-8592",
+    "epfl1808-8597",
+    "epfl1808-8642",
+    "epfl1808-8643",
+    "epfl1808-8647",
+    "epfl1808-8650",
+    "epfl1808-8657",
+    "epfl1808-8671",
+    "epfl1808-8683",
+    "epfl1808-8726",
+    "epfl1808-8731",
+    "epfl1808-8758",
+    "epfl1808-8775",
+    "epfl1808-8778",
+    "epfl1808-8813",
+    "epfl1808-8815",
+    "epfl1808-8816",
+    "epfl1808-8912",
+    "epfl1808-8940",
+    "epfl1808-8970",
+    "epfl1808-8974",
+    "epfl1808-8976",
+    "epfl1808-9000",
+    "epfl1808-9184",
+    "epfl1808-9200-way-4143",
+    "epfl1808-9210",
+    "epfl1808-9235",
+    "epfl1808-9293",
+    "epfl1808-9403",
+    "epfl1808-9445",
+    "epfl1808-9460",
+    "epfl1808-9612",
+    "epfl1808-9659",
+    "epfl1808-9690",
+    "epfl1808-9723",
+    "epfl1808-9763",
+    "epfl1808-9788",
+    "epfl1808-9848",
+    "epfl1808-9852",
+    "epfl1808-9952"
+   ],
+   "renumbered": [
+    "epfl1808-5784-way-31494",
+    "epfl1808-7435",
+    "epfl1808-7693",
+    "epfl1808-8523",
+    "epfl1808-8667",
+    "epfl1808-8691",
+    "epfl1808-8692",
+    "epfl1808-8693",
+    "epfl1808-8701",
+    "epfl1808-8765",
+    "epfl1808-8793",
+    "epfl1808-8812",
+    "epfl1808-8814",
+    "epfl1808-8829",
+    "epfl1808-8835",
+    "epfl1808-8864",
+    "epfl1808-8865",
+    "epfl1808-8872",
+    "epfl1808-8874",
+    "epfl1808-8875",
+    "epfl1808-8910",
+    "epfl1808-8929",
+    "epfl1808-9189",
+    "epfl1808-9228",
+    "epfl1808-9230",
+    "epfl1808-9234",
+    "epfl1808-9236",
+    "epfl1808-9244",
+    "epfl1808-9245",
+    "epfl1808-9246",
+    "epfl1808-9249",
+    "epfl1808-9252",
+    "epfl1808-9279",
+    "epfl1808-9486",
+    "epfl1808-9500",
+    "epfl1808-9669",
+    "epfl1808-9706",
+    "epfl1808-unassigned-way-30427"
+   ]
+  },
+  "castello/c1729": {
+   "citation": [
+    "osm-1388013470-63df927853c7e429",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f",
+    "osm-4308969490-7e4b023a247566f0",
+    "osm-66393180-280d4d832f960219",
+    "roof-epfl1808-15774-block-c9d881116028f070",
+    "roof-epfl1808-15776-block-211fe7eb92271002",
+    "roof-epfl1808-16017-block-46b529a4bef9a850",
+    "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-5924-block-d80b37c4592ee163",
+    "roof-epfl1808-5925-block-d80b37c4592ee163",
+    "roof-epfl1808-5954-block-ff1fa645af32e145",
+    "roof-epfl1808-5959-block-ff1fa645af32e145",
+    "roof-epfl1808-6113-block-a55627f953008b2c",
+    "roof-epfl1808-6172-block-ff1fa645af32e145",
+    "roof-epfl1808-6173-block-ff1fa645af32e145",
+    "roof-epfl1808-6174-block-ff1fa645af32e145",
+    "roof-epfl1808-6175-block-ff1fa645af32e145",
+    "roof-epfl1808-6205-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6206-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6208-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6218-way-2406-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6219-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6220-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6262-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6263-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6264-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6272-block-449c354610901f39",
+    "roof-epfl1808-6274-block-449c354610901f39",
+    "roof-epfl1808-6294-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6295-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6297-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6303-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6312-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6322-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6323-block-a84ee9e2feda41ff",
+    "roof-epfl1808-6331-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6332-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6334-block-bdbc10cae1fb1766",
+    "roof-epfl1808-6341-block-1af8d05af47819fc",
+    "roof-epfl1808-6342-block-1af8d05af47819fc",
+    "roof-epfl1808-6343-block-1af8d05af47819fc",
+    "roof-epfl1808-6347-block-de56ed546a71744c",
+    "roof-epfl1808-6350-block-de56ed546a71744c",
+    "roof-epfl1808-9471-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9473-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9475-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9483-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9484-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9486-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9490-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9502-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9506-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9509-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9511-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9512-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9513-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9534-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070-162f7e28440cf616",
+    "roof-epfl1808-9536-block-c9d881116028f070"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ],
+   "label": [
+    "osm-66393180-280d4d832f960219",
+    "roof-epfl1808-15774-block-c9d881116028f070",
+    "roof-epfl1808-15776-block-211fe7eb92271002",
+    "roof-epfl1808-16017-block-46b529a4bef9a850",
+    "roof-epfl1808-16017-way-13011-block-46b529a4bef9a850",
+    "roof-epfl1808-9471-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9473-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9475-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9483-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9484-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9486-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9490-block-0a5b38bc10aba4be",
+    "roof-epfl1808-9502-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9506-block-b51f0bf6039f1e1d",
+    "roof-epfl1808-9509-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9511-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9512-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9513-block-6803a3c018d3dd0c",
+    "roof-epfl1808-9534-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070",
+    "roof-epfl1808-9535-block-c9d881116028f070-162f7e28440cf616",
+    "roof-epfl1808-9536-block-c9d881116028f070"
+   ]
+  },
+  "castello/c1863": {
+   "citation": [
+    "epfl1808-15776",
+    "osm-1388013470-63df927853c7e429",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "label": [
+    "epfl1808-15776",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784"
+   ],
+   "text": [
+    "epfl1808-10003",
+    "epfl1808-10017",
+    "epfl1808-10048",
+    "epfl1808-10091",
+    "epfl1808-14077",
+    "epfl1808-14093",
+    "epfl1808-14097",
+    "epfl1808-14127",
+    "epfl1808-14155",
+    "epfl1808-14185",
+    "epfl1808-14186",
+    "epfl1808-14188",
+    "epfl1808-14190",
+    "epfl1808-14226",
+    "epfl1808-14244",
+    "epfl1808-14248",
+    "epfl1808-14254",
+    "epfl1808-14283",
+    "epfl1808-14297",
+    "epfl1808-14305",
+    "epfl1808-14349",
+    "epfl1808-14370",
+    "epfl1808-14407",
+    "epfl1808-14465",
+    "epfl1808-14483",
+    "epfl1808-14484",
+    "epfl1808-14573",
+    "epfl1808-14580",
+    "epfl1808-14582",
+    "epfl1808-14591",
+    "epfl1808-14595",
+    "epfl1808-14597",
+    "epfl1808-14598",
+    "epfl1808-14599",
+    "epfl1808-14602",
+    "epfl1808-14603",
+    "epfl1808-14604",
+    "epfl1808-15755-way-3967",
+    "epfl1808-5870",
+    "epfl1808-5920",
+    "epfl1808-5960",
+    "epfl1808-6202",
+    "epfl1808-6207",
+    "epfl1808-6221",
+    "epfl1808-6305",
+    "epfl1808-6309",
+    "epfl1808-7310",
+    "epfl1808-7326-way-5963",
+    "epfl1808-7327",
+    "epfl1808-7369",
+    "epfl1808-7378",
+    "epfl1808-7401",
+    "epfl1808-7406",
+    "epfl1808-7418",
+    "epfl1808-7424",
+    "epfl1808-7425",
+    "epfl1808-7426",
+    "epfl1808-7427",
+    "epfl1808-7433",
+    "epfl1808-7434",
+    "epfl1808-7437",
+    "epfl1808-7439",
+    "epfl1808-7443",
+    "epfl1808-7450",
+    "epfl1808-7451",
+    "epfl1808-7453",
+    "epfl1808-7454",
+    "epfl1808-7456",
+    "epfl1808-7488",
+    "epfl1808-7490",
+    "epfl1808-7560",
+    "epfl1808-7580",
+    "epfl1808-7581",
+    "epfl1808-7592",
+    "epfl1808-7594",
+    "epfl1808-7615",
+    "epfl1808-7640",
+    "epfl1808-7733",
+    "epfl1808-8541-way-12932",
+    "epfl1808-8592",
+    "epfl1808-8597",
+    "epfl1808-8642",
+    "epfl1808-8643",
+    "epfl1808-8647",
+    "epfl1808-8650",
+    "epfl1808-8657",
+    "epfl1808-8671",
+    "epfl1808-8683",
+    "epfl1808-8726",
+    "epfl1808-8731",
+    "epfl1808-8758",
+    "epfl1808-8775",
+    "epfl1808-8778",
+    "epfl1808-8813",
+    "epfl1808-8815",
+    "epfl1808-8816",
+    "epfl1808-8912",
+    "epfl1808-8940",
+    "epfl1808-8970",
+    "epfl1808-8974",
+    "epfl1808-8976",
+    "epfl1808-9000",
+    "epfl1808-9184",
+    "epfl1808-9200-way-4143",
+    "epfl1808-9210",
+    "epfl1808-9235",
+    "epfl1808-9293",
+    "epfl1808-9403",
+    "epfl1808-9445",
+    "epfl1808-9460",
+    "epfl1808-9477",
+    "epfl1808-9479",
+    "epfl1808-9487",
+    "epfl1808-9489",
+    "epfl1808-9612",
+    "epfl1808-9659",
+    "epfl1808-9690",
+    "epfl1808-9723",
+    "epfl1808-9763",
+    "epfl1808-9788",
+    "epfl1808-9848",
+    "epfl1808-9852",
+    "epfl1808-9952"
+   ],
+   "renumbered": [
+    "epfl1808-5784-way-31494",
+    "epfl1808-7435",
+    "epfl1808-7693",
+    "epfl1808-8523",
+    "epfl1808-8667",
+    "epfl1808-8691",
+    "epfl1808-8692",
+    "epfl1808-8693",
+    "epfl1808-8701",
+    "epfl1808-8765",
+    "epfl1808-8793",
+    "epfl1808-8812",
+    "epfl1808-8814",
+    "epfl1808-8829",
+    "epfl1808-8835",
+    "epfl1808-8864",
+    "epfl1808-8872",
+    "epfl1808-8874",
+    "epfl1808-8875",
+    "epfl1808-8910",
+    "epfl1808-8929",
+    "epfl1808-9189",
+    "epfl1808-9228",
+    "epfl1808-9230",
+    "epfl1808-9234",
+    "epfl1808-9236",
+    "epfl1808-9244",
+    "epfl1808-9245",
+    "epfl1808-9246",
+    "epfl1808-9249",
+    "epfl1808-9252",
+    "epfl1808-9279",
+    "epfl1808-9669",
+    "epfl1808-9706",
+    "epfl1808-unassigned-way-30427"
+   ]
+  },
+  "castello/c1886": {
+   "citation": [
+    "osm-1388013470-63df927853c7e429",
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784",
+    "osm-20658830-06d47f12a1508f12",
+    "osm-20658830-adc210e4c5f1d80f"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "label": [
+    "osm-19269730-08f05296a7bdcbbf",
+    "osm-19269730-ff064685ddc28784"
+   ],
+   "text": [
+    "epfl1808-10003",
+    "epfl1808-10017",
+    "epfl1808-10048",
+    "epfl1808-10091",
+    "epfl1808-14077",
+    "epfl1808-14093",
+    "epfl1808-14097",
+    "epfl1808-14127",
+    "epfl1808-14155",
+    "epfl1808-14185",
+    "epfl1808-14186",
+    "epfl1808-14188",
+    "epfl1808-14190",
+    "epfl1808-14226",
+    "epfl1808-14244",
+    "epfl1808-14248",
+    "epfl1808-14254",
+    "epfl1808-14283",
+    "epfl1808-14297",
+    "epfl1808-14305",
+    "epfl1808-14349",
+    "epfl1808-14370",
+    "epfl1808-14407",
+    "epfl1808-14465",
+    "epfl1808-14483",
+    "epfl1808-14484",
+    "epfl1808-14573",
+    "epfl1808-14580",
+    "epfl1808-14582",
+    "epfl1808-14591",
+    "epfl1808-14595",
+    "epfl1808-14597",
+    "epfl1808-14598",
+    "epfl1808-14599",
+    "epfl1808-14602",
+    "epfl1808-14603",
+    "epfl1808-14604",
+    "epfl1808-15755-way-3967",
+    "epfl1808-5870",
+    "epfl1808-5920",
+    "epfl1808-5960",
+    "epfl1808-6202",
+    "epfl1808-6207",
+    "epfl1808-6221",
+    "epfl1808-6305",
+    "epfl1808-6309",
+    "epfl1808-7310",
+    "epfl1808-7326-way-5963",
+    "epfl1808-7327",
+    "epfl1808-7369",
+    "epfl1808-7378",
+    "epfl1808-7401",
+    "epfl1808-7406",
+    "epfl1808-7418",
+    "epfl1808-7424",
+    "epfl1808-7425",
+    "epfl1808-7426",
+    "epfl1808-7427",
+    "epfl1808-7433",
+    "epfl1808-7434",
+    "epfl1808-7437",
+    "epfl1808-7439",
+    "epfl1808-7443",
+    "epfl1808-7450",
+    "epfl1808-7451",
+    "epfl1808-7453",
+    "epfl1808-7454",
+    "epfl1808-7456",
+    "epfl1808-7488",
+    "epfl1808-7490",
+    "epfl1808-7560",
+    "epfl1808-7580",
+    "epfl1808-7581",
+    "epfl1808-7592",
+    "epfl1808-7594",
+    "epfl1808-7615",
+    "epfl1808-7640",
+    "epfl1808-7733",
+    "epfl1808-8541-way-12932",
+    "epfl1808-8592",
+    "epfl1808-8597",
+    "epfl1808-8642",
+    "epfl1808-8643",
+    "epfl1808-8647",
+    "epfl1808-8650",
+    "epfl1808-8657",
+    "epfl1808-8671",
+    "epfl1808-8683",
+    "epfl1808-8726",
+    "epfl1808-8731",
+    "epfl1808-8758",
+    "epfl1808-8775",
+    "epfl1808-8778",
+    "epfl1808-8813",
+    "epfl1808-8815",
+    "epfl1808-8816",
+    "epfl1808-8912",
+    "epfl1808-8940",
+    "epfl1808-8970",
+    "epfl1808-8974",
+    "epfl1808-8976",
+    "epfl1808-9000",
+    "epfl1808-9184",
+    "epfl1808-9200-way-4143",
+    "epfl1808-9210",
+    "epfl1808-9235",
+    "epfl1808-9293",
+    "epfl1808-9403",
+    "epfl1808-9445",
+    "epfl1808-9460",
+    "epfl1808-9477",
+    "epfl1808-9479",
+    "epfl1808-9487",
+    "epfl1808-9489",
+    "epfl1808-9612",
+    "epfl1808-9659",
+    "epfl1808-9690",
+    "epfl1808-9723",
+    "epfl1808-9763",
+    "epfl1808-9788",
+    "epfl1808-9848",
+    "epfl1808-9852",
+    "epfl1808-9952"
+   ],
+   "renumbered": [
+    "epfl1808-5784-way-31494",
+    "epfl1808-7435",
+    "epfl1808-7693",
+    "epfl1808-8523",
+    "epfl1808-8667",
+    "epfl1808-8691",
+    "epfl1808-8692",
+    "epfl1808-8693",
+    "epfl1808-8701",
+    "epfl1808-8765",
+    "epfl1808-8793",
+    "epfl1808-8812",
+    "epfl1808-8814",
+    "epfl1808-8829",
+    "epfl1808-8835",
+    "epfl1808-8864",
+    "epfl1808-8872",
+    "epfl1808-8874",
+    "epfl1808-8875",
+    "epfl1808-8910",
+    "epfl1808-8929",
+    "epfl1808-9189",
+    "epfl1808-9228",
+    "epfl1808-9230",
+    "epfl1808-9234",
+    "epfl1808-9236",
+    "epfl1808-9244",
+    "epfl1808-9245",
+    "epfl1808-9246",
+    "epfl1808-9249",
+    "epfl1808-9252",
+    "epfl1808-9279",
+    "epfl1808-9669",
+    "epfl1808-9706",
+    "epfl1808-unassigned-way-30427"
+   ]
+  },
+  "dorsoduro/1500": {
+   "citation": [
+    "block-before-dogana-da-mar-built",
+    "block-before-trinita-cleared-for-salute",
+    "osm-1388420550-93c5b0973dbe69cd",
+    "osm-1388437500-dd21cbd1034042b2",
+    "osm-1388438570-08f92d28b0e6a782",
+    "osm-1388438570-a80649499bea3733",
+    "osm-1388438570-ec16f7a33c05ef6b",
+    "osm-23757980-591074ac5b8051e9",
+    "osm-23758130-48bcfbc2f47cf6b5",
+    "osm-23758210-03849a2de467bf7d",
+    "osm-23758210-8fcc7be92bcb35df",
+    "osm-42141070-0617661db22f3215",
+    "osm-42141070-0b69f7141a6ec391",
+    "osm-42141070-b183cf376b965c97",
+    "osm-42141070-c54ee043a87d54bd",
+    "osm-42141070-e81d1202bd8a553a",
+    "osm-560545670-2ea2b3ce36aeae39",
+    "osm-560545670-5f102920968e6354",
+    "osm-560545670-69cd943b6331cc0b",
+    "osm-8169289030-3475f5ac0cd663f7",
+    "osm-8169289030-e653737ccb4af07b",
+    "osm-8169289030-f9b755a3b4829143",
+    "osm-8180401322-029202a202400220",
+    "roof-epfl1808-15975-block-a38097420cb2f8ce",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-16000-block-9a86fca2459341c2",
+    "roof-epfl1808-16000-way-1243-block-9a86fca2459341c2",
+    "roof-epfl1808-16010-block-434c258048b28ea5",
+    "roof-epfl1808-16010-way-846-block-434c258048b28ea5",
+    "roof-epfl1808-16010-way-855-block-434c258048b28ea5",
+    "roof-epfl1808-16015-block-31abc285c7b83230",
+    "roof-epfl1808-3945-block-9b58d73e39151a09",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3-28b2253382078cc8",
+    "roof-epfl1808-3964-block-54e94d4aad15146f",
+    "roof-epfl1808-3965-block-54e94d4aad15146f",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-5295-block-062d37c5a05e27f4",
+    "roof-epfl1808-5669-block-32407bb7d861fa4c",
+    "roof-epfl1808-5671-block-32407bb7d861fa4c",
+    "roof-epfl1808-5763-block-31abc285c7b83230"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ],
+   "label": [
+    "block-before-trinita-cleared-for-salute",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-16015-block-31abc285c7b83230",
+    "roof-epfl1808-3945-block-9b58d73e39151a09",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3-28b2253382078cc8",
+    "roof-epfl1808-3964-block-54e94d4aad15146f",
+    "roof-epfl1808-3965-block-54e94d4aad15146f",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-5669-block-32407bb7d861fa4c",
+    "roof-epfl1808-5671-block-32407bb7d861fa4c"
+   ]
+  },
+  "dorsoduro/1846": {
+   "citation": [
+    "epfl1808-3508",
+    "epfl1808-3509",
+    "epfl1808-3511",
+    "epfl1808-3512",
+    "epfl1808-3513",
+    "epfl1808-3514",
+    "epfl1808-3518",
+    "epfl1808-3520",
+    "epfl1808-3521",
+    "epfl1808-3522",
+    "epfl1808-3523",
+    "epfl1808-3524",
+    "epfl1808-3524-way-10816",
+    "epfl1808-3728",
+    "epfl1808-3730",
+    "epfl1808-3731",
+    "epfl1808-3732",
+    "epfl1808-3733",
+    "epfl1808-3734",
+    "epfl1808-3735",
+    "epfl1808-3736",
+    "epfl1808-3737",
+    "epfl1808-3738"
+   ],
+   "label": [
+    "epfl1808-3508",
+    "epfl1808-3509",
+    "epfl1808-3511",
+    "epfl1808-3512",
+    "epfl1808-3513",
+    "epfl1808-3514",
+    "epfl1808-3518",
+    "epfl1808-3520",
+    "epfl1808-3521",
+    "epfl1808-3522",
+    "epfl1808-3523",
+    "epfl1808-3524",
+    "epfl1808-3524-way-10816",
+    "epfl1808-3728",
+    "epfl1808-3730",
+    "epfl1808-3731",
+    "epfl1808-3732",
+    "epfl1808-3733",
+    "epfl1808-3734",
+    "epfl1808-3735",
+    "epfl1808-3736",
+    "epfl1808-3737",
+    "epfl1808-3738"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-2155",
+    "epfl1808-2175",
+    "epfl1808-2242",
+    "epfl1808-2250",
+    "epfl1808-3096",
+    "epfl1808-3113",
+    "epfl1808-3192",
+    "epfl1808-3192-way-9850",
+    "epfl1808-3214",
+    "epfl1808-3229",
+    "epfl1808-3298",
+    "epfl1808-3756",
+    "epfl1808-3770",
+    "epfl1808-4021",
+    "epfl1808-4022",
+    "epfl1808-4050",
+    "epfl1808-4215",
+    "epfl1808-4292",
+    "epfl1808-4442",
+    "epfl1808-4464",
+    "epfl1808-4477-way-8983",
+    "epfl1808-4501",
+    "epfl1808-4548",
+    "epfl1808-4549",
+    "epfl1808-4710",
+    "epfl1808-4712",
+    "epfl1808-4713",
+    "epfl1808-4715",
+    "epfl1808-4717",
+    "epfl1808-4718-way-8327",
+    "epfl1808-4723",
+    "epfl1808-4739",
+    "epfl1808-4757",
+    "epfl1808-4828",
+    "epfl1808-4830",
+    "epfl1808-4843",
+    "epfl1808-4885",
+    "epfl1808-4914",
+    "epfl1808-5103",
+    "epfl1808-5118",
+    "epfl1808-5125",
+    "epfl1808-5126",
+    "epfl1808-5128",
+    "epfl1808-5185",
+    "epfl1808-5190",
+    "epfl1808-5205",
+    "epfl1808-5207",
+    "epfl1808-5209",
+    "epfl1808-5218",
+    "epfl1808-5223",
+    "epfl1808-5225",
+    "epfl1808-5225-way-964",
+    "epfl1808-5247",
+    "epfl1808-5259",
+    "epfl1808-5262",
+    "epfl1808-5361",
+    "epfl1808-5367",
+    "epfl1808-5374",
+    "epfl1808-5382",
+    "epfl1808-5391",
+    "epfl1808-5450",
+    "epfl1808-5492",
+    "epfl1808-5524",
+    "epfl1808-5526",
+    "epfl1808-5575",
+    "epfl1808-5679",
+    "epfl1808-5742"
+   ],
+   "renumbered": [
+    "epfl1808-3153-way-9396",
+    "epfl1808-3153-way-9994",
+    "epfl1808-3454",
+    "epfl1808-3833",
+    "epfl1808-3835",
+    "epfl1808-3861",
+    "epfl1808-4218",
+    "epfl1808-4310",
+    "epfl1808-4514-way-30685",
+    "epfl1808-5130",
+    "epfl1808-5160",
+    "epfl1808-5162",
+    "epfl1808-5471",
+    "epfl1808-5581-way-1599"
+   ]
+  },
+  "dorsoduro/1913": {
+   "citation": [
+    "osm-23758130-f865ff0d636fcdf3"
+   ],
+   "label": [
+    "osm-23758130-f865ff0d636fcdf3"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-2155",
+    "epfl1808-2175",
+    "epfl1808-2242",
+    "epfl1808-2250",
+    "epfl1808-3096",
+    "epfl1808-3113",
+    "epfl1808-3192",
+    "epfl1808-3192-way-9850",
+    "epfl1808-3214",
+    "epfl1808-3229",
+    "epfl1808-3298",
+    "epfl1808-3756",
+    "epfl1808-3770",
+    "epfl1808-4021",
+    "epfl1808-4022",
+    "epfl1808-4050",
+    "epfl1808-4215",
+    "epfl1808-4292",
+    "epfl1808-4442",
+    "epfl1808-4464",
+    "epfl1808-4477-way-8983",
+    "epfl1808-4501",
+    "epfl1808-4548",
+    "epfl1808-4549",
+    "epfl1808-4710",
+    "epfl1808-4712",
+    "epfl1808-4713",
+    "epfl1808-4715",
+    "epfl1808-4717",
+    "epfl1808-4718-way-8327",
+    "epfl1808-4723",
+    "epfl1808-4739",
+    "epfl1808-4757",
+    "epfl1808-4828",
+    "epfl1808-4830",
+    "epfl1808-4843",
+    "epfl1808-4885",
+    "epfl1808-4914",
+    "epfl1808-5103",
+    "epfl1808-5118",
+    "epfl1808-5125",
+    "epfl1808-5126",
+    "epfl1808-5128",
+    "epfl1808-5185",
+    "epfl1808-5190",
+    "epfl1808-5205",
+    "epfl1808-5207",
+    "epfl1808-5209",
+    "epfl1808-5218",
+    "epfl1808-5223",
+    "epfl1808-5225",
+    "epfl1808-5225-way-964",
+    "epfl1808-5247",
+    "epfl1808-5259",
+    "epfl1808-5262",
+    "epfl1808-5361",
+    "epfl1808-5367",
+    "epfl1808-5374",
+    "epfl1808-5382",
+    "epfl1808-5391",
+    "epfl1808-5450",
+    "epfl1808-5492",
+    "epfl1808-5524",
+    "epfl1808-5526",
+    "epfl1808-5575",
+    "epfl1808-5679",
+    "epfl1808-5742"
+   ],
+   "renumbered": [
+    "epfl1808-3153-way-9396",
+    "epfl1808-3153-way-9994",
+    "epfl1808-3454",
+    "epfl1808-3833",
+    "epfl1808-3835",
+    "epfl1808-3861",
+    "epfl1808-4218",
+    "epfl1808-4310",
+    "epfl1808-4514-way-30685",
+    "epfl1808-5130",
+    "epfl1808-5160",
+    "epfl1808-5162",
+    "epfl1808-5471",
+    "epfl1808-5581-way-1599"
+   ]
+  },
+  "dorsoduro/1997": {
+   "citation": [
+    "osm-23758150-0fbc4444c2cdf5fc"
+   ],
+   "label": [
+    "osm-23758150-0fbc4444c2cdf5fc"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "dorsoduro/c1729": {
+   "citation": [
+    "osm-1388437500-dd21cbd1034042b2",
+    "osm-42141070-e81d1202bd8a553a",
+    "osm-560545670-5f102920968e6354",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-16010-block-434c258048b28ea5",
+    "roof-epfl1808-16010-way-846-block-434c258048b28ea5",
+    "roof-epfl1808-16010-way-855-block-434c258048b28ea5",
+    "roof-epfl1808-3945-block-9b58d73e39151a09",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3-28b2253382078cc8",
+    "roof-epfl1808-3964-block-54e94d4aad15146f",
+    "roof-epfl1808-3965-block-54e94d4aad15146f",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-5295-block-062d37c5a05e27f4",
+    "roof-epfl1808-5669-block-32407bb7d861fa4c",
+    "roof-epfl1808-5671-block-32407bb7d861fa4c",
+    "roof-epfl1808-5763-block-31abc285c7b83230",
+    "roof-epfl1808-5769-block-31abc285c7b83230"
+   ],
+   "label": [
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-15977-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-3945-block-9b58d73e39151a09",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3",
+    "roof-epfl1808-3946-block-bf07087b9eb545c3-28b2253382078cc8",
+    "roof-epfl1808-3964-block-54e94d4aad15146f",
+    "roof-epfl1808-3965-block-54e94d4aad15146f",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4",
+    "roof-epfl1808-3973-block-0ff137fb17b6e3a4-cd47312e3a042445",
+    "roof-epfl1808-5669-block-32407bb7d861fa4c",
+    "roof-epfl1808-5671-block-32407bb7d861fa4c"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "dorsoduro/c1863": {
+   "citation": [
+    "epfl1808-3508",
+    "epfl1808-3509",
+    "epfl1808-3511",
+    "epfl1808-3512",
+    "epfl1808-3513",
+    "epfl1808-3514",
+    "epfl1808-3518",
+    "epfl1808-3520",
+    "epfl1808-3521",
+    "epfl1808-3522",
+    "epfl1808-3523",
+    "epfl1808-3524",
+    "epfl1808-3524-way-10816",
+    "epfl1808-3728",
+    "epfl1808-3730",
+    "epfl1808-3731",
+    "epfl1808-3732",
+    "epfl1808-3733",
+    "epfl1808-3734",
+    "epfl1808-3735",
+    "epfl1808-3736",
+    "epfl1808-3737",
+    "epfl1808-3738"
+   ],
+   "label": [
+    "epfl1808-3508",
+    "epfl1808-3509",
+    "epfl1808-3511",
+    "epfl1808-3512",
+    "epfl1808-3513",
+    "epfl1808-3514",
+    "epfl1808-3518",
+    "epfl1808-3520",
+    "epfl1808-3521",
+    "epfl1808-3522",
+    "epfl1808-3523",
+    "epfl1808-3524",
+    "epfl1808-3524-way-10816",
+    "epfl1808-3728",
+    "epfl1808-3730",
+    "epfl1808-3731",
+    "epfl1808-3732",
+    "epfl1808-3733",
+    "epfl1808-3734",
+    "epfl1808-3735",
+    "epfl1808-3736",
+    "epfl1808-3737",
+    "epfl1808-3738"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-2155",
+    "epfl1808-2175",
+    "epfl1808-2242",
+    "epfl1808-2250",
+    "epfl1808-3096",
+    "epfl1808-3113",
+    "epfl1808-3192",
+    "epfl1808-3192-way-9850",
+    "epfl1808-3214",
+    "epfl1808-3229",
+    "epfl1808-3298",
+    "epfl1808-3756",
+    "epfl1808-3770",
+    "epfl1808-4021",
+    "epfl1808-4022",
+    "epfl1808-4050",
+    "epfl1808-4215",
+    "epfl1808-4292",
+    "epfl1808-4442",
+    "epfl1808-4464",
+    "epfl1808-4477-way-8983",
+    "epfl1808-4501",
+    "epfl1808-4548",
+    "epfl1808-4549",
+    "epfl1808-4710",
+    "epfl1808-4712",
+    "epfl1808-4713",
+    "epfl1808-4715",
+    "epfl1808-4717",
+    "epfl1808-4718-way-8327",
+    "epfl1808-4723",
+    "epfl1808-4739",
+    "epfl1808-4757",
+    "epfl1808-4828",
+    "epfl1808-4830",
+    "epfl1808-4843",
+    "epfl1808-4885",
+    "epfl1808-4914",
+    "epfl1808-5103",
+    "epfl1808-5118",
+    "epfl1808-5125",
+    "epfl1808-5126",
+    "epfl1808-5128",
+    "epfl1808-5185",
+    "epfl1808-5190",
+    "epfl1808-5205",
+    "epfl1808-5207",
+    "epfl1808-5209",
+    "epfl1808-5218",
+    "epfl1808-5223",
+    "epfl1808-5225",
+    "epfl1808-5225-way-964",
+    "epfl1808-5247",
+    "epfl1808-5259",
+    "epfl1808-5262",
+    "epfl1808-5361",
+    "epfl1808-5367",
+    "epfl1808-5374",
+    "epfl1808-5382",
+    "epfl1808-5391",
+    "epfl1808-5450",
+    "epfl1808-5492",
+    "epfl1808-5524",
+    "epfl1808-5526",
+    "epfl1808-5575",
+    "epfl1808-5679",
+    "epfl1808-5742"
+   ],
+   "renumbered": [
+    "epfl1808-3153-way-9396",
+    "epfl1808-3153-way-9994",
+    "epfl1808-3454",
+    "epfl1808-3833",
+    "epfl1808-3835",
+    "epfl1808-3861",
+    "epfl1808-4218",
+    "epfl1808-4310",
+    "epfl1808-4514-way-30685",
+    "epfl1808-5130",
+    "epfl1808-5160",
+    "epfl1808-5162",
+    "epfl1808-5471",
+    "epfl1808-5581-way-1599"
+   ]
+  },
+  "dorsoduro/c1886": {
+   "citation": [
+    "osm-23758130-f865ff0d636fcdf3"
+   ],
+   "label": [
+    "osm-23758130-f865ff0d636fcdf3"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ],
+   "text": [
+    "epfl1808-2155",
+    "epfl1808-2175",
+    "epfl1808-2242",
+    "epfl1808-2250",
+    "epfl1808-3096",
+    "epfl1808-3113",
+    "epfl1808-3192",
+    "epfl1808-3192-way-9850",
+    "epfl1808-3214",
+    "epfl1808-3229",
+    "epfl1808-3298",
+    "epfl1808-3756",
+    "epfl1808-3770",
+    "epfl1808-4021",
+    "epfl1808-4022",
+    "epfl1808-4050",
+    "epfl1808-4215",
+    "epfl1808-4292",
+    "epfl1808-4442",
+    "epfl1808-4464",
+    "epfl1808-4477-way-8983",
+    "epfl1808-4501",
+    "epfl1808-4548",
+    "epfl1808-4549",
+    "epfl1808-4710",
+    "epfl1808-4712",
+    "epfl1808-4713",
+    "epfl1808-4715",
+    "epfl1808-4717",
+    "epfl1808-4718-way-8327",
+    "epfl1808-4723",
+    "epfl1808-4739",
+    "epfl1808-4757",
+    "epfl1808-4828",
+    "epfl1808-4830",
+    "epfl1808-4843",
+    "epfl1808-4885",
+    "epfl1808-4914",
+    "epfl1808-5103",
+    "epfl1808-5118",
+    "epfl1808-5125",
+    "epfl1808-5126",
+    "epfl1808-5128",
+    "epfl1808-5185",
+    "epfl1808-5190",
+    "epfl1808-5205",
+    "epfl1808-5207",
+    "epfl1808-5209",
+    "epfl1808-5218",
+    "epfl1808-5223",
+    "epfl1808-5225",
+    "epfl1808-5225-way-964",
+    "epfl1808-5247",
+    "epfl1808-5259",
+    "epfl1808-5262",
+    "epfl1808-5361",
+    "epfl1808-5367",
+    "epfl1808-5374",
+    "epfl1808-5382",
+    "epfl1808-5391",
+    "epfl1808-5450",
+    "epfl1808-5492",
+    "epfl1808-5524",
+    "epfl1808-5526",
+    "epfl1808-5575",
+    "epfl1808-5679",
+    "epfl1808-5742"
+   ],
+   "renumbered": [
+    "epfl1808-3153-way-9396",
+    "epfl1808-3153-way-9994",
+    "epfl1808-3454",
+    "epfl1808-3833",
+    "epfl1808-3835",
+    "epfl1808-3861",
+    "epfl1808-4218",
+    "epfl1808-4310",
+    "epfl1808-4514-way-30685",
+    "epfl1808-5130",
+    "epfl1808-5160",
+    "epfl1808-5162",
+    "epfl1808-5471",
+    "epfl1808-5581-way-1599"
+   ]
+  },
+  "giudecca/1846": {
+   "text": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ],
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ]
+  },
+  "giudecca/1913": {
+   "text": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ],
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ]
+  },
+  "giudecca/1997": {
+   "text": [
+    "osm-20804210-f6726d0537930a01"
+   ],
+   "causes": [
+    "event-citations",
+    "stucky-flights"
+   ],
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ]
+  },
+  "giudecca/c1729": {
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "giudecca/c1863": {
+   "text": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ],
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ]
+  },
+  "giudecca/c1886": {
+   "text": [
+    "osm-23828290-e5d7a6c83c9af12d"
+   ],
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ],
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ]
+  },
+  "giudecca/today": {
+   "citation": [
+    "giudecca-zitelle-church-body-ctrn-2813552",
+    "giudecca-zitelle-dome-drum-ctrn-2813380",
+    "osm-19269850-175f98d4d669b13d"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-marco/1500": {
+   "citation": [
+    "campanile-epfl1808-15886",
+    "osm-1388003650-321476654c4eef72",
+    "osm-1388006700-23c82af9fe860342",
+    "osm-1388006700-514d81f0c66d720e",
+    "osm-1388006700-7693dc95c7ec6d5b",
+    "osm-1388006700-df78b5f6d1228953",
+    "osm-1388025550-c18bd917c55a731f",
+    "osm-1661389262-86318e5dd1a6d2c5",
+    "osm-19269990-7cb61851d9704e0f",
+    "osm-19269990-dfcfdded584827dd",
+    "osm-19270180-df9239d4917c6bc9",
+    "osm-20223010-1bb264d8757bf4cf",
+    "osm-20223010-1c5019a5e44d4f45",
+    "osm-20223010-c62d79bec2b3e616",
+    "osm-20658830-e4c9f9549f2dee86",
+    "osm-23733090-908df9b0b49c7bc1",
+    "osm-3321261780-d48f751e50147856",
+    "osm-4316137040-3c3efe51cfcd3574",
+    "osm-4486533400-7e6c3c16e35cc83e",
+    "osm-4486533400-a563454ad451509a",
+    "osm-8125565770-e6994b32fd865c61",
+    "osm-8134032532-09f6cd997ab59d05",
+    "osm-8134722440-14b47a711451e20b",
+    "osm-8134722520-fe1a8295910a27f5",
+    "osm-8134722542-5d1379c5818c5cd9",
+    "roof-epfl1808-1001-block-237f7e7d019d2573",
+    "roof-epfl1808-1113-block-237f7e7d019d2573",
+    "roof-epfl1808-1224-block-237f7e7d019d2573",
+    "roof-epfl1808-1335-block-237f7e7d019d2573",
+    "roof-epfl1808-1446-block-237f7e7d019d2573",
+    "roof-epfl1808-15759-block-9c4a85f4d5dcfa1d",
+    "roof-epfl1808-15759-way-6790-block-9c4a85f4d5dcfa1d",
+    "roof-epfl1808-15806-block-1424cec24b39d104",
+    "roof-epfl1808-15818-block-97ae241c3669338f",
+    "roof-epfl1808-15819-block-1424cec24b39d104",
+    "roof-epfl1808-15822-block-98f5470db6dd2e52",
+    "roof-epfl1808-15823-block-0a8ea7206743a8bd",
+    "roof-epfl1808-15824-way-6934-block-98f5470db6dd2e52",
+    "roof-epfl1808-15880-block-82091f1df6da748d",
+    "roof-epfl1808-15938-block-c324d0909791e7ca",
+    "roof-epfl1808-2447-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2558-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2758-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2780-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2781-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2792-block-1ea0a1666c51d345",
+    "roof-epfl1808-2814-block-1ea0a1666c51d345",
+    "roof-epfl1808-2825-block-1ea0a1666c51d345",
+    "roof-epfl1808-2848-block-1ea0a1666c51d345",
+    "roof-epfl1808-2870-block-1ea0a1666c51d345",
+    "roof-epfl1808-2892-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2904-block-1ea0a1666c51d345",
+    "roof-epfl1808-2937-block-1ea0a1666c51d345",
+    "roof-epfl1808-2949-block-1ea0a1666c51d345",
+    "roof-epfl1808-2971-block-1ea0a1666c51d345",
+    "roof-epfl1808-3115-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3226-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3449-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3561-way-7940-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3784-block-48d15f5a21d22ab5",
+    "roof-epfl1808-446-block-237f7e7d019d2573",
+    "roof-epfl1808-7612-block-72538774de5ee660-6601b9bba4a48135",
+    "roof-epfl1808-779-block-237f7e7d019d2573",
+    "roof-epfl1808-8392-block-72538774de5ee660",
+    "roof-epfl1808-8505-block-72538774de5ee660",
+    "roof-epfl1808-8828-block-e7c16e825ac433bd",
+    "roof-epfl1808-8839-block-72538774de5ee660",
+    "roof-epfl1808-890-block-237f7e7d019d2573",
+    "roof-epfl1808-9352-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9374-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9385-block-f720a3f1ac6cfa3a",
+    "san-marco-1500-beccheria",
+    "san-marco-1500-piazzetta-bread-shops",
+    "san-marco-1500-piazzetta-hostelries",
+    "san-marco-1500-san-geminiano",
+    "san-marco-1500-san-geminiano-tower",
+    "san-marco-1500-west-wing-north",
+    "san-marco-1500-zecca",
+    "san-marco-granaio-terranova-1",
+    "san-marco-granaio-terranova-2",
+    "san-marco-granaio-terranova-3",
+    "san-marco-granaio-terranova-4"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ],
+   "label": [
+    "roof-epfl1808-1001-block-237f7e7d019d2573",
+    "roof-epfl1808-1113-block-237f7e7d019d2573",
+    "roof-epfl1808-1224-block-237f7e7d019d2573",
+    "roof-epfl1808-1335-block-237f7e7d019d2573",
+    "roof-epfl1808-1446-block-237f7e7d019d2573",
+    "roof-epfl1808-2447-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2558-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2758-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2780-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2781-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2792-block-1ea0a1666c51d345",
+    "roof-epfl1808-2814-block-1ea0a1666c51d345",
+    "roof-epfl1808-2825-block-1ea0a1666c51d345",
+    "roof-epfl1808-2848-block-1ea0a1666c51d345",
+    "roof-epfl1808-2870-block-1ea0a1666c51d345",
+    "roof-epfl1808-2892-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2904-block-1ea0a1666c51d345",
+    "roof-epfl1808-2937-block-1ea0a1666c51d345",
+    "roof-epfl1808-2949-block-1ea0a1666c51d345",
+    "roof-epfl1808-2971-block-1ea0a1666c51d345",
+    "roof-epfl1808-3115-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3226-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3449-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3561-way-7940-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3784-block-48d15f5a21d22ab5",
+    "roof-epfl1808-446-block-237f7e7d019d2573",
+    "roof-epfl1808-779-block-237f7e7d019d2573",
+    "roof-epfl1808-8828-block-e7c16e825ac433bd",
+    "roof-epfl1808-890-block-237f7e7d019d2573",
+    "roof-epfl1808-9352-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9374-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9385-block-f720a3f1ac6cfa3a"
+   ]
+  },
+  "san-marco/1846": {
+   "renumbered": [
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-3215",
+    "epfl1808-3908",
+    "epfl1808-4374",
+    "epfl1808-4452",
+    "epfl1808-4585",
+    "epfl1808-6458",
+    "epfl1808-6505",
+    "epfl1808-6588",
+    "epfl1808-6602",
+    "epfl1808-6631",
+    "epfl1808-6632",
+    "epfl1808-6770",
+    "epfl1808-6780",
+    "epfl1808-6802",
+    "epfl1808-6858",
+    "epfl1808-6877",
+    "epfl1808-6901",
+    "epfl1808-6906",
+    "epfl1808-7021",
+    "epfl1808-7140",
+    "epfl1808-7150",
+    "epfl1808-7157",
+    "epfl1808-7161",
+    "epfl1808-7165",
+    "epfl1808-7296",
+    "epfl1808-7612",
+    "epfl1808-8727",
+    "epfl1808-9185"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "photo-heights",
+    "storey-singular"
+   ],
+   "height": [
+    "epfl1808-6639"
+   ],
+   "source": [
+    "epfl1808-6639"
+   ],
+   "text": [
+    "epfl1808-1213",
+    "epfl1808-1792",
+    "epfl1808-2337",
+    "epfl1808-2425",
+    "epfl1808-2448",
+    "epfl1808-2647",
+    "epfl1808-2681",
+    "epfl1808-2837",
+    "epfl1808-3182",
+    "epfl1808-3193",
+    "epfl1808-3841",
+    "epfl1808-424",
+    "epfl1808-5543",
+    "epfl1808-6045",
+    "epfl1808-6349",
+    "epfl1808-6354",
+    "epfl1808-6367-way-5022",
+    "epfl1808-6368",
+    "epfl1808-6381",
+    "epfl1808-6473",
+    "epfl1808-6496",
+    "epfl1808-6519",
+    "epfl1808-6524",
+    "epfl1808-6639",
+    "epfl1808-6776",
+    "epfl1808-6784",
+    "epfl1808-6798",
+    "epfl1808-6810",
+    "epfl1808-6824",
+    "epfl1808-6919",
+    "epfl1808-6990",
+    "epfl1808-7026",
+    "epfl1808-7038-way-6104",
+    "epfl1808-7105",
+    "epfl1808-7294",
+    "epfl1808-857"
+   ],
+   "citation": [
+    "campanile-epfl1808-15886",
+    "epfl1808-15819",
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-2971",
+    "osm-1388006700-77e889127e35a22c",
+    "osm-1388006700-8b09422820375b29",
+    "osm-1661389262-86318e5dd1a6d2c5",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-20658830-b818462088a70d73",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-23733090-75f796aeef7cc5a6",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-66393180-97159c7b0f21cecd",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8108088212-fff9be87f88c691c",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "label": [
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-2971"
+   ]
+  },
+  "san-marco/1913": {
+   "renumbered": [
+    "epfl1808-3215",
+    "epfl1808-3908",
+    "epfl1808-4374",
+    "epfl1808-4452",
+    "epfl1808-4585",
+    "epfl1808-6458",
+    "epfl1808-6505",
+    "epfl1808-6588",
+    "epfl1808-6602",
+    "epfl1808-6631",
+    "epfl1808-6632",
+    "epfl1808-6770",
+    "epfl1808-6780",
+    "epfl1808-6802",
+    "epfl1808-6858",
+    "epfl1808-6877",
+    "epfl1808-6901",
+    "epfl1808-6906",
+    "epfl1808-7021",
+    "epfl1808-7140",
+    "epfl1808-7150",
+    "epfl1808-7157",
+    "epfl1808-7161",
+    "epfl1808-7165",
+    "epfl1808-7296",
+    "epfl1808-7612",
+    "epfl1808-8727",
+    "epfl1808-9185"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "photo-heights",
+    "storey-singular"
+   ],
+   "height": [
+    "epfl1808-6639"
+   ],
+   "source": [
+    "epfl1808-6639"
+   ],
+   "text": [
+    "epfl1808-1213",
+    "epfl1808-1792",
+    "epfl1808-2337",
+    "epfl1808-2425",
+    "epfl1808-2448",
+    "epfl1808-2647",
+    "epfl1808-2681",
+    "epfl1808-2837",
+    "epfl1808-3182",
+    "epfl1808-3193",
+    "epfl1808-3841",
+    "epfl1808-424",
+    "epfl1808-5543",
+    "epfl1808-6045",
+    "epfl1808-6349",
+    "epfl1808-6354",
+    "epfl1808-6367-way-5022",
+    "epfl1808-6368",
+    "epfl1808-6381",
+    "epfl1808-6473",
+    "epfl1808-6496",
+    "epfl1808-6519",
+    "epfl1808-6524",
+    "epfl1808-6639",
+    "epfl1808-6776",
+    "epfl1808-6784",
+    "epfl1808-6798",
+    "epfl1808-6810",
+    "epfl1808-6824",
+    "epfl1808-6919",
+    "epfl1808-6990",
+    "epfl1808-7026",
+    "epfl1808-7038-way-6104",
+    "epfl1808-7105",
+    "epfl1808-7294",
+    "epfl1808-857"
+   ],
+   "citation": [
+    "campanile-epfl1808-15886",
+    "epfl1808-13761",
+    "epfl1808-13838",
+    "epfl1808-14357",
+    "epfl1808-14468",
+    "epfl1808-14702",
+    "epfl1808-14835",
+    "epfl1808-14847",
+    "epfl1808-15224",
+    "epfl1808-15246",
+    "epfl1808-15291",
+    "epfl1808-15819",
+    "osm-1388006700-77e889127e35a22c",
+    "osm-1388006700-8b09422820375b29",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-20658830-b818462088a70d73",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-23733090-75f796aeef7cc5a6",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-66393180-97159c7b0f21cecd",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8108088212-fff9be87f88c691c",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "label": [
+    "epfl1808-13761",
+    "epfl1808-13838",
+    "epfl1808-14357",
+    "epfl1808-14468",
+    "epfl1808-14702",
+    "epfl1808-14835",
+    "epfl1808-14847",
+    "epfl1808-15224",
+    "epfl1808-15246",
+    "epfl1808-15291"
+   ]
+  },
+  "san-marco/1997": {
+   "citation": [
+    "campanile-epfl1808-15819",
+    "campanile-epfl1808-15886"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-marco/c1729": {
+   "citation": [
+    "campanile-epfl1808-15886",
+    "osm-1388006700-23c82af9fe860342",
+    "osm-1388006700-514d81f0c66d720e",
+    "osm-1388006700-7693dc95c7ec6d5b",
+    "osm-1388006700-8b09422820375b29",
+    "osm-1388006700-df78b5f6d1228953",
+    "osm-1661389262-86318e5dd1a6d2c5",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-19269990-7cb61851d9704e0f",
+    "osm-19270180-df9239d4917c6bc9",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-20223010-1bb264d8757bf4cf",
+    "osm-20223010-1c5019a5e44d4f45",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-3c3efe51cfcd3574",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4486533400-7e6c3c16e35cc83e",
+    "osm-4486533400-a563454ad451509a",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8108088212-fff9be87f88c691c",
+    "osm-8134722440-14b47a711451e20b",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34",
+    "roof-epfl1808-1001-block-237f7e7d019d2573",
+    "roof-epfl1808-10033-block-f6026a77bfd4f6d6",
+    "roof-epfl1808-10044-block-f6026a77bfd4f6d6",
+    "roof-epfl1808-10055-block-f6026a77bfd4f6d6",
+    "roof-epfl1808-1113-block-237f7e7d019d2573",
+    "roof-epfl1808-11623-block-1feeb00238e23d17",
+    "roof-epfl1808-1224-block-237f7e7d019d2573",
+    "roof-epfl1808-1335-block-237f7e7d019d2573",
+    "roof-epfl1808-1446-block-237f7e7d019d2573",
+    "roof-epfl1808-14557-block-f07d4503ac5a4253",
+    "roof-epfl1808-15803-block-0a8ea7206743a8bd",
+    "roof-epfl1808-15803-way-4724-block-0a8ea7206743a8bd",
+    "roof-epfl1808-15803-way-5742-block-0a8ea7206743a8bd",
+    "roof-epfl1808-15819-block-1424cec24b39d104",
+    "roof-epfl1808-15823-block-0a8ea7206743a8bd",
+    "roof-epfl1808-15880-block-82091f1df6da748d",
+    "roof-epfl1808-15938-block-c324d0909791e7ca",
+    "roof-epfl1808-2447-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2558-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2758-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2780-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2781-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2792-block-1ea0a1666c51d345",
+    "roof-epfl1808-2814-block-1ea0a1666c51d345",
+    "roof-epfl1808-2825-block-1ea0a1666c51d345",
+    "roof-epfl1808-2848-block-1ea0a1666c51d345",
+    "roof-epfl1808-2870-block-1ea0a1666c51d345",
+    "roof-epfl1808-2892-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2904-block-1ea0a1666c51d345",
+    "roof-epfl1808-2937-block-1ea0a1666c51d345",
+    "roof-epfl1808-2949-block-1ea0a1666c51d345",
+    "roof-epfl1808-2971-block-1ea0a1666c51d345",
+    "roof-epfl1808-3115-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3226-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3449-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3561-way-7940-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3784-block-48d15f5a21d22ab5",
+    "roof-epfl1808-4173-block-ec8143aac29a091f",
+    "roof-epfl1808-446-block-237f7e7d019d2573",
+    "roof-epfl1808-7204-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7205-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7206-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7207-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7209-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7210-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7210-way-4689-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7250-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7255-block-0a8ea7206743a8bd",
+    "roof-epfl1808-7612-block-72538774de5ee660-6601b9bba4a48135",
+    "roof-epfl1808-779-block-237f7e7d019d2573",
+    "roof-epfl1808-8392-block-72538774de5ee660",
+    "roof-epfl1808-8505-block-72538774de5ee660",
+    "roof-epfl1808-8828-block-e7c16e825ac433bd",
+    "roof-epfl1808-8839-block-72538774de5ee660",
+    "roof-epfl1808-890-block-237f7e7d019d2573",
+    "roof-epfl1808-9352-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9374-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9385-block-f720a3f1ac6cfa3a",
+    "san-marco-c1729-procuratie-nuove-west-wing",
+    "san-marco-c1729-procuratie-vecchie-west-wing",
+    "san-marco-c1729-san-geminiano",
+    "san-marco-granaio-terranova-1",
+    "san-marco-granaio-terranova-2",
+    "san-marco-granaio-terranova-3",
+    "san-marco-granaio-terranova-4"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ],
+   "label": [
+    "roof-epfl1808-1001-block-237f7e7d019d2573",
+    "roof-epfl1808-1113-block-237f7e7d019d2573",
+    "roof-epfl1808-1224-block-237f7e7d019d2573",
+    "roof-epfl1808-1335-block-237f7e7d019d2573",
+    "roof-epfl1808-1446-block-237f7e7d019d2573",
+    "roof-epfl1808-2447-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2558-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2758-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2780-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2781-block-57e42b5dfcaae0c2",
+    "roof-epfl1808-2792-block-1ea0a1666c51d345",
+    "roof-epfl1808-2814-block-1ea0a1666c51d345",
+    "roof-epfl1808-2825-block-1ea0a1666c51d345",
+    "roof-epfl1808-2848-block-1ea0a1666c51d345",
+    "roof-epfl1808-2870-block-1ea0a1666c51d345",
+    "roof-epfl1808-2892-block-2e0e4d4aed94f986",
+    "roof-epfl1808-2904-block-1ea0a1666c51d345",
+    "roof-epfl1808-2937-block-1ea0a1666c51d345",
+    "roof-epfl1808-2949-block-1ea0a1666c51d345",
+    "roof-epfl1808-2971-block-1ea0a1666c51d345",
+    "roof-epfl1808-3115-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3226-block-2e0e4d4aed94f986",
+    "roof-epfl1808-3449-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3561-way-7940-block-48d15f5a21d22ab5",
+    "roof-epfl1808-3784-block-48d15f5a21d22ab5",
+    "roof-epfl1808-446-block-237f7e7d019d2573",
+    "roof-epfl1808-779-block-237f7e7d019d2573",
+    "roof-epfl1808-8828-block-e7c16e825ac433bd",
+    "roof-epfl1808-890-block-237f7e7d019d2573",
+    "roof-epfl1808-9352-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9374-block-86aa7af6eba6eabd",
+    "roof-epfl1808-9385-block-f720a3f1ac6cfa3a"
+   ]
+  },
+  "san-marco/c1863": {
+   "renumbered": [
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-3215",
+    "epfl1808-3908",
+    "epfl1808-4374",
+    "epfl1808-4452",
+    "epfl1808-4585",
+    "epfl1808-6458",
+    "epfl1808-6505",
+    "epfl1808-6588",
+    "epfl1808-6602",
+    "epfl1808-6631",
+    "epfl1808-6632",
+    "epfl1808-6770",
+    "epfl1808-6780",
+    "epfl1808-6802",
+    "epfl1808-6858",
+    "epfl1808-6877",
+    "epfl1808-6901",
+    "epfl1808-6906",
+    "epfl1808-7021",
+    "epfl1808-7140",
+    "epfl1808-7150",
+    "epfl1808-7157",
+    "epfl1808-7161",
+    "epfl1808-7165",
+    "epfl1808-7296",
+    "epfl1808-7612",
+    "epfl1808-8727",
+    "epfl1808-9185"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "photo-heights",
+    "storey-singular"
+   ],
+   "height": [
+    "epfl1808-6639"
+   ],
+   "source": [
+    "epfl1808-6639"
+   ],
+   "text": [
+    "epfl1808-1213",
+    "epfl1808-1792",
+    "epfl1808-2337",
+    "epfl1808-2425",
+    "epfl1808-2448",
+    "epfl1808-2647",
+    "epfl1808-2681",
+    "epfl1808-2837",
+    "epfl1808-3182",
+    "epfl1808-3193",
+    "epfl1808-3841",
+    "epfl1808-424",
+    "epfl1808-5543",
+    "epfl1808-6045",
+    "epfl1808-6349",
+    "epfl1808-6354",
+    "epfl1808-6367-way-5022",
+    "epfl1808-6368",
+    "epfl1808-6381",
+    "epfl1808-6473",
+    "epfl1808-6496",
+    "epfl1808-6519",
+    "epfl1808-6524",
+    "epfl1808-6639",
+    "epfl1808-6776",
+    "epfl1808-6784",
+    "epfl1808-6798",
+    "epfl1808-6810",
+    "epfl1808-6824",
+    "epfl1808-6919",
+    "epfl1808-6990",
+    "epfl1808-7026",
+    "epfl1808-7038-way-6104",
+    "epfl1808-7105",
+    "epfl1808-7294",
+    "epfl1808-857"
+   ],
+   "citation": [
+    "campanile-epfl1808-15886",
+    "epfl1808-15819",
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-2971",
+    "osm-1388006700-77e889127e35a22c",
+    "osm-1388006700-8b09422820375b29",
+    "osm-1661389262-86318e5dd1a6d2c5",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-20658830-b818462088a70d73",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-23733090-75f796aeef7cc5a6",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-66393180-97159c7b0f21cecd",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8108088212-fff9be87f88c691c",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "label": [
+    "epfl1808-2937",
+    "epfl1808-2949",
+    "epfl1808-2971"
+   ]
+  },
+  "san-marco/c1886": {
+   "renumbered": [
+    "epfl1808-3215",
+    "epfl1808-3908",
+    "epfl1808-4374",
+    "epfl1808-4452",
+    "epfl1808-4585",
+    "epfl1808-6458",
+    "epfl1808-6505",
+    "epfl1808-6588",
+    "epfl1808-6602",
+    "epfl1808-6631",
+    "epfl1808-6632",
+    "epfl1808-6770",
+    "epfl1808-6780",
+    "epfl1808-6802",
+    "epfl1808-6858",
+    "epfl1808-6877",
+    "epfl1808-6901",
+    "epfl1808-6906",
+    "epfl1808-7021",
+    "epfl1808-7140",
+    "epfl1808-7150",
+    "epfl1808-7157",
+    "epfl1808-7161",
+    "epfl1808-7165",
+    "epfl1808-7296",
+    "epfl1808-7612",
+    "epfl1808-8727",
+    "epfl1808-9185"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "photo-heights",
+    "storey-singular"
+   ],
+   "height": [
+    "epfl1808-6639"
+   ],
+   "grade": [
+    "epfl1808-6639"
+   ],
+   "source": [
+    "epfl1808-6639"
+   ],
+   "text": [
+    "epfl1808-1213",
+    "epfl1808-1792",
+    "epfl1808-2337",
+    "epfl1808-2425",
+    "epfl1808-2448",
+    "epfl1808-2647",
+    "epfl1808-2681",
+    "epfl1808-2837",
+    "epfl1808-3182",
+    "epfl1808-3193",
+    "epfl1808-3841",
+    "epfl1808-424",
+    "epfl1808-5543",
+    "epfl1808-6045",
+    "epfl1808-6349",
+    "epfl1808-6354",
+    "epfl1808-6367-way-5022",
+    "epfl1808-6368",
+    "epfl1808-6381",
+    "epfl1808-6473",
+    "epfl1808-6496",
+    "epfl1808-6519",
+    "epfl1808-6524",
+    "epfl1808-6639",
+    "epfl1808-6776",
+    "epfl1808-6784",
+    "epfl1808-6798",
+    "epfl1808-6810",
+    "epfl1808-6824",
+    "epfl1808-6919",
+    "epfl1808-6990",
+    "epfl1808-7026",
+    "epfl1808-7038-way-6104",
+    "epfl1808-7105",
+    "epfl1808-7294",
+    "epfl1808-857"
+   ],
+   "citation": [
+    "campanile-epfl1808-15886",
+    "epfl1808-13761",
+    "epfl1808-13838",
+    "epfl1808-14357",
+    "epfl1808-14468",
+    "epfl1808-14702",
+    "epfl1808-14835",
+    "epfl1808-14847",
+    "epfl1808-15224",
+    "epfl1808-15246",
+    "epfl1808-15291",
+    "epfl1808-15819",
+    "osm-1388006700-77e889127e35a22c",
+    "osm-1388006700-8b09422820375b29",
+    "osm-1661389262-86318e5dd1a6d2c5",
+    "osm-176512910-07658f2688430445",
+    "osm-176512910-938545cb7f3fb40b",
+    "osm-176512910-b8eaaf018f5ede51",
+    "osm-19270230-aaa9b8a3e0f98a0f",
+    "osm-19270230-e0488ca1826dfc21",
+    "osm-2063332422-12c3c1843ab03ac1",
+    "osm-2063332422-cf0164ae50bc9d32",
+    "osm-20658830-b818462088a70d73",
+    "osm-21069800-3e5420b3efe3afea",
+    "osm-21069800-de9bc59829ab9bbc",
+    "osm-21069800-f3b950f125753f8f",
+    "osm-23733090-6e7ebeb90ce0b4c2",
+    "osm-23733090-75f796aeef7cc5a6",
+    "osm-3321261780-1d22f60ff9c73dca",
+    "osm-3978244572-8ab09659980134bc",
+    "osm-3978244582-ff984173b2dd1d17",
+    "osm-3978244592-6130e9187370a4aa",
+    "osm-4310036220-7d6cd0d7228a44fc",
+    "osm-4316137040-7f2229aeb077a9ba",
+    "osm-4492680980-a08051cdb38097a2",
+    "osm-66393180-97159c7b0f21cecd",
+    "osm-7772233822-b93d68e722cba9d2",
+    "osm-8136074602-942f7fd35913417e",
+    "osm-8136074620-274cb794dee9ebe2",
+    "osm-8136074620-37c1bc75d17e1206",
+    "osm-8136074620-5c1b3bcba04f4b69",
+    "osm-8136074620-beb6535859b1644b",
+    "osm-8136074620-e6ce0923b88abd33",
+    "osm-8136074632-33c2b8a4639a48fc",
+    "osm-8136074632-5e5380cbdfa68671",
+    "osm-8136074632-93395ba14997830e",
+    "osm-8136074632-c1565ce5798a3966",
+    "osm-8136074632-ca8bc0a673806c1d",
+    "osm-8136074632-d3ba657a37021230",
+    "osm-8136074632-de838c3123425417",
+    "osm-8139642472-8a8c02dcbd31dc34"
+   ],
+   "label": [
+    "epfl1808-13761",
+    "epfl1808-13838",
+    "epfl1808-14357",
+    "epfl1808-14468",
+    "epfl1808-14702",
+    "epfl1808-14835",
+    "epfl1808-14847",
+    "epfl1808-15224",
+    "epfl1808-15246",
+    "epfl1808-15291"
+   ]
+  },
+  "san-marco/today": {
+   "citation": [
+    "campanile-epfl1808-15819",
+    "campanile-epfl1808-15886"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-polo/1500": {
+   "citation": [
+    "osm-1388437500-a4595043605d1312",
+    "osm-19269990-d983e2e31e90b589",
+    "osm-20223010-e052f24780c30191",
+    "osm-20717560-86aa7525803ae7fc",
+    "roof-epfl1808-15890-block-64c8cc9226696a4c",
+    "roof-epfl1808-15907-block-8d43f0759eabe0c8",
+    "roof-epfl1808-15917-block-ad4419aab8ff411e",
+    "roof-epfl1808-15937-block-577cb208c5b9024e",
+    "roof-epfl1808-15942-block-577cb208c5b9024e",
+    "roof-epfl1808-695-block-c896f184745a11c3",
+    "roof-epfl1808-696-block-c896f184745a11c3",
+    "roof-epfl1808-775-block-f49877c214dfb893",
+    "roof-epfl1808-777-block-f49877c214dfb893",
+    "roof-epfl1808-778-block-f49877c214dfb893",
+    "roof-epfl1808-781-block-f49877c214dfb893",
+    "roof-epfl1808-782-block-f49877c214dfb893",
+    "roof-epfl1808-788-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-790-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-792-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-793-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-794-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-801-block-b90035dc84cb95b2",
+    "roof-epfl1808-811-block-b90035dc84cb95b2",
+    "roof-epfl1808-814-block-b90035dc84cb95b2",
+    "roof-epfl1808-815-block-b90035dc84cb95b2",
+    "roof-epfl1808-823-block-06bcaf411bd51cec",
+    "roof-epfl1808-825-block-ae64c3c8fd5f5aab"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ],
+   "label": [
+    "roof-epfl1808-15907-block-8d43f0759eabe0c8",
+    "roof-epfl1808-15942-block-577cb208c5b9024e",
+    "roof-epfl1808-695-block-c896f184745a11c3",
+    "roof-epfl1808-696-block-c896f184745a11c3",
+    "roof-epfl1808-775-block-f49877c214dfb893",
+    "roof-epfl1808-777-block-f49877c214dfb893",
+    "roof-epfl1808-778-block-f49877c214dfb893",
+    "roof-epfl1808-781-block-f49877c214dfb893",
+    "roof-epfl1808-782-block-f49877c214dfb893",
+    "roof-epfl1808-788-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-790-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-792-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-793-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-794-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-801-block-b90035dc84cb95b2",
+    "roof-epfl1808-811-block-b90035dc84cb95b2",
+    "roof-epfl1808-814-block-b90035dc84cb95b2",
+    "roof-epfl1808-815-block-b90035dc84cb95b2",
+    "roof-epfl1808-823-block-06bcaf411bd51cec"
+   ]
+  },
+  "san-polo/1846": {
+   "text": [
+    "epfl1808-14838",
+    "epfl1808-14839",
+    "epfl1808-15032",
+    "epfl1808-15172",
+    "epfl1808-15173",
+    "epfl1808-15181",
+    "epfl1808-15273",
+    "epfl1808-15304",
+    "epfl1808-15367",
+    "epfl1808-15485",
+    "epfl1808-15486",
+    "epfl1808-15533",
+    "epfl1808-156",
+    "epfl1808-160",
+    "epfl1808-1904",
+    "epfl1808-1994",
+    "epfl1808-1995",
+    "epfl1808-30",
+    "epfl1808-62",
+    "epfl1808-671"
+   ],
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/1913": {
+   "text": [
+    "epfl1808-14838",
+    "epfl1808-14839",
+    "epfl1808-15032",
+    "epfl1808-15172",
+    "epfl1808-15173",
+    "epfl1808-15181",
+    "epfl1808-15273",
+    "epfl1808-15304",
+    "epfl1808-15367",
+    "epfl1808-15485",
+    "epfl1808-15486",
+    "epfl1808-15533",
+    "epfl1808-156",
+    "epfl1808-160",
+    "epfl1808-1904",
+    "epfl1808-1994",
+    "epfl1808-1995",
+    "epfl1808-30",
+    "epfl1808-62",
+    "epfl1808-671"
+   ],
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/c1729": {
+   "text": [
+    "osm-1388437500-a4595043605d1312",
+    "roof-epfl1808-15937-block-577cb208c5b9024e"
+   ],
+   "citation": [
+    "osm-1388437500-a4595043605d1312",
+    "roof-epfl1808-15907-block-8d43f0759eabe0c8",
+    "roof-epfl1808-15917-block-ad4419aab8ff411e",
+    "roof-epfl1808-15937-block-577cb208c5b9024e",
+    "roof-epfl1808-15942-block-577cb208c5b9024e",
+    "roof-epfl1808-695-block-c896f184745a11c3",
+    "roof-epfl1808-696-block-c896f184745a11c3",
+    "roof-epfl1808-775-block-f49877c214dfb893",
+    "roof-epfl1808-777-block-f49877c214dfb893",
+    "roof-epfl1808-778-block-f49877c214dfb893",
+    "roof-epfl1808-781-block-f49877c214dfb893",
+    "roof-epfl1808-782-block-f49877c214dfb893",
+    "roof-epfl1808-788-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-790-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-792-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-793-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-794-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-801-block-b90035dc84cb95b2",
+    "roof-epfl1808-811-block-b90035dc84cb95b2",
+    "roof-epfl1808-814-block-b90035dc84cb95b2",
+    "roof-epfl1808-815-block-b90035dc84cb95b2",
+    "roof-epfl1808-823-block-06bcaf411bd51cec",
+    "roof-epfl1808-825-block-ae64c3c8fd5f5aab"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "san-rocco-card"
+   ],
+   "label": [
+    "roof-epfl1808-15907-block-8d43f0759eabe0c8",
+    "roof-epfl1808-15942-block-577cb208c5b9024e",
+    "roof-epfl1808-695-block-c896f184745a11c3",
+    "roof-epfl1808-696-block-c896f184745a11c3",
+    "roof-epfl1808-775-block-f49877c214dfb893",
+    "roof-epfl1808-777-block-f49877c214dfb893",
+    "roof-epfl1808-778-block-f49877c214dfb893",
+    "roof-epfl1808-781-block-f49877c214dfb893",
+    "roof-epfl1808-782-block-f49877c214dfb893",
+    "roof-epfl1808-788-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-790-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-792-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-793-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-794-block-bc5e2fd94afc0da5",
+    "roof-epfl1808-801-block-b90035dc84cb95b2",
+    "roof-epfl1808-811-block-b90035dc84cb95b2",
+    "roof-epfl1808-814-block-b90035dc84cb95b2",
+    "roof-epfl1808-815-block-b90035dc84cb95b2",
+    "roof-epfl1808-823-block-06bcaf411bd51cec"
+   ]
+  },
+  "san-polo/c1863": {
+   "text": [
+    "epfl1808-14838",
+    "epfl1808-14839",
+    "epfl1808-15032",
+    "epfl1808-15172",
+    "epfl1808-15173",
+    "epfl1808-15181",
+    "epfl1808-15273",
+    "epfl1808-15304",
+    "epfl1808-15367",
+    "epfl1808-15485",
+    "epfl1808-15486",
+    "epfl1808-15533",
+    "epfl1808-156",
+    "epfl1808-160",
+    "epfl1808-1904",
+    "epfl1808-1994",
+    "epfl1808-1995",
+    "epfl1808-30",
+    "epfl1808-62",
+    "epfl1808-671"
+   ],
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/c1886": {
+   "text": [
+    "epfl1808-14838",
+    "epfl1808-14839",
+    "epfl1808-15032",
+    "epfl1808-15172",
+    "epfl1808-15173",
+    "epfl1808-15181",
+    "epfl1808-15273",
+    "epfl1808-15304",
+    "epfl1808-15367",
+    "epfl1808-15485",
+    "epfl1808-15486",
+    "epfl1808-15533",
+    "epfl1808-156",
+    "epfl1808-160",
+    "epfl1808-1904",
+    "epfl1808-1994",
+    "epfl1808-1995",
+    "epfl1808-30",
+    "epfl1808-62",
+    "epfl1808-671"
+   ],
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "santa-croce/1500": {
+   "citation": [
+    "osm-19269730-0f1fa96540a557b8"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "santa-croce/1846": {
+   "text": [
+    "epfl1808-1254",
+    "epfl1808-1378",
+    "epfl1808-1570",
+    "epfl1808-1616",
+    "epfl1808-1625",
+    "epfl1808-1656",
+    "epfl1808-1698",
+    "epfl1808-1718",
+    "epfl1808-1854",
+    "epfl1808-2296",
+    "epfl1808-2355",
+    "epfl1808-2389",
+    "epfl1808-2478",
+    "epfl1808-2485",
+    "epfl1808-2854",
+    "epfl1808-308",
+    "epfl1808-388"
+   ],
+   "causes": [
+    "event-citations",
+    "storey-singular"
+   ],
+   "citation": [
+    "osm-19269730-0f1fa96540a557b8",
+    "osm-19269990-9a1db32037494d5c"
+   ]
+  },
+  "santa-croce/1913": {
+   "text": [
+    "epfl1808-1254",
+    "epfl1808-1378",
+    "epfl1808-1570",
+    "epfl1808-1616",
+    "epfl1808-1625",
+    "epfl1808-1656",
+    "epfl1808-1698",
+    "epfl1808-1718",
+    "epfl1808-1854",
+    "epfl1808-2296",
+    "epfl1808-2355",
+    "epfl1808-2389",
+    "epfl1808-2478",
+    "epfl1808-2485",
+    "epfl1808-2706",
+    "epfl1808-2854",
+    "epfl1808-308",
+    "epfl1808-388"
+   ],
+   "citation": [
+    "epfl1808-2706",
+    "osm-19269730-0f1fa96540a557b8",
+    "osm-19269990-9a1db32037494d5c"
+   ],
+   "label": [
+    "epfl1808-2706"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "santa-chiara-plans",
+    "storey-singular"
+   ]
+  },
+  "santa-croce/c1729": {
+   "citation": [
+    "osm-19269730-0f1fa96540a557b8",
+    "osm-19269990-9a1db32037494d5c"
+   ],
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "santa-croce/c1863": {
+   "text": [
+    "epfl1808-1254",
+    "epfl1808-1378",
+    "epfl1808-1570",
+    "epfl1808-1616",
+    "epfl1808-1625",
+    "epfl1808-1656",
+    "epfl1808-1698",
+    "epfl1808-1718",
+    "epfl1808-1854",
+    "epfl1808-2296",
+    "epfl1808-2355",
+    "epfl1808-2389",
+    "epfl1808-2478",
+    "epfl1808-2485",
+    "epfl1808-2854",
+    "epfl1808-308",
+    "epfl1808-388"
+   ],
+   "causes": [
+    "event-citations",
+    "storey-singular"
+   ],
+   "citation": [
+    "osm-19269730-0f1fa96540a557b8",
+    "osm-19269990-9a1db32037494d5c"
+   ]
+  },
+  "santa-croce/c1886": {
+   "text": [
+    "epfl1808-1254",
+    "epfl1808-1378",
+    "epfl1808-1570",
+    "epfl1808-1616",
+    "epfl1808-1625",
+    "epfl1808-1656",
+    "epfl1808-1698",
+    "epfl1808-1718",
+    "epfl1808-1854",
+    "epfl1808-2296",
+    "epfl1808-2355",
+    "epfl1808-2389",
+    "epfl1808-2478",
+    "epfl1808-2485",
+    "epfl1808-2706",
+    "epfl1808-2854",
+    "epfl1808-308",
+    "epfl1808-388"
+   ],
+   "citation": [
+    "epfl1808-2706",
+    "osm-19269730-0f1fa96540a557b8",
+    "osm-19269990-9a1db32037494d5c"
+   ],
+   "label": [
+    "epfl1808-2706"
+   ],
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "santa-chiara-plans",
+    "storey-singular"
+   ]
+  }
+ },
+ "acceptedRowsTouched": {
+  "castello/1846": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 6,
+    "label": 3,
+    "renumbered": 36,
+    "text": 123
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "castello/1913": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 5,
+    "label": 2,
+    "renumbered": 38,
+    "text": 119
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "castello/c1863": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 6,
+    "label": 3,
+    "renumbered": 35,
+    "text": 123
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "castello/c1886": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 5,
+    "label": 2,
+    "renumbered": 35,
+    "text": 123
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "dorsoduro/1500": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "counts": {
+    "citation": 43,
+    "label": 13
+   },
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "dorsoduro/1846": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 23,
+    "label": 23,
+    "renumbered": 14,
+    "text": 67
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "dorsoduro/1913": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 1,
+    "label": 1,
+    "renumbered": 14,
+    "text": 67
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "dorsoduro/1997": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "counts": {
+    "citation": 1,
+    "label": 1
+   },
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "dorsoduro/c1729": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label"
+   ],
+   "counts": {
+    "citation": 20,
+    "label": 11
+   },
+   "causes": [
+    "event-citations",
+    "event-labels"
+   ]
+  },
+  "dorsoduro/c1863": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 23,
+    "label": 23,
+    "renumbered": 14,
+    "text": 67
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "dorsoduro/c1886": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "label",
+    "renumbered",
+    "text"
+   ],
+   "counts": {
+    "citation": 1,
+    "label": 1,
+    "renumbered": 14,
+    "text": 67
+   },
+   "causes": [
+    "event-citations",
+    "event-labels",
+    "storey-singular"
+   ]
+  },
+  "giudecca/1846": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 3,
+    "text": 1
+   },
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ]
+  },
+  "giudecca/1913": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 3,
+    "text": 1
+   },
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ]
+  },
+  "giudecca/1997": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 3,
+    "text": 1
+   },
+   "causes": [
+    "event-citations",
+    "stucky-flights"
+   ]
+  },
+  "giudecca/c1729": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 3
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "giudecca/c1863": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 3,
+    "text": 1
+   },
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ]
+  },
+  "giudecca/c1886": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 3,
+    "text": 1
+   },
+   "causes": [
+    "event-citations",
+    "photo-heights"
+   ]
+  },
+  "giudecca/today": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 3
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-marco/1997": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 2
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-marco/today": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 2
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "san-polo/1846": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 20
+   },
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/1913": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 20
+   },
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/c1863": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 20
+   },
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "san-polo/c1886": {
+   "beyondText": false,
+   "kinds": [
+    "text"
+   ],
+   "counts": {
+    "text": 20
+   },
+   "causes": [
+    "storey-singular"
+   ]
+  },
+  "santa-croce/1500": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 1
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "santa-croce/1846": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 2,
+    "text": 17
+   },
+   "causes": [
+    "event-citations",
+    "storey-singular"
+   ]
+  },
+  "santa-croce/c1729": {
+   "beyondText": false,
+   "kinds": [
+    "citation"
+   ],
+   "counts": {
+    "citation": 2
+   },
+   "causes": [
+    "event-citations"
+   ]
+  },
+  "santa-croce/c1863": {
+   "beyondText": false,
+   "kinds": [
+    "citation",
+    "text"
+   ],
+   "counts": {
+    "citation": 2,
+    "text": 17
+   },
+   "causes": [
+    "event-citations",
+    "storey-singular"
+   ]
+  }
+ },
+ "renumbered": {
+  "p": 328
+ },
+ "holds": [
+  {
+   "name": "Archival primary records without a link",
+   "ids": [
+    "giardini-napoleonici-reclamation",
+    "procuratie-nuove-site-cleared",
+    "via-eugenia-fill",
+    "fondamente-nove-sacche-filled"
+   ],
+   "reason": "These four baked events are graded B on an archival primary record (ASVe, Senate or Savi ed esecutori alle acque) that has no link and that the atlas has not inspected; it is known through the secondary source that cites it. Under the rule of this wave a primary record needs a link, so their rows keep “Primary record or independent corroboration needed” and cite their linked secondary sources. Whether a cited but uninspected archival record should label the row is a decision for the event audit."
+  },
+  {
+   "name": "The 1808 cadastre as the primary record of later changes",
+   "ids": [
+    "rio-de-l-isola-san-giacomo-fill",
+    "rio-novo-cut",
+    "stazione-marittima-first-basin"
+   ],
+   "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it. For a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the 1808 cadastre only shows the earlier state, and the Stazione Marittima’s Gazzetta report of 1880 does not date the start of the works. The label follows the rule; the event audit may want to separate a primary record that dates both ends from one that brackets one."
+  },
+  {
+   "name": "The 1808 cadastre twice on fill cards",
+   "ids": [
+    "rio-barba-frutariol-fill-before"
+   ],
+   "reason": "On the 20 event surfaces whose primary record is the 1808 cadastre, the attribute and source lists show the cadastre twice: as the atlas source cadastre-1808 and as the event’s own primary record, which src/city-evidence.js adds back from the event. This is as at the base commit. Wall cards list each link once: an event source that a row already cites under another ID is not repeated (uniqueLinks in src/event-citations.js)."
+  },
+  {
+   "name": "Height-overrides directory entry",
+   "ids": [
+    "research/directory/datasets/i10-bake.json"
+   ],
+   "reason": "Its summary of research/data/period-city/height-overrides.json describes three walls; the file now has four. The entry is the I10 bake agent’s file, which this wave may not edit, and no entry may be listed twice, so it is left for the coordinator."
+  },
+  {
+   "name": "Santa Maria della Fava, Corner p. 92",
+   "ids": [
+    "santa-maria-della-fava-rebuilt"
+   ],
+   "reason": "datedBy cited Corner p. 92 at page n139. events.json already cites Corner pp. 90–92 at the same page link, so the card keeps the citation and nothing is added to events.json."
+  },
+  {
+   "name": "Giudecca draw 9",
+   "ids": [
+    "osm-1388010670-43eb866cb603c690"
+   ],
+   "reason": "Its 12.4 m against 4.9 m surveyed today stays the existing hold, as the coordinator directed."
+  }
+ ],
+ "selfCheck": {
+  "scope": "Every wall–edition of the z16 tiles and every event surface, not a sample.",
+  "automated": {
+   "script": "Scratch checks, not committed: the base commit’s committed z16 tiles and records compared with the I11 tiles wall–edition by wall–edition (geometry as tile coordinates, height, source, grades, events, resolved record), each changed wall assigned to its area by its largest overlap with research/data/production-areas.geojson (San Giorgio to San Marco and the Stazione Marittima to Santa Croce, as src/city-evidence.js groups them), and every event card rendered with featureCard to find repeated links. The committed test/i11-rebake.test.js renders a card for every baked event and every event surface in both languages and fails on the base commit’s tiles and records (9 of 9 tests).",
+   "counts": {
+    "wallEditions": 3099,
+    "features": 1035
+   },
+   "failures": {}
+  }
+ }
+}
