@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityGroundImage, cityGroundMaterial, cityGroundPattern } from '../src/city-ground.js'
 import { cityStyle } from '../src/city-style.js'
+import { cityModelBounds } from '../src/lagoon-coverage.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -9,6 +11,8 @@ const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'to
 test('the campi keep brick until the trachyte repaving reaches them after c. 1729', () => {
   assert.deepEqual(editions.map(cityGroundMaterial),
     ['brick', 'brick', 'trachyte', 'trachyte', 'trachyte', 'trachyte', 'trachyte', 'trachyte'])
+  // The material follows the year, so an edition between them takes the right one.
+  assert.equal(cityGroundMaterial('c1600'), 'brick')
 })
 
 test('every edition’s near and far paving patterns are drawable, opaque squares', () => {
@@ -21,7 +25,14 @@ test('every edition’s near and far paving patterns are drawable, opaque square
       for (let i = 3; i < image.data.length; i += 4) assert.equal(image.data[i], 255)
     }
   }
+  for (const id of ['city-ground-earth', 'city-ground-earth-far']) {
+    const image = cityGroundImage(id)
+    assert.equal(image.data.length, image.width * image.height * 4, id)
+    for (let i = 3; i < image.data.length; i += 4) assert.equal(image.data[i], 255)
+  }
+  assert.deepEqual([...cityGroundImage('city-solid-#829264').data.slice(0, 4)], [0x82, 0x92, 0x64, 255])
   assert.equal(cityGroundImage('lagoon:water'), undefined)
+  assert.equal(cityGroundImage('city-solid-red'), undefined)
 })
 
 test('brick campi sit in pale Istrian stone frames', () => {
@@ -33,11 +44,78 @@ test('brick campi sit in pale Istrian stone frames', () => {
   assert.ok(br > bg && bg > bb, 'a red brick inside the frame')
 })
 
-test('only the plain render draws the paving pattern', () => {
-  const has = style => style.layers.some(layer => layer.id === 'city-paving-pattern')
-  assert.ok(has(cityStyle('1500')))
-  assert.ok(!has(cityStyle('1500', { grade: 'appearance' })))
-  assert.ok(!has(cityStyle('1846', { cadastre: true })))
-  const layer = cityStyle('1913').layers.find(layer => layer.id === 'city-paving-pattern')
-  assert.equal(layer?.type === 'fill' && layer.paint?.['fill-pattern'], 'city-ground-trachyte')
+test('the normal render paves all open ground under the water, and the inspection modes do not', () => {
+  for (const eraId of editions) {
+    const style = cityStyle(eraId)
+    const ids = style.layers.map(layer => layer.id)
+    const base = style.layers.filter(layer => ['city-ground-far', 'city-ground'].includes(layer.id))
+    assert.deepEqual(base.map(layer => layer.id), ['city-ground-far', 'city-ground'], eraId)
+    // A fill, not a background: MapLibre asks for a missing pattern image only for fills.
+    assert.deepEqual(base.map(layer => [layer.type, layer.source]), [['fill', 'city-ground'], ['fill', 'city-ground']], eraId)
+    assert.deepEqual(style.sources['city-ground'].data.coordinates[0][2], [cityModelBounds[2], cityModelBounds[3]], eraId)
+    // Between them the two cover every zoom.
+    assert.equal(base[0].maxzoom, base[1].minzoom, eraId)
+    assert.equal(base[0].minzoom, undefined, eraId)
+    assert.equal(base[1].maxzoom, undefined, eraId)
+    for (const layer of base) {
+      assert.equal(layer.paint['fill-pattern'], cityGroundPattern(eraId, layer.id.endsWith('-far')), eraId)
+      assert.ok(ids.indexOf(layer.id) < ids.indexOf('city-water'), eraId)
+    }
+    for (const options of [{ grade: 'appearance' }, { cadastre: true }, { tracings: true }]) {
+      const inspected = cityStyle(eraId, options)
+      assert.ok(!inspected.layers.some(layer => JSON.stringify(layer.paint ?? {}).includes('city-ground')), eraId)
+    }
+  }
+})
+
+// One feature for each kind a fill's colour names, and one for its fallback.
+function sampleFeatures(colour) {
+  const kinds = Array.isArray(colour) && colour[0] === 'match' ? colour.filter((_, i) => i >= 2 && i % 2 === 0 && i < colour.length - 1).flat() : []
+  return [...kinds, 'unnamed-kind'].map(kind => ({ type: 3, properties: { kind, first: 0, last: 9 } }))
+}
+
+test('no fill in any edition paints open ground in a flat colour', () => {
+  // The normal render's open-ground colours: bare ground, paving, the Giudecca squares and reclamations.
+  const groundColours = ['#c4baa9', '#d3ccbf', '#d1c7b7', '#d8c89a']
+  for (const eraId of editions) {
+    const style = cityStyle(eraId)
+    const ids = style.layers.map(layer => layer.id)
+    const groundLayers = []
+    for (const layer of style.layers) {
+      // The context mask lies outside the city model.
+      if (layer.type !== 'fill' || layer.id.startsWith('lagoon-context')) continue
+      if (ids.indexOf(layer.id) > ids.indexOf('city-buildings')) continue
+      const colour = layer.paint?.['fill-color']
+      const colourExpression = createPropertyExpression(colour ?? '#000', latest.paint_fill['fill-color'])
+      assert.equal(colourExpression.result, 'success', layer.id)
+      for (const feature of sampleFeatures(colour)) {
+        const { r, g, b } = colourExpression.value.evaluate({ zoom: 16 }, feature)
+        const hex = '#' + [r, g, b].map(channel => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')
+        if (!groundColours.includes(hex)) continue
+        groundLayers.push(layer.id)
+        const pattern = layer.paint?.['fill-pattern']
+        assert.ok(pattern, `${eraId} ${layer.id} paints ${feature.properties.kind} flat`)
+        const expression = createPropertyExpression(pattern, latest.paint_fill['fill-pattern'])
+        assert.equal(expression.result, 'success', layer.id)
+        for (const zoom of [13, 17]) {
+          const image = expression.value.evaluate({ zoom }, feature).name
+          assert.match(image, hex === '#d8c89a' ? /^city-ground-earth/ : new RegExp('^' + cityGroundPattern(eraId)), `${eraId} ${layer.id}`)
+          assert.equal(image.endsWith('-far'), zoom < 16.5, `${eraId} ${layer.id} ${zoom}`)
+        }
+      }
+    }
+    // Every edition before 1997 has dated ground of its own; 1997 has the Giudecca's.
+    if (eraId !== 'today') assert.ok(groundLayers.length, eraId)
+    // The filled canals are already the map's land, so their lines do not stripe the paving.
+    assert.equal(style.layers.find(layer => layer.id === 'city-streets').layout?.visibility, 'none', eraId)
+  }
+})
+
+test('other kinds in a ground layer keep their colour, so later features still cover earlier ones', () => {
+  const layer = cityStyle('1913').layers.find(item => item.id === 'city-raised-ground')
+  const expression = createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+  const image = kind => expression.value.evaluate({ zoom: 17 }, { type: 3, properties: { kind } }).name
+  assert.equal(image('garden'), 'city-solid-#829264')
+  assert.equal(image('land'), 'city-ground-trachyte')
+  assert.equal(image('reclaimed'), 'city-ground-earth')
 })
