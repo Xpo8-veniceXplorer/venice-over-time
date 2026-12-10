@@ -721,24 +721,24 @@
     "status": "source",
     "work": {
       "priority": 7,
-      "checked": "2026-12-09",
+      "checked": "2026-12-10",
       "result": {
-        "en": "The sampled-wall check follows each surviving wall to its named CTRN eaves record. Agreement measures transfer into the map. Historical persistence and independent vertical accuracy require separate observations.",
-        "it": "Il controllo dei muri campionati risale per ciascun muro rimasto alla gronda CTRN identificata. La concordanza misura il trasferimento nella mappa. La persistenza storica e la precisione altimetrica indipendente richiedono osservazioni distinte."
+        "en": "On 10 December 2026, 233 of 322 sampled 1997 walls and 585 of 662 Today walls match their named CTRN eaves. The other 89 and 77 publish their height at C under the inferred method their cards name. Of these, 100 have no record within 1.5 m or only records centred in neighbours, 50 have an unattached record nearby, 10 are tall parts that keep their tag, two are kept walls, three have records of their own and one 1997 wall follows an inconclusive aerial check.",
+        "it": "Al 10 dicembre 2026, 233 dei 322 muri campionati del 1997 e 585 dei 662 di Oggi coincidono con la gronda CTRN indicata. Gli altri 89 e 77 pubblicano l’altezza al grado C con il metodo dedotto che le loro schede nominano. Di questi, 100 non hanno record entro 1,5 m o solo record centrati nei vicini, 50 hanno vicino un record non attribuito, 10 sono parti alte che conservano l’attributo, due sono muri conservati, tre hanno record propri e un muro del 1997 segue una verifica aerea non risolutiva."
       },
       "next": {
-        "en": "For walls without a link, obtain the original survey unit or a dated measured elevation. For 1997, verify persistence before carrying a later elevation back.",
-        "it": "Per i muri senza collegamento, reperire l’unità di rilievo originaria o una quota misurata e datata. Per il 1997 verificare la persistenza prima di retrodatare una quota successiva."
+        "en": "For 1997, verify persistence before carrying a later elevation back. Settle whether a non-tower part tagged at least 20 m should take the CTRN records centred in it, with the San Marco review, and obtain full CTRN outlines to place the unattached records.",
+        "it": "Per il 1997 verificare la persistenza prima di retrodatare una quota successiva. Decidere con la revisione di San Marco se una parte alta almeno 20 m che non è una torre debba prendere i record CTRN centrati in essa, e reperire le sagome CTRN complete per collocare i record non attribuiti."
       },
       "request": "23-mase-pst-lidar-cells"
     },
     "text": {
-      "en": "Some sampled walls in 1997 and Today still lack a linked survey elevation. For 1997, a later survey also needs dated evidence that the building and its height persisted.",
-      "it": "Alcuni muri campionati nel 1997 e in Oggi sono ancora privi di una quota di rilievo collegata. Per il 1997 servono anche fonti datate che confermino la persistenza dell’edificio e della sua altezza fino al rilievo successivo."
+      "en": "Every sampled wall in 1997 and Today without a linked survey elevation now publishes a grade-C height that names its method. For 1997, a later survey still needs dated evidence that the building and its height persisted. Two rules leave nearby survey records unused: a tall part keeps its tag over the records centred in it, and a record centred in a lane, court or on a shared wall attaches to nothing.",
+      "it": "Ogni muro campionato del 1997 e di Oggi privo di una quota di rilievo collegata pubblica ora un’altezza di grado C che ne nomina il metodo. Per il 1997 un rilievo successivo richiede ancora fonti datate che confermino la persistenza dell’edificio e della sua altezza. Due regole lasciano inutilizzati record vicini: una parte alta conserva l’attributo sui record centrati in essa, e un record centrato in una calle, in una corte o su un muro comune non si collega a nulla."
     },
     "settle": {
-      "en": "A survey height linked to each sampled wall, or a grade that states what the evidence supports.",
-      "it": "Un’altezza di rilievo collegata a ciascun muro campionato, o un grado che dichiari ciò che le fonti sostengono."
+      "en": "Dated evidence of persistence for the 1997 sample, and full CTRN outlines or a reviewed decision for the two rules.",
+      "it": "Fonti datate sulla persistenza per il campione del 1997, e sagome CTRN complete o una decisione rivista sulle due regole."
     },
     "notes": [
       "research/notes/city/city-survey-evidence.md",
