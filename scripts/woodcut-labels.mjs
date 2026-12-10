@@ -16,7 +16,6 @@ import { URL, pathToFileURL } from 'node:url'
 const commit = '319cba7b883454ee3f07c32db59cd1264f27d479'
 const raw = 'https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/' + commit + '/data/'
 export const pins = {
-  items: { url: raw + 'items.csv', sha256: '16c7c98f3df68f70facaf6fddcb98852d2f1f252822bc90252e6a23426ce64b1' },
   placements: { url: raw + 'placements.csv', sha256: 'feb95b31fd8cacd5ae8b5cc53323cba943db333a74b63100755898831ad670f0' },
 }
 const cache = new URL('../.cache/vpc-cartography/', import.meta.url)
@@ -390,7 +389,7 @@ export function buildLabels(placements, controls) {
 function write(result, error) {
   const counts = Object.fromEntries(Object.entries(Object.groupBy(result.labels, ({ type }) => type)).map(([type, list]) => [type, list.length]))
   const head = {
-    source: `Venice Project Center, VPC_Cartography, data/items.csv and data/placements.csv at commit ${commit}, CC0-1.0. Names and tracings only.`,
+    source: `Venice Project Center, VPC_Cartography, data/placements.csv at commit ${commit}, CC0-1.0. Names and tracings only.`,
     method: 'Each tracing’s area centroid, or the top of a peak’s bar, moved onto the 3400 × 1637 proof by an affine fit for each sheet from research/data/woodcut-label-controls.json. at is that point as fractions of the proof width and height. Names are present-day names.',
     heldOut: { controls: error.controls, medianPixels: Math.round(error.median * 10) / 10, p90Pixels: Math.round(error.p90 * 10) / 10, maxPixels: Math.round(error.max * 10) / 10 },
     counts,
@@ -406,7 +405,6 @@ function write(result, error) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const controls = JSON.parse(readFileSync(controlsFile, 'utf8'))
   const placements = parseCsv(await pinned('placements'))
-  await pinned('items')
   const frames = new Map(placements.filter(p => p.map_id === 'debarbari').map(p => [p.item_id, areaCentroid(frameRing(p.geometry))]))
   for (const point of controls.points) {
     const frame = frames.get(point.vpc)

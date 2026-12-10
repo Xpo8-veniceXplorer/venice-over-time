@@ -1,5 +1,5 @@
 {
-  "source": "Venice Project Center, VPC_Cartography, data/items.csv and data/placements.csv at commit 319cba7b883454ee3f07c32db59cd1264f27d479, CC0-1.0. Names and tracings only.",
+  "source": "Venice Project Center, VPC_Cartography, data/placements.csv at commit 319cba7b883454ee3f07c32db59cd1264f27d479, CC0-1.0. Names and tracings only.",
   "method": "Each tracing’s area centroid, or the top of a peak’s bar, moved onto the 3400 × 1637 proof by an affine fit for each sheet from research/data/woodcut-label-controls.json. at is that point as fractions of the proof width and height. Names are present-day names.",
   "heldOut": {"controls":55,"medianPixels":4.2,"p90Pixels":8.3,"maxPixels":11.9},
   "counts": {"peak":65,"canal":137,"church":100,"bell-tower":101,"convent":46,"scuola":5,"campo":12,"bridge":61,"filled-canal":32,"wellhead":22,"flagstaff":1},

@@ -151,7 +151,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     // the Places list still reaches them.
     const { left, top, right, bottom } = margins()
     const area = plane.getBoundingClientRect()
-    const cards = [...document.querySelectorAll('#places, #detail')]
+    const cards = [...document.querySelectorAll('#places, #detail'), find]
       .filter(card => card instanceof HTMLElement && card.offsetParent && getComputedStyle(card).visibility !== 'hidden')
       .map(card => card.getBoundingClientRect())
     for (const pin of ordered) {
@@ -202,6 +202,9 @@ export function mountPrint(container, {place, locale, onSelect}) {
         label.element.dataset.type = label.type
         layer.append(label.element)
       }
+      // Measure the name on one line, without the chosen label's wrapping.
+      label.element.classList.remove('is-chosen', 'is-flipped')
+      label.element.style.maxWidth = ''
       label.element.textContent = label === chosenLabel ? label.text : label.short
       label.element.hidden = false
     }
@@ -214,8 +217,23 @@ export function mountPrint(container, {place, locale, onSelect}) {
     for (const label of chosenLabel && shown.includes(chosenLabel) ? [chosenLabel, ...shown] : shown) {
       if (placed.has(label)) continue
       const { x, y } = label.point
+      if (label === chosenLabel) {
+        // The full name flips to the left of its dot, or wraps, rather than run past the edge of the view.
+        const right = width - x + 8
+        const left = x + 8
+        const flip = label.width > right && left > right
+        label.element.classList.add('is-chosen')
+        label.element.classList.toggle('is-flipped', flip)
+        label.element.style.maxWidth = label.width > Math.max(left, right) ? `${Math.floor(Math.max(left, right)) - 4}px` : ''
+        const { offsetWidth: w, offsetHeight: h } = label.element
+        const start = flip ? x + 8 - w : x - 8
+        boxes.push([start - 2, y - 11, start + w + 2, y - 10 + h + 1])
+        placed.add(label)
+        label.element.style.transform = `translate(${Math.round(start)}px, ${Math.round(y - 10)}px)`
+        continue
+      }
       const box = [x - 10, y - 11, x - 6 + label.width, y + 11]
-      if (label !== chosenLabel && boxes.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1])) continue
+      if (boxes.some(other => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1])) continue
       boxes.push(box)
       placed.add(label)
       label.element.style.transform = `translate(${Math.round(x - 8)}px, ${Math.round(y - 10)}px)`
@@ -224,6 +242,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
       if (!label.element) continue
       label.element.hidden = !placed.has(label)
       label.element.classList.toggle('is-chosen', label === chosenLabel)
+      if (label !== chosenLabel) { label.element.classList.remove('is-flipped'); label.element.style.maxWidth = '' }
     }
     closer.hidden = !namesOn || scale >= tierScale[0]
   }
@@ -288,8 +307,15 @@ export function mountPrint(container, {place, locale, onSelect}) {
     else return
     event.preventDefault()
   })
+  // A press outside the search, or Tab out of it, folds the results. Safari does not focus a pressed
+  // button, so a focusout with nowhere to go must leave them open for the click.
+  const foldResults = (/** @type {PointerEvent} */ event) => {
+    if (!(event.target instanceof Node && find.contains(event.target))) results.hidden = true
+  }
+  document.addEventListener('pointerdown', foldResults, true)
   find.addEventListener('focusout', (/** @type {FocusEvent} */ event) => {
-    if (!find.contains(/** @type {Node} */ (event.relatedTarget))) results.hidden = true
+    const next = event.relatedTarget
+    if (next instanceof Node && !find.contains(next)) results.hidden = true
   })
   namesButton.addEventListener('click', () => {
     namesOn = !namesOn
@@ -357,7 +383,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
   const cardsChange = new MutationObserver(positionPins)
   cardsChange.observe(document.getElementById('app') ?? root, { attributes: true, attributeFilter: ['class'] })
   const cardsResize = new ResizeObserver(positionPins)
-  for (const card of document.querySelectorAll('#places, #detail')) cardsResize.observe(card)
+  for (const card of [...document.querySelectorAll('#places, #detail'), find]) cardsResize.observe(card)
   // OpenSeadragon restores its own centre and zoom after 'after-resize', so refit once it is done.
   viewer.addHandler('after-resize', () => queueMicrotask(() => {
     resizing = false
@@ -425,6 +451,7 @@ export function mountPrint(container, {place, locale, onSelect}) {
     },
     destroy() {
       disposed = true
+      document.removeEventListener('pointerdown', foldResults, true)
       cardsChange.disconnect()
       cardsResize.disconnect()
       viewer.destroy()

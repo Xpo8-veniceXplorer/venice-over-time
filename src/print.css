@@ -165,6 +165,11 @@
 .woodcut-label[data-type="bell-tower"]::before { width: 4px; height: 10px; border-radius: 1px; --dot: #9b3d24; }
 .woodcut-label.is-chosen { z-index: 1; background: #a84a30; color: #fff; box-shadow: 0 0 0 4px #a84a3033, 0 2px 6px #503a2e80; }
 .woodcut-label.is-chosen::before { background: #fff; box-shadow: none; }
+/* A chosen name may wrap; its dot stays level with the first line, on the traced point. */
+.woodcut-label.is-chosen { height: auto; padding-block: 3px; line-height: 14px; white-space: normal; align-items: flex-start; }
+.woodcut-label.is-chosen::before { margin-block-start: 3.5px; }
+.woodcut-label.is-chosen[data-type="bell-tower"]::before { margin-block-start: 2px; }
+.woodcut-label.is-flipped { flex-direction: row-reverse; padding: 3px 4px 3px 7px; }
 
 .woodcut-locator {
   inset-block-end: 46px; inset-inline-start: 14px; width: min(214px, 58%); overflow: hidden;
