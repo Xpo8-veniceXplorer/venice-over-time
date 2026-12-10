@@ -1,0 +1,1560 @@
+{
+ "schema": "continuity-route/1",
+ "id": "continuity-route-2026-12",
+ "kind": "visual-continuity-route",
+ "gap": "docs/release-status.md, agent gap 11: the visual continuity route",
+ "stage": "Final review: the Grand Canal from the station to the basin, the Giudecca and the Arsenale, editions switched at one camera",
+ "reviewer": "Gap 11 review agent (Claude Opus 5.5), not an author of the reviewed scenes",
+ "date": "2026-12-10",
+ "reviewedHead": "2122feae5afdb24a88833e622321e731a82bfca2",
+ "build": {
+  "manifestVersion": "69d36fc822d4d2ba33378b7fae7aa2d29327472c771c6a03dfb1a6bce22bf14d",
+  "served": "scripts/release/stage.mjs and scripts/release/serve.mjs, local"
+ },
+ "browser": "Google Chrome 158.0.8127.108, headless, --enable-unsafe-swiftshader",
+ "viewport": {
+  "width": 1280,
+  "height": 800
+ },
+ "record": "/reviews/district-audits/continuity-route-2026-12.json",
+ "note": {
+  "en": "Twenty-one stops from Santa Lucia down the Grand Canal to the San Marco basin, across to the Giudecca and through the Arsenale were each opened once and switched through all eight city editions at the same camera, and the three saved approaches of the eight detailed sites were compared across the editions. No overlapping water, gaps between tiles, floating or sunken bridge ends, or flicker were found: every one of the 360 frame pairs is identical. Six findings remain. In c. 1886 and 1913 the port railway runs along a canal and under three buildings, and the station tracks cross two 1808 houses from 1846. The Molino Stucky is missing in 1997. The Dogana belvedere stands only in c. 1729. The circular clearances round San Stae, the Salute and the Redentore leave curved walls on their neighbours. No ordinary bridge crosses a rio from c. 1729 to 1997. One bell tower and a roof interpenetrate in 1997 and Today. Nothing was fixed here: each finding names the input that would fix it, for a bake wave and a re-check of only those features.",
+  "it": "Ventuno tappe, da Santa Lucia lungo il Canal Grande fino al bacino di San Marco, poi alla Giudecca e attraverso l’Arsenale, sono state aperte una volta ciascuna e fatte passare per tutte le otto edizioni della città con la stessa inquadratura, e i tre avvicinamenti salvati degli otto siti di dettaglio sono stati confrontati tra le edizioni. Non si sono trovati acque sovrapposte, fessure tra tessere, testate di ponti sospese o affondate, né sfarfallio: tutte le 360 coppie di fotogrammi sono identiche. Restano sei rilievi. Nel 1886 circa e nel 1913 la ferrovia del porto corre lungo un canale e sotto tre edifici, e dal 1846 i binari della stazione attraversano due case del 1808. Il Molino Stucky manca nel 1997. Il belvedere della Dogana c’è solo nel 1729 circa. Gli sgomberi circolari intorno a San Stae, alla Salute e al Redentore lasciano muri curvi negli edifici vicini. Dal 1729 circa al 1997 nessun ponte ordinario attraversa i rii. Un campanile e un tetto si compenetrano nel 1997 e oggi. Qui non si è corretto nulla: ogni rilievo indica il dato che lo correggerebbe, per un’elaborazione e un nuovo controllo dei soli elementi corretti."
+ },
+ "method": {
+  "en": "The build of the reviewed commit was staged and served locally and driven with Playwright in Google Chrome at 1280 × 800. Each stop opened the 1500 edition from its shared URL, then changed the edition with the date control seven times without moving the camera; after each switch the script waited for the map to finish loading, checked that the URL kept the same cam, and took two screenshots 0.7 s apart, comparing them pixel by pixel for flicker. The 24 saved landmark approaches of src/review-cameras.js (25 cameras, with the low Rialto view in 1997 and Today) were run the same way. Every screenshot was read in 2 × 2 contact sheets and in full size where something looked wrong. Suspect features were clicked to read their record IDs, followed by top-down views, a scan of the z16 tiles for walls of different buildings overlapping in the same edition (cells of 0.4 m, 8 m² threshold, tiles under the route), and a scan of the dated railway tracks against the walls of the same edition. Screenshots are not committed.",
+  "it": "La build del commit esaminato è stata installata e servita in locale e guidata con Playwright in Google Chrome a 1280 × 800. Ogni tappa ha aperto l’edizione del 1500 dal suo URL condiviso e ha poi cambiato edizione sette volte con il selettore della data senza muovere l’inquadratura; dopo ogni cambio lo script ha atteso la fine del caricamento della mappa, ha controllato che l’URL conservasse lo stesso cam e ha preso due schermate a 0,7 s di distanza, confrontandole pixel per pixel per lo sfarfallio. I 24 avvicinamenti salvati dei monumenti di src/review-cameras.js (25 inquadrature, con la vista bassa di Rialto nel 1997 e oggi) sono stati eseguiti allo stesso modo. Ogni schermata è stata letta in fogli di confronto 2 × 2 e a piena grandezza dove qualcosa sembrava sbagliato. Gli elementi sospetti sono stati cliccati per leggerne l’ID, poi esaminati dall’alto, con un controllo delle tessere z16 per muri di edifici diversi sovrapposti nella stessa edizione (celle di 0,4 m, soglia di 8 m², tessere sotto il percorso) e un controllo dei binari datati contro i muri della stessa edizione. Le schermate non sono incluse nel repository."
+ },
+ "resultRule": {
+  "en": "\"findings\" lists the IDs of the findings seen at a stop or site, or \"none\". Severity: high where a feature is missing or drawn through another across a whole view, medium where an artefact or absence is plain from a saved approach, low where it is hard to see. Confidence is high where the geometry was measured or the record read, medium where it was judged from screenshots alone.",
+  "it": "«findings» elenca gli ID dei rilievi visti in una tappa o in un sito, oppure «none». Gravità: high quando un elemento manca o ne attraversa un altro in tutta una vista, medium quando un artefatto o un’assenza è evidente da un avvicinamento salvato, low quando si vede appena. La confidenza è high quando la geometria è stata misurata o la scheda letta, medium quando il giudizio viene solo dalle schermate."
+ },
+ "counts": {
+  "stops": 21,
+  "editionsPerStop": 8,
+  "routeScreenshots": 168,
+  "landmarkCameras": 25,
+  "landmarkScreenshots": 192,
+  "closeUps": 40,
+  "framePairs": 360,
+  "framePairsChanged": 0,
+  "findings": 6
+ },
+ "findings": [
+  {
+   "id": "port-railway-through-water-and-houses",
+   "severity": "high",
+   "confidence": "high",
+   "kind": [
+    "broken-bank",
+    "interpenetration"
+   ],
+   "stops": [
+    "01-santa-lucia"
+   ],
+   "editions": [
+    "1846",
+    "c1863",
+    "c1886",
+    "1913"
+   ],
+   "featureIds": [
+    "rail-port-track-0",
+    "rail-port-track-1",
+    "rail-yard-track-2",
+    "railway-track-0",
+    "railway-track-1",
+    "osm-18047380-c6a7c35a000da3e1",
+    "osm-18047380-9a2ed2e37e71f527",
+    "epfl1808-2706",
+    "epfl1808-13941",
+    "epfl1808-13943",
+    "epfl1808-3710",
+    "epfl1808-3711",
+    "epfl1808-3719",
+    "epfl1808-3541-way-10725"
+   ],
+   "cameras": [
+    "?era=c1886&place=santa-lucia&view=3d&cam=12.31600,45.43950,17.00,0.0,0.0",
+    "?era=c1886&place=santa-lucia&view=3d&cam=12.31480,45.43780,17.60,0.0,0.0",
+    "?era=c1863&place=santa-lucia&view=3d&cam=12.32080,45.44050,16.90,55.0,40.0"
+   ],
+   "what": {
+    "en": "In c. 1886 and 1913 the two port railway tracks (rail-port-track-0 and -1, kind track in city/revisions.geojson) pass under three standing buildings, osm-18047380-c6a7c35a000da3e1, osm-18047380-9a2ed2e37e71f527 and epfl1808-2706, with about 260 m of track (both lines together) inside their walls, and rail-port-track-0 then runs lengthwise inside the canal to the south for roughly 250 m, drawn on the water with no deck. There are shorter crossings of epfl1808-3710, -3711, -3719 and -3541-way-10725. At the station the 1846 main line (railway-track-0 and -1) crosses about 13 m of epfl1808-13941 on each track in 1846–1913, and rail-yard-track-2 crosses about 22 m of epfl1808-13943 in c. 1863–1913, a house left standing on the yard. Measured by sampling each track every 2 m against the z16 wall polygons of the same edition; the length in the canal is read from the top-down screenshot. Both are visible in the screenshots.",
+    "it": "Nel 1886 circa e nel 1913 i due binari della ferrovia del porto (rail-port-track-0 e -1, tipo track in city/revisions.geojson) passano sotto tre edifici in piedi, osm-18047380-c6a7c35a000da3e1, osm-18047380-9a2ed2e37e71f527 ed epfl1808-2706, con circa 260 m di binario (le due linee insieme) dentro i loro muri, e rail-port-track-0 corre poi per circa 250 m dentro il canale a sud, disegnato sull’acqua senza impalcato. Ci sono attraversamenti più brevi di epfl1808-3710, -3711, -3719 e -3541-way-10725. Alla stazione la linea principale del 1846 (railway-track-0 e -1) attraversa per circa 13 m su ciascun binario epfl1808-13941 dal 1846 al 1913, e rail-yard-track-2 attraversa per circa 22 m epfl1808-13943 dal 1863 circa al 1913: una casa rimasta in piedi sul piazzale. Misurato campionando ogni binario ogni 2 m contro i poligoni dei muri z16 della stessa edizione; la lunghezza nel canale è letta sulla schermata dall’alto. Entrambi si vedono nelle schermate."
+   },
+   "fix": {
+    "en": "Re-trace the schematic rail-port-track and rail-yard-track vertices in transport() in scripts/city-geography.py from a dated plan of the port line, carrying it over the canal on a deck where it crossed, and remove or date the houses the railway displaced (a dated event in research/data/period-city/events.json, or a build mask on the track corridor in the same function).",
+    "it": "Ritracciare da una pianta datata della linea del porto i vertici schematici di rail-port-track e rail-yard-track in transport() di scripts/city-geography.py, portandola sul canale con un impalcato dove lo attraversava, e togliere o datare le case che la ferrovia ha sostituito (un evento datato in research/data/period-city/events.json, o una maschera sul corridoio dei binari nella stessa funzione)."
+   }
+  },
+  {
+   "id": "molino-stucky-missing-1997",
+   "severity": "high",
+   "confidence": "high",
+   "kind": [
+    "missing-feature"
+   ],
+   "stops": [
+    "17-stucky"
+   ],
+   "editions": [
+    "1997"
+   ],
+   "featureIds": [
+    "osm-20804210-f6726d0537930a01",
+    "giudecca-land-main-island-01"
+   ],
+   "cameras": [
+    "?era=1997&place=sacca-fisola&view=3d&cam=12.31950,45.42830,16.80,55.0,200.0",
+    "?era=1997&place=sacca-fisola&view=3d&cam=12.31900,45.42750,17.30,0.0,0.0"
+   ],
+   "what": {
+    "en": "The Molino Stucky stands in 1913 and Today but is empty ground in 1997: the 1997 Giudecca scene draws only the industrial land shell, and the bake withholds the mill envelope osm-20804210-f6726d0537930a01 as a held envelope. The post-1997 inventory (molino-stucky-hotel) says the mill appears in both the 1994 and 1999 orthophotos, so the largest building of the west Giudecca drops out of one edition and returns in the next.",
+    "it": "Il Molino Stucky c’è nel 1913 e oggi ma nel 1997 è terreno vuoto: la scena della Giudecca del 1997 disegna solo il guscio dell’area industriale, e l’elaborazione trattiene come sagoma sospesa l’involucro del mulino osm-20804210-f6726d0537930a01. L’inventario dopo il 1997 (molino-stucky-hotel) dice che il mulino compare in entrambe le ortofoto del 1994 e del 1999: l’edificio più grande della Giudecca occidentale sparisce in un’edizione e ricompare nella successiva."
+   },
+   "fix": {
+    "en": "Add the 1997 industrial envelope of the mill to research/data/giudecca-1997.json from the 1994 and 1999 orthophotos, or let scripts/giudecca_1997.py (HELD_ENVELOPES) and scripts/period_city/modern.py keep osm-20804210-f6726d0537930a01 in edition 6 with a 1997 height and grades.",
+    "it": "Aggiungere a research/data/giudecca-1997.json l’involucro industriale del mulino del 1997 dalle ortofoto del 1994 e del 1999, oppure far sì che scripts/giudecca_1997.py (HELD_ENVELOPES) e scripts/period_city/modern.py mantengano osm-20804210-f6726d0537930a01 nell’edizione 6 con altezza e gradi del 1997."
+   }
+  },
+  {
+   "id": "dogana-belvedere-only-c1729",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": [
+    "missing-feature"
+   ],
+   "stops": [
+    "11-salute",
+    "12-dogana"
+   ],
+   "editions": [
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "featureIds": [
+    "punta-della-dogana",
+    "dogana-c1729-base"
+   ],
+   "cameras": [
+    "?era=1846&place=punta-della-dogana&view=3d&cam=12.33600,45.43100,16.80,55.0,95.0",
+    "?era=today&place=santa-maria-della-salute&view=3d&cam=12.33472,45.43057,16.90,55.0,80.0"
+   ],
+   "what": {
+    "en": "The Dogana da Mar belvedere with its Atlantes and Fortuna stands at the point only in c. 1729. From 1846 to Today the point has the warehouse roofs and no tower, although its record dates the complex to 1682 and the tower stands today. The open question city-west-dorsoduro-dogana-belvedere-height already lists the belvedere for c. 1729 to Today.",
+    "it": "Il belvedere della Dogana da Mar con gli atlanti e la Fortuna sta sulla punta solo nel 1729 circa. Dal 1846 a oggi la punta ha i tetti dei magazzini e nessuna torre, benché la sua scheda dati il complesso al 1682 e la torre esista ancora. La questione aperta city-west-dorsoduro-dogana-belvedere-height elenca già il belvedere dal 1729 circa a oggi."
+   },
+   "fix": {
+    "en": "Not a bake input: src/reconstruction.js adds the model only when the edition is doganaEvidence.edition (c1729). Draw it in every edition from c. 1729 to Today (src/dogana-c1729.js, src/dogana-c1729-evidence.js) on the warehouse height of each edition, with the dogana-c1729-base stock kept under it.",
+    "it": "Non è un dato dell’elaborazione: src/reconstruction.js aggiunge il modello solo quando l’edizione è doganaEvidence.edition (c1729). Disegnarlo in ogni edizione dal 1729 circa a oggi (src/dogana-c1729.js, src/dogana-c1729-evidence.js) sull’altezza dei magazzini di ciascuna edizione, mantenendo sotto il volume dogana-c1729-base."
+   }
+  },
+  {
+   "id": "circular-landmark-masks",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": [
+    "broken-frontage"
+   ],
+   "stops": [
+    "04-san-stae",
+    "11-salute",
+    "16-redentore"
+   ],
+   "editions": [
+    "1913",
+    "1997",
+    "today"
+   ],
+   "featureIds": [
+    "osm-19269730-0dea2483dbda9d5b",
+    "osm-19269730-851620fa213be462",
+    "osm-19269730-6bfe1bc016e5b557",
+    "osm-23828290-631e6af086a09453",
+    "osm-19269850-a0fa32e2eb24a983",
+    "osm-1388010670-43eb866cb603c690",
+    "giudecca-building-osm-138803429"
+   ],
+   "cameras": [
+    "?era=1997&place=san-stae&view=3d&cam=12.33064,45.44132,17.50,55.0,230.0",
+    "?era=1997&place=santa-maria-della-salute&view=3d&cam=12.33520,45.43050,17.60,0.0,0.0",
+    "?era=today&place=il-redentore&view=3d&cam=12.33238,45.42495,17.80,0.0,0.0",
+    "?era=1997&place=il-redentore&view=3d&cam=12.33238,45.42495,16.90,55.0,300.0"
+   ],
+   "what": {
+    "en": "The clearances round three detailed sites are circles, so the neighbouring buildings they cut keep concave arcs that read as curved walls from the saved approaches. San Stae (22 m): osm-19269730-0dea2483dbda9d5b in 1997 and Today. Salute (39 m): osm-19269730-851620fa213be462 across the Rio della Salute and osm-19269730-6bfe1bc016e5b557 to the east, in 1997 and Today. Redentore (34 m): osm-23828290-631e6af086a09453, osm-19269850-a0fa32e2eb24a983 and osm-1388010670-43eb866cb603c690 round the friary in 1913, 1997 and Today. In 1997 the Giudecca scene building giudecca-building-osm-138803429, 17 m from the Redentore centre, is not cleared and stands against the church’s east flank, which is open ground in 1913 and Today.",
+    "it": "Gli sgomberi intorno a tre siti di dettaglio sono cerchi, per cui gli edifici vicini che tagliano conservano archi concavi che dagli avvicinamenti salvati si leggono come muri curvi. San Stae (22 m): osm-19269730-0dea2483dbda9d5b nel 1997 e oggi. Salute (39 m): osm-19269730-851620fa213be462 oltre il rio della Salute e osm-19269730-6bfe1bc016e5b557 a est, nel 1997 e oggi. Redentore (34 m): osm-23828290-631e6af086a09453, osm-19269850-a0fa32e2eb24a983 e osm-1388010670-43eb866cb603c690 intorno al convento nel 1913, nel 1997 e oggi. Nel 1997 l’edificio della scena della Giudecca giudecca-building-osm-138803429, a 17 m dal centro del Redentore, non è sgomberato e si appoggia al fianco est della chiesa, che nel 1913 e oggi è terreno libero."
+   },
+   "fix": {
+    "en": "Replace the buffered points for San Stae, the Salute and the Redentore in the cutouts of extract_buildings() in scripts/city-geography.py, and the matching circles in landmarkMasks of research/data/period-city/post-1997.json, with each model’s footprint plus a small margin, as research/data/period-city/rialto-cutout.json does for the Rialto. Apply the Redentore footprint to the 1997 Giudecca scene too (research/data/giudecca-1997.json or scripts/giudecca_1997.py).",
+    "it": "Sostituire i punti con buffer di San Stae, della Salute e del Redentore negli sgomberi di extract_buildings() in scripts/city-geography.py, e i cerchi corrispondenti in landmarkMasks di research/data/period-city/post-1997.json, con l’impronta di ciascun modello più un piccolo margine, come fa research/data/period-city/rialto-cutout.json per Rialto. Applicare l’impronta del Redentore anche alla scena della Giudecca del 1997 (research/data/giudecca-1997.json o scripts/giudecca_1997.py)."
+   }
+  },
+  {
+   "id": "ordinary-bridges-c1729-1997",
+   "severity": "medium",
+   "confidence": "high",
+   "kind": [
+    "missing-landing"
+   ],
+   "stops": [
+    "15-zitelle",
+    "16-redentore",
+    "19-arsenale-entrance"
+   ],
+   "editions": [
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997"
+   ],
+   "featureIds": [
+    "basemap transportation class bridge (Riva degli Schiavoni crossings: Paglia, Vin, Pietà, Sepolcro, Ca’ di Dio; Giudecca fondamenta crossings)"
+   ],
+   "cameras": [
+    "?era=1846&place=arsenale&view=3d&cam=12.34700,45.43300,17.80,50.0,15.0",
+    "?era=1997&place=arsenale&view=3d&cam=12.34700,45.43300,17.80,50.0,15.0"
+   ],
+   "what": {
+    "en": "Ordinary bridges are drawn only in 1500 (the woodcut set) and Today (the basemap). From c. 1729 to 1997 the rio mouths seen along the Riva degli Schiavoni and the Giudecca fondamenta are open water: the quays stop at both banks with no crossing, so the waterfront walk breaks at each rio when switching from Today to 1997 at the same camera. The detailed bridges (Rialto, Accademia, Guglie, Arsenale entrance, Scalzi, Costituzione) are drawn in their editions.",
+    "it": "I ponti ordinari sono disegnati solo nel 1500 (l’insieme della veduta) e oggi (la mappa di base). Dal 1729 circa al 1997 gli sbocchi dei rii osservati lungo la riva degli Schiavoni e le fondamenta della Giudecca sono acqua aperta: le rive si interrompono sulle due sponde senza attraversamento, per cui passando da oggi al 1997 con la stessa inquadratura il percorso lungo l’acqua si spezza a ogni rio. I ponti di dettaglio (Rialto, Accademia, Guglie, ingresso dell’Arsenale, Scalzi, Costituzione) sono disegnati nelle loro edizioni."
+   },
+   "fix": {
+    "en": "An evidence task rather than a bake fault: a dated ordinary-bridge reading for c. 1729 to 1997 on the model of research/data/period-city/bridges-1500/ (Ughi, the 1808 cadastre, the 1846 plan and the 1997 orthophoto), drawn by the same layer in src/city-style.js. Until then the coordinator may record the absence as an open question in research/directory/gaps/.",
+    "it": "Più un compito di documentazione che un difetto dell’elaborazione: una lettura datata dei ponti ordinari dal 1729 circa al 1997 sul modello di research/data/period-city/bridges-1500/ (Ughi, catasto del 1808, pianta del 1846 e ortofoto del 1997), disegnata dallo stesso strato in src/city-style.js. Nel frattempo il coordinatore può registrare l’assenza come questione aperta in research/directory/gaps/."
+   }
+  },
+  {
+   "id": "bell-tower-roof-overlap",
+   "severity": "low",
+   "confidence": "medium",
+   "kind": [
+    "interpenetration"
+   ],
+   "stops": [
+    "11-salute"
+   ],
+   "editions": [
+    "1997",
+    "today"
+   ],
+   "featureIds": [
+    "campanile-epfl1808-15819",
+    "osm-20717560-38a9d00bae9546e7"
+   ],
+   "cameras": [
+    "?era=1997&place=santa-maria-della-salute&view=3d&cam=12.33520,45.43050,17.60,0.0,0.0"
+   ],
+   "what": {
+    "en": "A wall-overlap scan of the z16 tiles under the route found one interpenetration between unrelated buildings: about 9 m² of the 13.5 m building osm-20717560-38a9d00bae9546e7 lies inside the 31.3 m bell tower campanile-epfl1808-15819 (12.33608, 45.43298) in 1997 and Today, so its roof runs into the shaft. It is hard to see from the route cameras.",
+    "it": "Un controllo delle sovrapposizioni dei muri nelle tessere z16 sotto il percorso ha trovato una sola compenetrazione tra edifici distinti: circa 9 m² dell’edificio di 13,5 m osm-20717560-38a9d00bae9546e7 cadono dentro il campanile di 31,3 m campanile-epfl1808-15819 (12.33608, 45.43298) nel 1997 e oggi, per cui il suo tetto entra nella canna. Dalle inquadrature del percorso si vede appena."
+   },
+   "fix": {
+    "en": "Subtract the bell tower footprint from the ordinary outlines of editions 6 and 7 where scripts/city-geography.py adds the campanile parts (the campanile-epfl1808 block).",
+    "it": "Sottrarre l’impronta del campanile dalle sagome ordinarie delle edizioni 6 e 7 dove scripts/city-geography.py aggiunge le parti dei campanili (il blocco campanile-epfl1808)."
+   }
+  }
+ ],
+ "stops": [
+  {
+   "id": "01-santa-lucia",
+   "name": "Santa Lucia and the station quay",
+   "place": "santa-lucia",
+   "camera": {
+    "center": [
+     12.3208,
+     45.4405
+    ],
+    "zoom": 16.9,
+    "pitch": 55,
+    "bearing": 40
+   },
+   "url": "?era=1500&place=santa-lucia&view=3d&cam=12.32080,45.44050,16.90,55.0,40.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "port-railway-through-water-and-houses"
+   ]
+  },
+  {
+   "id": "02-scalzi",
+   "name": "Ponte degli Scalzi",
+   "place": "ponte-degli-scalzi",
+   "camera": {
+    "center": [
+     12.3227,
+     45.441
+    ],
+    "zoom": 17.2,
+    "pitch": 55,
+    "bearing": 60
+   },
+   "url": "?era=1500&place=ponte-degli-scalzi&view=3d&cam=12.32270,45.44100,17.20,55.0,60.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "03-san-geremia",
+   "name": "San Geremia and the Cannaregio mouth",
+   "place": "ponte-delle-guglie",
+   "camera": {
+    "center": [
+     12.325,
+     45.4418
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 75
+   },
+   "url": "?era=1500&place=ponte-delle-guglie&view=3d&cam=12.32500,45.44180,17.00,55.0,75.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "04-san-stae",
+   "name": "Fondaco dei Turchi and San Stae",
+   "place": "san-stae",
+   "camera": {
+    "center": [
+     12.329,
+     45.4414
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 95
+   },
+   "url": "?era=1500&place=san-stae&view=3d&cam=12.32900,45.44140,17.00,55.0,95.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "circular-landmark-masks"
+   ]
+  },
+  {
+   "id": "05-ca-d-oro",
+   "name": "Ca’ Pesaro and Ca’ d’Oro",
+   "place": "ca-d-oro",
+   "camera": {
+    "center": [
+     12.3328,
+     45.4406
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 140
+   },
+   "url": "?era=1500&place=ca-d-oro&view=3d&cam=12.33280,45.44060,17.00,55.0,140.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "06-rialto",
+   "name": "Rialto",
+   "place": "ponte-di-rialto",
+   "camera": {
+    "center": [
+     12.3357,
+     45.4385
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 190
+   },
+   "url": "?era=1500&place=ponte-di-rialto&view=3d&cam=12.33570,45.43850,17.00,55.0,190.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "07-san-silvestro",
+   "name": "Riva del Vin and San Silvestro to Sant’Angelo",
+   "place": "ponte-di-rialto",
+   "camera": {
+    "center": [
+     12.3335,
+     45.4365
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 225
+   },
+   "url": "?era=1500&place=ponte-di-rialto&view=3d&cam=12.33350,45.43650,17.00,55.0,225.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "08-volta",
+   "name": "The volta: Ca’ Foscari and Palazzo Balbi",
+   "place": "ca-rezzonico",
+   "camera": {
+    "center": [
+     12.328,
+     45.4348
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 235
+   },
+   "url": "?era=1500&place=ca-rezzonico&view=3d&cam=12.32800,45.43480,17.00,55.0,235.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "09-rezzonico",
+   "name": "Ca’ Rezzonico and Palazzo Grassi",
+   "place": "ca-rezzonico",
+   "camera": {
+    "center": [
+     12.3275,
+     45.4332
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 175
+   },
+   "url": "?era=1500&place=ca-rezzonico&view=3d&cam=12.32750,45.43320,17.00,55.0,175.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "10-accademia",
+   "name": "Ponte dell’Accademia",
+   "place": "ponte-dell-accademia",
+   "camera": {
+    "center": [
+     12.3289,
+     45.4317
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 95
+   },
+   "url": "?era=1500&place=ponte-dell-accademia&view=3d&cam=12.32890,45.43170,17.00,55.0,95.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "11-salute",
+   "name": "Santa Maria della Salute",
+   "place": "santa-maria-della-salute",
+   "camera": {
+    "center": [
+     12.3335,
+     45.4312
+    ],
+    "zoom": 16.9,
+    "pitch": 55,
+    "bearing": 95
+   },
+   "url": "?era=1500&place=santa-maria-della-salute&view=3d&cam=12.33350,45.43120,16.90,55.0,95.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "dogana-belvedere-only-c1729",
+    "circular-landmark-masks",
+    "bell-tower-roof-overlap"
+   ]
+  },
+  {
+   "id": "12-dogana",
+   "name": "Punta della Dogana and the canal mouth",
+   "place": "punta-della-dogana",
+   "camera": {
+    "center": [
+     12.336,
+     45.431
+    ],
+    "zoom": 16.8,
+    "pitch": 55,
+    "bearing": 95
+   },
+   "url": "?era=1500&place=punta-della-dogana&view=3d&cam=12.33600,45.43100,16.80,55.0,95.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "dogana-belvedere-only-c1729"
+   ]
+  },
+  {
+   "id": "13-basin",
+   "name": "San Marco basin and the Molo",
+   "place": "piazza-san-marco",
+   "camera": {
+    "center": [
+     12.3405,
+     45.4318
+    ],
+    "zoom": 16.4,
+    "pitch": 55,
+    "bearing": 345
+   },
+   "url": "?era=1500&place=piazza-san-marco&view=3d&cam=12.34050,45.43180,16.40,55.0,345.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "14-san-giorgio",
+   "name": "San Giorgio Maggiore across the basin",
+   "place": "san-giorgio-maggiore",
+   "camera": {
+    "center": [
+     12.342,
+     45.4305
+    ],
+    "zoom": 16.4,
+    "pitch": 55,
+    "bearing": 175
+   },
+   "url": "?era=1500&place=san-giorgio-maggiore&view=3d&cam=12.34200,45.43050,16.40,55.0,175.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "15-zitelle",
+   "name": "Le Zitelle from the Giudecca canal",
+   "place": "le-zitelle",
+   "camera": {
+    "center": [
+     12.3392,
+     45.4278
+    ],
+    "zoom": 16.9,
+    "pitch": 55,
+    "bearing": 185
+   },
+   "url": "?era=1500&place=le-zitelle&view=3d&cam=12.33920,45.42780,16.90,55.0,185.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "ordinary-bridges-c1729-1997"
+   ],
+   "checked": {
+    "en": "The ordinary outline osm-19269850-175f98d4d669b13d overlaps the Zitelle church body and drum by 74 and 180 m². This is by design (research/data/period-city/zitelle-ctrn.json draws them above the outline of the church and its wings), and the lower roof stays inside the taller volumes, so no double roof shows.",
+    "it": "La sagoma ordinaria osm-19269850-175f98d4d669b13d si sovrappone per 74 e 180 m² al corpo della chiesa delle Zitelle e al tamburo. È voluto (research/data/period-city/zitelle-ctrn.json li disegna sopra la sagoma della chiesa e delle ali), e il tetto più basso resta dentro i volumi più alti, per cui non si vede un doppio tetto."
+   }
+  },
+  {
+   "id": "16-redentore",
+   "name": "Il Redentore from the Giudecca canal",
+   "place": "il-redentore",
+   "camera": {
+    "center": [
+     12.3324,
+     45.4262
+    ],
+    "zoom": 16.9,
+    "pitch": 55,
+    "bearing": 185
+   },
+   "url": "?era=1500&place=il-redentore&view=3d&cam=12.33240,45.42620,16.90,55.0,185.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "circular-landmark-masks",
+    "ordinary-bridges-c1729-1997"
+   ]
+  },
+  {
+   "id": "17-stucky",
+   "name": "Molino Stucky and the west Giudecca",
+   "place": "sacca-fisola",
+   "camera": {
+    "center": [
+     12.3195,
+     45.4283
+    ],
+    "zoom": 16.8,
+    "pitch": 55,
+    "bearing": 200
+   },
+   "url": "?era=1500&place=sacca-fisola&view=3d&cam=12.31950,45.42830,16.80,55.0,200.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "molino-stucky-missing-1997"
+   ]
+  },
+  {
+   "id": "18-sacca-fisola",
+   "name": "Sacca Fisola",
+   "place": "sacca-fisola",
+   "camera": {
+    "center": [
+     12.3144,
+     45.428
+    ],
+    "zoom": 16.4,
+    "pitch": 55,
+    "bearing": 185
+   },
+   "url": "?era=1500&place=sacca-fisola&view=3d&cam=12.31440,45.42800,16.40,55.0,185.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "19-arsenale-entrance",
+   "name": "Arsenale water entrance and Porta Magna",
+   "place": "arsenale",
+   "camera": {
+    "center": [
+     12.3494,
+     45.434
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 20
+   },
+   "url": "?era=1500&place=arsenale&view=3d&cam=12.34940,45.43400,17.00,55.0,20.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": [
+    "ordinary-bridges-c1729-1997"
+   ],
+   "checked": {
+    "en": "No crossing at the water entrance in 1846, as the open question city-east-arsenale-crossings-1846-1913 records.",
+    "it": "Nessun ponte all’ingresso acqueo nel 1846, come registra la questione aperta city-east-arsenale-crossings-1846-1913."
+   }
+  },
+  {
+   "id": "20-arsenale-basins",
+   "name": "Arsenale basins",
+   "place": "arsenale",
+   "camera": {
+    "center": [
+     12.3545,
+     45.4352
+    ],
+    "zoom": 16.3,
+    "pitch": 55,
+    "bearing": 35
+   },
+   "url": "?era=1500&place=arsenale&view=3d&cam=12.35450,45.43520,16.30,55.0,35.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  },
+  {
+   "id": "21-corderie",
+   "name": "Corderie della Tana",
+   "place": "arsenale",
+   "camera": {
+    "center": [
+     12.353,
+     45.4328
+    ],
+    "zoom": 17,
+    "pitch": 55,
+    "bearing": 50
+   },
+   "url": "?era=1500&place=arsenale&view=3d&cam=12.35300,45.43280,17.00,55.0,50.0",
+   "editions": [
+    "1500",
+    "c1729",
+    "1846",
+    "c1863",
+    "c1886",
+    "1913",
+    "1997",
+    "today"
+   ],
+   "sameCamera": true,
+   "framePairsChanged": 0,
+   "findings": "none"
+  }
+ ],
+ "landmarks": [
+  {
+   "site": "ponte-di-rialto",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.33593,
+       45.43804
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 22
+     },
+     "url": "?era=1500&place=ponte-di-rialto&view=3d&cam=12.33593,45.43804,17.50,55.0,22.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.33593,
+       45.43804
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 142
+     },
+     "url": "?era=1500&place=ponte-di-rialto&view=3d&cam=12.33593,45.43804,17.50,55.0,142.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33593,
+       45.43804
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 262
+     },
+     "url": "?era=1500&place=ponte-di-rialto&view=3d&cam=12.33593,45.43804,17.50,55.0,262.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33593,
+       45.43804
+      ],
+      "zoom": 17.5,
+      "pitch": 20,
+      "bearing": 252
+     },
+     "url": "?era=1997&place=ponte-di-rialto&view=3d&cam=12.33593,45.43804,17.50,20.0,252.0",
+     "editions": [
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": "none"
+  },
+  {
+   "site": "ponte-dell-accademia",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.32891,
+       45.43166
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 298
+     },
+     "url": "?era=1500&place=ponte-dell-accademia&view=3d&cam=12.32891,45.43166,17.50,55.0,298.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.32891,
+       45.43166
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 58
+     },
+     "url": "?era=1500&place=ponte-dell-accademia&view=3d&cam=12.32891,45.43166,17.50,55.0,58.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.32891,
+       45.43166
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 178
+     },
+     "url": "?era=1500&place=ponte-dell-accademia&view=3d&cam=12.32891,45.43166,17.50,55.0,178.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": "none"
+  },
+  {
+   "site": "campanile-di-san-marco",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.33905,
+       45.43404
+      ],
+      "zoom": 16.25,
+      "pitch": 45,
+      "bearing": 65
+     },
+     "url": "?era=1500&place=campanile-di-san-marco&view=3d&cam=12.33905,45.43404,16.25,45.0,65.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.33905,
+       45.43404
+      ],
+      "zoom": 16.25,
+      "pitch": 55,
+      "bearing": 100
+     },
+     "url": "?era=1500&place=campanile-di-san-marco&view=3d&cam=12.33905,45.43404,16.25,55.0,100.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33905,
+       45.43404
+      ],
+      "zoom": 16.25,
+      "pitch": 55,
+      "bearing": 220
+     },
+     "url": "?era=1500&place=campanile-di-san-marco&view=3d&cam=12.33905,45.43404,16.25,55.0,220.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": "none"
+  },
+  {
+   "site": "santa-maria-della-salute",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.33472,
+       45.43057
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 80
+     },
+     "url": "?era=1500&place=santa-maria-della-salute&view=3d&cam=12.33472,45.43057,16.90,55.0,80.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.33472,
+       45.43057
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 200
+     },
+     "url": "?era=1500&place=santa-maria-della-salute&view=3d&cam=12.33472,45.43057,16.90,55.0,200.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33472,
+       45.43057
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 320
+     },
+     "url": "?era=1500&place=santa-maria-della-salute&view=3d&cam=12.33472,45.43057,16.90,55.0,320.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": [
+    "dogana-belvedere-only-c1729",
+    "circular-landmark-masks"
+   ]
+  },
+  {
+   "site": "san-stae",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.33064,
+       45.44132
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 110
+     },
+     "url": "?era=1500&place=san-stae&view=3d&cam=12.33064,45.44132,17.50,55.0,110.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.33064,
+       45.44132
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 230
+     },
+     "url": "?era=1500&place=san-stae&view=3d&cam=12.33064,45.44132,17.50,55.0,230.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33064,
+       45.44132
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 350
+     },
+     "url": "?era=1500&place=san-stae&view=3d&cam=12.33064,45.44132,17.50,55.0,350.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": [
+    "circular-landmark-masks"
+   ]
+  },
+  {
+   "site": "ponte-delle-guglie",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.32546,
+       45.44363
+      ],
+      "zoom": 18,
+      "pitch": 20,
+      "bearing": 25
+     },
+     "url": "?era=1500&place=ponte-delle-guglie&view=3d&cam=12.32546,45.44363,18.00,20.0,25.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.32546,
+       45.44363
+      ],
+      "zoom": 18,
+      "pitch": 55,
+      "bearing": 145
+     },
+     "url": "?era=1500&place=ponte-delle-guglie&view=3d&cam=12.32546,45.44363,18.00,55.0,145.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.32546,
+       45.44363
+      ],
+      "zoom": 18,
+      "pitch": 55,
+      "bearing": 265
+     },
+     "url": "?era=1500&place=ponte-delle-guglie&view=3d&cam=12.32546,45.44363,18.00,55.0,265.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": "none"
+  },
+  {
+   "site": "arsenale",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.350201,
+       45.434836
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 10
+     },
+     "url": "?era=1500&place=arsenale&view=3d&cam=12.35020,45.43484,17.50,55.0,10.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.350201,
+       45.434836
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 130
+     },
+     "url": "?era=1500&place=arsenale&view=3d&cam=12.35020,45.43484,17.50,55.0,130.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.350201,
+       45.434836
+      ],
+      "zoom": 17.5,
+      "pitch": 55,
+      "bearing": 250
+     },
+     "url": "?era=1500&place=arsenale&view=3d&cam=12.35020,45.43484,17.50,55.0,250.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": "none"
+  },
+  {
+   "site": "il-redentore",
+   "approaches": [
+    {
+     "approach": "first",
+     "camera": {
+      "center": [
+       12.33238,
+       45.42495
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 180
+     },
+     "url": "?era=1500&place=il-redentore&view=3d&cam=12.33238,45.42495,16.90,55.0,180.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "second",
+     "camera": {
+      "center": [
+       12.33238,
+       45.42495
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 300
+     },
+     "url": "?era=1500&place=il-redentore&view=3d&cam=12.33238,45.42495,16.90,55.0,300.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    },
+    {
+     "approach": "third",
+     "camera": {
+      "center": [
+       12.33238,
+       45.42495
+      ],
+      "zoom": 16.9,
+      "pitch": 55,
+      "bearing": 60
+     },
+     "url": "?era=1500&place=il-redentore&view=3d&cam=12.33238,45.42495,16.90,55.0,60.0",
+     "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+     ],
+     "sameCamera": true,
+     "framePairsChanged": 0
+    }
+   ],
+   "findings": [
+    "circular-landmark-masks"
+   ]
+  }
+ ],
+ "notFound": {
+  "en": "Overlapping or doubled water, gaps between tiles, floating or sunken bridge ends and landings, z-fighting or flicker, and features shown before their dates (the Accademia from c. 1863, the Redentore from c. 1729) were looked for at every stop and approach and not found.",
+  "it": "Acque sovrapposte o doppie, fessure tra tessere, testate di ponti e approdi sospesi o affondati, conflitti di profondità o sfarfallio, ed elementi mostrati prima della loro data (l’Accademia dal 1863 circa, il Redentore dal 1729 circa) sono stati cercati in ogni tappa e avvicinamento e non sono stati trovati."
+ }
+}
