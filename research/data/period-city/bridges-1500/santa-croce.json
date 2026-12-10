@@ -1,0 +1,44 @@
+{
+  "$comment": "Ordinary bridges of santa-croce in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
+  "area": "santa-croce",
+  "edition": "1500",
+  "bridges": [],
+  "holds": [
+    {
+      "id": "vpc-2297",
+      "name": "Ponte dell'Anatomia",
+      "vpc": "2297",
+      "pixel": [
+        791,
+        524
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The canal is drawn beside the VPC position, but no crossing on it can be read at this point.",
+        "it": "Il rio è disegnato accanto alla posizione VPC, ma in questo punto non vi si legge alcun attraversamento."
+      },
+      "candidates": [
+        5570865952
+      ]
+    },
+    {
+      "id": "vpc-2298",
+      "name": "Ponte de le Oche",
+      "vpc": "2298",
+      "pixel": [
+        795,
+        548
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The canal is drawn beside the VPC position, but no crossing on it can be read at this point.",
+        "it": "Il rio è disegnato accanto alla posizione VPC, ma in questo punto non vi si legge alcun attraversamento."
+      },
+      "candidates": [
+        5570865942
+      ]
+    }
+  ]
+}

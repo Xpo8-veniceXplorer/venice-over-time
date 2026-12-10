@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/items.csv",
+    "title": "VPC_Cartography items (items.csv), commit 319cba7",
+    "creator": "Venice Project Center",
+    "holder": "Venice Project Center (GitHub)",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC0 1.0 per the repository’s licence.",
+      "it": "CC0 1.0 secondo la licenza del repository."
+    },
+    "note": {
+      "en": "The names and layers of the features the Venice Project Center traced on its historical maps. The 1500 bridges use its de’ Barbari bridge layer as a reading list only; every bridge is confirmed on our print.",
+      "it": "Nomi e livelli degli elementi tracciati dal Venice Project Center sulle sue mappe storiche. I ponti del 1500 usano il suo livello dei ponti su de’ Barbari solo come elenco di lettura; ogni ponte è confermato sulla nostra stampa."
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+    "title": "VPC_Cartography placements (placements.csv), commit 319cba7",
+    "creator": "Venice Project Center",
+    "holder": "Venice Project Center (GitHub)",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC0 1.0 per the repository’s licence.",
+      "it": "CC0 1.0 secondo la licenza del repository."
+    },
+    "note": {
+      "en": "The positions of those features on each scanned map, as Web-Mercator coordinates of the image. A scratch affine transfers the 249 de’ Barbari bridges to our proof pixels to find them on our print; the positions never place a bridge.",
+      "it": "Le posizioni di quegli elementi su ciascuna mappa digitalizzata, come coordinate Web-Mercator dell’immagine. Un’affinità di lavoro trasferisce i 249 ponti di de’ Barbari ai pixel della nostra prova per trovarli sulla stampa; le posizioni non collocano mai un ponte."
+    }
+  },
+  {
+    "url": "https://www.conoscerevenezia.it/?p=44140",
+    "title": "Le trattenute sugli stipendi ai tempi della Serenissima",
+    "creator": "Giovanni Malgarotto (Il Gazzettino, 28 July 1923), republished by Conoscere Venezia",
+    "holder": "Conoscere Venezia",
+    "type": "web",
+    "rights": "unverified",
+    "note": {
+      "en": "States that the first Venetian bridges were timber on piles, flat and without steps, that arched stone bridges were begun in 1486, and that laws of 1490, 1495 and 1510 taxed salaries to build them. The 1500 bridges cite it for drawing unread arches as timber without steps.",
+      "it": "Afferma che i primi ponti veneziani erano in legno su pali, piani e senza gradini, che i ponti ad arco in pietra furono avviati nel 1486 e che leggi del 1490, 1495 e 1510 tassarono gli stipendi per costruirli. I ponti del 1500 lo citano per disegnare in legno e senza gradini gli archi di materiale non leggibile."
+    }
+  }
+]

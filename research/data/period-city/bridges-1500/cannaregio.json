@@ -1,0 +1,773 @@
+{
+  "$comment": "Ordinary bridges of cannaregio in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
+  "area": "cannaregio",
+  "edition": "1500",
+  "bridges": [],
+  "holds": [
+    {
+      "id": "vpc-159",
+      "name": "Ponte S. Alvise",
+      "vpc": "159",
+      "pixel": [
+        987,
+        363
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "The same polygon as VPC item 150, recorded once there.",
+        "it": "Lo stesso poligono della voce VPC 150, registrato una sola volta lì."
+      }
+    },
+    {
+      "id": "vpc-179",
+      "name": "Ponte S. Antonio",
+      "vpc": "179",
+      "pixel": [
+        998,
+        450
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "The same polygon as VPC item 175, recorded once there.",
+        "it": "Lo stesso poligono della voce VPC 175, registrato una sola volta lì."
+      }
+    },
+    {
+      "id": "vpc-184",
+      "name": "Ponte dei Mori",
+      "vpc": "184",
+      "pixel": [
+        1060,
+        413
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "The same polygon as VPC item 173, recorded once there.",
+        "it": "Lo stesso poligono della voce VPC 173, registrato una sola volta lì."
+      }
+    },
+    {
+      "id": "vpc-187",
+      "name": "Ponte de la Madona de l'Orto",
+      "vpc": "187",
+      "pixel": [
+        1060,
+        413
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "The same polygon as VPC item 173, recorded once there.",
+        "it": "Lo stesso poligono della voce VPC 173, registrato una sola volta lì."
+      }
+    },
+    {
+      "id": "vpc-459",
+      "name": "Ponte Cristo",
+      "vpc": "459",
+      "pixel": [
+        1481,
+        675
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "The same polygon as VPC item 461, recorded once there.",
+        "it": "Lo stesso poligono della voce VPC 461, registrato una sola volta lì."
+      }
+    },
+    {
+      "id": "vpc-181",
+      "name": "Ponte delle Guglie",
+      "vpc": "181",
+      "pixel": [
+        715,
+        406
+      ],
+      "pixelSource": "vpc",
+      "reason": "landmark",
+      "note": {
+        "en": "Drawn as a landmark in 1500 (src/city-landmarks.js), so the layer of ordinary bridges leaves it out. The VPC position falls on the bell tower of San Geremia.",
+        "it": "Nel 1500 è disegnato come monumento (src/city-landmarks.js), quindi lo strato dei ponti comuni lo esclude. La posizione VPC cade sul campanile di San Geremia."
+      }
+    },
+    {
+      "id": "vpc-148",
+      "name": "Ponte Diedo",
+      "vpc": "148",
+      "pixel": [
+        1010,
+        434
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-149",
+      "name": "Ponte Ubaldo Belli",
+      "vpc": "149",
+      "pixel": [
+        1122,
+        483
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      },
+      "candidates": [
+        5557139952
+      ]
+    },
+    {
+      "id": "vpc-150",
+      "name": "Ponte S. Alvise",
+      "vpc": "150",
+      "pixel": [
+        987,
+        363
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "An arch may be drawn about 20 px north of the VPC position, in front of the church the woodcut labels S. aluise, but it is not clear enough to record.",
+        "it": "Circa 20 px a nord della posizione VPC, davanti alla chiesa che la xilografia indica come S. aluise, potrebbe esserci un arco, ma non è abbastanza leggibile da registrarlo."
+      }
+    },
+    {
+      "id": "vpc-152",
+      "name": "Ponte Piano va in Ruga",
+      "vpc": "152",
+      "pixel": [
+        1273,
+        501
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-153",
+      "name": "Bridges del Ghetto Vecchio",
+      "vpc": "153",
+      "pixel": [
+        780,
+        371
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-154",
+      "name": "Ponte S. Andrea",
+      "vpc": "154",
+      "pixel": [
+        1303,
+        493
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-157",
+      "name": "Ponte de l'Abazia",
+      "vpc": "157",
+      "pixel": [
+        1214,
+        458
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-160",
+      "name": "Ponte del Piovan o del Volto",
+      "vpc": "160",
+      "pixel": [
+        1469,
+        632
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        5564471722
+      ]
+    },
+    {
+      "id": "vpc-161",
+      "name": "Ponte SS. Apostili",
+      "vpc": "161",
+      "pixel": [
+        1298,
+        580
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-162",
+      "name": "Ponte de Gesuiti",
+      "vpc": "162",
+      "pixel": [
+        1436,
+        525
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "VPC names two polygons 55 px apart (items 162 and 172) after the one present-day Ponte dei Gesuiti; no bridge can be read at either.",
+        "it": "Il VPC dà il nome dell’unico ponte dei Gesuiti attuale a due poligoni distanti 55 px (voci 162 e 172); in nessuno dei due si legge un ponte."
+      },
+      "candidates": [
+        5595548452
+      ]
+    },
+    {
+      "id": "vpc-163",
+      "name": "Ponte Privato va al civico 5514",
+      "vpc": "163",
+      "pixel": [
+        1446,
+        587
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-164",
+      "name": "Ponte Priuli ai Cavalletti",
+      "vpc": "164",
+      "pixel": [
+        1191,
+        479
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-165",
+      "name": "Ponte dei Sartori",
+      "vpc": "165",
+      "pixel": [
+        1407,
+        534
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        5602669492
+      ]
+    },
+    {
+      "id": "vpc-166",
+      "name": "Ponte Privato va al civico 2205",
+      "vpc": "166",
+      "pixel": [
+        1010,
+        462
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-167",
+      "name": "Ponte de la Sacca de la Misercordia",
+      "vpc": "167",
+      "pixel": [
+        1125,
+        412
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-168",
+      "name": "Ponte de la Saponete",
+      "vpc": "168",
+      "pixel": [
+        577,
+        348
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-169",
+      "name": "Ponte dei Lustraferi",
+      "vpc": "169",
+      "pixel": [
+        917,
+        383
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-170",
+      "name": "Ponte Noris",
+      "vpc": "170",
+      "pixel": [
+        1442,
+        580
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        5564471762
+      ]
+    },
+    {
+      "id": "vpc-171",
+      "name": "Ponte S. Caterina",
+      "vpc": "171",
+      "pixel": [
+        1311,
+        485
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      },
+      "candidates": [
+        5595542922
+      ]
+    },
+    {
+      "id": "vpc-172",
+      "name": "Ponte dei Gesuiti",
+      "vpc": "172",
+      "pixel": [
+        1381,
+        505
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        5595548452
+      ]
+    },
+    {
+      "id": "vpc-173",
+      "name": "Ponte dei Mori",
+      "vpc": "173",
+      "pixel": [
+        1060,
+        413
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-174",
+      "name": "Ponto Privato va al civico 2601/A",
+      "vpc": "174",
+      "pixel": [
+        959,
+        397
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-175",
+      "name": "Ponte S. Antonio",
+      "vpc": "175",
+      "pixel": [
+        997,
+        450
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-176",
+      "name": "Ponte dei Muti",
+      "vpc": "176",
+      "pixel": [
+        1156,
+        441
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-177",
+      "name": "Ponte Priuli",
+      "vpc": "177",
+      "pixel": [
+        1261,
+        499
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-178",
+      "name": "Ponte de l'Aseo",
+      "vpc": "178",
+      "pixel": [
+        908,
+        383
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-182",
+      "name": "Ponte de la Torete",
+      "vpc": "182",
+      "pixel": [
+        818,
+        352
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-183",
+      "name": "Ponte de la Madona de l'Orto",
+      "vpc": "183",
+      "pixel": [
+        1125,
+        411
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-185",
+      "name": "Ponte Storto",
+      "vpc": "185",
+      "pixel": [
+        902,
+        450
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-186",
+      "name": "Ponte Pasqualigo",
+      "vpc": "186",
+      "pixel": [
+        1066,
+        481
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-189",
+      "name": "Ponte S. Canzian",
+      "vpc": "189",
+      "pixel": [
+        1387,
+        582
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        5558474002
+      ]
+    },
+    {
+      "id": "vpc-190",
+      "name": "Ponte de l'Anconeta",
+      "vpc": "190",
+      "pixel": [
+        912,
+        428
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      },
+      "candidates": [
+        5557016652
+      ]
+    },
+    {
+      "id": "vpc-2291",
+      "name": "Ponte de Tre Archi",
+      "vpc": "2291",
+      "pixel": [
+        589,
+        349
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
+        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+      }
+    },
+    {
+      "id": "vpc-457",
+      "name": "Ponte de la Panada",
+      "vpc": "457",
+      "pixel": [
+        1508,
+        637
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-458",
+      "name": "Ponte de la Erbe",
+      "vpc": "458",
+      "pixel": [
+        1488,
+        663
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      },
+      "candidates": [
+        4478750362
+      ]
+    },
+    {
+      "id": "vpc-460",
+      "name": "Ponte S. G. Grisostomo",
+      "vpc": "460",
+      "pixel": [
+        1335,
+        616
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-461",
+      "name": "Ponte del Cristo",
+      "vpc": "461",
+      "pixel": [
+        1480,
+        676
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-462",
+      "name": "Ponte Marcello",
+      "vpc": "462",
+      "pixel": [
+        1492,
+        699
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-151",
+      "name": "Ponte del Forno",
+      "vpc": "151",
+      "pixel": [
+        987,
+        363
+      ],
+      "pixelSource": "vpc",
+      "reason": "vpc-misidentified",
+      "note": {
+        "en": "VPC gives this polygon three names. The present-day Ponte del Forno (5561227452) is 158 m from the Ponte de Sant’Alvise that the other two name, so one polygon cannot be both.",
+        "it": "Il VPC dà tre nomi a questo poligono. L’attuale ponte del Forno (5561227452) dista 158 m dal ponte de Sant’Alvise indicato dagli altri due, quindi un solo poligono non può essere entrambi."
+      }
+    },
+    {
+      "id": "vpc-156",
+      "name": "Ponte Loredan",
+      "vpc": "156",
+      "pixel": [
+        920,
+        362
+      ],
+      "pixelSource": "vpc",
+      "reason": "vpc-misidentified",
+      "note": {
+        "en": "No present-day bridge has this name; the basemap match is a campiello. VPC gives the same polygon a second name, Ponte de la Malvasia (item 158).",
+        "it": "Nessun ponte attuale porta questo nome; la corrispondenza nella mappa di base è un campiello. Il VPC dà allo stesso poligono un secondo nome, ponte de la Malvasia (voce 158)."
+      }
+    },
+    {
+      "id": "vpc-158",
+      "name": "Ponte de la Malvasia",
+      "vpc": "158",
+      "pixel": [
+        920,
+        362
+      ],
+      "pixelSource": "vpc",
+      "reason": "vpc-misidentified",
+      "note": {
+        "en": "The present-day Ponte de la Malvasia (5563108252) is near San Zulian in San Marco, about 1 km from this polygon in northern Cannaregio.",
+        "it": "L’attuale ponte de la Malvasia (5563108252) è presso San Zulian, a San Marco, a circa 1 km da questo poligono nel nord di Cannaregio."
+      }
+    },
+    {
+      "id": "vpc-180",
+      "name": "Ponte Widmann",
+      "vpc": "180",
+      "pixel": [
+        1456,
+        608
+      ],
+      "pixelSource": "vpc",
+      "reason": "vpc-misidentified",
+      "note": {
+        "en": "The VPC polygon lies on the church of Santa Maria dei Miracoli, not on a canal.",
+        "it": "Il poligono VPC cade sulla chiesa di Santa Maria dei Miracoli, non su un rio."
+      }
+    },
+    {
+      "id": "vpc-188",
+      "name": "Ponte Molin della Stazione Marittima",
+      "vpc": "188",
+      "pixel": [
+        1261,
+        472
+      ],
+      "pixelSource": "vpc",
+      "reason": "vpc-misidentified",
+      "note": {
+        "en": "VPC places this polygon in Cannaregio near Santa Caterina, but the only present-day Ponte Molin (5562877412) is at the Stazione Marittima, about 1.6 km away.",
+        "it": "Il VPC colloca questo poligono a Cannaregio presso Santa Caterina, ma l’unico ponte Molin attuale (5562877412) è alla Stazione Marittima, a circa 1,6 km."
+      }
+    }
+  ]
+}
