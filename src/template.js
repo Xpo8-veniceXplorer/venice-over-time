@@ -2,7 +2,7 @@ import { detailedSiteIds, evidenceEditionIds, featureEvidence } from './city-evi
 import { contributingGuide, repository } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, placesForEra } from './catalog.js'
-import { noticesFile, noticesLabel } from './map-credits.js'
+import { datasetCredits, noticesFile, noticesLabel } from './map-credits.js'
 import { escape, icon, illustration } from './markup.js'
 import { releasePath } from './release-path.js'
 import { researchLink } from './research-links.js'
@@ -59,7 +59,8 @@ export function reader(locale, prefix = '') {
     <p>${link ? `<a href="${link}">${escape(t.map)} · ${escape(era.label)}</a> · ` : ''}${researchLink('place', { place: place.id }, locale)}</p>
     ${observations.map((o) => `<section><h3>${escape(o.dateLabel?.[locale] ?? o.year)} · ${escape(o.title[locale])}</h3><p>${escape(o.text[locale])}</p><a href="${escape(o.url)}">${escape(o.source)}</a>${(o.citations ?? []).map(source => ` <a href="${escape(source.url)}">${escape(source.title[locale])}</a>`).join('')}</section>`).join('')}${datedForms(place, locale, prefix)}</article>`
     }).join('')}</div>
-    <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`
+    <p>${t.osm} · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · ${datasetCredits.map(({ url, credit, licence }) =>
+    `<a href="${url}">${credit[locale]}</a> (<a href="${licence.url}">${licence.name}</a>)`).join(' · ')} · <a href="${prefix}/${noticesFile}">${noticesLabel[locale]}</a></p></section>`
 }
 export function shell(locale, prefix = '') {
   const t = copy[locale]
