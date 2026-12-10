@@ -1,0 +1,434 @@
+{
+  "area": "castello",
+  "edition": "1500",
+  "key": "castello/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9 and I10 recheck · Castello",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I9 changed the dated-change rows of 13 walls and no wall, roof or tile. The Sant’Antonin and San Lio rows give their new grade B with both independent accounts, but San Severo’s row cites Cicogna’s 1829 note, the new primary record, under the label “Primary record or independent corroboration needed”, and the 3 San Francesco di Paola rows print 1604, which only Stringa’s uncited 1604 edition of Sansovino gives. The 3 text-only cards read correctly in both languages.",
+    "it": "I9 ha cambiato le righe dei cambiamenti datati di 13 muri e nessun muro, tetto o tessera. Le righe di Sant’Antonin e di San Lio danno il nuovo grado B con entrambe le fonti indipendenti, ma la riga di San Severo cita la nota di Cicogna del 1829, la nuova fonte primaria, sotto la dicitura «Serve una fonte primaria o una conferma indipendente», e le 3 righe di San Francesco di Paola riportano il 1604, che dà solo l’edizione del Sansovino curata da Stringa nel 1604, non citata. Le 3 schede cambiate solo nel testo si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json",
+  "scope": "The features that the I9 and I10 bakes changed in this row (bake-i9-corrections.json and bake-i10-corrections.json, perRow); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of only the features that the I9 and I10 bakes changed in this row, by a Claude agent (claude-opus-5-5) that built neither bake and wrote none of the row’s earlier review records, on branch recheck-i9-i10-east from edbff342. Read the I9 and I10 bake records (perRow, acceptedRowsTouched, holds), the I9 and I10 sections of research/notes/city/period-city.md, the audit’s second pass of 10 December 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, the continuity route’s finding bell-tower-roof-overlap and test/i10-rebake.test.js. Opened the sources behind each changed date: the encyclopaedia pages the cards cite, the Correr page, the OCR text of Venezia e le sue lagune (1847), vol. 2, part 2, pp. 374 and 398, and Cicogna’s Inscrizioni, vol. 3; for the heights, the two Hallwyl photographs on Wikimedia Commons at 3,840 px and the CTRN records in research/data/ctrn-venice.json.gz. Decoded every z16 building tile and, for I10, the tiles of the same cells at the base commit 23bb810d, and measured outlines, overlaps, strips and roof tiers in the bake’s metric frame on a 0.1–0.2 m grid. Rendered every changed card with featureCard in English and Italian and compared its six grades with the tile’s; sampled 10 text-only cards per row, or all where fewer. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the district cameras of src/review-cameras.js and to close cameras on each changed feature, opening the failing cards by a map click. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dei soli elementi che le elaborazioni I9 e I10 hanno cambiato in questa riga, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle due elaborazioni né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i9-i10-east da edbff342. Letti i registri delle elaborazioni I9 e I10 (perRow, acceptedRowsTouched, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio della verifica del 10 dicembre 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, il rilievo bell-tower-roof-overlap del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti di ogni data cambiata: le pagine dell’enciclopedia citate dalle schede, la pagina del Correr, il testo OCR di Venezia e le sue lagune (1847), vol. 2, parte 2, pp. 374 e 398, e le Inscrizioni di Cicogna, vol. 3; per le altezze, le due fotografie Hallwyl su Wikimedia Commons a 3.840 px e i record CTRN in research/data/ctrn-venice.json.gz. Decodificate tutte le tessere z16 degli edifici e, per I10, le tessere delle stesse celle al commit di base 23bb810d, misurando sagome, sovrapposizioni, strisce e livelli dei tetti nel sistema metrico dell’elaborazione su una griglia di 0,1–0,2 m. Generate con featureCard tutte le schede cambiate, in inglese e in italiano, confrontandone i sei gradi con quelli della tessera; campionate 10 schede cambiate solo nel testo per riga, o tutte dove sono meno. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature di sestiere di src/review-cameras.js e a inquadrature ravvicinate su ogni elemento cambiato, aprendo con un clic sulla mappa le schede che non superano la verifica. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i9": {
+      "datedRows": [
+        {
+          "id": "osm-4101059602-c39ff7ebe8f23baa",
+          "event": "san-francesco-di-paola-rebuilt",
+          "evidenceKey": "e104",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1588",
+          "rangeAfter": "1588–1604",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1588–1604, C, pending. The cited encyclopaedia page gives only 1588 (opened 10 December 2026); the 1604 end comes from Stringa’s 1604 edition of Sansovino, Lib. II, c. 114r, which the card does not cite."
+        },
+        {
+          "id": "osm-8201913272-c7f36ff22039708b",
+          "event": "san-francesco-di-paola-rebuilt",
+          "evidenceKey": "e62",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1588",
+          "rangeAfter": "1588–1604",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1588–1604, C, pending. The cited encyclopaedia page gives only 1588 (opened 10 December 2026); the 1604 end comes from Stringa’s 1604 edition of Sansovino, Lib. II, c. 114r, which the card does not cite."
+        },
+        {
+          "id": "roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7",
+          "event": "san-francesco-di-paola-rebuilt",
+          "evidenceKey": "e75",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1588",
+          "rangeAfter": "1588–1604",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Francesco di Paola (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1588–1604, C, pending. The cited encyclopaedia page gives only 1588 (opened 10 December 2026); the 1604 end comes from Stringa’s 1604 edition of Sansovino, Lib. II, c. 114r, which the card does not cite."
+        },
+        {
+          "id": "osm-19269730-2195750615238f49",
+          "event": "sant-antonin-rebuilt",
+          "evidenceKey": "e31",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1650–1680 (C)",
+          "rangeAfter": "1650–1680 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Sant’Antonin",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 33–34",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 100"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1650–1680, B. The card cites the encyclopaedia, Corner (1758), pp. 33–34, and Selvatico and Lazari (1852), p. 100, under “Two independent sources”."
+        },
+        {
+          "id": "osm-8146268370-0d807a15524e6f1a",
+          "event": "sant-antonin-rebuilt",
+          "evidenceKey": "e31",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1650–1680 (C)",
+          "rangeAfter": "1650–1680 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Sant’Antonin",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 33–34",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 100"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1650–1680, B. The card cites the encyclopaedia, Corner (1758), pp. 33–34, and Selvatico and Lazari (1852), p. 100, under “Two independent sources”."
+        },
+        {
+          "id": "osm-8146268370-efcb2c4c6a788de1",
+          "event": "sant-antonin-rebuilt",
+          "evidenceKey": "e31",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1650–1680 (C)",
+          "rangeAfter": "1650–1680 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Sant’Antonin",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 33–34",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 100"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1650–1680, B. The card cites the encyclopaedia, Corner (1758), pp. 33–34, and Selvatico and Lazari (1852), p. 100, under “Two independent sources”."
+        },
+        {
+          "id": "roof-epfl1808-15774-block-c9d881116028f070",
+          "event": "sant-antonin-rebuilt",
+          "evidenceKey": "e71",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1650–1680 (C)",
+          "rangeAfter": "1650–1680 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Sant’Antonin",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 33–34",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 100"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1650–1680, B. The card cites the encyclopaedia, Corner (1758), pp. 33–34, and Selvatico and Lazari (1852), p. 100, under “Two independent sources”."
+        },
+        {
+          "id": "roof-epfl1808-15774-way-3666-block-c9d881116028f070",
+          "event": "sant-antonin-rebuilt",
+          "evidenceKey": "e71",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1650–1680 (C)",
+          "rangeAfter": "1650–1680 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Sant’Antonin",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 33–34",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 100"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1650–1680, B. The card cites the encyclopaedia, Corner (1758), pp. 33–34, and Selvatico and Lazari (1852), p. 100, under “Two independent sources”."
+        },
+        {
+          "id": "osm-19270230-b1b74a4b85249f89",
+          "event": "san-lio-transformed",
+          "evidenceKey": "e39",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1783 (C)",
+          "rangeAfter": "1783 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Lio",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 115"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1783, B. The card cites the encyclopaedia and Selvatico and Lazari (1852), p. 115, under “Two independent sources”."
+        },
+        {
+          "id": "osm-20717560-100a0b6442de1661",
+          "event": "san-lio-transformed",
+          "evidenceKey": "e39",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1783 (C)",
+          "rangeAfter": "1783 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Lio",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 115"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1783, B. The card cites the encyclopaedia and Selvatico and Lazari (1852), p. 115, under “Two independent sources”."
+        },
+        {
+          "id": "osm-4492680980-958ec7d4c8699d94",
+          "event": "san-lio-transformed",
+          "evidenceKey": "e39",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1783 (C)",
+          "rangeAfter": "1783 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Lio",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 115"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1783, B. The card cites the encyclopaedia and Selvatico and Lazari (1852), p. 115, under “Two independent sources”."
+        },
+        {
+          "id": "roof-epfl1808-15905-way-12713-block-c853fcd7ac5a4731",
+          "event": "san-lio-transformed",
+          "evidenceKey": "e89",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1783 (C)",
+          "rangeAfter": "1783 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Lio",
+            "Pietro Selvatico and Vincenzo Lazari, Guida di Venezia e delle isole circonvicine (1852), p. 115"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1783, B. The card cites the encyclopaedia and Selvatico and Lazari (1852), p. 115, under “Two independent sources”."
+        },
+        {
+          "id": "osm-66393180-280d4d832f960219",
+          "event": "san-severo-demolished",
+          "evidenceKey": "e55",
+          "kinds": [
+            "event-date-grade",
+            "event-source"
+          ],
+          "rangeBefore": "1829 (C)",
+          "rangeAfter": "1829 (B, primary record)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Emmanuele Antonio Cicogna, Delle inscrizioni veneziane, vol. 3, p. 100, note 1, and p. 101"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1829, B, primary record Cicogna, vol. 3, p. 100 (OCR text read: an inscription “levato nel gennajo 1829 al suolo della chiesa che si stava demolendo”, and prisons for political prisoners “primo semestre del 1829”). The card cites Cicogna, but under the label “Primary record or independent corroboration needed” / “Serve una fonte primaria o una conferma indipendente”, which describes an event with neither; Tassini (1872), the independent account the card’s note names, is not cited in the row."
+        }
+      ]
+    },
+    "i10": "No feature of this row changed.",
+    "grades": {
+      "featuresChanged": 16,
+      "cardRendersCompared": 32,
+      "mismatches": 0,
+      "what": "Every feature that I9 or I10 changed in this row (date, grade, event, source, height, geometry and text kinds): the six grades in the English and Italian card header equal the tile’s."
+    },
+    "textSample": {
+      "sampled": "3 of 3",
+      "checks": "Both languages show the I9 wording of the record; no leftover “la unità”, “il 8x%”, “il ottavo”, “dal CTRN”, “1 sagome” or plural “1 … footprints”, and no doubled word; the numbers of the English and Italian notes agree.",
+      "cards": [
+        {
+          "id": "osm-1388002230-3ab07add66575c9e",
+          "record": "b0",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-19269990-8886bd4e0fbc6eb1",
+          "record": "f12",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-19269990-ff131060c0d0b69a",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "failures": [
+    {
+      "feature": [
+        "osm-66393180-280d4d832f960219"
+      ],
+      "edition": "1500",
+      "camera": "/?era=1500&view=3d&cam=12.34346,45.436169,18.00,0.0,0.0",
+      "click": [
+        640,
+        368
+      ],
+      "attribute": "date (dated-change row)",
+      "cause": {
+        "en": "The event now rests on a primary record, Cicogna’s note of 1829, which the card cites, but the row labels it “Primary record or independent corroboration needed”. src/pipeline-evidence.js gives a contemporary-record status only to grade A and a corroborated status only to events in src/event-corroboration.js, so a grade B event with a primary record falls to the lead label. Tassini (1872), the independent account the card’s own note names, is not cited in the row.",
+        "it": "L’evento ora poggia su una fonte primaria, la nota di Cicogna del 1829, che la scheda cita, ma la riga la presenta come «Serve una fonte primaria o una conferma indipendente». src/pipeline-evidence.js assegna lo stato di testimonianza coeva solo al grado A e lo stato di conferma solo agli eventi di src/event-corroboration.js, perciò un evento di grado B con fonte primaria ricade nella dicitura lead. Tassini (1872), la fonte indipendente che la nota stessa della scheda nomina, non è citato nella riga."
+      },
+      "proposedFix": "Give a baked event with an inspected primary record the “Contemporary written record” label whatever its grade (src/pipeline-evidence.js, status), or cite Tassini (1872) beside Cicogna with the corroborated label. No re-bake is needed."
+    },
+    {
+      "feature": [
+        "osm-4101059602-c39ff7ebe8f23baa",
+        "osm-8201913272-c7f36ff22039708b",
+        "roof-epfl1808-15788-way-2197-block-fe36c4f30c84bca7"
+      ],
+      "edition": "1500",
+      "camera": "/?era=1500&view=3d&cam=12.354298,45.432529,18.00,0.0,0.0",
+      "click": [
+        640,
+        368
+      ],
+      "attribute": "date (dated-change row)",
+      "cause": {
+        "en": "The row prints 1588–1604, the range I9 published for san-francesco-di-paola-rebuilt, but cites only the Italian encyclopaedia, which gives 1588; the 1604 end comes from Stringa’s 1604 edition of Sansovino, Lib. II, c. 114r, which the card does not cite.",
+        "it": "La riga riporta 1588–1604, l’intervallo che I9 ha pubblicato per san-francesco-di-paola-rebuilt, ma cita solo l’enciclopedia in italiano, che dà il 1588; la fine nel 1604 viene dall’edizione del Sansovino curata da Stringa nel 1604, Lib. II, c. 114r, che la scheda non cita."
+      },
+      "proposedFix": "Cite the account that gives the changed year beside the baked source, as src/pipeline-evidence.js already does for Santa Maria della Fava and Santa Maria Nova (datedBy): Sansovino and Stringa, Venetia città nobilissima et singolare (1604), Lib. II, c. 114r. No re-bake is needed."
+    }
+  ],
+  "observations": [],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1500&view=3d&cam=12.3528,45.4355,14.3,35,88",
+      "/?era=1500&view=3d&cam=12.3414,45.43433,16.6,52,5",
+      "/?era=1500&view=3d&cam=12.34346,45.436169,18.00,0.0,0.0",
+      "/?era=1500&view=3d&cam=12.354298,45.432529,18.00,0.0,0.0",
+      "/?era=1846&view=3d&cam=12.34346,45.43590,17.8,55.0,10.0"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i9-corrections.json",
+    "public/reviews/district-audits/bake-i10-corrections.json",
+    "research/notes/city/period-city.md",
+    "research/notes/city/event-sources-audit.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "https://it.wikipedia.org/wiki/Chiesa_di_San_Francesco_di_Paola_(Venezia)",
+    "https://archive.org/details/delleinscrizioni03cico/page/n111/mode/1up",
+    "src/pipeline-evidence.js",
+    "src/event-corroboration.js"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/event-surfaces.json": "c42cc18c6c2fbc97869654c187b4e45194c7902c",
+    "research/data/period-city/height-overrides.json": "f24c921a685111011f8e8a928d09b4445f55f49f",
+    "research/data/carried-back-height-checks.json": "6383f71d43fc1a6ffda54a5d6197f6b658024589",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "src/event-corroboration.js": "fc9fd9c3a9754a5ed2ad78d1fcf8ed15db5e0f1c",
+    "src/evidence-revisions.js": "83cad3ffeb383736e85d00a7ea3a5a5e78735901",
+    "test/i10-rebake.test.js": "217311f1ae12d6d1b4bfb88427a46c7396fc463e",
+    "research/notes/city/event-sources-audit.md": "38aa0962fe849042eb8c1da7d8e3e3afc283b789",
+    "research/notes/city/period-city.md": "d5578ed74cd4bb3e9cc34cf03c2c6b2f1211a280"
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent I9 and I10 recheck · Castello",
+    "date": "2026-12-10",
+    "note": {
+      "en": "I9 changed the dated-change rows of 13 walls and no wall, roof or tile. The Sant’Antonin and San Lio rows give their new grade B with both independent accounts, but San Severo’s row cites Cicogna’s 1829 note, the new primary record, under the label “Primary record or independent corroboration needed”, and the 3 San Francesco di Paola rows print 1604, which only Stringa’s uncited 1604 edition of Sansovino gives. The 3 text-only cards read correctly in both languages.",
+      "it": "I9 ha cambiato le righe dei cambiamenti datati di 13 muri e nessun muro, tetto o tessera. Le righe di Sant’Antonin e di San Lio danno il nuovo grado B con entrambe le fonti indipendenti, ma la riga di San Severo cita la nota di Cicogna del 1829, la nuova fonte primaria, sotto la dicitura «Serve una fonte primaria o una conferma indipendente», e le 3 righe di San Francesco di Paola riportano il 1604, che dà solo l’edizione del Sansovino curata da Stringa nel 1604, non citata. Le 3 schede cambiate solo nel testo si leggono correttamente in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}

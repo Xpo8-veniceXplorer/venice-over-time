@@ -1,0 +1,168 @@
+{
+  "area": "san-marco",
+  "edition": "1997",
+  "key": "san-marco/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9 and I10 recheck · San Marco",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 clipped two modern outlines where they ran into bell towers in 1997: osm-20717560-38a9d00bae9546e7 lost the 9.6 m² inside San Moisè’s tower (86.95 m² to 77.09 m²) and osm-20223010-1bb264d8757bf4cf lost 0.06 m² beside San Bartolomeo’s. Both now stand clear of their towers, roofs included, and leave no gap; a strip 0.4 m wide of the San Moisè outline stays along the tower’s north face, the outline’s own extent. The 3 text-only cards now read l’85%, l’84% and l’87% in Italian and match the English.",
+    "it": "I10 ha ritagliato due sagome moderne dove entravano nei campanili nel 1997: osm-20717560-38a9d00bae9546e7 ha perso i 9,6 m² dentro il campanile di San Moisè (da 86,95 m² a 77,09 m²) e osm-20223010-1bb264d8757bf4cf 0,06 m² accanto a quello di San Bartolomeo. Ora entrambe stanno fuori dai campanili, tetti compresi, e non lasciano vuoti; una striscia larga 0,4 m della sagoma di San Moisè resta lungo la faccia nord del campanile, ed è l’estensione propria della sagoma. Le 3 schede cambiate solo nel testo ora dicono l’85%, l’84% e l’87% in italiano e corrispondono all’inglese."
+  },
+  "record": "/reviews/district-audits/san-marco-1997-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-marco-1997-independent-i9.json",
+  "scope": "The features that the I9 and I10 bakes changed in this row (bake-i9-corrections.json and bake-i10-corrections.json, perRow); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of only the features that the I9 and I10 bakes changed in this row, by a Claude agent (claude-opus-5-5) that built neither bake and wrote none of the row’s earlier review records, on branch recheck-i9-i10-east from edbff342. Read the I9 and I10 bake records (perRow, acceptedRowsTouched, holds), the I9 and I10 sections of research/notes/city/period-city.md, the audit’s second pass of 10 December 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, the continuity route’s finding bell-tower-roof-overlap and test/i10-rebake.test.js. Opened the sources behind each changed date: the encyclopaedia pages the cards cite, the Correr page, the OCR text of Venezia e le sue lagune (1847), vol. 2, part 2, pp. 374 and 398, and Cicogna’s Inscrizioni, vol. 3; for the heights, the two Hallwyl photographs on Wikimedia Commons at 3,840 px and the CTRN records in research/data/ctrn-venice.json.gz. Decoded every z16 building tile and, for I10, the tiles of the same cells at the base commit 23bb810d, and measured outlines, overlaps, strips and roof tiers in the bake’s metric frame on a 0.1–0.2 m grid. Rendered every changed card with featureCard in English and Italian and compared its six grades with the tile’s; sampled 10 text-only cards per row, or all where fewer. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the district cameras of src/review-cameras.js and to close cameras on each changed feature, opening the failing cards by a map click. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dei soli elementi che le elaborazioni I9 e I10 hanno cambiato in questa riga, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle due elaborazioni né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i9-i10-east da edbff342. Letti i registri delle elaborazioni I9 e I10 (perRow, acceptedRowsTouched, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio della verifica del 10 dicembre 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, il rilievo bell-tower-roof-overlap del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti di ogni data cambiata: le pagine dell’enciclopedia citate dalle schede, la pagina del Correr, il testo OCR di Venezia e le sue lagune (1847), vol. 2, parte 2, pp. 374 e 398, e le Inscrizioni di Cicogna, vol. 3; per le altezze, le due fotografie Hallwyl su Wikimedia Commons a 3.840 px e i record CTRN in research/data/ctrn-venice.json.gz. Decodificate tutte le tessere z16 degli edifici e, per I10, le tessere delle stesse celle al commit di base 23bb810d, misurando sagome, sovrapposizioni, strisce e livelli dei tetti nel sistema metrico dell’elaborazione su una griglia di 0,1–0,2 m. Generate con featureCard tutte le schede cambiate, in inglese e in italiano, confrontandone i sei gradi con quelli della tessera; campionate 10 schede cambiate solo nel testo per riga, o tutte dove sono meno. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature di sestiere di src/review-cameras.js e a inquadrature ravvicinate su ogni elemento cambiato, aprendo con un clic sulla mappa le schede che non superano la verifica. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i10": {
+      "towerClearances": [
+        {
+          "id": "osm-20717560-38a9d00bae9546e7",
+          "tower": "campanile-epfl1808-15819 (San Moisè, 31.3 m, unchanged)",
+          "kinds": [
+            "geometry"
+          ],
+          "heightM": 13.53,
+          "grades": "CCCCCC",
+          "evidenceKey": "y1",
+          "areaBeforeM2": 86.95,
+          "areaAfterM2": 77.09,
+          "insideTowerBeforeM2": 9.64,
+          "insideTowerAfterM2": 0.01,
+          "rings": 1,
+          "holesAfter": 0,
+          "roofTier": {
+            "areaM2": 77.09,
+            "insideTowerM2": 0
+          },
+          "slivers": "The former courtyard hole (25.93 m²) touched the outer edge along the south side; the clip merges it with the cut, leaving a zero-width spur on that edge, the same coincident line as before. A strip 0.42–0.44 m wide and 3.4 m long (about 1.4 m²) of the outline remains between the tower’s north face and the outline’s north edge, at 13.53 m: the outline’s own extent, hard to see from the cameras. A 0.06 m wedge west of the old courtyard (0.22 m²) was dropped.",
+          "preExisting": "A 0.76 m² overlap with osm-1388025550-c18bd917c55a731f, unchanged by I10.",
+          "result": "pass"
+        },
+        {
+          "id": "osm-20223010-1bb264d8757bf4cf",
+          "tower": "campanile-epfl1808-15886 (San Bartolomeo, 32.48 m, unchanged)",
+          "kinds": [
+            "geometry"
+          ],
+          "heightM": 14.5,
+          "grades": "CCCCCC",
+          "evidenceKey": "y0",
+          "areaBeforeM2": 59.72,
+          "areaAfterM2": 59.66,
+          "insideTowerBeforeM2": 0.12,
+          "insideTowerAfterM2": 0,
+          "rings": 1,
+          "holesAfter": 0,
+          "roofTier": {
+            "insideTowerM2": 0
+          },
+          "slivers": "None: the clip trims 0.13 m² along the tower’s south edge.",
+          "result": "pass"
+        }
+      ],
+      "test": "test/i10-rebake.test.js, “no wall stands inside a bell-tower volume in 1997 and Today”, passes; 14856 is the I10 hold and lies in San Polo."
+    },
+    "i9": "Text only.",
+    "grades": {
+      "featuresChanged": 5,
+      "cardRendersCompared": 10,
+      "mismatches": 0,
+      "what": "Every feature that I9 or I10 changed in this row (date, grade, event, source, height, geometry and text kinds): the six grades in the English and Italian card header equal the tile’s."
+    },
+    "textSample": {
+      "sampled": "3 of 3",
+      "checks": "Both languages show the I9 wording of the record; no leftover “la unità”, “il 8x%”, “il ottavo”, “dal CTRN”, “1 sagome” or plural “1 … footprints”, and no doubled word; the numbers of the English and Italian notes agree.",
+      "cards": [
+        {
+          "id": "osm-19270180-577c48ac8c278a58",
+          "record": "y16",
+          "change": "note.it: il 85% → l’85%",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-20717560-3da07eb436e1d220",
+          "record": "y61",
+          "change": "note.it: il 84% → l’84%",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-4310036220-7d6cd0d7228a44fc",
+          "record": "y17",
+          "change": "note.it: il 87% → l’87%",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        }
+      ],
+      "note": "The three 1997 Italian notes say “riportata al 1997” and “fino al 1997” where the English says “carried back” and “to 1997”; the extra year is the edition and changes nothing.",
+      "result": "pass"
+    }
+  },
+  "failures": [],
+  "observations": [],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1997&view=3d&cam=12.3345,45.4345,14.6,35,78",
+      "/?era=1997&view=3d&cam=12.32894,45.43169,17.05,52,238",
+      "/?era=1997&place=santa-maria-della-salute&view=3d&cam=12.33520,45.43050,17.60,0.0,0.0",
+      "/?era=1997&place=santa-maria-della-salute&view=3d&cam=12.33608,45.43298,18.00,60.0,45.0",
+      "/?era=1997&place=santa-maria-della-salute&view=3d&cam=12.33608,45.43298,18.00,60.0,200.0",
+      "/?era=1997&place=ponte-di-rialto&view=3d&cam=12.33645,45.43765,18.00,60.0,160.0"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i9-corrections.json",
+    "public/reviews/district-audits/bake-i10-corrections.json",
+    "research/notes/city/period-city.md",
+    "research/notes/city/event-sources-audit.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "public/reviews/district-audits/continuity-route-2026-12.json",
+    "research/data/period-city/bell-towers.json",
+    "test/i10-rebake.test.js"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/event-surfaces.json": "c42cc18c6c2fbc97869654c187b4e45194c7902c",
+    "research/data/period-city/height-overrides.json": "f24c921a685111011f8e8a928d09b4445f55f49f",
+    "research/data/carried-back-height-checks.json": "6383f71d43fc1a6ffda54a5d6197f6b658024589",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "src/event-corroboration.js": "fc9fd9c3a9754a5ed2ad78d1fcf8ed15db5e0f1c",
+    "src/evidence-revisions.js": "83cad3ffeb383736e85d00a7ea3a5a5e78735901",
+    "test/i10-rebake.test.js": "217311f1ae12d6d1b4bfb88427a46c7396fc463e",
+    "research/notes/city/event-sources-audit.md": "38aa0962fe849042eb8c1da7d8e3e3afc283b789",
+    "research/notes/city/period-city.md": "d5578ed74cd4bb3e9cc34cf03c2c6b2f1211a280"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I9 and I10 recheck · San Marco",
+    "date": "2026-12-10",
+    "note": {
+      "en": "I10 clipped two modern outlines where they ran into bell towers in 1997: osm-20717560-38a9d00bae9546e7 lost the 9.6 m² inside San Moisè’s tower (86.95 m² to 77.09 m²) and osm-20223010-1bb264d8757bf4cf lost 0.06 m² beside San Bartolomeo’s. Both now stand clear of their towers, roofs included, and leave no gap; a strip 0.4 m wide of the San Moisè outline stays along the tower’s north face, the outline’s own extent. The 3 text-only cards now read l’85%, l’84% and l’87% in Italian and match the English.",
+      "it": "I10 ha ritagliato due sagome moderne dove entravano nei campanili nel 1997: osm-20717560-38a9d00bae9546e7 ha perso i 9,6 m² dentro il campanile di San Moisè (da 86,95 m² a 77,09 m²) e osm-20223010-1bb264d8757bf4cf 0,06 m² accanto a quello di San Bartolomeo. Ora entrambe stanno fuori dai campanili, tetti compresi, e non lasciano vuoti; una striscia larga 0,4 m della sagoma di San Moisè resta lungo la faccia nord del campanile, ed è l’estensione propria della sagoma. Le 3 schede cambiate solo nel testo ora dicono l’85%, l’84% e l’87% in italiano e corrispondono all’inglese."
+    },
+    "record": "/reviews/district-audits/san-marco-1997-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}
