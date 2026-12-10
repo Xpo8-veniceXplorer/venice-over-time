@@ -19,6 +19,7 @@ app:
   - 'jsconfig.json'
   - 'package.json'
   - 'package-lock.json'
+  - '.github/ISSUE_TEMPLATE/correction.yml'
   - '.github/filters.yml'
   - '.github/workflows/ci.yml'
 workflows:

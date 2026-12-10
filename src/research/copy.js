@@ -48,7 +48,7 @@ export const copy = {
     matrixNote: 'Each square is one area at one date. Its colour shows the review status and its number counts the open questions.',
     lagoonRows: 'Lagoon, 421 to c. 1346', cityRows: 'City, 1500 to Today',
     helpTitle: 'Can you help?', helpText: 'Each question says what would settle it. Specialists and archive staff can answer one by opening an issue or a pull request on the project’s repository.',
-    downloads: 'Download the directory', licenceLine: 'Research and data CC BY 4.0, or ODbL 1.0 where derived from OpenStreetMap · code MIT', licenceTerms: 'Licences',
+    downloads: 'Download the directory', licenceLine: 'Research and data CC BY 4.0, or ODbL 1.0 where derived from OpenStreetMap, unless a file gives its own licence · code MIT', licenceTerms: 'Licences',
     notFound: 'This entry is not in the directory.', back: 'Back to the directory', loadFailed: 'The research directory could not load.', accessed: 'accessed',
   },
   it: {
@@ -92,7 +92,7 @@ export const copy = {
     matrixNote: 'Ogni quadrato è un’area a una data. Il colore indica lo stato della revisione e il numero conta le questioni aperte.',
     lagoonRows: 'Laguna, dal 421 al 1346 circa', cityRows: 'Città, dal 1500 a oggi',
     helpTitle: 'Puoi aiutare?', helpText: 'Ogni questione indica che cosa la risolverebbe. Specialisti e personale d’archivio possono rispondere aprendo una segnalazione o una pull request nel repository del progetto.',
-    downloads: 'Scarica il repertorio', licenceLine: 'Ricerca e dati CC BY 4.0, oppure ODbL 1.0 se derivati da OpenStreetMap · codice MIT', licenceTerms: 'Licenze',
+    downloads: 'Scarica il repertorio', licenceLine: 'Ricerca e dati CC BY 4.0, oppure ODbL 1.0 se derivati da OpenStreetMap, salvo i file con una licenza propria · codice MIT', licenceTerms: 'Licenze',
     notFound: 'Questa voce non è nel repertorio.', back: 'Torna al repertorio', loadFailed: 'Non è stato possibile caricare il repertorio della ricerca.', accessed: 'consultato il',
   },
 }
