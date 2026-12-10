@@ -8,12 +8,32 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The ASVe map of 27 March 1590 of the properties along the lagoon from the Sacca della Misericordia to the Arsenale, drawn for the building of the Fondamente Nuove (Miscellanea mappe 1042), and two sixteenth-century drawings of the Misericordia edge (Savi ed esecutori alle acque, Disegni, Laguna, dis. 150 and 162) have catalogue records but no images online. They are the nearest candidates for a shoreline older than the quay. Sabbadino’s plan of 1557 was not found in the online catalogue.",
-      "it": "La mappa dell’ASVe del 27 marzo 1590 dei beni lungo la laguna dalla Sacca della Misericordia all’Arsenale, disegnata per la costruzione delle Fondamente Nuove (Miscellanea mappe 1042), e due disegni cinquecenteschi del margine della Misericordia (Savi ed esecutori alle acque, Disegni, Laguna, dis. 150 e 162) hanno una scheda di catalogo ma nessuna immagine in rete. Sono le candidate più vicine per una linea di riva anteriore alla fondamenta. La pianta di Sabbadino del 1557 non compare nel catalogo in rete."
+      "en": "The ASVe map of 27 March 1590 of the properties along the lagoon from the Sacca della Misericordia to the Arsenale, drawn for the building of the Fondamente Nuove (Miscellanea mappe 1042, scale 100 passi to 60 mm), has a catalogue record but no image online. It is the dated companion to the undated Laguna dis. 150 and could date the shore that drawing shows.",
+      "it": "La mappa dell’ASVe del 27 marzo 1590 dei beni lungo la laguna dalla Sacca della Misericordia all’Arsenale, disegnata per la costruzione delle Fondamente Nuove (Miscellanea mappe 1042, scala di 100 passi per 60 mm), ha una scheda di catalogo ma nessuna immagine in rete. È la compagna datata del disegno Laguna 150, che non ha data, e potrebbe datare la riva che quel disegno mostra."
     },
     "settle": {
-      "en": "Reproductions of Miscellanea mappe 1042 and of Laguna dis. 150 and 162 with written permission, registered with held-out residuals.",
-      "it": "Riproduzioni di Miscellanea mappe 1042 e di Laguna dis. 150 e 162 con autorizzazione scritta, georeferenziate con scarti sui punti di verifica."
+      "en": "A reproduction of Miscellanea mappe 1042 with written permission, compared with Laguna dis. 150.",
+      "it": "Una riproduzione di Miscellanea mappe 1042 con autorizzazione scritta, confrontata con il disegno Laguna 150."
+    },
+    "holder": "Archivio di Stato di Venezia",
+    "notes": [
+      "research/notes/registers/cannaregio.md"
+    ]
+  },
+  {
+    "id": "cannaregio-reg-misericordia-shore-drawing",
+    "areaEditions": [
+      "cannaregio/1500",
+      "castello/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Savi ed esecutori alle acque, Disegni, Laguna, dis. 150 is a scaled sixteenth-century plan of the north edge from the Arsenal to the Sacca della Misericordia. It shows the properties’ red edges, the Crociferi among them, behind a straight line that reads as the planned quay. It can be viewed in the ASVe catalogue but has not been registered, and it is dated only to the sixteenth century.",
+      "it": "Il disegno Laguna 150 dei Savi ed esecutori alle acque è una pianta cinquecentesca in scala del margine nord dall’Arsenale alla Sacca della Misericordia. Mostra in rosso i confini delle proprietà, tra cui quella dei Crociferi, dietro una linea diritta che si legge come la fondamenta in progetto. Si può vedere nel catalogo dell’ASVe ma non è stato georeferenziato, ed è datato solo al secolo XVI."
+    },
+    "settle": {
+      "en": "A registration of the drawing’s red edges with held-out residuals, a date from Miscellanea mappe 1042 or the Savi ed esecutori alle acque papers, and the archive’s permission to publish geometry drawn from it.",
+      "it": "Una georeferenziazione dei confini rossi del disegno con scarti sui punti di verifica, una data ricavata da Miscellanea mappe 1042 o dalle carte dei Savi ed esecutori alle acque, e l’autorizzazione dell’archivio a pubblicare geometrie ricavate da esso."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -30,8 +50,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "Two ASVe files hold floor-by-floor plans of houses in the Ghetto Nuovo: Miscellanea mappe 500/1–9 (1745–1755), buildings of the Scuola di San Rocco, and 704/1–9 (1770), houses of Saba di Piero on the Rio di San Girolamo. Neither has images online, so the frontage group on Ughi’s plan cannot yet be split into houses.",
-      "it": "Due fascicoli dell’ASVe contengono piante piano per piano di case del Ghetto Nuovo: Miscellanea mappe 500/1–9 (1745–1755), stabili della Scuola di San Rocco, e 704/1–9 (1770), case di Saba di Piero sul rio di San Girolamo. Nessuno dei due ha immagini in rete, perciò la cortina della pianta di Ughi non si può ancora dividere in case."
+      "en": "Two ASVe files by Giorgio Fossati hold floor-by-floor plans of houses in the Ghetto Nuovo: Miscellanea mappe 500/1–9 (1745–1755), buildings of the Scuola di San Rocco, and 704/1 and the following sheets (1770), houses of Saba di Piero on the Rio di San Girolamo, which the catalogue calls eight sheets while cross-referring to 704/2–704/9. Neither has images online, so the frontage group on Ughi’s plan cannot yet be split into houses.",
+      "it": "Due fascicoli dell’ASVe di Giorgio Fossati contengono piante piano per piano di case del Ghetto Nuovo: Miscellanea mappe 500/1–9 (1745–1755), stabili della Scuola di San Rocco, e 704/1 con i fogli seguenti (1770), case di Saba di Piero sul rio di San Girolamo, che il catalogo dice di otto fogli pur rinviando a 704/2–704/9. Nessuno dei due ha immagini in rete, perciò la cortina della pianta di Ughi non si può ancora dividere in case."
     },
     "settle": {
       "en": "Reproductions of both files, with each house matched to an 1808 parcel and a 1740 tax return.",
@@ -64,7 +84,7 @@
     ]
   },
   {
-    "id": "cannaregio-reg-scalzi-1650-plot",
+    "id": "cannaregio-reg-scalzi-1650-front",
     "areaEditions": [
       "cannaregio/1500",
       "cannaregio/c1729"
@@ -72,39 +92,15 @@
     "places": [
       "gli-scalzi"
     ],
-    "status": "archive",
+    "status": "source",
     "text": {
-      "en": "A Giudici del piovego drawing of 18 January 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) bounds a building plot on the Santa Lucia fondamenta granted after the Discalced Carmelites asked to rebuild their church front. Its measures, which would date the Scalzi front line, have not been read.",
-      "it": "Un disegno dei Giudici del piovego del 18 gennaio 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) confina un’area fabbricabile sulla fondamenta di Santa Lucia concessa dopo che i Carmelitani Scalzi chiesero di ricostruire la facciata della chiesa. Le sue misure, che daterebbero la linea della fronte degli Scalzi, non sono state lette."
+      "en": "Lorenzo Borlini’s Piovego sheet of 18 January 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) sets the front the Discalced Carmelites were about to build on the Santa Lucia fondamenta back from the Grand Canal by about 18, 19 and 17 Venetian feet at the left corner, the centre and the right corner. The inch figures are uncertain, and the line has not been placed on the map or compared with the present façade of 1683–89.",
+      "it": "Il foglio del Piovego di Lorenzo Borlini del 18 gennaio 1650 (b. 23, reg. 13 misure, c. 68, dis. 60) arretra dal Canal Grande la facciata che i Carmelitani Scalzi stavano per costruire sulla fondamenta di Santa Lucia di circa 18, 19 e 17 piedi veneti all’angolo sinistro, al centro e all’angolo destro. Le frazioni sono incerte, e la linea non è stata collocata sulla mappa né confrontata con la facciata attuale del 1683–89."
     },
     "settle": {
-      "en": "A reading of the drawing and its measures, compared with Ughi and the 1808 parcel of the church.",
-      "it": "Una lettura del disegno e delle sue misure, confrontata con Ughi e con la particella del 1808 della chiesa."
+      "en": "A palaeographic reading of the three distances and a comparison with the fondamenta in front of the Scalzi on Ughi’s plan and today.",
+      "it": "Una lettura paleografica delle tre distanze e un confronto con la fondamenta davanti agli Scalzi nella pianta di Ughi e oggi."
     },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": [
-      "research/notes/registers/cannaregio.md"
-    ]
-  },
-  {
-    "id": "cannaregio-reg-santa-lucia-1738-drawing",
-    "areaEditions": [
-      "cannaregio/c1729",
-      "cannaregio/1846"
-    ],
-    "places": [
-      "santa-lucia"
-    ],
-    "status": "archive",
-    "text": {
-      "en": "ASVe, Ufficiali alle rason vecchie, Disegni, 196.825 is a plan of 20 December 1738 of the church and grounds of a Santa Lucia “dei frati minori conventuali”. The catalogue does not name the place, and Venice’s Santa Lucia belonged to Augustinian nuns, so it is unknown whether the plan shows the Cannaregio church.",
-      "it": "ASVe, Ufficiali alle rason vecchie, Disegni, 196.825 è una pianta del 20 dicembre 1738 della chiesa e delle pertinenze di una Santa Lucia «dei frati minori conventuali». Il catalogo non indica il luogo e la Santa Lucia di Venezia era delle monache agostiniane, perciò non si sa se la pianta mostri la chiesa di Cannaregio."
-    },
-    "settle": {
-      "en": "The drawing and its terminazione of 24 July 1742, read to identify the place.",
-      "it": "Il disegno e la sua terminazione del 24 luglio 1742, letti per identificare il luogo."
-    },
-    "holder": "Archivio di Stato di Venezia",
     "notes": [
       "research/notes/registers/cannaregio.md"
     ]
@@ -124,8 +120,8 @@
       "it": "Le tavole XXII–XXIV di Muttoni del 1743 danno pianta in scala, prospetto e sezioni della chiesa di Santa Lucia. Non è stato verificato se riproducano la chiesa come costruita o il progetto di Palladio come lo intendeva Muttoni, quale sia l’unità della scala grafica e come la pianta si adatti alla particella LG del 1808."
     },
     "settle": {
-      "en": "A reading of Muttoni’s text on the plates and a fit of plate XXIII to the 1808 parcel and Ughi’s symbol, with the residuals stated.",
-      "it": "Una lettura del testo di Muttoni sulle tavole e un adattamento della tavola XXIII alla particella del 1808 e al simbolo di Ughi, con gli scarti dichiarati."
+      "en": "A reading of Muttoni’s text on the plates and an overlay of plate XXIII on the 1808 parcel and Ughi’s symbol, with the residuals stated.",
+      "it": "Una lettura del testo di Muttoni sulle tavole e una sovrapposizione della tavola XXIII alla particella del 1808 e al simbolo di Ughi, con gli scarti dichiarati."
     },
     "notes": [
       "research/notes/registers/cannaregio.md"
@@ -141,8 +137,8 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The Ca’ d’Oro account books and contracts in ASVe, Procuratori di San Marco de Citra, b. 269 bis, and Misti, b. 123, have been read only through Cecchetti’s edition of the façade contracts and the Contarini biography. Gamba’s article of 1916 on the house before Franchetti’s restoration has not been read. No plan earlier than the restoration is known.",
-      "it": "I libri di conti e i contratti della Ca’ d’Oro in ASVe, Procuratori di San Marco de Citra, b. 269 bis, e Misti, b. 123, sono noti solo attraverso l’edizione di Cecchetti dei contratti della facciata e la biografia del Contarini. L’articolo di Gamba del 1916 sulla casa prima del restauro di Franchetti non è stato letto. Non si conosce una pianta anteriore al restauro."
+      "en": "The Ca’ d’Oro account books and contracts in ASVe, Procuratori di San Marco de Citra, b. 269 bis, formerly Misti, b. 123, have been read only through Cecchetti’s edition of the façade contracts and the Contarini biography. Gamba’s article of 1916 on the house before Franchetti’s restoration has not been read. No plan earlier than the restoration is known.",
+      "it": "I libri di conti e i contratti della Ca’ d’Oro in ASVe, Procuratori di San Marco de Citra, b. 269 bis, già Misti, b. 123, sono noti solo attraverso l’edizione di Cecchetti dei contratti della facciata e la biografia del Contarini. L’articolo di Gamba del 1916 sulla casa prima del restauro di Franchetti non è stato letto. Non si conosce una pianta anteriore al restauro."
     },
     "settle": {
       "en": "The account books read for room and court dimensions, or a plan earlier than 1894 from Gamba or the Franchetti papers.",
