@@ -6,8 +6,8 @@ import { campanile1913Dimensions, campanile1913Photo, salute1913DrumEvidence } f
 
 const editionNotes = {
   '1500': {
-    en: 'Jacopo de’ Barbari’s woodcut shows a timber Rialto and the twin towers of the Arsenale water gate. Its bird’s-eye view guides the silhouettes.',
-    it: 'La xilografia di Jacopo de’ Barbari mostra il Rialto in legno e le due torri della porta d’acqua dell’Arsenale. La veduta a volo d’uccello suggerisce le sagome.',
+    en: 'Jacopo de’ Barbari’s woodcut shows a timber Rialto and the twin towers of the Arsenale water gate. Its bird’s-eye view guides the silhouettes. Ordinary bridges appear only where the woodcut shows one, as timber decks without steps, with stone only where the print draws masonry.',
+    it: 'La xilografia di Jacopo de’ Barbari mostra il Rialto in legno e le due torri della porta d’acqua dell’Arsenale. La veduta a volo d’uccello suggerisce le sagome. I ponti comuni compaiono solo dove la xilografia ne mostra uno, come impalcati in legno senza gradini, in pietra solo dove la stampa disegna la muratura.',
   },
   c1729: {
     en: 'Ughi’s plan shows the shops on Rialto and the open Rio di San Leonardo, which ran east from the Cannaregio Canal.',

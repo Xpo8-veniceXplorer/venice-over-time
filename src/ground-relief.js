@@ -129,6 +129,16 @@ const [deckColour, riserColour, fasciaColour] = ['#aaa398', '#d9d2c4', '#e4ded2'
 /** The height of a bridge's crown above its landings, from its length in metres. */
 export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
 
+// The timber bridges of 1500 rise without steps, on a planked deck with a thin fascia. The woodcut shows
+// each one flat, gently ramped or arched; the rises are illustrative (research/notes/city/bridges-1500.md).
+const [timberDeckColour, timberFasciaColour] = ['#9a7a58', '#6f5640'].map(colour => new Color(colour).toArray())
+const timberFascia = 0.3
+
+/** The crown of a timber bridge above its landings, from the profile the woodcut shows and its length in metres. */
+export function timberRise(/** @type {'flat' | 'ramped' | 'arched'} */ profile, /** @type {number} */ length) {
+  return profile === 'flat' ? 0.25 : profile === 'ramped' ? Math.min(1, Math.max(0.4, 0.05 * length)) : bridgeRise(length)
+}
+
 /**
  * Keep the part of a polygon where `distance` is at least zero.
  * @param {number[][]} polygon @param {(point: number[]) => number} distance
@@ -153,13 +163,14 @@ function clipPolygon(polygon, distance) {
  * A stepped deck over a bridge outline: flat treads that rise to a crown along the outline's
  * long axis, risers between them and a stone fascia below each edge, which opens the span over the water.
  * The tiles cut a bridge into overlapping parts. The parts share one frame, so their treads meet.
- * A bridge too short to step lies flat.
+ * A bridge too short to step lies flat. With a timber profile the deck rises smoothly, without risers.
  * @param {number[][][]} parts The outline's parts in metres, each closed or open.
  * @param {number[]} positions
  * @param {number[]} colours
+ * @param {'flat' | 'ramped' | 'arched'} [timber]
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours) {
+export function bridgeDeck(parts, positions, colours, timber) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
@@ -184,9 +195,12 @@ export function bridgeDeck(parts, positions, colours) {
   // The longest stepped footbridges in the map's extract span about 50 m. Longer outlines inside
   // the city model are the road and rail approaches and long walkways, which lie flat.
   const stepped = length >= 3 && length <= 60
-  const rise = stepped ? bridgeRise(length) : 0
+  const smooth = stepped && Boolean(timber)
+  const rise = stepped ? smooth ? timberRise(timber, length) : bridgeRise(length) : 0
   const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
   const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
+  // A smooth deck follows the same curve through every point along the axis.
+  const surface = (/** @type {number[]} */ point) => rise * Math.sin(Math.PI * Math.min(1, Math.max(0, (along(point) - start) / length)))
   const quad = (a, b, za, zb, colour) => {
     positions.push(a[0], a[1], za, b[0], b[1], za, b[0], b[1], zb, a[0], a[1], za, b[0], b[1], zb, a[0], a[1], zb)
     for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
@@ -201,6 +215,7 @@ export function bridgeDeck(parts, positions, colours) {
   function treadPiece(ring, tread, from, to) {
     const piece = clipPolygon(clipPolygon(ring, point => along(point) - from), point => to - along(point))
     if (piece.length < 3) return
+    if (smooth) return plankPiece(ring, piece, from, to)
     const z = height(tread)
     for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], z)
@@ -214,6 +229,23 @@ export function bridgeDeck(parts, positions, colours) {
         if (stepped && !continues(ring, a, b)) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
       // The riser up to the next tread stands on the shared cut.
       } else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
+    }
+  }
+
+  /** A slice of a smooth timber deck: the planking on the curve and a fascia below each outer edge. */
+  function plankPiece(ring, piece, from, to) {
+    for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
+      for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], surface(piece[index]))
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...timberDeckColour)
+    }
+    for (let i = 0; i < piece.length; i++) {
+      const a = piece[i]
+      const b = piece[(i + 1) % piece.length]
+      if ([from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6) || continues(ring, a, b)) continue
+      const [ta, tb] = [surface(a), surface(b)]
+      const [ba, bb] = [Math.max(0, ta - timberFascia), Math.max(0, tb - timberFascia)]
+      positions.push(a[0], a[1], ba, b[0], b[1], bb, b[0], b[1], tb, a[0], a[1], ba, b[0], b[1], tb, a[0], a[1], ta)
+      for (let vertex = 0; vertex < 6; vertex++) colours.push(...timberFasciaColour)
     }
   }
 
@@ -243,18 +275,20 @@ function inside([x, y], ring) {
 }
 
 /**
- * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks.
+ * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks. With `forms`,
+ * build the 1500 bridges instead: stone ones stepped and the rest as smooth timber decks.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {number[][]} landmarks The anchors of the bridges modeled as landmarks.
+ * @param {Map<unknown, import('./bridges-1500.js').BridgeForm>} [forms] The 1500 bridges by basemap feature id.
  */
-export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
+export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
   const shadow = shadowMaterial()
   const [west, south, east, north] = cityModelBounds
   return attachTiles(map, scene, origin, scale, {
-    casters: [{ layer: 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
+    casters: [{ layer: forms ? 'city-1500-bridges' : 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' }],
     material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
     colours: true,
     shadow,
@@ -277,7 +311,9 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
       }
       const near = 12
       const anchors = landmarks.map(toLocal)
-      for (const parts of bridges.values()) {
+      for (const [key, parts] of bridges) {
+        const form = forms?.get(key)
+        if (forms && !form) continue
         // Outside the city model the lagoon context masks the map's bridges.
         const clipped = parts.map(ring => [
           ([lng]) => lng - west, ([lng]) => east - lng, ([, lat]) => lat - south, ([, lat]) => north - lat,
@@ -288,7 +324,7 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks) {
         const ys = local.flat().map(([, y]) => y)
         if (anchors.some(([x, y]) => x > Math.min(...xs) - near && x < Math.max(...xs) + near &&
           y > Math.min(...ys) - near && y < Math.max(...ys) + near)) continue
-        bridgeDeck(local, positions, colours)
+        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined)
       }
     },
   })

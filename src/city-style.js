@@ -3,6 +3,7 @@ import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
 import { addCityGardens } from './city-gardens.js'
 import { bridgeDeckZoom, cityGroundPattern } from './city-ground.js'
+import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
 import { appearanceFor, ordinaryWallColour, periodMaterials } from './period-materials.js'
 import { domesticWallPaint } from './domestic-facades.js'
 import { ordinaryRoofColour } from './giudecca-roof-colour.js'
@@ -24,8 +25,9 @@ const palettes = {
   plain: { water: '#5d918d', land: '#c4baa9', paving: '#d3ccbf' },
   inspection: { water: '#709b98', land: '#c6bcab', paving: '#c9c0af' },
 }
-// The Istrian stone of small bridges.
+// The Istrian stone of small bridges, and the planking of the timber bridges of 1500.
 const bridgeStone = '#e4ded2'
+const bridgeTimber = '#9a7a58'
 const shore = '#637a6d'
 // Wet stone at the water line and the Istrian stone kerbs above it.
 const waterShade = '#2f5e5c'
@@ -610,7 +612,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   }
   if (plain) {
     // The shore follows the dated ground, so it draws above every ground fill.
-    // Timber decks, canopies and the present bridges stand over it, and the
+    // Timber decks, canopies and the present or 1500 bridges stand over it, and the
     // lagoon context still masks everything outside the city model.
     const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
     const overhangs = raised?.type === 'fill' ? [{
@@ -630,6 +632,20 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         'fill-outline-color': '#9d9384',
         // Closer in, the period scene steps each bridge up over the water.
         'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, ['match', ['get', 'class'], 'bridge', 0, 1]],
+      },
+    })] : id === '1500' ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
+      // Only the present-day bridges at a crossing the woodcut shows (src/bridges-1500.js).
+      id: 'city-1500-bridges',
+      type: 'fill',
+      source: 'venice',
+      'source-layer': 'transportation',
+      minzoom: 14,
+      filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'bridge'], bridge1500Filter],
+      paint: {
+        'fill-color': ['case', bridge1500Stone, bridgeStone, bridgeTimber],
+        'fill-outline-color': '#7d6a55',
+        // Closer in, the period scene raises each deck over the water.
+        'fill-opacity': ['step', ['zoom'], 1, bridgeDeckZoom, 0],
       },
     })] : []
     const context = style.layers.splice(style.layers.findIndex(layer => layer.id === 'lagoon-context'), 1)
