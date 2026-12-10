@@ -60,7 +60,7 @@ test('one file per area merges into one list of bridges and holds', () => {
   assert.deepEqual([...bridge1500Forms.keys()].sort(), features.sort())
 })
 
-test('every drawn bridge records what the print shows and grades its existence, position and form', () => {
+test('every drawn bridge records what the print shows and grades each attribute', () => {
   for (const bridge of bridges1500) {
     const name = bridge.id
     assert.match(bridge.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, name)
@@ -72,13 +72,14 @@ test('every drawn bridge records what the print shows and grades its existence, 
     assert.ok(['rails', 'walls', 'none', 'unclear'].includes(bridge.print.parapets), name)
     assert.ok(['high', 'medium'].includes(bridge.confidence), name)
     assert.ok(bilingual(bridge.reading), `${name}: reading`)
-    assert.deepEqual(Object.keys(bridge.grades).sort(), ['existence', 'form', 'position'], name)
+    assert.deepEqual(Object.keys(bridge.grades), ['position', 'footprint', 'height', 'roof', 'material', 'colour', 'date'], name)
     for (const [attribute, { grade, reason }] of Object.entries(bridge.grades)) {
-      assert.ok(['A', 'B', 'C', 'D'].includes(grade), `${name} ${attribute}`)
+      assert.ok([...'ABCD', ...attribute === 'roof' ? ['N'] : []].includes(grade), `${name} ${attribute}`)
       assert.ok(bilingual(reason), `${name} ${attribute}: reasoning`)
     }
-    // An unread material is inferred, never depicted.
-    if (bridge.print.material === 'unclear') assert.equal(bridge.grades.form.grade, 'C', name)
+    // An unread material is inferred, never depicted, and the black-and-white woodcut grades no colour.
+    if (bridge.print.material === 'unclear') assert.equal(bridge.grades.material.grade, 'C', name)
+    assert.equal(bridge.grades.colour.grade, 'C', name)
   }
 })
 
@@ -200,9 +201,18 @@ test('no 1500 bridge sits on a canal cut after 1500', () => {
 test('the crossings drawn as landmarks stay out of the ordinary bridges', () => {
   const anchors = landmarkDefinitions('1500').filter(({ id }) => id.startsWith('ponte-')).map(({ coordinate }) => coordinate)
   assert.ok(anchors.length >= 3)
-  for (const bridge of bridges1500) {
-    for (const anchor of anchors) assert.ok(metres(bridge.lonLat, anchor) > 40, `${bridge.id} near a landmark`)
+  // The basemap bridges the deck builder leaves to a landmark: those whose bounds come within 12 m of its anchor.
+  const near = 12
+  const leftToLandmark = (anchor, geometry) => {
+    const points = shapes(geometry).flatMap(({ ring, line }) => ring ?? line)
+      .map(([x, y]) => [(x - anchor[0]) * 78100, (y - anchor[1]) * 111200])
+    const xs = points.map(([x]) => x)
+    const ys = points.map(([, y]) => y)
+    return Math.min(...xs) - near < 0 && Math.max(...xs) + near > 0 && Math.min(...ys) - near < 0 && Math.max(...ys) + near > 0
   }
+  const landmarkIds = new Set(anchors.flatMap(anchor => basemapParts(undefined, anchor)
+    .filter(({ geometry }) => leftToLandmark(anchor, geometry)).map(({ feature }) => feature.id)))
+  for (const id of bridge1500Forms.keys()) assert.equal(landmarkIds.has(id), false, `${id} is a landmark crossing`)
 })
 
 test('timber decks rise smoothly and low over the water', () => {

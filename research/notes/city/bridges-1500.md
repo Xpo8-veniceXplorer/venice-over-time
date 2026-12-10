@@ -1,6 +1,6 @@
 # Ordinary bridges in 1500
 
-The 1500 edition draws an ordinary bridge only where Jacopo de’ Barbari’s woodcut of 1500 shows one. Each bridge is drawn on the outline of the present-day bridge at that crossing, from the basemap’s OpenFreeMap extract. The crossings drawn as landmarks (the timber Rialto, the Guglie crossing and the San Lorenzo bridge) stay out of this layer. This first set confirms 9 bridges and records 83 more VPC entries as holds. Later per-district PRs add the rest. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/bridges-1500/) · [Loader](../../../src/bridges-1500.js)
+The 1500 edition draws an ordinary bridge only where Jacopo de’ Barbari’s woodcut of 1500 shows one. Each bridge is drawn on the outline of the present-day bridge at that crossing, from the basemap’s OpenFreeMap extract. The crossings drawn as landmarks (the timber Rialto, the Guglie crossing and the San Lorenzo bridge) stay out of this layer. This first set confirms 8 bridges and records 84 more VPC entries as holds. Later per-district PRs add the rest. [Cleveland impression](https://www.clevelandart.org/art/1949.565) · [Data](../../data/period-city/bridges-1500/) · [Loader](../../../src/bridges-1500.js)
 
 ## Method
 
@@ -18,9 +18,13 @@ The transfer is good around the basin and Rialto and poor in the northern sheets
 
 | Attribute | Grade | Reasoning |
 | --- | --- | --- |
-| Existence | B | The woodcut draws the bridge. |
 | Position | C | The present-day outline at the crossing the woodcut shows. The woodcut is not to scale, so the landings of 1500 are assumed unchanged. |
-| Form | B or C | B where the print shows the material: masonry arches with stepped approaches, or a thin flat deck read as timber. C where it shows an arch but not its material. Those are drawn as timber without steps, because the first bridges were timber on piles without steps and arched stone bridges were begun only in 1486. [Malgarotto, *Il Gazzettino*, 1923, via Conoscere Venezia](https://www.conoscerevenezia.it/?p=44140) · [Dorigo on early bridges](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/) |
+| Footprint | C | The present-day outline is carried back. The woodcut gives neither span nor width. |
+| Height | C | The deck follows the profile the print shows (flat, ramped or arched), but the print gives no measurement, so the rise is illustrative. |
+| Roof | N | A bridge has no roof. |
+| Material | B or C | B where the print shows the material: masonry arches with stepped approaches, or a thin flat deck read as timber. C where it shows an arch but not its material. Those are drawn as timber without steps, because the first bridges were timber on piles without steps and arched stone bridges were begun only in 1486. [Malgarotto, *Il Gazzettino*, 1923, via Conoscere Venezia](https://www.conoscerevenezia.it/?p=44140) · [Dorigo on early bridges](https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/) |
+| Colour | C | The woodcut is black and white and grades no colour. The timber or Istrian-stone tone is inferred from the material. |
+| Date | B | The woodcut draws the bridge standing in 1500. |
 
 **Drawing.** `src/city-style.js` adds the `city-1500-bridges` fill layer in 1500 only, filtered to the recorded feature ids, in a timber colour or Istrian stone. From zoom 15 `src/ground-relief.js` raises each deck. Stone bridges keep the stepped deck that Today uses. Timber bridges rise smoothly with no risers, 0.25 m when flat, 0.4–1 m when ramped and the stone rise (0.8–2.4 m) when arched, over a thin fascia. The rises are illustrative. Today is unchanged.
 
@@ -28,9 +32,11 @@ The transfer is good around the basin and Rialto and poor in the northern sheets
 
 ## Fields
 
+The area files hold basemap feature ids and outline centres derived from OpenStreetMap, so they are under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © OpenStreetMap contributors. Our readings and grades are released with them under the same licence.
+
 Each area file holds `bridges` and `holds`.
 
-- **Bridge.** `id`, `name`, `features` (basemap feature ids), `lonLat` (the centre of the present-day outline), `vpc` (VPC item id), `pixel` (proof pixel read on our print), `print` (`material`, `profile`, `parapets`), `reading` (what the print shows and how the bridge was identified, in English and Italian), `confidence` (`high` or `medium`), and `grades` for existence, position and form, each with its reasoning in both languages.
+- **Bridge.** `id`, `name`, `features` (basemap feature ids), `lonLat` (the centre of the present-day outline), `vpc` (VPC item id), `pixel` (proof pixel read on our print), `print` (`material`, `profile`, `parapets`), `reading` (what the print shows and how the bridge was identified, in English and Italian), `confidence` (`high` or `medium`), and `grades` for position, footprint, height, roof, material, colour and date, each with its reasoning in both languages.
 - **Hold.** `id`, `name`, `vpc`, `pixel` with `pixelSource` (`vpc` for the transferred VPC position, `read` for our reading), `reason`, `note` in both languages, and `candidates`: basemap features whose name matches, given only where one present-day bridge carries the name near the rough position. A candidate is a hint for the next reader, not an identification.
 
 Holds without a candidate are filed in the area of the nearest bridge on the print whose present-day area is known, so a later reader may move them.
@@ -43,12 +49,12 @@ Holds without a candidate are filed in the area of the nearest bridge on the pri
 | Castello | 1 | 6 | 5 not confirmed, 1 ambiguous |
 | Dorsoduro | 0 | 0 | |
 | Giudecca | 1 | 0 | |
-| San Marco | 7 | 22 | 20 not confirmed, 1 ambiguous, 1 not a bridge |
+| San Marco | 6 | 23 | 20 not confirmed, 2 ambiguous, 1 not a bridge |
 | San Polo | 0 | 4 | 3 not confirmed, 1 landmark |
 | Santa Croce | 0 | 2 | 2 not confirmed |
-| **Total** | **9** | **83** | |
+| **Total** | **8** | **84** | |
 
-All 74 named VPC entries are recorded: 8 drawn and 66 held. Of the numbered entries, the San Marco pilot read 18: K214 is drawn and 17 are held. The other 157 numbered entries remain for the per-district work.
+All 74 named VPC entries are recorded: 7 drawn and 67 held. Of the numbered entries, the San Marco pilot read 18: K214 is drawn and 17 are held. The other 157 numbered entries remain for the per-district work.
 
 ### Drawn
 
@@ -58,13 +64,12 @@ All 74 named VPC entries are recorded: 8 drawn and 66 held. Of the numbered entr
 | Ponte de la Zecca | San Marco | -KFy6Jqf_zPETp-m2eZG | 1255, 990 | stone arch | high |
 | Ponte alla bocca ovest del rio dei Giardinetti | San Marco | 2356 (K214) | 1121, 983 | arch with rails | high |
 | Ponte San Moisè | San Marco | 474 | 1009, 917 | timber, gently ramped | high |
-| Ponte dei Barcaroli | San Marco | 473 | 1010, 849 | arch | medium |
 | Ponte Manin | San Marco | 467 | 1188, 688 | arch | medium |
 | Ponte del Lovo | San Marco | 468 | 1197, 721 | arch | medium |
 | Ponte Cavallo | Castello | 465 | 1556, 662 | arch | medium |
 | Ponte de la Croce | Giudecca | 39 | 678, 1430 | arch | high |
 
-Medium confidence means the print clearly draws the bridge and the identification is probable. Ponte dei Barcaroli could also be the Ponte de Piscina, 35 m further south on the same canal.
+Medium confidence means the print clearly draws the bridge and the identification is probable. The arch read as the Ponte dei Barcaroli is held as ambiguous: the Ponte de Piscina, 35 m further south on the same canal, is an equal reading.
 
 ### VPC misidentifications
 
