@@ -1,0 +1,32 @@
+[
+  {
+    "path": "research/data/woodcut-labels.json",
+    "title": {
+      "en": "1500 woodcut labels from the Venice Project Center tracings",
+      "it": "Etichette della xilografia del 1500 dai tracciati del Venice Project Center"
+    },
+    "summary": {
+      "en": "602 named features that the Venice Project Center traced on Jacopo de’ Barbari’s 1500 view: churches, bell towers, convents, Scuole Grandi, campi, bridges, canals, canals since filled, wellheads, a flagstaff base and the Alpine peaks on the horizon. Each has its VPC item id, a type, an English and Italian name and its position as fractions of the 3,400 × 1,637 proof, moved from their scan by a fit for each sheet. The names are present-day names. The file also lists the tracings dropped after the check on our print and why. The woodcut view shows and searches the labels. The positions describe the print, not the city.",
+      "it": "602 elementi con nome che il Venice Project Center ha tracciato sulla veduta di Jacopo de’ Barbari del 1500: chiese, campanili, conventi, Scuole Grandi, campi, ponti, canali, canali poi interrati, vere da pozzo, un pilo portabandiera e le cime alpine all’orizzonte. Ognuno ha l’identificativo del VPC, un tipo, un nome in inglese e in italiano e la posizione come frazioni della prova di 3.400 × 1.637 pixel, trasferita dalla loro scansione con un adattamento per ciascun foglio. I nomi sono quelli di oggi. Il file elenca anche i tracciati scartati dopo il controllo sulla nostra stampa, con il motivo. La veduta della xilografia mostra le etichette e permette di cercarle. Le posizioni descrivono la stampa, non la città."
+    },
+    "editions": ["1500"],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/woodcut-label-controls.json",
+    "title": {
+      "en": "Control points tying the VPC tracings to the 1500 woodcut",
+      "it": "Punti di controllo tra i tracciati del VPC e la xilografia del 1500"
+    },
+    "summary": {
+      "en": "48 points read on our copy of the 1500 woodcut, spread over its six sheets, that tie the Venice Project Center tracings to the 3,400 × 1,637 proof. Each gives the VPC item id and name, the centroid of the tracing on their scan, the matching pixel on the proof and the detail used, read by laying the traced outline on the same feature. The file also gives the joins between the sheets. The label script fits each sheet from these points, and the label tests check the held-out error.",
+      "it": "48 punti letti sulla nostra copia della xilografia del 1500, distribuiti sui sei fogli, che collegano i tracciati del Venice Project Center alla prova di 3.400 × 1.637 pixel. Per ciascuno sono indicati l’identificativo e il nome del VPC, il baricentro del tracciato sulla loro scansione, il pixel corrispondente sulla prova e il dettaglio usato, letto sovrapponendo il contorno tracciato allo stesso elemento. Il file riporta anche le giunzioni tra i fogli. Lo script delle etichette adatta ogni foglio a partire da questi punti e i test delle etichette verificano l’errore sui punti esclusi."
+    },
+    "editions": ["1500"],
+    "areas": [],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  }
+]
