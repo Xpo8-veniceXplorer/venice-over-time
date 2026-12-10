@@ -1,6 +1,6 @@
 import '@fontsource-variable/roboto'
 import './style.css'
-import { suggestEditURL } from './contribute.js'
+import { contact, suggestEditMail, suggestEditURL } from './contribute.js'
 import { copy } from './copy.js'
 import { allPlaces, editions, places, placeForEra, placesForEra, nearestObservation, normalized } from './catalog.js'
 import { escape as h, icon, illustration, placeIcon } from './markup.js'
@@ -149,6 +149,8 @@ function record(push) {
   if (terrain) terrain.setAttribute('href', terrainLink())
   const correction = $('story').querySelector('[data-suggest-edit]')
   if (correction) correction.setAttribute('href', suggestEditHref())
+  const mail = $('story').querySelector('[data-suggest-mail]')
+  if (mail) mail.setAttribute('href', suggestEditHref(suggestEditMail))
 }
 function setList(open) {
   listOpen = open
@@ -192,15 +194,16 @@ function citations(observation) {
   return sources.map(({ url, title }) =>
     `<a class="citation" href="${h(url)}" target="_blank" rel="noopener">${icon('book')}<span>${h(title)}</span><span aria-hidden="true">↗</span></a>`)
 }
-// Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view.
-// record() keeps the link in step with the camera and divider.
-function suggestEditHref() {
+// Every place card ends with the way to correct it: a pre-filled GitHub issue that links the current view,
+// or the same as an email. record() keeps both links in step with the camera and divider.
+function suggestEditHref(build = suggestEditURL) {
   const place = findPlace()
-  return place ? suggestEditURL({ place, edition: findEra(), link: url().href }) : ''
+  return place ? build({ place, edition: findEra(), link: url().href }) : ''
 }
 function fixSection() {
   return `<section class="fix"><h3>${h(t.fixTitle)}</h3><p>${h(t.fixNote)}</p>
-    <a class="notes" data-suggest-edit href="${h(suggestEditHref())}" target="_blank" rel="noopener">${icon('edit')}${h(t.suggestEdit)}</a></section>`
+    <a class="notes" data-suggest-edit href="${h(suggestEditHref())}" target="_blank" rel="noopener">${icon('edit')}${h(t.suggestEdit)}</a>
+    <p>${h(t.suggestMail)} <a data-suggest-mail href="${h(suggestEditHref(suggestEditMail))}">${h(contact)}</a></p></section>`
 }
 function positionReviewButton() {
   const story = $('story')
