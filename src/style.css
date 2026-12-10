@@ -978,6 +978,16 @@ body:has(#reader:target) #app {
 #tools .icon {
   width: 17px;
 }
+#tools #split-today {
+  width: 38px;
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+#tools #split-today[aria-pressed='true'] {
+  background: var(--brick);
+  color: #fff;
+}
 #camera-toggle {
   display: none !important;
 }
@@ -1562,6 +1572,10 @@ dialog input {
   }
   #tools #camera-toggle {
     display: grid !important;
+    width: 40px;
+    height: 40px;
+  }
+  #tools #split-today {
     width: 40px;
     height: 40px;
   }

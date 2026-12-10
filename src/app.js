@@ -15,6 +15,7 @@ import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
+import { cityModelBounds, insideBounds } from './lagoon-coverage.js'
 import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
@@ -592,6 +593,9 @@ function refresh() {
       'aria-pressed',
       String(chip.getAttribute('data-era') === era.id),
     )
+  const todaySplit = state.view === '3d' && state.todaySplit && era.id !== 'today'
+  $('split-today').hidden = state.view !== '3d' || era.id === 'today'
+  $('split-today').setAttribute('aria-pressed', String(todaySplit))
   const strip = $('chips'),
     chip = /** @type {HTMLButtonElement} */ (strip.children[i])
   strip.scrollLeft =
@@ -609,8 +613,10 @@ function refresh() {
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
     ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction + relief : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
+  // Today's side of the split draws OpenStreetMap data, so its credit joins the edition's.
+  const todayCredit = todaySplit ? ' | ' + t.today + ': ' + eras.find(item => item.id === 'today').credit : ''
   $('survey-credit').innerHTML =
-    icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainCredit : era.credit) + '</span>'
+    icon('info') + '<span>' + h((state.terrainReference ? t.early.terrainCredit : era.credit) + todayCredit) + '</span>'
   if (era.mode !== 'early' && (city || era.mode === 'survey')) {
     const scale = document.createElement('strong')
     scale.textContent =
@@ -638,6 +644,7 @@ function chooseEra(id, preview = false, compareFrom = '') {
   const nextView = prior === 'flat' && era.mode !== 'early' ? '3d' : prior === 'today' ? 'split' : prior
   const returningView = state.compareFrom === id ? state.compareView : ''
   if (state.era !== id) clearFrame()
+  if (id === 'today') state.todaySplit = false
   state.era = id
   if (!lidoMainlandAreaEditions.includes(id)) state.area = ''
   state.compareFrom = compareFrom
@@ -789,15 +796,28 @@ document.addEventListener('click', (event) => {
     return
   }
   if (button.hasAttribute('data-compare-today')) {
+    // Within Today's 3D city the button opens the split. Beyond it, and from the early flat view, it moves to Today's map.
+    const [lng, lat] = state.camera.center
+    if (state.view === '3d' && insideBounds([lng, lat], cityModelBounds)) {
+      state.todaySplit = true
+      record(true)
+      return refresh()
+    }
     if (findEra().mode === 'early') return chooseEra('today', false, state.era)
     if (['cadastre','tracings'].includes(state.inspection)) state.inspection = ''
     return chooseEra('today')
+  }
+  if (button.id === 'split-today') {
+    state.todaySplit = !state.todaySplit
+    record(true)
+    return refresh()
   }
   if (button.dataset.era) return chooseEra(button.dataset.era)
   if (button.dataset.mode || button.hasAttribute('data-source')) {
     if (state.compareFrom && button.dataset.mode === '3d') return
     const era = findEra()
     state.view = button.dataset.mode || (era.mode === 'survey' ? 'historic' : era.mode)
+    if (state.view !== '3d') state.todaySplit = false
     if (state.view === 'flat') state.camera = { ...state.camera, pitch: 0, bearing: 0 }
     record(true)
     refresh()
