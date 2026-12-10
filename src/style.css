@@ -1690,8 +1690,9 @@ dialog input {
   .brand-mark {
     display: none;
   }
-  .mast-actions button span {
-    display: none;
+  /* Survey editions show four views; tighter padding keeps them clear of Share. */
+  .segments button {
+    padding: 0 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1788,12 +1789,32 @@ dialog input {
   display: none;
 }
 @media (max-width: 760px) {
+  /* Two rows: the title, language and research menu, then the view switch with Share and
+     Contribute under the research menu, so the title keeps its full width. */
   .mast {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+  .mast-actions {
+    display: contents;
+  }
+  #lang {
+    grid-area: 1 / 2;
+  }
+  .docs-menu {
+    grid-area: 1 / 3 / 2 / 5;
+  }
+  .docs-menu summary {
+    display: flex;
   }
   .mast .segments {
-    grid-column: 1 / -1;
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  #share {
+    grid-area: 2 / 3;
+  }
+  .mast-actions .contribute {
+    grid-area: 2 / 4;
   }
   .brand > div {
     min-width: 0;
@@ -2184,7 +2205,14 @@ dialog input {
   }
 }
 
-/* Open source: the correction prompt on each place card and the credit line. */
+/* Open source: the header links and the correction prompt on each place card. */
+.mast-actions .contribute {
+  border-color: var(--navy);
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+}
 .fix {
   margin: 16px 2px 4px;
   padding: 14px;
@@ -2203,6 +2231,35 @@ dialog input {
 .fix .notes {
   border: 1px solid var(--line);
   background: #fff;
+}
+/* Narrower headers drop the separate GitHub link; the guide stays one tap away. */
+.mast-actions .contribute .icon {
+  display: none;
+}
+@media (max-width: 1040px) {
+  .mast-actions .github {
+    display: none;
+  }
+  /* Share keeps its name for screen readers; the copy notice reports the result. */
+  #share span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .mast-actions .contribute {
+    padding: 0 9px;
+  }
+  .mast-actions .contribute .icon {
+    display: block;
+  }
+  .mast-actions .contribute span {
+    display: none;
+  }
 }
 
 /* The research menu: the research directory, the reader and the project's documents. */
@@ -2262,6 +2319,11 @@ dialog input {
   color: var(--muted);
   font-size: 0.72rem;
 }
+@media (max-width: 1040px) {
+  .docs-menu summary .icon:last-child {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   /* On a phone the menu spans the header instead of hanging off the button. */
   .docs-menu {
@@ -2271,10 +2333,6 @@ dialog input {
     left: 8px;
     right: 8px;
     width: auto;
-  }
-  .docs-menu summary span,
-  .docs-menu summary .icon:last-child {
-    display: none;
   }
 }
 
