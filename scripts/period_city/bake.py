@@ -21,7 +21,7 @@ from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
 from shapely import STRtree, box, make_valid, union_all
-from shapely.geometry import LineString, Point, Polygon, shape
+from shapely.geometry import LineString, Point, Polygon, mapping, shape
 
 from .slots import EDITIONS, ERA, SLOT, between, following, preceding
 
@@ -270,6 +270,17 @@ def comma(value):
 def levi_page(row):
     """One reference per scanned leaf, shared by towers described on the same page."""
     return 'levi-1890-' + row['leviUrl'].split('/page/')[1].split('/')[0]
+
+
+def carried_tower(slots, identifier, edition):
+    """Whether a bell-tower outline stands in 1500 or c. 1729 although the edition's roof units leave its ground open or
+    its church was rebuilt after the edition: its entry lists the edition under `carried`, on a positive reading of the 1500
+    woodcut (bell-tower-readings-1500.json) or a dated source, and no dated event of its own puts its construction after the
+    edition (bell-towers.json). The guard reads only the outline's own `event`, so an outline listed under `carried` must
+    link there any dated construction or completion of the tower, even one that church-rebuilds.json already applies to
+    its church, such as San Salvador's. `slots` is Context.slots."""
+    row = TOWER_OUTLINES.get(identifier, {})
+    return ERA[edition] in row.get('carried', ()) and not ('event' in row and edition in slots(row['event'], 'before'))
 
 
 def tower_record(gid, edition, height, sources, events, volume=False):
@@ -1206,6 +1217,52 @@ def drawn_towers(pieces, classes, editions):
     return {edition: union_all(rows[edition]) if rows[edition] else Polygon() for edition in editions}
 
 
+def close_shaft(geometry, upper):
+    """A shaft outline with the hole that the upper part's footprint fills closed. Only a hole that the upper part covers at
+    least half of is closed, and any opening inside the upper part's own footprint stays open."""
+    closed = union_all([Polygon(part.exterior, [ring for ring in part.interiors
+                                                if Polygon(ring).intersection(upper).area < 0.5 * Polygon(ring).area])
+                        for part in polygons(geometry)])
+    openings = [Polygon(ring) for part in polygons(upper) for ring in part.interiors]
+    return closed.difference(union_all(openings)) if openings else closed
+
+
+def fill_shafts(buildings, pieces, classes, editions, project):
+    """A shaft outline keeps the hole that OpenStreetMap cuts for the upper part mapped above it (bell-towers.json, shaft).
+    In an edition that draws the shaft but not that part, such as the Madonna dell'Orto in 1500 before its upper part of about 1503, the shaft
+    stands whole: the hole is closed (close_shaft) in the footprint pieces that cut the roof units and in the shaft's walls."""
+    uppers = {}
+    for identifier, row in TOWER_OUTLINES.items():
+        shaft = row.get('shaft')
+        filled = {edition for edition in editions if shaft and classes[edition].get(shaft, 'retired') != 'retired'
+                  and classes[edition].get(identifier, 'retired') == 'retired'}
+        if filled:
+            uppers[shaft] = (identifier, filled)
+    footprints = {props['building_id']: shape(item['geometry']) for item in buildings
+                  if (props := item['properties'])['tier'] == 'wall' and props['building_id'] in {u for u, _ in uppers.values()}}
+    materialize(buildings, set(uppers))
+    revised = []
+    replaced = defaultdict(list)
+    for item in buildings:
+        props = item['properties']
+        upper, filled = uppers.get(props['building_id'], (None, ()))
+        if props['tier'] != 'wall' or not any(props['first'] <= edition <= props['last'] for edition in filled):
+            revised.append(item)
+            continue
+        start = props['first']
+        while start <= props['last']:
+            end = start
+            while following(end) <= props['last'] and (following(end) in filled) == (start in filled):
+                end = following(end)
+            geometry = mapping(close_shaft(shape(item['geometry']), footprints[upper])) if start in filled else item['geometry']
+            revised.append(dict(item, geometry=geometry, properties=dict(props, first=start, last=end)))
+            for edition in between(start, end) if start in filled else ():
+                replaced[props['building_id'], edition].append(make_valid(project(shape(geometry))))
+            start = following(end)
+    buildings[:] = revised
+    pieces.update(replaced)
+
+
 def tower_parcel_drawn(context, parcel, geometry, edition, towers):
     """Why an 1808 bell-tower parcel draws no wall in an edition, if it does not: a standing tower drawn as a volume of
     its own, or a drawn bell-tower outline on it, which is the same tower offset by the registration (bell-towers.json)."""
@@ -1380,8 +1437,10 @@ class Carryback:
         the wall is not a bell tower that keeps its own carry-back (research/data/period-city/church-rebuilds.json)."""
         site = next((event_id for event_id, geometry in self.church_sites.items()
                      if footprint.intersection(geometry).area >= 0.5 * footprint.area), None)
+        # A bell tower that the edition carries back as itself keeps its own carry-back too (bell-towers.json, carried).
         if site is None or edition not in self.context.slots(site, 'before') or \
-                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}):
+                identifier in CHURCH_REBUILDS['events'][site].get('keep', {}) or \
+                carried_tower(self.context.slots, identifier, edition):
             return None
         return site
 
@@ -1741,6 +1800,11 @@ class Carryback:
             citations.append(levi_page(row))
         for attribute in ('height', 'roof'):
             sources[attribute] = sorted({*sources[attribute], *(evidence.source(ref) for ref in citations)})
+        # A tower carried back on the woodcut or a dated source cites them for its date: the 1500 woodcut in 1500 and
+        # Levi's page in each edition it lists (bell-towers.json, carried).
+        if carried_tower(context.slots, identifier, edition):
+            dated = [*([levi_page(row)] if 'leviUrl' in row else []), *(['de-barbari-1500'] if ERA[edition] == '1500' else [])]
+            sources['date'] = sorted({*sources['date'], *(evidence.source(ref) for ref in dated)})
         notes.update(row.get('notes', {}))
         notes.update(own.get('notes', {}))
         key = evidence.registered(changes['evidence_id'].rstrip('0123456789'), record['kind'],
@@ -2161,6 +2225,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
         classes[edition][identifier] = kind
         if kind.startswith(('event:', 'persisted:')):
             plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier], edition)
+    fill_shafts(buildings, pieces, classes, PARCEL_EDITIONS, project)
     exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan)
 
     def host(edition, footprint):
@@ -2376,14 +2441,18 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             kind = carryback.kind(identifier, edition, footprint, stock_heights[identifier], bespoke, extra, special)
             # A church, tower or monument is carried back only where the edition's roof units show built ground.
             # The block export leaves later constructions, such as the Procuratie Nuove in 1500, open. Off the register
-            # land, as on the Giudecca, no roof unit exists and a dated construction stands from its date.
-            if kind.startswith(('event:', 'persisted:')) and context.register_share(footprint) >= REGISTER_SHARE and sum(
+            # land, as on the Giudecca, no roof unit exists and a dated construction stands from its date. A bell tower
+            # that the woodcut or a dated source shows standing is carried back all the same (bell-towers.json, carried).
+            if kind.startswith(('event:', 'persisted:')) and context.register_share(footprint) >= REGISTER_SHARE and \
+                    not carried_tower(context.slots, identifier, edition) and sum(
                     footprint.intersection(trees[edition].geometries[i]).area
                     for i in trees[edition].query(footprint, predicate='intersects')) < 0.5 * footprint.area:
                 kind = 'retired'
         classes[edition][identifier] = kind
         if kind.startswith(('event:', 'persisted:')):
             plan[identifier][edition] = carryback.carried(kind, identifier, stock_heights[identifier], edition)
+    # Before the roof units are cut, a shaft drawn without its upper part closes the hole it keeps for that part.
+    fill_shafts(buildings, pieces, classes, BLOCK_EDITIONS, context.project)
     exceptions = kept_heights(carryback, classes, pieces, stock_heights, bespoke, extra, special, plan, exceptions)
 
     def host(edition, footprint):
