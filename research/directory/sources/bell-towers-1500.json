@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/items.csv",
+    "title": "VPC_Cartography items (items.csv), commit 319cba7",
+    "creator": "Venice Project Center",
+    "holder": "Venice Project Center (GitHub)",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC0 1.0 per the repository’s licence.",
+      "it": "CC0 1.0 secondo la licenza del repository."
+    },
+    "note": {
+      "en": "The names and layers of the features the Venice Project Center traced on its historical maps. The 1500 bell-tower readings use its de’ Barbari bell-tower and demolished-tower layers as a reading list only: the names are present-day, some are placeholders, and each identification is checked on the print.",
+      "it": "Nomi e livelli degli elementi tracciati dal Venice Project Center sulle sue mappe storiche. Le letture dei campanili del 1500 usano i suoi livelli dei campanili e dei campanili demoliti su de’ Barbari solo come elenco di lettura: i nomi sono odierni, alcuni provvisori, e ogni identificazione è verificata sulla stampa."
+    }
+  },
+  {
+    "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+    "title": "VPC_Cartography placements (placements.csv), commit 319cba7",
+    "creator": "Venice Project Center",
+    "holder": "Venice Project Center (GitHub)",
+    "type": "dataset",
+    "rights": "cleared",
+    "reuse": {
+      "en": "CC0 1.0 per the repository’s licence.",
+      "it": "CC0 1.0 secondo la licenza del repository."
+    },
+    "note": {
+      "en": "The positions of those features on each scanned map, as Web Mercator coordinates of the image. A scratch affine moved the 111 de’ Barbari towers onto our proof as search areas for reading them on our print; the positions never place a tower.",
+      "it": "Le posizioni di quegli elementi su ciascuna mappa digitalizzata, come coordinate Web Mercator dell’immagine. Un’affinità di lavoro ha portato i 111 campanili di de’ Barbari sulla nostra prova come aree di ricerca per leggerli sulla stampa; le posizioni non collocano mai un campanile."
+    }
+  }
+]

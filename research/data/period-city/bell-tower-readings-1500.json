@@ -1,0 +1,2372 @@
+{
+ "note": {
+  "en": "A reading of every bell tower that the Venice Project Center (VPC) traced on Jacopo de’ Barbari’s 1500 woodcut, for the 1500 city edition. VPC traced 111 towers on its scan (map debarbari, layers bell-tower and demolished-tower). readings lists the 92 inside the atlas’s city model and outside lists the 19 on Murano, Burano, Mazzorbo, Torcello and San Secondo. VPC’s names are present-day names, some are placeholders and some are wrong, so each reading checks the identification against the print’s own inscriptions and against Levi (1890), who names several towers that can be seen in the 1500 view. The woodcut never places anything in the real world: outline names the present-day bell-tower outline in bell-towers.json, or none where the modern extract has no separate outline for the tower, lost where the tower or its church was demolished, or not a tower where the print shows none. in1500 says what the 1500 edition draws: added by the rule in bell-towers.json (carried), drawn already, held there with its reason (holds), or none.",
+  "it": "Una lettura di ogni campanile che il Venice Project Center (VPC) ha tracciato sulla xilografia di Jacopo de’ Barbari del 1500, per l’edizione cittadina del 1500. Il VPC ha tracciato 111 campanili sulla sua scansione (mappa debarbari, livelli bell-tower e demolished-tower). readings elenca i 92 dentro il modello della città dell’atlante e outside i 19 di Murano, Burano, Mazzorbo, Torcello e San Secondo. I nomi del VPC sono nomi odierni, alcuni provvisori e alcuni sbagliati, perciò ogni lettura verifica l’identificazione con le scritte della stampa e con Levi (1890), che nomina diversi campanili visibili nella veduta del 1500. La xilografia non colloca mai nulla nel mondo reale: outline indica la sagoma odierna del campanile in bell-towers.json, oppure none dove l’estrazione moderna non ha una sagoma separata del campanile, lost dove il campanile o la sua chiesa furono demoliti, o not a tower dove la stampa non ne mostra alcuno. in1500 dice che cosa disegna l’edizione del 1500: aggiunto dalla regola di bell-towers.json (carried), già disegnato, sospeso con il suo motivo (holds), oppure nulla."
+ },
+ "method": {
+  "en": "Each VPC placement is a position on VPC’s scan, stored as the Web Mercator longitude and latitude of an image. A scratch affine fit on eleven landmarks shared with research/data/woodcut-controls.json, using the centroid of each landmark’s debarbari placement moved it onto the atlas proof (3400 × 1637), with a median error of about 17 proof pixels. The transferred position served only as a search area, since VPC’s scan joins the woodcut’s sheets differently: each tower was then found on the level-13 tiles of public/prints/1500-v1 and read by eye at 5 to 8 screen pixels per proof pixel. pixel is the proof pixel of the tower as read, about mid-shaft, not VPC’s position. form is spire, pyramid, flat, crenellated, dome, turret or bell-cot; inscription transcribes the nearest name on the print. identification is confirmed where an inscription or Levi names the tower, unconfirmed where only the position supports VPC’s name, named where VPC gives a placeholder that the reading identifies, disputed where the print or Levi contradicts VPC without settling the tower, and wrong where the print shows no tower at VPC’s position.",
+  "it": "Ogni collocazione del VPC è una posizione sulla scansione del VPC, registrata come longitudine e latitudine Web Mercator di un’immagine. Un adattamento affine di lavoro su undici punti di riferimento in comune con research/data/woodcut-controls.json, usando il centroide della collocazione debarbari di ciascuno l’ha portata sulla prova dell’atlante (3400 × 1637), con un errore mediano di circa 17 pixel della prova. La posizione trasferita è servita solo come area di ricerca, perché la scansione del VPC unisce diversamente i fogli della xilografia: ogni campanile è stato poi cercato sulle tessere di livello 13 di public/prints/1500-v1 e letto a vista a 5–8 pixel di schermo per pixel della prova. pixel è il pixel della prova del campanile letto, circa a metà canna, non la posizione del VPC. form è spire, pyramid, flat, crenellated, dome, turret o bell-cot; inscription trascrive il nome più vicino sulla stampa. identification è confirmed dove una scritta o Levi nominano il campanile, unconfirmed dove solo la posizione sostiene il nome del VPC, named dove il VPC dà un nome provvisorio che la lettura identifica, disputed dove la stampa o Levi contraddicono il VPC senza stabilire di quale campanile si tratti, e wrong dove la stampa non mostra alcun campanile nella posizione del VPC."
+ },
+ "sources": {
+  "vpc-items": {
+   "title": "Venice Project Center, VPC_Cartography, data/items.csv (CC0), commit 319cba7b",
+   "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/items.csv"
+  },
+  "vpc-placements": {
+   "title": "Venice Project Center, VPC_Cartography, data/placements.csv (CC0), commit 319cba7b",
+   "url": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv"
+  },
+  "levi-1890": {
+   "title": "Cesare Augusto Levi, I campanili di Venezia: notizie storiche (Venice, 1890)",
+   "url": "https://archive.org/details/icampanilidivene00levi"
+  }
+ },
+ "print": "public/prints/1500-v1",
+ "proof": [
+  3400,
+  1637
+ ],
+ "counts": {
+  "traced": 111,
+  "read": 92,
+  "outside": 19,
+  "towers": 84,
+  "noTower": 8,
+  "added": 3,
+  "drawn": 32,
+  "held": 51,
+  "none": 6,
+  "identification": {
+   "confirmed": 56,
+   "unconfirmed": 28,
+   "named": 2,
+   "disputed": 2,
+   "wrong": 4
+  }
+ },
+ "readings": [
+  {
+   "vpc": "-KCz8ZVXwfrDl_02C1eG",
+   "vpcName": "Bell Tower of Santa Marta",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    33,
+    759
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. marta",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Marta",
+    "it": "Santa Marta"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a tall pointed spire at the west end of the church, beside the inscription s. marta.",
+    "it": "Canna quadrata con alta cuspide a punta all’estremità occidentale della chiesa, accanto alla scritta s. marta."
+   }
+  },
+  {
+   "vpc": "1573",
+   "vpcName": "Bell Tower of San Nicolò dei Mendicoli",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    145,
+    726
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": "s. nicolo",
+   "confidence": "medium",
+   "name": {
+    "en": "San Nicolò dei Mendicoli",
+    "it": "San Nicolò dei Mendicoli"
+   },
+   "identification": "confirmed",
+   "outline": "osm-4381631090-1756d37f46364c4a",
+   "parcel": "epfl1808-15970",
+   "in1500": "drawn",
+   "note": {
+    "en": "Stout square tower with a low pyramidal top under the inscription s. nicolo. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Torre quadrata e tozza con bassa copertura a piramide sotto la scritta s. nicolo. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "1240",
+   "vpcName": "Bell Tower of Santa Chiara",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    166,
+    578
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. ciara",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Chiara",
+    "it": "Santa Chiara"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with a belfry and a pointed spire, beside the inscription s. ciara. Levi (1890, p. 25) says the old pointed tower can be seen in the 1500 view.",
+    "it": "Alta canna quadrata con cella campanaria e cuspide a punta, accanto alla scritta s. ciara. Levi (1890, p. 25) dice che l’antico campanile a punta si vede nella veduta del 1500."
+   }
+  },
+  {
+   "vpc": "322",
+   "vpcName": "Bell Tower of Sant'Andrea della Zirada",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    172,
+    635
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. andrea",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Andrea della Zirada",
+    "it": "Sant’Andrea della Zirada"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the church, under the inscription s. andrea.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla chiesa, sotto la scritta s. andrea."
+   }
+  },
+  {
+   "vpc": "-KCz8qTwI2mz0vF5N_I4",
+   "vpcName": "Bell Tower of San Basilio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    261,
+    780
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. basegio",
+   "confidence": "high",
+   "name": {
+    "en": "San Basilio",
+    "it": "San Basegio"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "parcel": "epfl1808-15983",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a pointed pyramidal spire beside the inscription s. basegio. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna quadrata con cuspide piramidale a punta accanto alla scritta s. basegio. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-KCz9EqYKZ8oodiyI-5i",
+   "vpcName": "Bell Tower of San Sebastiano",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    270,
+    718
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Sebastiano",
+    "it": "San Sebastiano"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire north of San Basilio across the canal. No inscription names it.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta a nord di San Basilio oltre il rio. Nessuna scritta la nomina."
+   }
+  },
+  {
+   "vpc": "-K4c_ZYFj4kxisMzZTAp",
+   "vpcName": "Bell Tower of Sant Trovaso",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    340,
+    796
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Trovaso",
+    "it": "San Trovaso"
+   },
+   "identification": "confirmed",
+   "outline": "osm-8183839752-b69c2c595f5e1506",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with long paired lancets and a flat top on the Rio di San Trovaso.",
+    "it": "Alta canna quadrata con lunghe bifore e sommità piana sul rio di San Trovaso."
+   }
+  },
+  {
+   "vpc": "-K4ca8oWoBlYMQTeA2t3",
+   "vpcName": "Bell Tower of Sant' Agnese",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    350,
+    890
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. agnese",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Agnese",
+    "it": "Sant’Agnese"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "parcel": "epfl1808-16008",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a pyramidal spire beside the inscription s. agnese. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna quadrata con cella campanaria e cuspide piramidale accanto alla scritta s. agnese. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "1246",
+   "vpcName": "Belltower of Corpus Domini",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    354,
+    557
+   ],
+   "tower": true,
+   "form": "turret",
+   "inscription": "corpus domini",
+   "confidence": "medium",
+   "name": {
+    "en": "Corpus Domini",
+    "it": "Corpus Domini"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Narrow turret among the convent trees, west of the church front inscribed corpus domini. Levi (1890, p. 26) calls the tower in the 1500 view a turret.",
+    "it": "Stretta torretta tra gli alberi del convento, a ovest della facciata con la scritta corpus domini. Levi (1890, p. 26) dice che nella veduta del 1500 il campanile è a torretta."
+   }
+  },
+  {
+   "vpc": "1568",
+   "vpcName": "Bell Tower of Santa Croce",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    379,
+    612
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. + (croce)",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Croce",
+    "it": "Santa Croce"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with a belfry and a low top bearing a cross, beside the inscription s. + for Santa Croce. Levi (1890, p. 29) says the tower is a turret in the 1500 view.",
+    "it": "Alta canna quadrata con cella campanaria e bassa sommità con una croce, accanto alla scritta s. + per Santa Croce. Levi (1890, p. 29) dice che nella veduta del 1500 il campanile è a torretta."
+   }
+  },
+  {
+   "vpc": "-K4cZx-mNMP5Ji3SsFmc",
+   "vpcName": "Bell Tower of Madonna del Carmine",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    406,
+    722
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "the Carmini",
+    "it": "i Carmini"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-8180401322-029202a202400220",
+   "in1500": "drawn",
+   "note": {
+    "en": "Small turret with a pointed top at the east end of the church.",
+    "it": "Piccola torretta con sommità a punta all’estremità orientale della chiesa."
+   }
+  },
+  {
+   "vpc": "1245",
+   "vpcName": "Bell Tower of Santa Lucia",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    435,
+    515
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. lucia",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Lucia",
+    "it": "Santa Lucia"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire above the inscription s. lucia.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta sopra la scritta s. lucia."
+   }
+  },
+  {
+   "vpc": "1566",
+   "vpcName": "Bell Tower of San Vio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    480,
+    905
+   ],
+   "tower": false,
+   "form": null,
+   "inscription": "s. vio",
+   "confidence": "medium",
+   "name": {
+    "en": "San Vio",
+    "it": "San Vio"
+   },
+   "identification": "wrong",
+   "outline": "not a tower",
+   "in1500": "none",
+   "note": {
+    "en": "The church front with a cross on its gable, beside the inscription s. vio. No tower is drawn.",
+    "it": "La facciata della chiesa con una croce sul timpano, accanto alla scritta s. vio. Non è disegnato alcun campanile."
+   }
+  },
+  {
+   "vpc": "-K4TE64ViXhCV_Zh-3ye",
+   "vpcName": "Bell Tower of San Barnaba",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    496,
+    734
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "San Barnaba",
+    "it": "San Barnaba"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15992",
+   "in1500": "drawn",
+   "note": {
+    "en": "Small square tower with a low pyramidal top among the houses north of the Carità. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Piccola torre quadrata con bassa copertura a piramide tra le case a nord della Carità. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-K4cZkf5UGBQd_elwqzt",
+   "vpcName": "Bell Tower of Santa Maria della Carità",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    498,
+    792
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "carita",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Maria della Carità",
+    "it": "Santa Maria della Carità"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a tall pyramidal spire beside the church inscribed carita. The tower fell in 1744.",
+    "it": "Canna quadrata con cella campanaria e alta cuspide piramidale accanto alla chiesa con la scritta carita. Il campanile crollò nel 1744."
+   }
+  },
+  {
+   "vpc": "-K4wpzWwZv-RzNzGt4-q",
+   "vpcName": "Bell Tower of San Simeone e Giuda, San Simeon Piccolo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    503,
+    543
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Simeon Piccolo",
+    "it": "San Simeon Piccolo"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Small squat square tower with a low top behind the church on the Grand Canal.",
+    "it": "Piccola torre quadrata e tozza con bassa sommità dietro la chiesa sul Canal Grande."
+   }
+  },
+  {
+   "vpc": "1565",
+   "vpcName": "Bell Tower of Santa Margherita",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    505,
+    653
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Margherita",
+    "it": "Santa Margherita"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-1388423982-c5d66f61fa2e476d",
+   "in1500": "held",
+   "note": {
+    "en": "Square tower with a pointed spire beside a church west of San Pantalon.",
+    "it": "Torre quadrata con cuspide a punta accanto a una chiesa a ovest di San Pantalon."
+   }
+  },
+  {
+   "vpc": "330",
+   "vpcName": "Bell Tower of San Pantalon",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    537,
+    620
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. pantalon",
+   "confidence": "high",
+   "name": {
+    "en": "San Pantalon",
+    "it": "San Pantalon"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with a belfry and a pyramidal spire above the inscription s. pantalon.",
+    "it": "Alta canna quadrata con cella campanaria e cuspide piramidale sopra la scritta s. pantalon."
+   }
+  },
+  {
+   "vpc": "-KE2KKlzq-wViS5Oz16y",
+   "vpcName": "Bell Tower of San Giobbe",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    586,
+    343
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Giobbe",
+    "it": "San Giobbe"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-8166372842-9cd9f51fe56ae781",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square tower with a belfry and a pyramidal top behind the church on the Cannaregio canal.",
+    "it": "Torre quadrata con cella campanaria e copertura a piramide dietro la chiesa sul canale di Cannaregio."
+   }
+  },
+  {
+   "vpc": "-K4cW6he7E9iPtkwyBIX",
+   "vpcName": "Bell Tower of San Vidal",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    600,
+    775
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. samuel",
+   "confidence": "medium",
+   "name": {
+    "en": "San Vidal or San Samuele",
+    "it": "San Vidal o San Samuele"
+   },
+   "identification": "disputed",
+   "outline": "osm-8134783002-d09649f52c7fdf02",
+   "in1500": "held",
+   "note": {
+    "en": "The only tower on this stretch of the Grand Canal’s east bank: a square shaft with a belfry and a tall pointed spire, opposite the Carità. The inscription s. samuel stands on the roofs just north of it, so the reading does not settle whether it is San Vidal’s or San Samuele’s.",
+    "it": "L’unico campanile su questo tratto della riva orientale del Canal Grande: canna quadrata con cella campanaria e alta cuspide a punta, di fronte alla Carità. La scritta s. samuel sta sui tetti subito a nord, perciò la lettura non stabilisce se sia di San Vidal o di San Samuele."
+   }
+  },
+  {
+   "vpc": "1563",
+   "vpcName": "Bell Tower of San Samuele",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    603,
+    741
+   ],
+   "tower": null,
+   "form": null,
+   "inscription": "s. samuel",
+   "confidence": "medium",
+   "name": {
+    "en": "San Samuele",
+    "it": "San Samuele"
+   },
+   "identification": "wrong",
+   "outline": "none",
+   "in1500": "none",
+   "note": {
+    "en": "No tower at this position: it falls on the roofs that carry the inscription s. samuel. The nearest tower is the one recorded for VPC’s San Vidal.",
+    "it": "Nessun campanile in questa posizione: cade sui tetti con la scritta s. samuel. Il campanile più vicino è quello registrato per il San Vidal del VPC."
+   }
+  },
+  {
+   "vpc": "1561",
+   "vpcName": "Bell Tower of San Simeone Profeta, San Simeon Grando",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    613,
+    474
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Simeon Profeta",
+    "it": "San Simeon Profeta"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-18047380-826c20879b56eb0f",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square tower with a pyramidal top beside the Grand Canal.",
+    "it": "Torre quadrata con copertura a piramide accanto al Canal Grande."
+   }
+  },
+  {
+   "vpc": "199",
+   "vpcName": "Bell Tower of I Frari",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    658,
+    585
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "F",
+   "confidence": "high",
+   "name": {
+    "en": "the Frari",
+    "it": "i Frari"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1575710792-f6fa751025c864d2",
+   "in1500": "drawn",
+   "note": {
+    "en": "Tall square shaft with paired lancets and a flat top with a low octagonal cap beside the church.",
+    "it": "Alta canna quadrata con bifore e sommità piana con un basso coronamento ottagonale accanto alla chiesa."
+   }
+  },
+  {
+   "vpc": "-KCz85UTzLpf5HJ9Sbzb",
+   "vpcName": "Bell Tower of San Tomà",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    662,
+    660
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "San Tomà",
+    "it": "San Tomà"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15951",
+   "in1500": "drawn",
+   "note": {
+    "en": "Small square tower rising just above the roofs. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Piccola torre quadrata che supera appena i tetti. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "1557",
+   "vpcName": "Bell Tower of San Maurizio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    668,
+    795
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. mauritio",
+   "confidence": "high",
+   "name": {
+    "en": "San Maurizio",
+    "it": "San Maurizio"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the inscription s. mauritio.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla scritta s. mauritio."
+   }
+  },
+  {
+   "vpc": "1560",
+   "vpcName": "Bell Tower of San Giovanni Evangelista",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    692,
+    543
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. zuane",
+   "confidence": "medium",
+   "name": {
+    "en": "San Giovanni Evangelista",
+    "it": "San Giovanni Evangelista"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Small tower with a pyramidal spire beside the inscription s. zuane.",
+    "it": "Piccolo campanile con cuspide piramidale accanto alla scritta s. zuane."
+   }
+  },
+  {
+   "vpc": "-KCz8Gm2qM7jFi82KsCb",
+   "vpcName": "Bell Tower of San Stin",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    707,
+    551
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Stin",
+    "it": "San Stin"
+   },
+   "identification": "unconfirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a pointed spire just east of the San Giovanni Evangelista tower.",
+    "it": "Canna quadrata con cuspide a punta subito a est del campanile di San Giovanni Evangelista."
+   }
+  },
+  {
+   "vpc": "-KHVQhbDueiZhPBxZIfM",
+   "vpcName": "Bell Tower of Santa Maria di Zobenigo, Santa Maria del Giglio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    710,
+    878
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. maria zubenigo",
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Maria Zobenigo",
+    "it": "Santa Maria Zobenigo"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15802",
+   "in1500": "drawn",
+   "note": {
+    "en": "Short square tower with a flat top west of the inscription s. maria zubenigo. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Torre quadrata bassa con sommità piana a ovest della scritta s. maria zubenigo. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "196",
+   "vpcName": "Bell Tower of San Geremia e Lucia",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    715,
+    399
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. geremia",
+   "confidence": "high",
+   "name": {
+    "en": "San Geremia",
+    "it": "San Geremia"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1388432942-13e83a38078f3014",
+   "in1500": "drawn",
+   "note": {
+    "en": "Tall square shaft with a belfry and a flat or low top beside the church, above the inscription s. geremia.",
+    "it": "Alta canna quadrata con cella campanaria e sommità piana o bassa accanto alla chiesa, sopra la scritta s. geremia."
+   }
+  },
+  {
+   "vpc": "1556",
+   "vpcName": "Bell Tower of Santo Stefano",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    728,
+    790
+   ],
+   "tower": null,
+   "form": null,
+   "inscription": "s. stefano",
+   "confidence": "low",
+   "name": {
+    "en": "Santo Stefano",
+    "it": "Santo Stefano"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-8132287572-820383332f505224",
+   "in1500": "drawn",
+   "note": {
+    "en": "The church with its polygonal apse and the inscription s. stefano. No distinct tower is visible beside the apse.",
+    "it": "La chiesa con l’abside poligonale e la scritta s. stefano. Accanto all’abside non si distingue alcun campanile."
+   }
+  },
+  {
+   "vpc": "1270",
+   "vpcName": "Bell Tower of San Leonardo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    758,
+    398
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Leonardo",
+    "it": "San Leonardo"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pyramidal top east of San Geremia across the canal.",
+    "it": "Canna quadrata con cella campanaria e copertura a piramide a est di San Geremia oltre il canale."
+   }
+  },
+  {
+   "vpc": "1575",
+   "vpcName": "Belltower 75",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    770,
+    1410
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "S + (large)",
+   "confidence": "high",
+   "name": {
+    "en": "Santa Croce della Giudecca",
+    "it": "Santa Croce della Giudecca"
+   },
+   "identification": "named",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with paired belfry openings and a pointed spire between four corner pinnacles, under a large S and cross. Levi (1890, p. 28) says Santa Croce della Giudecca’s pointed tower can be seen in the 1500 view.",
+    "it": "Alta canna quadrata con bifore campanarie e cuspide a punta tra quattro pinnacoli angolari, sotto una grande S e una croce. Levi (1890, p. 28) dice che il campanile a punta di Santa Croce della Giudecca si vede nella veduta del 1500."
+   }
+  },
+  {
+   "vpc": "1554",
+   "vpcName": "Bell Tower of San Angelo",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    781,
+    755
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Angelo",
+    "it": "Sant’Anzolo"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a tall pointed spire on the campo beside the church.",
+    "it": "Canna quadrata con cella campanaria e alta cuspide a punta sul campo accanto alla chiesa."
+   }
+  },
+  {
+   "vpc": "-K4cc2a9sB9lFm5Cyd2N",
+   "vpcName": "Bell Tower of San Girolamo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    787,
+    326
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. hieronimo",
+   "confidence": "medium",
+   "name": {
+    "en": "San Girolamo",
+    "it": "San Girolamo"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square tower with a belfry and a flat or low top inside the convent, beside the inscription s. hieronimo.",
+    "it": "Torre quadrata con cella campanaria e sommità piana o bassa dentro il convento, accanto alla scritta s. hieronimo."
+   }
+  },
+  {
+   "vpc": "1552",
+   "vpcName": "Bell Tower San Zegolà, San Giovanni Decollato",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    822,
+    447
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. zan degola",
+   "confidence": "high",
+   "name": {
+    "en": "San Zan Degolà",
+    "it": "San Zan Degolà"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the inscription s. zan degola.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla scritta s. zan degola."
+   }
+  },
+  {
+   "vpc": "1553",
+   "vpcName": "Bell Tower of San Giacomo dell'Orio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    833,
+    474
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. iacomo",
+   "confidence": "high",
+   "name": {
+    "en": "San Giacomo dall’Orio",
+    "it": "San Giacomo dall’Orio"
+   },
+   "identification": "confirmed",
+   "outline": "osm-4500894290-dcb88ae348b76441",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a flat or low top north of the church inscribed s. iacomo.",
+    "it": "Canna quadrata con sommità piana o bassa a nord della chiesa con la scritta s. iacomo."
+   }
+  },
+  {
+   "vpc": "1551",
+   "vpcName": "Bell Tower of Sant'Agostino",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    842,
+    548
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. augustin",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Agostin",
+    "it": "Sant’Agostin"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire at the church, beside the inscription s. augustin.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta presso la chiesa, accanto alla scritta s. augustin."
+   }
+  },
+  {
+   "vpc": "-K4cUpxL92CG07oHXyfE",
+   "vpcName": "Bell Tower of San Marcuola",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    851,
+    410
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Marcuola",
+    "it": "San Marcuola"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a pointed top behind the Grand Canal front, west of a faint inscription.",
+    "it": "Canna quadrata con sommità a punta dietro il fronte sul Canal Grande, a ovest di una scritta poco leggibile."
+   }
+  },
+  {
+   "vpc": "109",
+   "vpcName": "Bell Tower of San Polo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    863,
+    629
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Polo",
+    "it": "San Polo"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15912",
+   "in1500": "drawn",
+   "note": {
+    "en": "Dark square shaft with a flat top on the campo. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna quadrata scura con sommità piana sul campo. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-K4cVmqYtDm6dalHT9SX",
+   "vpcName": "Bell Tower of San Beneto",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    910,
+    703
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. beneto",
+   "confidence": "high",
+   "name": {
+    "en": "San Beneto",
+    "it": "San Beneto"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a small pointed top with a cross, beside the inscription s. beneto.",
+    "it": "Canna quadrata con cella campanaria e piccola sommità a punta con una croce, accanto alla scritta s. beneto."
+   }
+  },
+  {
+   "vpc": "-KJAi-lkYV6ChVxcb0-G",
+   "vpcName": "Bell Tower of San Fantin",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    921,
+    820
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Fantin",
+    "it": "San Fantin"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square tower with a pointed top beside the church, just below a seam of the print.",
+    "it": "Torre quadrata con sommità a punta accanto alla chiesa, appena sotto una giuntura della stampa."
+   }
+  },
+  {
+   "vpc": "1548",
+   "vpcName": "Bell Tower of San Boldo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    931,
+    515
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. boldo",
+   "confidence": "high",
+   "name": {
+    "en": "San Boldo",
+    "it": "San Boldo"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the inscription s. boldo.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla scritta s. boldo."
+   }
+  },
+  {
+   "vpc": "1272",
+   "vpcName": "Bell Tower of San Stae",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    966,
+    473
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. stae",
+   "confidence": "high",
+   "name": {
+    "en": "San Stae",
+    "it": "San Stae"
+   },
+   "identification": "confirmed",
+   "outline": "landmark",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a flat top on the Grand Canal, beside the inscription s. stae. The atlas draws San Stae as a landmark model.",
+    "it": "Canna quadrata con cella campanaria e sommità piana sul Canal Grande, accanto alla scritta s. stae. L’atlante disegna San Stae come modello di monumento."
+   }
+  },
+  {
+   "vpc": "1271",
+   "vpcName": "Bell Tower of Santa Maria Maddalena",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    982,
+    428
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. madalena",
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Maria Maddalena",
+    "it": "Santa Maria Maddalena"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a flat top behind the church, beside a faint inscription ending -dalena.",
+    "it": "Canna quadrata con sommità piana dietro la chiesa, accanto a una scritta poco leggibile che finisce in -dalena."
+   }
+  },
+  {
+   "vpc": "1547",
+   "vpcName": "Belltower  Santa Maria Mater Domini",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    995,
+    520
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Maria Mater Domini",
+    "it": "Santa Maria Mater Domini"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Slender square shaft with a belfry and a tall pointed spire among the houses. No inscription names it.",
+    "it": "Snella canna quadrata con cella campanaria e alta cuspide a punta tra le case. Nessuna scritta la nomina."
+   }
+  },
+  {
+   "vpc": "197",
+   "vpcName": "Bell Tower of Sant'Alvise",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1020,
+    332
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. alovise",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Alvise",
+    "it": "Sant’Alvise"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire on the northern shore, beside the inscription s. alovise.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta sulla riva settentrionale, accanto alla scritta s. alovise."
+   }
+  },
+  {
+   "vpc": "-K4cVhyPzymGAFLXmbVD",
+   "vpcName": "Bell Tower of San Luca",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1029,
+    700
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. luca",
+   "confidence": "high",
+   "name": {
+    "en": "San Luca",
+    "it": "San Luca"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a tall pointed spire above the church inscribed s. luca.",
+    "it": "Canna quadrata con cella campanaria e alta cuspide a punta sopra la chiesa con la scritta s. luca."
+   }
+  },
+  {
+   "vpc": "1505",
+   "vpcName": "Bell Tower of San Paternian",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1029,
+    760
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. paternian",
+   "confidence": "high",
+   "name": {
+    "en": "San Paternian",
+    "it": "San Paternian"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "parcel": "epfl1808-2971",
+   "in1500": "drawn",
+   "note": {
+    "en": "Stout shaft with a flat top beside the inscription s. paternian. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna robusta con sommità piana accanto alla scritta s. paternian. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-K4SxIndf6hG537Kscd-",
+   "vpcName": "Bell Tower of San Moisè",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1036,
+    920
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. moise",
+   "confidence": "medium",
+   "name": {
+    "en": "San Moisè",
+    "it": "San Moisè"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15819",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a flat top west of the inscription s. moise, lower than the pointed tower Levi describes after its raising. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna quadrata con sommità piana a ovest della scritta s. moise, più bassa del campanile a punta descritto da Levi dopo il sopralzo. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-KCzCZX7ktARClhbMD8q",
+   "vpcName": "Bell Tower of Santa Fosca",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1055,
+    424
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Fosca",
+    "it": "Santa Fosca"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15839",
+   "in1500": "drawn",
+   "note": {
+    "en": "Thin shaft with a pointed top behind the church. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna sottile con sommità a punta dietro la chiesa. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "-K4ccjvNo8dY79_TIk8Q",
+   "vpcName": "Bell Tower of  Sant'Aponal",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1058,
+    612
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. aponal",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Aponal",
+    "it": "Sant’Aponal"
+   },
+   "identification": "confirmed",
+   "outline": "osm-176512880-ac545bc7724b5fd3",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a flat or low top on the campo, beside the inscription s. aponal.",
+    "it": "Canna quadrata con cella campanaria e sommità piana o bassa sul campo, accanto alla scritta s. aponal."
+   }
+  },
+  {
+   "vpc": "-K4XVpazZtiKZ0rOYs5Z",
+   "vpcName": "Bell Tower of San Cassiano",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1076,
+    543
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Cassiano",
+    "it": "San Cassiano"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with hatched faces and a flat top.",
+    "it": "Alta canna quadrata con facce tratteggiate e sommità piana."
+   }
+  },
+  {
+   "vpc": "-K4cWf9HCfc3tym2msVx",
+   "vpcName": "Bell Tower of San Felice",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1093,
+    465
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Felice",
+    "it": "San Felice"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square tower with belfry openings and a flat top beside the canal.",
+    "it": "Torre quadrata con aperture campanarie e sommità piana accanto al rio."
+   }
+  },
+  {
+   "vpc": "326",
+   "vpcName": "Bell Tower of San Giovanni Elemonisinaro",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1125,
+    587
+   ],
+   "tower": true,
+   "form": "dome",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Giovanni Elemosinario",
+    "it": "San Giovanni Elemosinario"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "parcel": "epfl1808-14856",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a rounded, domed cap at the Rialto market. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Canna quadrata con calotta tondeggiante al mercato di Rialto. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "202",
+   "vpcName": "Bell Tower of La Madonna dell'Orto",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1140,
+    376
+   ],
+   "tower": true,
+   "form": "crenellated",
+   "inscription": "s. m. dl orto",
+   "confidence": "high",
+   "name": {
+    "en": "the Madonna dell’Orto",
+    "it": "la Madonna dell’Orto"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1625090162-dab9100e2c3cfa51",
+   "in1500": "added",
+   "note": {
+    "en": "Square tower with a crenellated flat top under the inscription s. m. dl orto, without the cupola that Levi dates to about 1503.",
+    "it": "Torre quadrata con sommità piana merlata sotto la scritta s. m. dl orto, senza la cupola che Levi data verso il 1503."
+   }
+  },
+  {
+   "vpc": "1503",
+   "vpcName": "Bell Tower of Templari",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1144,
+    913
+   ],
+   "tower": null,
+   "form": null,
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "the Ascensione (Templari)",
+    "it": "l’Ascensione (Templari)"
+   },
+   "identification": "unconfirmed",
+   "outline": "lost",
+   "in1500": "none",
+   "note": {
+    "en": "No distinct tower at this position among the roofs west of San Geminiano.",
+    "it": "Nessun campanile distinto in questa posizione tra i tetti a ovest di San Geminiano."
+   }
+  },
+  {
+   "vpc": "-KEGuTFGA-ayfs8zU2AD",
+   "vpcName": "Bell Tower of San Giacomo di Rialto",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1151,
+    577
+   ],
+   "tower": false,
+   "form": "bell-cot",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Giacomo di Rialto",
+    "it": "San Giacometo"
+   },
+   "identification": "wrong",
+   "outline": "not a tower",
+   "in1500": "none",
+   "note": {
+    "en": "A small pointed belfry on the church roof, not a separate tower.",
+    "it": "Un piccolo campanile a vela sul tetto della chiesa, non una torre separata."
+   }
+  },
+  {
+   "vpc": "1502",
+   "vpcName": "Bell Tower of Geminiano",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    1178,
+    896
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Geminiano",
+    "it": "San Zeminian"
+   },
+   "identification": "confirmed",
+   "outline": "landmark",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a pyramidal spire at the west end of the Piazza. The atlas draws the Gothic church and tower from the traced lost buildings of Piazza San Marco.",
+    "it": "Canna quadrata con cella campanaria e cuspide piramidale in fondo alla Piazza. L’atlante disegna la chiesa gotica e il campanile dagli edifici scomparsi di Piazza San Marco."
+   }
+  },
+  {
+   "vpc": "-KCzaBDoGNJCpbS17M6k",
+   "vpcName": "Bell Tower of Santa Sofia",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1194,
+    487
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "Santa Sofia",
+    "it": "Santa Sofia"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-20658830-2f13b6c0f723ed73",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire among the houses north of the Grand Canal.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta tra le case a nord del Canal Grande."
+   }
+  },
+  {
+   "vpc": "324",
+   "vpcName": "Bell Tower of Abbazia di Valverde",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1217,
+    422
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "Santa Maria della Misericordia (Valverde)",
+    "it": "Santa Maria della Misericordia (Valverde)"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1388025550-eb44047d57b25085",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square tower with a flat top beside the church front on the Misericordia.",
+    "it": "Torre quadrata con sommità piana accanto alla facciata della chiesa sulla Misericordia."
+   }
+  },
+  {
+   "vpc": "1501",
+   "vpcName": "Bell Tower of San Salvador",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1238,
+    725
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "s. salvator",
+   "confidence": "medium",
+   "name": {
+    "en": "San Salvador",
+    "it": "San Salvador"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1661389262-86318e5dd1a6d2c5",
+   "in1500": "drawn",
+   "note": {
+    "en": "Stout square tower with a flat top under the inscription s. salvator.",
+    "it": "Torre quadrata robusta con sommità piana sotto la scritta s. salvator."
+   }
+  },
+  {
+   "vpc": "-K4ccufPvFT4Uz50OdCv",
+   "vpcName": "Bell Tower of  Santi Apostoli",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1295,
+    525
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "apostoli",
+   "confidence": "high",
+   "name": {
+    "en": "Santi Apostoli",
+    "it": "Santi Apostoli"
+   },
+   "identification": "confirmed",
+   "outline": "osm-8194664252-4d567bdc86541b55",
+   "in1500": "added",
+   "note": {
+    "en": "Tall square shaft with a flat top beside the church, above the inscription apostoli, without the bell chamber that Levi dates to 1672.",
+    "it": "Alta canna quadrata con sommità piana accanto alla chiesa, sopra la scritta apostoli, senza la cella campanaria che Levi data al 1672."
+   }
+  },
+  {
+   "vpc": "1499",
+   "vpcName": "Bell Tower of San Bartolomeo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1300,
+    650
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Bartolomeo",
+    "it": "San Bortolomio"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "parcel": "epfl1808-15886",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a tall pyramidal spire south of the Fontego dalamani inscription. The atlas draws the tower on its 1808 parcel in every edition.",
+    "it": "Canna quadrata con cella campanaria e alta cuspide piramidale a sud della scritta Fontego dalamani. L’atlante disegna il campanile sulla sua particella del 1808 in ogni edizione."
+   }
+  },
+  {
+   "vpc": "325",
+   "vpcName": "Bell Tower of Santa Caterina",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1306,
+    439
+   ],
+   "tower": null,
+   "form": null,
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "Santa Caterina",
+    "it": "Santa Caterina"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "none",
+   "note": {
+    "en": "A small square block rising above the convent roofs; not clearly a bell tower.",
+    "it": "Un piccolo volume quadrato che supera i tetti del convento; non chiaramente un campanile."
+   }
+  },
+  {
+   "vpc": "-KCzBzw2kgfZL9FTO3zL",
+   "vpcName": "Bell Tower of San Giovanni Grisostomo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1329,
+    583
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Giovanni Grisostomo",
+    "it": "San Giovanni Grisostomo"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1629510362-14bba8ce62308626",
+   "in1500": "held",
+   "note": {
+    "en": "Small square tower with a pyramidal spire beside the church. Levi (1890, p. 47) says the old tower was pulled down in 1531 to widen the street and the present one was completed in the 1590s.",
+    "it": "Piccola torre quadrata con cuspide piramidale accanto alla chiesa. Levi (1890, p. 47) dice che il campanile antico fu abbattuto nel 1531 per allargare la via e che l’attuale fu compiuto verso il 1590."
+   }
+  },
+  {
+   "vpc": "192",
+   "vpcName": "Bell Tower of San Marco",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1337,
+    890
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Marco",
+    "it": "San Marco"
+   },
+   "identification": "confirmed",
+   "outline": "landmark",
+   "in1500": "drawn",
+   "note": {
+    "en": "The San Marco campanile, drawn as a landmark model.",
+    "it": "Il campanile di San Marco, disegnato come modello di monumento."
+   }
+  },
+  {
+   "vpc": "329",
+   "vpcName": "Bell Tower of San Giovanni Battista",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1346,
+    1395
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. io. batista",
+   "confidence": "high",
+   "name": {
+    "en": "San Giovanni Battista della Giudecca",
+    "it": "San Zuane Battista della Giudecca"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with a belfry and a tall spire with a cross, beside the inscription s. io. batista. Levi (1890, pp. 44–45) says the church and its tower were demolished and that the pointed tower can be seen in the 1500 view.",
+    "it": "Alta canna quadrata con cella campanaria e alta cuspide con croce, accanto alla scritta s. io. batista. Levi (1890, pp. 44–45) dice che chiesa e campanile furono demoliti e che il campanile a punta si vede nella veduta del 1500."
+   }
+  },
+  {
+   "vpc": "1498",
+   "vpcName": "Bell Tower of San Zulian",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1404,
+    790
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. zulian",
+   "confidence": "high",
+   "name": {
+    "en": "San Zulian",
+    "it": "San Zulian"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pyramidal spire above the inscription s. zulian.",
+    "it": "Canna quadrata con cella campanaria e cuspide piramidale sopra la scritta s. zulian."
+   }
+  },
+  {
+   "vpc": "1497",
+   "vpcName": "Bell Tower of San Lio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1434,
+    677
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. lio",
+   "confidence": "high",
+   "name": {
+    "en": "San Lio",
+    "it": "San Lio"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire north of the inscription s. lio.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta a nord della scritta s. lio."
+   }
+  },
+  {
+   "vpc": "-K4SujoVdJFpZ-HG5LQK",
+   "vpcName": "Belltower Santa Maria Nova",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1435,
+    585
+   ],
+   "tower": null,
+   "form": null,
+   "inscription": null,
+   "confidence": "low",
+   "name": {
+    "en": "Santa Maria Nova",
+    "it": "Santa Maria Nova"
+   },
+   "identification": "unconfirmed",
+   "outline": "lost",
+   "parcel": "epfl1808-7989",
+   "in1500": "drawn",
+   "note": {
+    "en": "No distinct tower at this position north-west of the Miracoli. The nearest tower, at about [1417, 556], stands beside the inscription s. cancian. In 1500 Santa Maria Nova’s tower stands on its 1808 parcel by Campo San Canzian.",
+    "it": "Nessun campanile distinto in questa posizione a nord-ovest dei Miracoli. Il campanile più vicino, verso [1417, 556], sta accanto alla scritta s. cancian. Nel 1500 il campanile di Santa Maria Nova sta sulla sua particella del 1808 presso campo San Canzian."
+   }
+  },
+  {
+   "vpc": "-K4StrRctf4TOqjJelx2",
+   "vpcName": "Bell Tower of Santa Marina",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1440,
+    640
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Marina",
+    "it": "Santa Marina"
+   },
+   "identification": "unconfirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pyramidal top south of the Miracoli.",
+    "it": "Canna quadrata con cella campanaria e copertura a piramide a sud dei Miracoli."
+   }
+  },
+  {
+   "vpc": "-Otdhm_xIRazqe5SR_Ne",
+   "vpcName": "Bell Tower of Santa Maria Assunta dei Gesuiti",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1523,
+    469
+   ],
+   "tower": true,
+   "form": "flat",
+   "inscription": "crosechieri",
+   "confidence": "medium",
+   "name": {
+    "en": "the Crociferi (the Gesuiti)",
+    "it": "i Crociferi (i Gesuiti)"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1388042320-4dca5faee7e96da0",
+   "in1500": "held",
+   "note": {
+    "en": "Short square tower with a low top over the church of the Crociferi on the shore, beside the inscription crosechieri.",
+    "it": "Torre quadrata bassa con sommità bassa sopra la chiesa dei Crociferi sulla riva, accanto alla scritta crosechieri."
+   }
+  },
+  {
+   "vpc": "1496",
+   "vpcName": "Bell Tower of San Zan Novo, San Giovanni Nuovo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1556,
+    851
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Zan Novo",
+    "it": "San Zan Novo"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a small pyramidal top among the houses.",
+    "it": "Canna quadrata con cella campanaria e piccola copertura a piramide tra le case."
+   }
+  },
+  {
+   "vpc": "-OtdZ1mr8R4_Ywlck-qG",
+   "vpcName": "Bell Tower of San Giorgio",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1620,
+    1285
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. giorgii",
+   "confidence": "high",
+   "name": {
+    "en": "San Giorgio Maggiore",
+    "it": "San Giorgio Maggiore"
+   },
+   "identification": "confirmed",
+   "outline": "osm-3978244592-6130e9187370a4aa",
+   "in1500": "drawn",
+   "note": {
+    "en": "Tall square shaft with paired lancets, a belfry and a tall pointed spire, beside the inscription s. giorgii.",
+    "it": "Alta canna quadrata con bifore, cella campanaria e alta cuspide a punta, accanto alla scritta s. giorgii."
+   }
+  },
+  {
+   "vpc": "1495",
+   "vpcName": "Bell Tower of San Provolo",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    1697,
+    895
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": "s. provolo",
+   "confidence": "high",
+   "name": {
+    "en": "San Provolo",
+    "it": "San Provolo"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a low pyramidal top carrying the inscription s. provolo.",
+    "it": "Canna quadrata con bassa copertura a piramide che porta la scritta s. provolo."
+   }
+  },
+  {
+   "vpc": "198",
+   "vpcName": "Bell Tower of San Michele",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1711,
+    413
+   ],
+   "tower": true,
+   "form": "dome",
+   "inscription": "s. michel",
+   "confidence": "high",
+   "name": {
+    "en": "San Michele in Isola",
+    "it": "San Michele in Isola"
+   },
+   "identification": "confirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square tower with a rounded cap and a cross beside the inscription s. michel.",
+    "it": "Torre quadrata con calotta tonda e croce accanto alla scritta s. michel."
+   }
+  },
+  {
+   "vpc": "1494",
+   "vpcName": "Bell Tower of San Severo",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    1745,
+    847
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. severo",
+   "confidence": "high",
+   "name": {
+    "en": "San Severo",
+    "it": "San Severo"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire above the inscription s. severo.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta sopra la scritta s. severo."
+   }
+  },
+  {
+   "vpc": "-OvFKHHBH--bZ_1CO16y",
+   "vpcName": "Bell Tower of San Zaccaria",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1793,
+    920
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Zaccaria",
+    "it": "San Zaccaria"
+   },
+   "identification": "confirmed",
+   "outline": "osm-19270180-7956328ba2ef8ae9",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with paired lancets, a belfry and a pyramidal top beside the church front.",
+    "it": "Canna quadrata con bifore, cella campanaria e copertura a piramide accanto alla facciata della chiesa."
+   }
+  },
+  {
+   "vpc": "-OfOkMbO90MfLfg4QmTa",
+   "vpcName": "Bell Tower of S. Lorenzo",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1871,
+    791
+   ],
+   "tower": false,
+   "form": null,
+   "inscription": "s. lorenzo",
+   "confidence": "medium",
+   "name": {
+    "en": "San Lorenzo",
+    "it": "San Lorenzo"
+   },
+   "identification": "wrong",
+   "outline": "not a tower",
+   "in1500": "none",
+   "note": {
+    "en": "The church with a round apse and the inscription s. lorenzo. No tower is drawn near it.",
+    "it": "La chiesa con l’abside tonda e la scritta s. lorenzo. Non vi è disegnato alcun campanile."
+   }
+  },
+  {
+   "vpc": "-K4XP6VJAEIYuS50Ft0i",
+   "vpcName": "Bell Tower of Sant'Antonin",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    1984,
+    884
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Antonin",
+    "it": "Sant’Antonin"
+   },
+   "identification": "unconfirmed",
+   "outline": "osm-4308969490-7e4b023a247566f0",
+   "in1500": "drawn",
+   "note": {
+    "en": "Tall square shaft with a belfry and a pointed spire beside the church nave.",
+    "it": "Alta canna quadrata con cella campanaria e cuspide a punta accanto alla navata della chiesa."
+   }
+  },
+  {
+   "vpc": "-KEC9_UTOnmipw8VCyhC",
+   "vpcName": "Bell Tower of San Giovanni in Bragora",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2067,
+    962
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Giovanni in Bragora",
+    "it": "San Zuane in Bragora"
+   },
+   "identification": "unconfirmed",
+   "outline": "none",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire behind the Riva.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta dietro la Riva."
+   }
+  },
+  {
+   "vpc": "200",
+   "vpcName": "Bell Tower of San Francesco della Vigna",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2093,
+    718
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Francesco della Vigna",
+    "it": "San Francesco della Vigna"
+   },
+   "identification": "confirmed",
+   "outline": "osm-8148715072-00bd6c47ff5b96f4",
+   "in1500": "drawn",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the Gothic church, before the present tower of 1571–81.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla chiesa gotica, prima del campanile attuale del 1571–81."
+   }
+  },
+  {
+   "vpc": "1276",
+   "vpcName": "Belltower of Ternita",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2110,
+    792
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. ternita",
+   "confidence": "medium",
+   "name": {
+    "en": "Santa Ternita",
+    "it": "Santa Ternita"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "parcel": "epfl1808-15776",
+   "in1500": "drawn",
+   "note": {
+    "en": "A pointed spire just above a faint inscription ending -ternita, cut by a seam of the print. In 1500 the tower stands on its 1808 parcel.",
+    "it": "Una cuspide a punta subito sopra una scritta poco leggibile che finisce in -ternita, tagliata da una giuntura della stampa. Nel 1500 il campanile sta sulla sua particella del 1808."
+   }
+  },
+  {
+   "vpc": "1305",
+   "vpcName": "Bell Tower of Celestia",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2193,
+    760
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "celestia",
+   "confidence": "high",
+   "name": {
+    "en": "the Celestia",
+    "it": "la Celestia"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire beside the inscription celestia.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta accanto alla scritta celestia."
+   }
+  },
+  {
+   "vpc": "1275",
+   "vpcName": "Bell Tower of San Martin",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    2273,
+    982
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. martin",
+   "confidence": "high",
+   "name": {
+    "en": "San Martin",
+    "it": "San Martin"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with paired belfry openings and a pointed spire, the inscription s. martin on its foot. VPC lists the tower among the demolished ones.",
+    "it": "Canna quadrata con bifore campanarie e cuspide a punta, con la scritta s. martin al piede. Il VPC elenca il campanile tra quelli demoliti."
+   }
+  },
+  {
+   "vpc": "561",
+   "vpcName": "Bell Tower of San Nicolò di Castello",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2707,
+    1053
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "a church west of San Domenico",
+    "it": "una chiesa a ovest di San Domenico"
+   },
+   "identification": "disputed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire on the waterfront canal, west of the tower inscribed s. domenego. Levi (1890, p. 88) says San Nicolò di Castello’s tower is not seen in the 1500 view, while those of Sant’Antonio and San Domenico are.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta sul rio verso la riva, a ovest del campanile con la scritta s. domenego. Levi (1890, p. 88) dice che il campanile di San Nicolò di Castello non si vede nella veduta del 1500, mentre si vedono quelli di Sant’Antonio e di San Domenico."
+   }
+  },
+  {
+   "vpc": "1306",
+   "vpcName": "Bell Tower of San Daniele",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    2738,
+    928
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": null,
+   "confidence": "medium",
+   "name": {
+    "en": "San Daniele",
+    "it": "San Daniele"
+   },
+   "identification": "unconfirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with a belfry and a pointed top at the church north of the Arsenale.",
+    "it": "Alta canna quadrata con cella campanaria e sommità a punta presso la chiesa a nord dell’Arsenale."
+   }
+  },
+  {
+   "vpc": "560",
+   "vpcName": "Bell Tower of San Domenico",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    2750,
+    1050
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. domenego",
+   "confidence": "high",
+   "name": {
+    "en": "San Domenico di Castello",
+    "it": "San Domenego di Castello"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with a belfry and a pointed spire with a cross, above the inscription s. domenego. Levi (1890, p. 30) says the pointed tower rose on the north side.",
+    "it": "Canna quadrata con cella campanaria e cuspide a punta con croce, sopra la scritta s. domenego. Levi (1890, p. 30) dice che il campanile a punta si alzava a tramontana."
+   }
+  },
+  {
+   "vpc": "-OfOjkaU-icqw6XVxFjM",
+   "vpcName": "Bell Tower of Le Vergini",
+   "vpcLayer": "demolished-tower",
+   "pixel": [
+    2809,
+    880
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": "le vergine",
+   "confidence": "medium",
+   "name": {
+    "en": "Le Vergini",
+    "it": "Le Vergini"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Short square tower with a pyramidal top on the convent church, under the inscription le vergine.",
+    "it": "Torre quadrata bassa con copertura a piramide sulla chiesa del convento, sotto la scritta le vergine."
+   }
+  },
+  {
+   "vpc": "195",
+   "vpcName": "Bell Tower of San Pietro di Castello",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2901,
+    930
+   ],
+   "tower": true,
+   "form": "dome",
+   "inscription": null,
+   "confidence": "high",
+   "name": {
+    "en": "San Pietro di Castello",
+    "it": "San Pietro di Castello"
+   },
+   "identification": "confirmed",
+   "outline": "osm-1388025222-2cfa74b0165dd266",
+   "in1500": "added",
+   "note": {
+    "en": "Tall square shaft with paired lancets and a domed top on the island of San Pietro. Levi (1890, pp. 94–95) dates the tower to 1463–1473 and says it can be seen in the 1500 view.",
+    "it": "Alta canna quadrata con bifore e sommità a calotta sull’isola di San Pietro. Levi (1890, pp. 94–95) data il campanile al 1463–1473 e dice che si vede nella veduta del 1500."
+   }
+  },
+  {
+   "vpc": "534",
+   "vpcName": "Unknown belltower 1",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2923,
+    1198
+   ],
+   "tower": true,
+   "form": "pyramid",
+   "inscription": "hospitale s. antonius",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Antonio di Castello",
+    "it": "Sant’Antonio di Castello"
+   },
+   "identification": "named",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Tall square shaft with paired lancets, a belfry and a pyramidal top with a cross, beside the inscription hospitale s. antonius. Levi (1890, p. 18) says the tower beside the choir can be seen in the 1500 view and was pulled down early in the nineteenth century.",
+    "it": "Alta canna quadrata con bifore, cella campanaria e copertura a piramide con croce, accanto alla scritta hospitale s. antonius. Levi (1890, p. 18) dice che il campanile presso il coro si vede nella veduta del 1500 e fu atterrato al principio dell’Ottocento."
+   }
+  },
+  {
+   "vpc": "559",
+   "vpcName": "Bell Tower of Sant'Anna",
+   "vpcLayer": "bell-tower",
+   "pixel": [
+    2967,
+    1035
+   ],
+   "tower": true,
+   "form": "spire",
+   "inscription": "s. anna",
+   "confidence": "high",
+   "name": {
+    "en": "Sant’Anna di Castello",
+    "it": "Sant’Anna di Castello"
+   },
+   "identification": "confirmed",
+   "outline": "lost",
+   "in1500": "held",
+   "note": {
+    "en": "Square shaft with paired belfry openings and a pointed spire, the inscription s. anna on its foot. Levi (1890, p. 10) says old prints show a tower.",
+    "it": "Canna quadrata con bifore campanarie e cuspide a punta, con la scritta s. anna al piede. Levi (1890, p. 10) dice che le stampe antiche mostrano un campanile."
+   }
+  }
+ ],
+ "outside": [
+  {
+   "vpc": "1223",
+   "vpcName": "Bell Tower of San Secondo",
+   "area": "san-secondo"
+  },
+  {
+   "vpc": "-KFd-HZBKg8UdWCL8tOq",
+   "vpcName": "Bell Tower of Santa Maria degli Angeli",
+   "area": "murano"
+  },
+  {
+   "vpc": "1238",
+   "vpcName": "Bell Tower San Ciprian",
+   "area": "murano"
+  },
+  {
+   "vpc": "1237",
+   "vpcName": "Bell Tower of San Bernardi",
+   "area": "murano"
+  },
+  {
+   "vpc": "-KFcyHcqVJyJPiFhPvF6",
+   "vpcName": "Bell Tower of San Pietro Martire di Murano",
+   "area": "murano"
+  },
+  {
+   "vpc": "-KFczBBstw-H8UTJ2DIR",
+   "vpcName": "Bell Tower of Santi Teresa e Giuseppe",
+   "area": "murano"
+  },
+  {
+   "vpc": "1239",
+   "vpcName": "Bell Tower Santo Stefano di Murano",
+   "area": "murano"
+  },
+  {
+   "vpc": "1236",
+   "vpcName": "Bell Tower of Santi Maria e Donato",
+   "area": "murano"
+  },
+  {
+   "vpc": "1234",
+   "vpcName": "Bell Tower of San Matteo di Murano",
+   "area": "murano"
+  },
+  {
+   "vpc": "1233",
+   "vpcName": "Bell Tower of San Giuseppe",
+   "area": "murano",
+   "note": {
+    "en": "VPC names it San Giuseppe. It stands on a walled island on the eastern shore of Murano, which VPC names Navagero, beside an inscription beginning s. iaco, so it is not San Giuseppe di Castello.",
+    "it": "Il VPC lo chiama San Giuseppe. Sorge su un’isola murata sulla riva orientale di Murano, che il VPC chiama Navagero, accanto a una scritta che comincia con s. iaco, perciò non è San Giuseppe di Castello."
+   }
+  },
+  {
+   "vpc": "1224",
+   "vpcName": "Belltower 2",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1225",
+   "vpcName": "Bell Tower Santa Maria Assunta",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1226",
+   "vpcName": "Belltower 4",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1227",
+   "vpcName": "Belltower 5",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1228",
+   "vpcName": "Bell Tower of Santa Caterina",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1229",
+   "vpcName": "Belltower 7",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1230",
+   "vpcName": "Belltower 8",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1231",
+   "vpcName": "Bell Tower of San Martino di Burano",
+   "area": "northern-lagoon"
+  },
+  {
+   "vpc": "1232",
+   "vpcName": "Belltower 10",
+   "area": "northern-lagoon"
+  }
+ ]
+}

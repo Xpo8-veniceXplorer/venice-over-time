@@ -1,0 +1,35 @@
+[
+ {
+  "path": "research/data/period-city/bell-tower-readings-1500.json",
+  "title": {
+   "en": "Bell towers read on the 1500 woodcut",
+   "it": "Campanili letti sulla xilografia del 1500"
+  },
+  "summary": {
+   "en": "A reading of the 111 bell towers that the Venice Project Center traced on Jacopo de’ Barbari’s 1500 woodcut: the 92 inside the city model, each found on the atlas print, with its proof pixel, what the print shows, the inscription beside it, a confidence, a check of VPC’s identification against the print and Levi (1890), the present-day outline it corresponds to and what the 1500 edition draws. The 19 on Murano, Burano, Mazzorbo, Torcello and San Secondo are listed as outside. The bell-tower rule reads it to carry three standing towers back to 1500.",
+   "it": "Una lettura dei 111 campanili che il Venice Project Center ha tracciato sulla xilografia di Jacopo de’ Barbari del 1500: i 92 dentro il modello della città, ciascuno cercato sulla stampa dell’atlante, con il pixel della prova, ciò che la stampa mostra, la scritta accanto, una confidenza, una verifica dell’identificazione del VPC sulla stampa e su Levi (1890), la sagoma odierna a cui corrisponde e ciò che disegna l’edizione del 1500. I 19 di Murano, Burano, Mazzorbo, Torcello e San Secondo sono elencati come esterni. La regola dei campanili la usa per riportare al 1500 tre campanili in piedi."
+  },
+  "editions": [
+   "1500",
+   "c1729"
+  ],
+  "areas": [
+   "cannaregio",
+   "castello",
+   "dorsoduro",
+   "giudecca",
+   "san-marco",
+   "san-polo",
+   "santa-croce"
+  ],
+  "places": [
+   "madonna-dell-orto",
+   "santi-apostoli",
+   "san-pietro-di-castello",
+   "campanile-di-san-marco",
+   "san-giorgio-maggiore",
+   "basilica-dei-frari"
+  ],
+  "licence": "CC-BY-4.0"
+ }
+]
