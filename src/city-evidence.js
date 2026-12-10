@@ -18,7 +18,7 @@ import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
-import { doganaEvidence } from './dogana-c1729-evidence.js'
+import { doganaEvidence, doganaEvidenceFor } from './dogana-c1729-evidence.js'
 import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
 import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
@@ -299,8 +299,9 @@ export function featureEvidence(eraId, id) {
   }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi
-  if (eraId === doganaEvidence.edition && id === doganaEvidence.id) {
-    const { label, note, attributes } = doganaEvidence
+  const dogana = id === doganaEvidence.id ? doganaEvidenceFor(eraId) : undefined
+  if (dogana) {
+    const { label, note, attributes } = dogana
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
     return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
