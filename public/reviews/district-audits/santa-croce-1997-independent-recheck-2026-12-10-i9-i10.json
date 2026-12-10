@@ -1,0 +1,1189 @@
+{
+  "area": "santa-croce",
+  "edition": "1997",
+  "key": "santa-croce/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Santa Croce",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 restored the two outlines the 22 m circle cut into arcs, osm-19269730-0dea2483dbda9d5b to 1,811 m² and -915d4d7ee4f7cd3d to 517 m², which now end straight at San Stae. The restored outline takes CTRN record 2844539’s 13.82 m eaves in place of 9.16 m, and the 17 walls that take the 1997 church type median rise from 9.93 m to 10.82 m, with their grades unchanged.",
+    "it": "L’I10 ha ripristinato le due sagome che il cerchio di 22 m tagliava ad arco, osm-19269730-0dea2483dbda9d5b a 1.811 m² e -915d4d7ee4f7cd3d a 517 m², che ora finiscono dritte contro San Stae. La sagoma ripristinata prende la gronda di 13,82 m del record CTRN 2844539 al posto di 9,16 m, e i 17 muri che usano la mediana del tipo chiesa del 1997 salgono da 9,93 m a 10,82 m, con i gradi invariati."
+  },
+  "record": "/reviews/district-audits/santa-croce-1997-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/santa-croce-1997-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {},
+      "I10": {
+        "geometry": 2,
+        "height": 18
+      }
+    },
+    "features": [
+      {
+        "id": "osm-19269730-0dea2483dbda9d5b",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 13.06,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y9",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "13.06 m period-city-1997 DDCDDD y9",
+            "after": "13.06 m period-city-1997 DDCDDD y9"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3305029%2C45.4416215%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-0dea2483dbda9d5b",
+              "cardTextSha256": "159c10c926afdb8e9467ff17da2f6dd369ef62700124327cff5136aaf43a46fb"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3305029%2C45.4416215%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-0dea2483dbda9d5b",
+              "cardTextSha256": "cd11e8b070e964469175ea24beba013f5b9c55e36b5a9580fc3975ffde5b1c27"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 1708.2,
+          "afterM2": 1810.9,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.06,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1997&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1997&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269730-915d4d7ee4f7cd3d",
+        "changedBy": {
+          "I10": [
+            "geometry",
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 13.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y9",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.16 m period-city-1997 DDCDDD y9",
+            "after": "13.82 m period-city-1997 DDCDDD y9"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.330565%2C45.4410622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-915d4d7ee4f7cd3d",
+              "cardTextSha256": "5df07503172b9531dc8f3ff771846aa49b132346c2984d58bcd834c507d432c8"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.330565%2C45.4410622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-915d4d7ee4f7cd3d",
+              "cardTextSha256": "7b8ae82b8e1a5c3caf2a6e024faf4ba9ab3d60e1ecf8e7f604618644e8895c12"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 290.4,
+          "afterM2": 516.8,
+          "insideModelPlanM2": 0.96,
+          "maxDepthInsidePlanM": 0.06,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1997&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1997&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1997&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "height": "The restored outline now holds CTRN record 2844539 (13.82 m eaves), which research/data/period-city/city-1997.geojson.gz lists with 2839963 and 2839982; the card shows 13.82 m and ARPAV 2844539, height C as before.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269990-29f7e2495dab44cd",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3273426%2C45.440082%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-29f7e2495dab44cd",
+              "cardTextSha256": "fa6c9fdd341379f0372d51e31a8adeb57c51efdbfce86b68bd9558066951cb0a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3273426%2C45.440082%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-29f7e2495dab44cd",
+              "cardTextSha256": "56470d0d8d1c3d2e43cd1f0483b8f58d8237adb0899321fc3dc0b2cd58d96f73"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269990-55dba2dc75e5ec98",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3275111%2C45.4400134%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-55dba2dc75e5ec98",
+              "cardTextSha256": "a8728e778c065429a94917fc1a9daf199b57f98c03ad790096ee6a52448ec30e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3275111%2C45.4400134%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-55dba2dc75e5ec98",
+              "cardTextSha256": "e170fa9929dda74adbd0a0f2db587a4d2ebb022d80a265f29199b7fe9c85337b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269990-7d12b2b93aa272b9",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3273616%2C45.440262%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-7d12b2b93aa272b9",
+              "cardTextSha256": "fffe52d4bccdb83849a22812a7bfe20fbf34b5d135f4ba18d8c41ae73e71b15f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3273616%2C45.440262%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269990-7d12b2b93aa272b9",
+              "cardTextSha256": "51e470a806524a27c0b78cbcf4152fe78e5056eeef59f7ca30a3d1f703ecb4a0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-6d04054484c6e6ba",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3272941%2C45.4401552%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-6d04054484c6e6ba",
+              "cardTextSha256": "ed2acab9a5872c8b838eb1ba2930a6901760f2b8307db96478430c954b7bf786"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3272941%2C45.4401552%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-6d04054484c6e6ba",
+              "cardTextSha256": "9b1ad197a05a6b51c7c30720914cab876e91ded27ededafc83fe4c9577a2268d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-923622d1846a227b",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3274009%2C45.4400445%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-923622d1846a227b",
+              "cardTextSha256": "35294020079ed1130cbb89bddb6033f0d943bc290311c5743608b9dcab5425b1"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3274009%2C45.4400445%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-923622d1846a227b",
+              "cardTextSha256": "fe97370073571ad8362d2e4165254eb184d2c50a40a6c600f73d774abe5b909f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-a1c10f4d0a3f1975",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3276288%2C45.4400985%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-a1c10f4d0a3f1975",
+              "cardTextSha256": "0489811a8659492e826d0e0e59b44259b7b54ebb9ed50634a5a12e81b4e9967f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3276288%2C45.4400985%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-a1c10f4d0a3f1975",
+              "cardTextSha256": "9ba79f5b9a05a762d1c85026a76fd7c0950426820a20ccc71ca1644152c738ff"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-b6d9f45ee039e3b7",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y60",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y60",
+            "after": "10.82 m period-city-1997 DDCDDD y60"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3275125%2C45.4401132%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-b6d9f45ee039e3b7",
+              "cardTextSha256": "629a59ce807c0ed49583565d1dac26c8f60a6781fba5ec89a0681a4d82d6925b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3275125%2C45.4401132%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-b6d9f45ee039e3b7",
+              "cardTextSha256": "6d99f4c20c693e7dd5cc2b0e8c1d796c62c844dede58e3e953c892ecbcedfca8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-c65322dd1bf1bacc",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3274592%2C45.440206%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-c65322dd1bf1bacc",
+              "cardTextSha256": "e1c0a6ab886ad671aa6ac3092513c7def0f52b6c988efb77caac8903e3be7c40"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3274592%2C45.440206%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20717560-c65322dd1bf1bacc",
+              "cardTextSha256": "2da219eca1135c6f4b7da5904123f7766ee7dea59fbd9160a93d2a1c7df804eb"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20901590-27ad43ecc13200f5",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3221122%2C45.4376897%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20901590-27ad43ecc13200f5",
+              "cardTextSha256": "4b85685f6081e3efcf8869e99f41b7a4776abcd86550da91e208d99597aa5a24"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3221122%2C45.4376897%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20901590-27ad43ecc13200f5",
+              "cardTextSha256": "b603105380f51f52783f93e7d431392b1a8e33b8eae7a16654372d63bb6fb8d0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20901590-3bc86551b1cd21f5",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3220508%2C45.4374569%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20901590-3bc86551b1cd21f5",
+              "cardTextSha256": "2524376f1a11ce6bcc7eabd817738985b4a5dfc0e675cbc7399b0309fd58b6d0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3220508%2C45.4374569%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20901590-3bc86551b1cd21f5",
+              "cardTextSha256": "53a54a068942dc1ce2285f4547d9099a43fee340771144f9c784a735368c03d4"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-23758130-4e817393f5011036",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.322431%2C45.4374592%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-4e817393f5011036",
+              "cardTextSha256": "5412bd75570c3b2fcefe072b62a5c90a16cb40b9ca0705903b1486a221af7436"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.322431%2C45.4374592%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-4e817393f5011036",
+              "cardTextSha256": "c290bc41aa7e42bad9604fe12cfbe522f93217be5fa1292db57a135d7630dd8f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-23758130-6578b66d05e976c4",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3221735%2C45.4375083%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-6578b66d05e976c4",
+              "cardTextSha256": "83fc5bca780b51cb1a938e80af47248fcb2a690aa97814044d20b428aa2b8f36"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3221735%2C45.4375083%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-6578b66d05e976c4",
+              "cardTextSha256": "e7aec33678b1a5be7c2db708c15591ef4ac0c280919babf73f812196a5d88b79"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-23758130-748d375a1ba7d36c",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3217554%2C45.4376986%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-748d375a1ba7d36c",
+              "cardTextSha256": "3e0822026380d1927148d55769a515a95d8d5a4e89ebfcea36190974e31f2295"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3217554%2C45.4376986%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-748d375a1ba7d36c",
+              "cardTextSha256": "41288b907dbf6f64edbed934a8d6210eda608c9c9a96fcb42995ebbc05342214"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-23758130-ab590d35790bad5b",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.322242%2C45.4374706%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-ab590d35790bad5b",
+              "cardTextSha256": "a14c632ae26d1f95cc336da5af25aa4dbf449a83685aacfccbb3f7deb4d24ab9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.322242%2C45.4374706%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-23758130-ab590d35790bad5b",
+              "cardTextSha256": "a9a50e119c3e9e9162e8bfa08cd8b1f5355ec48e1207935763dc279c663e7bd7"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-66393180-211bc5c74b3c3911",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3275365%2C45.439977%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-211bc5c74b3c3911",
+              "cardTextSha256": "d3fba710858d18c7e9bca40422ec78b813c9d4e33e19be83aace0cddd5be243c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3275365%2C45.439977%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-211bc5c74b3c3911",
+              "cardTextSha256": "d5fee865fdd617e7833d672801895ba7da4a80881f6fccc3de8f8bc7593f2322"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-66393180-9c78ca9547879563",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3275816%2C45.4401094%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-9c78ca9547879563",
+              "cardTextSha256": "743c56ff97bddfd48da0cdc665d8fa62a910487c6804f668f46c4c3033fd386c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3275816%2C45.4401094%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-9c78ca9547879563",
+              "cardTextSha256": "bb7bdbe86447643aebcc202a47850e5fc2289bdba510938a1e3a8d93b0e111cd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-66393180-9d07364b1e96df21",
+        "changedBy": {
+          "I10": [
+            "height"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23461"
+          ],
+          "height": 10.82,
+          "heightSource": "period-city-1997",
+          "grades": "DDCDDD",
+          "evidence": "y27",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "pipeline-medians",
+            "before": "9.93 m period-city-1997 DDCDDD y27",
+            "after": "10.82 m period-city-1997 DDCDDD y27"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3276022%2C45.440214%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-9d07364b1e96df21",
+              "cardTextSha256": "603ba371738019f07658df5b4eadb44204f78874b147c0a0040e85f515851f58"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3276022%2C45.440214%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-66393180-9d07364b1e96df21",
+              "cardTextSha256": "cfc33de3899e74f5aa4842f05a1a4da533416bfd8d3946eadcdd9009e7931b7c"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "height": "The 1997 type median for outlines typed church moves from 9.93 m to 10.82 m because the restored outline beside San Stae attaches CTRN record 2844539 (research/data/period-city/city-1997.geojson.gz: height_source ctrn-type-median, type church).",
+        "grades": "DDCDDD unchanged; the card gives 10.82 m and its height row describes an inferred height from surveyed comparables.",
+        "geometry": "Unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 0,
+      "of": 0,
+      "cards": []
+    },
+    "failures": [],
+    "holdsCarried": []
+  }
+}

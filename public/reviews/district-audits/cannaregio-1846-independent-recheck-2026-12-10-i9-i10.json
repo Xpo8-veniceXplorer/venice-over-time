@@ -1,0 +1,1832 @@
+{
+  "area": "cannaregio",
+  "edition": "1846",
+  "key": "cannaregio/1846",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 removed epfl1808-13941, a 167 m² house under the 1846 line, and added the rail yard to the dated rows of 20 houses that stand clear of the track until c. 1863; both changes pass. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+    "it": "L’I10 ha tolto epfl1808-13941, una casa di 167 m² sotto la linea del 1846, e ha aggiunto lo scalo ferroviario alle righe datate di 20 case che restano libere dal binario fino al 1863 circa; entrambe le modifiche superano la verifica. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
+  },
+  "record": "/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/cannaregio-1846-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 1,
+        "text": 568
+      },
+      "I10": {
+        "event": 20,
+        "removed": 1
+      }
+    },
+    "features": [
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-persisted",
+          "grades": "CCDCCC",
+          "evidence": "c38",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "5d078aa933a548c66b87f276cefd9c6f934f47a21e92c47bfc251643a63ba280"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "26956d67e22ec02d68e0b2f7bbe70643ab84bce6e132d3238be90951df8696af"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "i9Change": "latest 1590 → 1604",
+          "range": "1590–1604",
+          "dateGrade": "C"
+        },
+        "evidence": "Stringa’s edition of Sansovino (1604), book III, c. 143, in the page image (n380): through the parish priest “fu in questi giorni fatto ridur a fine un bello, & ricco campanile”. Levi (1890), §77, p. 47, in the archive.org OCR text: “Il campanile fu compiuto soltanto ai tempi dello Stringa … È alto metri 21”, with no year. The cited encyclopaedia revision (oldid 153271867, wikitext): “Nel 1590 venne ultimato il campanile attuale”.",
+        "grades": "C is honest: the encyclopaedia’s 1590 and Stringa’s 1604 disagree, and Levi derives from Stringa.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The note also says Levi (1890, p. 47) gives the tower completed in 1590; Levi’s §77 says it was completed only in Stringa’s time and gives no year.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota dice inoltre che Levi (1890, p. 47) dà il campanile ultimato nel 1590; il §77 del Levi dice che fu compiuto soltanto ai tempi dello Stringa e non dà alcun anno."
+        }
+      },
+      {
+        "id": "epfl1808-13931",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p36",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p34 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p36 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3215881%2C45.4411295%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13931",
+              "cardTextSha256": "b5316572c5318ccfee9f9efa6b5c7cdb60700c12d78aded7e1304d6649fcf823"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3215881%2C45.4411295%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13931",
+              "cardTextSha256": "86be89e2c7cd1ab31f66fa1509a0e2de31b3ac044bcbe5272c458810bc31986a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13934",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35011/23460",
+            "35011/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3213866%2C45.441033%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13934",
+              "cardTextSha256": "00a9fd31ed1ce584991b17fdad820e03a6984e1eed39532117d758123cb815aa"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3213866%2C45.441033%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13934",
+              "cardTextSha256": "16ca7f4e3168d0917c509cd99e8acd7348c5476fd47ba87c7506f5a3c57a7d7e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13935",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35011/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3211864%2C45.4411304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13935",
+              "cardTextSha256": "735a6dba91d7a7e1e849a5b13582a81bd8bb910b2262979823ecc90d48d5fa6b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3211864%2C45.4411304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13935",
+              "cardTextSha256": "0eb832e921c496064583d3a04781bf0a192821ba5639973c8e8b38861965f2b2"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13939",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p58",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p56 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3199779%2C45.4420436%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13939",
+              "cardTextSha256": "bbd8aa5130815937beb5d98599a998641d7bc879c83904ef95ef1e05cebfed80"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3199779%2C45.4420436%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13939",
+              "cardTextSha256": "afb720c30a5ac07b57b2490199fddd9191a080bd122f4a9ae3232cd5b52466a8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13942",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3197322%2C45.4421484%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13942",
+              "cardTextSha256": "d0babcf7a41126fbfa3eb7a9fc29f6f43e2b6b4268c479ee86d052b8462caffa"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3197322%2C45.4421484%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13942",
+              "cardTextSha256": "fcf8e85e53c22c8518890bb81f97ecb3c586831535b51ce36317a12189668831"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13943",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p58",
+          "events": [
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p56",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3196489%2C45.4422888%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13943",
+              "cardTextSha256": "e40b71f2d41c9698923cd7a87c7b03e613eb4d55fa10f8f14999ffbdc8516321"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3196489%2C45.4422888%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13943",
+              "cardTextSha256": "d8f24ffefdf40bedc13ea8f8e0be1c9d55b434bf2f71e5ea6cc344083fafd4cc"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged in 1846, where it stands; I10 removes it from c. 1863 (see the c. 1863–1913 rows). test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall, and the vertical station camera shows it beside the tracks, not on them.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13944",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p43",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.31985%2C45.4412415%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13944",
+              "cardTextSha256": "4fa1da973eaad6d8f62142149fa01f2638bcb7bcf4967d9a26c285f857947b59"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.31985%2C45.4412415%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13944",
+              "cardTextSha256": "df0f43e7fe9099405870c71d45e59ace6dca68ea97425a3b2737ba5043431d74"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13945",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3206941%2C45.440615%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13945",
+              "cardTextSha256": "b73dbd3d6dd294e8760607f56c7fe3fcbb81ecf33edc52596c64425050ce65ce"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3206941%2C45.440615%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13945",
+              "cardTextSha256": "9c51d9ebac29a9f3da8dbe526a60602fd7d2f8a3b2a495c90de98ff873b38bfe"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13947",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23461"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p7",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3205053%2C45.4406639%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13947",
+              "cardTextSha256": "819ef7154019ef8a0b468075c0ae4d739e91972a34364165c98f721a455f0135"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3205053%2C45.4406639%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13947",
+              "cardTextSha256": "864be6671aff4b4784d602028c9d524b2e4682cb325b52e18cda7512b08c00a0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13948",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35010/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3200847%2C45.4409779%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13948",
+              "cardTextSha256": "53fb3dd80bc28efab6bfc7c300d484acca4cd1b1bf396bf1d6cbf49bfd27339f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3200847%2C45.4409779%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13948",
+              "cardTextSha256": "62ee3be1b585c39fe4c15645ef467ddd0dad80593464deaae58af76298dbf4b3"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13950",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p7",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3198995%2C45.4410593%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13950",
+              "cardTextSha256": "a0a256e1136ed4cd218bc6bb78e3c742810ccece688d1dde393efbca613bc0ff"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3198995%2C45.4410593%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13950",
+              "cardTextSha256": "c64a4b4fe690a8e8ea28c62523e4db34f582e8bb62ddbf86aca534d459dd623e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13951",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3197375%2C45.4411981%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13951",
+              "cardTextSha256": "73148604dd0bd9ea788e697b0dbcf2f5465b247dc73768e0184e0bb074e1b183"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3197375%2C45.4411981%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13951",
+              "cardTextSha256": "0e322812e6e1ba3b6f2d0fa32cc1ee0b279fe4431003a361d535da9464f17202"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13965",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p7",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p7 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3197063%2C45.4410038%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13965",
+              "cardTextSha256": "8a09de12fb37eed601c1edefed61e9d65a4678be5feb226413a2642d68998f54"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3197063%2C45.4410038%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-13965",
+              "cardTextSha256": "9e00c875ee73f9a6568e5c8e706e425d5fdff437a395b2a9e5675bd3a565d33a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15869",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35010/23461",
+            "35011/23460",
+            "35011/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p9",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p9 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3213096%2C45.4408158%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869",
+              "cardTextSha256": "66be0c1aae75bdd6b068496356a76addf4fcc3b820e1aaf6fe2b28bf212680c5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3213096%2C45.4408158%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869",
+              "cardTextSha256": "14c9a87ae2b626c0c307b0e2cbcb1480b325b8de7b231f1b1b79adfca7ccd5ba"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15869-relation-563",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35010/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p58",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCCCCC p56 [santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCCCCC p58 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3206633%2C45.4408572%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-relation-563",
+              "cardTextSha256": "e4a09b5e0697ef1b9c99d7dee4c2c7ea0c1312b5ad68cb813d97ade9a953f853"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3206633%2C45.4408572%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-relation-563",
+              "cardTextSha256": "000a8be11391c9c25691a7c12f9a4f5a48d2a9128245b440055cec8e1cc417dd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15869-way-23336",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p43",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3201671%2C45.4410713%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-way-23336",
+              "cardTextSha256": "e4fe64c41c37d928ec7257764f0a187064db0135e8be83e4639683c59ac2145c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3201671%2C45.4410713%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-way-23336",
+              "cardTextSha256": "7e6e7c8e0f56a554ab74f631d8b4c7ae847639a94e426980660a609df397f8d5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15869-way-23540",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35010/23461"
+          ],
+          "height": 6.2,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p34",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "6.2 m epfl-1808-parcels CCCCCC p32 [santa-lucia-first-station]",
+            "after": "6.2 m epfl-1808-parcels CCCCCC p34 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3209229%2C45.4409003%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-way-23540",
+              "cardTextSha256": "d777adbf5990efaa6c09b2dbe641bade085b2c68f886642a770162bbc9f4d954"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3209229%2C45.4409003%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15869-way-23540",
+              "cardTextSha256": "0bf9aa7f7c865044b2495b90b8f23a244b271881929e8e9cb0ee45c61105dfbd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15873-way-18307",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460",
+            "35010/23461",
+            "35011/23460",
+            "35011/23461"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCDCCC",
+          "evidence": "p138",
+          "events": [
+            "santa-lucia-church-demolished",
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCDCCC p137 [santa-lucia-church-demolished,santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCDCCC p138 [santa-lucia-church-demolished,santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3209734%2C45.4407156%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18307",
+              "cardTextSha256": "f2f27bd03eab71ccb64dcde1e62155e0a9b65b50625b9eddf76972b63ee3834f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3209734%2C45.4407156%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18307",
+              "cardTextSha256": "2f76b6d7074291fdf43915c1d65cb0feea9a7b149eb2a39d2ad1db7c4c874f72"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1863, date grade B",
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15873-way-18308",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23461",
+            "35011/23461"
+          ],
+          "height": 12.4,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCDCCC",
+          "evidence": "p163",
+          "events": [
+            "santa-lucia-church-demolished",
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "12.4 m epfl-1808-parcels CCDCCC p162 [santa-lucia-church-demolished,santa-lucia-first-station]",
+            "after": "12.4 m epfl-1808-parcels CCDCCC p163 [santa-lucia-church-demolished,santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.321093%2C45.4406078%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18308",
+              "cardTextSha256": "0f9068050c55f7720d4e58443c0f0bc161310f0dcd070bc4227111882aa36462"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.321093%2C45.4406078%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15873-way-18308",
+              "cardTextSha256": "167eb59d45fa993cc678bc9b50c42bada405547df71d8a04ee6ba3c4873ee93a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1863, date grade B",
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-unassigned-way-23559",
+        "changedBy": {
+          "I10": [
+            "event"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35010/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p43",
+          "events": [
+            "santa-lucia-first-station",
+            "santa-lucia-rail-yard"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p41 [santa-lucia-first-station]",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p43 [santa-lucia-first-station,santa-lucia-rail-yard]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3199815%2C45.441216%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-unassigned-way-23559",
+              "cardTextSha256": "bbc868b9057baef65b21a909c14b2edd697abb286d66cf71d7d285f09f94b439"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3199815%2C45.441216%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-unassigned-way-23559",
+              "cardTextSha256": "d380cedc6b11e88851d5a3bfe8becc7a4bb8a1b9959ab33dc42f2fdc5c504aca"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1860–1866, date grade B",
+            "1846–1863, date grade C"
+          ]
+        },
+        "evidence": "santa-lucia-rail-yard (1846–1863, C): bracketed by the plan revised through 1846 and Ettling’s c. 1863 yard, which the card cites. On the Ettling overlay the 1808 house lies inside the station and yard Ettling draws.",
+        "grades": "Six grades unchanged; the evidence key moved only because records were added.",
+        "geometry": "Unchanged: it stands in 1846 and is not drawn from c. 1863, as before I10. test/i10-rebake.test.js samples every metre of the 1846 main line and finds no wall on it.",
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-13941",
+        "changedBy": {
+          "I10": [
+            "removed"
+          ]
+        },
+        "tile": {
+          "drawn": false
+        },
+        "i10Change": [
+          {
+            "cause": "railway",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p7",
+            "after": "absent"
+          }
+        ],
+        "geometry": {
+          "beforeM2": 167.4,
+          "afterM2": 0.0,
+          "check": "Not drawn in this edition: both tracks of the 1846 line (railway-bridge-1846, open from January 1846, date A) cross it. On the 1846 overlay the two tracks run across its outline. From the vertical station camera no house stands on a main-line or yard track."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&cam=12.31966%2C45.44238%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=santa-lucia&cam=12.32080%2C45.44050%2C16.90%2C55.0%2C40.0"
+        ],
+        "grades": "Not applicable: the house is removed here.",
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 568,
+      "cards": [
+        {
+          "id": "epfl1808-10206",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3360115%2C45.4406366%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10206",
+              "cardTextSha256": "52f5d175b1fe0a54ed6cba197435a0e66efb59af2f40fb95ff94cd6b58a88143"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3360115%2C45.4406366%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10206",
+              "cardTextSha256": "51e0974174c17ac0c90f9f32dc74e23a86e7c6b76bcfe80e3348a6abe3fff731"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-10381",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3344469%2C45.4415224%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10381",
+              "cardTextSha256": "63b1dd88cb802fad0b7907c20bc56a074c73813c94533c820935edd7177ca9c9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3344469%2C45.4415224%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10381",
+              "cardTextSha256": "c54c0c4641e89203f8d1823f80c50da7fc2ebfcd3dc6c680bcd06d3ef1814c2e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-10561",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3353381%2C45.4432896%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10561",
+              "cardTextSha256": "7e496d02a3e0ed5d2cf98033c74d6683e0b478e3d245d586e3d3b993186a3f72"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3353381%2C45.4432896%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-10561",
+              "cardTextSha256": "d027ad0f85c4b4d96cf01a249f11e3caca790e7b362019aa9a243999e3f4980e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12313",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3278674%2C45.4463569%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12313",
+              "cardTextSha256": "7f1ae7f74577f21ae44fc2fa961371009c9180c2fcd44445cc24f2fef581520e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3278674%2C45.4463569%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12313",
+              "cardTextSha256": "0ff26297067a733b3bf913e7cd543f64b97a0114693099bb802cd218b7055338"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12656",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3259889%2C45.4439197%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12656",
+              "cardTextSha256": "22771f8063027bd35814b89f0d90532df7051c08986402a02a933f1962624da6"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3259889%2C45.4439197%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12656",
+              "cardTextSha256": "f04660e14638f2c8b352509822d67a7dbf90480e00d83798dbbe1e6d89aef44b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12978",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3250163%2C45.4441488%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12978",
+              "cardTextSha256": "01735cf40ab3b43478b35b9712519c94dcc55cc6b045767a920dc720ee8fb438"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3250163%2C45.4441488%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12978",
+              "cardTextSha256": "4304e2cbfd9eeb4971f4b10411bb320738511ab7e9c9753b731313dd885cce30"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12991",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3244337%2C45.4448284%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12991",
+              "cardTextSha256": "57a38e75b8e77459e9a0d25467a5b74f82c6feaf45776aa12d93a7476e25345b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3244337%2C45.4448284%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12991",
+              "cardTextSha256": "3f4b51856907835e48ca52bce318a6f525acfdd132d9a846311ac305d68d58e4"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-12995",
+          "evidence": "p19",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3242973%2C45.4447542%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12995",
+              "cardTextSha256": "51b48c145b69c425dd48726e3c8d6ceeec155ad17ee4ff925148b1c6fd2a1fe2"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3242973%2C45.4447542%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-12995",
+              "cardTextSha256": "15ca6e8c6c26d6fd63882465101355b5ac9a0995c0b6276d918564cf97491e3e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-14012",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.32402%2C45.4422915%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-14012",
+              "cardTextSha256": "1be1d11e58ba9b787977c2a7f2c13970599acbb036910de813463efef6abc035"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.32402%2C45.4422915%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-14012",
+              "cardTextSha256": "9a6d14ea5e4a8ec2ae4ed0b7eabf91ff9b4753b3bd2ba0d4a4709a4021f71ada"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-14034",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3249403%2C45.4422388%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-14034",
+              "cardTextSha256": "77a49490ae20374cdbbe60b56d943ec7660ec1c2f30df0cb2cf88ef379e6375c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3249403%2C45.4422388%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-14034",
+              "cardTextSha256": "843f6155760966a54c3689d65842d4f780c2fec31883ae3d4a644aee5a556d69"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1629510362-14bba8ce62308626",
+        "edition": "1846",
+        "camera": "/?view=3d&era=1846&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B. The note also says Levi (1890, p. 47) gives the tower completed in 1590; Levi’s §77 says it was completed only in Stringa’s time and gives no year.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B. La nota dice inoltre che Levi (1890, p. 47) dà il campanile ultimato nel 1590; il §77 del Levi dice che fu compiuto soltanto ai tempi dello Stringa e non dà alcun anno."
+        }
+      },
+      {
+        "feature": "epfl1808-10204, epfl1808-10273, epfl1808-12220, epfl1808-13029, epfl1808-13069, epfl1808-13576, epfl1808-13719, epfl1808-13720, epfl1808-13723, epfl1808-13724, epfl1808-13725, epfl1808-13726, epfl1808-13729, epfl1808-13732, epfl1808-13733, epfl1808-13734, epfl1808-13735",
+        "edition": "1846",
+        "camera": "/?view=3d&era=1846&cam=12.3361219%2C45.4407169%2C18%2C0%2C0",
+        "cause": {
+          "en": "These 17 walls changed wording in I9 (parcel-singular, italian-grammar). Their note now reads “Height inferred from 1 similar nearby surveyed footprint with 1 storeys at 3.1 m each” and “Altezza desunta da 1 sagoma simile vicina rilevata: 1 piani di 3,1 m”: I9 made the footprint count singular but left the storey count plural in both languages.",
+          "it": "Questi 17 muri hanno cambiato testo con l’I9 (parcel-singular, italian-grammar). La loro nota ora dice “Height inferred from 1 similar nearby surveyed footprint with 1 storeys at 3.1 m each” e “Altezza desunta da 1 sagoma simile vicina rilevata: 1 piani di 3,1 m”: l’I9 ha reso singolare il numero delle sagome ma ha lasciato plurale quello dei piani in entrambe le lingue."
+        }
+      }
+    ],
+    "holdsCarried": []
+  }
+}

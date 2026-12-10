@@ -1,0 +1,1640 @@
+{
+  "area": "cannaregio",
+  "edition": "1500",
+  "key": "cannaregio/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I9 changed the dated rows of 18 cards and the wording of 33, and I10 rewrote the 5 San Marcuola cards. The 9 cards whose event rose to date grade B cite Corner beside the encyclopaedia and pass. The 5 San Marcuola and 4 Santa Fosca cards give the new ranges 1728–1736 and 1679–1741, which Corner (1758, pp. 259 and 265) supports, but cite only the encyclopaedia, which gives 1730 and the first half of the eighteenth century.",
+    "it": "L’I9 ha cambiato le righe datate di 18 schede e il testo di 33, e l’I10 ha riscritto le 5 schede di San Marcuola. Le 9 schede il cui evento è salito al grado B della data citano Corner accanto all’enciclopedia e superano la verifica. Le 5 schede di San Marcuola e le 4 di Santa Fosca danno i nuovi intervalli 1728–1736 e 1679–1741, sostenuti da Corner (1758, pp. 259 e 265), ma citano solo l’enciclopedia, che dà il 1730 e la prima metà del Settecento."
+  },
+  "record": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-woodcut.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 9,
+        "event-date-grade": 9,
+        "text": 33
+      },
+      "I10": {
+        "text": 5
+      }
+    },
+    "features": [
+      {
+        "id": "osm-1388003650-eb77f12c87d9143e",
+        "changedBy": {
+          "I9": [
+            "date"
+          ],
+          "I10": [
+            "text"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e4",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "san-marcuola-card",
+            "before": "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]",
+            "after": "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3288948%2C45.4429641%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388003650-eb77f12c87d9143e",
+              "cardTextSha256": "995b8c67686dac6cfda6aff19f9ec72f1c67c304bdac57bf1306c66b953bbdde"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3288948%2C45.4429641%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388003650-eb77f12c87d9143e",
+              "cardTextSha256": "c1267c038e63b2692698e6601c0516b415a9451d4cc5e7f6df3e8c7ea6f7b750"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "i9Change": "earliest 1730 → 1728",
+          "range": "1728–1736",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 259, in the archive.org OCR text of the scan: the church “nell’anno 1728 cominciò a rinovarsi”, was rebuilt from the foundations and consecrated in 1737. The cited encyclopaedia revision (oldid 152761254, read as wikitext): Gaspari’s designs stayed on paper “fino al 1730”, when the work passed to Massari, who finished the interior in 1736.",
+        "grades": "C is honest: Corner and the biographical dictionary give a 1728 start, the encyclopaedia 1730, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "i10Text": "c16d65d9’s note in both languages: Massari’s rebuilding began in 1728 by Corner’s account, or in 1730 by the encyclopaedia’s; the two languages agree.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-1388008450-6c17ff8955fed05a",
+        "changedBy": {
+          "I9": [
+            "date"
+          ],
+          "I10": [
+            "text"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e4",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "san-marcuola-card",
+            "before": "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]",
+            "after": "9 m period-city-event CCCCCC e4 [san-marcuola-rebuilt]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3286954%2C45.4429195%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388008450-6c17ff8955fed05a",
+              "cardTextSha256": "d10e005a97b999a02ab3be530083a0e9058b6d801a75008515981626ba918297"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3286954%2C45.4429195%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388008450-6c17ff8955fed05a",
+              "cardTextSha256": "89c28e1b7d7c838ea76f79c1a9b0ea53fd80172f883926ebf51bdcd2c14d5208"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "i9Change": "earliest 1730 → 1728",
+          "range": "1728–1736",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 259, in the archive.org OCR text of the scan: the church “nell’anno 1728 cominciò a rinovarsi”, was rebuilt from the foundations and consecrated in 1737. The cited encyclopaedia revision (oldid 152761254, read as wikitext): Gaspari’s designs stayed on paper “fino al 1730”, when the work passed to Massari, who finished the interior in 1736.",
+        "grades": "C is honest: Corner and the biographical dictionary give a 1728 start, the encyclopaedia 1730, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "i10Text": "c16d65d9’s note in both languages: Massari’s rebuilding began in 1728 by Corner’s account, or in 1730 by the encyclopaedia’s; the two languages agree.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-19270230-c1337699f15b621a",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460",
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e40",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19270230-c1337699f15b621a",
+              "cardTextSha256": "ca4fae10683253bafd0efefbd6b9005d05cb6fc6ae1c31afb99c7d53f04c1c8a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19270230-c1337699f15b621a",
+              "cardTextSha256": "69e63b48e4a4fc033df0e24409d3454a9f1cae2327b83d563420a4e080e0e68f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, date grade C"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "i9Change": "earliest 1700 → 1679",
+          "range": "1679–1741",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 265, in the page image (n328): the church “fu nell’anno 1679 gettata a terra, ed indi … rinovata da’ fondamenti” and was consecrated on 15 August 1733. The cited encyclopaedia revision (oldid 125265108) dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41.",
+        "grades": "C is honest: Corner and the encyclopaedia conflict on the start, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-23733090-7343bc12bf7fc1d0",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e40",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-23733090-7343bc12bf7fc1d0",
+              "cardTextSha256": "bb883c45e14e66e346c036cdc1fbc9e8fd0a1684baf9d67c413b37e36ca0ff73"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-23733090-7343bc12bf7fc1d0",
+              "cardTextSha256": "2b68fb89e1522261d65dc93170af9b84a9c4f20f0f12459c98164e6b9a35e3b8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, date grade C"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "i9Change": "earliest 1700 → 1679",
+          "range": "1679–1741",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 265, in the page image (n328): the church “fu nell’anno 1679 gettata a terra, ed indi … rinovata da’ fondamenti” and was consecrated on 15 August 1733. The cited encyclopaedia revision (oldid 125265108) dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41.",
+        "grades": "C is honest: Corner and the encyclopaedia conflict on the start, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-3321261780-67d0a36116ca0a69",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460",
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e40",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-3321261780-67d0a36116ca0a69",
+              "cardTextSha256": "51f5628d07b74abbf8897fb81b37d0b7d09c84bb5a7f259bf43f8cee30ca2655"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-3321261780-67d0a36116ca0a69",
+              "cardTextSha256": "5225ddc0fbe4a58cc01806bdbb16d69a4dceec76f9a2cbccff7b990f0fbf87be"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, date grade C"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "i9Change": "earliest 1700 → 1679",
+          "range": "1679–1741",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 265, in the page image (n328): the church “fu nell’anno 1679 gettata a terra, ed indi … rinovata da’ fondamenti” and was consecrated on 15 August 1733. The cited encyclopaedia revision (oldid 125265108) dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41.",
+        "grades": "C is honest: Corner and the encyclopaedia conflict on the start, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 6.2,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e83",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15841-block-aaea983d124a5bf0",
+              "cardTextSha256": "7dc51498a06cd63ad56e9e7675834c42b5d55f1d6429d6f24b730e4c79b6c83f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15841-block-aaea983d124a5bf0",
+              "cardTextSha256": "59910f558fd51899ddca1f1b29f5cbe341287aba07fa495999d36ca34deb9b38"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, date grade C"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "i9Change": "earliest 1700 → 1679",
+          "range": "1679–1741",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 265, in the page image (n328): the church “fu nell’anno 1679 gettata a terra, ed indi … rinovata da’ fondamenti” and was consecrated on 15 August 1733. The cited encyclopaedia revision (oldid 125265108) dates the rebuilding only to the first half of the eighteenth century and the façade to 1733–41.",
+        "grades": "C is honest: Corner and the encyclopaedia conflict on the start, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+        "changedBy": {
+          "I9": [
+            "date"
+          ],
+          "I10": [
+            "text"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e84",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "san-marcuola-card",
+            "before": "9 m period-city-blocks CCCCCC e84 [san-marcuola-rebuilt]",
+            "after": "9 m period-city-blocks CCCCCC e84 [san-marcuola-rebuilt]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3287875%2C45.44304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15844-block-b0993cf24b8fd902",
+              "cardTextSha256": "6eb5800a64538098d24f9edd0080bcab3514dd6628b86fea4fb157485c8f82e5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3287875%2C45.44304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15844-block-b0993cf24b8fd902",
+              "cardTextSha256": "30743d66faa45fa1e095c5a7ac3952e2060e26cfe635a1629114ecd7f4dd9034"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "i9Change": "earliest 1730 → 1728",
+          "range": "1728–1736",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 259, in the archive.org OCR text of the scan: the church “nell’anno 1728 cominciò a rinovarsi”, was rebuilt from the foundations and consecrated in 1737. The cited encyclopaedia revision (oldid 152761254, read as wikitext): Gaspari’s designs stayed on paper “fino al 1730”, when the work passed to Massari, who finished the interior in 1736.",
+        "grades": "C is honest: Corner and the biographical dictionary give a 1728 start, the encyclopaedia 1730, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "i10Text": "c16d65d9’s note in both languages: Massari’s rebuilding began in 1728 by Corner’s account, or in 1730 by the encyclopaedia’s; the two languages agree.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+        "changedBy": {
+          "I9": [
+            "date"
+          ],
+          "I10": [
+            "text"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e85",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "san-marcuola-card",
+            "before": "9 m period-city-blocks CCCCCC e85 [san-marcuola-rebuilt]",
+            "after": "9 m period-city-blocks CCCCCC e85 [san-marcuola-rebuilt]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3289352%2C45.4430104%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+              "cardTextSha256": "8aa5e882022e9427dea791d3009a7bb90d559920c60cd50044d1f2637f8597ba"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3289352%2C45.4430104%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+              "cardTextSha256": "314831581cf3af1b2a78d9e19570bbf59474dbd71e33f95590762e24a7c9c2a5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "i9Change": "earliest 1730 → 1728",
+          "range": "1728–1736",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 259, in the archive.org OCR text of the scan: the church “nell’anno 1728 cominciò a rinovarsi”, was rebuilt from the foundations and consecrated in 1737. The cited encyclopaedia revision (oldid 152761254, read as wikitext): Gaspari’s designs stayed on paper “fino al 1730”, when the work passed to Massari, who finished the interior in 1736.",
+        "grades": "C is honest: Corner and the biographical dictionary give a 1728 start, the encyclopaedia 1730, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "i10Text": "c16d65d9’s note in both languages: Massari’s rebuilding began in 1728 by Corner’s account, or in 1730 by the encyclopaedia’s; the two languages agree.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15845-block-b0993cf24b8fd902",
+        "changedBy": {
+          "I9": [
+            "date"
+          ],
+          "I10": [
+            "text"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e86",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "i10Change": [
+          {
+            "cause": "san-marcuola-card",
+            "before": "9 m period-city-blocks CCCCCC e86 [san-marcuola-rebuilt]",
+            "after": "9 m period-city-blocks CCCCCC e86 [san-marcuola-rebuilt]"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3284716%2C45.4429354%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15845-block-b0993cf24b8fd902",
+              "cardTextSha256": "f73baff8cbd99fd9b10ebf20439a3d322f71da1cadd7c26319a54eb01bb9af48"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3284716%2C45.4429354%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15845-block-b0993cf24b8fd902",
+              "cardTextSha256": "41e4983020f3347000cc7897739049ce0d7a51be3e140a6a7e3048a556795b6d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "i9Change": "earliest 1730 → 1728",
+          "range": "1728–1736",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 259, in the archive.org OCR text of the scan: the church “nell’anno 1728 cominciò a rinovarsi”, was rebuilt from the foundations and consecrated in 1737. The cited encyclopaedia revision (oldid 152761254, read as wikitext): Gaspari’s designs stayed on paper “fino al 1730”, when the work passed to Massari, who finished the interior in 1736.",
+        "grades": "C is honest: Corner and the biographical dictionary give a 1728 start, the encyclopaedia 1730, and no primary record is known.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "i10Text": "c16d65d9’s note in both languages: Massari’s rebuilding began in 1728 by Corner’s account, or in 1730 by the encyclopaedia’s; the two languages agree.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-1388008450-44637b01ae25cd79",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e11",
+          "events": [
+            "santi-apostoli-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.336658%2C45.4405345%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388008450-44637b01ae25cd79",
+              "cardTextSha256": "8510fd4e9e1feecf510e7b392a270e66b80925269bb4bf0d9694616d4c787fc0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.336658%2C45.4405345%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388008450-44637b01ae25cd79",
+              "cardTextSha256": "4680fc6a5280cf11b26ef09ea57a00ed2b3f047c0941c486ecf0736b359a1ca3"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1575, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santi-apostoli-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1575",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 268, in the archive.org OCR text: the church “fu da’ fondamenti rialzata circa l’anno del Signore 1575 e nel giorno VI di Luglio dell’anno stesso” was consecrated. The encyclopaedia gives the rebuilding in 1575 and names Corner only for the founding legend.",
+        "grades": "B is honest: two independent accounts give 1575. The walls keep their own six grades, CCCCCC, as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 268 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269990-e9644bd868ae3aba",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e36",
+          "events": [
+            "santa-sofia-restructured"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3351681%2C45.4410962%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-e9644bd868ae3aba",
+              "cardTextSha256": "457f32b75538724af1bf60c84b3e3cce8975b57480cea0e8492476fa11066097"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3351681%2C45.4410962%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-e9644bd868ae3aba",
+              "cardTextSha256": "9fa3bd319b0061a4d12ee981bf7d87ff05229a1e2369199cb8efb5062e693f7f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1690–1700, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santa-sofia-restructured",
+          "i9Change": "date grade C → B",
+          "range": "1690–1700",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 267, in the page image (n330): rebuilt from the foundations by the parish priest Tommaso Curini, “ridotta a compimento nell’anno di Cristo 1698, secondo dopo la sua elezione, e la incominciata rinovazione”. The encyclopaedia dates Gaspari’s restructuring to the last years of the seventeenth century.",
+        "grades": "B is honest: both independent accounts place the works inside 1690–1700. The walls keep their own six grades as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 267 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19270040-32783e002f680987",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e36",
+          "events": [
+            "santa-sofia-restructured"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3350318%2C45.4410156%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19270040-32783e002f680987",
+              "cardTextSha256": "b93120fb5eb5cb39256fc7bcdb2ea2a2ec8a84afe8a8e393226ab91cf6be228d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3350318%2C45.4410156%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19270040-32783e002f680987",
+              "cardTextSha256": "94c69ee799cd36579a05350ebd668c821c84b09c2e6e3ce4f5b15ebf69a392cf"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1690–1700, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santa-sofia-restructured",
+          "i9Change": "date grade C → B",
+          "range": "1690–1700",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 267, in the page image (n330): rebuilt from the foundations by the parish priest Tommaso Curini, “ridotta a compimento nell’anno di Cristo 1698, secondo dopo la sua elezione, e la incominciata rinovazione”. The encyclopaedia dates Gaspari’s restructuring to the last years of the seventeenth century.",
+        "grades": "B is honest: both independent accounts place the works inside 1690–1700. The walls keep their own six grades as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 267 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20223010-153ed932481dc5ee",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e42",
+          "events": [
+            "san-marziale-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.332851%2C45.4438695%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-153ed932481dc5ee",
+              "cardTextSha256": "a3988a7ddb4f803a1a282980cc1487dced569f9f34d4696e15080ed36ff0f253"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.332851%2C45.4438695%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-153ed932481dc5ee",
+              "cardTextSha256": "15dc6111e5b1a845077e58d397169aa8cf7128ca3793bd931dea4c98c064144b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1693–1721, date grade B"
+          ]
+        },
+        "event": {
+          "id": "san-marziale-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1693–1721",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), pp. 262–263: the page image of p. 262 (n325) has the parish priest Giuseppe Pasquini renew the church from the foundations at the end of the seventeenth century; the archive.org OCR text of p. 263 continues that it “si vide compita” in 169[3] (the OCR garbles the last digit) and was consecrated on 28 September 1721. The encyclopaedia gives 1693 and the same consecration.",
+        "grades": "B is honest: two independent accounts give 1693 and 1721. The walls keep their own six grades as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner pp. 262–263 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20658830-2f13b6c0f723ed73",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 19.21,
+          "heightSource": "period-city-event",
+          "grades": "CCDDDC",
+          "evidence": "e101",
+          "events": [
+            "santa-sofia-restructured"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3349041%2C45.4409937%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658830-2f13b6c0f723ed73",
+              "cardTextSha256": "d7f6fdfa6ed2888c36c6d984bf355726bd4cc4b79f28c5bbe05a3362cb75684c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3349041%2C45.4409937%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658830-2f13b6c0f723ed73",
+              "cardTextSha256": "9e625673ff4cf93291ebe018b103bad175a988558e207607ae8601d6829e719c"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1690–1700, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santa-sofia-restructured",
+          "i9Change": "date grade C → B",
+          "range": "1690–1700",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 267, in the page image (n330): rebuilt from the foundations by the parish priest Tommaso Curini, “ridotta a compimento nell’anno di Cristo 1698, secondo dopo la sua elezione, e la incominciata rinovazione”. The encyclopaedia dates Gaspari’s restructuring to the last years of the seventeenth century.",
+        "grades": "B is honest: both independent accounts place the works inside 1690–1700. The walls keep their own six grades as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 267 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-f593066743571ee6",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e11",
+          "events": [
+            "santi-apostoli-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3369313%2C45.4404892%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-f593066743571ee6",
+              "cardTextSha256": "b3ee99065eba5923806beb81868f335be7c97a09b4c41597c63bf173426ef2e6"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3369313%2C45.4404892%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-f593066743571ee6",
+              "cardTextSha256": "4204c4bd7d531e75397aeecf97b537c5edef111c1ff4a5cd97a76633876fe6b0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1575, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santi-apostoli-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1575",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 268, in the archive.org OCR text: the church “fu da’ fondamenti rialzata circa l’anno del Signore 1575 e nel giorno VI di Luglio dell’anno stesso” was consecrated. The encyclopaedia gives the rebuilding in 1575 and names Corner only for the founding legend.",
+        "grades": "B is honest: two independent accounts give 1575. The walls keep their own six grades, CCCCCC, as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 268 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-21069800-08cecac539e4bba6",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e11",
+          "events": [
+            "santi-apostoli-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3364768%2C45.440444%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-21069800-08cecac539e4bba6",
+              "cardTextSha256": "e1a588f7f18e6340f251a6b6011c593fc9fbe40e562a55f5e3df7a644a71a64d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3364768%2C45.440444%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-21069800-08cecac539e4bba6",
+              "cardTextSha256": "2be10237b6a37768565d70234bff2f20d7a36b184e56cc3b5cc8e538cdc92755"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1575, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santi-apostoli-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1575",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 268, in the archive.org OCR text: the church “fu da’ fondamenti rialzata circa l’anno del Signore 1575 e nel giorno VI di Luglio dell’anno stesso” was consecrated. The encyclopaedia gives the rebuilding in 1575 and names Corner only for the founding legend.",
+        "grades": "B is honest: two independent accounts give 1575. The walls keep their own six grades, CCCCCC, as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 268 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15825-block-5e454e560881d7e2",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e81",
+          "events": [
+            "santi-apostoli-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3364552%2C45.440673%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15825-block-5e454e560881d7e2",
+              "cardTextSha256": "904d929fdbb1885559980a73ac4e7cafd9f9fd81e95115bd04361269caf91f2d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3364552%2C45.440673%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15825-block-5e454e560881d7e2",
+              "cardTextSha256": "76f8d6fb7b9156e9ce7e3c9f3c71291af612de0376984d15c328d8cf4aa5590d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1575, date grade B"
+          ]
+        },
+        "event": {
+          "id": "santi-apostoli-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1575",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), p. 268, in the archive.org OCR text: the church “fu da’ fondamenti rialzata circa l’anno del Signore 1575 e nel giorno VI di Luglio dell’anno stesso” was consecrated. The encyclopaedia gives the rebuilding in 1575 and names Corner only for the founding legend.",
+        "grades": "B is honest: two independent accounts give 1575. The walls keep their own six grades, CCCCCC, as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner p. 268 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15838-block-748f3b70bce0069d",
+        "changedBy": {
+          "I9": [
+            "event-date-grade"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e82",
+          "events": [
+            "san-marziale-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3327082%2C45.4439178%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15838-block-748f3b70bce0069d",
+              "cardTextSha256": "fdfa0aecf036ce3b7c6a3e497658d6949f208468c627c570bba417de4ee60f6e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3327082%2C45.4439178%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15838-block-748f3b70bce0069d",
+              "cardTextSha256": "291c6490895a34dcd06050c26620a0bfa993a6d0f362659370b546f846e816ca"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1693–1721, date grade B"
+          ]
+        },
+        "event": {
+          "id": "san-marziale-rebuilt",
+          "i9Change": "date grade C → B",
+          "range": "1693–1721",
+          "dateGrade": "B"
+        },
+        "evidence": "Corner (1758), pp. 262–263: the page image of p. 262 (n325) has the parish priest Giuseppe Pasquini renew the church from the foundations at the end of the seventeenth century; the archive.org OCR text of p. 263 continues that it “si vide compita” in 169[3] (the OCR garbles the last digit) and was consecrated on 28 September 1721. The encyclopaedia gives 1693 and the same consecration.",
+        "grades": "B is honest: two independent accounts give 1693 and 1721. The walls keep their own six grades as the earlier church.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": true,
+        "citation": "Cites the encyclopaedia and Corner pp. 262–263 under “Two independent sources” / “Due fonti indipendenti”.",
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 33,
+      "cards": [
+        {
+          "id": "osm-18041640-e4f15fb8303e21c2",
+          "evidence": "b4",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3371826%2C45.4385842%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-e4f15fb8303e21c2",
+              "cardTextSha256": "694e3391dfa1de1320aeab28f5ec132076a398be3c5fbc4eb5537adba2d20054"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3371826%2C45.4385842%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-e4f15fb8303e21c2",
+              "cardTextSha256": "32ba00ba64291c3df4e959e47cef31c8f93e5649ff72a3a924ae9a74fce4a64a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269730-1a6ea5d458145f32",
+          "evidence": "f4",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3353527%2C45.4401837%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-1a6ea5d458145f32",
+              "cardTextSha256": "664b9c617929faf77611d4a3b53d950c77c0cf899758d6f40e21a2f5b6217f75"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3353527%2C45.4401837%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-1a6ea5d458145f32",
+              "cardTextSha256": "1fc70be5d05af9b9c1c020d0554ece3960dff22bff4c68ed74d181178fc0de94"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269730-fc8d0a08642a3cab",
+          "evidence": "f4",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3356139%2C45.4401167%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-fc8d0a08642a3cab",
+              "cardTextSha256": "a106ca99d61721047ed1b99761da09eb5f06c692c5c7e9163a3a2a98a527b433"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3356139%2C45.4401167%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-fc8d0a08642a3cab",
+              "cardTextSha256": "22ac2a13fee738f5463cea1bdc48f41c8bbf285c1e15cecbdd3949b7ec151f2f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269990-4106f75f65e8a11a",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3364992%2C45.4388006%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-4106f75f65e8a11a",
+              "cardTextSha256": "77ca1bb1d1ed7583e496f138e4cce986b0fc0c0d6a6068453d6f2a979669ae62"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3364992%2C45.4388006%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-4106f75f65e8a11a",
+              "cardTextSha256": "422c94fed57ba0528490103c630b811ceaed3e3b79f3923d97885adbff9e13cd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269990-983e6e2e1e3dd46c",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3369959%2C45.4389187%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-983e6e2e1e3dd46c",
+              "cardTextSha256": "35849164f4aee4cc1bffaef83bb1372cebeda1f18093bce443b56aabb8619722"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3369959%2C45.4389187%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-983e6e2e1e3dd46c",
+              "cardTextSha256": "09e82d0b5ecd9026349204b2a439620f2d31dd6ab2b332806f75f7acf6626202"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-012b3cd2d31f3e91",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.337637%2C45.439241%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-012b3cd2d31f3e91",
+              "cardTextSha256": "721b62b727e413cfd7340819516eaaf8d778aeb832dfb3b394c0752c1339870e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.337637%2C45.439241%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-012b3cd2d31f3e91",
+              "cardTextSha256": "f3b082233ec881ee02bc26919286efc39fd51269763f6fe118ae5540619d6891"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20658890-0ca7ef4663068a62",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3376834%2C45.4387648%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658890-0ca7ef4663068a62",
+              "cardTextSha256": "38916ba94cf8b7e45554b4c0764afa361a0f1b7a57ac3ce726a6de25f5fead80"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3376834%2C45.4387648%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658890-0ca7ef4663068a62",
+              "cardTextSha256": "3b5061b7c5b99c48429abee77e425f43b174660426f6bac332e72068d833d7ed"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20658890-61c0d28e6ef70ec8",
+          "evidence": "b2",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3364745%2C45.4386374%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658890-61c0d28e6ef70ec8",
+              "cardTextSha256": "220cab0e6c4ec4c2138eb44b275060c18d265eecce66016ea45a8bff2b5d47da"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3364745%2C45.4386374%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20658890-61c0d28e6ef70ec8",
+              "cardTextSha256": "06baef728cdd01b9cd595f0900516d410ec981fcfd69dcf784c6868ef88eadd1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-4488438782-d46aafd722f6e9a7",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3373327%2C45.4392202%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-4488438782-d46aafd722f6e9a7",
+              "cardTextSha256": "721cc72b80bbacccaf4b05968dcdb2847dd5c7a2064e679c67677012dc97b1eb"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3373327%2C45.4392202%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-4488438782-d46aafd722f6e9a7",
+              "cardTextSha256": "2c948f4f63f60fd67e7ae0e228227e9c16f2869702ab19039a982596ebc6022c"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-66393180-454fd248409176bc",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3363666%2C45.4389905%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-66393180-454fd248409176bc",
+              "cardTextSha256": "545679543085b3bbe2ed8a3601be61759d7b557374996c084bd1035e92cb1b96"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3363666%2C45.4389905%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-66393180-454fd248409176bc",
+              "cardTextSha256": "c21bc445eb5655983bb3fc9b6e40f7ce559a4d67628c9e3816016e7ce0f26c8f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1388003650-eb77f12c87d9143e",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3288948%2C45.4429641%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-1388008450-6c17ff8955fed05a",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3286954%2C45.4429195%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-19270230-c1337699f15b621a",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-23733090-7343bc12bf7fc1d0",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-3321261780-67d0a36116ca0a69",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1679–1741 but cites only the encyclopaedia (Wikipedia it, Chiesa di Santa Fosca), which dates the rebuilding only to the first half of the eighteenth century; Corner (1758) p. 265, the source of 1679, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1679–1741 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di Santa Fosca), che data la ricostruzione solo alla prima metà del Settecento; Corner (1758) p. 265, fonte del 1679, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3287875%2C45.44304%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3289352%2C45.4430104%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15845-block-b0993cf24b8fd902",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3284716%2C45.4429354%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1728–1736 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Marcuola), which gives 1730; Corner (1758) p. 259, the source of 1728, is named in the note (“by Corner’s account”) but not cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1728–1736 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Marcuola), che dà il 1730; Corner (1758) p. 259, fonte del 1728, è nominato nella nota (“secondo Corner”) ma non citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      }
+    ],
+    "holdsCarried": []
+  }
+}

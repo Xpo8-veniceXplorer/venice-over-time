@@ -1,0 +1,1219 @@
+{
+  "area": "santa-croce",
+  "edition": "1846",
+  "key": "santa-croce/1846",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Santa Croce",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 cleared the plan of the San Stae model in place of the 22 m circle: 4 parcels return and 8 change, adding 211 m² of walls, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 10 reworded cards sampled out of 214 read correctly in both languages.",
+    "it": "L’I10 ha sgomberato la pianta del modello di San Stae al posto del cerchio di 22 m: tornano 4 particelle e ne cambiano 8, con 211 m² di muri in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 10 schede riformulate campionate su 214 si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/santa-croce-1846-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/santa-croce-1846-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "text": 214
+      },
+      "I10": {
+        "added": 4,
+        "geometry": 8
+      }
+    },
+    "features": [
+      {
+        "id": "epfl1808-1014",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCDCCC",
+          "evidence": "p22",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m epfl-1808-parcels CCDCCC p22"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3307564%2C45.4412205%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1014",
+              "cardTextSha256": "111deaa946ab65d6718014128a659c0fcbb764fa1126a5ee26962f53d428bc8d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3307564%2C45.4412205%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1014",
+              "cardTextSha256": "20eb302e0079d685ddb1d086ffda5698d48f9d5855ca291ef03546161196f38c"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 18.3,
+          "insideModelPlanM2": 0.04,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "note": "The 18.3 m² remainder of a school parcel stands at 18.6 m, the height estimated for the whole parcel, graded D; its card says so. Its widest part is about 3 m, the bake’s minimum for a cut remainder.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1015",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCDCCC",
+          "evidence": "p23",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "9.3 m epfl-1808-parcels CCDCCC p23"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3308644%2C45.4413211%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1015",
+              "cardTextSha256": "b1290607ccc75075016dcaec03da21a67d14a7e81a8c329453e463894ca20070"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3308644%2C45.4413211%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1015",
+              "cardTextSha256": "02dda1a9aef1fc301a9982b8f454e31f4e2e9ef09376aa5e62fe2bf01242e6d2"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 60.3,
+          "insideModelPlanM2": 0.08,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1019",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p25",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p25"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3304456%2C45.4414433%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1019",
+              "cardTextSha256": "a82b27f30951cde03d4f9f029817ea8886738d390134048c34af7698410e0d37"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3304456%2C45.4414433%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1019",
+              "cardTextSha256": "415e150c0f93fe00f80ae6dc5a37626493253e9c631751748840b8f5f09cd3d8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 23.5,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-15924",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p40",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p40"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3306064%2C45.4411425%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15924",
+              "cardTextSha256": "ad30ac5f032318749689f6659b3b21e4f785d9b1f0dd4a05714452ee9da63c62"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3306064%2C45.4411425%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-15924",
+              "cardTextSha256": "219fbc678c4dad2ad0a8091396017f84b6e3c661fd11199158d4abcd8b658938"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 52.7,
+          "insideModelPlanM2": 0.2,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1010",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p19",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p19",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p19"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3303454%2C45.4411727%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1010",
+              "cardTextSha256": "8d237235d011dfa593954387240f6b9804af2052c7153f584f9794c36463abe1"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3303454%2C45.4411727%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1010",
+              "cardTextSha256": "c035be1446a008dfdd03d790a30d625103a7d63853f3a7df5bab8da641883563"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 98.5,
+          "afterM2": 101.5,
+          "insideModelPlanM2": 0.08,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1012",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p19",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p19",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p19"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3305327%2C45.4410879%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1012",
+              "cardTextSha256": "267f6f4b20a443f8d26e657504632b2995a87d30236d48e69f2757687170594a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3305327%2C45.4410879%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1012",
+              "cardTextSha256": "0f47c25ad4b8d9a654a255858711bee38c45a1c43751cc65bc0f8ee785da69d2"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 86.0,
+          "afterM2": 85.4,
+          "insideModelPlanM2": 0.04,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1017",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p25",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m epfl-1808-parcels CCCCCC p23",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p25"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3304644%2C45.4415372%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1017",
+              "cardTextSha256": "ef7671e0e8eafd2134b5b2c8dd68f3f84006eb0ba06f92eeeae692d014b39236"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3304644%2C45.4415372%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1017",
+              "cardTextSha256": "a34f4aa7962018fcb7629a08a3b98acd287357c96cb22c5399084cf1841eda3e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 24.6,
+          "afterM2": 24.5,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1018",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p25",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m epfl-1808-parcels CCCCCC p23",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p25"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3304867%2C45.4414927%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1018",
+              "cardTextSha256": "615cc233bd84f2c453035986b13588a1fc273547d7b29342ffc5f7837a45ad2b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3304867%2C45.4414927%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1018",
+              "cardTextSha256": "bbe79ab00696657e5f4cc1a655950e7f5d3e19c1a0ad63bda8ba22d7ca02a4e4"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 35.7,
+          "afterM2": 46.0,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1023",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p19",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p19",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p19"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3303719%2C45.441504%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1023",
+              "cardTextSha256": "634e0e69cd0aed3899f43c71fa12f5ad2650c1273fc60fba1b91340edf09668d"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3303719%2C45.441504%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1023",
+              "cardTextSha256": "5e779ae904d41476e9e3fd2cdce0862e79621f677685440d627a45c9c66590fc"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 72.7,
+          "afterM2": 79.7,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1025",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p40",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m epfl-1808-parcels CCCCCC p38",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p40"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3303754%2C45.441435%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1025",
+              "cardTextSha256": "72765e35cc5d7068d1d2310c900b5a255b5da6cecdd78e02bc218bc19509cc63"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3303754%2C45.441435%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1025",
+              "cardTextSha256": "1b10dd058121df02ec650d73523907dd9d5962bdb47cd206362141f3e1c079c7"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 41.5,
+          "afterM2": 59.7,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1026",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p25",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m epfl-1808-parcels CCCCCC p23",
+            "after": "18.6 m epfl-1808-parcels CCCCCC p25"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3303662%2C45.4413737%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1026",
+              "cardTextSha256": "a78633585e768106ce871d4670fd281922ab98237ab54837653b921fefc4c802"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3303662%2C45.4413737%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1026",
+              "cardTextSha256": "fd81ae916c96d456df71ec982db69eb6a559ff23dcc6cb9d556d95fb617b496b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 21.3,
+          "afterM2": 37.3,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "epfl1808-1027",
+        "changedBy": {
+          "I9": [
+            "text"
+          ],
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "epfl-1808-parcels",
+          "grades": "CCCCCC",
+          "evidence": "p19",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m epfl-1808-parcels CCCCCC p19",
+            "after": "9.3 m epfl-1808-parcels CCCCCC p19"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3302879%2C45.4413066%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1027",
+              "cardTextSha256": "ec4f3ca790c4e8e0b24c3e0420376578205567ad214235515660eb59a41603a7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3302879%2C45.4413066%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1027",
+              "cardTextSha256": "53ab80d039dfdbdf9db3cf4065422aa256d75c21a0e641f613e4cd5cd5ae8f14"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 84.6,
+          "afterM2": 86.3,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=1846&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=1846&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 214,
+      "cards": [
+        {
+          "id": "epfl1808-1049",
+          "evidence": "p25",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3299847%2C45.4411832%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1049",
+              "cardTextSha256": "f64a1aff53ee3b7c53d6a9c0f55c7f33d5a9d503559a8c772cd75e06cd08ef69"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3299847%2C45.4411832%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1049",
+              "cardTextSha256": "7d7b1f3ba3e22ce09b0a2a889aa9eab88aefd96ba7cb42d19677fb3c520cc606"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1050",
+          "evidence": "p25",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3300724%2C45.4411333%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1050",
+              "cardTextSha256": "f3bc632089e4bcf8d5b62f707f58d84359cd69f7564bc9b575c60a563bc29749"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3300724%2C45.4411333%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1050",
+              "cardTextSha256": "65dd4cd70004fa69e81c0460e5c8adaa210e95d1174457bfe7207c44de6baba3"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1115",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3283274%2C45.4406158%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1115",
+              "cardTextSha256": "e1dd978134e8a4d669cc1f574139f1895d4290e92cd4acde3558fd55f89e373b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3283274%2C45.4406158%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1115",
+              "cardTextSha256": "f87b5829502c7cacd4a9deca2263acfef405366b64d2fb775dbde842270950fd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1127",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3283544%2C45.440488%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1127",
+              "cardTextSha256": "0636e2d4d8733ac6b56f0c8c52f04b3bbf941eb8b4fbc125774a68522b0014e2"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3283544%2C45.440488%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1127",
+              "cardTextSha256": "3acf6ce32368f2960ee371721f6dd811beb49881a998d5a12839fa4332612c0b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1416",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3261062%2C45.4405174%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1416",
+              "cardTextSha256": "77a17ca641af0c16ab9f8fc28a5cf83e33fd6eca07fed016994febf8dde6d5a0"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3261062%2C45.4405174%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1416",
+              "cardTextSha256": "f9d9bff5df741d16907ac1c64e579cba52aeb0cef345e6941928b84d3b8da82d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1494",
+          "evidence": "p13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3256992%2C45.4409357%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1494",
+              "cardTextSha256": "7f026c662c7db82e0fde49e55cfe99b79e7dfeb6a537a58d9330cee62b8b6d61"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3256992%2C45.4409357%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1494",
+              "cardTextSha256": "c7ac9aae6824a6b387cf2f139edf93fe153a357ca4c0afb5ca04de066e580a60"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1671",
+          "evidence": "p5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3247476%2C45.4403649%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1671",
+              "cardTextSha256": "d1e2672d7c0a31d164c76c297180b7e9b47a83c81b120d69174b49d72ecb5e7b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3247476%2C45.4403649%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1671",
+              "cardTextSha256": "34474a2c02445a6f2bbade14ea8d69dc26661b67411c74aed55e8c4ea8796428"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1699",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.323562%2C45.4404361%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1699",
+              "cardTextSha256": "db7869a684cec3f46da2315351573a4e91f54778e004feb47f35c75c8626cb52"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.323562%2C45.4404361%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1699",
+              "cardTextSha256": "829e73d8fc11410b13269ca5e5922ddababd34c4f868268eb76a9df28d28a8d8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-1703",
+          "evidence": "p29",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.3232916%2C45.4406726%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1703",
+              "cardTextSha256": "3ac6383764ef3b2eb865a2230b0308320b0020aa094d30c43ae43be201f27105"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.3232916%2C45.4406726%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-1703",
+              "cardTextSha256": "8336003f62a0bf3ff851d7d0f31ab14f41d0110c0a67dc02ac9cfcd3a14d3145"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "epfl1808-960",
+          "evidence": "p5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1846&cam=12.330346%2C45.4401819%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-960",
+              "cardTextSha256": "16ea679abbecc6ddb31809f60f7f882955b899fbc10174b7addaf5f9c92eeaae"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1846&cam=12.330346%2C45.4401819%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1846 / epfl1808-960",
+              "cardTextSha256": "b3ef611dcc4fe67be43461c3d65e2624066a2443ce8cafe781fdd5bf29aa846d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [],
+    "holdsCarried": []
+  }
+}
