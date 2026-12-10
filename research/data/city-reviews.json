@@ -26,13 +26,13 @@
   "santa-croce/1846": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
-        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+        "en": "I10 cleared the plan of the San Stae model in place of the 22 m circle: 4 parcels return and 8 change, adding 211 m² of walls, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 10 reworded cards sampled out of 214 read correctly in both languages.",
+        "it": "L’I10 ha sgomberato la pianta del modello di San Stae al posto del cerchio di 22 m: tornano 4 particelle e ne cambiano 8, con 211 m² di muri in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 10 schede riformulate campionate su 214 si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/santa-croce-1846-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-1846-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "dorsoduro/1846": {
@@ -73,14 +73,14 @@
   },
   "cannaregio/1846": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
-        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+        "en": "I10 removed epfl1808-13941, a 167 m² house under the 1846 line, and added the rail yard to the dated rows of 20 houses that stand clear of the track until c. 1863; both changes pass. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+        "it": "L’I10 ha tolto epfl1808-13941, una casa di 167 m² sotto la linea del 1846, e ha aggiunto lo scalo ferroviario alle righe datate di 20 case che restano libere dal binario fino al 1863 circa; entrambe le modifiche superano la verifica. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
       },
-      "record": "/reviews/district-audits/cannaregio-1846-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-1846-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "giudecca/1997": {
@@ -792,13 +792,13 @@
   "santa-croce/1997": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 7.42 m. The map click in each language returns the house’s own record.",
-        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 7,42 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
+        "en": "I10 restored the two outlines the 22 m circle cut into arcs, osm-19269730-0dea2483dbda9d5b to 1,811 m² and -915d4d7ee4f7cd3d to 517 m², which now end straight at San Stae. The restored outline takes CTRN record 2844539’s 13.82 m eaves in place of 9.16 m, and the 17 walls that take the 1997 church type median rise from 9.93 m to 10.82 m, with their grades unchanged.",
+        "it": "L’I10 ha ripristinato le due sagome che il cerchio di 22 m tagliava ad arco, osm-19269730-0dea2483dbda9d5b a 1.811 m² e -915d4d7ee4f7cd3d a 517 m², che ora finiscono dritte contro San Stae. La sagoma ripristinata prende la gronda di 13,82 m del record CTRN 2844539 al posto di 9,16 m, e i 17 muri che usano la mediana del tipo chiesa del 1997 salgono da 9,93 m a 10,82 m, con i gradi invariati."
       },
-      "record": "/reviews/district-audits/santa-croce-1997-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-1997-independent-recheck-2026-12-10-i9-i10.json"
     },
     "research": {
       "status": "corrections-required",
@@ -833,14 +833,14 @@
   },
   "cannaregio/c1863": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
-        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+        "en": "I10 removed epfl1808-13941 under the 1846 line and epfl1808-13943, 364 m², on the yard Ettling draws, so no house stands on a main-line or yard track. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+        "it": "L’I10 ha tolto epfl1808-13941 sotto la linea del 1846 ed epfl1808-13943, di 364 m², sullo scalo disegnato da Ettling, perciò nessuna casa sta su un binario della linea o dello scalo. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
       },
-      "record": "/reviews/district-audits/cannaregio-c1863-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "northern-lagoon/c700": {
@@ -985,26 +985,26 @@
   },
   "cannaregio/today": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
-        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
+        "en": "I10 cut 6.9 m² and 1.2 m² from osm-19269730-8aa949210b964557 and -7aad62cd199cbb16 where they ran into the Santa Fosca bell tower; the overlap falls from 7.2 m² to 0.16 m² of tile rounding and no gap opens. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590.",
+        "it": "L’I10 ha tolto 6,9 m² e 1,2 m² a osm-19269730-8aa949210b964557 e -7aad62cd199cbb16 dove entravano nel campanile di Santa Fosca; la sovrapposizione scende da 7,2 m² a 0,16 m² di arrotondamento delle tessere e non si apre alcun vuoto. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590."
       },
-      "record": "/reviews/district-audits/cannaregio-today-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-today-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-polo/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent final evidence review · San Polo",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · San Polo",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giovanni Elemosinario appears once at 35.78 m. San Polo and Sant’Aponal retain height D where Levi’s historical totals differ from the modern measurements. The Frari’s earlier height retains grade D against Levi’s roughly 80 m.",
-        "it": "San Giovanni Elemosinario compare una volta a 35,78 m. San Polo e Sant’Aponal mantengono il grado D per l’altezza ove i totali storici di Levi differiscono dalle misure moderne. Per i Frari l’altezza storica resta di grado D rispetto agli 80 m circa di Levi."
+        "en": "I9 moved the range cited by the 2 San Rocco cards to 1725–1732 and changed the wording of 12 cards. Corner (1758, p. 379) supports the 1725 start, but the cards cite only the encyclopaedia, which gives 1726, and the church’s note still says the restructuring of 1726–32 had begun. The 10 reworded cards sampled out of 12 read correctly in both languages.",
+        "it": "L’I9 ha spostato a 1725–1732 l’intervallo citato dalle 2 schede di San Rocco e cambiato il testo di 12 schede. Corner (1758, p. 379) sostiene l’inizio nel 1725, ma le schede citano solo l’enciclopedia, che dà il 1726, e la nota della chiesa dice ancora che la ristrutturazione del 1726–32 era iniziata. Le 10 schede riformulate campionate su 12 si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-polo-c1729-independent-i9.json"
+      "record": "/reviews/district-audits/san-polo-c1729-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "giudecca/c1863": {
@@ -1031,14 +1031,14 @@
       }
     },
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
-        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+        "en": "I10 removed epfl1808-13941 and epfl1808-13943, 167 m² and 364 m², from the 1846 line and the station yard, which the Baedeker plan draws there, so no house stands on a track. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+        "it": "L’I10 ha tolto epfl1808-13941 ed epfl1808-13943, di 167 m² e 364 m², dalla linea del 1846 e dallo scalo della stazione, che la pianta del Baedeker disegna in quel punto, perciò nessuna casa sta su un binario. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
       },
-      "record": "/reviews/district-audits/cannaregio-1913-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-1913-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "dorsoduro/today": {
@@ -1138,13 +1138,13 @@
     },
     "independent": {
       "status": "passed",
-      "reviewer": "Independent final evidence review · San Polo",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · San Polo",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giovanni Elemosinario stands at the 35.78 m surveyed eaves on parcel 14856. Its flat roof retains grade D. The cards for this tower and San Polo distinguish the 1808 footprints from the regional height measurements.",
-        "it": "San Giovanni Elemosinario raggiunge la gronda rilevata di 35,78 m sulla particella 14856. La copertura piana resta di grado D. Le schede di questa torre e di San Polo distinguono le sagome del 1808 dalle quote del rilievo regionale."
+        "en": "I10 cut 7.5 m² and 3.8 m² from osm-19269730-88496c0519f0da8e and osm-20223010-54bfc881731a438c where they ran into the San Giovanni Elemosinario bell tower. The overlap falls from 11.18 m² to 0.04 m² of tile rounding, no gap opens, and from both oblique cameras the roofs stand clear of the shaft.",
+        "it": "L’I10 ha tolto 7,5 m² e 3,8 m² a osm-19269730-88496c0519f0da8e e osm-20223010-54bfc881731a438c dove entravano nel campanile di San Giovanni Elemosinario. La sovrapposizione scende da 11,18 m² a 0,04 m² di arrotondamento delle tessere, non si apre alcun vuoto e dalle due camere oblique i tetti restano staccati dalla canna."
       },
-      "record": "/reviews/district-audits/san-polo-1997-independent-i9.json"
+      "record": "/reviews/district-audits/san-polo-1997-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/today": {
@@ -1180,13 +1180,13 @@
     },
     "independent": {
       "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "The two-storey house beside San Giacomo dell’Orio is drawn separately from the tower. Its wall reaches 6.8 m. The map click in each language returns the house’s own record.",
-        "it": "La casa a due piani accanto a San Giacomo dell’Orio è rappresentata separatamente dal campanile. Il muro raggiunge 6,8 m. La selezione sulla mappa in ciascuna lingua apre la scheda della casa."
+        "en": "I10 restored the two outlines the 22 m circle cut into arcs, osm-19269730-0dea2483dbda9d5b to 1,811 m² and -915d4d7ee4f7cd3d to 517 m², at their unchanged CTRN heights of 13.06 m and 15.45 m. No wall reaches more than 0.06 m into the model plan or overlaps another, and from the saved San Stae cameras both end straight at the church.",
+        "it": "L’I10 ha ripristinato le due sagome che il cerchio di 22 m tagliava ad arco, osm-19269730-0dea2483dbda9d5b a 1.811 m² e -915d4d7ee4f7cd3d a 517 m², alle altezze CTRN invariate di 13,06 m e 15,45 m. Nessun muro entra nella pianta del modello per più di 0,06 m né si sovrappone a un altro, e dalle camere salvate di San Stae entrambe finiscono dritte contro la chiesa."
       },
-      "record": "/reviews/district-audits/santa-croce-today-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-today-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-polo/today": {
@@ -1414,61 +1414,61 @@
   "santa-croce/1500": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent woodcut bridge recheck · Santa Croce",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
       "date": "2026-12-10",
       "note": {
-        "en": "Ponte Bembo stands on the woodcut at its recorded proof pixel as an arch over the canal west of the church labelled S. Io. dego., the first crossing south of the Grand Canal on the print and today. The 1500 edition draws it as a timber deck rising without steps, and Today is unchanged.",
-        "it": "Il ponte Bembo compare nella xilografia al pixel della prova registrato, come un arco sul rio a ovest della chiesa indicata come S. Io. dego., il primo attraversamento a sud del Canal Grande nella stampa e oggi. L’edizione del 1500 lo rende come un impalcato in legno che sale senza gradini, e Oggi resta invariato."
+        "en": "I10 cleared the plan of the medieval San Stae model in place of the 22 m circle: 3 roof units return and 8 change, adding 205 m² of roof, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 3 reworded cards read correctly in both languages.",
+        "it": "L’I10 ha sgomberato la pianta del modello medievale di San Stae al posto del cerchio di 22 m: tornano 3 unità di tetto e ne cambiano 8, con 205 m² di copertura in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 3 schede riformulate si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/santa-croce-1500-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/santa-croce-1500-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/c1729": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
-        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+        "en": "I10 cleared the plan of the San Stae model in place of the 22 m circle: 4 roof units return and 8 change, adding 212 m² of roof, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 4 reworded cards read correctly in both languages.",
+        "it": "L’I10 ha sgomberato la pianta del modello di San Stae al posto del cerchio di 22 m: tornano 4 unità di tetto e ne cambiano 8, con 212 m² di copertura in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 4 schede riformulate si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/santa-croce-c1729-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-c1729-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/c1863": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
-        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+        "en": "I10 cleared the plan of the San Stae model in place of the 22 m circle: 4 parcels return and 8 change, adding 211 m² of walls, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 10 reworded cards sampled out of 214 read correctly in both languages.",
+        "it": "L’I10 ha sgomberato la pianta del modello di San Stae al posto del cerchio di 22 m: tornano 4 particelle e ne cambiano 8, con 211 m² di muri in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 10 schede riformulate campionate su 214 si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/santa-croce-c1863-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-c1863-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/c1886": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
-        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+        "en": "I10 restored 4 parcels and changed 8 round the San Stae model plan, adding 211 m², and cut epfl1808-2706 from 4,858 m² to 2,860 m² and removed 4 modern outlines where the Wagner & Debes plan draws the port line and open quay; the geometry matches the plan and no house stands on a track. The cut parcel’s card names the Wagner & Debes and Baedeker plans, but its footprint cites only the 1808 cadastre.",
+        "it": "L’I10 ha ripristinato 4 particelle e ne ha cambiate 8 attorno alla pianta del modello di San Stae, con 211 m² in più, e ha ridotto epfl1808-2706 da 4.858 m² a 2.860 m² e tolto 4 sagome moderne dove la pianta di Wagner & Debes disegna la ferrovia del porto e la banchina libera; la geometria corrisponde alla pianta e nessuna casa sta su un binario. La scheda della particella ridotta nomina le piante di Wagner & Debes e del Baedeker, ma la sua sagoma cita solo il catasto del 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-c1886-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-c1886-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "santa-croce/1913": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Santa Croce",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Santa Croce",
+      "date": "2026-12-10",
       "note": {
-        "en": "San Giacomo dell’Orio’s house and tower are now distinct. The tower reaches its surveyed 31.76 m eaves with historical height graded D against Levi’s 44 m. The two northern Rio Novo patches are land. The two points at Tre Ponti remain connected to watercourses mapped in 1808.",
-        "it": "La casa e il campanile di San Giacomo dell’Orio sono ora distinti. Il campanile raggiunge la gronda rilevata di 31,76 m, con altezza storica di grado D rispetto ai 44 m di Levi. I due ritagli settentrionali del rio Novo sono terra. I due punti ai Tre Ponti restano collegati ai corsi d’acqua censiti nel 1808."
+        "en": "I10 restored 4 parcels and changed 8 round the San Stae model plan, adding 211 m², and cut epfl1808-2706 from 4,858 m² to 2,860 m² and removed 4 modern outlines where the Baedeker plan draws the port line, open quay and the hospital garden; the geometry matches the plan and no house stands on a track. The cut parcel’s card names the Wagner & Debes and Baedeker plans, but its footprint cites only the 1808 cadastre.",
+        "it": "L’I10 ha ripristinato 4 particelle e ne ha cambiate 8 attorno alla pianta del modello di San Stae, con 211 m² in più, e ha ridotto epfl1808-2706 da 4.858 m² a 2.860 m² e tolto 4 sagome moderne dove la pianta del Baedeker disegna la ferrovia del porto, la banchina libera e il giardino dell’ospedale; la geometria corrisponde alla pianta e nessuna casa sta su un binario. La scheda della particella ridotta nomina le piante di Wagner & Debes e del Baedeker, ma la sua sagoma cita solo il catasto del 1808."
       },
-      "record": "/reviews/district-audits/santa-croce-1913-independent-i9.json"
+      "record": "/reviews/district-audits/santa-croce-1913-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "cannaregio/c1200": {
@@ -1497,50 +1497,50 @@
   },
   "cannaregio/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut recheck · Cannaregio",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
       "date": "2026-12-10",
       "note": {
-        "en": "On the museum’s full-resolution scan, the Madonna dell’Orto and Santi Apostoli towers stand flat-topped at their recorded pixels. The Madonna dell’Orto shaft is one closed 78.5 m² ring with a flat top at 45.33 m, and the cut roof unit clears it by 2.5 m. San Geremia’s shaft is closed under a flat top at 45.39 m. The six bridges the print draws stand on their named crossings as timber decks, and Today keeps its stone decks.",
-        "it": "Sulla scansione ad alta risoluzione del museo, i campanili della Madonna dell’Orto e dei Santi Apostoli hanno sommità piana ai pixel registrati. La canna della Madonna dell’Orto è un unico anello chiuso di 78,5 m² con sommità piana a 45,33 m, e l’unità di tetto tagliata ne resta distante 2,5 m. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. I sei ponti disegnati dalla stampa stanno sui rispettivi attraversamenti come impalcati in legno, e Oggi mantiene gli impalcati in pietra."
+        "en": "I9 changed the dated rows of 18 cards and the wording of 33, and I10 rewrote the 5 San Marcuola cards. The 9 cards whose event rose to date grade B cite Corner beside the encyclopaedia and pass. The 5 San Marcuola and 4 Santa Fosca cards give the new ranges 1728–1736 and 1679–1741, which Corner (1758, pp. 259 and 265) supports, but cite only the encyclopaedia, which gives 1730 and the first half of the eighteenth century.",
+        "it": "L’I9 ha cambiato le righe datate di 18 schede e il testo di 33, e l’I10 ha riscritto le 5 schede di San Marcuola. Le 9 schede il cui evento è salito al grado B della data citano Corner accanto all’enciclopedia e superano la verifica. Le 5 schede di San Marcuola e le 4 di Santa Fosca danno i nuovi intervalli 1728–1736 e 1679–1741, sostenuti da Corner (1758, pp. 259 e 265), ma citano solo l’enciclopedia, che dà il 1730 e la prima metà del Settecento."
       },
-      "record": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/cannaregio-1500-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "cannaregio/c1729": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut recheck · Cannaregio",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
       "date": "2026-12-10",
       "note": {
-        "en": "The Madonna dell’Orto shaft keeps its opening, as from 1846, and its upper volume stands in it flat at 53.92 m with no dome. Santi Apostoli stands flat at 31.96 m with its footprint, height and roof graded D. San Geremia’s shaft is closed under a flat top at 45.39 m. Levi’s dates of 1424, about 1503 and 1672 put every drawn part before this edition.",
-        "it": "La canna della Madonna dell’Orto conserva l’apertura, come dal 1846, e il volume superiore vi sorge piano a 53,92 m senza cupola. I Santi Apostoli stanno piani a 31,96 m con sagoma, altezza e copertura di grado D. La canna di San Geremia è chiusa sotto una sommità piana a 45,39 m. Le date di Levi, 1424, circa 1503 e 1672, pongono ogni parte disegnata prima di questa edizione."
+        "en": "I9 moved the ranges cited by 10 cards and changed the wording of 44, and I10 rewrote the 5 San Marcuola cards. All 10 give the new ranges, San Marcuola 1728–1736, Santa Fosca 1679–1741 and the San Giovanni Grisostomo bell tower 1590–1604, which Corner and Stringa’s 1604 Sansovino support, but each cites only the encyclopaedia, which gives the old bound. Whether c. 1729 shows the earlier San Marcuola and Santa Fosca stays open for the coordinator.",
+        "it": "L’I9 ha spostato gli intervalli citati da 10 schede e cambiato il testo di 44, e l’I10 ha riscritto le 5 schede di San Marcuola. Tutte e 10 danno i nuovi intervalli, San Marcuola 1728–1736, Santa Fosca 1679–1741 e il campanile di San Giovanni Grisostomo 1590–1604, sostenuti da Corner e dal Sansovino dello Stringa del 1604, ma ciascuna cita solo l’enciclopedia, che dà il limite precedente. Se il 1729 circa mostri le chiese precedenti di San Marcuola e Santa Fosca resta una decisione aperta del coordinatore."
       },
-      "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "cannaregio/c1886": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "The 9 corrected tower parts match their surveyed eaves or documented substitute. The bilingual cards explain differences from Levi’s 1890 heights. The roof meshes and miniature spires agree with the published roof treatment.",
-        "it": "Le 9 parti corrette dei campanili corrispondono alle gronde rilevate o alla sagoma sostitutiva documentata. Le schede bilingui spiegano le differenze rispetto alle altezze di Levi del 1890. Le mesh dei tetti e le cuspidi della vista d’insieme corrispondono alla copertura rappresentata."
+        "en": "I10 removed epfl1808-13941 and epfl1808-13943, 167 m² and 364 m², from the 1846 line and the station yard, which the Wagner & Debes plan draws there, so no house stands on a track. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590. 17 reworded cards read “1 storeys” and “1 piani”.",
+        "it": "L’I10 ha tolto epfl1808-13941 ed epfl1808-13943, di 167 m² e 364 m², dalla linea del 1846 e dallo scalo della stazione, che la pianta di Wagner & Debes disegna in quel punto, perciò nessuna casa sta su un binario. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590. 17 schede riformulate scrivono “1 storeys” e “1 piani”."
       },
-      "record": "/reviews/district-audits/cannaregio-c1886-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-c1886-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "cannaregio/1997": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent tower and watercourse review · Cannaregio",
-      "date": "2026-12-09",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · Cannaregio",
+      "date": "2026-12-10",
       "note": {
-        "en": "Santa Fosca’s picked tower now identifies its 1808 cadastral footprint and CTRN 2832049 separately in both languages. The wall reaches the surveyed eaves elevation of 28.73 m. The card gives 0.90 m at the foot and 27.83 m from foot to eaves.",
-        "it": "La scheda selezionata del campanile di Santa Fosca distingue in entrambe le lingue la sagoma catastale del 1808 dal rilievo CTRN 2832049. Il muro raggiunge la quota di gronda rilevata di 28,73 m. La scheda indica 0,90 m al piede e 27,83 m dal piede alla gronda."
+        "en": "I10 cut 6.9 m² and 1.2 m² from osm-19269730-8aa949210b964557 and -7aad62cd199cbb16 where they ran into the Santa Fosca bell tower; the overlap falls from 7.2 m² to 0.16 m² of tile rounding and no gap opens. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590.",
+        "it": "L’I10 ha tolto 6,9 m² e 1,2 m² a osm-19269730-8aa949210b964557 e -7aad62cd199cbb16 dove entravano nel campanile di Santa Fosca; la sovrapposizione scende da 7,2 m² a 0,16 m² di arrotondamento delle tessere e non si apre alcun vuoto. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590."
       },
-      "record": "/reviews/district-audits/cannaregio-1997-independent-i9.json"
+      "record": "/reviews/district-audits/cannaregio-1997-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "northern-lagoon/c1200": {
@@ -1593,14 +1593,14 @@
   },
   "san-polo/1500": {
     "independent": {
-      "status": "passed",
-      "reviewer": "Independent woodcut bridge recheck · San Polo",
+      "status": "corrections-required",
+      "reviewer": "Independent I9–I10 recheck · San Polo",
       "date": "2026-12-10",
       "note": {
-        "en": "The woodcut draws the Ponte dei Frari as an arch with a post railing in front of the church it labels F. minori, and the Ponte San Polo as a small arch beside the church it labels S. polo. Each recorded outline is the named present-day bridge. 1500 draws both as timber decks and Today is unchanged. The five held arches on the filled canal along Campo San Polo each sit within 1.5 proof pixels of one of the five arches the print draws.",
-        "it": "La xilografia disegna il ponte dei Frari come un arco con parapetto a montanti davanti alla chiesa indicata F. minori, e il ponte San Polo come un piccolo arco accanto alla chiesa indicata S. polo. Ogni sagoma registrata è il ponte attuale che porta quel nome. Il 1500 li disegna entrambi come impalcati in legno e Oggi resta invariato. I cinque archi sospesi sul rio interrato lungo campo San Polo cadono ciascuno entro 1,5 pixel della prova da uno dei cinque archi della stampa."
+        "en": "I9 moved the ranges cited by 6 cards and changed the wording of 10. The cards give San Rocco 1725–1732 and San Giacomo di Rialto 1600–1601, which Corner (1758, pp. 379 and 370) supports, but cite only the encyclopaedia, which gives 1726 and 1601. The 10 reworded cards read correctly in both languages.",
+        "it": "L’I9 ha spostato gli intervalli citati da 6 schede e cambiato il testo di 10. Le schede danno San Rocco 1725–1732 e San Giacomo di Rialto 1600–1601, sostenuti da Corner (1758, pp. 379 e 370), ma citano solo l’enciclopedia, che dà il 1726 e il 1601. Le 10 schede riformulate si leggono correttamente in entrambe le lingue."
       },
-      "record": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-woodcut.json"
+      "record": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-i9-i10.json"
     }
   },
   "san-polo/c1863": {
