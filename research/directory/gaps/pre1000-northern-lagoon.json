@@ -1,0 +1,114 @@
+[
+  {
+    "id": "pre1000-northern-lagoon-torcello-well-court-extent",
+    "areaEditions": ["northern-lagoon/c840"],
+    "status": "source",
+    "text": {
+      "en": "For c. 1000: how far the planned well-court district of Torcello extended beyond the 20 × 15 m Area 1000 trench, and whether its open court was the 300–500 m² campiello of the guide or the 25 × 40 m cistern pit of the excavation report. The house count for Torcello depends on it.",
+      "it": "Per il 1000 circa: quanto si estendesse il quartiere pianificato attorno al pozzo di Torcello oltre la trincea di 20 × 15 m dell'Area 1000, e se la sua corte aperta fosse il campiello di 300-500 m² della guida o la fossa-cisterna di 25 × 40 m del rapporto di scavo. Ne dipende il numero di case di Torcello."
+    },
+    "settle": {
+      "en": "The full plans of Torcello scavata 2 (Area 1000 plan and sections), or a new trench or geophysical survey in the field east of the basilica.",
+      "it": "Le piante complete di Torcello scavata 2 (pianta e sezioni dell'Area 1000), oppure un nuovo saggio o una prospezione geofisica nel campo a est della basilica."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-calaon-area-split",
+    "areaEditions": ["northern-lagoon/c840"],
+    "status": "archive",
+    "text": {
+      "en": "For c. 1000: how Calaon's 32 ha of emerged land and 8 ha of usable ground divide between Torcello, Mazzorbo and Burano. No source splits his 600-house ceiling between the three islands.",
+      "it": "Per il 1000 circa: come si ripartiscano tra Torcello, Mazzorbo e Burano i 32 ettari di terre emerse e gli 8 ettari di suolo utilizzabile calcolati da Calaon. Nessuna fonte suddivide tra le tre isole il suo tetto di 600 case."
+    },
+    "settle": {
+      "en": "Registering the 16th–17th-century Savi ed Esecutori alle Acque map of the archipelago (ASVe, busta 525) and the 1809 cadastre, and measuring the dry ground of each island.",
+      "it": "Georeferenziare la mappa dell'arcipelago dei Savi ed Esecutori alle Acque del Cinque-Seicento (ASVe, busta 525) e il catasto del 1809, misurando le terre emerse di ciascuna isola."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-murano-conterie",
+    "areaEditions": ["northern-lagoon/c700", "northern-lagoon/c840"],
+    "status": "source",
+    "text": {
+      "en": "The phases, plans and exact position of the early medieval reclamation at the ex Conterie site on Murano. Only the epigraphic section and the radiocarbon table were read, so it is unknown whether houses were found.",
+      "it": "Le fasi, le piante e la posizione esatta della bonifica altomedievale nell'area delle ex Conterie a Murano. Sono stati letti solo la sezione epigrafica e la tabella delle datazioni al radiocarbonio, perciò non si sa se siano state trovate abitazioni."
+    },
+    "settle": {
+      "en": "The excavation chapters of Archeologia Veneta XXXVII (2014), pp. 1–100, with the site plan.",
+      "it": "I capitoli di scavo di Archeologia Veneta XXXVII (2014), pp. 1-100, con la pianta dell'area."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-burano-mazzorbo",
+    "areaEditions": ["northern-lagoon/c840"],
+    "status": "source",
+    "text": {
+      "en": "No early medieval excavation of Burano or Mazzorbo was found. Their house counts at c. 840 and c. 1000 rest only on documents and on Calaon's three-island ceiling.",
+      "it": "Non è stato trovato alcuno scavo altomedievale a Burano o a Mazzorbo. Il numero di case intorno all'840 e al 1000 si basa solo sui documenti e sul tetto di Calaon per le tre isole."
+    },
+    "settle": {
+      "en": "Bortoletto, 'Murano, Mazzorbo e Torcello: tre siti a confronto' (Archeologia delle Acque 1, 1999), and the Soprintendenza's records of works on both islands.",
+      "it": "Bortoletto, 'Murano, Mazzorbo e Torcello: tre siti a confronto' (Archeologia delle Acque 1, 1999), e la documentazione della Soprintendenza sui lavori nelle due isole."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-torcello-peak",
+    "areaEditions": ["northern-lagoon/c840"],
+    "status": "contested",
+    "text": {
+      "en": "For c. 1000: whether Torcello was at its peak or already declining. The excavators put the densest house phase in the 10th–11th century; Crouzet-Pavan's archival history puts its decline before 1000.",
+      "it": "Per il 1000 circa: se Torcello fosse al culmine o già in declino. Gli scavatori collocano la fase abitativa più densa tra X e XI secolo; la storia d'archivio di Crouzet-Pavan ne pone il declino prima del Mille."
+    },
+    "settle": {
+      "en": "Reading Crouzet-Pavan's La mort lente de Torcello (1995) for the 10th–11th-century evidence, and dated house phases outside the church area.",
+      "it": "Leggere La mort lente de Torcello di Crouzet-Pavan (1995) per le testimonianze di X-XI secolo e datare fasi abitative fuori dall'area delle chiese."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-de-min-houses",
+    "areaEditions": ["northern-lagoon/c540"],
+    "status": "contested",
+    "text": {
+      "en": "Whether the 5th–6th-century structures under the narthex and beside the fourth nave at Torcello were small houses on masonry plinths along a paved path (De Min, Bortoletto) or part of a reused-brick warehouse (Calaon).",
+      "it": "Se le strutture di V-VI secolo sotto il nartece e accanto alla quarta navata di Torcello fossero piccole case su zoccolo in muratura lungo un percorso selciato (De Min, Bortoletto) o parte di un magazzino in laterizi di reimpiego (Calaon)."
+    },
+    "settle": {
+      "en": "De Min's reports in Tra due elementi sospesa (2000), compared with the Area 5000 matrix of Torcello scavata 2.",
+      "it": "I rapporti di De Min in Tra due elementi sospesa (2000), confrontati con il diagramma stratigrafico dell'Area 5000 in Torcello scavata 2."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-cittanova-strip",
+    "areaEditions": ["lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "status": "source",
+    "text": {
+      "en": "The length of Cittanova's canal-side strip of timber houses, the width of its ditched plots and the number of houses at c. 700 and c. 840.",
+      "it": "La lunghezza della fascia di case lignee lungo il canale di Cittanova, la larghezza dei lotti delimitati da fossati e il numero di case intorno al 700 e all'840."
+    },
+    "settle": {
+      "en": "Salvatori's reports on the 1987–89 campaigns (Quaderni di Archeologia del Veneto V) and Calaon's GIS plan of Cittanova.",
+      "it": "I rapporti di Salvatori sulle campagne 1987-89 (Quaderni di Archeologia del Veneto V) e la pianta GIS di Cittanova di Calaon."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  },
+  {
+    "id": "pre1000-northern-lagoon-equilo-extent",
+    "areaEditions": ["lido-mainland-edge/c540", "lido-mainland-edge/c700", "lido-mainland-edge/c840"],
+    "status": "source",
+    "text": {
+      "en": "The built extent of Equilo after the 7th century: where its houses stood once the Le Mure site became a cemetery, and how large the San Mauro nucleus was.",
+      "it": "L'estensione dell'abitato di Equilo dopo il VII secolo: dove sorgessero le case quando l'area delle Antiche Mura divenne cimitero, e quanto fosse ampio il nucleo di San Mauro."
+    },
+    "settle": {
+      "en": "The Equilo chapter of Venice and Its Neighbors from the 8th to 11th Century (Brill 2018) and the reconstruction maps in Primon and Mozzi, Antichi paesaggi a Jesolo (2023).",
+      "it": "Il capitolo su Equilo di Venice and Its Neighbors from the 8th to 11th Century (Brill 2018) e le carte ricostruttive di Primon e Mozzi, Antichi paesaggi a Jesolo (2023)."
+    },
+    "notes": ["research/notes/early/pre1000/northern-lagoon.md"]
+  }
+]

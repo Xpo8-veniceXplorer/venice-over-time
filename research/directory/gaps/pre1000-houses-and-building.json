@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pre1000-houses-and-building-roof-and-height",
+    "areaEditions": ["rivoalto/c700", "rivoalto/c840", "northern-lagoon/c700", "northern-lagoon/c840"],
+    "status": "source",
+    "text": {
+      "en": "No lagoon excavation has found a roof, a full wall height or a stair, so eaves height, roof pitch and the thatch-against-shingle share before c. 1000 rest on analogies (Hedeby, Alpine and English thatch, deeds that name straw and shingles).",
+      "it": "Nessuno scavo in laguna ha restituito una copertura, un'altezza completa di parete o una scala: l'altezza di gronda, la pendenza delle falde e la proporzione tra paglia e scandole prima del 1000 circa si basano su analogie (Haithabu, coperture in paglia alpine e inglesi, atti che citano paglia e scandole)."
+    },
+    "settle": {
+      "en": "A waterlogged collapsed wall or gable, or charred roof material with shingle or reed, recorded in a lagoon excavation; or publication of any such find in the Torcello or Grand Canal archives.",
+      "it": "Una parete o un timpano crollati e conservati in ambiente umido, oppure resti combusti di copertura con scandole o canne, documentati in uno scavo lagunare; o la pubblicazione di un ritrovamento simile negli archivi degli scavi di Torcello o del Canal Grande."
+    },
+    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+  },
+  {
+    "id": "pre1000-houses-and-building-deeds-before-1100",
+    "areaEditions": ["rivoalto/c840"],
+    "status": "archive",
+    "text": {
+      "en": "Dorigo's 57 deeds with building information before 1100, including the first upper floor (1013), the first masonry and well (1038) and the timber house with two solarii (1069), were read only through his summary. What solarium meant in c. 1000 and the sense of paliadicia remain open.",
+      "it": "I 57 atti con notizie edilizie anteriori al 1100 studiati da Dorigo, tra cui il primo edificio solariato (1013), la prima muratura e il primo pozzo (1038) e la casa lignea con due solarii (1069), sono stati letti solo attraverso la sua sintesi. Restano aperti il significato di solarium intorno al 1000 e il senso di paliadicia."
+    },
+    "settle": {
+      "en": "Read the deeds in the Codice diplomatico veneziano at the Archivio di Stato di Venezia (nr. 15, 83, 109, 171, 172, 269) and Dorigo's Venezia romanica (2003) catalogue.",
+      "it": "Leggere gli atti del Codice diplomatico veneziano presso l'Archivio di Stato di Venezia (nn. 15, 83, 109, 171, 172, 269) e il catalogo di Dorigo in Venezia romanica (2003)."
+    },
+    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+  },
+  {
+    "id": "pre1000-houses-and-building-house-plans",
+    "areaEditions": ["northern-lagoon/c840", "rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "The plans of the Torcello houses of 1994-2000 (Bortoletto 2014) and of the 2012-2013 district (Torcello scavata 2, figs 15-20), and of the Comacchio residential building in area 5000, were not seen. Only one complete lagoon house plan (9 x 5 m, c. 1000) is known, and none for Rialto before c. 1000.",
+      "it": "Non sono state viste le piante delle case di Torcello scavate tra il 1994 e il 2000 (Bortoletto 2014), del quartiere scavato nel 2012-2013 (Torcello scavata 2, figg. 15-20) e dell'edificio abitativo dell'area 5000 di Comacchio. Si conosce una sola pianta completa di casa lagunare (9 x 5 m, intorno al 1000), e nessuna per Rialto prima del 1000 circa."
+    },
+    "settle": {
+      "en": "Read Torcello scavata 1 and 2 with their plans, and the Comacchio area 5000 report in Gelichi, Negrelli and Grandi 2021; measure house widths, lengths and spacing from the plans.",
+      "it": "Consultare Torcello scavata 1 e 2 con le relative piante e la relazione dell'area 5000 di Comacchio in Gelichi, Negrelli e Grandi 2021; misurare larghezza, lunghezza e distanza tra le case sulle piante."
+    },
+    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+  },
+  {
+    "id": "pre1000-houses-and-building-two-storey-share",
+    "areaEditions": ["rivoalto/c840", "northern-lagoon/c840"],
+    "status": "contested",
+    "text": {
+      "en": "For c. 1000, the share of houses with an upper floor is contested: Calaon reads the Torcello houses as two-storey; Dorigo finds an upper floor in only 4 of 57 deeds before 1100. The note's 30-50% for planned quarters and 5-10% elsewhere is conjecture.",
+      "it": "Per il 1000 circa è controversa la quota di case con un piano superiore: Calaon legge le case di Torcello come case a due piani, mentre Dorigo trova un piano superiore solo in 4 atti su 57 anteriori al 1100. Le quote proposte nella nota, 30-50% nei quartieri pianificati e 5-10% altrove, sono congetture."
+    },
+    "settle": {
+      "en": "Post sizes, stair sockets and collapsed floor planks from more excavated houses of the 10th-11th century at Torcello, Jesolo or Rialto, together with the deed texts.",
+      "it": "Dimensioni dei pali, alloggiamenti di scale e tavolati crollati da altre case scavate dei secoli X-XI a Torcello, Jesolo o Rialto, insieme ai testi degli atti."
+    },
+    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+  }
+]
