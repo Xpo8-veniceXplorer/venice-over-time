@@ -1,0 +1,59 @@
+// Maps every file in a built collection's manifest to one row of the "Files in the build" table in docs/rights.md,
+// and prints each row's count. Exits 1 if a file matches no row or more than one.
+// Usage: npm run build && node scripts/rights-check.mjs dist
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { argv, exit, stderr, stdout } from 'node:process'
+
+// The first cell of each table row, and the files it covers.
+const rows = [
+  ['`index.html`, `it/index.html`', /^(it\/)?index\.html$/],
+  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`', /^assets\/([^/]+\.js|app-[^/]+\.css|print-[^/]+\.css)$/],
+  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/sources.csv`, `research/note/*.html`',
+    /^((it\/)?research\/index\.html|research\/directory\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
+  ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
+  ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
+  ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
+  ['`third-party-notices.txt`', /^third-party-notices\.txt$/],
+  ['`modern/font/*.pbf`, `modern/font/OFL.txt`', /^modern\/font\//],
+  ['`assets/icon-*.svg`, `pocket.svg`', /^(assets\/icon-[^/]+\.svg|pocket\.svg)$/],
+  ['`vx-logo.png`, `vx-pin.svg`', /^vx-(logo\.png|pin\.svg)$/],
+  ['`engraving/sprite*.json`, `engraving/sprite*.png`', /^engraving\/sprite[^/]*\.(json|png)$/],
+  ['`assets/blocks-c1200.geojson-*.gz`, `assets/blocks-c1346.geojson-*.gz`', /^assets\/blocks-c1(200|346)\.geojson-[^/]+\.gz$/],
+  ['`assets/canals-c1200.geojson-*.gz`, `assets/canals-c1346.geojson-*.gz`', /^assets\/canals-c1(200|346)\.geojson-[^/]+\.gz$/],
+  ['`cadastre/tiles/**`, `cadastre/CREDITS.txt`, `cadastre/source.json`', /^cadastre\/(tiles\/|CREDITS\.txt$|source\.json$)/],
+  ['`city/tiles/**`', /^city\/tiles\//],
+  ['`roofscape/**`', /^roofscape\//],
+  ['`city/shore/**`', /^city\/shore\//],
+  ['`city/giudecca-1997-water/**`', /^city\/giudecca-1997-water\//],
+  ['`city/revisions.geojson`', /^city\/revisions\.geojson$/],
+  ['`city/railway-1846.geojson`', /^city\/railway-1846\.geojson$/],
+  ['`city/giudecca-1997.geojson`', /^city\/giudecca-1997\.geojson$/],
+  ['`district-tracings/**`', /^district-tracings\//],
+  ...['c1729', '1846', 'c1863', 'c1886', '1913', '1997'].map(edition => [`\`maps/v1/${edition}/**\``, new RegExp(`^maps/v1/${edition}/`)]),
+  ['`modern/{9–14}/**`, `modern/CREDITS.txt`', /^modern\/((9|1[0-4])\/|CREDITS\.txt$)/],
+  ['`modern/lagoon-context.geojson`, `.geojson.gz`', /^modern\/lagoon-context\.geojson(\.gz)?$/],
+  ['`modern/lagoon-context-fade.geojson`', /^modern\/lagoon-context-fade\.geojson$/],
+  ['`prints/1500-v1/{9–13}/**`, `prints/venice-1500-thumb.webp`, `prints/1500-v1/details/*.png`',
+    /^prints\/(1500-v1\/(9|1[0-3])\/|venice-1500-thumb\.webp$|1500-v1\/details\/[^/]+\.png$)/],
+  ['`reviews/*.json` except `paolino-c1346.json`, `reviews/district-audits/**`, `reviews/ordinary/**` except `dorsoduro-1846.json`',
+    /^reviews\/(?!paolino-c1346\.json$|ordinary\/dorsoduro-1846\.json$)([^/]+\.json$|district-audits\/|ordinary\/)/],
+  ['`reviews/ordinary/dorsoduro-1846.json`', /^reviews\/ordinary\/dorsoduro-1846\.json$/],
+  ['`reviews/paolino-c1346.json`', /^reviews\/paolino-c1346\.json$/],
+]
+
+const dir = argv[2] ?? 'dist'
+const manifest = JSON.parse(readFileSync(join(dir, 'collection-manifest.json'), 'utf8'))
+const counts = rows.map(() => 0)
+const problems = []
+for (const [file] of manifest.files) {
+  const hits = rows.flatMap(([, pattern], index) => pattern.test(file) ? [index] : [])
+  if (hits.length === 1) counts[hits[0]]++
+  else problems.push(`${file}: ${hits.length ? 'matches rows ' + hits.map(i => i + 1).join(', ') : 'matches no row'}`)
+}
+for (const [index, [label]] of rows.entries()) stdout.write(`${String(counts[index]).padStart(5)}  ${label}\n`)
+stdout.write(`${String(manifest.files.length).padStart(5)}  manifest entries\n`)
+if (problems.length) {
+  stderr.write(problems.join('\n') + '\n')
+  exit(1)
+}
