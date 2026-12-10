@@ -118,3 +118,4 @@ Every event that starts after 1600 and is present by c. 1729 must be reverted. I
 - The date and model of the Scolari plate, and an open copy of Salvioni’s plan (1597), Franco’s plan (1597) or an early state of the copy after Franco.
 - The Bridge of Sighs: 1600–1603 or 1614.
 - Event rows for the Loggetta, the Prigioni, the Fabbriche Vecchie and Nuove, Ca’ Vendramin and the Arsenale slips. The coordinating thread adds them to the register.
+- The Venice Project Center traced and named 219 features on Merian’s view (`merian-1636`). They are a reading list for this edition, not evidence. [Names on the woodcut](woodcut-labels.md#their-other-maps)
