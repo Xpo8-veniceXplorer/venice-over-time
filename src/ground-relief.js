@@ -99,32 +99,41 @@ export function quayWall(line, positions, colours) {
 /**
  * The shade a quay casts on the water at its foot, where the sun stands behind the bank: the
  * street's edge swept along the key light down to the water.
- * @param {number[][]} line [x, y] points in metres, with the water on the right.
+ * @param {number[][][]} lines A tile's shore lines as [x, y] points in metres, each with the water on its right.
  * @param {number[]} positions
  */
-export function quayShadow(line, positions) {
+export function quayShadow(lines, positions) {
   const [sx, sy] = shadowStep.map(step => step * quayDepth)
   const z = shadowLift - quayDepth
-  const points = line.filter((point, i) => i === 0 || point[0] !== line[i - 1][0] || point[1] !== line[i - 1][1])
-  /** How far a point lies out over the water from the bank that ends at points[i]. */
-  const out = (/** @type {number} */ i) => {
-    const [ax, ay] = points[i - 1]
-    const [bx, by] = points[i]
-    return (/** @type {number[]} */ [x, y]) => (x - ax) * (by - ay) + (y - ay) * (ax - bx)
-  }
-  /** Whether the shore turns towards the water at points[i]. */
-  const turnsIn = (/** @type {number} */ i) => i > 0 && i < points.length - 1 && out(i)(points[i + 1]) > 0
-  for (let i = 1; i < points.length; i++) {
-    const [ax, ay] = points[i - 1]
-    const [bx, by] = points[i]
-    // Skip a bank whose face turns towards the sun.
-    if (out(i)([ax + sx, ay + sy]) <= 0) continue
-    let piece = [[ax, ay], [bx, by], [bx + sx, by + sy], [ax + sx, ay + sy]]
-    // Where the shore turns towards the water, the shade stops at the bank beyond the corner.
-    if (turnsIn(i - 1)) piece = clipPolygon(piece, out(i - 1))
-    if (turnsIn(i)) piece = clipPolygon(piece, out(i + 1))
-    for (let k = 2; k < piece.length; k++) {
-      positions.push(piece[0][0], piece[0][1], z, piece[k - 1][0], piece[k - 1][1], z, piece[k][0], piece[k][1], z)
+  const runs = lines.map(line => line.filter((point, i) => i === 0 || point[0] !== line[i - 1][0] || point[1] !== line[i - 1][1]))
+    .filter(run => run.length > 1)
+  // A run carries on into the run that starts where it ends, or into itself where it closes.
+  const key = (/** @type {number[]} */ [x, y]) => `${x},${y}`
+  const before = new Map(runs.map(run => [key(run.at(-1)), run.at(-2)]))
+  const after = new Map(runs.map(run => [key(run[0]), run[1]]))
+  for (const run of runs) {
+    // The run, between the points before and after it where it carries on.
+    const points = [before.get(key(run[0])), ...run, after.get(key(run.at(-1)))]
+    /** How far a point lies out over the water from the bank that ends at points[i]. */
+    const out = (/** @type {number} */ i) => {
+      const [ax, ay] = points[i - 1]
+      const [bx, by] = points[i]
+      return (/** @type {number[]} */ [x, y]) => (x - ax) * (by - ay) + (y - ay) * (ax - bx)
+    }
+    /** Whether the shore turns towards the water at points[i]. */
+    const turnsIn = (/** @type {number} */ i) => Boolean(points[i - 1] && points[i + 1]) && out(i)(points[i + 1]) > 0
+    for (let i = 2; i < points.length - 1; i++) {
+      const [ax, ay] = points[i - 1]
+      const [bx, by] = points[i]
+      // Skip a bank whose face turns towards the sun.
+      if (out(i)([ax + sx, ay + sy]) <= 0) continue
+      let piece = [[ax, ay], [bx, by], [bx + sx, by + sy], [ax + sx, ay + sy]]
+      // Where the shore turns towards the water, the shade stops at the bank beyond the corner.
+      if (turnsIn(i - 1)) piece = clipPolygon(piece, out(i - 1))
+      if (turnsIn(i)) piece = clipPolygon(piece, out(i + 1))
+      for (let k = 2; k < piece.length; k++) {
+        positions.push(piece[0][0], piece[0][1], z, piece[k - 1][0], piece[k - 1][1], z, piece[k][0], piece[k][1], z)
+      }
     }
   }
 }
@@ -155,23 +164,24 @@ export function attachQuayWalls(map, scene, origin, scale) {
   })
   // The flat street hides nothing below it, so the near banks' walls, which face away from the
   // camera, stand in for it in depth alone: across a narrow canal they hide the foot of the far wall.
+  // They draw before the walls, so the depth is there when the far wall paints.
   const removeNearBanks = attachTiles(map, scene, origin, scale, {
-    casters, active, material: new MeshBasicMaterial({ colorWrite: false, side: BackSide }),
+    casters, active, material: new MeshBasicMaterial({ colorWrite: false, side: BackSide }), renderOrder: -1,
     build(features, toLocal, positions) {
       eachShore(features, line => quayWall(line.map(toLocal), positions, []))
     },
   })
-  const shade = shadowMaterial()
+  // Shadows have fully faded in by the zoom the walls appear at.
+  const shade = Object.assign(shadowMaterial(), { opacity: shadowOpacity })
   // The shade meets a near bank's wall at its foot. Pushed back a little in depth, it stays hidden there.
   Object.assign(shade, { polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 4 })
   const removeShade = attachTiles(map, scene, origin, scale, {
-    casters, material: shade, renderOrder: -10,
-    active(zoom) {
-      shade.opacity = shadowOpacity * shadowFade(zoom)
-      return active(zoom)
-    },
+    casters, active, material: shade, renderOrder: -10,
     build(features, toLocal, positions) {
-      eachShore(features, line => quayShadow(line.map(toLocal), positions))
+      /** @type {number[][][]} */
+      const lines = []
+      eachShore(features, line => lines.push(line.map(toLocal)))
+      quayShadow(lines, positions)
     },
   })
   return () => {

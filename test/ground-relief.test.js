@@ -112,36 +112,42 @@ test('the quay bands run without gaps from the kerb to the tide line', () => {
 test('a quay shades the water at its foot only where the sun stands behind the bank', () => {
   // Heading west, so the water lies to the north and the south-west sun is behind the bank.
   const shaded = []
-  quayShadow([[0, 0], [-10, 0]], shaded)
+  quayShadow([[[0, 0], [-10, 0]]], shaded)
   assert.equal(shaded.length, 18, 'one quad')
   assert.ok(covered(shaded, [-5, 0.5]), 'the water at the foot of the wall')
   assert.ok(!covered(shaded, [-5, -0.5]), 'not the street behind the bank')
   // Heading east, the water lies to the south and the sun falls on the face of the wall.
   const lit = []
-  quayShadow([[0, 0], [10, 0]], lit)
+  quayShadow([[[0, 0], [10, 0]]], lit)
   assert.equal(lit.length, 0)
 })
 
-test('in a narrow wedge of water the shade stops at the next bank', () => {
+test('in a narrow wedge of water the shade stops at the next bank, wherever the shore line breaks', () => {
   // West, then back east-north-east: the water lies in the 20° wedge between the two banks.
   const turn = [Math.cos(Math.PI / 9), Math.sin(Math.PI / 9)]
-  const line = [[10, 0], [0, 0], [10 * turn[0], 10 * turn[1]]]
-  const positions = []
-  quayShadow(line, positions)
-  assert.ok(positions.length > 0)
-  // The second bank's water lies to its right: (turn[1], -turn[0]).
-  for (let i = 0; i < positions.length; i += 3) {
-    assert.ok(positions[i] * turn[1] - positions[i + 1] * turn[0] > -1e-9, `vertex ${i / 3} lies behind the second bank`)
-    assert.ok(positions[i + 1] > -1e-9, `vertex ${i / 3} lies behind the first bank`)
+  const end = [10 * turn[0], 10 * turn[1]]
+  const shapes = {
+    'one line': [[[10, 0], [0, 0], end]],
+    'two runs meeting at the corner': [[[10, 0], [0, 0]], [[0, 0], end]],
+    'a pond that closes at the corner': [[[0, 0], end, [10, 0], [0, 0]]],
   }
-  assert.ok(covered(positions, [6, 0.5]), 'the water at the foot of the first wall')
+  for (const [shape, lines] of Object.entries(shapes)) {
+    const positions = []
+    quayShadow(lines, positions)
+    assert.ok(covered(positions, [6, 0.5]), `${shape}: the water at the foot of the first wall`)
+    // The second bank's water lies to its right: (turn[1], -turn[0]).
+    for (let i = 0; i < positions.length; i += 3) {
+      assert.ok(positions[i] * turn[1] - positions[i + 1] * turn[0] > -1e-9, `${shape}: vertex ${i / 3} lies behind the second bank`)
+      assert.ok(positions[i + 1] > -1e-9, `${shape}: vertex ${i / 3} lies behind the first bank`)
+    }
+  }
 })
 
 test('the shade lies on the water at the foot of the wall, as wide as the drop swept along the key light', () => {
   const north = []
   const east = []
-  quayShadow([[0, 0], [-10, 0]], north)
-  quayShadow([[0, 0], [0, 10]], east)
+  quayShadow([[[0, 0], [-10, 0]]], north)
+  quayShadow([[[0, 0], [0, 10]]], east)
   for (const positions of [north, east]) {
     for (const z of positions.filter((_, index) => index % 3 === 2)) assert.ok(Math.abs(z + quayDepth) < 0.05)
   }
@@ -329,6 +335,8 @@ test('the near banks hide what lies below the street behind them, and the shade 
   const occluder = /** @type {import('three').Material} */ (near[0].material)
   assert.equal(occluder.colorWrite, false)
   assert.equal(occluder.depthWrite, true)
+  // Three draws opaque meshes by render order. The depth must be there before the far wall paints.
+  assert.ok(near[0].renderOrder < walls[0].renderOrder, 'the near banks draw before the walls')
   assert.deepEqual([...near[0].geometry.getAttribute('position').array], [...walls[0].geometry.getAttribute('position').array])
   dispose()
   assert.equal(scene.children.length, 0)
