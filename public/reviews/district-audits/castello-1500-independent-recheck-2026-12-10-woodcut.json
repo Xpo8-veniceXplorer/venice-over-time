@@ -3,32 +3,20 @@
   "edition": "1500",
   "key": "castello/1500",
   "stage": "independent",
-  "status": "failed",
+  "status": "passed",
   "reviewer": "Independent woodcut recheck · Castello",
   "date": "2026-12-10",
   "note": {
-    "en": "The Ponte San Pietro fails: its 62 m outline exceeds the deck builder’s 60 m limit, so 1500 draws it flat in stone grey, as Today does, instead of the ramped timber deck its record gives. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
-    "it": "Il ponte di San Pietro non supera la verifica: la sua sagoma di 62 m eccede il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegna piano e grigio pietra, come oggi, invece dell’impalcato in legno a rampe indicato nella scheda. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
+    "en": "The Ponte San Pietro first failed: its 62 m outline exceeded the deck builder’s 60 m limit, so 1500 drew it flat in stone grey. The builder now keeps a timber profile at any length, and 1500 draws a timber deck rising 1 m, the ramped timber height, while Today keeps its flat stone deck. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
+    "it": "Il ponte di San Pietro inizialmente non superava la verifica: la sua sagoma di 62 m eccedeva il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegnava piano e grigio pietra. Il generatore ora mantiene il profilo in legno a qualsiasi lunghezza, e il 1500 disegna un impalcato in legno che sale di 1 m, l’altezza della rampa in legno, mentre oggi resta l’impalcato piano in pietra. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
   },
   "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json",
-  "reviewedHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+  "reviewedHead": "c302eb806899a4bd5500ffa5e0869fabd3883807",
   "rechecks": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-09.json",
   "method": {
-    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded.",
-    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte."
+    "en": "Read each recorded proof pixel on crops of the Cleveland Museum of Art’s full-resolution scan of the woodcut (1949.565, CC0), with the crop scaled by 9.3194 in x and 9.3176 in y. Decoded the shipped z16 building tiles, clipped fragments to their tile cores and measured the reassembled walls in UTM 33N. Tested the centroids of the roof-mesh triangles against each tower’s whole outline and counted a triangle as the tower’s own top where a vertex lies within 0.30 m of its wall top. Checked the dated construction of each tower in events.json and on Levi’s printed pages. Identified each bridge’s basemap feature in the z14 modern tiles by the names and canals mapped around it, and checked the deck colour at the bridge centre from a vertical camera at zoom 18 in 1500 and Today. Opened each tower card by a map click in local Chrome (headless, 1280 × 800 window, 1280 × 576 map), English and Italian, with every section expanded. On commit c302eb80, which carries the fix, re-checked only the Ponte San Pietro: ran the shipped bridgeDeck on its basemap outline with its 1500 form, measured the axis length of all 35 recorded 1500 bridges, ran test/bridges-1500.test.js and test/ground-relief.test.js, and compared the deck in 1500 and Today from vertical and oblique cameras at zoom 18. The rest of the sample stands: the tiles, roof mesh, tower data and bridge records are unchanged.",
+    "it": "Letto ogni pixel della prova registrato su ritagli della scansione ad alta risoluzione della xilografia del Cleveland Museum of Art (1949.565, CC0), con il ritaglio scalato di 9,3194 in x e 9,3176 in y. Decodificate le tessere z16 degli edifici pubblicate, ritagliati i frammenti ai limiti delle tessere e misurati i muri riuniti in UTM 33N. Verificati i baricentri dei triangoli della mesh dei tetti rispetto all’intera sagoma di ogni campanile, contando come sommità propria un triangolo con un vertice entro 0,30 m dalla quota dei muri. Controllata la datazione di ogni campanile in events.json e sulle pagine stampate di Levi. Identificato l’elemento della base cartografica di ogni ponte nelle tessere moderne z14 dai nomi e dai rii cartografati attorno, e controllato il colore dell’impalcato al centro del ponte da una camera verticale a zoom 18 nel 1500 e oggi. Aperta la scheda di ogni campanile con un clic sulla mappa in Chrome locale (headless, finestra 1280 × 800, mappa 1280 × 576), in inglese e in italiano, con tutte le sezioni aperte. Sul commit c302eb80, che contiene la correzione, ricontrollato solo il ponte di San Pietro: eseguito bridgeDeck pubblicato sulla sua sagoma della base cartografica con la forma del 1500, misurata la lunghezza assiale di tutti i 35 ponti del 1500 registrati, eseguiti test/bridges-1500.test.js e test/ground-relief.test.js, e confrontato l’impalcato nel 1500 e oggi da camere verticali e oblique a zoom 18. Il resto del campione resta valido: tessere, mesh dei tetti, dati dei campanili e schede dei ponti sono invariati."
   },
-  "failures": [
-    {
-      "feature": "ponte-san-pietro",
-      "basemapFeature": 5558362292,
-      "attributes": [
-        "height",
-        "colour"
-      ],
-      "evidence": "The record gives a timber deck rising to a raised middle (print material timber, profile ramped; height C, material B, colour C as a weathered-timber tone). The outline is 62.23 m long on its axis. bridgeDeck in src/ground-relief.js lines 197–198 steps or curves only outlines of 3 to 60 m, and a timber profile needs a stepped outline, so the deck is built flat at 0.03 m in the stone deck colour #aaa398. From a vertical camera at zoom 18 the deck centre is #6e6c6b in 1500 and in Today alike, against #8d6f50 on the other 1500 timber decks. The same ring scaled to 50 m rises 1 m as timber.",
-      "proposedFix": "In bridgeDeck, let a timber profile apply at any length, for example const stepped = length >= 3 && (length <= 60 || Boolean(timber)), so timberRise caps the ramp at 1 m; add a 62 m ramped ring to the timber-deck test in test/bridges-1500.test.js. The bake does not read these files, so no re-bake is needed."
-    }
-  ],
   "checked": {
     "towers": [
       {
@@ -994,19 +982,67 @@
           "date": "B"
         },
         "app": {
-          "deckCentreColour1500": "#6e6c6b",
-          "deckCentreColourToday": "#6e6c6b"
+          "deckCentreColour1500": "#8d6f50",
+          "deckCentreColourToday": "#6e6c6b",
+          "crownM": 1,
+          "outlineLengthM": 62.23,
+          "measuredAt": "c302eb806899a4bd5500ffa5e0869fabd3883807"
         }
       }
     ],
     "bridgeChecks": {
       "sampled": "18 of 18",
-      "failed": [
-        "ponte-san-pietro"
-      ],
+      "failed": [],
       "canalCutsAfter1500": "test/bridges-1500.test.js passes: every bridge lies more than 15 m from arsenale-isolotto-removed and the other canal cuts after 1500",
-      "todayUnchanged": "Today draws the same outlines as grey stepped stone decks; the Ponte San Pietro is flat and grey in both editions."
-    }
+      "todayUnchanged": "Today draws the same outlines as grey stepped stone decks; the Ponte San Pietro stays flat and grey in Today, as before the fix.",
+      "fixed": [
+        "ponte-san-pietro"
+      ]
+    },
+    "fixedFailures": [
+      {
+        "feature": "ponte-san-pietro",
+        "basemapFeature": 5558362292,
+        "attributes": [
+          "height",
+          "colour"
+        ],
+        "evidence": "The record gives a timber deck rising to a raised middle (print material timber, profile ramped; height C, material B, colour C as a weathered-timber tone). The outline is 62.23 m long on its axis. bridgeDeck in src/ground-relief.js lines 197–198 steps or curves only outlines of 3 to 60 m, and a timber profile needs a stepped outline, so the deck is built flat at 0.03 m in the stone deck colour #aaa398. From a vertical camera at zoom 18 the deck centre is #6e6c6b in 1500 and in Today alike, against #8d6f50 on the other 1500 timber decks. The same ring scaled to 50 m rises 1 m as timber.",
+        "proposedFix": "In bridgeDeck, let a timber profile apply at any length, for example const stepped = length >= 3 && (length <= 60 || Boolean(timber)), so timberRise caps the ramp at 1 m; add a 62 m ramped ring to the timber-deck test in test/bridges-1500.test.js. The bake does not read these files, so no re-bake is needed.",
+        "status": "fixed",
+        "failedAtHead": "2ba5e5b6f35275d9621e7ae4aaf0dc854fa162f6",
+        "fixCommit": "84bb57db5c2ca8c370a4fde45c3bf22d83de3af6",
+        "fix": "src/ground-relief.js: const stepped = length >= 3 && (length <= 60 || Boolean(timber)); test/bridges-1500.test.js adds “a long timber bridge on piles keeps its timber deck”, a 62 m ramped ring.",
+        "recheck": {
+          "head": "c302eb806899a4bd5500ffa5e0869fabd3883807",
+          "shippedBridgeDeck": {
+            "outlineLengthM": 62.23,
+            "crownM": 1,
+            "timberRiseRampedM": 1,
+            "deckColour": "#9a7a58",
+            "fasciaColour": "#6f5640"
+          },
+          "app": {
+            "deckCentreColour1500": "#8d6f50",
+            "deckCentreColourToday": "#6e6c6b",
+            "deckCentreColour1500Before": "#6e6c6b",
+            "obliqueView": "brown planked deck with a shallow crown in 1500; flat grey deck in Today, as before"
+          },
+          "otherBridges": "Of the 35 recorded 1500 bridges only the Ponte San Pietro (62.22 m) is longer than 60 m; the next longest are the stone Ponte della Paglia (34.69 m) and the timber Ponte dei Tre Archi (28.89 m). attachBridgeDecks passes a timber profile only for recorded 1500 forms that are not stone, and decks are built only in 1500 and Today, so Today and the other editions keep the 60 m limit. Re-sampled at this head, the Ponte Cavallo, del Vin, Lion and dei Tre Archi give the same deck colours in 1500 and Today as before.",
+          "tests": "node --test test/bridges-1500.test.js test/ground-relief.test.js: 34 of 34 pass",
+          "unchangedSincePreviousHead": [
+            "public/city/tiles",
+            "public/roofscape",
+            "public/modern",
+            "research/data/period-city/tile-evidence.json",
+            "research/data/period-city/bell-towers.json",
+            "research/data/period-city/bridges-1500/castello.json",
+            "src/bridges-1500.js",
+            "src/review-reader.js"
+          ]
+        }
+      }
+    ]
   },
   "visual": {
     "cameraPaths": [
@@ -1030,7 +1066,11 @@
       "/?view=3d&era=1500&cam=12.342284%2C45.433854%2C18%2C0%2C0",
       "/?view=3d&era=1500&cam=12.345666%2C45.434706%2C18%2C0%2C0",
       "/?view=3d&era=1500&cam=12.344408%2C45.436167%2C18%2C0%2C0",
-      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C18%2C0%2C0"
+      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C18%2C0%2C0",
+      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C18%2C60%2C200",
+      "/?view=3d&era=today&cam=12.358275%2C45.434488%2C18%2C60%2C200",
+      "/?view=3d&era=1500&cam=12.358275%2C45.434488%2C18%2C60%2C290",
+      "/?view=3d&era=today&cam=12.358275%2C45.434488%2C18%2C60%2C290"
     ]
   },
   "sources": [
@@ -1055,16 +1095,17 @@
     "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
     "research/data/period-city/bridges-1500/castello.json": "14f980b70be369aa41219e5008f2a8cf17df3568",
     "src/bridges-1500.js": "af53e3dba8cb2ce58b79e966464f309440504d87",
-    "src/city-style.js": "e611e39e3560f7843bd26aa65233ea45ac61974c",
-    "src/ground-relief.js": "ae10b1dc83148b0f447edf5ee6a7a5ca005f715a"
+    "src/city-style.js": "9a4641d9cc58ae2a8676d22a50ea6a4e589fcaef",
+    "src/ground-relief.js": "f67ef6c59557798967fc6634ee615ebf7c81276d",
+    "test/bridges-1500.test.js": "903f4c246af414fd496d2d206917683d52f186c9"
   },
   "registryEntry": {
-    "status": "failed",
+    "status": "passed",
     "reviewer": "Independent woodcut recheck · Castello",
     "date": "2026-12-10",
     "note": {
-      "en": "The Ponte San Pietro fails: its 62 m outline exceeds the deck builder’s 60 m limit, so 1500 draws it flat in stone grey, as Today does, instead of the ramped timber deck its record gives. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
-      "it": "Il ponte di San Pietro non supera la verifica: la sua sagoma di 62 m eccede il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegna piano e grigio pietra, come oggi, invece dell’impalcato in legno a rampe indicato nella scheda. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
+      "en": "The Ponte San Pietro first failed: its 62 m outline exceeded the deck builder’s 60 m limit, so 1500 drew it flat in stone grey. The builder now keeps a timber profile at any length, and 1500 draws a timber deck rising 1 m, the ramped timber height, while Today keeps its flat stone deck. The other 17 bridges stand on their named crossings as timber decks. San Pietro’s shaft rises to 40 m around its flat 45 m upper part, as Levi’s dates of 1463–1473 allow, and the upper part’s card names the shaft.",
+      "it": "Il ponte di San Pietro inizialmente non superava la verifica: la sua sagoma di 62 m eccedeva il limite di 60 m del generatore degli impalcati, perciò il 1500 lo disegnava piano e grigio pietra. Il generatore ora mantiene il profilo in legno a qualsiasi lunghezza, e il 1500 disegna un impalcato in legno che sale di 1 m, l’altezza della rampa in legno, mentre oggi resta l’impalcato piano in pietra. Gli altri 17 ponti stanno sui rispettivi attraversamenti come impalcati in legno. La canna di San Pietro sale a 40 m attorno alla parte superiore piana di 45 m, come consentono le date di Levi, 1463–1473, e la scheda della parte superiore nomina la canna."
     },
     "record": "/reviews/district-audits/castello-1500-independent-recheck-2026-12-10-woodcut.json"
   }
