@@ -76,7 +76,7 @@ test('the inspection views keep the original water, land and shoreline', () => {
       }
       assert.notEqual(layer('city-quays').layout?.visibility, 'none')
     }
-    assert.equal(/** @type {any} */ (cityStyle(era).layers.find(item => item.id === 'city-water')).paint['fill-color'], '#5d918d')
+    assert.equal(/** @type {any} */ (cityStyle(era).layers.find(item => item.id === 'city-water')).paint['fill-color'], '#36706c')
   }
 })
 
