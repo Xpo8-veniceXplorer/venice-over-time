@@ -432,7 +432,7 @@ async function renderMap() {
           todaySplit && !legacyCity && !reconstruction &&
             import('./reconstruction.js').then(module => (reconstruction = module), error => {
               console.error(error)
-              closeSplit()
+              if (currentRevision === revision) closeSplit()
             }),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
           // A failed load leaves the map usable and each record entry point retries.

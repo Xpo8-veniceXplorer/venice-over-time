@@ -188,4 +188,10 @@ test('a failed Today renderer closes the split and keeps the early city', async 
   await settled(page)
   await expect(page.locator('#geography canvas')).toHaveCount(1)
   await expect(page.locator('#map-status')).toBeHidden()
+  // Once the chunk loads again, the toggle retries it.
+  await page.unroute('**/assets/reconstruction-*.js')
+  await page.locator('#split-today').click()
+  await settled(page)
+  await expect(page.locator('#geography canvas')).toHaveCount(2)
+  await expect(page.locator('#divider')).toBeVisible()
 })
