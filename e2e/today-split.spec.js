@@ -145,3 +145,34 @@ test('a click on the Today side opens no record of the edition’s hidden buildi
     }
   }
 })
+
+test('closing the split while Today is still loading leaves the edition map ready', async ({ page }) => {
+  await page.goto('/?era=1500&view=3d')
+  await settled(page)
+  // Hold Today's tiles so the split closes before Today's city has drawn.
+  let release
+  const held = new Promise(resolve => { release = resolve })
+  await page.route('**/city/tiles/**', async route => {
+    await held
+    await route.continue().catch(() => {})
+  })
+  await page.locator('#split-today').click()
+  await expect(page.locator('#geography')).toHaveAttribute('aria-busy', 'true')
+  await page.locator('#split-today').click()
+  await expect(page.locator('#divider')).toBeHidden()
+  await settled(page)
+  release()
+})
+
+test('the 1500 courtyard marker stays off Today’s side of the divider', async ({ page }) => {
+  const courtyard = page.locator('#geography').getByRole('button', { name: /Corte Contarini/ })
+  await page.goto('/?era=1500&view=3d&cam=12.33457,45.43482,18.00,0.0,0.0&split=95')
+  await settled(page)
+  await expect(courtyard).toBeVisible()
+  const divider = page.locator('#divider')
+  await divider.focus()
+  await page.keyboard.press('Home')
+  await expect(courtyard).toBeHidden()
+  await page.keyboard.press('End')
+  await expect(courtyard).toBeVisible()
+})

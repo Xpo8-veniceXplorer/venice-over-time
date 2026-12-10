@@ -370,6 +370,7 @@ export function mountMap(
     if (nextFrame !== frame) {
       frame = nextFrame
       primary.setTransformConstrain(frame ? constrainNorthernFrame : null)
+      if (city) comparison?.setTransformConstrain(frame ? constrainNorthernFrame : null)
     }
     fittingNorthern = Boolean(frame && next.fit)
     if (fittingNorthern) fitNorthern()
@@ -498,7 +499,8 @@ export function mountMap(
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
       const { x, y } = primary.project(bovolo.courtyard)
-      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight) {
+      const todaySide = showsToday() && !overlay.hidden && x > host.clientWidth * split / 100
+      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight && !todaySide) {
         courtyardVisible = true
         courtyard.style.left = x + 'px'
         courtyard.style.top = y + 'px'
@@ -545,6 +547,7 @@ export function mountMap(
     split = value
     // The survey covers the left of the divider. Today's city covers the right of an edition's 3D city.
     overlay.style.clipPath = city ? 'inset(0 0 0 ' + split + '%)' : 'inset(0 ' + (100 - split) + '% 0 0)'
+    if (showsToday()) positionPins()
   }
   function showsToday() {
     return city && todaySplit && current.id !== 'today' && Boolean(renderers.today)
@@ -573,6 +576,7 @@ export function mountMap(
         ...options,
         ...cameraLimits,
         ...camera(),
+        transformConstrain: frame ? constrainNorthernFrame : null,
         container: overlay,
         style: renderers.today.cityStyle('today'),
         interactive: false,
@@ -641,7 +645,10 @@ export function mountMap(
       overlay.hidden = false
       return
     }
+    const closingToday = city && Boolean(comparison)
     removeComparison()
+    // The edition map's idle waited for Today, so draw it again to let that idle clear the busy state.
+    if (closingToday) primary.triggerRepaint()
     comparisonContextLost = false
     overlay.hidden = !showComparison && !showsToday()
     if (showsToday()) mountToday()
