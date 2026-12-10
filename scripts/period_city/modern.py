@@ -66,6 +66,10 @@ TALL_PART = 20
 # outlines of the same wall commonly differ by about a metre.
 VERTEX_TOLERANCE = 1.5
 
+def il_percent(share):
+    """'il 12%' or 'l’87%': the Italian article follows how the number is read."""
+    return ('l’' if share in (1, 8, 11) or 80 <= share <= 89 else 'il ') + f'{share}%'
+
 
 def read_json(path):
     return json.loads(path.read_text())
@@ -578,7 +582,7 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(OSM_TAGS)
         height_note = dict(
             en=f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {entry["sourceId"]}, which covers {share}% of the outline, gives eaves of {entry["height"]:g} m, so the eaves are used. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it=f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {entry["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {entry["height"]:g} m, perciò si usa la gronda. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.'
+            it=f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {entry["sourceId"]} del rilievo CTRN, che copre {il_percent(share)} della sagoma, dà una gronda di {entry["height"]:g} m, perciò si usa la gronda. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.'
             .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{entry["height"]:g} m', f'{entry["height"]:g} m'.replace('.', ',')))
     elif entry['source'] == CTRN and grade == 'B':
         height_note = dict(

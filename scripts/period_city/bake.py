@@ -266,6 +266,10 @@ def church_entry(site, identifier, edition):
 def comma(value):
     return f'{value:g}'.replace('.', ',')
 
+def il_percent(share):
+    """'il 12%' or 'l’87%': the Italian article follows how the number is read."""
+    return ('l’' if share in (1, 8, 11) or 80 <= share <= 89 else 'il ') + f'{share}%'
+
 
 def levi_page(row):
     """One reference per scanned leaf, shared by towers described on the same page."""
@@ -371,7 +375,7 @@ def roof_note(entry):
         share = round(100 * roof['recordShare'])
         en += (f'CTRN survey record {entry["sourceId"]}, centred in the part with {share}% of it inside, gives eaves of '
                f'{height:g} m, so the wall stands at the eaves and the tagged roof rises above it.')
-        it += (f'Il record {entry["sourceId"]} del rilievo CTRN, centrato nella parte e per il {share}% al suo interno, dà '
+        it += (f'Il record {entry["sourceId"]} del rilievo CTRN, centrato nella parte e per {il_percent(share)} al suo interno, dà '
                f'una gronda di {comma(height)} m: il muro sta alla gronda e il tetto indicato sale sopra di essa.')
     else:
         en += (f'No survey record measures the part on its own, so the wall stands at the tagged height less the roof, '
@@ -1043,7 +1047,7 @@ def modern_heights(buildings, bespoke, reviewed, special, carryback):
                     # An OpenStreetMap height that includes the roof gives way to the CTRN record covering the outline.
                     tagged, share, eaves = row['match']['taggedHeight'], round(100 * row['match']['coverShare']), row['height']
                     en = f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {row["sourceId"]}, which covers {share}% of the outline, gives eaves of {eaves:g} m, so the eaves are used. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
-                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
+                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre {il_percent(share)} della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
                           .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{eaves:g} m', f'{eaves:g} m'.replace('.', ',')))
                 roof = row.get('roof')
                 if roof:
@@ -1849,10 +1853,10 @@ class Carryback:
         block = edition in BLOCK_EDITIONS
         parcel = host['id'][len('roof-'):-len(host['block_id']) - 1] if block else host['id']
         record = 'roof unit carried back from the 1808 cadastre' if block else '1808 parcel'
-        record_it = 'unità di tetto desunta dal catasto del 1808' if block else 'particella del 1808'
+        record_it = 'l’unità di tetto desunta dal catasto del 1808' if block else 'la particella del 1808'
         note = {
             'en': f'This modern outline is kept for {kept_for[0]}, so it stands in place of the {record} that covers the largest part of it. Its height is that record’s estimate, and its roof, appearance and date are inferred as for that record.',
-            'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}, e sostituisce la {record_it} che ne copre la parte maggiore. L’altezza è la stima di quel record; copertura, aspetto e data sono dedotti come per quel record.',
+            'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}, e sostituisce {record_it} che ne copre la parte maggiore. L’altezza è la stima di quel record; copertura, aspetto e data sono dedotti come per quel record.',
         }
         sources = host['sources']
         values = grades({attribute: 'C' for attribute in ATTRIBUTES}, height=host['grades']['height'],

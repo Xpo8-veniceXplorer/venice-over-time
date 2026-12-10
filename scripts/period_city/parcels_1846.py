@@ -306,12 +306,12 @@ def height_notes(evidence, samples, storeys):
         survey = evidence['height_source_id']
         return dict(
             en=f'Height carried back from CTRN (2007 or earlier); footprint unchanged since 1808 under the overlap rule. CTRN {survey}. Storeys estimated from eaves.',
-            it=f'Altezza riportata dal CTRN (2007 o precedente). Sagoma invariata dal 1808 secondo la regola di sovrapposizione. CTRN {survey}. Piani stimati dalla gronda.',
+            it=f'Altezza riportata dalla CTRN (2007 o precedente). Sagoma invariata dal 1808 secondo la regola di sovrapposizione. CTRN {survey}. Piani stimati dalla gronda.',
         )
     if samples:
         return dict(
-            en=f'Height inferred from {samples} similar nearby surveyed footprints with {storeys} storeys at 3.1 m each.',
-            it=f'Altezza desunta da {samples} sagome simili vicine rilevate: {storeys} piani di 3,1 m.',
+            en=f'Height inferred from {samples} similar nearby surveyed footprint{"" if samples == 1 else "s"} with {storeys} storeys at 3.1 m each.',
+            it=f'Altezza desunta da {samples} {"sagoma simile vicina rilevata" if samples == 1 else "sagome simili vicine rilevate"}: {storeys} piani di 3,1 m.',
         )
     return dict(
         en=f'Height inferred from the footprint area: {storeys} storeys at 3.1 m each.',
@@ -342,7 +342,7 @@ def feature(identifier, geometry, props, area, state, evidence, neighbors, heigh
         sources['height'] = [EPFL, *sources['height']]
         notes = dict(
             en=f'The 1808 register names the {ORDINAL_EN[floor - 1]} floor of this parcel, so the building had at least {floor + 1} levels, {storeys} storeys at 3.1 m each above the ground or passage level. The estimate from {"similar nearby surveyed footprints" if samples else "the footprint area"} was lower.',
-            it=f'Il catasto del 1808 nomina il {ORDINALS[floor - 1]} piano di questa particella: l’edificio aveva quindi almeno {floor + 1} livelli, {storeys} piani di 3,1 m sopra il piano terra o il passaggio. La stima da {"sagome simili vicine rilevate" if samples else "superficie in pianta"} era inferiore.',
+            it=f'Il catasto del 1808 nomina {"l’" if ORDINALS[floor - 1][0] in "aeiou" else "il "}{ORDINALS[floor - 1]} piano di questa particella: l’edificio aveva quindi almeno {floor + 1} livelli, {storeys} piani di 3,1 m sopra il piano terra o il passaggio. La stima da {"sagome simili vicine rilevate" if samples else "superficie in pianta"} era inferiore.',
         )
     if check:
         archive_id, status, observation = check

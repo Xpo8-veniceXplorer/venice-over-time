@@ -248,7 +248,7 @@ def palace_record(record_id, research, extra, palace_type, parcel_id, height, br
     reasoning = dict(
         position=dict(
             en=f'The coordinate {lat:.6f}, {lng:.6f} of the surviving palace falls on 1808 parcel {parcel_id}, which the palace occupies.',
-            it=f'La coordinata {italian(round(lat, 6))}, {italian(round(lng, 6))} del palazzo superstite cade sulla particella del 1808 '
+            it=f'La coordinata {format(lat, ".6f").replace(".", ",")}, {format(lng, ".6f").replace(".", ",")} del palazzo superstite cade sulla particella del 1808 '
                f'{parcel_id}, occupata dal palazzo.'),
         footprint=dict(en=extra['en'], it=extra['it']),
         height=dict(en=f'{palace_type["height"]["en"]} Here: {height:g} m.',
