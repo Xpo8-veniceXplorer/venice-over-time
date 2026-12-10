@@ -76,15 +76,31 @@ addReference('botera-gallery', 'Bussolin · Corte Botera · DSC_0061 / DSC_0070'
   })
 
 const ordinaryNotes = [
-  bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
-  bi('Modern-outline proxies give a rough block pattern. Ughi provides district-scale context.', 'Le sagome moderne suggeriscono la trama degli isolati. Ughi offre il contesto a scala di quartiere.'),
-  bi('Ordinary forms use modern outlines with selected dated changes. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano sagome moderne con alcune modifiche datate. Restano da verificare i fogli austriaci e le altezze locali.'),
-  bi('Ordinary forms use modern outlines. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano sagome moderne. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
-  bi('Ordinary forms use modern outlines. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
-  bi('Ordinary forms use modern outlines. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
+  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Views inform some relative silhouettes.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Le vedute documentano alcuni profili relativi.'),
+  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Ughi provides district-scale context.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Ughi offre il contesto a scala di quartiere.'),
+  bi('Ordinary forms use the 1808 parcel outlines with selected dated changes, and modern outlines where the register has none. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano le sagome delle particelle del 1808 con alcune modifiche datate, e sagome moderne dove il catasto non ne ha. Restano da verificare i fogli austriaci e le altezze locali.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
   bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
+
+// Held-out P90 of the 1808 parcel vectors against the regional building survey, by area, from
+// research/data/survey-residuals.json (parcels1808). That file is restricted, so the figures are copied here and
+// test/footprint-error-notes.test.js keeps them equal.
+const parcel1808P90 = { cannaregio: 3.87, castello: 4.41, dorsoduro: 3.66, 'san-marco': 4.58, 'san-polo': 2.75, 'santa-croce': 4.39 }
+
+/** The measured footprint error of an area's 1808 parcels, for its 1500–1913 coverage notes. */
+function footprintErrorNote(areaId, name) {
+  const p90 = parcel1808P90[areaId]
+  if (p90 === undefined) {
+    return bi(`The 1808 parcel vectors have no buildings on ${name}, so this area has no measured footprint error.`,
+      `I vettori delle particelle del 1808 non contengono edifici alla ${name}, perciò per quest’area non c’è nessun errore misurato delle sagome.`)
+  }
+  return bi(`In ${name}, 90% of the checked 1808 parcel outlines lie within ${p90.toFixed(2)} m of the regional building survey; the target is 3 m. The check uses houses unchanged since 1808 that were left out of the fit, so it does not establish the error across the whole area.`,
+    `A ${name} il 90% delle sagome di particelle del 1808 controllate dista al massimo ${p90.toFixed(2).replace('.', ',')} m dal rilievo edilizio regionale; l’obiettivo è 3 m. Il controllo usa case invariate dal 1808 escluse dall’adattamento, e non stabilisce quindi l’errore sull’intera area.`)
+}
 
 const openDeck = bi('The bridge deck is open, so it has no roof.', 'L’impalcato del ponte è scoperto e non ha copertura.')
 const openChannel = bi('The structure is absent in this edition, and the open channel has no height or roof.',
@@ -786,7 +802,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
-      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
+      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index], ...(index <= 5 ? [footprintErrorNote(areaId, name)] : [])],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === 'c1729' ? {
