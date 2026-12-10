@@ -2,15 +2,478 @@
   "$comment": "Ordinary bridges of cannaregio in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
   "area": "cannaregio",
   "edition": "1500",
-  "bridges": [],
+  "bridges": [
+    {
+      "id": "ponte-de-l-anconeta",
+      "name": "Ponte de l’Anconeta",
+      "features": [
+        5557016652
+      ],
+      "lonLat": [
+        12.329828,
+        45.443776
+      ],
+      "vpc": "190",
+      "pixel": [
+        920,
+        412
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "The upper of two arches the print draws on the canal that runs north from the Grand Canal beside the church it labels S. marcuola. Today’s Rio de San Marcuola has two bridges in the same order, the Ponte Storto near the Grand Canal and the Ponte de l’Anconeta further north. VPC names it Ponte de l’Anconeta.",
+        "it": "Il più a monte dei due archi che la stampa disegna sul rio che sale verso nord dal Canal Grande accanto alla chiesa indicata come S. marcuola. L’odierno rio de San Marcuola ha due ponti nello stesso ordine, il ponte Storto vicino al Canal Grande e il ponte de l’Anconeta più a nord. Il VPC lo chiama Ponte de l’Anconeta."
+      },
+      "confidence": "high",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal it crosses, which runs north from the Grand Canal beside the church the print labels S. marcuola, and by its order along it. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal rio che attraversa, che sale verso nord dal Canal Grande accanto alla chiesa indicata come S. marcuola, e dalla sua posizione lungo il rio. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-de-sant-alvise",
+      "name": "Ponte de Sant’Alvise",
+      "features": [
+        5565366632
+      ],
+      "lonLat": [
+        12.328779,
+        45.447099
+      ],
+      "vpc": "150",
+      "pixel": [
+        995,
+        342
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal in front of the church the woodcut labels S. aluise, just west of its bell tower. Today’s Ponte de Sant’Alvise crosses the Rio di Sant’Alvise in front of the church. The woodcut is strongly compressed in northern Cannaregio, so the identification is probable rather than certain. VPC names it Ponte S. Alvise (150, repeated as 159).",
+        "it": "Un arco sul rio davanti alla chiesa che la xilografia indica come S. aluise, appena a ovest del suo campanile. L’odierno ponte de Sant’Alvise attraversa il rio di Sant’Alvise davanti alla chiesa. Nel Cannaregio settentrionale la xilografia è molto compressa, quindi l’identificazione è probabile ma non certa. Il VPC lo chiama Ponte S. Alvise (150, ripetuto come 159)."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the church the print labels beside it and the canal in front of the church. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dalla chiesa che la stampa indica accanto a esso e dal rio davanti alla chiesa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-dei-tre-archi",
+      "name": "Ponte dei Tre Archi",
+      "features": [
+        5565517692
+      ],
+      "lonLat": [
+        12.320735,
+        45.445573
+      ],
+      "vpc": "2291",
+      "pixel": [
+        607,
+        340
+      ],
+      "print": {
+        "material": "timber",
+        "profile": "ramped",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "A flat timber deck on posts, reached by a ramp from the San Giobbe bank, crosses the Cannaregio canal beside the bell tower of San Giobbe. It is the only crossing the print draws on this canal north of the Guglie crossing at San Geremia, and today’s Ponte dei Tre Archi is the only present-day crossing of the canal there. The Ponte de la Saponela, 23 m away, crosses the Rio di San Giobbe instead. VPC names it Ponte de Tre Archi.",
+        "it": "Un impalcato piano in legno su pali, raggiunto da una rampa dalla riva di San Giobbe, attraversa il canale di Cannaregio accanto al campanile di San Giobbe. È l’unico attraversamento che la stampa disegna su questo canale a nord di quello delle Guglie, a San Geremia, e l’odierno ponte dei Tre Archi è l’unico attraversamento attuale del canale in quel tratto. Il ponte de la Saponela, a 23 m, attraversa invece il rio di San Giobbe. Il VPC lo chiama Ponte de Tre Archi."
+      },
+      "confidence": "high",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal it crosses and the bell tower of San Giobbe beside it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal canale che attraversa e dal campanile di San Giobbe che gli sta accanto nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows a ramp up to a flat deck but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra una rampa che sale a un impalcato piano ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut shows a thin flat deck on posts, reached by a ramp, with no arch beneath it, read as timber. The first Venetian bridges were flat timber decks on piles without steps. The height and width are illustrative.",
+            "it": "La xilografia mostra un impalcato sottile e piano su pali, raggiunto da una rampa e senza arco, letto come legno. I primi ponti veneziani erano impalcati piani in legno su pali, senza gradini. Altezza e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-madonna-dell-orto",
+      "name": "Ponte Madonna dell’Orto",
+      "features": [
+        5595523182
+      ],
+      "lonLat": [
+        12.332499,
+        45.445957
+      ],
+      "vpc": "183",
+      "pixel": [
+        1134,
+        396
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal in front of the Gothic façade of the church the woodcut labels S. M. dl orto. Today’s Ponte Madonna dell’Orto crosses the Rio della Madonna dell’Orto from the campo in front of the church. The woodcut is strongly compressed here, beside a sheet join, so the identification is probable rather than certain. VPC names it Ponte de la Madona de l’Orto.",
+        "it": "Un arco sul rio davanti alla facciata gotica della chiesa che la xilografia indica come S. M. dl orto. L’odierno ponte Madonna dell’Orto attraversa il rio della Madonna dell’Orto dal campo davanti alla chiesa. Qui la xilografia è molto compressa, accanto a una giunzione tra i fogli, quindi l’identificazione è probabile ma non certa. Il VPC lo chiama Ponte de la Madona de l’Orto."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the church the print labels beside it and the canal in front of the church. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dalla chiesa che la stampa indica accanto a esso e dal rio davanti alla chiesa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-san-canzian",
+      "name": "Ponte San Canzian",
+      "features": [
+        5558474002
+      ],
+      "lonLat": [
+        12.338245,
+        45.440364
+      ],
+      "vpc": "189",
+      "pixel": [
+        1390,
+        563
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal beside the church the woodcut labels S. Cancian, west of its bell tower. It is the only arch the print draws on this canal between Santi Apostoli and San Cancian, and today’s Ponte San Canzian crosses the canal beside the church. VPC names it Ponte S. Canzian.",
+        "it": "Un arco sul rio accanto alla chiesa che la xilografia indica come S. Cancian, a ovest del suo campanile. È l’unico arco che la stampa disegna su questo rio tra i Santi Apostoli e San Cancian, e l’odierno ponte San Canzian attraversa il rio accanto alla chiesa. Il VPC lo chiama Ponte S. Canzian."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the church the print labels beside it and the canal it crosses. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dalla chiesa che la stampa indica accanto a esso e dal rio che attraversa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-storto",
+      "name": "Ponte Storto",
+      "features": [
+        5557021322
+      ],
+      "lonLat": [
+        12.329267,
+        45.442955
+      ],
+      "vpc": "185",
+      "pixel": [
+        909,
+        433
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "The lower of two arches the print draws on the canal that runs north from the Grand Canal beside the church it labels S. marcuola. Today’s Rio de San Marcuola has two bridges in the same order, the Ponte Storto near the Grand Canal and the Ponte de l’Anconeta further north. VPC names it Ponte Storto.",
+        "it": "Il più a valle dei due archi che la stampa disegna sul rio che sale verso nord dal Canal Grande accanto alla chiesa indicata come S. marcuola. L’odierno rio de San Marcuola ha due ponti nello stesso ordine, il ponte Storto vicino al Canal Grande e il ponte de l’Anconeta più a nord. Il VPC lo chiama Ponte Storto."
+      },
+      "confidence": "high",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal it crosses, which runs north from the Grand Canal beside the church the print labels S. marcuola, and by its order along it. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal rio che attraversa, che sale verso nord dal Canal Grande accanto alla chiesa indicata come S. marcuola, e dalla sua posizione lungo il rio. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    }
+  ],
   "holds": [
     {
       "id": "vpc-159",
       "name": "Ponte S. Alvise",
       "vpc": "159",
       "pixel": [
-        987,
-        363
+        995,
+        345
       ],
       "pixelSource": "vpc",
       "reason": "duplicate",
@@ -24,8 +487,8 @@
       "name": "Ponte S. Antonio",
       "vpc": "179",
       "pixel": [
-        998,
-        450
+        1003,
+        434
       ],
       "pixelSource": "vpc",
       "reason": "duplicate",
@@ -39,8 +502,8 @@
       "name": "Ponte dei Mori",
       "vpc": "184",
       "pixel": [
-        1060,
-        413
+        1066,
+        396
       ],
       "pixelSource": "vpc",
       "reason": "duplicate",
@@ -54,8 +517,8 @@
       "name": "Ponte de la Madona de l'Orto",
       "vpc": "187",
       "pixel": [
-        1060,
-        413
+        1066,
+        397
       ],
       "pixelSource": "vpc",
       "reason": "duplicate",
@@ -69,8 +532,8 @@
       "name": "Ponte Cristo",
       "vpc": "459",
       "pixel": [
-        1481,
-        675
+        1485,
+        660
       ],
       "pixelSource": "vpc",
       "reason": "duplicate",
@@ -84,14 +547,124 @@
       "name": "Ponte delle Guglie",
       "vpc": "181",
       "pixel": [
-        715,
-        406
+        730,
+        394
       ],
       "pixelSource": "vpc",
       "reason": "landmark",
       "note": {
-        "en": "Drawn as a landmark in 1500 (src/city-landmarks.js), so the layer of ordinary bridges leaves it out. The VPC position falls on the bell tower of San Geremia.",
-        "it": "Nel 1500 è disegnato come monumento (src/city-landmarks.js), quindi lo strato dei ponti comuni lo esclude. La posizione VPC cade sul campanile di San Geremia."
+        "en": "Drawn as a landmark in 1500 (src/city-landmarks.js), so the layer of ordinary bridges leaves it out. With a local registration of the sheet, the VPC position falls on the timber deck the print draws across the Cannaregio canal beside the bell tower of San Geremia.",
+        "it": "Disegnato come monumento nel 1500 (src/city-landmarks.js), quindi lo strato dei ponti ordinari lo esclude. Con una registrazione locale del foglio, la posizione VPC cade sull’impalcato in legno che la stampa disegna sul canale di Cannaregio accanto al campanile di San Geremia."
+      }
+    },
+    {
+      "id": "vpc-169",
+      "name": "Ponte dei Lustraferi",
+      "vpc": "169",
+      "pixel": [
+        926,
+        363
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws one arch at proof pixel [926, 363], where VPC places two polygons, this one and the Ponte de l’Aseo (178). The two present-day bridges of these names stand 13 m apart, the Ponte de l’Aseo (5565160852) and the Ponte Lustraferi (5595474642), and the print does not tell them apart. Nor is it certain which canal of northern Cannaregio the arch crosses, as the woodcut is strongly compressed here.",
+        "it": "La stampa disegna un solo arco al pixel [926, 363] della prova, dove il VPC colloca due poligoni, questo e il Ponte de l’Aseo (178). I due ponti attuali con questi nomi sorgono a 13 m di distanza, il ponte de l’Aseo (5565160852) e il ponte Lustraferi (5595474642), e la stampa non li distingue. Né è certo quale rio del Cannaregio settentrionale attraversi l’arco, perché qui la xilografia è molto compressa."
+      },
+      "candidates": [
+        5565160852,
+        5595474642
+      ]
+    },
+    {
+      "id": "vpc-175",
+      "name": "Ponte S. Antonio",
+      "vpc": "175",
+      "pixel": [
+        1003,
+        431
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [1003, 431], on the canal beside the church it labels S. madalena. Today two bridges cross the Rio della Maddalena beside the church, 63 m apart, the Ponte Sant’Antonio (5557074972) to its north-east and the Ponte Correr (5557074992) to its south-east, and the print does not tell them apart.",
+        "it": "La stampa disegna un arco al pixel [1003, 431] della prova, sul rio accanto alla chiesa indicata come S. madalena. Oggi accanto alla chiesa attraversano il rio della Maddalena due ponti a 63 m di distanza, il ponte Sant’Antonio (5557074972) a nord-est e il ponte Correr (5557074992) a sud-est, e la stampa non li distingue."
+      },
+      "candidates": [
+        5557074972,
+        5557074992
+      ]
+    },
+    {
+      "id": "vpc-178",
+      "name": "Ponte de l'Aseo",
+      "vpc": "178",
+      "pixel": [
+        926,
+        363
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws one arch at proof pixel [926, 363], where VPC places two polygons, this one and the Ponte dei Lustraferi (169). The two present-day bridges of these names stand 13 m apart, the Ponte de l’Aseo (5565160852) and the Ponte Lustraferi (5595474642), and the print does not tell them apart. Nor is it certain which canal of northern Cannaregio the arch crosses, as the woodcut is strongly compressed here.",
+        "it": "La stampa disegna un solo arco al pixel [926, 363] della prova, dove il VPC colloca due poligoni, questo e il Ponte dei Lustraferi (169). I due ponti attuali con questi nomi sorgono a 13 m di distanza, il ponte de l’Aseo (5565160852) e il ponte Lustraferi (5595474642), e la stampa non li distingue. Né è certo quale rio del Cannaregio settentrionale attraversi l’arco, perché qui la xilografia è molto compressa."
+      },
+      "candidates": [
+        5565160852,
+        5595474642
+      ]
+    },
+    {
+      "id": "vpc-458",
+      "name": "Ponte de la Erbe",
+      "vpc": "458",
+      "pixel": [
+        1489,
+        644
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [1489, 644], over the canal south-east of the church the woodcut labels S. maria, the Miracoli. Today two bridges stand where this canal meets the Rio de la Panada, 16 m apart, the Ponte de le Erbe (4478750362) and the Ponte del Cristo (5603005082), and the print does not tell them apart.",
+        "it": "La stampa disegna un arco al pixel [1489, 644] della prova, sul rio a sud-est della chiesa indicata come S. maria, i Miracoli. Oggi dove questo rio incontra il rio de la Panada sorgono due ponti a 16 m di distanza, il ponte de le Erbe (4478750362) e il ponte del Cristo (5603005082), e la stampa non li distingue."
+      },
+      "candidates": [
+        4478750362,
+        5603005082
+      ]
+    },
+    {
+      "id": "vpc-461",
+      "name": "Ponte del Cristo",
+      "vpc": "461",
+      "pixel": [
+        1484,
+        661
+      ],
+      "pixelSource": "vpc",
+      "reason": "ambiguous",
+      "note": {
+        "en": "VPC places this polygon 17 px south of the arch the print draws at proof pixel [1489, 644], recorded under VPC 458. Today two bridges stand where this canal meets the Rio de la Panada, 16 m apart, the Ponte de le Erbe (4478750362) and the Ponte del Cristo (5603005082), and the print does not tell them apart.",
+        "it": "Il VPC colloca questo poligono 17 px a sud dell’arco che la stampa disegna al pixel [1489, 644] della prova, registrato alla voce VPC 458. Oggi dove questo rio incontra il rio de la Panada sorgono due ponti a 16 m di distanza, il ponte de le Erbe (4478750362) e il ponte del Cristo (5603005082), e la stampa non li distingue."
+      },
+      "candidates": [
+        4478750362,
+        5603005082
+      ]
+    },
+    {
+      "id": "vpc-2349",
+      "name": "Bridge K207",
+      "vpc": "2349",
+      "pixel": [
+        971,
+        409
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-a-bridge",
+      "note": {
+        "en": "The VPC position falls on an arched roof beside the church the woodcut labels Servi, with windows drawn beneath it. No canal is drawn there.",
+        "it": "La posizione VPC cade su un tetto ad arco accanto alla chiesa indicata come Servi, con finestre disegnate al di sotto. Lì non è disegnato alcun rio."
       }
     },
     {
@@ -99,14 +672,14 @@
       "name": "Ponte Diedo",
       "vpc": "148",
       "pixel": [
-        1010,
-        434
+        1016,
+        418
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -114,47 +687,32 @@
       "name": "Ponte Ubaldo Belli",
       "vpc": "149",
       "pixel": [
-        1122,
-        483
+        1128,
+        467
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       },
       "candidates": [
         5557139952
       ]
     },
     {
-      "id": "vpc-150",
-      "name": "Ponte S. Alvise",
-      "vpc": "150",
-      "pixel": [
-        987,
-        363
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "An arch may be drawn about 20 px north of the VPC position, in front of the church the woodcut labels S. aluise, but it is not clear enough to record.",
-        "it": "Circa 20 px a nord della posizione VPC, davanti alla chiesa che la xilografia indica come S. aluise, potrebbe esserci un arco, ma non è abbastanza leggibile da registrarlo."
-      }
-    },
-    {
       "id": "vpc-152",
       "name": "Ponte Piano va in Ruga",
       "vpc": "152",
       "pixel": [
-        1273,
-        501
+        1278,
+        484
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -162,14 +720,14 @@
       "name": "Bridges del Ghetto Vecchio",
       "vpc": "153",
       "pixel": [
-        780,
-        371
+        792,
+        354
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls on a canal the print draws, but no crossing is drawn on it at this point.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade su un rio disegnato nella stampa, ma in questo punto non vi è disegnato alcun attraversamento."
       }
     },
     {
@@ -177,14 +735,14 @@
       "name": "Ponte S. Andrea",
       "vpc": "154",
       "pixel": [
-        1303,
-        493
+        1308,
+        476
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "A small arch may be drawn at proof pixel [1306, 473], at a canal corner, but it is not clear enough to record.",
+        "it": "Al pixel [1306, 473] della prova, all’angolo di un rio, potrebbe essere disegnato un piccolo arco, ma non abbastanza chiaro da registrare."
       }
     },
     {
@@ -192,14 +750,14 @@
       "name": "Ponte de l'Abazia",
       "vpc": "157",
       "pixel": [
-        1214,
-        458
+        1220,
+        442
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "A ramp with a railing is drawn down to the water at proof pixel [1218, 440], but the print does not show whether it crosses the canal or is a landing, so it is not recorded.",
+        "it": "Al pixel [1218, 440] della prova è disegnata una rampa con parapetto che scende all’acqua, ma la stampa non mostra se attraversi il rio o sia un approdo, quindi non è registrata."
       }
     },
     {
@@ -207,14 +765,14 @@
       "name": "Ponte del Piovan o del Volto",
       "vpc": "160",
       "pixel": [
-        1469,
-        632
+        1474,
+        618
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       },
       "candidates": [
         5564471722
@@ -225,14 +783,14 @@
       "name": "Ponte SS. Apostili",
       "vpc": "161",
       "pixel": [
-        1298,
-        580
+        1301,
+        562
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "The VPC position falls on the canal drawn in front of the church the woodcut labels apostoli, but no crossing is drawn there. The one arch the print draws on this canal is further east, beside San Cancian, recorded under VPC 189.",
+        "it": "La posizione VPC cade sul rio disegnato davanti alla chiesa indicata come apostoli, ma lì non è disegnato alcun attraversamento. L’unico arco che la stampa disegna su questo rio è più a est, accanto a San Cancian, registrato alla voce VPC 189."
       }
     },
     {
@@ -240,14 +798,14 @@
       "name": "Ponte de Gesuiti",
       "vpc": "162",
       "pixel": [
-        1436,
-        525
+        1442,
+        511
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "VPC names two polygons 55 px apart (items 162 and 172) after the one present-day Ponte dei Gesuiti; no bridge can be read at either.",
-        "it": "Il VPC dà il nome dell’unico ponte dei Gesuiti attuale a due poligoni distanti 55 px (voci 162 e 172); in nessuno dei due si legge un ponte."
+        "en": "VPC names two polygons (items 162 and 172) after the one present-day Ponte dei Gesuiti. Read on the full-resolution print with a local registration of the sheet, no crossing is drawn at either.",
+        "it": "Il VPC attribuisce a due poligoni (voci 162 e 172) il nome dell’unico ponte dei Gesuiti attuale. Sulla stampa a piena risoluzione, con una registrazione locale del foglio, a nessuno dei due è disegnato un attraversamento."
       },
       "candidates": [
         5595548452
@@ -258,14 +816,14 @@
       "name": "Ponte Privato va al civico 5514",
       "vpc": "163",
       "pixel": [
-        1446,
-        587
+        1452,
+        573
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "The VPC position falls on the narrow canal drawn north of the Miracoli, but no crossing is drawn on it at this point.",
+        "it": "La posizione VPC cade sul rio stretto disegnato a nord dei Miracoli, ma in questo punto non vi è disegnato alcun attraversamento."
       }
     },
     {
@@ -273,14 +831,14 @@
       "name": "Ponte Priuli ai Cavalletti",
       "vpc": "164",
       "pixel": [
-        1191,
-        479
+        1197,
+        463
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -288,14 +846,14 @@
       "name": "Ponte dei Sartori",
       "vpc": "165",
       "pixel": [
-        1407,
-        534
+        1413,
+        519
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       },
       "candidates": [
         5602669492
@@ -306,29 +864,14 @@
       "name": "Ponte Privato va al civico 2205",
       "vpc": "166",
       "pixel": [
-        1010,
-        462
+        1015,
+        446
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-167",
-      "name": "Ponte de la Sacca de la Misercordia",
-      "vpc": "167",
-      "pixel": [
-        1125,
-        412
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -336,44 +879,32 @@
       "name": "Ponte de la Saponete",
       "vpc": "168",
       "pixel": [
-        577,
-        348
+        597,
+        338
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-169",
-      "name": "Ponte dei Lustraferi",
-      "vpc": "169",
-      "pixel": [
-        917,
-        383
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
+        "en": "The print draws one bridge here, across the Cannaregio canal beside the bell tower of San Giobbe, recorded under VPC 2291 as the Ponte dei Tre Archi. The present-day Ponte de la Saponela crosses the mouth of the Rio di San Giobbe, which the print does not draw.",
+        "it": "La stampa disegna qui un solo ponte, sul canale di Cannaregio accanto al campanile di San Giobbe, registrato alla voce VPC 2291 come ponte dei Tre Archi. L’odierno ponte de la Saponela attraversa la bocca del rio di San Giobbe, che la stampa non disegna."
+      },
+      "candidates": [
+        5565517702
+      ]
     },
     {
       "id": "vpc-170",
       "name": "Ponte Noris",
       "vpc": "170",
       "pixel": [
-        1442,
-        580
+        1447,
+        565
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "The VPC position falls on the narrow canal drawn north of the Miracoli, but no crossing is drawn on it at this point.",
+        "it": "La posizione VPC cade sul rio stretto disegnato a nord dei Miracoli, ma in questo punto non vi è disegnato alcun attraversamento."
       },
       "candidates": [
         5564471762
@@ -384,14 +915,14 @@
       "name": "Ponte S. Caterina",
       "vpc": "171",
       "pixel": [
-        1311,
-        485
+        1316,
+        468
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       },
       "candidates": [
         5595542922
@@ -402,14 +933,14 @@
       "name": "Ponte dei Gesuiti",
       "vpc": "172",
       "pixel": [
-        1381,
-        505
+        1387,
+        489
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "VPC names two polygons (items 162 and 172) after the one present-day Ponte dei Gesuiti. Read on the full-resolution print with a local registration of the sheet, no crossing is drawn at either.",
+        "it": "Il VPC attribuisce a due poligoni (voci 162 e 172) il nome dell’unico ponte dei Gesuiti attuale. Sulla stampa a piena risoluzione, con una registrazione locale del foglio, a nessuno dei due è disegnato un attraversamento."
       },
       "candidates": [
         5595548452
@@ -420,14 +951,14 @@
       "name": "Ponte dei Mori",
       "vpc": "173",
       "pixel": [
-        1060,
-        413
+        1067,
+        397
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -435,29 +966,14 @@
       "name": "Ponto Privato va al civico 2601/A",
       "vpc": "174",
       "pixel": [
-        959,
-        397
+        967,
+        380
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-175",
-      "name": "Ponte S. Antonio",
-      "vpc": "175",
-      "pixel": [
-        997,
-        450
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -465,14 +981,14 @@
       "name": "Ponte dei Muti",
       "vpc": "176",
       "pixel": [
-        1156,
-        441
+        1162,
+        426
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -480,74 +996,47 @@
       "name": "Ponte Priuli",
       "vpc": "177",
       "pixel": [
-        1261,
-        499
+        1266,
+        482
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
-      "id": "vpc-178",
-      "name": "Ponte de l'Aseo",
-      "vpc": "178",
+      "id": "vpc-180",
+      "name": "Ponte Widmann",
+      "vpc": "180",
       "pixel": [
-        908,
-        383
+        1461,
+        594
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
+        "en": "With a local registration of the sheet the VPC position falls on the narrow canal north of the church the woodcut labels S. maria, the Miracoli, rather than on the church. A curved form is drawn there, but it is not clear enough to record, and several present-day bridges cross these canals within 100 m.",
+        "it": "Con una registrazione locale del foglio la posizione VPC cade sul rio stretto a nord della chiesa indicata come S. maria, i Miracoli, e non sulla chiesa. Vi è disegnata una forma curva, ma non abbastanza chiara da registrare, e diversi ponti attuali attraversano questi rii entro 100 m."
+      },
+      "candidates": [
+        5564471742
+      ]
     },
     {
       "id": "vpc-182",
       "name": "Ponte de la Torete",
       "vpc": "182",
       "pixel": [
-        818,
-        352
+        829,
+        333
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-183",
-      "name": "Ponte de la Madona de l'Orto",
-      "vpc": "183",
-      "pixel": [
-        1125,
-        411
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-185",
-      "name": "Ponte Storto",
-      "vpc": "185",
-      "pixel": [
-        902,
-        450
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -555,65 +1044,14 @@
       "name": "Ponte Pasqualigo",
       "vpc": "186",
       "pixel": [
-        1066,
-        481
+        1071,
+        465
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      }
-    },
-    {
-      "id": "vpc-189",
-      "name": "Ponte S. Canzian",
-      "vpc": "189",
-      "pixel": [
-        1387,
-        582
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      },
-      "candidates": [
-        5558474002
-      ]
-    },
-    {
-      "id": "vpc-190",
-      "name": "Ponte de l'Anconeta",
-      "vpc": "190",
-      "pixel": [
-        912,
-        428
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
-      },
-      "candidates": [
-        5557016652
-      ]
-    },
-    {
-      "id": "vpc-2291",
-      "name": "Ponte de Tre Archi",
-      "vpc": "2291",
-      "pixel": [
-        589,
-        349
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The VPC position, transferred to our proof, falls among roofs in the compressed northern sheets of the woodcut. No bridge could be read at this crossing on the level-13 scan, so it waits for a local registration of the sheet.",
-        "it": "La posizione VPC, trasferita sulla nostra prova, cade tra i tetti dei fogli settentrionali della xilografia, più compressi. Sulla scansione al livello 13 non si legge alcun ponte in questo punto: resta in attesa di una registrazione locale del foglio."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -621,62 +1059,29 @@
       "name": "Ponte de la Panada",
       "vpc": "457",
       "pixel": [
-        1508,
-        637
+        1513,
+        626
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
-    },
-    {
-      "id": "vpc-458",
-      "name": "Ponte de la Erbe",
-      "vpc": "458",
-      "pixel": [
-        1488,
-        663
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      },
-      "candidates": [
-        4478750362
-      ]
     },
     {
       "id": "vpc-460",
       "name": "Ponte S. G. Grisostomo",
       "vpc": "460",
       "pixel": [
-        1335,
-        616
+        1337,
+        599
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      }
-    },
-    {
-      "id": "vpc-461",
-      "name": "Ponte del Cristo",
-      "vpc": "461",
-      "pixel": [
-        1480,
-        676
-      ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
-      "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
       }
     },
     {
@@ -684,14 +1089,149 @@
       "name": "Ponte Marcello",
       "vpc": "462",
       "pixel": [
-        1492,
-        699
+        1495,
+        685
       ],
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
+      }
+    },
+    {
+      "id": "vpc-2292",
+      "name": "Bridge K150",
+      "vpc": "2292",
+      "pixel": [
+        755,
+        396
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls beside the bell tower of San Leonardo, on the narrow canal the print draws past it, but no crossing is drawn there.",
+        "it": "La posizione VPC cade accanto al campanile di San Leonardo, sul rio stretto che la stampa disegna lungo di esso, ma lì non è disegnato alcun attraversamento."
+      }
+    },
+    {
+      "id": "vpc-2315",
+      "name": "Bridge K173",
+      "vpc": "2315",
+      "pixel": [
+        868,
+        396
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls where a canal from the north meets the narrow canal drawn past San Leonardo. A deck may be drawn at the junction, but it is not clear enough to record.",
+        "it": "La posizione VPC cade dove un rio proveniente da nord incontra il rio stretto disegnato lungo San Leonardo. All’incrocio potrebbe essere disegnato un impalcato, ma non abbastanza chiaro da registrare."
+      }
+    },
+    {
+      "id": "vpc-2316",
+      "name": "Bridge K174",
+      "vpc": "2316",
+      "pixel": [
+        869,
+        401
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position falls where a canal from the north meets the narrow canal drawn past San Leonardo. A deck may be drawn at the junction, but it is not clear enough to record.",
+        "it": "La posizione VPC cade dove un rio proveniente da nord incontra il rio stretto disegnato lungo San Leonardo. All’incrocio potrebbe essere disegnato un impalcato, ma non abbastanza chiaro da registrare."
+      }
+    },
+    {
+      "id": "vpc-2369",
+      "name": "Bridge K227",
+      "vpc": "2369",
+      "pixel": [
+        1370,
+        588
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "A curved form is drawn at the VPC position, but it reads as a vaulted roof or an arched gateway: no canal can be read beneath it.",
+        "it": "Alla posizione VPC è disegnata una forma curva, ma si legge come un tetto a volta o un portale ad arco: al di sotto non si legge alcun rio."
+      }
+    },
+    {
+      "id": "vpc-2370",
+      "name": "Bridge K228",
+      "vpc": "2370",
+      "pixel": [
+        1338,
+        589
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
+      }
+    },
+    {
+      "id": "vpc-2371",
+      "name": "Bridge K229",
+      "vpc": "2371",
+      "pixel": [
+        1381,
+        527
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
+      }
+    },
+    {
+      "id": "vpc-2372",
+      "name": "Bridge K230",
+      "vpc": "2372",
+      "pixel": [
+        1378,
+        528
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Read on the full-resolution print with a local registration of the sheet. The VPC position falls among roofs, and no crossing is drawn at it or near it.",
+        "it": "Lettura sulla stampa a piena risoluzione, con una registrazione locale del foglio: la posizione VPC cade tra i tetti e non vi è disegnato alcun attraversamento, né lì né nei pressi."
+      }
+    },
+    {
+      "id": "vpc-2373",
+      "name": "Bridge K231",
+      "vpc": "2373",
+      "pixel": [
+        1323,
+        506
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "A curved form is drawn at the VPC position, but it reads as a vaulted roof or an arched gateway: no canal can be read beneath it.",
+        "it": "Alla posizione VPC è disegnata una forma curva, ma si legge come un tetto a volta o un portale ad arco: al di sotto non si legge alcun rio."
+      }
+    },
+    {
+      "id": "vpc-2374",
+      "name": "Bridge K232",
+      "vpc": "2374",
+      "pixel": [
+        1347,
+        501
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "A curved form is drawn at the VPC position, but it reads as a vaulted roof or an arched gateway: no canal can be read beneath it.",
+        "it": "Alla posizione VPC è disegnata una forma curva, ma si legge come un tetto a volta o un portale ad arco: al di sotto non si legge alcun rio."
       }
     },
     {
@@ -699,8 +1239,8 @@
       "name": "Ponte del Forno",
       "vpc": "151",
       "pixel": [
-        987,
-        363
+        995,
+        345
       ],
       "pixelSource": "vpc",
       "reason": "vpc-misidentified",
@@ -714,8 +1254,8 @@
       "name": "Ponte Loredan",
       "vpc": "156",
       "pixel": [
-        920,
-        362
+        929,
+        344
       ],
       "pixelSource": "vpc",
       "reason": "vpc-misidentified",
@@ -729,8 +1269,8 @@
       "name": "Ponte de la Malvasia",
       "vpc": "158",
       "pixel": [
-        920,
-        362
+        929,
+        344
       ],
       "pixelSource": "vpc",
       "reason": "vpc-misidentified",
@@ -740,18 +1280,18 @@
       }
     },
     {
-      "id": "vpc-180",
-      "name": "Ponte Widmann",
-      "vpc": "180",
+      "id": "vpc-167",
+      "name": "Ponte de la Sacca de la Misercordia",
+      "vpc": "167",
       "pixel": [
-        1456,
-        608
+        1132,
+        397
       ],
       "pixelSource": "vpc",
       "reason": "vpc-misidentified",
       "note": {
-        "en": "The VPC polygon lies on the church of Santa Maria dei Miracoli, not on a canal.",
-        "it": "Il poligono VPC cade sulla chiesa di Santa Maria dei Miracoli, non su un rio."
+        "en": "VPC places this polygon on the arch in front of the Madonna dell’Orto, recorded under item 183. The present-day Ponte de la Sacca (5595518852) is at the Sacca della Misericordia, about 170 m east.",
+        "it": "Il VPC colloca questo poligono sull’arco davanti alla Madonna dell’Orto, registrato alla voce 183. L’odierno ponte de la Sacca (5595518852) è alla Sacca della Misericordia, circa 170 m a est."
       }
     },
     {
@@ -759,8 +1299,8 @@
       "name": "Ponte Molin della Stazione Marittima",
       "vpc": "188",
       "pixel": [
-        1261,
-        472
+        1267,
+        456
       ],
       "pixelSource": "vpc",
       "reason": "vpc-misidentified",
