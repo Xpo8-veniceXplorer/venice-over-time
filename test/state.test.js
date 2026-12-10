@@ -33,6 +33,29 @@ test('the woodcut cannot open in split mode', () => {
   assert.equal(readState('?era=1500&view=split', eras, places).view, 'print')
 })
 
+test('every edition but Today can open its 3D city split with Today and keep the divider', () => {
+  for (const era of editions('en').filter(({ id }) => id !== 'today')) {
+    const state = readState('?era=' + era.id + '&view=3d&split=30', editions('en'), allPlaces)
+    assert.deepEqual([state.view, state.todaySplit, state.split], ['3d', true, 30], era.id)
+    assert.equal(stateURL(state, 'https://example.org/').searchParams.get('split'), '30', era.id)
+    assert.deepEqual(readState(stateURL(state, 'https://example.org/it/').search, editions('it'), allPlaces), state, era.id)
+  }
+  assert.equal(readState('?era=1500&view=3d&split=200', eras, places).split, 95)
+})
+
+test('the 3D split stays closed for Today, other views and links without a divider', () => {
+  for (const query of [
+    '?era=today&view=3d&split=40', '?era=1500&view=print&split=40', '?era=c700&view=flat&split=40',
+    '?era=c1729&view=split&split=40', '?era=c1729&view=historic&split=40', '?era=1500&view=3d',
+    '?era=1500&view=3d&split=broken',
+  ]) {
+    const state = readState(query, editions('en'), allPlaces)
+    assert.equal(state.todaySplit, false, query)
+    const written = stateURL(state, 'https://example.org/').searchParams.get('split')
+    assert.equal(written, state.view === 'split' ? '40' : null, query)
+  }
+})
+
 test('links without a view open the 3D city, and an explicit view is kept', () => {
   for (const query of ['?era=1500', '?era=1729', '?era=today', '?place=ponte-di-rialto'])
     assert.equal(readState(query, eras, places).view, '3d', query)

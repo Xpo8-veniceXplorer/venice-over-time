@@ -30,7 +30,11 @@ test('orbit Rialto, inspect its woodcut, and explore all eight 3D editions from 
   await expect(page.locator('.woodcut-pin[aria-pressed="true"]')).toHaveText('Ponte di Rialto')
   await page.getByRole('button', { name: '3D city', exact: true }).click()
   await page.getByRole('button', { name: 'Compare with Today', exact: true }).click()
-  await expect(page.locator('#date')).toHaveValue('today')
+  // Compare with Today opens the split beside the 1500 city. Close it to step through one edition at a time.
+  await expect(page.locator('#date')).toHaveValue('1500')
+  expect(new URL(page.url()).searchParams.get('split')).toBe('52')
+  await page.getByRole('button', { name: 'Split with Today', exact: true }).click()
+  expect(new URL(page.url()).searchParams.has('split')).toBe(false)
   expect(new URL(page.url()).searchParams.get('cam')).toBe(camera)
   for (const id of ['1500', ...surveys.map((era) => era.id), 'today']) {
     await page.locator('#date').selectOption(id)
@@ -247,9 +251,11 @@ test('a phone-sized map frames a dated tracing and opens its Italian source reco
   await page.locator('[data-compare-today]').click()
   await expect(city).toHaveAttribute('aria-busy','false')
   const params = new URL(page.url()).searchParams
-  expect(params.get('era')).toBe('today')
-  expect(params.get('inspect')).toBeNull()
-  expect(params.get('trace')).toBeNull()
+  // The split keeps the edition and its tracing on the left of the divider.
+  expect(params.get('era')).toBe('c1729')
+  expect(params.get('split')).toBe('52')
+  expect(params.get('inspect')).toBe('tracings')
+  expect(params.get('trace')).toBe('san-marco-rialto-fontego-side')
   expect(params.get('cam')).toBe(camera)
 })
 

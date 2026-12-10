@@ -123,7 +123,8 @@ export function readState(search, eras, places) {
   const building = era.id === 'today' && requestedBuilding === ponteScuole.retiredBuildingId
     ? ponteScuole.buildingId : requestedBuilding
   const trace = params.get('trace') || ''
-  const split = Number(params.get('split') || 52)
+  const requestedSplit = Number(params.get('split') || NaN)
+  const split = Number.isFinite(requestedSplit) ? requestedSplit : 52
   const water = earlyOptions ? waterLevels.find((level) => level === params.get('water')) : undefined
   const reading = earlyOptions ? churchReadings.find((reading) => reading === params.get('reading')) : undefined
   return {
@@ -146,7 +147,9 @@ export function readState(search, eras, places) {
     inspection,
     trace: inspection === 'tracings' && /^[a-z0-9-]{1,150}$/.test(trace) ? trace : '',
     building: inspection && !['cadastre', 'tracings'].includes(inspection) && /^[a-z0-9-]{1,90}$/.test(building) ? building : '',
-    split: Number.isFinite(split) ? Math.min(95, Math.max(5, split)) : 52,
+    split: Math.min(95, Math.max(5, split)),
+    // Every edition but Today can set its 3D city beside Today's, divided like the survey split.
+    todaySplit: view === '3d' && era.id !== 'today' && Number.isFinite(requestedSplit),
   }
 }
 
@@ -209,7 +212,7 @@ export function stateURL(state, href) {
   else url.searchParams.delete('building')
   if (state.view === '3d' && state.inspection === 'tracings' && state.trace) url.searchParams.set('trace', state.trace)
   else url.searchParams.delete('trace')
-  if (state.view === 'split')
+  if (state.view === 'split' || (state.view === '3d' && state.todaySplit && state.era !== 'today'))
     url.searchParams.set('split', String(Math.round(state.split)))
   else url.searchParams.delete('split')
   return url

@@ -88,7 +88,7 @@ function constrainNorthernFrame(center, zoom) {
 
 export function mountMap(
   host,
-  { state, era, places, onSelect, onCamera, onStatus, onInspect, locale, renderers },
+  { state, era, places, onSelect, onCamera, onStatus, onInspect, onSplitLost, locale, renderers },
 ) {
   const city = state.view === '3d'
   let styleStarted = performance.now()
@@ -129,6 +129,12 @@ export function mountMap(
   let comparison
   let comparisonContextLost = false
   let split = state.split
+  let todaySplit = state.todaySplit
+  /** @type {ReturnType<typeof import('./engraving.js').createPeriodSceneLayer> | undefined} */
+  let todayLayer
+  // Today's city beside an edition's 3D city loads its own tiles and roofs.
+  let todayBusy = false
+  let todayRoofsBusy = false
   let failed = false
   let baseFailed = false
   let primaryContextLost = false
@@ -181,8 +187,9 @@ export function mountMap(
   primary.on('movestart', () => {
     if (city || current.mode === 'early') host.setAttribute('aria-busy', 'true')
   })
+  const missingImage = id => cityPavingImage(id) ?? earlyPiazzaImage(id) ?? cityGroundImage(id)
   primary.on('styleimagemissing', ({ id }) => {
-    const image = cityPavingImage(id) ?? earlyPiazzaImage(id) ?? cityGroundImage(id)
+    const image = missingImage(id)
     if (image) primary.addImage(id, image)
   })
   primary.on('style.load', () => {
@@ -235,6 +242,8 @@ export function mountMap(
   }
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
+    // Today's city covers the right of the divider, so the edition's buildings beneath it are not picked.
+    if (showsToday() && !overlay.hidden && event.point.x > base.clientWidth * split / 100) return
     if (current.mode === 'early') {
       const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline',
         'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals', 'early-site', 'early-landscape-uncertainty',
@@ -325,7 +334,7 @@ export function mountMap(
     }
   })
   primary.on('idle', () => {
-    if (sceneLoading || roofsBusy || blocksBusy || primaryContextLost || !(city || current.mode === 'early')) return
+    if (sceneLoading || roofsBusy || blocksBusy || todayBusy || primaryContextLost || !(city || current.mode === 'early')) return
     host.setAttribute('aria-busy', 'false')
     if (styleStarted !== undefined && !baseFailed) {
       const ms = Math.round(performance.now() - styleStarted)
@@ -361,6 +370,7 @@ export function mountMap(
     if (nextFrame !== frame) {
       frame = nextFrame
       primary.setTransformConstrain(frame ? constrainNorthernFrame : null)
+      if (city) comparison?.setTransformConstrain(frame ? constrainNorthernFrame : null)
     }
     fittingNorthern = Boolean(frame && next.fit)
     if (fittingNorthern) fitNorthern()
@@ -373,6 +383,7 @@ export function mountMap(
     const center = primary.getCenter().toArray()
     if (city && current.mode !== 'early' && !insideBounds(center, cityModelBounds))
       return onStatus('outsideModel')
+    if (showsToday() && !insideBounds(center, cityModelBounds)) return onStatus('outsideToday')
     if (!city && current.mode === 'survey' && view !== 'today') {
       const inside = current.footprint
         ? insideFootprint(center, current.footprint)
@@ -390,7 +401,10 @@ export function mountMap(
   }
   function observe(map) {
     map.on('error', (e) => {
-      if (e.sourceId === 'survey') {
+      if (map !== primary && city) {
+        console.error(e.error)
+        todayFailure()
+      } else if (e.sourceId === 'survey') {
         surveyFailure()
       } else if (city || current.mode === 'early' || ['venice', 'lagoon-context'].includes(e.sourceId)) {
         baseFailed = true
@@ -401,7 +415,8 @@ export function mountMap(
     map.on('webglcontextlost', () => {
       if (map !== primary) {
         comparisonContextLost = true
-        surveyFailure()
+        if (city) todayFailure()
+        else surveyFailure()
       } else {
         primaryContextLost = true
         status()
@@ -484,7 +499,8 @@ export function mountMap(
     if (city && current.id === bovolo.edition && primary.getZoom() >= 17 &&
         !['cadastre', 'tracings'].includes(inspection)) {
       const { x, y } = primary.project(bovolo.courtyard)
-      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight) {
+      const todaySide = showsToday() && !overlay.hidden && x > host.clientWidth * split / 100
+      if (x >= 0 && y >= 0 && x <= host.clientWidth && y <= host.clientHeight && !todaySide) {
         courtyardVisible = true
         courtyard.style.left = x + 'px'
         courtyard.style.top = y + 'px'
@@ -529,7 +545,92 @@ export function mountMap(
   }
   function applySplit(value) {
     split = value
-    overlay.style.clipPath = 'inset(0 ' + (100 - split) + '% 0 0)'
+    // The survey covers the left of the divider. Today's city covers the right of an edition's 3D city.
+    overlay.style.clipPath = city ? 'inset(0 0 0 ' + split + '%)' : 'inset(0 ' + (100 - split) + '% 0 0)'
+    if (showsToday()) positionPins()
+  }
+  function showsToday() {
+    return city && todaySplit && current.id !== 'today' && Boolean(renderers.today)
+  }
+  function removeComparison() {
+    if (todayLayer && !comparisonContextLost && comparison?.getLayer('period-scene')) comparison.removeLayer('period-scene')
+    todayLayer = undefined
+    todayBusy = false
+    todayRoofsBusy = false
+    comparison?.remove()
+    comparison = undefined
+  }
+  // A Today map that fails or loses its context closes the split. The edition's own city stays.
+  function todayFailure() {
+    if (overlay.hidden) return
+    overlay.hidden = true
+    todayBusy = false
+    primary.triggerRepaint()
+    // Let the event or update that found the failure finish before the app redraws.
+    queueMicrotask(onSplitLost)
+  }
+  function mountToday() {
+    let today
+    try {
+      today = new maplibregl.Map({
+        ...options,
+        ...cameraLimits,
+        ...camera(),
+        transformConstrain: frame ? constrainNorthernFrame : null,
+        container: overlay,
+        style: renderers.today.cityStyle('today'),
+        interactive: false,
+        canvasContextAttributes: { antialias: true },
+      })
+    } catch (error) {
+      console.error(error)
+      overlay.replaceChildren()
+      return todayFailure()
+    }
+    comparison = today
+    // The Today map follows the edition's camera on every frame. Its roof, facade and shadow loaders refresh on
+    // moveend, so they wait for the end of the edition's move instead of reloading for each followed frame.
+    const fire = today.fire.bind(today)
+    today.fire = (event, properties) =>
+      /** @type {any} */ (event)?.type === 'moveend' && /** @type {any} */ (event).following ? today : fire(event, properties)
+    todayBusy = true
+    host.setAttribute('aria-busy', 'true')
+    today.getCanvas().tabIndex = -1
+    overlay.setAttribute('aria-hidden', 'true')
+    today.on('styleimagemissing', ({ id }) => {
+      const image = missingImage(id)
+      if (image) today.addImage(id, image)
+    })
+    today.on('style.load', () => {
+      if (today !== comparison || comparisonContextLost || today.getLayer('period-scene')) return
+      try {
+        todayLayer = renderers.today.createPeriodSceneLayer({
+          eraId: 'today',
+          grade: '',
+          onBusy(busy) {
+            if (today !== comparison) return
+            todayRoofsBusy = busy
+            if (!busy) return today.triggerRepaint()
+            todayBusy = true
+            host.setAttribute('aria-busy', 'true')
+          },
+        })
+        today.addLayer(todayLayer)
+      } catch (error) {
+        console.error(error)
+        todayFailure()
+      }
+    })
+    today.on('movestart', () => {
+      if (today === comparison) todayBusy = true
+    })
+    today.on('idle', () => {
+      if (today !== comparison || todayRoofsBusy) return
+      todayBusy = false
+      primary.triggerRepaint()
+    })
+    observe(today)
+    applySplit(split)
   }
   function configureComparison() {
     const showComparison = current.mode === 'survey' && view === 'split'
@@ -539,11 +640,19 @@ export function mountMap(
       overlay.hidden = false
       return
     }
-    if (comparison) comparison.remove()
-    comparison = undefined
+    // Today's city is the same for every edition, so it stays while the edition changes.
+    if (comparison && showsToday() && !comparisonContextLost) {
+      overlay.hidden = false
+      return
+    }
+    const closingToday = city && Boolean(comparison)
+    removeComparison()
+    // The edition map's idle waited for Today, so draw it again to let that idle clear the busy state.
+    if (closingToday) primary.triggerRepaint()
     comparisonContextLost = false
-    overlay.hidden = !showComparison
-    if (showComparison) {
+    overlay.hidden = !showComparison && !showsToday()
+    if (showsToday()) mountToday()
+    else if (showComparison) {
       try {
         comparison = new maplibregl.Map({
           ...options,
@@ -567,11 +676,12 @@ export function mountMap(
   }
   primary.on('move', event => {
     if (event.originalEvent) fittingNorthern = false
-    comparison?.jumpTo(camera())
+    comparison?.jumpTo(camera(), { following: true })
     positionPins()
     onCamera(camera(), false, fittingNorthern)
   })
   primary.on('moveend', () => {
+    if (city) comparison?.jumpTo(camera())
     onCamera(camera(), true, fittingNorthern)
     status()
   })
@@ -605,6 +715,8 @@ export function mountMap(
         water !== next.water || reading !== next.reading || terrainReference !== next.terrainReference ||
         (nextEra.id === 'c1200' && arcades !== next.arcades) || (nextEra.id === 'c540' && houses !== next.houses)
       )
+      const splitChanged = todaySplit !== next.todaySplit
+      todaySplit = next.todaySplit
       water = next.water
       reading = next.reading
       arcades = next.arcades
@@ -638,7 +750,7 @@ export function mountMap(
           }
         }
         configureComparison()
-      }
+      } else if (splitChanged) configureComparison()
       applySplit(next.split)
       if (frame !== next.frame) move(next.camera, next.frame)
       positionPins()
@@ -725,7 +837,7 @@ export function mountMap(
     destroy() {
       lifetime.abort()
       observer.disconnect()
-      comparison?.remove()
+      removeComparison()
       removePeriodScene()
       retireBlocks()
       primary.remove()
