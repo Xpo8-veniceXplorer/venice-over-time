@@ -123,8 +123,10 @@ class MedievalWaterfrontTest(unittest.TestCase):
 
     def test_early_ducal_island_is_separate_from_northern_rivoalto_and_olivolo(self):
         terrain = self.terrain["c840"]
+        # Olivolo is anchored at its episcopal precinct, on the island's firm ground; the marsh round it floods
+        # at high water.
         anchors = [project(Point(*point)) for point in (
-            (12.34, 45.434), (12.33, 45.443), (12.356, 45.438),
+            (12.34, 45.434), (12.33, 45.443), (12.35986, 45.43454),
         )]
         for scenario, water_level in enumerate(SCENARIOS):
             with self.subTest(water=water_level):
