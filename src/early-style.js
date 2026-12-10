@@ -162,6 +162,15 @@ export function earlyStyle(eraId, {
   const settledColor = medieval ? cityGround : colors.settled
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const groundColor = ['case', settled, settledColor, dune, colors.dune, classColor]
+  // In c. 1200 and c. 1346 the city meets the water at built banks, not tidal shores. The shallows,
+  // the ground fade and the ink stop at its edge, and a dark band marks the drop to the water instead.
+  const builtCity = !terrainReference && (eraId === 'c1200' || eraId === 'c1346')
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const cityEdge = ['all', ['==', ['get', 'classification'], 'land'], ['any',
+    ['in', ['get', 'zone'], ['literal', ['san-marco-settlement-ground', ...cityZones]]],
+    ['==', ['index-of', 'built-ground-', ['get', 'zone']], 0]]]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const shore = builtCity ? ['all', ground, ['!', cityEdge]] : ground
   /** @type {import('maplibre-gl').LineLayerSpecification['paint']} */
   const landscapeEdge = {
     'line-color': ['match', ['get', 'kind'], 'land', '#7f7c58', 'marsh', '#56694a',
@@ -212,7 +221,7 @@ export function earlyStyle(eraId, {
     // Shallows: opaque bands that pale towards every shore. Opaque bands overlap at
     // corners without the wedges that one wide translucent blur leaves there.
     ...[1, 0.74, 0.52, 0.34, 0.2, 0.09].map((reach, index, bands) => /** @type {import('maplibre-gl').LineLayerSpecification} */ ({
-      id: 'early-shallows-' + index, type: 'line', source: 'early-landscape', filter: ground,
+      id: 'early-shallows-' + index, type: 'line', source: 'early-landscape', filter: shore,
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': mix(channelColor, colors.shallows, (index + 1) / bands.length),
@@ -238,6 +247,18 @@ export function earlyStyle(eraId, {
         'fill-antialias': false,
       },
     }))),
+    // Under the ground, so only the half over the water shows: about 1.5 m of shade at the
+    // foot of each built bank. The width is illustrative. It fades in at street scale, so
+    // zoomed out a pixel-wide minimum does not turn narrow strips of built ground into dark bars.
+    ...(builtCity ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
+      id: 'early-quay-edge', type: 'line', source: 'early-landscape', filter: cityEdge,
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': mix(channelColor, '#17262c', 0.5),
+        'line-width': metres(3, 1),
+        'line-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, 1],
+      },
+    })] : []),
     {
       id: 'early-ground', type: 'fill', source: 'early-landscape', filter: ground,
       paint: { 'fill-color': groundColor },
@@ -253,7 +274,7 @@ export function earlyStyle(eraId, {
     // shores and class boundaries blend instead of meeting on a hard edge. The 10-pixel floor keeps
     // the blend visible zoomed out, where 26 m is a pixel or two.
     {
-      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: ground,
+      id: 'early-ground-fade', type: 'line', source: 'early-landscape', filter: shore,
       layout: { 'line-join': 'round' },
       paint: { 'line-color': groundColor, 'line-width': metresAtLeast(26, 10), 'line-blur': metresAtLeast(26, 10), 'line-opacity': 0.75 },
     },
@@ -299,7 +320,9 @@ export function earlyStyle(eraId, {
       {
         id: 'early-landscape-ink', type: 'line', source: 'early-landscape',
         filter: banks ? ['all', definiteLandscape, ['!', ['in', ['get', 'zone'],
-          ['literal', ['medieval-grand-canal', 'san-marco-basin', 'giudecca-channel']]]]] : definiteLandscape,
+          ['literal', ['medieval-grand-canal', 'san-marco-basin', 'giudecca-channel']]]],
+          // Ink on the built city would trace the seams between its ground patches; the quay edge marks its shore.
+          builtCity ? ['!', cityEdge] : true] : definiteLandscape,
         paint: landscapeEdge,
       },
       ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
