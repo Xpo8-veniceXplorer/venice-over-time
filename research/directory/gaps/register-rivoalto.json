@@ -1,0 +1,97 @@
+[
+  {
+    "id": "rivoalto-reg-annales-421-notice",
+    "areaEditions": [
+      "rivoalto/421"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Simonsfeld prints the notice “Anno Domini quatuor centum viginti unum edificatio Venecie” only in the apparatus to p. 70 of MGH SS 14, as one of two notices that precede the Annales Venetici breves in their only manuscript. That manuscript is his codex 1, Vat. lat. 5273, a 13th-century parchment codex in which the annals were added by 13th-century scribes (pp. 1, 3–4 and 69). The notice’s folio in Vat. lat. 5273 has not been located, so whether it is in the same hand as the annals, and so as early, is unchecked.",
+      "it": "Simonsfeld stampa la notizia «Anno Domini quatuor centum viginti unum edificatio Venecie» soltanto nell’apparato a p. 70 dei MGH SS 14, come una delle due notizie che precedono gli Annales Venetici breves nel loro unico manoscritto. Quel manoscritto è il suo codice 1, il Vat. lat. 5273, un codice membranaceo del XIII secolo in cui gli annali furono aggiunti da copisti del XIII secolo (pp. 1, 3–4 e 69). La carta del Vat. lat. 5273 che contiene la notizia non è stata individuata, quindi non è stato verificato se la mano sia la stessa degli annali, e dunque se la notizia sia altrettanto antica."
+    },
+    "settle": {
+      "en": "The folio of the notice in Vat. lat. 5273 on DigiVatLib, with its hand compared with that of the annals, and Berto’s edition in Testi storici veneziani (1999), pp. 86–99.",
+      "it": "La carta della notizia nel Vat. lat. 5273 su DigiVatLib, con la mano confrontata con quella degli annali, e l’edizione di Berto in Testi storici veneziani (1999), pp. 86–99."
+    },
+    "holder": "Biblioteca Apostolica Vaticana",
+    "notes": [
+      "research/notes/registers/rivoalto.md"
+    ]
+  },
+  {
+    "id": "rivoalto-reg-c840-further-witnesses",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Cessi’s Documenti I names witnesses that the c. 840 event list does not: the Codex Trevisaneus copies of the San Zaccaria foundation diploma (c. 35, n. 25), Giustiniano’s will (c. 37, n. 26) and the 840 pact (c. 39, n. 27); the pact in Marciana lat. XIV, 74, 75 and 77; and a 14th-century San Lorenzo catastico in the Archivio di Stato di Venezia with Bishop Orso’s will. Cessi also places the San Zaccaria diploma, which he calls a forgery, in ASVe, S. Zaccaria, pergamene, b. 40.",
+      "it": "I Documenti I di Cessi indicano testimoni che l’elenco degli eventi dell’840 circa non riporta: le copie nel Codex Trevisaneus del diploma di fondazione di San Zaccaria (c. 35, n. 25), del testamento di Giustiniano (c. 37, n. 26) e del patto dell’840 (c. 39, n. 27); il patto nei codici Marciani lat. XIV, 74, 75 e 77; e un catastico trecentesco di San Lorenzo all’Archivio di Stato di Venezia con il testamento del vescovo Orso. Cessi colloca inoltre il diploma di San Zaccaria, che giudica un falso, in ASVe, S. Zaccaria, pergamene, b. 40."
+    },
+    "settle": {
+      "en": "Copies of these witnesses, checked against Gloria’s and Cessi’s readings of the wills and the pact.",
+      "it": "Le copie di questi testimoni, confrontate con le letture di Gloria e di Cessi dei testamenti e del patto."
+    },
+    "holder": "Archivio di Stato di Venezia; Biblioteca Nazionale Marciana",
+    "notes": [
+      "research/notes/registers/rivoalto.md"
+    ]
+  },
+  {
+    "id": "rivoalto-reg-cessi-documenti-ii",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Volume I of Cessi’s Documenti relativi alla storia di Venezia anteriori al Mille (secoli V–IX) is online, but volume II (secoli IX–X) is not. It holds the documents after 853, the tithe lists cited for c. 1000 (no. 57 and later lists) and the pages Pozza cites for Pietro Tribuno (pp. 28–30, 33–34, 36).",
+      "it": "Il volume I dei Documenti relativi alla storia di Venezia anteriori al Mille di Cessi (secoli V–IX) è in rete, il volume II (secoli IX–X) no. Contiene i documenti posteriori all’853, le liste delle decime citate per il 1000 circa (n. 57 e liste successive) e le pagine che Pozza cita per Pietro Tribuno (pp. 28–30, 33–34, 36)."
+    },
+    "settle": {
+      "en": "A copy of volume II or of the 1991 facsimile reprint, checked against the c. 840 and c. 1000 event lists.",
+      "it": "Una copia del volume II o della ristampa anastatica del 1991, confrontata con gli elenchi degli eventi dell’840 e del 1000 circa."
+    },
+    "holder": "Deputazione di storia patria per le Venezie (1991 reprint)",
+    "notes": [
+      "research/notes/registers/rivoalto.md"
+    ]
+  },
+  {
+    "id": "rivoalto-reg-tribuno-wall-remains",
+    "places": [
+      "piazza-san-marco",
+      "campanile-di-san-marco",
+      "palazzo-ducale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Three sources report masonry that might belong to Pietro Tribuno’s wall of 897. None both locates it and dates it to the wall. Italian Wikipedia reports stone foundations found in the early 20th century between the campanile and the Marciana that may belong to the wall, citing Dorigo, Venezia romanica (2003), I, p. 24. Beltrami (1903), p. 76, note 2, records a foundation wall parallel to the south side of the campanile’s base, less than 3 m from it, which got in the way of the cofferdam; he does not connect it with the wall. Pozza’s DBI entry says remains of the wall survive but does not locate them. The walls found at the Piazzetta in 2023–2025 are a separate question (pre1000-rialto-archaeology-piazza-campaign).",
+      "it": "Tre fonti segnalano murature che potrebbero appartenere al muro di Pietro Tribuno dell’897. Nessuna le localizza e insieme le data al muro. La Wikipedia italiana riferisce di fondazioni in pietra trovate all’inizio del Novecento tra il campanile e la Marciana, forse appartenenti al muro, citando Dorigo, Venezia romanica (2003), I, p. 24. Beltrami (1903), p. 76, nota 2, registra un muro di fondazione parallelo al lato sud del basamento del campanile, a meno di 3 m da esso, che ostacolò la posa della paratia; non lo collega al muro. La voce del DBI di Pozza afferma che restano tracce del muro ma non le localizza. I muri trovati alla Piazzetta nel 2023–2025 sono una questione distinta (pre1000-rialto-archaeology-piazza-campaign)."
+    },
+    "settle": {
+      "en": "Dorigo 2003, I, p. 24, and the excavation record it cites, compared with Beltrami’s note on the foundation wall south of the campanile, with a location and a date for the masonry.",
+      "it": "Dorigo 2003, I, p. 24, e il rapporto di scavo che cita, confrontati con la nota di Beltrami sul muro di fondazione a sud del campanile, con una posizione e una datazione della muratura."
+    },
+    "notes": [
+      "research/notes/registers/rivoalto.md"
+    ]
+  },
+  {
+    "id": "rivoalto-reg-campanile-gattinoni",
+    "places": [
+      "campanile-di-san-marco"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Italian Wikipedia says Doge Domenico Selvo (1071–1084) raised the campanile shaft to about 40 m, “the fifth of the eight windows”, citing Gattinoni, Il campanile di San Marco in Venezia (1912), pp. 7–8. Neither Gattinoni’s 1912 book nor his 1910 monograph was found online, and no chronicle read here gives a height before 1148. If the claim holds, it would give the c. 1100 shaft a height.",
+      "it": "La Wikipedia italiana afferma che il doge Domenico Selvo (1071–1084) alzò il fusto del campanile a circa 40 m, «la quinta delle otto finestre», citando Gattinoni, Il campanile di San Marco in Venezia (1912), pp. 7–8. Né il libro di Gattinoni del 1912 né la sua monografia del 1910 sono stati trovati in rete, e nessuna cronaca letta qui dà un’altezza anteriore al 1148. Se l’affermazione fosse confermata, darebbe un’altezza al fusto del 1100 circa."
+    },
+    "settle": {
+      "en": "Gattinoni 1912, pp. 7–8, and the chronicle or survey he relies on for Selvo’s works.",
+      "it": "Gattinoni 1912, pp. 7–8, e la cronaca o il rilievo su cui si basa per i lavori di Selvo."
+    },
+    "notes": [
+      "research/notes/registers/rivoalto.md"
+    ]
+  }
+]

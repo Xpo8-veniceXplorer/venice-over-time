@@ -1,0 +1,1402 @@
+{
+  "id": "pre1000-land-and-water-use",
+  "title": "Land and water use between the lagoon settlements, 6th century to c. 1100",
+  "theme": "Gardens, vineyards, pasture, marsh, fish ponds, salt pans, mills, canals and banks on the land, and fish traps, landings, ferries and boats on the water, in the Venetian lagoon from the 6th century to c. 1100.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "saame-venezia-4-will-829",
+      "citation": "Will of Giustiniano Particiaco, [829] 31 August, [Rialto]; SAAME, Documenti veneziani: Venezia 4 (ed. Lanfranchi Strina 1965), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-4/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The doge's lands in the Cittanova territory comprise lands, vineyards, meadows, fields, pastures, woods, fruit and other trees, houses and stables, with small stock, horses, oxen and pigs, boats (navigia), and ponds (lacos) where water mills (aquimulos) were built, with their fishing and fowling rights.",
+          "locator": "Text, breviarium of San Zaccaria's endowment (after note 5)",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "On the northern mainland edge (Cittanova, outside the scene box) a full mixed landscape existed in the 820s; do not transfer its fields and woods into the Rialto islands. Water mills sat on ponds, so a mill is a small building on a dammed pond, not on a river."
+        },
+        {
+          "claim": "Vineyards stood on the Litus Bovensis (a barrier beach) at a place called Iuncanicus, some formerly of Torcello owners, and at Vinea Contra; the doge also held two water-mill wheels (aquimulos rotas duas) bought from a tribune.",
+          "locator": "Text after note 7",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Vineyards belong on the lidi (barrier islands) by c. 840. Two mill wheels in one estate suggests mills were countable, few and valuable: show at most one or two mill houses per edition, never in the Rialto core."
+        },
+        {
+          "claim": "The fifteen tenant holdings (massariciae) given to Sant'Ilario each list houses, courts, gardens (ortis), lands, woods and pastures, and five of seven named places also vineyards; they lay in the county of Treviso on the mainland.",
+          "locator": "Text after note 10; note 11",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "The standard farm unit of the mainland edge is house, court, garden, field, wood, pasture and often a vineyard; use it for Sant'Ilario's hinterland, not for the islands."
+        },
+        {
+          "claim": "Of 1,200 pounds in the estate, part was out on a trading voyage (si salva de navigacione reversa fuerint).",
+          "locator": "Text; note 8",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "Context for seagoing ships at Rialto c. 840; gives no number or form."
+        }
+      ],
+      "limits": "Fourteenth-century copy of an eleventh-century authenticated copy; SAAME calls the date very uncertain (Carile 2011). Most property named lies outside the lagoon; none is located within Rialto."
+    },
+    {
+      "id": "saame-venezia-5-will-853",
+      "citation": "Will of Bishop Orso Particiaco of Olivolo, February 853, [Rialto]; SAAME, Documenti veneziani: Venezia 5 (ed. Gaeta 1959), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-5/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The basilica of San Lorenzo is left with its house, its ground (sol terre) and vineyards enclosed by walls built round them (cum vineas muris vallatas et per circuitum ibidem factum).",
+          "locator": "Text, clause [3]",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "At San Lorenzo in c. 840 show a walled vineyard beside the church and house: low wall (D for height and material) round rows of vines. The only vineyard located inside the Rialto group before 900."
+        }
+      ],
+      "limits": "Mid-11th-century copy; Pozza doubts parts of the text (San Severo clause, patriarch Elia's subscription). The vineyard clause is not among the suspected interpolations."
+    },
+    {
+      "id": "saame-venezia-2-sant-ilario-819",
+      "citation": "Privilege of Agnello and Giustiniano Particiaco for San Servolo / Sant'Ilario, May 819, Rialto; SAAME, Documenti veneziani: Venezia 2 (ed. Lanfranchi Strina 1965), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-2/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The monks of San Servolo asked to move because they lived in a cramped place among marshes (in loco angusto ... infra paludes) without possessions to feed themselves.",
+          "locator": "Text, opening",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "A lagoon island monastery in 819 had no farm land: show San Servolo as a small built island in marsh, with no fields."
+        },
+        {
+          "claim": "Sant'Ilario's territory ran from the river Clarino by the Gambararia canal, the Ruga ditch and the Luva and Seuco canals down to the salt-water marshes (palutibus aquis salsis); the monastery stood on a river island of the old Brenta (note 8).",
+          "locator": "Text after note 6; notes 6-8",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Sant'Ilario sits where fresh-water channels meet salt marsh; its lagoon side is marsh, not open water."
+        },
+        {
+          "claim": "The ducal dependants exempted include the doge's millers (molenariis), fishermen (piscatoribus) and tenants (colonis).",
+          "locator": "Text after note 8; note 9",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Millers and fishermen were distinct, recognised occupations on the ducal estates by 819; mills and fisheries belong in the c. 840 landscape at the mainland edge."
+        }
+      ],
+      "limits": "Fourteenth-century copy through a 908 authenticated copy of a papyrus original. Boundaries are names, mostly unlocated."
+    },
+    {
+      "id": "saame-venezia-30-poveglia-996",
+      "citation": "Lease by Abbess Petronia of San Zaccaria to the brothers Barbalongolo of Poveglia, [996] 1 July; SAAME, Documenti veneziani: Venezia 30 (ed. Lanfranchi Strina 1985), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-30/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "San Zaccaria leased canals and marshes near Poveglia (two marshes of the Valle Ursina, the lama of Maselino, the Torundulla marsh, one on the rio da Serpe and the cona of Canedollo) for fishing, fowling and hunting for 29 years, at a yearly rent of 1,000 grey mullet, 12 pairs of large birds ('aucellas maiores') and 100 eels.",
+          "locator": "Regesto and text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "By c. 1000 the southern central lagoon was divided into named fishing marshes and channels held by monasteries and leased to island families: water and marsh were property, not empty. Show fishing stakes or fences in such marshes (form D)."
+        },
+        {
+          "claim": "SAAME's note says the written evidence for lagoon fishing and fowling before 1000 is limited to this lease and the fishermen of the 819 privilege.",
+          "locator": "Note 5",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Fish traps and fishing installations before 1000 rest on two documents and on later practice; grade any fishing structure D."
+        }
+      ],
+      "limits": "Known from an extract made in 1286; date read as 996 (Pisan style) by SAAME, 997 by earlier editors."
+    },
+    {
+      "id": "hocquet-1992-saline",
+      "citation": "J.-C. Hocquet, \"Le saline\", in Storia di Venezia dalle origini alla caduta della Serenissima, I, Origini - Età ducale, Istituto della Enciclopedia Italiana, Roma 1992 (Treccani online text)",
+      "url": "https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "494 notarial acts to 1199 concern salt pans; 119 salt-pan complexes (fundamenta) produced salt at some time between the 10th and 15th centuries, 43 in the northern lagoon (7 of them in what became Venice) and 76 between Malamocco and Chioggia. Only 26 were demonstrably built and 3 rebuilt between 958 and 1200.",
+          "locator": "Section 1 and n. 2",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Salt-pan complexes are the largest man-made water feature of the lagoon by c. 1100. Totals are for the whole Middle Ages and must be scaled down for c. 1000."
+        },
+        {
+          "claim": "The first surviving act (March 958) concerns a salt pan in the ducal fundamentum de Arcones, rebuilt shortly before; five salt pans existed before April 991 at Chioggia Minore. When documents begin, salt pans are everywhere in ruin and being rebuilt (Sant'Erasmo, Chioggia Minore, Equilo); in 1001 the Septem salaria (seven salt stores) between Ammiana and Costanziaco had already disappeared with their salt pans.",
+          "locator": "Section 1",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: show salt pans as present but patchy, some abandoned and flooded, with timber salt stores (salaria) beside them in the northern lagoon; do not fill the lagoon with them."
+        },
+        {
+          "claim": "The 12 complexes documented in 1000-1050 are all in the north: 1 at Venice, 5 at Murano, 2 at Lido Maggiore, 3 at Equilo, plus the ducal Laguna at Pellestrina (1037). Inside Venice, salt pans existed at Castello before August 1046, between the rio dell'Arsenal and rio di Castello 1106-1181, in western Dorsoduro between the Giudecca canal and the rio Nuovo ground, and on the margins of the Luprio marsh on both sides of the Grand Canal; they were gone from Dorsoduro by 1081 and Luprio soon after 1107.",
+          "locator": "Section 1",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000 and c. 1100: put salt-pan complexes on the edges of the Rialto group, west Dorsoduro, Luprio (Santa Croce/Cannaregio side) and east Castello, and around Murano; never in the three built nuclei (Castello-Olivolo, San Marco, Rialto). Hocquet calls salt pans the first form of occupation at the margins of the built quarters."
+        },
+        {
+          "claim": "A fundamentum was a walled marsh: a strong outer dike (virga madrigale), a sluice (callio) of masonry and timber, a first basin (morario), concentration basins (corboli), an inner channel (rio) and the producing pans (salinae), each divided into about 27 crystallisers (cavedini). The ducal Laguna (1037) held 49.5 pans in two cantons, each pan 80-82 passi long by 6 passi wide, crystallisers 3 x 6 passi; the complex was roughly square, about 300 passi a side, 27.5 ha; crystallisers covered about 27% of the area.",
+          "locator": "Section 2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Salt-pan complex module: square or polygon 400-550 m a side (16-30 ha), one perimeter dike, inside a grid of long narrow pans about 140 x 10.5 m (80 x 6 passi at about 1.74 m), each cut into rectangles of about 5 x 10.5 m; a loading bank (scanno) along one side on a channel."
+        },
+        {
+          "claim": "The main dike used six piles per passo with one and a half fascines of rushes or wicker woven round each pile, piles in quincunx, covered with clay brought by boat (one boatload per two passi, 450 boatloads at Laguna). The exposed Sabloncello dike was about 2.6 m (7.5 feet) wide at the base and 6.5 feet at the top. Older complexes in cramped space held 20-30 pans, later ones 50 or more; the mean of 11 known complexes is 45 pans.",
+          "locator": "Section 2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Dike: earth bank 1-2.6 m wide on a wattled double palisade, low (crest a little above high water, D), green or bare clay. Early (pre-1100) complexes near the city were small: 20-30 pans, about 10-15 ha."
+        },
+        {
+          "claim": "Mills were built on the dikes of salt-pan complexes and on canals, driven by the tidal current of the outer channels; with the pans they formed the owner's demesne. The Gradenigo held large waters with fish ponds and numerous tide mills. In 1015 the 2,000 iugera of the Fogolane were farmland protected by dikes and fish ponds, with no salt pans yet.",
+          "locator": "Sections 1, 3, 4",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Tide mill: a small timber mill house on a salt-pan or pond dike, wheel in a sluice to an outer channel. Fish ponds (peschiere) are diked basins like salt pans."
+        },
+        {
+          "claim": "Hocquet reads the Honorantiae civitatis Papiae (early 11th c.) as describing lagoon people who neither plough, sow nor harvest grapes but only gather salt, buying food on the mainland.",
+          "locator": "Introduction",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Argues against large cereal fields in the lagoon at c. 1000: cultivation is gardens and vines on small plots."
+        }
+      ],
+      "limits": "A synthesis of the author's archival work; tables did not render in the online text, and sources for each fact are given only by date and monastery. Measures are in Venetian passi (about 1.74 m). Most dimensions come from 11th-12th-century complexes in the southern lagoon."
+    },
+    {
+      "id": "calaon-2013-torcello-abitata",
+      "citation": "D. Calaon, Quando Torcello era abitata / When Torcello was inhabited, Regione del Veneto - Museo di Torcello, Venezia 2013",
+      "url": "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Of the 32 ha of the Torcello-Mazzorbo-Burano islands, only about 20% (some 8 ha by the author's figure, elsewhere just under 5 ha buildable) could be cultivated or built; of the usable ground 15-20% was port or craft area, 15% fields or pasture and 5% churches and their grounds.",
+          "locator": "pp. 72-73",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Land-use split for a northern island group at c. 1000: of the dry ground, roughly 55-65% houses and yards, 15-20% landings and workshops, 15% garden/field/pasture, 5% church ground. Most of the archipelago (about 80%) is marsh and water."
+        },
+        {
+          "claim": "In the 1809 cadastre 86% of Torcello's parcels were maremma (tidal marsh), 11% farmland (arable with fruit trees and vines), 0.6% houses and churches, 1% inner fishing ditches (fossi salzi da pesca), the rest uncultivated ground or banks (argine, zerbo).",
+          "locator": "p. 104",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "A later, depopulated proportion: use as the floor for marsh share on a northern island (80-90% marsh) rather than as a direct c. 1000 value."
+        },
+        {
+          "claim": "10th-11th-century Torcello was a town of timber and mud: canals with many boats round densely built marsh islands, workshops and inner gardens; timber waterfronts, quays and jetties; the higher marshes and river levees were raised with mud dredged from canals.",
+          "locator": "pp. 54-57",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Banks are timber-revetted mud; canals were dredged and the spoil raised the ground. Gardens sit inside the built islands."
+        },
+        {
+          "claim": "Late antique quays, platforms and 'road embankments' in the lagoon are timber posts and planks holding clay with reused building material and many amphorae; a cistern at Lio Piccolo served passing ships; square bases are read as beacon towers.",
+          "locator": "pp. 36-37",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "421-c. 700 landing stages: plank-and-post boxes filled with clay and amphora sherds. Beacon bases may be shown only where located."
+        }
+      ],
+      "limits": "Popular book. The land-use shares are the author's estimate from the 1809 cadastre and modern island outlines, not from excavated land use. Two buildable-area figures (8 ha and under 5 ha) appear on the same page."
+    },
+    {
+      "id": "rossi-2023-priuli-manfrin",
+      "citation": "C. Rossi, G. Bosi, R. Cester, M. Fecchio, M. Mazzanti, M. Rottoli, P. Torri, \"Palazzo Priuli Manfrin a Cannaregio: nuovi dati per la prima Venezia\", Archeologia Veneta XLVI (2023), pp. 118-143 (CC BY 4.0)",
+      "url": "https://doi.org/10.5281/zenodo.10643179",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A surface of laid oak, elm, maple, willow and poplar branches (0.4-4 cm thick), dated 772-977 (2 sigma), was laid on a marsh or reed bed just above mean tide, probably behind a wattle box (volparone); then a mat of typha reed dated 893-1155.",
+          "locator": "pp. 125-127, 132, nn. 8, 10",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Near the Cannaregio canal the ground at c. 840-1000 is reclaimed marsh with brushwood and reed mats, not dry land: low, wet, tufted ground. The branches came from mainland mixed oak woods."
+        },
+        {
+          "claim": "A post fence of vertical stakes without horizontal ties, running east-west and dated 892-1152, enclosed dung-rich layers: the authors read it as an animal pen. Coprophilous fungi (Sporormiella) and parasite eggs support stabling of herbivores.",
+          "locator": "pp. 127, 138-139",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Pens of close-set vertical stakes belong in the c. 1000 Cannaregio fringe; cattle, a pig, sheep and goats are present (small sample)."
+        },
+        {
+          "claim": "Millet and foxtail millet are almost the only cereals; garden plants (orache, dill, beet, melon or cucumber) and fruits (chestnut, walnut, hazel, pine nut, fig, apple, pear, peach, grape) occur in small numbers; hemp and some cereal pollen. The authors think the foods came from elsewhere and that no particular crops were grown on the spot; the area was garden or open vegetated ground with livestock.",
+          "locator": "pp. 132-139, tab. 1",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Fringe ground c. 1000: small kitchen plots and pens among reed and marsh; no orchard or field. Vines and walnut pollen weak, possibly local."
+        },
+        {
+          "claim": "Typha mats were used in Venice before the 11th century as bases for boat slipways, salt-pan floors and walkways (authors' observation from other sites).",
+          "locator": "pp. 126-127",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Slipways and walkways on reed mats: low, brown-green surfaces at the water's edge."
+        }
+      ],
+      "limits": "Small trench (court PT02); the animal-pen reading is the authors' interpretation; radiocarbon ranges are wide. Owned by the rialto-archaeology theme; cited here for land use."
+    },
+    {
+      "id": "castagnetti-1992-insediamenti",
+      "citation": "A. Castagnetti, \"Insediamenti e 'populi'\", in Storia di Venezia, I, Origini - Età ducale, Istituto della Enciclopedia Italiana, Roma 1992 (Treccani online text)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Even in the 11th-12th centuries the Rialto area looked hardly urban: water-covered areas were widespread (paludes, pantana, lacunae; piscinae and piscariae; aquae and lacus with salt-pan complexes or mills), and plots under gardens and vines were frequent (after Dorigo, Venezia Origini II, pp. 507-514).",
+          "locator": "Section 3, nn. 45-46",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Between the c. 1000 nuclei put water bodies of four kinds: open marsh, ponds/fish ponds, diked lakes with salt pans or mills, and garden-vine plots next to houses."
+        },
+        {
+          "claim": "A wide marsh still separated Luprio from Dorsoduro in the 11th century; land reclamation linking the Rialto islands began in the 9th-10th centuries (John the Deacon); the campus tied to each church and rivus recalls primitive farm structure, with larger campi in the older settlements.",
+          "locator": "Sections 1 and 3, nn. 40-43",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1000: open marsh between Luprio (Santa Croce) and Dorsoduro; each church sits on a campo (open ground) beside a rio. Larger campi at older nuclei."
+        },
+        {
+          "claim": "The Cittanova-Eraclea area declined with spreading uncultivated land, marsh and woods; at the start of the 11th century wide areas there belonged to the community and the doge for fishing and hunting. Cultivated land alternated with extensive marsh and wood. The 840 pact grants Cittanova grazing and Equilo wood-cutting and grazing.",
+          "locator": "Sections 1 and 5",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Northern mainland edge (scene edge only): woodland and marsh with patches of field; pasture and woodland are communal resources."
+        },
+        {
+          "claim": "In 1049 a wide area near the Argine Gastaldo at Chioggia, cut by canals, was used mainly for fishing; Chioggia's inhabitants held rights of use over ports, waters and salt pans; a 1094 Loreo privilege reserved the fish pond (peschiera) to the inhabitants.",
+          "locator": "Section 5, nn. 86, 107",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Fishing grounds were channel-cut marsh held in common; a named embankment (argine) existed at Chioggia by 1049."
+        }
+      ],
+      "limits": "Synthesis; the Rialto landscape description is for the 11th-12th centuries and rests on Dorigo, not on a document of c. 1000. Already cited elsewhere in the repo; used here for land and water use."
+    },
+    {
+      "id": "bortolami-1992-agricoltura",
+      "citation": "S. Bortolami, \"L'agricoltura\", in Storia di Venezia, I, Origini - Età ducale, Istituto della Enciclopedia Italiana, Roma 1992 (Treccani online text)",
+      "url": "https://www.treccani.it/enciclopedia/l-agricoltura_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Bortolami reads Cassiodorus as stating the absence of cultivated land in the 6th-century lagoon; the Torcello finds of grape pips, fruit seeds and cucumber should not be over-read, and food (oil, wine) arrived in amphorae. At most small garden scraps for household vegetables and fruit.",
+          "locator": "Section 2, nn. 13-17",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "421-c. 700: no fields or vineyards in the lagoon islands; at most tiny garden patches by houses. Argues against agricultural density."
+        },
+        {
+          "claim": "Later chronicle traditions (unverified) place herds of oxen and buffalo on the Litus Bovense and a lido 'full of vines' (Vignole), and tribunes at Ammiana taking land to plant vineyards; churches given vineyards and mills.",
+          "locator": "Section 2, nn. 19-22",
+          "evidence": "chronicle",
+          "grade": "D",
+          "modelUse": "Grazing cattle on the northern lidi and vineyards on Vignole and Ammiana are traditions only; use as optional dressing, labelled conjectural."
+        },
+        {
+          "claim": "The 9th-century patrimony of lagoon churches was small: the bishop of Olivolo (853) owned houses and vineyards inside low walls; holdings of pious foundations were very small, intensively cultivated, often fenced. The patriarch's farms with vines, fields and olives (824) lay probably in Istria.",
+          "locator": "Section 3, nn. 33-35",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: vineyards are small walled or fenced plots beside churches and houses, not open vineyard landscapes."
+        },
+        {
+          "claim": "In the 11th-12th centuries charters often name gardens and vineyards (orti, vinee, terra cum urto et vinea) next to houses, usually a few tens of feet a side, measured to the palm and finger and let for money rents; this marginal agriculture in the Rialto islands was quickly overtaken by building.",
+          "locator": "Section 4, nn. 50-52",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Garden and vine plots c. 1000-1100 in Rialto: 5-15 m a side (D for exact size, C for order of magnitude), fenced, behind or beside each house."
+        },
+        {
+          "claim": "Chioggia's territory in 1048 was 'tombe, rivoli, paludi e canneti' (mounds, creeks, marshes and reed beds); 12th-century leases require ditches, raising marsh, uprooting reeds and grass, levelling sand dunes for vines and building cavane (boat sheds or docks) to reach vineyards by boat; manure and reed litter were brought by burchio (barge) to raise and fertilise the ground. Cereals were almost absent.",
+          "locator": "Section 5, nn. 55, 69-77, 92",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Southern lagoon c. 1100: vineyards on raised strips between ditches and reed beds, each reached by a boat channel and a small cavana. Reed beds (canneti) are a distinct land class."
+        },
+        {
+          "claim": "An assembly of heads of household of both Chioggias in 1027-28 counted just over a hundred people.",
+          "locator": "Section 5, n. 57",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Chioggia c. 1000: about 100-150 households, a small place surrounded by salt pans, vines and marsh."
+        }
+      ],
+      "limits": "Synthesis focused on Chioggia and the mainland; most documentation is 11th-12th century. Chronicle material is late and legendary, as the author notes."
+    },
+    {
+      "id": "zug-tucci-1992-pesca",
+      "citation": "H. Zug Tucci, \"Pesca e caccia in laguna\", in Storia di Venezia, I, Origini - Età ducale, Istituto della Enciclopedia Italiana, Roma 1992 (Treccani online text)",
+      "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Lagoon fishing was done both in open water and in fishing enclosures (later valli; in ducal documents piscaria, aqua, palus, lacus, nassarium): shallow basins whose channels were closed by grisiole, fences of reeds set upright and close together, which let the tide through but kept fish in; enclosures had reed beds for making grisiole and huts (casella, metame) for tools and men.",
+          "locator": "Section 2, nn. 12-16",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "Fish-enclosure module: reed fences (grisiole) of upright reeds about the height of high water, run across creek mouths and along marsh edges, with one small timber or reed hut per enclosure. Grade C for type (12th-century documents), D for any position before 1000."
+        },
+        {
+          "claim": "Witnesses in 1058 said they 'closed, fished and fowled' in named creeks; 1196 documents describe closing water with grisiole and making clusas between Ammiana and Costanziaco. Grisiole and fixed fowling devices (escadurie) were installed in winter on marsh.",
+          "locator": "Sections 2-3, nn. 19-21, 101-106",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1100: reed-fence closures across creeks in the northern lagoon (Ammiana, Costanziaco); c. 1000 by extension (D)."
+        },
+        {
+          "claim": "Fish were taken even from salt-pan basins and from the basins built so that the tide would drive mills; in 1105 the bishop of Olivolo let a 'lacus mollendinorum' (mill pond) be turned into a salt-pan complex. In 1133 Brondolo bought a mill site (posta de molendino) on the Anguillaria canal at Loreo; S. Felice of Ammiana built a mill by closing the Pantanum.",
+          "locator": "Section 2, nn. 36-37; section 4, nn. 129-130",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Tide mill = a closed basin (lacus) filled at high tide and drained through a wheel. Mill ponds and salt-pan complexes are interchangeable diked basins; Olivolo's diocese had one by 1105."
+        },
+        {
+          "claim": "Boats appear only vaguely before 1200: sixteen scaule fishing in the Tragulus of Equilo in 1185 is the one count; luminatores (night fishers with lights on boats) of Dorsoduro in 1196. Nets (senedili seines, cogolarie fyke nets, tratorii), fish spears (fossine) and long-lines are named from the 12th century.",
+          "locator": "Section 2, nn. 49-67",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Small fishing boats (scaule) in groups: up to about 16 working one large enclosure in the 12th century. Show a few small open boats with nets per fishing water in c. 1000-1100 (count D)."
+        },
+        {
+          "claim": "Public waters existed beside private ones: an aqua bounded by the rivus of SS. Apostoli, the arsenale and the Murano canal was always public; a rivus of S. Giorgio Maggiore behind Dorsoduro flowed into the public marsh opposite Luprio.",
+          "locator": "Section 4, nn. 137-139",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "North of the Rialto group toward Murano and between Dorsoduro and Luprio: open public marsh and water, unenclosed."
+        }
+      ],
+      "limits": "Most evidence is 12th-13th century; the author explicitly uses later documents to describe ducal-period practice."
+    },
+    {
+      "id": "medas-lezziero-2009-passaora",
+      "citation": "S. Medas, A. Lezziero, \"Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant'Erasmo, laguna nord di Venezia\", Archeologia Veneta 32 (2009), pp. 236-247 (abstract in the Bologna repository)",
+      "url": "https://cris.unibo.it/handle/11585/846843",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A fragment of a flat-bottomed boat, 2.50 m long and 0.80 m wide as preserved (part of the bottom and five floor timbers), was found in the Passaora channel by Sant'Erasmo; a spruce bottom plank gave a radiocarbon date in the 6th-7th centuries AD. No original stratigraphic context.",
+          "locator": "Abstract",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "The one dated lagoon boat of c. 540-c. 700: a flat-bottomed plank boat with floor timbers (piane), spruce planking. Full length unknown; model small lagoon boats as flat-bottomed, 6-10 m (length D)."
+        }
+      ],
+      "limits": "Only the abstract was read; hull dimensions of the original boat are not given in it."
+    },
+    {
+      "id": "medas-2017-idrovie-padane",
+      "citation": "S. Medas, \"La navigazione lungo le idrovie padane in età romana e tardoantica\", in G. Cantoni, A. Capurso (eds), On the road. Via Emilia 187 a.C.-2017, Parma 2017, chapter 5 (Le vie d'acqua)",
+      "url": "https://www.archeomedia.net/wp-content/uploads/2021/02/Medas_La_navigazione_lungo_le_idrovie_pa.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Dugout boats (monoxyles, lintres) are common in the Po and its delta; most laboratory dates fall in the 6th-12th centuries, many reaching or exceeding 8 m; a nearly complete one from Boretto is dated mid-6th to mid-7th century. Servius (4th-5th c.) says lintres served trade between Ravenna and Altino and hunting, fowling and field work.",
+          "locator": "pp. 154-155, fig. 6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Add dugouts 5-8 m long, about 0.6-0.9 m wide (width D), to every early edition; the commonest small craft for fowling, fishing and garden work."
+        },
+        {
+          "claim": "Flat-bottomed sewn boats persisted in the upper Adriatic into late antiquity: a sewn flat-bottomed barge about 20 m long (early 5th c.) at Santa Maria in Padovetere; a 5th-c. boat about 8 m long at Parco di Teodorico, Ravenna; Roman flat-bottomed boats of 7.45 m and 4.13 m at Corte Cavanella (one under a collapsed cavana, one reused as a walkway).",
+          "locator": "pp. 152-154",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421-c. 540 barges: flat-bottomed, straight-sided, high stern, 15-20 m. A cavana (boat shed) and reused hulls as walkways are attested types."
+        },
+        {
+          "claim": "Upstream travel on rivers and canals was by oar or by towing from the bank (alzaia), the sail used only when wind and course allowed; hide-covered boats (carabus) were still named by Isidore for the Po marshes.",
+          "locator": "pp. 155-157",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Barges on the mainland rivers are towed from towpaths on the banks; in the lagoon, rowed or poled."
+        }
+      ],
+      "limits": "Survey chapter for a museum catalogue; mostly Roman and late antique evidence."
+    },
+    {
+      "id": "beltrame-costa-2023-padovetere",
+      "citation": "C. Beltrame, E. Costa et al., The Shipwreck of Santa Maria in Padovetere (Comacchio-Ferrara), All'Insegna del Giglio, Firenze 2023 (open PDF)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2023/05/Beltrame-Costa-The-Shipwreck-9788892851993.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A 5th-century riverine barge with flat bottom, very high stern and a long central oar-rudder, sewn construction with some mortise-and-tenon and pseudo-clinker; the reconstruction develops the bottom over about 17 m; lightship weight 6.9 t, draught only 18.5 cm, freeboard about 90 cm; oak sides, elm bottom; pollen and dung fungi suggest it carried animals and fodder. The authors take it as the type used by the milites of Comacchio on the Po in the 8th century.",
+          "locator": "Abstract; foreword; chapters 12-13",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Inland barge for c. 540-c. 840: about 17 m long, flat-bottomed, straight-sided, high stern with long steering oar, draught under 0.5 m loaded; low freeboard; towed by a mast-mounted line."
+        },
+        {
+          "claim": "The early medieval Motta della Girata canal near the wreck is almost 30 m wide and 2.5 m deep, with peat at its base dated 669-779 cal AD: it was active in the 7th century.",
+          "locator": "Chapter 7, p. with figs 7.4-7.5, tab. 7.1",
+          "evidence": "core",
+          "grade": "A",
+          "modelUse": "Main navigable canals of the period at Comacchio: about 30 m wide, 2.5 m deep. Use as a comparison for a principal channel, not for a house-side rio."
+        }
+      ],
+      "limits": "Comacchio comparison, outside the scene. Some figures depend on reconstruction; I read the extracted text, not every table."
+    },
+    {
+      "id": "bass-1996-bodrum-shipwrecks",
+      "citation": "G. F. Bass, Shipwrecks in the Bodrum Museum of Underwater Archaeology, Bodrum Museum of Underwater Archaeology Publications 3, Ankara 1996",
+      "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Bass1996-Shipwrecks.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Yassıada ship (c. AD 626) was about 20.5 m long with a beam of 5.2 m and 60 tons burden, carrying about 1,000 wine amphoras, with eleven iron anchors and a single sail.",
+          "locator": "pp. 84-86",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Largest seagoing merchant type plausible at Torcello c. 700: about 20 x 5 m, single mast, broad hull. Use sparingly (one or two at most)."
+        },
+        {
+          "claim": "The Serçe Limanı ship (11th c.) was about 15 m long with a beam of about 5.2 m, flat-bottomed and boxlike so it could enter shallow water and rivers.",
+          "locator": "Serçe Limanı section",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Typical merchant ship at Rialto c. 1000-1100: about 15 x 5 m, flat floors, one or two masts (lateen, D)."
+        }
+      ],
+      "limits": "Popular museum guide by the excavator; dimensions rounded. Eastern Mediterranean ships, used as type references only."
+    },
+    {
+      "id": "pomey-kahanov-rieth-2012-transition",
+      "citation": "P. Pomey, Y. Kahanov, E. Rieth, \"Transition from Shell to Skeleton in Ancient Mediterranean Ship-Construction: analysis, problems, and future research\", International Journal of Nautical Archaeology 41.2 (2012), pp. 235-314",
+      "url": "https://doi.org/10.1111/j.1095-9270.2012.00357.x",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Reconstructed sizes of 6th-11th-century Mediterranean hulls: Saint-Gervais 2 (7th c.) 15-18 m; Pantano Longarini (early 7th c.) a barge reconstructed at 31.5 x 10.25 m, perhaps 300 tons; Tantura F (mid-7th-late 8th c.) 15.7 x 5.2 m; Bozburun (874) 14.3 x about 5 m; Serçe Limanı (1025) 15.66 x 5.2 m, about 35 tons. The Yenikapı (Constantinople) corpus includes small 9th-11th-century cargo and fishing boats and a Middle Byzantine galley.",
+          "locator": "pp. 264-283 (Saint-Gervais 2, Pantano Longarini, Tantura F, Bozburun, Serçe Limanı), table 3",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Seagoing merchant ships of 700-1100 cluster at 14-18 m long and about 5 m beam (length to beam about 3:1). Very large ships (30 m) are exceptional: do not show them at Venice."
+        }
+      ],
+      "limits": "A construction-technique survey; sizes are excavators' reconstructions. No Adriatic medieval hull is in the corpus."
+    },
+    {
+      "id": "calaon-2017-lm70-acqua-legno",
+      "citation": "D. Calaon, \"Acqua, legno e forza lavoro: così nacque Venezia / The birth of Venice: water, timber and manpower\", LM70 (2017), pp. 158-185",
+      "url": "https://iris.unive.it/retrieve/e4239ddd-2e6e-7180-e053-3705fe0a3322/2017_LM70_Calaon.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In the 8th-century port of Comacchio, 25-30 large piles (15-20 felled trees) were needed for every 16 m² of piers and wharves; the port is estimated at about 75,000 m².",
+          "locator": "pp. 165, 182",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Landing-stage density: about 1.5-2 piles per m² of deck (piles 0.2-0.3 m thick). A big emporium waterfront is of the order of 7.5 ha of timber decks; a Rialto or Torcello landing is far smaller (D)."
+        },
+        {
+          "claim": "There were no bridges, only rafts, walkways and boats; in the 9th-10th centuries Torcello houses and yards all faced water and were reached by landing stages or banks; people crossed canals to reach their vegetable gardens, church or cemetery.",
+          "locator": "pp. 160-162, 175",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No bridges before 1100 (consistent with the repo notes). Gardens can sit on separate islets across a canal from the houses; each house has its own small landing."
+        },
+        {
+          "claim": "Inland waters needed flat-bottomed boats and banks for towing by draught animals; the system needed rafts, river ferries, piers and places to shelter boats, people and animals.",
+          "locator": "pp. 160, 175",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "On mainland-edge rivers show towpath banks; at landings, sheds for boats (cavane) and rafts/ferries."
+        }
+      ],
+      "limits": "Magazine essay by the excavator; figures for timber use are his calculation."
+    },
+    {
+      "id": "rucco-vianello-vitelli-2017-comacchio-port",
+      "citation": "A. A. Rucco, M. Vianello, D. Vitelli, \"Geostatistical and deterministic predictive methods for a 3D reconstruction of the ancient morphology and the anthropic remains of the early medieval port of Comacchio (Ferrara - Italy)\", Archeologia e Calcolatori 28 (2017), pp. 239-255",
+      "url": "https://www.archcalc.cnr.it/indice/PDF28/14_Rucco_et_al.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 7th-8th-century timber structures at Villaggio San Francesco are of two kinds: in the wet, low parts, walkways and docks of 20-30 cm vertical posts carrying horizontal planks, the deck 20-30 cm above the water level of the time, protruding into the port basins; on higher dry ground, rows of posts with planks at ground level read as building foundations. Over 900 posts were mapped in a 53,900 m² model area.",
+          "locator": "pp. 248-252, figs 7-10",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Landing stage module: plank deck on 0.2-0.3 m posts, deck 0.2-0.3 m above mean water, running out from the bank into a basin; several phases rebuilt in place. Comparison for Torcello and Rialto landings (C)."
+        },
+        {
+          "claim": "Wicker and branch consolidation of the ground is an Adriatic tradition: at Murano ex-Conterie, 6th-9th-century reclamation filled timber boxes (volparoni) with silt and clay, sometimes covered with wicker and branches.",
+          "locator": "pp. 251-252",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Murano was being reclaimed with wattle boxes by the 6th-9th centuries: some reclaimed ground at Murano by c. 840 (extent D)."
+        }
+      ],
+      "limits": "A methods paper; the dock interpretation follows Calaon 2007 and North European parallels. No plank widths or dock lengths given in the text."
+    },
+    {
+      "id": "corro-moine-primon-2015-santilario",
+      "citation": "E. Corrò, C. Moine, S. Primon, \"Reazioni uguali e contrarie. Evoluzione paleoambientale e trasformazioni storiche intorno al monastero dei Sant'Ilario e Benedetto (Dogaletto di Mira)\", Reti Medievali Rivista 16, 2 (2015)",
+      "url": "https://doi.org/10.6092/1593-2214/474",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Fossil alder and ash trunks in growth position, radiocarbon-dated to the 5th-9th centuries, are widespread around Sant'Ilario (Lago dei Teneri, Lago degli Stradoni, Torson di Sopra): a fairly extensive wood stood there in the early Middle Ages. Between the 9th and 12th centuries the lagoon advanced inland and the wood disappeared, perhaps helped by felling.",
+          "locator": "Section 2, figs 5-6, n. 25",
+          "evidence": "dating",
+          "grade": "B",
+          "modelUse": "Mainland edge west of the lagoon (Sant'Ilario, Mira): alder-ash wet woodland in c. 540-c. 840 (C for extent); thinning and turning to marsh by c. 1000-1100."
+        },
+        {
+          "claim": "Before the Brenta diversion (traditionally 1143/1146) the monastery's area was drained by small spring-fed rivers (Una, Clarino, Tergola) that carried little sediment; the Tergola court of Pladano (9th c.) held arable land, woods, meadows, pastures and rights over banks, mills and ports. Boats crossed into the fast route to Venice through a monastery-controlled embankment (12th-c. testimony).",
+          "locator": "Sections 3-4, nn. 52-66",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840-c. 1000: Sant'Ilario sits on a stable river levee among small clear rivers, with fields, meadow, wood and river landings; mills on the rivers. Not a delta yet."
+        },
+        {
+          "claim": "John the Deacon has Doge Pietro Candiano reach the monastery by boat and take horses there; in the later 11th century the marsh 'Ortulis' was reserved for grazing the abbot's horses. A 1178 inquiry shows whole settlements and woods turned to marsh within decades.",
+          "locator": "nn. 53-54, 80",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Sant'Ilario is a boat-to-horse transfer point: a landing with horse pasture on marsh. After c. 1100 show encroaching marsh."
+        }
+      ],
+      "limits": "Most written evidence is 12th century; the early medieval landscape is reconstructed from cores and dated trunks with few samples."
+    },
+    {
+      "id": "saame-venezia-25-san-giorgio-982",
+      "citation": "Doge Tribuno Menio grants San Giorgio to the monk Giovanni Morosini, 20 December 982, Rialto; SAAME, Documenti veneziani: Venezia 25 (ed. Lanfranchi 1968), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-25/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The church of San Giorgio is given with its building, a vineyard joined to it and marshes (vinea ibi coniuncta et paludibus); also the whole lake (lacum) next to the vineyard, where a ducal mill had stood, with its stones still lying there, on which the monk must rebuild a water mill (aquimolum) as before.",
+          "locator": "Text, after note 6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "San Giorgio Maggiore c. 1000: church, a vineyard beside it, marsh around, and a diked lake with a mill (ruined before 982, to be rebuilt). Show one small mill house on the lake bank (form D, presence B)."
+        },
+        {
+          "claim": "The monk had also given two other water mills on the rivus Businiacus to the monastery; their millers owed only their turn of watch at the ducal palace.",
+          "locator": "Text; regesto",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Two mills on the rio Businiaco by 982 (identified by Dorigo with the rio di Ca' Foscari, Dorsoduro). Millers lived at the mills: a mill is a dwelling and a workplace."
+        }
+      ],
+      "limits": "Authenticated copy of 1063 from an intermediate copy. The identification of the rivus Businiacus with the rio di Ca' Foscari is Dorigo's, reported by Bazzani."
+    },
+    {
+      "id": "bazzani-2018-mulini-venezia",
+      "citation": "L. Bazzani, Archeologia e storia dei mulini a Venezia, tesi di laurea, Università Ca' Foscari Venezia, a.a. 2017/2018 (supervisors C. Beltrame, S. Gasparri)",
+      "url": "https://unitesi.unive.it/bitstream/20.500.14247/17709/1/775355-22317.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The commonest lagoon mill was the tide mill (aquimolo): a marsh or mudflat enclosed by banks formed a basin (lacus) that filled and emptied through an opening; the water ran through a channel (forma) onto the wheels, which turned one way on the flood and the other on the ebb. Floating mills on boats (sandones) worked on the river mouths.",
+          "locator": "Ch. 2.3 and 3.2, after Filiasi 1811 and Dorigo",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Tide-mill module: an embanked pond of 1-5 ha (D) with a small timber mill house over a sluice channel in the bank; at river mouths, mills on moored boats."
+        },
+        {
+          "claim": "Documents name a lacus nostri aquimoli in the 1038 Badoer division (the Lacus Badovarorum inside the Grand Canal meander, later split by the rio Marin); a 1075 deed speaks of a lake on the canale Vigano (Giudecca) that was once a salt-pan complex and is now deserted; in 1081 and 1119 former salt-pan basins were turned into mills; a 1078 mill near Campalto had an entrance, exit, drain and landing (introitum, exitum, iaglationem, iunctorium) and a forma. Dorigo dates the large inner lakes to a transgression of the 9th-early 10th century.",
+          "locator": "Ch. 3.2 and 4.1, nn. 128-168",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000-1100: a large lake in the Grand Canal bend (Santa Croce: S. Pantalon, S. Simeon, S. Croce) used for mills, divided by the rio Marin; salt pans and mill ponds swap use on the same diked basins. Each mill has a landing."
+        },
+        {
+          "claim": "No early medieval mill has been excavated in the lagoon; archaeological mill sites listed are undated or later (Buel del Lovo, S. Erasmo, Lovigno Dolce, Ca' Zane, Fusina, Marghera).",
+          "locator": "Ch. 5",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Mill form before 1100 is D throughout."
+        }
+      ],
+      "limits": "Undergraduate thesis relying heavily on Dorigo, Canal and Filiasi; I read the extracted text, not the figures. Lake dating follows Dorigo's transgression model, which is contested."
+    },
+    {
+      "id": "saame-venezia-17-de-arcones-958",
+      "citation": "Doge Pietro III Candiano grants Martino Zancani a salt pan in the ducal fundamentum De Arcones, March 958, Rialto; SAAME, Documenti veneziani: Venezia 17 (ed. Cessi 1942), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-17/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "A company of partners raised salt pans in the ducal marsh and ground called De Arcones; the complex ran from the Murano marsh (palude amurianense) at one end to ducal ground at the other, flanked by the comenzaria (public channel) that goes to Torcello and the comenzaria Barbarani. SAAME calls it the first documentary record of salt pans at Venice in the early Middle Ages.",
+          "locator": "Text; note 2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: a salt-pan complex in the marshes on the Murano side of the channel to Torcello (position C to the island group, D within it), bounded by two public channels."
+        },
+        {
+          "claim": "Salt pans were held in contiguous pairs; each came with its drains (iaglaciones et transiaglaciones), ground strips, entrances and exits, paths and landings (iunctorios). The doge licensed digging earth from ducal ground and mud from the palace marsh to repair the complex, and promised to repair his share of the embankments (aggeres).",
+          "locator": "Text; notes 3, 6-7",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Salt-pan complex has earth banks built and patched with local mud, paths along the banks and small landings. Borrow pits and dug marsh around it."
+        }
+      ],
+      "limits": "Fourteenth-century partial copy of a lost copy. The site of De Arcones is not located beyond its bounds."
+    },
+    {
+      "id": "saame-venezia-29-chioggia-991",
+      "citation": "Pietro Morosini Teodosio sells five salt pans at Chioggia Minore to the abbot of San Michele Arcangelo of Brondolo, April 991, Rialto; SAAME, Documenti veneziani: Venezia 29 (ed. Lanfranchi Strina 1981), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-29/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Five salt pans in the monastery's fundamentum at Chioggia Minore (Sottomarina) were sold for 25 mancusi with their parts: lidas et virgas et secundas et geminos, shares of the argeles (banks), morarie (first basins) and scanno (loading bank), paths, entrances and exits, landings (iunctorios) and drains.",
+          "locator": "Text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "By 991 the full salt-pan layout Hocquet describes from later documents already existed: outer dike, secondary dike, first basins, loading bank, landings. Use the Hocquet module for c. 1000 complexes."
+        }
+      ],
+      "limits": "Authenticated copy of 1141 from an original now in Nuremberg."
+    },
+    {
+      "id": "saame-venezia-35-loreo-999",
+      "citation": "Inhabitants of Loreo renounce claims to ducal property, [999] May, Rialto; SAAME, Documenti veneziani: Venezia 35 (ed. Cessi 1942), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-35/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ducal property at Loreo comprised the marsh called Cirnas, the canal Seruna, a tumba (raised mound) with its lands, the seashore and the woods on it, and Fossone; the local people had claimed them as common land.",
+          "locator": "Text; note 2",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Southern edge (outside the scene): coastal woods on the lido and raised mounds (tumbae) in marsh are distinct land classes c. 1000."
+        }
+      ],
+      "limits": "Contains interpolations made for a forged diploma (SAAME note 1); the property list is not among the flagged passages."
+    },
+    {
+      "id": "forti-2025-paleobotanica-lagunare",
+      "citation": "A. Forti, Indagini paleobotaniche su resti vegetali da contesti archeologici lagunari, PhD thesis, Università Ca' Foscari Venezia (PON 2014-2020 doctoral grant), deposited in ARCA",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Across seven lagoon sites, the mixed oak-hornbeam lowland forest dominates the wood record; from late antiquity to the early Middle Ages oak declines while edible-fruit trees rise, and hygrophilous wood (alder, willow, poplar, elm) becomes more frequent in the early Middle Ages, suggesting wetter conditions with fresh-water ponds.",
+          "locator": "Conclusioni; ch. 5",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Tree cover near settlements c. 700-c. 840: fruit trees (peach, plum, apple, pear, walnut, hazel), with alder-willow-poplar on wet ground; oak woods are mainland, not island, vegetation."
+        },
+        {
+          "claim": "Early medieval Olivolo (San Pietro di Castello) gave abundant fruit remains: 107 peach stones in three size classes (probably three cultivars), plums, grape pips mostly of domestic vine (some wild), cornelian cherry, chestnut, almond, walnut, hazel; stone pine cones, scales and charcoal indicate pines growing on the site; carbonised millet and a little sorghum. At Torcello peach stones are very numerous in 8th-century levels (1961-62 excavations), and the 2012-18 trenches gave three wheat grains (8th c.) and one peach stone.",
+          "locator": "Ch. 4.10-4.11, 5.1.3, tab. 20, fig. 76",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Olivolo c. 700-c. 840: fruit trees (peach, plum, cornelian cherry) and vines round the houses, with a few stone pines (Pinus pinea) as landmark trees. Torcello likewise peaches and vines."
+        },
+        {
+          "claim": "The author proposes promiscuous cultivation on the islands, with vines trained on live fruit-tree supports (arbustum, 'vite maritata') and pigs kept among the orchards; cereals found in late-antique contexts were probably imported because island soils were unsuitable, though cereal pollen at Jesolo suggests on-site processing.",
+          "locator": "pp. around 'vite maritata' discussion; Conclusioni",
+          "evidence": "comparison",
+          "grade": "C",
+          "modelUse": "Garden-orchard plots: vines climbing fruit trees in rows, not trellised vineyards; small pig pens. No cereal fields on the islands (C)."
+        },
+        {
+          "claim": "Torcello Area 5000 had a timber jetty from the end of the 6th century and a stone quay with a porticoed warehouse in the late 6th-early 7th century, abandoned by the mid-8th century under marine ingression; Area 1000 had a 7th-century timber waterfront filled with soil, brick and amphora sherds, replaced in the same century by a stone quay; 8th-early 11th century a glass-annealing kiln under a shelter; 11th-13th-century two-room houses round a well-court facing the canal, each yard bounded by drainage gullies and boundary stones.",
+          "locator": "Ch. 4.11.1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Waterfront sequence for Torcello: timber jetty (c. 540-c. 700), stone quay (c. 700), abandoned or flooded by c. 840; workshop yards c. 840-1000. Repeats Calaon's phasing."
+        }
+      ],
+      "limits": "Doctoral thesis; the extracted text is partly out of order and some tables did not render. Olivolo results combine the author's revision of De Marchi's earlier identifications; early medieval date ranges are broad."
+    },
+    {
+      "id": "dorigo-1995-edifici",
+      "citation": "W. Dorigo, \"Le espressioni d'arte: gli edifici\", in Storia di Venezia, II, L'età del Comune, Istituto della Enciclopedia Italiana, Roma 1995 (Treccani online text)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "About forty parishes rose round the meander of the rivus altus in the 8th-10th centuries on roughly 300 ha, an average of about 75,000 m² each, far from fully built: houses, gardens, vineyards, boatyards (cantieri), the church with its campo, cemetery and cultivated ground, plus rivi, ponds (piscine) and a few paths.",
+          "locator": "Section on ecclesiastical architecture, parish areas",
+          "evidence": "estimate",
+          "grade": "C",
+          "modelUse": "Parish-unit land budget for c. 1000-1100: about 7.5 ha each, of which a minority is built; the rest is garden, vineyard, yard, boatyard, campo, cemetery, ponds and creeks."
+        },
+        {
+          "claim": "12th-13th-century acts record at least about sixty piscinae and piscariae inside the city: mostly shallow hollows a few decimetres deep shaped by early settlers into elongated blind water inlets, some later joined up to become rivi. Rivi and early bridges (a few raised planks) were private, often named after the owning family. The Lacus Badovariorum between S. Giacomo dell'Orio and the Frari still survived in part in Paolino's plan.",
+          "locator": "Section on urban form, nn. 13-16",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Between houses c. 1000: many small blind water inlets (piscine) 10-40 m long (D), a few decimetres deep, ending in reeds; private creeks with plank footbridges are the exception, ferries and boats the rule."
+        },
+        {
+          "claim": "The basic plot is a rectangle with one front on the Canal or a rivus: modest building at the front, gardens behind, a court, one or two calli on the long sides, a bank (ripa) on the front; a landing (junctorium ad naves jungendas), stepped bank and often a cavana, an arched boat shed bringing a boat into the house; a drain outlet (jaglacio) on the water. Gardens and vineyards were frequent even along the Canal (e.g. 1115 S. Giuliano: stone solarium on the bank, timber and stone buildings, garden, cavana, oven).",
+          "locator": "Section on houses, nn. 81-88, 115",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Waterfront per plot: a 2-4 m timber landing or stepped bank, a cavana (boat shed) on larger plots, a drain mouth; gardens behind. Plot module about 17.8 x 26.6 m (60 x 90 Roman feet) or 17.8 x 17.8 m."
+        },
+        {
+          "claim": "Before the Arsenale the area was degraded ground with a lacus and two mills; at Rialto, great families' timber or stone houses stood among gardens and empty ground at very low building density into the 12th century.",
+          "locator": "Sections on Rialto market and Arsenale",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "East Castello c. 1100: a lake with two mills. Rialto c. 1000-1100: low density, gardens and empty plots between houses."
+        }
+      ],
+      "limits": "Mostly 11th-13th-century documents read back to earlier phases; the 300 ha and forty-parish figures are Dorigo's estimates for the 8th-10th centuries. Already cited elsewhere in the repo."
+    },
+    {
+      "id": "agazzi-2023-rialto",
+      "citation": "M. Agazzi, \"The Medieval Rialto: The Transformation of an Area in the Developing City\", in M. Agazzi, G. Guidarelli, M. Pilutti Namer, Layers of Venice: Architecture, Arts and Antiquities at Rialto, Edizioni Ca' Foscari, Venezia 2023, pp. 3-16 (CC BY 4.0 text)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 1051 Gradenigo division at Rialto split a large property into four long narrow strips whose short sides on the Rivoalto canal totalled 78 feet (over 23 m), with shops, multi-storey buildings, dwellings, empty plots, a vegetable garden and a vineyard, reached by private and shared calli and from the canal and the rio di San Giovanni.",
+          "locator": "pp. 4-6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Rialto bank c. 1000-1100: narrow strip plots about 6 m wide on the canal, mixed with a garden and a vineyard; access by water on two sides."
+        },
+        {
+          "claim": "In 976 the bodies of the doge and his son were taken in a small boat (exigua nave) to the macelli forum; until the 13th-century bridge (before 1264), ferries and barges carried people and goods across the Grand Canal at Rialto. Early inner rii linked the ducal palace to the interior: Minutolo (rio di San Moisè), Batario and rivo Curtis (rio della Canonica).",
+          "locator": "pp. 4, 7-11",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "No bridge at Rialto in any edition before 1100: show a ferry crossing with small boats at the slaughter-market bank. Show the named rii (Batario, Minutolo, Curtis) as working canals c. 1000."
+        }
+      ],
+      "limits": "A chapter mainly on the 12th-14th centuries, relying on Dorigo 2003. Already cited elsewhere in the repo."
+    },
+    {
+      "id": "john-deacon-monticolo-1890",
+      "citation": "Giovanni Diacono, Cronaca veneziana (Istoria Veneticorum, c. 1000-1008), ed. G. Monticolo, Cronache veneziane antichissime, I, Fonti per la storia d'Italia 9, Roma 1890 (Internet Archive scan)",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Venetian fleets are counted in tens: warships against the Slavs in 839; sixty warships (sexaginta bellicosas naves) sent to Taranto c. 840; thirty ships under Doge Orso to Grado (pp. 122); twelve ships under Pietro I Candiano in 887; thirty-three ships 'which the Venetians call gumbariae' against the Narentans in 948; six ships to Croatia in 996; ten ships loaded with men c. 1000. For the 959 restoration of Pietro IV almost 300 ships were prepared.",
+          "locator": "pp. 113-114, 122, 128, 136, 138, 153, 158",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Ship counts: a whole Venetian war fleet is 10-60 vessels; 300 is an exceptional mobilisation of every boat in the duchy. A normal day at Rialto or Torcello would show a small fraction of this (see note for the derived range)."
+        },
+        {
+          "claim": "About 852-853 the dukes built two warships 'such as had never been at Venice before', called in Greek zalandriae (chelandia).",
+          "locator": "p. 115",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "c. 840 scene: no chelandia yet; from the 850s, one or two large oared warships may be shown in later editions (form after Byzantine galleys, D)."
+        },
+        {
+          "claim": "Venetian merchant ships returning from Sicily and elsewhere were seized by Saracens at the mouth of the Adriatic (c. 840s); seven Venetian ships loaded with goods lay in the Po port called Primarius (c. 959); the Hungarians (899-900) entered the Venetian lagoons with horses and hide boats (pelliciis navibus).",
+          "locator": "pp. 114, 130, 137",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "Merchant ships sail in small groups (about 5-10). Hide boats belong to the raiders, not to the Venetian scene."
+        },
+        {
+          "claim": "In 996-1000 Doge Pietro II Orseolo sent decorated ships to meet Otto III, one of which excelled the rest in size and beauty.",
+          "locator": "p. 154",
+          "evidence": "chronicle",
+          "grade": "B",
+          "modelUse": "A ducal ceremonial ship existed c. 1000: one larger decorated oared vessel near the ducal palace (form D)."
+        }
+      ],
+      "limits": "Chronicle written c. 1000-1008 by a ducal chaplain; counts for the 9th century are retrospective. Ship types other than gumbaria and zalandria are not named or described. Page numbers from the OCR of Monticolo's edition."
+    },
+    {
+      "id": "camuffo-2025-gondola",
+      "citation": "D. Camuffo, \"Nuovi approfondimenti sulle origini della Gondola Veneziana, e il suo antico uso militare\", Méditerranée (online, 27 May 2025), Paleoenvironment, Geoarchaeology, Historical Geography",
+      "url": "https://doi.org/10.4000/142io",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The name gondola first appears in a 1094 edict of Doge Vitale Falier to the people of Loreo (after Du Cange); its form at that date is unknown. The author derives the gondola from the cymbula, the Roman flat-bottomed small boat used in the north Adriatic lagoons from Ravenna to Altino, symmetrical bow and stern.",
+          "locator": "Abstract; section on origins",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 1100: small flat-bottomed, double-ended rowing boats may be labelled gondola; do not give them the later asymmetric hull, iron prow or felze. Before 1094 the name is unattested; use generic small boats."
+        }
+      ],
+      "limits": "The 1094 reference is taken from Du Cange, not from a re-read of the edict; the cymbula descent is the author's interpretation."
+    },
+    {
+      "id": "calaon-sainati-granzo-2014-torcello-scavata-2",
+      "citation": "D. Calaon, C. Sainati, A. Granzo, 'La sequenza e le fasi archeologiche dello scavo' (ch. 2.3), in D. Calaon, E. Zendri, G. Biscontin (eds), Torcello scavata. Patrimonio condiviso 2, Regione del Veneto, Venezia 2014",
+      "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In Area 1000, before the first human presence of the second half of the 6th century, the inner part of the islet seems to have been farmed: the top of a 2 m core held many grape pips, read as a vineyard. The islet was separated from the rest of Torcello by a shallow canal until the Middle Ages.",
+          "locator": "pp. 68-70 (2.3.3.1)",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "421-c. 540 at Torcello: a small vineyard on the higher ground of an islet is attested (dating loose). Islets separated by shallow canals."
+        },
+        {
+          "claim": "In the 7th century a timber waterfront of vertical piles, packed with silt and large fragments of brick and amphora, widened the walkable island by about 2 m northwards; a further 50-60 cm advance in the 7th century added a stone-reinforced quay on timber piles. In Area 5000 a Roman timber pier (clay fill held by a timber bank and horizontal planking) was later replaced by a stone quay of reused marly limestone laid on 30-40 cm of caranto clay brought from the lagoon edge.",
+          "locator": "pp. 55-57, 70-72",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Bank forms: (1) timber pile revetment with rubble-and-silt backfill, each rebuild pushing the bank 0.5-2 m into the canal; (2) stone quay on imported clay at the church landing. Banks step out over time: the c. 840 bank lies 2-3 m beyond the c. 600 one."
+        },
+        {
+          "claim": "In the reorganisation of Period VII (late 9th or early 10th to end of 11th c.) a large cistern-pit about 25 x 40 m and 2.1 m deep, lined with clean clay, was dug at the centre; the bank was pushed at least 2.5 m north; plots were bounded by small drainage ditches and upright stones. The 25 × 40 m extent is larger than the 20 × 15 m trench, so it is extrapolated; the published 350 m³ of sand at 2.1 m depth fits an inverted pyramid of about 450–500 m² at the top. Dating: Period VII as published in 2014; the excavators' revised sequence, reported in Forti's thesis (§4.11.1.5), puts these houses in the 11th–13th century, so the date is contested.",
+          "locator": "pp. 72-75",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 1000 Torcello: a 25 x 40 m open well-court (campiello) per house group; plot boundaries as narrow ditches with marker stones."
+        },
+        {
+          "claim": "In the 18th-20th centuries the excavated areas became vineyards and then hog-backed vegetable beds drained by small channels against salt high water; the soil was largely imported.",
+          "locator": "pp. 59, 76-77",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Later practice only: do not copy modern hog-back beds into early scenes without other evidence."
+        }
+      ],
+      "limits": "Preliminary report (closed May 2013); some chronologies later revised (Forti thesis). Already cited elsewhere in the repo."
+    },
+    {
+      "id": "lucarini-beltrame-costa-2026-gis-laguna",
+      "citation": "C. Lucarini, C. Beltrame, E. Costa, \"Un GIS per la conoscenza della laguna di Venezia in età romana e altomedievale\", in G. Volpe (ed.), Paesaggi storici, tradizioni e identità culturali, Edipuglia, Bari 2026 (Adrias 29), ch. 12",
+      "url": "https://edipuglia.eu/paesaggi_storici/12.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Surveys in the northern lagoon (canals Rigà, dei Bari, San Felice, Scanello) documented embankment structures known as 'argini-strada', 3-4 m wide and many tens of metres long, of reused amphorae, stones and bricks held between pile rows dated to the Roman imperial period; their function is still unclear. A well-cistern at Ca' Ballarin had a 1st-century pier of pozzolanic concrete on piles.",
+          "locator": "pp. 2-4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "421-c. 540 northern lagoon: low rubble-and-amphora embankments 3-4 m wide on pile rows may survive as raised causeway strips through marsh (position from the GIS, D outside surveyed points)."
+        }
+      ],
+      "limits": "Mostly Roman; the early medieval layer of the GIS is described, not mapped in the text. No dates after the Roman period for the embankments."
+    },
+    {
+      "id": "di-lenardo-2025-san-marco-4d",
+      "citation": "I. di Lenardo, B. Vaienti, P. Guhennec, Y. Ubelmann, I. Bianchi, \"Reconstructing Saint Mark's Square in Venice: A 4D Model with Point Cloud Integration for Analyzing Historiographical Hypotheses\", Heritage 8 (2025), 75",
+      "url": "https://www.mdpi.com/2571-9408/8/2/75",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The early San Marco area was a hydrographic system of several channels and pools; the Rio Batario crossed the later square about 60 m from the basilica, as the north-south extension of the present Rio della Zecca, and was probably filled in 1172; early churches commonly faced a canal.",
+          "locator": "Sections 3.1-3.2, fig. 1",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840-c. 1100: an open rio (Batario) across the future Piazza about 60 m west of the church, with pools beside it; width not given (D)."
+        }
+      ],
+      "limits": "A digital-reconstruction paper resting on 19th-century surveys and secondary literature; gives no canal width."
+    },
+    {
+      "id": "capovilla-et-al-costanziaco",
+      "citation": "M. Capovilla, U. Gri, C. Rossi, A. Rosso, S. Zilio, \"Rilevamento di palificazioni in ambiente lagunare: il sito altomedievale, oggi scomparso, di Costanziaco\", in A. Rosso, Introduzione all'archeologia delle acque, 2nd ed., pp. 158-164 (web reprint, archeosub.it)",
+      "url": "https://www.archeosub.it/articoli/laguna/costanziaco.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "On the west flank of the canal La Dolce (old bed of the Sile), pile alignments of the bank enclosure (conterminazione) of early medieval Costanziaco run in a band about 15 m wide for over 200 m, north-south, ignoring the present channel, which then lay about 10 m further east. Over 400 piles 50-400 mm in diameter, mostly with bark, stand in several rows, with horizontal timbers held against them; amphorae, bricks, soapstone and coarse ware lie among them. A horizontal timber of the outer row gave 1295 ± 58 BP, an uncalibrated date: \"about AD 655\" is simply 1950 − 1295, and no calibrated range is published in the source read.",
+          "locator": "Situazione archeologica",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Island-edge revetment c. 700-c. 840: several parallel rows of unbarked round piles (5-40 cm) with horizontal logs laid behind them, in a band up to 15 m wide along the channel; rubble and sherds in the fill."
+        },
+        {
+          "claim": "The present canal La Dolce is about 50 m wide and up to 6 m deep, flanked by salt marsh and shallows; Costanziaco had seven churches and four islands in two groups.",
+          "locator": "Introduction",
+          "evidence": "survival",
+          "grade": "C",
+          "modelUse": "Main northern lagoon channels (former river beds) of the period: 40-60 m wide (C, modern width with the bank 10 m shifted)."
+        }
+      ],
+      "limits": "Survey report from the 1980s-90s reprinted on a diving association website; the single radiocarbon date is uncalibrated in the text; modern canal dimensions."
+    },
+    {
+      "id": "taivan-2003-parco-laguna",
+      "citation": "G. Tavan, \"Ora ci sono le condizioni per un parco archeologico/naturale della Laguna di Venezia\", Il Gazzettino, 9 January 2003 (reprinted on archeosub.it)",
+      "url": "https://www.archeosub.it/articoli/laguna/lgnparco.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The lagoon holds nearly 300 submerged and semi-submerged archaeological sites; sample sites include a Roman pier foundation at Fusina, pile embankments with many amphorae in the canale Bossolaro, and walls at Ca' Ballarin near Lio Piccolo.",
+          "locator": "I siti campione",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Pile-and-amphora embankments are a recurring lagoon structure; sites exist but most are not dated or mapped publicly."
+        }
+      ],
+      "limits": "Newspaper article; no dates or dimensions for individual structures."
+    },
+    {
+      "id": "housley-ammerman-mcclennen-2004",
+      "citation": "R. A. Housley, A. J. Ammerman, C. E. McClennen, \"That sinking feeling: wetland investigations of the origins of Venice\", Journal of Wetland Archaeology 4 (2004), pp. 139-153 (Royal Holloway repository copy)",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At San Francesco del Deserto a boat with oak ribs, a lime-wood (Tilia) hull and dogwood or cornelian-cherry pegs was dated AD 425-550; below it, vertical and horizontal poles are read as an enclosure or simple wharf of the same age. Late 4th- to early 6th-century palisades on the seaward bank used alder for small uprights and oak and elm for horizontal planking, with broken amphorae (some from Gaza) as fill or breakwater.",
+          "locator": "pp. 147-148, fig. 4",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "421-c. 540 boat: small pegged plank boat (lime hull, oak ribs). Bank form: rows of thin alder posts with oak or elm planks laid horizontally behind, amphora sherds as fill; renewed many times on the exposed side."
+        },
+        {
+          "claim": "Spring tidal range was about 80-100 cm; floors were built at least 100 cm above contemporary mean sea level. Small boats could reach most of the lagoon except at extreme low tide; larger boats and seagoing ships were confined to the deeper channels. Before the 9th century the lagoon offered fishing, fowling and salt, but apart from reeds and trees along creek banks few building resources.",
+          "locator": "pp. 141-143",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Ships keep to the deep channels; tidal flats show small boats only. Trees occur along creek banks; reeds everywhere."
+        },
+        {
+          "claim": "Torcello middens of the early phases held abundant millet and cereal bran (wheat/rye, barley) with hazelnut, walnut, stone pine, possible chestnut, sloe, grape and fig; the authors think most were imported to the island, though not from far.",
+          "locator": "pp. 149-151",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Diet evidence does not imply fields on the island; keep cereal fields off the islands."
+        }
+      ],
+      "limits": "A review article; boat dimensions are not given. Already cited elsewhere in the repo."
+    },
+    {
+      "id": "pulak-ingram-jones-2015-yenikapi",
+      "citation": "C. Pulak, R. Ingram, M. Jones, \"Eight Byzantine Shipwrecks from the Theodosian Harbour Excavations at Yenikapı in Istanbul, Turkey: an introduction\", International Journal of Nautical Archaeology 44.1 (2015), pp. 39-73",
+      "url": "https://doi.org/10.1111/1095-9270.12083",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Estimated sizes of the INA Yenikapı wrecks: YK 11 (early 7th c.) round ship 11.23 x 3.76 m, about 8 t cargo; YK 23 (late 8th-early 9th c.) 15 x 5 m; YK 14 (early 9th c.) 14.65 x 3.4 m; YK 5 (10th c.) 14.5 x 5 m; YK 1 (10th c.) 10 x 3.5 m; the galleys YK 2 (9th or 10th c.) and YK 4 (early 10th c.) about 30 x 4 m.",
+          "locator": "Table 1; pp. 47-59",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Harbour-mix type references: small coasters 10-12 x 3.5-4 m (8 t), medium merchantmen 14-15 x 3.5-5 m, war galleys about 30 x 4 m. Use the small and medium types for most ships at Rialto and Torcello; one or two galleys only after c. 850 (John the Deacon's zalandriae)."
+        }
+      ],
+      "limits": "Constantinople harbour, not the Adriatic; preliminary reconstructions."
+    },
+    {
+      "id": "cassiodorus-variae-12-24-hodgkin",
+      "citation": "Cassiodorus, Variae XII.24, letter to the maritime tribunes (c. 537-538), in T. Hodgkin (trans.), The Letters of Cassiodorus, London 1886 (Project Gutenberg edition)",
+      "url": "https://www.gutenberg.org/files/18590/18590-h/18590-h.htm",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The tribunes' scattered homes stand amid the waters on ground made firm by twisted and knotted osier-work; the inhabitants live chiefly on fish; their whole effort goes into salt-works, rolling cylinders instead of ploughing or reaping; their ships are tethered like beasts of burden to their walls; on inland routes the boats are hauled by ropes from the bank.",
+          "locator": "Book XII, letter 24 (Hodgkin pp. 516-518)",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "c. 540: wattle-revetted house mounds, boats moored against house walls, salt-works with rollers, no ploughland. Applies to the maritime Venetia generally, not to a located site."
+        }
+      ],
+      "limits": "Rhetorical letter; Dorigo and others question whether it describes the Venetian lagoon specifically (see early-421-540 note). Already cited elsewhere in the repo."
+    },
+    {
+      "id": "pactum-lotharii-840-fim",
+      "citation": "Pactum Lotharii, 840, Pavia; Fontes Istrie medievalis, vol. 2, doc. 840_PL (collated edition of the Liber Blancus and Codex Trevisaneus copies)",
+      "url": "https://fontesistrie.eu/840_PL",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Chapter 24 lets the people of Rialto, Murano, Malamocco, Albiola, Torcello and the Commanenses go on cutting wood where they had cut it for thirty years, by river or by sea, and reopens rivers they had used in the Treviso territory. Chapter 25 lets the people of Equilo cut trees that bear no fruit between the bank of San Zeno and the fossa of Metamauro and Gentio, carrying it by cart or on their necks, forbids entering the Gentio ditch with a ship, and lets their stock graze there. Chapter 28 lets their flocks graze up to the boundary between the Piave maggiore and the Piave secca.",
+          "locator": "Chapters 24-25, 28",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 840: timber and firewood come from mainland woods by boat; the lagoon islands have no woodland worth the name. Herds and flocks graze on the mainland edge (Equilo, Cittanova), not in Rialto."
+        },
+        {
+          "claim": "Herds of mares and herds of wild (untamed) pigs are named as property that may not be seized as pledges (ch. 21); river tolls (ripaticum) and crossings follow old custom (ch. 17).",
+          "locator": "Chapters 17, 21",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Horse herds and free-ranging pigs belong to the mainland edge scenes."
+        }
+      ],
+      "limits": "Original lost; 14th- and c. 1500 copies. Already cited elsewhere in the repo for the place list."
+    },
+    {
+      "id": "calaon-2018-engramma-pieno-vuoto",
+      "citation": "D. Calaon, \"Pieno/vuoto a Torcello e la Venezia delle origini\", La Rivista di Engramma 155 (2018)",
+      "url": "https://engramma.it/eOS/index.php?id_articolo=3385",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The space round Torcello that now looks empty was navigable water full of activity: fish ponds, salt pans and embankments (peschiere, saline, argini); the walkable ground was full of houses, shops and workshops, and the water further filled with ships and boats with tall sails and mooring structures; the only open spaces were church interiors and forecourts.",
+          "locator": "Sections on Torcello and on timber",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not leave the water round a c. 1000 island empty: diked ponds and salt pans, fish fences, landings and moored boats."
+        }
+      ],
+      "limits": "Interpretive essay; no dimensions or counts. Owned by the houses-and-building theme; cited here for water use."
+    },
+    {
+      "id": "gelichi-moine-2012-ammiana",
+      "citation": "S. Gelichi, C. Moine et al., \"Isole fortunate? La storia della laguna settentrionale di Venezia attraverso lo scavo di San Lorenzo di Ammiana\", Archeologia Medievale XXXIX (2012), preview pages",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2012/12/archeologia-medievale-XXXIX-anteprima.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 11th-12th-century leases of the San Lorenzo di Ammiana parish describe a markedly rural but densely used lagoon landscape: mills and tumbae (mounds used as landmarks) structured space; ponds were divided everywhere by grisiole (reed screens) marking fish-rearing waters; the dry land was intensively cultivated as vineyard or garden or used for fowling; an 'old bridge' (ponte vetere) linked San Lorenzo to the 'orti' of Ammiana (Santa Cristina).",
+          "locator": "Section 3, p. 11, n. 11",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Northern lagoon c. 1000-1100: islands under vines and gardens, surrounding ponds subdivided by reed screens, a mill or two, raised mounds as markers; one plank footbridge between two adjacent islets is attested (Ammiana)."
+        },
+        {
+          "claim": "San Lorenzo di Ammiana was larger in late antiquity and the Middle Ages and was the centre of an archipelago with Santa Cristina, La Salina and Motta dei Cunicci; now reachable only by shallow-draught boats.",
+          "locator": "p. 11",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Ammiana island group: four islets including one named La Salina (salt pans)."
+        }
+      ],
+      "limits": "Preview only (9 pages); the documents are mostly 12th century (Lanfranchi 1969). Already cited elsewhere in the repo."
+    },
+    {
+      "id": "falco-2003-archeomedia-venezia-romana",
+      "citation": "M. Falco (ed.), \"Venezia romana: ruderi di ville romane sotto il fango e una salina davanti a San Marco\", Archeomedia, 23 September 2003 (quoting A. Rosso, Archeologia Viva, October 1982)",
+      "url": "https://www.archeomedia.net/venezia-romana-ruderi-di-ville-romane-sotto-il-fango-e-una-salina-davanti-a-san-marco/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "421",
+        "c540"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "About thirty embankments of timber and rubble, the longest 140 m, have been recorded in the northern lagoon with Roman material; hollowed-log devices with a slot for a cross-board (one from near Santa Cristina, 3.10 m long, 0.75 m wide, 30 cm deep inside, radiocarbon 1900 ± 200 BP) lay obliquely across channels and are guessed to be sluices for farming or salt-pan maintenance. Structures found in 1816 before San Giorgio were attributed to a Roman salt pan.",
+          "locator": "Last sections",
+          "evidence": "synthesis",
+          "grade": "D",
+          "modelUse": "Treat the 'Roman salt pan before San Marco' as rejected (Hocquet: stone paving is useless in a salt pan). Hollowed-log sluices are a plausible small fitting in dike banks (Roman date; for 421 only)."
+        }
+      ],
+      "limits": "Popular article reworking older diver reports; the salt-pan claim is explicitly refuted by Hocquet 1992. Already cited elsewhere in the repo."
+    },
+    {
+      "id": "saame-venezia-19-timber-971",
+      "citation": "Promise of the Venetians to Doge Pietro IV Candiano not to carry arms or ship timber to the Saracens, July 971, Rialto; SAAME, Documenti veneziani: Venezia 19 (ed. Cessi 1942), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-19/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The Venetians promise not to carry elm, planks (asseres), oars (remos), shafts or other ship timber to Saracen lands, only ash boards five feet long and half a foot wide and bowls and dishes of white poplar; three ships already fitted out, two for al-Mahdiyya and one for Tripoli, were licensed to sail with permitted goods. The document refers to 'our port of Venice'.",
+          "locator": "Text; regesto; note 7",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: seagoing merchant ships leave Venice in small groups (here three); shipbuilding timber (elm, planks, oars) is traded, so timber stacks and boatyards belong on the waterfront."
+        }
+      ],
+      "limits": "Copy of the early 16th century from a 14th-15th-century copy."
+    },
+    {
+      "id": "saame-venezia-36-treviso-1000",
+      "citation": "Bishop Rozo of Treviso leases to Doge Pietro II Orseolo a third of the toll and ripaticum of the church's port on the Sile, three storehouses and land for salt shops, [1000]; SAAME, Documenti veneziani: Venezia 36 (ed. Cessi 1942), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-36/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The doge obtained three storehouses (mansiones) and land for sale points (stationes) at the Treviso river port, with salt of the duchy free of toll up to 300 modii; the bishop takes at most a fortieth of other goods.",
+          "locator": "Regesto and text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "c. 1000: salt leaves the lagoon by river barge in quantity; salt stores (salaria) and loading banks belong beside lagoon salt pans."
+        }
+      ],
+      "limits": "Copy of the early 16th century; date 1000-1001 disputed (Cessi, Rösch)."
+    },
+    {
+      "id": "saame-venezia-21-capodistria-977",
+      "citation": "Renewal of the pact between Capodistria and Doge Pietro I Orseolo, 12 October 977; SAAME, Documenti veneziani: Venezia 21 (ed. Cessi 1942), with historical notes",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-21/",
+      "access": "full",
+      "language": "la",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Capodistria promised, as before, a yearly render of 100 amphorae of wine to the doge.",
+          "locator": "Regesto; text",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Wine came into Venice from Istria by sea; lagoon vineyards were not the main supply. Keep vineyards to small plots."
+        }
+      ],
+      "limits": "Fourteenth-century copy; a political render, not a trade volume."
+    }
+  ]
+}
