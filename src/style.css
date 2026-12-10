@@ -1690,6 +1690,10 @@ dialog input {
   .brand-mark {
     display: none;
   }
+  /* Survey editions show four views; tighter padding keeps them clear of Share. */
+  .segments button {
+    padding: 0 4px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   * {
