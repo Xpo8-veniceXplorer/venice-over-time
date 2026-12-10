@@ -1785,12 +1785,32 @@ dialog input {
   display: none;
 }
 @media (max-width: 760px) {
+  /* Two rows: the title, language and research menu, then the view switch with Share and
+     Contribute under the research menu, so the title keeps its full width. */
   .mast {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+  .mast-actions {
+    display: contents;
+  }
+  #lang {
+    grid-area: 1 / 2;
+  }
+  .docs-menu {
+    grid-area: 1 / 3 / 2 / 5;
+  }
+  .docs-menu summary {
+    display: flex;
   }
   .mast .segments {
-    grid-column: 1 / -1;
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  #share {
+    grid-area: 2 / 3;
+  }
+  .mast-actions .contribute {
+    grid-area: 2 / 4;
   }
   .brand > div {
     min-width: 0;
@@ -2295,6 +2315,11 @@ dialog input {
   color: var(--muted);
   font-size: 0.72rem;
 }
+@media (max-width: 1040px) {
+  .docs-menu summary .icon:last-child {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
   /* On a phone the menu spans the header instead of hanging off the button. */
   .docs-menu {
@@ -2304,18 +2329,6 @@ dialog input {
     left: 8px;
     right: 8px;
     width: auto;
-  }
-  .docs-menu summary .icon:last-child {
-    display: none;
-  }
-  /* The label leaves the layout but stays the button's spoken name. */
-  .docs-menu summary span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 }
 
