@@ -5,7 +5,7 @@ import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
-import { churchReadings } from './state.js'
+import { defaultChurchReading } from './state.js'
 
 // Relief for the lagoon editions before 900 in the 3D view. Each cell of the lagoon model
 // stands at its schematic surface above the edition's water. Water and the flats under it lie
@@ -69,22 +69,31 @@ export function reliefCells(eraId, water) {
   return cells
 }
 
+/**
+ * The reading a scene draws: the church reading and the edition's alternative reading, as
+ * earlySiteFeatures takes them. Each reading stands its own volumes on terraces.
+ * @typedef {{reading?: string, arcades?: string}} Readings
+ */
+
+/** @param {Readings} readings */
+const readingKey = ({ reading = defaultChurchReading, arcades = '' } = {}) => [reading, arcades].filter(Boolean).join('+')
+
 /** @type {Map<string, Float32Array>} */
 const drawn = new Map()
 
 /**
  * The relief height in metres at a point as MapLibre draws it from zoom 14 up: it reads pixel i
  * of a tile at i / 512 of the tile and blends the four pixels around the point.
- * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number[]} lngLat
+ * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number[]} lngLat @param {Readings} [readings]
  */
-export function reliefHeight(eraId, water, [lng, lat]) {
+export function reliefHeight(eraId, water, [lng, lat], readings = {}) {
   const scale = 2 ** maxzoom * tileSize
   const fx = mercatorX(lng) * scale
   const fy = mercatorY(lat) * scale
   const pixel = (/** @type {number} */ px, /** @type {number} */ py) => {
-    const key = `${eraId}/${water}/${Math.floor(px / tileSize)}/${Math.floor(py / tileSize)}`
+    const key = `${eraId}/${water}/${readingKey(readings)}/${Math.floor(px / tileSize)}/${Math.floor(py / tileSize)}`
     if (!drawn.has(key)) {
-      drawn.set(key, reliefTile(eraId, water, maxzoom, Math.floor(px / tileSize), Math.floor(py / tileSize)))
+      drawn.set(key, reliefTile(eraId, water, maxzoom, Math.floor(px / tileSize), Math.floor(py / tileSize), tileSize, readings))
       if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
     }
     return drawn.get(key)[(py % tileSize) * tileSize + px % tileSize]
@@ -100,23 +109,23 @@ export function reliefHeight(eraId, water, [lng, lat]) {
 /**
  * The ground under an extrusion's outer ring, at the mean of its points as MapLibre places it,
  * leaving out the point that closes the ring.
- * @param {string} eraId @param {'low' | 'working' | 'high'} water
+ * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
  * @returns {(ring: number[][]) => number}
  */
-export function footprintGround(eraId, water) {
+export function footprintGround(eraId, water, readings = {}) {
   return ring => {
     const [first, last] = [ring[0], ring.at(-1)]
     const points = ring.length > 1 && first[0] === last[0] && first[1] === last[1] ? ring.slice(0, -1) : ring
-    return reliefHeight(eraId, water, [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length))
+    return reliefHeight(eraId, water, [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length), readings)
   }
 }
 
 /**
  * The relief heights of one tile, `tileSize` pixels square, row by row from the north-west.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number} z @param {number} x @param {number} y
- * @param {number} [size]
+ * @param {number} [size] @param {Readings} [readings]
  */
-export function reliefTile(eraId, water, z, x, y, size = tileSize) {
+export function reliefTile(eraId, water, z, x, y, size = tileSize, readings = {}) {
   const step = 1 / 2 ** z / size
   const rise = bankRise(step, (y + 0.5) / 2 ** z)
   const margin = Math.min(size, bankReach(eraId, water, rise))
@@ -126,7 +135,7 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize) {
   const raised = cellHeights(eraId, water, left, top, step, width)
   const heights = raised.slice()
   bankDown(heights, width, rise)
-  levelTerraces(heights, raised, terraces(eraId, water), left, top, step, width, rise)
+  levelTerraces(heights, raised, terraces(eraId, water, readings), left, top, step, width, rise)
   const out = new Float32Array(size * size)
   for (let row = 0; row < size; row++) out.set(heights.subarray((row + margin) * width + margin, (row + margin) * width + margin + size), row * size)
   return out
@@ -190,8 +199,9 @@ function shore(raised, width, rise) {
 }
 
 /**
- * @typedef {{level: number, shapes: number[][][], box: number[]}} Terrace
- * Shapes are closed rings in Mercator units; box is [left, top, right, bottom].
+ * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[]}} Terrace
+ * Footprints are the volumes' outer rings and shadows the ground each sweeps from an edge
+ * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom].
  */
 
 /**
@@ -216,14 +226,15 @@ function distanceTo(shapes, [x, y]) {
 }
 
 /**
- * The pixels, `step` Mercator units apart, that MapLibre blends into a point of a terrace:
- * every pixel within a diagonal of it.
- * @param {{shapes: number[][][], box: number[]}} terrace @param {number} left @param {number} top @param {number} step @param {number} width
+ * The pixels, `step` Mercator units apart, that MapLibre blends into a point of some shapes:
+ * every pixel within a diagonal of them.
+ * @param {number[][][]} shapes @param {number[]} box @param {number} left @param {number} top @param {number} step @param {number} width
  * @returns {number[][]} [column, row] pairs inside the square of `width` pixels from (`left`, `top`).
  */
-function terracePixels({ shapes, box }, left, top, step, width) {
+function pixelsNear(shapes, box, left, top, step, width) {
   const reach = Math.SQRT2 * step
   const pixels = []
+  if (!shapes.length) return pixels
   for (let row = Math.max(0, Math.ceil((box[1] - reach - top) / step)); row <= Math.min(width - 1, (box[3] + reach - top) / step); row++) {
     for (let column = Math.max(0, Math.ceil((box[0] - reach - left) / step)); column <= Math.min(width - 1, (box[2] + reach - left) / step); column++) {
       if (distanceTo(shapes, [left + column * step, top + row * step]) <= reach) pixels.push([column, row])
@@ -234,49 +245,54 @@ function terracePixels({ shapes, box }, left, top, step, width) {
 
 /**
  * Level the ground under each terrace. Beyond it the ground falls back to the bank at the bank
- * slope, cut back where the bank stands higher and built out where it lies lower. A bank built
- * out towards the water steepens to the revetment slope at the shore, so the water stays level.
+ * slope, cut back where the bank stands higher and built out where it lies lower. A bank built out
+ * towards the water steepens to the revetment slope at the shore, so the water stays level, except
+ * under a footprint and the pixels blended into it: there the terrace stands over the water as a
+ * quay, which drops straight to the water.
  * @param {Float32Array} heights The banked relief, levelled in place. @param {Float32Array} raised The raised cells' heights.
  * @param {Terrace[]} levels @param {number} left @param {number} top @param {number} step @param {number} width @param {number} rise
  */
 function levelTerraces(heights, raised, levels, left, top, step, width, rise) {
-  const covered = levels.map(terrace => terracePixels(terrace, left, top, step, width))
-  if (!covered.some(pixels => pixels.length)) return
+  const quays = levels.map(({ footprints, box }) => pixelsNear(footprints, box, left, top, step, width))
+  const shades = levels.map(({ shadows, box }) => pixelsNear(shadows, box, left, top, step, width))
+  if (![...quays, ...shades].some(pixels => pixels.length)) return
   // The highest the ground may stand, and the lowest negated, from the terraces outwards.
   const ceiling = new Float32Array(width * width).fill(Infinity)
   const floor = new Float32Array(width * width).fill(Infinity)
-  for (const [i, pixels] of covered.entries()) {
-    for (const [column, row] of pixels) {
-      ceiling[row * width + column] = levels[i].level
-      floor[row * width + column] = -levels[i].level
+  for (const [i, { level }] of levels.entries()) {
+    for (const [column, row] of [...quays[i], ...shades[i]]) {
+      ceiling[row * width + column] = level
+      floor[row * width + column] = -level
     }
   }
   bankDown(ceiling, width, rise)
   bankDown(floor, width, rise)
   const most = shore(raised, width, rise)
   for (let i = 0; i < heights.length; i++) heights[i] = Math.min(Math.max(heights[i], Math.min(-floor[i], most[i])), ceiling[i])
+  for (const [i, { level }] of levels.entries()) for (const [column, row] of quays[i]) heights[row * width + column] = level
 }
 
 /** @type {Map<string, Terrace[]>} */
 const terraceCache = new Map()
 
 /**
- * The level terraces of an edition at a water level. Each extruded volume of every reading stands
- * on one under its footprint and its ground shadow. Volumes whose terraces could not both lie level
- * share one, at the height the largest of them stands at on the banked relief. A terrace that
- * reaches the water lies at the water.
- * @param {string} eraId @param {'low' | 'working' | 'high'} water
+ * The level terraces of an edition at a water level, in a reading. Each volume the reading
+ * extrudes stands on one under its footprint and its ground shadow, at the surface of the cell it
+ * stands on. Volumes whose terraces could not both lie level share one, at the surface of the cell
+ * the largest of them stands on.
+ * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
  * @returns {Terrace[]}
  */
-export function terraces(eraId, water) {
-  const key = eraId + '/' + water
+export function terraces(eraId, water, readings = {}) {
+  const key = `${eraId}/${water}/${readingKey(readings)}`
   if (terraceCache.has(key)) return terraceCache.get(key)
   const step = 1 / 2 ** maxzoom / tileSize
   /** @type {{members: ReturnType<typeof extrudedVolumes>, pixels: Map<string, number[]>, rise: number, level: number}[]} */
   const groups = []
-  for (const volume of extrudedVolumes(eraId)) {
+  for (const volume of extrudedVolumes(eraId, readings)) {
     // Every pixel of the zoom 14 tiles the volume's terrace covers, by its global column and row.
-    const pixels = new Map(terracePixels(volume, 0, 0, step, Infinity).map(pixel => [pixel.join(), pixel]))
+    const near = pixelsNear([volume.footprint, ...volume.sweeps], volume.box, 0, 0, step, Infinity)
+    const pixels = new Map(near.map(pixel => [pixel.join(), pixel]))
     const group = { members: [volume], pixels, rise: bankRise(step, volume.centroid[1]), level: 0 }
     // Terraces that overlap share a level.
     for (const other of groups.filter(({ pixels: theirs }) => [...pixels.keys()].some(key => theirs.has(key)))) {
@@ -286,8 +302,12 @@ export function terraces(eraId, water) {
     }
     groups.push(group)
   }
-  const levelOf = (/** @type {typeof groups[number]} */ group) =>
-    terraceLevel(eraId, water, group.members, [...group.pixels.values()], step, group.rise)
+  const levelOf = (/** @type {typeof groups[number]} */ { members }) => {
+    const [x, y] = members.reduce((largest, member) => (member.area > largest.area ? member : largest)).centroid
+    const cell = reliefCells(eraId, water).find(({ box, edges }) => x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3] &&
+      edges.filter(([ax, ay, bx, by]) => (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)).length % 2)
+    return cell?.height ?? 0
+  }
   for (const group of groups) group.level = levelOf(group)
   // Two terraces lie level only if a bank can climb between them.
   const corners = (/** @type {typeof groups[number]} */ { pixels }) =>
@@ -311,7 +331,8 @@ export function terraces(eraId, water) {
   }
   const result = groups.map(({ members, level }) => ({
     level,
-    shapes: members.flatMap(({ shapes }) => shapes),
+    footprints: members.map(({ footprint }) => footprint),
+    shadows: members.flatMap(({ sweeps }) => sweeps),
     box: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...members.map(({ box }) => box[i]))),
   }))
   terraceCache.set(key, result)
@@ -319,68 +340,36 @@ export function terraces(eraId, water) {
 }
 
 /**
- * A terrace's level: the height its largest volume stands at on the banked relief, as MapLibre
- * places it, but no higher than the steepest bank from the water allows.
- * @param {string} eraId @param {'low' | 'working' | 'high'} water
- * @param {{centroid: number[], area: number}[]} members @param {number[][]} pixels Global zoom 14 columns and rows.
- * @param {number} step @param {number} rise
+ * Each polygon the map extrudes in an edition's reading: its outer ring, the ground its shadow
+ * sweeps from each edge (prismShadow), the point MapLibre stands it at and the area of its outer
+ * ring, in Mercator units.
+ * @param {string} eraId @param {Readings} readings
  */
-function terraceLevel(eraId, water, members, pixels, step, rise) {
-  const margin = bankReach(eraId, water, rise)
-  const [column0, row0] = [0, 1].map(axis => Math.min(...pixels.map(pixel => pixel[axis])) - margin)
-  const width = Math.max(...[0, 1].map(axis => Math.max(...pixels.map(pixel => pixel[axis])) - Math.min(...pixels.map(pixel => pixel[axis])))) + 1 + 2 * margin
-  const [left, top] = [column0 * step, row0 * step]
-  const raised = cellHeights(eraId, water, left, top, step, width)
-  const ground = raised.slice()
-  bankDown(ground, width, rise)
-  const most = shore(raised, width, rise)
-  const { centroid } = members.reduce((largest, member) => (member.area > largest.area ? member : largest))
-  const [fx, fy] = [(centroid[0] - left) / step, (centroid[1] - top) / step]
-  const [x, y] = [Math.floor(fx), Math.floor(fy)]
-  const at = (/** @type {number} */ column, /** @type {number} */ row) => ground[row * width + column]
-  const upper = at(x, y) * (1 - fx + x) + at(x + 1, y) * (fx - x)
-  const lower = at(x, y + 1) * (1 - fx + x) + at(x + 1, y + 1) * (fx - x)
-  const stands = upper * (1 - fy + y) + lower * (fy - y)
-  return Math.min(stands, ...pixels.map(([column, row]) => most[(row - row0) * width + column - column0]))
-}
-
-/**
- * Each polygon the map extrudes in an edition, in any reading: its terrace's shapes (the outer
- * ring and the ground its shadow sweeps from each edge, prismShadow), the point MapLibre stands it
- * at and the area of its outer ring, in Mercator units.
- * @param {string} eraId
- */
-function extrudedVolumes(eraId) {
+function extrudedVolumes(eraId, { reading = defaultChurchReading, arcades = '' }) {
   const meshes = earlyMeshSites(eraId)
-  /** @type {Map<string, {shapes: number[][][], box: number[], centroid: number[], area: number}>} */
-  const volumes = new Map()
-  for (const reading of churchReadings) {
-    for (const { geometry, properties } of earlySiteFeatures(eraId, reading).features) {
-      const top = Number(properties.height)
-      if (meshes.includes(properties.id) || !(top > (Number(properties.base) || 0))) continue
-      const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
-      for (const [index, polygon] of polygons.entries()) {
-        const rings = polygon.map(ring => ring.map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
-        // MapLibre stands a volume at the mean of its rings' points, leaving out each closing point.
-        const points = rings.flatMap(ring => ring.slice(0, -1))
-        const centroid = [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
-        const [outer] = rings
-        // The shadow falls this far per metre of height, east and north, in Mercator units.
-        const metre = 1 / (circumference * Math.cos(polygon[0][0][1] * Math.PI / 180))
-        const [sx, sy] = [shadowStep[0] * top * metre, -shadowStep[1] * top * metre]
-        const sweeps = outer.slice(1).map(([bx, by], i) => {
-          const [ax, ay] = outer[i]
-          return [[ax, ay], [bx, by], [bx + sx, by + sy], [ax + sx, ay + sy], [ax, ay]]
-        })
-        const shapes = [outer, ...sweeps]
-        const corners = shapes.flat()
-        const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
-        const area = Math.abs(outer.slice(1).reduce((sum, [bx, by], i) => sum + outer[i][0] * by - bx * outer[i][1], 0)) / 2
-        volumes.set(`${properties.id} ${index}`, { shapes, box, centroid, area })
-      }
-    }
-  }
-  return [...volumes.values()]
+  return earlySiteFeatures(eraId, reading, arcades).features.flatMap(({ geometry, properties }) => {
+    const top = Number(properties.height)
+    if (meshes.includes(properties.id) || !(top > (Number(properties.base) || 0))) return []
+    const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []
+    return polygons.map(polygon => {
+      const rings = polygon.map(ring => ring.map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
+      // MapLibre stands a volume at the mean of its rings' points, leaving out each closing point.
+      const points = rings.flatMap(ring => ring.slice(0, -1))
+      const centroid = [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
+      const [footprint] = rings
+      // The shadow falls this far per metre of height, east and north, in Mercator units.
+      const metre = 1 / (circumference * Math.cos(polygon[0][0][1] * Math.PI / 180))
+      const [sx, sy] = [shadowStep[0] * top * metre, -shadowStep[1] * top * metre]
+      const sweeps = footprint.slice(1).map(([bx, by], i) => {
+        const [ax, ay] = footprint[i]
+        return [[ax, ay], [bx, by], [bx + sx, by + sy], [ax + sx, ay + sy], [ax, ay]]
+      })
+      const corners = [footprint, ...sweeps].flat()
+      const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
+      const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
+      return { footprint, sweeps, box, centroid, area }
+    })
+  })
 }
 
 /**
@@ -447,9 +436,9 @@ export function reliefShown(eraId, { flat = false, grade = '', terrainReference 
 
 /**
  * Stand an early style on the relief: a terrain source, a hillshade lit like the scene's key light,
- * and no painted banks, which the relief replaces.
+ * and no painted banks, which the relief replaces. The tiles follow the style's reading.
  * @param {import('maplibre-gl').StyleSpecification} style @param {string} eraId
- * @param {{water?: 'low' | 'working' | 'high', flat?: boolean, grade?: string, terrainReference?: boolean}} [options]
+ * @param {{water?: 'low' | 'working' | 'high', flat?: boolean, grade?: string, terrainReference?: boolean} & Readings} [options]
  * @returns {import('maplibre-gl').StyleSpecification}
  */
 export function withRelief(style, eraId, options = {}) {
@@ -471,7 +460,7 @@ export function withRelief(style, eraId, options = {}) {
   })
   /** @type {import('maplibre-gl').RasterDEMSourceSpecification} */
   const heights = {
-    type: 'raster-dem', tiles: [`${protocol}://${eraId}/${options.water ?? 'working'}/{z}/{x}/{y}`],
+    type: 'raster-dem', tiles: [`${protocol}://${eraId}/${options.water ?? 'working'}/${readingKey(options)}/{z}/{x}/{y}`],
     tileSize, maxzoom, encoding: 'terrarium', bounds: /** @type {[number, number, number, number]} */ (model.bounds),
   }
   return {
@@ -487,11 +476,11 @@ export function withRelief(style, eraId, options = {}) {
  * Stand a period-scene landmark on the relief at its anchor. The ground height rides on the
  * returned group so its shadow falls on the same ground.
  * @template {{coordinate: number[], build: (overview: boolean) => import('three').Object3D}} T
- * @param {T} landmark @param {string} eraId @param {'low' | 'working' | 'high'} water
+ * @param {T} landmark @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
  * @returns {T}
  */
-export function onRelief(landmark, eraId, water) {
-  const ground = reliefHeight(eraId, water, landmark.coordinate)
+export function onRelief(landmark, eraId, water, readings = {}) {
+  const ground = reliefHeight(eraId, water, landmark.coordinate, readings)
   if (!(ground > 0)) return landmark
   return {
     ...landmark,
@@ -514,8 +503,10 @@ if (supported()) {
   maplibregl.addProtocol(protocol, async ({ url }) => {
     let image = recent.get(url)
     if (!image) {
-      const [eraId, water, z, x, y] = url.slice(protocol.length + 3).split('/')
-      const heights = reliefTile(eraId, /** @type {'low' | 'working' | 'high'} */ (water), Number(z), Number(x), Number(y))
+      const [eraId, water, readings, z, x, y] = url.slice(protocol.length + 3).split('/')
+      const [reading, arcades = ''] = readings.split('+')
+      const heights = reliefTile(eraId, /** @type {'low' | 'working' | 'high'} */ (water), Number(z), Number(x), Number(y),
+        tileSize, { reading, arcades })
       image = new ImageData(encodeTerrarium(heights), tileSize, tileSize)
       recent.set(url, image)
       if (recent.size > 64) recent.delete(recent.keys().next().value)
