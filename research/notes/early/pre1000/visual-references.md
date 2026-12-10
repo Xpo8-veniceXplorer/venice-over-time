@@ -1,5 +1,7 @@
 # Visual references for the lagoon before 1000
 
+*Part of the [pre-1000 synthesis](synthesis.md), which reconciles the eleven themes. Some findings here are corrected or updated by the later [follow-ups and recent work](followups-and-recent.md).*
+
 This note lists what a 3D artist can look at when building the `421`, `c540`, `c700`, `c840` and proposed `c1000` scenes: depictions made before c. 1200, later images that claim to show early Venice, academic and museum reconstructions, full-scale open-air analogues, the lagoon's surviving reed huts, and surviving buildings and carved stone. For each it gives the object's date, its reliability for Venice before 1000 (grade A–D, as in the [accuracy standard](../../../../docs/citywide-3d-delivery-plan.md#accuracy-standard)) and whether the atlas may show or reuse it. The [source register](../../../data/early-pre1000/visual-references.json) holds 53 sources: 38 read in full, 10 in part and 5 as abstracts or catalogue records.
 
 **Headline.** No picture of Venice made before 1000 exists. The only image that claims to show an early timber lagoon settlement is a drawing in Diplovatazio's treatise, a manuscript prepared from 1521 ([Calaon 2018](https://engramma.it/eOS/index.php?id_articolo=3385); [Mazzacane](https://www.treccani.it/enciclopedia/tommaso-diplovatazio_(Dizionario-Biografico)/)). It is a mood reference and nothing more (D). The scene must therefore be built from excavated plans, which other themes cover, dressed with three kinds of visual evidence:
