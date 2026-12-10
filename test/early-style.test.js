@@ -51,6 +51,34 @@ test('textures load as one version per zoom range, and only where the browser ca
   }
 })
 
+test('the medieval city’s open ground reads at street scale, with planted ground where records name it', () => {
+  const image = (layer, properties) => createPropertyExpression(layer.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+    .value.evaluate({ zoom: 16 }, { type: 3, properties }).name
+  const passes = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 16 }, { type: 3, properties })
+  for (const era of ['c1200', 'c1346']) {
+    const style = withTextures(() => earlyStyle(era))
+    const layer = id => style.layers.find(item => item.id === id)
+    const site = id => style.sources['early-sites'].data.features.find(feature => feature.properties.id === id).properties
+    assert.equal(image(layer('early-texture-ground'), {}), 'lagoon:ground', era)
+    assert.equal(layer('early-texture-settled'), undefined, era)
+    const garden = site('medieval-san-giorgio-monastic-ground')
+    const market = site('medieval-rialto-market-open')
+    assert.ok(passes(layer('early-site-texture-plot'), garden) && !passes(layer('early-site-texture-ground'), garden), era)
+    assert.ok(passes(layer('early-site-texture-ground'), market) && !passes(layer('early-site-texture-plot'), market), era)
+    assert.ok(passes(layer('early-block-texture-plot'), { kind: 'open-plot' }), era)
+    assert.ok(!passes(layer('early-block-texture-plot'), { kind: 'roof-unit' }), era)
+    // Over the plot tint and under the houses.
+    const ids = style.layers.map(item => item.id)
+    assert.ok(ids.indexOf('early-block-plots') < ids.indexOf('early-block-texture-plot-far'), era)
+    assert.ok(ids.indexOf('early-block-texture-plot') < ids.indexOf('early-block-volume'), era)
+  }
+  for (const era of ['421', 'c540', 'c700', 'c840']) {
+    const ids = withTextures(() => earlyStyle(era)).layers.map(layer => layer.id)
+    assert.ok(ids.includes('early-texture-settled'), era)
+    assert.ok(!ids.some(id => /texture-(ground|plot)/.test(id)), era)
+  }
+})
+
 test('zoomed out over the whole lagoon, shores stay soft and ground keeps its texture; close up they stay in metres', () => {
   const style = withTextures(() => earlyStyle('c1200'))
   const paint = (id, key) => createExpression(style.layers.find(layer => layer.id === id).paint[key]).value

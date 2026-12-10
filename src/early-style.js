@@ -97,6 +97,9 @@ const markerIds = [
   'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
   'san-lorenzo-reclamation', 'san-lorenzo-vineyards', 'olivolo-castle', 'san-marco-canal-fill',
 ]
+// Open sites whose records name planted ground: the 982 grant to San Giorgio names a vineyard.
+const gardenGroundIds = ['medieval-san-giorgio-monastic-ground']
+
 // The bank tops of the c. 840 reclaimed patches are unknown, so high water shows them as markers.
 const reclaimedGroundIds = ['ca-foscari', 'malibran', 'ex-cinema', 'san-lorenzo'].map(site => site + '-reclaimed-ground')
 
@@ -244,7 +247,8 @@ export function earlyStyle(eraId, {
     ...textureLayer('marsh', ['==', ['get', 'classification'], 'marsh'], 1),
     ...textureLayer('land', ['all', ['==', ['get', 'classification'], 'land'], ['!', settled], ['!', dune]], 0.85),
     ...textureLayer('dune', dune, 0.9),
-    ...textureLayer('settled', settled, 0.9),
+    // The medieval city's open ground reads at street scale; earlier settlements keep the calmer settled texture.
+    ...textureLayer(medieval ? 'ground' : 'settled', settled, 0.9),
     // Each ground class bleeds past its outline over its neighbours' texture, so
     // shores and class boundaries blend instead of meeting on a hard edge. The 10-pixel floor keeps
     // the blend visible zoomed out, where 26 m is a pixel or two.
@@ -414,8 +418,15 @@ export function earlyStyle(eraId, {
     // width alone, so the blur stays under a third of the half-width less that pixel.
     paint: { 'line-color': channelColor, 'line-width': metres(28, 2), 'line-blur': metres(2.5, 0.5) },
   })
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const openSite = ['all', siteKind, ['==', ['get', 'kind'], 'land']]
+  /** @type {import('maplibre-gl').ExpressionSpecification} */
+  const gardenSite = ['in', ['get', 'id'], ['literal', gardenGroundIds]]
   if (painterly) style.layers.push(
-    ...textureLayer('settled', ['all', siteKind, ['==', ['get', 'kind'], 'land']], 0.9, 'early-sites'),
+    ...(medieval ? [
+      ...textureLayer('ground', ['all', openSite, ['!', gardenSite]], 0.9, 'early-sites'),
+      ...textureLayer('plot', ['all', openSite, gardenSite], 0.9, 'early-sites'),
+    ] : textureLayer('settled', openSite, 0.9, 'early-sites')),
     ...textureLayer('marsh', ['all', siteKind, ['==', ['get', 'kind'], 'marsh']], 1, 'early-sites'),
     // Dated waterways and footprints return above the ground textures.
     {
@@ -475,6 +486,9 @@ export function earlyStyle(eraId, {
     const blockLayers = earlyBlockLayers({ flat, grade, water: channelColor })
     // The canals carry the same ripples as the lagoon.
     blockLayers.splice(1, 0, ...textureLayer('water', ['==', ['get', 'kind'], 'canal'], 0.75, 'early-blocks'))
+    // Open plots, yards and gardens carry the garden texture over their tint.
+    blockLayers.splice(blockLayers.findIndex(layer => layer.id === 'early-block-plots') + 1, 0,
+      ...textureLayer('plot', ['==', ['get', 'kind'], 'open-plot'], 0.85, 'early-blocks'))
     style.layers.push(...blockLayers)
   }
   if (!flat) style.layers.push({

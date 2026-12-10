@@ -437,6 +437,119 @@ const textures = {
       paintGrain(context, size, ratio, 0.05, 54)
     },
   },
+  // The open ground of the c. 1200 and c. 1346 city: beaten earth worn by traffic, brick dust and
+  // stray grass, at the scale of a street rather than a district. Illustrative, like the others.
+  ground: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(71)
+      const mottle = noise(size, 6, 72, 4)
+      const wear = noise(size, 16, 73, 2)
+      const verge = noise(size, 5, 74, 3)
+      const earth = hex('#6a5944')
+      const pale = hex('#f3ead6')
+      const brick = hex('#a5694f')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        const w = wear(x, y)
+        if (w > 0.6) return [brick, Math.min(0.16, (w - 0.6) * 0.9)]
+        return v > 0.56 ? [pale, Math.min(0.16, (v - 0.56) * 0.9)] : v < 0.47 ? [earth, Math.min(0.24, (0.47 - v) * 1.1)] : null
+      })
+      paintGrain(context, size, ratio, near ? 0.07 : 0.05, 75)
+      // Grit, brick fragments and pebbles.
+      const specks = ['#9a5f45', '#e9e0cc', '#4a3f31', '#b8a587']
+      for (let i = 0; i < (near ? 1600 : 500); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = 0.3 + next() * (near ? 0.35 : 0.25)
+        context.globalAlpha = 0.15 + next() * 0.25
+        context.fillStyle = specks[Math.floor(next() * specks.length)]
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      // Grass where feet and carts pass less often.
+      for (let i = 0; i < (near ? 900 : 300); i++) {
+        const x = next() * size
+        const y = next() * size
+        if (verge(x, y) < 0.58) continue
+        const r = 0.4 + next() * 0.6
+        context.globalAlpha = 0.18 + next() * 0.2
+        context.fillStyle = next() > 0.4 ? '#7f8653' : '#9d9a63'
+        wrapped(size, x, y, r + 1, (cx, cy) => {
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
+  // Kitchen gardens, vines and yards: beds in short rows among shrubs and small trees,
+  // each shaded on the side away from the south-west light. Illustrative.
+  plot: {
+    size: 256,
+    draw(context, size, ratio, near) {
+      const next = random(81)
+      const mottle = noise(size, 5, 82, 4)
+      const green = hex('#5f6d3b')
+      const earth = hex('#7a6447')
+      paintField(context, size, 2, (x, y) => {
+        const v = mottle(x, y)
+        return v < 0.5 ? [green, Math.min(0.3, (0.5 - v) * 1.2)] : v > 0.56 ? [earth, Math.min(0.2, (v - 0.56) * 0.8)] : null
+      })
+      paintGrain(context, size, ratio, 0.05, 83)
+      // Beds in short parallel rows, each patch turned to its own plot.
+      context.lineCap = 'round'
+      for (let i = 0; i < (near ? 28 : 16); i++) {
+        const x = next() * size
+        const y = next() * size
+        const angle = (next() > 0.5 ? 0 : Math.PI / 2) + (next() - 0.5) * 0.3
+        const along = [Math.cos(angle), Math.sin(angle)]
+        const across = [-along[1], along[0]]
+        const rows = 3 + Math.floor(next() * 4)
+        const length = 7 + next() * 9
+        for (let row = 0; row < rows; row++) {
+          const ox = x + across[0] * row * 2.2
+          const oy = y + across[1] * row * 2.2
+          context.lineWidth = near ? 1.1 : 0.9
+          context.strokeStyle = row % 2 ? 'rgba(138, 115, 83, 0.32)' : 'rgba(76, 92, 50, 0.4)'
+          wrapped(size, ox, oy, length, (cx, cy) => {
+            context.beginPath()
+            context.moveTo(cx - along[0] * length / 2, cy - along[1] * length / 2)
+            context.lineTo(cx + along[0] * length / 2, cy + along[1] * length / 2)
+            context.stroke()
+          })
+        }
+      }
+      // Shrubs and small trees.
+      for (let i = 0; i < (near ? 70 : 45); i++) {
+        const x = next() * size
+        const y = next() * size
+        const r = (near ? 1.2 : 0.9) + next() * (near ? 1.4 : 0.8)
+        wrapped(size, x, y, r + 3, (cx, cy) => {
+          context.globalAlpha = 0.28
+          context.fillStyle = '#25301b'
+          context.beginPath()
+          context.arc(cx + r * 0.6, cy - r * 0.55, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = 0.75
+          context.fillStyle = next() > 0.3 ? '#56663a' : '#6d7744'
+          context.beginPath()
+          context.arc(cx, cy, r, 0, Math.PI * 2)
+          context.fill()
+          context.globalAlpha = 0.35
+          context.fillStyle = '#a3aa6e'
+          context.beginPath()
+          context.arc(cx - r * 0.3, cy + r * 0.3, r * 0.45, 0, Math.PI * 2)
+          context.fill()
+        })
+      }
+      context.globalAlpha = 1
+    },
+  },
 }
 
 /** @type {Map<number, {index: object, sheet: OffscreenCanvas}>} */
