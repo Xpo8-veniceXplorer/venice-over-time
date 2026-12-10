@@ -176,7 +176,7 @@
       "height": {"m": 12.4, "source": "epfl-1808-parcels", "grade": "C"},
       "source": "hallwyl-panorama-salute-1883", "storeysSeen": 5, "estimatedM": 17.2, "differenceM": 4.8, "datedBeforeNextEdition": true, "result": "fail",
       "fix": {
-        "status": "proposed", "heightM": 17.2, "grade": "C", "source": "hallwyl-panorama-salute-1883", "survey": "CTRN 2836139",
+        "status": "applied", "appliedIn": "research/data/period-city/height-overrides.json, I10 bake", "heightM": 17.2, "grade": "C", "source": "hallwyl-panorama-salute-1883", "survey": "CTRN 2836139",
         "en": "Draw the parcel at 17.2 m, the present eaves of the main front that the 1883 photograph shows with the same five levels, with the photograph and the CTRN record as its height sources, in 1846–1913. No bake override sets the height of a single 1808 parcel wall, so the fix waits for the next bake wave.",
         "it": "Disegnare la particella a 17,2 m, la gronda attuale del fronte principale che la fotografia del 1883 mostra con gli stessi cinque livelli, con la fotografia e il record CTRN come fonti dell’altezza, nel 1846–1913. Nessuna eccezione della cottura fissa l’altezza di un singolo muro di particella del 1808, perciò la correzione attende la prossima tornata di cottura."
       },
@@ -191,7 +191,7 @@
       "height": {"m": 9.3, "source": "epfl-1808-parcels", "grade": "C"},
       "source": "hallwyl-rialto-1880", "estimatedM": 18.9, "differenceM": 9.6, "datedBeforeNextEdition": true, "result": "fail",
       "fix": {
-        "status": "proposed", "heightM": 18.9, "grade": "C", "source": "hallwyl-rialto-1880", "survey": "CTRN 2847603",
+        "status": "applied", "appliedIn": "research/data/period-city/height-overrides.json, I10 bake", "heightM": 18.9, "grade": "C", "source": "hallwyl-rialto-1880", "survey": "CTRN 2847603",
         "en": "Draw the parcel at 18.9 m, the present eaves of the Gothic front that the photograph shows at the height of the Dolfin Manin cornice, with the photograph and the CTRN record as its height sources, in 1846–1913. No bake override sets the height of a single 1808 parcel wall, so the fix waits for the next bake wave.",
         "it": "Disegnare la particella a 18,9 m, la gronda attuale del fronte gotico che la fotografia mostra all’altezza del cornicione di palazzo Dolfin Manin, con la fotografia e il record CTRN come fonti dell’altezza, nel 1846–1913. Nessuna eccezione della cottura fissa l’altezza di un singolo muro di particella del 1808, perciò la correzione attende la prossima tornata di cottura."
       },
@@ -236,7 +236,7 @@
       "height": {"m": 12.4, "source": "period-city-typology", "method": "footprint-area", "grade": "C"},
       "source": "rijksmuseum-campanile-salute", "storeysSeen": "2–3", "estimatedM": 8.4, "differenceM": 4.0, "datedBeforeNextEdition": true, "result": "fail",
       "fix": {
-        "status": "proposed", "heightM": 8.4, "grade": "C", "source": "rijksmuseum-campanile-salute", "survey": "CTRN records inside the outline",
+        "status": "applied", "appliedIn": "research/data/period-city/height-overrides.json, I10 bake", "heightM": 8.4, "grade": "C", "source": "rijksmuseum-campanile-salute", "survey": "CTRN records inside the outline",
         "en": "The storey rule gives every stock outline over 180 m² four storeys, which the fondamenta houses do not have. Hold the wall in 1846 and c. 1863 with a `wall_variant` in `scripts/city-geography.py` at the median present CTRN eaves inside the outline, 8.4 m, citing the photograph. A height-only variant also needs its own evidence record, because the storey-rule note would no longer describe the height, so the fix waits for the next bake wave.",
         "it": "La regola dei piani assegna quattro piani a ogni sagoma di più di 180 m², che le case della fondamenta non hanno. Tenere il muro nel 1846 e nel 1863 circa con una `wall_variant` in `scripts/city-geography.py` alla gronda CTRN attuale mediana nella sagoma, 8,4 m, citando la fotografia. Una variante della sola altezza richiede anche un proprio record di evidenza, perché la nota della regola dei piani non descriverebbe più l’altezza, perciò la correzione attende la prossima tornata di cottura."
       },
@@ -481,7 +481,7 @@
     }
   },
   "open": {
-    "en": "The aim of at least 30 photographed walls across the seven areas, two on the Giudecca, is not met: 11 walls in five areas are checked against photographs dated before the edition’s next date, one on the Giudecca and none in Cannaregio or Santa Croce. The three failures (Palazzi Minotto and Barbarigo, Palazzo Bembo and the Giudecca fondamenta row) have proposed corrections that wait for a bake wave. The open candidates and the views already tried are listed under `candidates`.",
-    "it": "L’obiettivo di almeno 30 muri fotografati nelle sette aree, due sulla Giudecca, non è raggiunto: 11 muri in cinque aree sono verificati su fotografie datate prima dell’edizione successiva, uno sulla Giudecca e nessuno a Cannaregio o a Santa Croce. I tre esiti negativi (palazzi Minotto e Barbarigo, palazzo Bembo e la fila della fondamenta della Giudecca) hanno correzioni proposte che attendono una tornata di cottura. I candidati aperti e le vedute già provate sono elencati in `candidates`."
+    "en": "The aim of at least 30 photographed walls across the seven areas, two on the Giudecca, is not met: 11 walls in five areas are checked against photographs dated before the edition’s next date, one on the Giudecca and none in Cannaregio or Santa Croce. The three failures (Palazzi Minotto and Barbarigo, Palazzo Bembo and the Giudecca fondamenta row) are corrected in the I10 bake (`research/data/period-city/height-overrides.json`): 17.2 m and 18.9 m for the two palaces, graded B in c. 1886 and C in 1846, c. 1863 and 1913, and 8.4 m for the Giudecca row, graded C because the panorama stands about 1 km away. The open candidates and the views already tried are listed under `candidates`.",
+    "it": "L’obiettivo di almeno 30 muri fotografati nelle sette aree, due sulla Giudecca, non è raggiunto: 11 muri in cinque aree sono verificati su fotografie datate prima dell’edizione successiva, uno sulla Giudecca e nessuno a Cannaregio o a Santa Croce. I tre esiti negativi (palazzi Minotto e Barbarigo, palazzo Bembo e la fila della fondamenta della Giudecca) sono corretti dalla cottura I10 (`research/data/period-city/height-overrides.json`): 17,2 m e 18,9 m per i due palazzi, di grado B nel 1886 circa e C nel 1846, nel 1863 circa e nel 1913, e 8,4 m per la fila della Giudecca, di grado C perché il panorama è a circa 1 km. I candidati aperti e le vedute già provate sono elencati in `candidates`."
   }
 }
