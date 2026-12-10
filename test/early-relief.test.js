@@ -43,32 +43,54 @@ test('the water lies level and a bank climbs from it at the bank slope', () => {
   const points = Array.from({ length: 200 }, (_, i) => [rialto[0] + i * 0.00001, rialto[1] + i * 0.00001])
   const heights = points.map(point => reliefHeight('c700', 'working', point))
   assert.equal(heights[0], 0)
-  // Each step moves 0.00001° east and north.
-  const metres = Math.hypot(0.00001 * 111320 * Math.cos(45.44 * Math.PI / 180), 0.00001 * 111320)
+  // Each step moves 0.00001° east and north; the heights blend pixels, so a bank climbs at most
+  // the slope along each axis.
+  const [east, north] = [0.00001 * 111320 * Math.cos(45.44 * Math.PI / 180), 0.00001 * 111320]
   for (let i = 1; i < heights.length; i++) {
-    assert.ok(Math.abs(heights[i] - heights[i - 1]) <= bankSlope * metres * 1.01, `step ${i}`)
+    assert.ok(Math.abs(heights[i] - heights[i - 1]) <= bankSlope * (east + north) * 1.01, `step ${i}`)
   }
   assert.ok(Math.max(...heights) > 0, 'the transect reaches raised ground')
 })
 
-test('a relief tile matches the heights of its pixels within a pixel of bank, and its water stays level', () => {
+/** Whether a point lies in a landscape cell, by the even-odd rule over all its rings. */
+function includesPoint({ type, coordinates }, [x, y]) {
+  let result = false
+  for (const ring of (type === 'MultiPolygon' ? coordinates : [coordinates]).flat()) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1]
+      const [x2, y2] = ring[i]
+      if ((y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1)) result = !result
+    }
+  }
+  return result
+}
+
+test('a relief tile keeps its water level, never rises above a cell and climbs no faster than a bank', () => {
   const z = 14
   const [x, y] = tileOf(rialto, z)
   const size = 64
   const tile = reliefTile('c700', 'working', z, x, y, size)
   const pixelMetres = 40075016.686 * Math.cos(45.44 * Math.PI / 180) / 2 ** z / size
-  let raised = 0
+  const heights = new Map(reliefCells('c700', 'working').map(({ id, height }) => [id, height]))
+  const cells = earlyLandscape('c700', 'working').features
+  let water = 0
   for (let row = 0; row < size; row += 3) {
     for (let column = 0; column < size; column += 3) {
-      const exact = reliefHeight('c700', 'working', pixelCentre(z, x, y, column, row, size))
+      const cell = cells.find(({ geometry }) => includesPoint(geometry, pixelCentre(z, x, y, column, row, size)))
       const drawn = tile[row * size + column]
-      if (exact === 0) assert.equal(drawn, 0, `water at ${column}, ${row}`)
-      // The raster measures banks in pixel steps, which reach at most about 8% further than straight lines.
-      else assert.ok(Math.abs(drawn - exact) <= bankSlope * pixelMetres * 1.5 + exact * 0.09, `${column}, ${row}: ${drawn} ${exact}`)
-      if (exact > 0) raised++
+      assert.ok(drawn <= heights.get(cell.id) + 1e-4, `${column}, ${row} rises above ${cell.id}`)
+      if (heights.get(cell.id) === 0) {
+        assert.equal(drawn, 0, `${column}, ${row} in ${cell.id}`)
+        water++
+      }
     }
   }
-  assert.ok(raised > 0, 'the tile holds raised ground')
+  assert.ok(water > 0 && tile.some(height => height > 0), 'the tile holds water and raised ground')
+  for (let row = 0; row < size; row++) {
+    for (let column = 1; column < size; column++) {
+      assert.ok(Math.abs(tile[row * size + column] - tile[row * size + column - 1]) <= bankSlope * pixelMetres * 1.01)
+    }
+  }
 })
 
 test('neighbouring tiles meet without a step', () => {
@@ -152,12 +174,6 @@ test('a landmark stands on the relief at its anchor, and its group carries the g
   assert.equal(onRelief(inCanal, 'c700', 'working'), inCanal)
 })
 
-test('an extrusion\'s shadow falls on the ground at the mean of its outer ring', () => {
-  const ring = [[12.3995, 45.5460], [12.4001, 45.5460], [12.4001, 45.5466], [12.3995, 45.5466]]
-  const mean = [12.3998, 45.5463]
-  assert.equal(footprintGround('c540', 'working')(ring), reliefHeight('c540', 'working', mean))
-})
-
 test('the edition notes before 900 say how far the relief is exaggerated, in both languages', async () => {
   const { earlyEditions } = await import('../src/early-editions.js')
   const { earlyEditionNotes } = await import('../src/early-reader.js')
@@ -167,4 +183,46 @@ test('the edition notes before 900 say how far the relief is exaggerated, in bot
       assert.equal(notes.includes(phrase), reliefEditions.includes(era.id), `${locale} ${era.id}`)
     }
   }
+})
+
+/** The height MapLibre draws at a point: its zoom 14 tiles, with pixel i of a tile at i / 512 of the tile, read between pixels. */
+function drawnHeight(eraId, water, [lng, lat]) {
+  const scale = 2 ** 14 * 512
+  const fx = (lng + 180) / 360 * scale
+  const fy = (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2 * scale
+  const pixel = (px, py) => reliefTile(eraId, water, 14, Math.floor(px / 512), Math.floor(py / 512))[(py % 512) * 512 + px % 512]
+  const [x, y] = [Math.floor(fx), Math.floor(fy)]
+  const [tx, ty] = [fx - x, fy - y]
+  const top = pixel(x, y) * (1 - tx) + pixel(x + 1, y) * tx
+  const bottom = pixel(x, y + 1) * (1 - tx) + pixel(x + 1, y + 1) * tx
+  return top * (1 - ty) + bottom * ty
+}
+
+test('an extrusion\'s shadow and a landmark stand on the heights MapLibre draws', async () => {
+  const { earlySiteFeatures } = await import('../src/early-sites.js')
+  const houses = earlySiteFeatures('c540').features.find(({ properties }) => properties.id === 'torcello-north-timber-houses')
+  const polygons = houses.geometry.type === 'Polygon' ? [houses.geometry.coordinates] : houses.geometry.coordinates
+  for (const [ring] of polygons) {
+    const mean = [0, 1].map(axis => ring.reduce((sum, point) => sum + point[axis], 0) / ring.length)
+    assert.ok(Math.abs(footprintGround('c540', 'working')(ring) - drawnHeight('c540', 'working', mean)) < 0.01, String(mean))
+  }
+  const hall = [12.39982, 45.54632]
+  assert.ok(Math.abs(reliefHeight('c540', 'working', hall) - drawnHeight('c540', 'working', hall)) < 0.01)
+})
+
+test('beyond the model\'s frame the ground lies at the water', () => {
+  // The zoom 11 tile on the western frame at Rialto's latitude holds the c. 840 mainland.
+  const z = 11
+  const [x, y] = tileOf([12.24, 45.45], z)
+  const size = 128
+  const tile = reliefTile('c840', 'working', z, x, y, size)
+  let inside = 0
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      const [lng] = pixelCentre(z, x, y, column, row, size)
+      if (lng < 12.24) assert.equal(tile[row * size + column], 0, `${column}, ${row}`)
+      else inside = Math.max(inside, tile[row * size + column])
+    }
+  }
+  assert.ok(inside > 0, 'the mainland inside the frame stands up')
 })

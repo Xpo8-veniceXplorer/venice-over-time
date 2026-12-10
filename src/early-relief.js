@@ -24,7 +24,6 @@ const mercatorY = (/** @type {number} */ lat) =>
   (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2
 const latitude = (/** @type {number} */ y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI
 const frame = { left: mercatorX(west), right: mercatorX(east), top: mercatorY(north), bottom: mercatorY(south) }
-const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 
 /**
  * @typedef {{id: string, height: number, edges: number[][], box: number[]}} ReliefCell
@@ -62,46 +61,32 @@ export function reliefCells(eraId, water) {
   return cells
 }
 
-/** Whether a Mercator point lies inside a cell, by the even-odd rule over all its rings. */
-function inside(/** @type {ReliefCell} */ { edges }, x, y) {
-  let result = false
-  for (const [ax, ay, bx, by] of edges) {
-    if ((ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)) result = !result
-  }
-  return result
-}
-
-/** The squared distance from a point to a segment. @param {number} x @param {number} y @param {number[]} edge */
-function segmentDistance(x, y, edge) {
-  const [ax, ay, bx, by] = edge
-  const dx = bx - ax
-  const dy = by - ay
-  const t = dx || dy ? clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1) : 0
-  return (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2
-}
+/** @type {Map<string, Float32Array>} */
+const drawn = new Map()
 
 /**
- * The relief height in metres at a point: the least, over every cell, of the cell's height plus
- * the bank's rise across the distance to it. Inside a cell that is the cell's height unless
- * lower ground lies within a bank's reach. Points beyond the model take the height at its edge.
+ * The relief height in metres at a point as MapLibre draws it from zoom 14 up: it reads pixel i
+ * of a tile at i / 512 of the tile and blends the four pixels around the point.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {number[]} lngLat
  */
 export function reliefHeight(eraId, water, [lng, lat]) {
-  const x = clamp(mercatorX(lng), frame.left, frame.right)
-  const y = clamp(mercatorY(lat), frame.top, frame.bottom)
-  // Mercator units to metres at this latitude.
-  const metres = circumference * Math.cos(latitude(y) * Math.PI / 180)
-  const cells = reliefCells(eraId, water)
-  let best = cells.find(cell => cell.height > 0 && inside(cell, x, y))?.height ?? 0
-  for (const cell of cells) {
-    if (cell.height >= best) continue
-    const reach = (best - cell.height) / bankSlope / metres
-    if (cell.box[0] > x + reach || cell.box[2] < x - reach || cell.box[1] > y + reach || cell.box[3] < y - reach) continue
-    let nearest = inside(cell, x, y) ? 0 : Infinity
-    for (const edge of cell.edges) if (nearest) nearest = Math.min(nearest, segmentDistance(x, y, edge))
-    best = Math.min(best, cell.height + Math.sqrt(nearest) * metres * bankSlope)
+  const scale = 2 ** maxzoom * tileSize
+  const fx = mercatorX(lng) * scale
+  const fy = mercatorY(lat) * scale
+  const pixel = (/** @type {number} */ px, /** @type {number} */ py) => {
+    const key = `${eraId}/${water}/${Math.floor(px / tileSize)}/${Math.floor(py / tileSize)}`
+    if (!drawn.has(key)) {
+      drawn.set(key, reliefTile(eraId, water, maxzoom, Math.floor(px / tileSize), Math.floor(py / tileSize)))
+      if (drawn.size > 16) drawn.delete(drawn.keys().next().value)
+    }
+    return drawn.get(key)[(py % tileSize) * tileSize + px % tileSize]
   }
-  return best
+  const x = Math.floor(fx)
+  const y = Math.floor(fy)
+  const [tx, ty] = [fx - x, fy - y]
+  const upper = pixel(x, y) * (1 - tx) + pixel(x + 1, y) * tx
+  const lower = pixel(x, y + 1) * (1 - tx) + pixel(x + 1, y + 1) * tx
+  return upper * (1 - ty) + lower * ty
 }
 
 /**
@@ -130,10 +115,11 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize) {
   const left = x / 2 ** z - margin * step
   const top = y / 2 ** z - margin * step
   const heights = new Float32Array(width * width)
-  // Beyond the model's frame each pixel samples the frame's edge.
-  const columns = Array.from({ length: width }, (_, i) => clamp(left + (i + 0.5) * step, frame.left, frame.right))
+  // Beyond the model's frame the ground lies at the water, so the banks taper inside it.
+  const columns = Array.from({ length: width }, (_, i) => left + (i + 0.5) * step)
   for (let row = 0; row < width; row++) {
-    const py = clamp(top + (row + 0.5) * step, frame.top, frame.bottom)
+    const py = top + (row + 0.5) * step
+    if (py < frame.top || py > frame.bottom) continue
     for (const cell of cells) {
       if (py < cell.box[1] || py > cell.box[3] || cell.box[0] > columns[width - 1] || cell.box[2] < columns[0]) continue
       const crossings = []
@@ -146,7 +132,7 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize) {
       for (let column = 0; column < width; column++) {
         const px = columns[column]
         while (span < crossings.length && crossings[span] <= px) span++
-        if (span % 2) heights[row * width + column] = cell.height
+        if (span % 2 && px >= frame.left && px <= frame.right) heights[row * width + column] = cell.height
       }
     }
   }
