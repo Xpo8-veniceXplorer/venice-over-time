@@ -215,6 +215,16 @@ test('the crossings drawn as landmarks stay out of the ordinary bridges', () => 
   for (const id of bridge1500Forms.keys()) assert.equal(landmarkIds.has(id), false, `${id} is a landmark crossing`)
 })
 
+test('a long timber bridge on piles keeps its timber deck', () => {
+  // The 1500 Ponte San Pietro outline spans about 62 m, past the 60 m that stepped stone decks allow.
+  const positions = []
+  const colours = []
+  assert.equal(bridgeDeck([[[0, 0], [62, 0], [62, 4], [0, 4]]], positions, colours, 'ramped'), 62)
+  const heights = positions.filter((_, i) => i % 3 === 2)
+  assert.ok(Math.abs(Math.max(...heights) - timberRise('ramped', 62)) < 0.05, `crown ${Math.max(...heights)}`)
+  assert.deepEqual(colours.slice(0, 3), new Color('#9a7a58').toArray())
+})
+
 test('timber decks rise smoothly and low over the water', () => {
   const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
   for (const profile of /** @type {const} */ (['flat', 'ramped', 'arched'])) {

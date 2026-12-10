@@ -272,8 +272,9 @@ export function bridgeDeck(parts, positions, colours, timber) {
   const start = Math.min(...spans)
   const length = Math.max(...spans) - start
   // The longest stepped footbridges in the map's extract span about 50 m. Longer outlines inside
-  // the city model are the road and rail approaches and long walkways, which lie flat.
-  const stepped = length >= 3 && length <= 60
+  // the city model are the road and rail approaches and long walkways, which lie flat. A timber
+  // bridge the woodcut draws keeps its deck at any length, like the 62 m Ponte San Pietro of 1500.
+  const stepped = length >= 3 && (length <= 60 || Boolean(timber))
   const smooth = stepped && Boolean(timber)
   const rise = stepped ? smooth ? timberRise(timber, length) : bridgeRise(length) : 0
   const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
