@@ -332,13 +332,13 @@
   "northern-lagoon/c540": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+      "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
       "date": "2026-12-10",
       "note": {
-        "en": "The Altinum hall stands level on the relief at 52.8, 49.0 and 45.2 m at low, working and high water (×20), and the Sparesera courtyard stays on the tidal flat at 0 m. In the alternative timber-house reading, the western house at Torcello straddles the bank of the port cell: MapLibre stands it at 11.7 m at low water and 7.9 m at working water while the ground under it rises to 14.0 and 10.2 m, burying 2.3 m of its 3 m walls on the uphill side. The warehouse of the default reading keeps its walls clear, but its shadow lies flat at 14.4 and 10.6 m and floats up to 5.4 m above the falling bank.",
-        "it": "L’aula di Altino poggia in piano sul rilievo a 52,8, 49,0 e 45,2 m con acqua bassa, di riferimento e alta (×20), e il cortile di Sparesera resta sulla velma a 0 m. Nella lettura alternativa delle case lignee, la casa occidentale di Torcello sta a cavallo della riva dell’unità portuale: MapLibre la colloca a 11,7 m con acqua bassa e a 7,9 m con acqua di riferimento, mentre il terreno sotto di essa sale a 14,0 e 10,2 m e copre 2,3 m dei suoi 3 m di muro sul lato a monte. Il magazzino della lettura predefinita ha i muri liberi, ma la sua ombra giace piana a 14,4 e 10,6 m e resta sospesa fino a 5,4 m sopra la riva in discesa."
+        "en": "The warehouse and the two timber houses of the alternative reading now stand level with their shadows on the ground, at 14.4 m at low water and 10.6 m at working water (×20) on the surface of the Torcello port cell, and the Altinum hall is unchanged at 52.8, 49.0 and 45.2 m. At high water a single blending pixel of the warehouse’s terrace falls on the shore cell, which is then mudflat at the water, so all three buildings drop 6.8 m to the water in a hollow below the port cell that the archaeology record keeps as land at every level. Their ground then lies at −0.71 m ZMPS instead of −0.37 m at the other two levels, 0.34 m lower for no reason but the choice of water level.",
+        "it": "Il magazzino e le due case lignee della lettura alternativa poggiano ora in piano, con le ombre sul terreno, a 14,4 m con acqua bassa e a 10,6 m con acqua di riferimento (×20) sulla superficie dell’unità portuale di Torcello, e l’aula di Altino resta a 52,8, 49,0 e 45,2 m. Con acqua alta un solo pixel di interpolazione del piano del magazzino cade sull’unità della riva, che allora è velma al livello dell’acqua, perciò i tre edifici scendono di 6,8 m fino all’acqua, in una cavità sotto l’unità portuale che la scheda archeologica mantiene come terra emersa a ogni livello. Il loro terreno sta allora a −0,71 m ZMPS invece dei −0,37 m degli altri due livelli, 0,34 m più in basso solo per effetto della scelta del livello dell’acqua."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-recheck-2026-12-10.json"
+      "record": "/reviews/district-audits/northern-lagoon-c540-independent-relief-fix-recheck-2026-12-10.json"
     },
     "research": {
       "status": "passed",
@@ -676,13 +676,13 @@
   "rivoalto/c840": {
     "independent": {
       "status": "corrections-required",
-      "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+      "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
       "date": "2026-12-10",
       "note": {
-        "en": "The San Lorenzo early church straddles the bank of the Rivoalto south cell: MapLibre stands it at 9.1 m at every water level, while the ground under its footprint runs from 1.5 m up to 16.6, 15.2 and 11.0 m at low, working and high water (×20). At low water the ground at its uphill corner rises above the 7 m wall top, at working water it buries 6.1 m of wall, and the church’s shadow lies flat at 9.1 m, floating up to 9.1 m above the falling bank. The first San Marco in all four readings stands level at 22.4, 18.0 and 13.8 m, but the southern castrum tower loses up to 4.0 m of its 13 m to the same cause.",
-        "it": "La prima chiesa di San Lorenzo sta a cavallo della riva dell’unità di Rivoalto sud: MapLibre la colloca a 9,1 m a ogni livello dell’acqua, mentre il terreno sotto la sua sagoma va da 1,5 m fino a 16,6, 15,2 e 11,0 m con acqua bassa, di riferimento e alta (×20). Con acqua bassa il terreno nell’angolo a monte supera la sommità dei muri di 7 m, con acqua di riferimento ne copre 6,1 m, e l’ombra della chiesa giace piana a 9,1 m, sospesa fino a 9,1 m sopra la riva in discesa. La prima San Marco nelle quattro letture poggia in piano a 22,4, 18,0 e 13,8 m, ma la torre meridionale del castrum perde per la stessa causa fino a 4,0 m dei suoi 13 m."
+        "en": "The fix stands all 13 extruded polygons of c840 level with their shadows on the ground at every water level, with the castrum, its towers and the first San Marco at 22.4, 18.0 and 13.8 m and Olivolo at 21.2, 16.8 and 13.2 m (×20). San Lorenzo, however, now stands at the water at all three levels, in a hollow 19.6, 15.2 and 11.0 m below the surface of the land it was built on, because 11 pixels of its shadow and blending margin fall on the flats and creek beside it. That puts the church’s ground at −0.99, −0.77 and −0.56 m ZMPS, 0.19 m below the excavated pile tops at low water, where the archaeology record places the pile tops below the church’s modelled ground and the research notes put floors at least 1 m above mean sea level.",
+        "it": "La correzione colloca in piano tutti i 13 poligoni estrusi del c. 840, con le ombre sul terreno, a ogni livello dell’acqua: il castrum, le sue torri e la prima San Marco a 22,4, 18,0 e 13,8 m e Olivolo a 21,2, 16,8 e 13,2 m (×20). San Lorenzo però sta ora al livello dell’acqua in tutti e tre gli scenari, in una cavità 19,6, 15,2 e 11,0 m sotto la superficie della terra su cui fu costruita, perché 11 pixel della sua ombra e del margine di interpolazione cadono sulla velma e sul rio accanto. Il terreno della chiesa scende così a −0,99, −0,77 e −0,56 m ZMPS, 0,19 m sotto le teste dei pali scavati con acqua bassa, mentre la scheda archeologica pone le teste dei pali sotto il terreno modellato della chiesa e le note di ricerca collocano i pavimenti almeno 1 m sopra il livello medio del mare."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-independent-relief-recheck-2026-12-10.json"
+      "record": "/reviews/district-audits/rivoalto-c840-independent-relief-fix-recheck-2026-12-10.json"
     },
     "research": {
       "status": "passed",
