@@ -4,8 +4,8 @@
   "it": "Una lettura di ogni campanile che il Venice Project Center (VPC) ha tracciato sulla xilografia di Jacopo de’ Barbari del 1500, per l’edizione cittadina del 1500. Il VPC ha tracciato 111 campanili sulla sua scansione (mappa debarbari, livelli bell-tower e demolished-tower). readings elenca i 92 dentro il modello della città dell’atlante e outside i 19 di Murano, Burano, Mazzorbo, Torcello e San Secondo. I nomi del VPC sono nomi odierni, alcuni provvisori e alcuni sbagliati, perciò ogni lettura verifica l’identificazione con le scritte della stampa e con Levi (1890), che nomina diversi campanili visibili nella veduta del 1500. La xilografia non colloca mai nulla nel mondo reale: outline indica la sagoma odierna del campanile in bell-towers.json, oppure none dove l’estrazione moderna non ha una sagoma separata del campanile, lost dove il campanile o la sua chiesa furono demoliti, o not a tower dove la stampa non ne mostra alcuno. in1500 dice che cosa disegna l’edizione del 1500: aggiunto dalla regola di bell-towers.json (carried), già disegnato, sospeso con il suo motivo (holds), oppure nulla."
  },
  "method": {
-  "en": "Each VPC placement is a position on VPC’s scan, stored as the Web Mercator longitude and latitude of an image. A scratch affine fit on eleven landmarks shared with research/data/woodcut-controls.json, using the centroid of each landmark’s debarbari placement moved it onto the atlas proof (3400 × 1637), with a median error of about 17 proof pixels. The transferred position served only as a search area, since VPC’s scan joins the woodcut’s sheets differently: each tower was then found on the level-13 tiles of public/prints/1500-v1 and read by eye at 5 to 8 screen pixels per proof pixel. pixel is the proof pixel of the tower as read, about mid-shaft, not VPC’s position. form is spire, pyramid, flat, crenellated, dome, turret or bell-cot; inscription transcribes the nearest name on the print. identification is confirmed where an inscription or Levi names the tower, unconfirmed where only the position supports VPC’s name, named where VPC gives a placeholder that the reading identifies, disputed where the print or Levi contradicts VPC without settling the tower, and wrong where the print shows no tower at VPC’s position.",
-  "it": "Ogni collocazione del VPC è una posizione sulla scansione del VPC, registrata come longitudine e latitudine Web Mercator di un’immagine. Un adattamento affine di lavoro su undici punti di riferimento in comune con research/data/woodcut-controls.json, usando il centroide della collocazione debarbari di ciascuno l’ha portata sulla prova dell’atlante (3400 × 1637), con un errore mediano di circa 17 pixel della prova. La posizione trasferita è servita solo come area di ricerca, perché la scansione del VPC unisce diversamente i fogli della xilografia: ogni campanile è stato poi cercato sulle tessere di livello 13 di public/prints/1500-v1 e letto a vista a 5–8 pixel di schermo per pixel della prova. pixel è il pixel della prova del campanile letto, circa a metà canna, non la posizione del VPC. form è spire, pyramid, flat, crenellated, dome, turret o bell-cot; inscription trascrive il nome più vicino sulla stampa. identification è confirmed dove una scritta o Levi nominano il campanile, unconfirmed dove solo la posizione sostiene il nome del VPC, named dove il VPC dà un nome provvisorio che la lettura identifica, disputed dove la stampa o Levi contraddicono il VPC senza stabilire di quale campanile si tratti, e wrong dove la stampa non mostra alcun campanile nella posizione del VPC."
+  "en": "Each VPC placement is a position on VPC’s scan, stored as the Web Mercator longitude and latitude of an image. A scratch affine fit on eleven landmarks shared with research/data/woodcut-controls.json, using the centroid of each landmark’s debarbari placement, moved it onto the atlas proof (3400 × 1637), with a median error of about 17 proof pixels. The transferred position served only as a search area, since VPC’s scan joins the woodcut’s sheets differently: each tower was then found on the level-13 tiles of public/prints/1500-v1 and read by eye at 5 to 8 screen pixels per proof pixel. The rows marked fullResolution were read again on tiles cut from the museum’s full-resolution scan of the same impression, about four times sharper. pixel is the proof pixel of the tower as read, about mid-shaft, not VPC’s position. form is spire, pyramid, flat, dome, turret or bell-cot; inscription transcribes the nearest name on the print. identification is confirmed where an inscription or Levi names the tower, unconfirmed where only the position supports VPC’s name, named where VPC gives a placeholder that the reading identifies, disputed where the print or Levi contradicts VPC without settling the tower, and wrong where the print shows no tower at VPC’s position.",
+  "it": "Ogni collocazione del VPC è una posizione sulla scansione del VPC, registrata come longitudine e latitudine Web Mercator di un’immagine. Un adattamento affine di lavoro su undici punti di riferimento in comune con research/data/woodcut-controls.json, usando il centroide della collocazione debarbari di ciascuno, l’ha portata sulla prova dell’atlante (3400 × 1637), con un errore mediano di circa 17 pixel della prova. La posizione trasferita è servita solo come area di ricerca, perché la scansione del VPC unisce diversamente i fogli della xilografia: ogni campanile è stato poi cercato sulle tessere di livello 13 di public/prints/1500-v1 e letto a vista a 5–8 pixel di schermo per pixel della prova. Le righe con fullResolution sono state rilette su tessere ricavate dalla scansione a piena risoluzione dello stesso esemplare del museo, circa quattro volte più nitida. pixel è il pixel della prova del campanile letto, circa a metà canna, non la posizione del VPC. form è spire, pyramid, flat, dome, turret o bell-cot; inscription trascrive il nome più vicino sulla stampa. identification è confirmed dove una scritta o Levi nominano il campanile, unconfirmed dove solo la posizione sostiene il nome del VPC, named dove il VPC dà un nome provvisorio che la lettura identifica, disputed dove la stampa o Levi contraddicono il VPC senza stabilire di quale campanile si tratti, e wrong dove la stampa non mostra alcun campanile nella posizione del VPC."
  },
  "sources": {
   "vpc-items": {
@@ -30,18 +30,18 @@
   "traced": 111,
   "read": 92,
   "outside": 19,
-  "towers": 84,
-  "noTower": 8,
+  "towers": 87,
+  "noTower": 5,
   "added": 3,
   "drawn": 32,
-  "held": 51,
-  "none": 6,
+  "held": 53,
+  "none": 4,
   "identification": {
-   "confirmed": 56,
-   "unconfirmed": 28,
+   "confirmed": 58,
+   "unconfirmed": 27,
    "named": 2,
    "disputed": 2,
-   "wrong": 4
+   "wrong": 3
   }
  },
  "readings": [
@@ -341,23 +341,24 @@
    "vpcName": "Bell Tower of San Vio",
    "vpcLayer": "bell-tower",
    "pixel": [
-    480,
-    905
+    486,
+    912
    ],
-   "tower": false,
-   "form": null,
+   "tower": true,
+   "form": "pyramid",
    "inscription": "s. vio",
    "confidence": "medium",
    "name": {
     "en": "San Vio",
     "it": "San Vio"
    },
-   "identification": "wrong",
-   "outline": "not a tower",
-   "in1500": "none",
+   "identification": "confirmed",
+   "outline": "lost",
+   "fullResolution": true,
+   "in1500": "held",
    "note": {
-    "en": "The church front with a cross on its gable, beside the inscription s. vio. No tower is drawn.",
-    "it": "La facciata della chiesa con una croce sul timpano, accanto alla scritta s. vio. Non è disegnato alcun campanile."
+    "en": "Small square tower with paired belfry openings and a pyramidal top beside the church, whose gable carries a cross, next to the inscription s. vio. VPC lists the church among the demolished ones.",
+    "it": "Piccola torre quadrata con bifore campanarie e copertura a piramide accanto alla chiesa, che porta una croce sul timpano, vicino alla scritta s. vio. Il VPC elenca la chiesa tra quelle demolite."
    }
   },
   {
@@ -523,10 +524,11 @@
    },
    "identification": "disputed",
    "outline": "osm-8134783002-d09649f52c7fdf02",
+   "fullResolution": true,
    "in1500": "held",
    "note": {
-    "en": "The only tower on this stretch of the Grand Canal’s east bank: a square shaft with a belfry and a tall pointed spire, opposite the Carità. The inscription s. samuel stands on the roofs just north of it, so the reading does not settle whether it is San Vidal’s or San Samuele’s.",
-    "it": "L’unico campanile su questo tratto della riva orientale del Canal Grande: canna quadrata con cella campanaria e alta cuspide a punta, di fronte alla Carità. La scritta s. samuel sta sui tetti subito a nord, perciò la lettura non stabilisce se sia di San Vidal o di San Samuele."
+    "en": "The only tower on this stretch of the Grand Canal’s east bank: a square shaft with a belfry and a tall pointed spire, opposite the Carità. The inscription s. samuel stands on the roofs just north of it and an inscription beginning ca ba on the house just west of it, so the reading does not settle whether it is San Vidal’s or San Samuele’s.",
+    "it": "L’unico campanile su questo tratto della riva orientale del Canal Grande: canna quadrata con cella campanaria e alta cuspide a punta, di fronte alla Carità. La scritta s. samuel sta sui tetti subito a nord e una scritta che comincia con ca ba sulla casa subito a ovest, perciò la lettura non stabilisce se sia di San Vidal o di San Samuele."
    }
   },
   {
@@ -547,6 +549,7 @@
    },
    "identification": "wrong",
    "outline": "none",
+   "fullResolution": true,
    "in1500": "none",
    "note": {
     "en": "No tower at this position: it falls on the roofs that carry the inscription s. samuel. The nearest tower is the one recorded for VPC’s San Vidal.",
@@ -752,23 +755,24 @@
    "vpcName": "Bell Tower of Santo Stefano",
    "vpcLayer": "bell-tower",
    "pixel": [
-    728,
-    790
+    737,
+    797
    ],
-   "tower": null,
-   "form": null,
-   "inscription": "s. stefano",
-   "confidence": "low",
+   "tower": true,
+   "form": "turret",
+   "inscription": "s. steffano",
+   "confidence": "medium",
    "name": {
     "en": "Santo Stefano",
     "it": "Santo Stefano"
    },
-   "identification": "unconfirmed",
+   "identification": "confirmed",
    "outline": "osm-8132287572-820383332f505224",
+   "fullResolution": true,
    "in1500": "drawn",
    "note": {
-    "en": "The church with its polygonal apse and the inscription s. stefano. No distinct tower is visible beside the apse.",
-    "it": "La chiesa con l’abside poligonale e la scritta s. stefano. Accanto all’abside non si distingue alcun campanile."
+    "en": "Short square tower with a bell in an open belfry beside the polygonal apse, above the inscription s. steffano.",
+    "it": "Torre quadrata bassa con una campana in una cella aperta accanto all’abside poligonale, sopra la scritta s. steffano."
    }
   },
   {
@@ -1358,10 +1362,10 @@
    "vpcLayer": "bell-tower",
    "pixel": [
     1140,
-    376
+    374
    ],
    "tower": true,
-   "form": "crenellated",
+   "form": "flat",
    "inscription": "s. m. dl orto",
    "confidence": "high",
    "name": {
@@ -1370,10 +1374,11 @@
    },
    "identification": "confirmed",
    "outline": "osm-1625090162-dab9100e2c3cfa51",
+   "fullResolution": true,
    "in1500": "added",
    "note": {
-    "en": "Square tower with a crenellated flat top under the inscription s. m. dl orto, without the cupola that Levi dates to about 1503.",
-    "it": "Torre quadrata con sommità piana merlata sotto la scritta s. m. dl orto, senza la cupola che Levi data verso il 1503."
+    "en": "Square tower ending in an open arched belfry with a flat top, under the inscription s. m. dl orto, without the cupola that Levi dates to about 1503.",
+    "it": "Torre quadrata che termina con una cella campanaria ad arco aperta e sommità piana, sotto la scritta s. m. dl orto, senza la cupola che Levi data verso il 1503."
    }
   },
   {
@@ -1394,6 +1399,7 @@
    },
    "identification": "unconfirmed",
    "outline": "lost",
+   "fullResolution": true,
    "in1500": "none",
    "note": {
     "en": "No distinct tower at this position among the roofs west of San Geminiano.",
@@ -1418,6 +1424,7 @@
    },
    "identification": "wrong",
    "outline": "not a tower",
+   "fullResolution": true,
    "in1500": "none",
    "note": {
     "en": "A small pointed belfry on the church roof, not a separate tower.",
@@ -1538,6 +1545,7 @@
    },
    "identification": "confirmed",
    "outline": "osm-8194664252-4d567bdc86541b55",
+   "fullResolution": true,
    "in1500": "added",
    "note": {
     "en": "Tall square shaft with a flat top beside the church, above the inscription apostoli, without the bell chamber that Levi dates to 1672.",
@@ -1574,11 +1582,11 @@
    "vpcName": "Bell Tower of Santa Caterina",
    "vpcLayer": "bell-tower",
    "pixel": [
-    1306,
-    439
+    1308,
+    438
    ],
-   "tower": null,
-   "form": null,
+   "tower": true,
+   "form": "flat",
    "inscription": null,
    "confidence": "low",
    "name": {
@@ -1587,10 +1595,11 @@
    },
    "identification": "unconfirmed",
    "outline": "none",
-   "in1500": "none",
+   "fullResolution": true,
+   "in1500": "held",
    "note": {
-    "en": "A small square block rising above the convent roofs; not clearly a bell tower.",
-    "it": "Un piccolo volume quadrato che supera i tetti del convento; non chiaramente un campanile."
+    "en": "Short square tower with paired openings near a flat top, rising above the convent church roofs.",
+    "it": "Torre quadrata bassa con bifore presso la sommità piana, che supera i tetti della chiesa del convento."
    }
   },
   {
@@ -1732,6 +1741,7 @@
    "identification": "unconfirmed",
    "outline": "lost",
    "parcel": "epfl1808-7989",
+   "fullResolution": true,
    "in1500": "drawn",
    "note": {
     "en": "No distinct tower at this position north-west of the Miracoli. The nearest tower, at about [1417, 556], stands beside the inscription s. cancian. In 1500 Santa Maria Nova’s tower stands on its 1808 parcel by Campo San Canzian.",
@@ -1948,6 +1958,7 @@
    },
    "identification": "wrong",
    "outline": "not a tower",
+   "fullResolution": true,
    "in1500": "none",
    "note": {
     "en": "The church with a round apse and the inscription s. lorenzo. No tower is drawn near it.",
@@ -2213,6 +2224,7 @@
    },
    "identification": "confirmed",
    "outline": "osm-1388025222-2cfa74b0165dd266",
+   "fullResolution": true,
    "in1500": "added",
    "note": {
     "en": "Tall square shaft with paired lancets and a domed top on the island of San Pietro. Levi (1890, pp. 94–95) dates the tower to 1463–1473 and says it can be seen in the 1500 view.",

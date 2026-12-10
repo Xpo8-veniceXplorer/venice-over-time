@@ -749,13 +749,13 @@
    "editions": {
     "1500": {
      "note": {
-      "en": "The 1500 woodcut shows this tower beside the church under the inscription s. m. dl orto: a square shaft with a crenellated flat top and no cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) dates the tower to the beginning of the fifteenth century at the latest, since its largest bell bears the year 1424, and reports the date 1503 found in the cupola, when the tower was perhaps completed. So the shaft is carried back to 1500 at its surveyed eaves, and the upper part with the cupola is not.",
-      "it": "La xilografia del 1500 mostra questo campanile accanto alla chiesa sotto la scritta s. m. dl orto: una canna quadrata con sommità piana merlata e senza cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) data il campanile al più tardi agli inizi del Quattrocento, perché la campana maggiore reca l’anno 1424, e riferisce la data 1503 trovata nella cupola, quando il campanile ebbe forse compimento. Perciò la canna è riportata al 1500 alla sua gronda rilevata, e la parte superiore con la cupola no."
+      "en": "The 1500 woodcut shows this tower beside the church under the inscription s. m. dl orto: a square shaft ending in an open arched belfry with a flat top, and no cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) dates the tower to the beginning of the fifteenth century at the latest, since its largest bell bears the year 1424, and reports the date 1503 found in the cupola, when the tower was perhaps completed. So the shaft is carried back to 1500 at its surveyed eaves, and the upper part with the cupola is not.",
+      "it": "La xilografia del 1500 mostra questo campanile accanto alla chiesa sotto la scritta s. m. dl orto: una canna quadrata che termina con una cella campanaria ad arco aperta e sommità piana, e senza cupola (bell-tower-readings-1500.json). Levi (1890, pp. 27–28) data il campanile al più tardi agli inizi del Quattrocento, perché la campana maggiore reca l’anno 1424, e riferisce la data 1503 trovata nella cupola, quando il campanile ebbe forse compimento. Perciò la canna è riportata al 1500 alla sua gronda rilevata, e la parte superiore con la cupola no."
      },
      "notes": {
       "roof": {
-       "en": "The woodcut shows a crenellated flat top. The battlements are not drawn: the walls end flat at the surveyed eaves, so the roof is graded D.",
-       "it": "La xilografia mostra una sommità piana merlata. La merlatura non è disegnata: i muri finiscono piani alla gronda rilevata, perciò la copertura ha grado D."
+       "en": "The woodcut shows a flat top above an open belfry. Its height in 1500 is not surveyed and the belfry openings are not drawn: the walls end flat at the surveyed eaves, so the roof is graded D.",
+       "it": "La xilografia mostra una sommità piana sopra una cella campanaria aperta. La sua altezza nel 1500 non è rilevata e le aperture della cella non sono disegnate: i muri finiscono piani alla gronda rilevata, perciò la copertura ha grado D."
       }
      }
     },
@@ -2267,6 +2267,14 @@
     "reason": "lost"
    },
    {
+    "vpc": "1566",
+    "name": {
+     "en": "San Vio",
+     "it": "San Vio"
+    },
+    "reason": "lost"
+   },
+   {
     "vpc": "-K4cZkf5UGBQd_elwqzt",
     "name": {
      "en": "Santa Maria della Carità",
@@ -2481,6 +2489,14 @@
     "name": {
      "en": "San Felice",
      "it": "San Felice"
+    },
+    "reason": "no-outline"
+   },
+   {
+    "vpc": "325",
+    "name": {
+     "en": "Santa Caterina",
+     "it": "Santa Caterina"
     },
     "reason": "no-outline"
    },
