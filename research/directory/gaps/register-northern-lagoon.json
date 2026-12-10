@@ -1,39 +1,60 @@
 [
   {
     "id": "northern-lagoon-reg-1064-privilege",
-    "areaEditions": ["northern-lagoon/c1200"],
-    "places": ["early-torcello", "early-murano", "early-ammiana"],
+    "areaEditions": [
+      "northern-lagoon/c1200"
+    ],
+    "places": [
+      "early-torcello",
+      "early-murano",
+      "early-ammiana"
+    ],
     "status": "source",
     "text": {
-      "en": "The papal privilege of 1064 that lists the seven pievi of the Torcello diocese (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano) is known here only through Rando. Kehr’s Italia pontificia VII is lending-only on the Internet Archive, and the privilege’s holder is unknown.",
-      "it": "Il privilegio papale del 1064 che elenca le sette pievi della diocesi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano) è noto qui solo tramite Rando. L’Italia pontificia di Kehr, vol. VII, è consultabile sull’Internet Archive solo in prestito, e non si sa dove sia conservato il privilegio."
+      "en": "The papal privilege of 1064 that lists the seven pievi of the Torcello diocese (Lido Bovense, Ammiana, Costanziaco, two at Burano, Mazzorbo and Murano) is known here only through Rando. Kehr’s Italia pontificia VII is lending-only on the Internet Archive, and the privilege’s holder is unknown. Murano’s pieve is older: a charter of 999 names it, and Rando has four chapels depending on it until 1054.",
+      "it": "Il privilegio papale del 1064 che elenca le sette pievi della diocesi di Torcello (lido Bovense, Ammiana, Costanziaco, due a Burano, Mazzorbo e Murano) è noto qui solo tramite Rando. L’Italia pontificia di Kehr, vol. VII, è consultabile sull’Internet Archive solo in prestito, e non si sa dove sia conservato il privilegio. La pieve di Murano è più antica: una carta del 999 la nomina, e secondo Rando fino al 1054 ne dipendevano quattro cappelle."
     },
     "settle": {
       "en": "A reading of Kehr, Italia pontificia VII/2, p. 90 no. 9, and Papsturkunden in Italien V, pp. 524–526 no. 1, giving the privilege’s text, its holder and the churches it names.",
       "it": "Una lettura di Kehr, Italia pontificia VII/2, p. 90 n. 9, e di Papsturkunden in Italien V, pp. 524–526 n. 1, che dia il testo del privilegio, dove è conservato e le chiese che nomina."
     },
-    "notes": ["research/notes/registers/northern-lagoon.md"]
+    "notes": [
+      "research/notes/registers/northern-lagoon.md"
+    ]
   },
   {
     "id": "northern-lagoon-reg-lanfranchi-ammiana-edition",
-    "areaEditions": ["northern-lagoon/c1200", "northern-lagoon/c1346"],
-    "places": ["early-ammiana"],
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-ammiana"
+    ],
     "status": "source",
     "text": {
-      "en": "Lanfranchi’s edition of the San Lorenzo di Ammiana documents (1947; second edition 1969) has not been read. Rando cites its doc. 71 for four chapels in 1185, and the 2012 excavation report draws on its leases for mills, vineyards, gardens and an old bridge to Santa Cristina. The originals are ASVe, Santa Maria degli Angeli di Murano, b. 11 A.",
-      "it": "L’edizione di Lanfranchi dei documenti di San Lorenzo di Ammiana (1947; seconda edizione 1969) non è stata letta. Rando ne cita il doc. 71 per quattro cappelle nel 1185, e la relazione di scavo del 2012 ne trae le locazioni con mulini, vigne, orti e un vecchio ponte verso Santa Cristina. Gli originali sono all’Archivio di Stato di Venezia, Santa Maria degli Angeli di Murano, b. 11 A."
+      "en": "Lanfranchi’s edition of the San Lorenzo di Ammiana documents (1947; second edition 1969) has not been read. Rando cites its doc. 71 for four chapels in 1185, and the 2012 excavation report draws on its leases for mills, vineyards, gardens and an old bridge to Santa Cristina. The originals are in the ASVe, in Santa Maria degli Angeli di Murano, b. 11 A, and in the fonds of the Procuratori di San Marco de ultra, and in the Biblioteca Capitolare of Treviso.",
+      "it": "L’edizione di Lanfranchi dei documenti di San Lorenzo di Ammiana (1947; seconda edizione 1969) non è stata letta. Rando ne cita il doc. 71 per quattro cappelle nel 1185, e la relazione di scavo del 2012 ne trae le locazioni con mulini, vigne, orti e un vecchio ponte verso Santa Cristina. Gli originali sono all’Archivio di Stato di Venezia, in Santa Maria degli Angeli di Murano, b. 11 A, e nel fondo dei Procuratori di San Marco de ultra, e presso la Biblioteca capitolare di Treviso."
     },
     "settle": {
       "en": "A reading of the edition, above all doc. 71 and the leases, recording any position, building or date that bears on the nunnery and its chapels in c. 1200 and c. 1346.",
       "it": "Una lettura dell’edizione, soprattutto del doc. 71 e delle locazioni, che registri ogni posizione, edificio o data utile per il monastero e le sue cappelle nel 1200 e nel 1346 circa."
     },
-    "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/registers/northern-lagoon.md"]
+    "holder": "Archivio di Stato di Venezia; Biblioteca Capitolare di Treviso",
+    "notes": [
+      "research/notes/registers/northern-lagoon.md"
+    ]
   },
   {
     "id": "northern-lagoon-reg-murano-early-ground-reports",
-    "areaEditions": ["northern-lagoon/c700", "northern-lagoon/c840", "northern-lagoon/c1200"],
-    "places": ["early-murano"],
+    "areaEditions": [
+      "northern-lagoon/c700",
+      "northern-lagoon/c840",
+      "northern-lagoon/c1200"
+    ],
+    "places": [
+      "early-murano"
+    ],
     "status": "source",
     "text": {
       "en": "Three reports said to hold physical evidence for the early ground of Murano and Mazzorbo are known only from bibliographies: Zaccaria Ruggiu on the 1980–1984 campaigns on Murano and Torcello (Quaderni di archeologia del Veneto 1, 1985), Calderoni and others on radiocarbon dates from Campo Santi Maria e Donato (CNR–PAN report, 1998), and Bortoletto, “Murano, Mazzorbo e Torcello: tre siti a confronto” (Archeologia delle acque 1, 1999).",
@@ -41,38 +62,53 @@
     },
     "settle": {
       "en": "Library copies of the three reports, with the dated levels and their survey ties.",
-      "it": "Copie di biblioteca delle tre relazioni, con le quote datate e i loro collegamenti topografici."
+      "it": "Copie di biblioteca delle tre relazioni, con le quote datate e i loro riferimenti altimetrici."
     },
-    "notes": ["research/notes/registers/northern-lagoon.md"]
+    "notes": [
+      "research/notes/registers/northern-lagoon.md"
+    ]
   },
   {
     "id": "northern-lagoon-reg-sfd-1233-instrument",
-    "areaEditions": ["northern-lagoon/c1346"],
-    "places": ["early-san-francesco-del-deserto"],
+    "areaEditions": [
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-san-francesco-del-deserto"
+    ],
     "status": "source",
     "text": {
-      "en": "The c. 1346 chapel locator says the 1233 donation of San Francesco del Deserto records a chapel. The donation is read here only in the quotations of an 1865 history, which describe an island of two vineyards with canals and report that the deed says nothing of an oratory built by Francis.",
-      "it": "Il segnaposto della cappella nel 1346 circa afferma che la donazione del 1233 di San Francesco del Deserto registra una cappella. La donazione è letta qui solo nelle citazioni di una storia del 1865, che descrivono un’isola di due vigne con canali e riferiscono che l’atto non parla di un oratorio costruito da Francesco."
+      "en": "The text of the 1233 donation of San Francesco del Deserto has not been read. The c. 1346 chapel locator rests on the friars’ history, which says the deed names a small church already built, and Corner (1758, p. 602) says Giacomo Michiel founded a church before giving the island. The 1865 history quotes only the deed’s two vineyards and canals. This is a check on the source, not a likely correction.",
+      "it": "Il testo della donazione del 1233 di San Francesco del Deserto non è stato letto. Il segnaposto della cappella nel 1346 circa si basa sulla storia dei frati, secondo cui l’atto nomina una chiesetta già costruita, e Corner (1758, p. 602) afferma che Giacomo Michiel fondò una chiesa prima di donare l’isola. La storia del 1865 cita dell’atto solo le due vigne e i canali. È una verifica della fonte, non una probabile correzione."
     },
     "settle": {
-      "en": "The full text of the 1233 instrument, from Beato da Valdagno’s Annali under 1233 or the original, checked for a chapel or other building.",
-      "it": "Il testo completo dell’atto del 1233, dagli Annali di Beato da Valdagno all’anno 1233 o dall’originale, verificando se nomina una cappella o un altro edificio."
+      "en": "The full text of the 1233 instrument, from Beato da Valdagno’s Annali under 1233 or the original, checked for the church it names.",
+      "it": "Il testo completo dell’atto del 1233, dagli Annali di Beato da Valdagno all’anno 1233 o dall’originale, verificando la chiesa che vi è nominata."
     },
-    "notes": ["research/notes/registers/northern-lagoon.md"]
+    "notes": [
+      "research/notes/registers/northern-lagoon.md"
+    ]
   },
   {
     "id": "northern-lagoon-reg-torcello-campanile-date",
-    "areaEditions": ["northern-lagoon/c1200", "northern-lagoon/c1346"],
-    "places": ["early-torcello"],
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "places": [
+      "early-torcello"
+    ],
     "status": "source",
     "text": {
-      "en": "The Dizionario Biografico says Orso Orseolo added the bell tower to the Torcello cathedral after 1008, but Dandolo, its cited source, records only the renewal of the cathedral and the bishop’s palace. No dated source for the campanile’s building was found.",
-      "it": "Il Dizionario Biografico afferma che Orso Orseolo aggiunse il campanile alla cattedrale di Torcello dopo il 1008, ma Dandolo, la fonte citata, registra solo il rinnovo della cattedrale e dell’episcopio. Non si è trovata una fonte datata per la costruzione del campanile."
+      "en": "The map dates the Torcello campanile from the regional heritage record CRV-A_0001706, which calls it an eleventh-century tower. The Dizionario Biografico has Orso Orseolo add a bell tower after 1008. Neither John the Deacon (Monticolo, p. 171) nor Dandolo (pp. 203–210) mentions a tower, and the DBI’s other seven cited works were not checked.",
+      "it": "La mappa data il campanile di Torcello in base alla scheda regionale CRV-A_0001706, che lo descrive come torre dell’XI secolo. Il Dizionario Biografico attribuisce a Orso Orseolo l’aggiunta di un campanile dopo il 1008. Né Giovanni Diacono (Monticolo, p. 171) né Dandolo (pp. 203–210) parlano di una torre, e le altre sette opere citate dal Dizionario non sono state verificate."
     },
     "settle": {
-      "en": "A dated document or a published building study of the campanile.",
-      "it": "Un documento datato o uno studio edilizio pubblicato sul campanile."
+      "en": "The basis of the heritage record’s eleventh-century date, or a dated document or published building study of the campanile.",
+      "it": "Il fondamento della datazione all’XI secolo nella scheda regionale, oppure un documento datato o uno studio edilizio pubblicato sul campanile."
     },
-    "notes": ["research/notes/registers/northern-lagoon.md"]
+    "notes": [
+      "research/notes/registers/northern-lagoon.md"
+    ]
   }
 ]
