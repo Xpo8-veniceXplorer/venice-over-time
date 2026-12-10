@@ -15,7 +15,7 @@ import { findEditionTrace, loadTraceRecord, traceFromHits, traceInEdition } from
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { districtCamera, isComparisonCamera, nearestPlace, reviewCamera } from './review-cameras.js'
 import { sceneLocation } from './scene-location.js'
-import { earlyCoverageRows } from './early-editions.js'
+import { earlyCoverageRows, reliefEditions, reliefExaggeration } from './early-editions.js'
 import { releasePath } from './release-path.js'
 import { camerlenghiSource, camerlenghiView, hasCamerlenghiView } from './camerlenghi-1913.js'
 import { arcadeReading } from './grand-canal-arcades.js'
@@ -411,7 +411,11 @@ async function renderMap() {
         else if (city || early) host.setAttribute('aria-busy', 'true')
         await Promise.all([
           geography ?? import('./geography.js').then(module => (geography = module)),
-          early && (earlyRenderer ?? import('./early-style.js').then(module => (earlyRenderer = module))),
+          // The editions before 900 stand their ground on relief in the 3D view.
+          early && (earlyRenderer ?? Promise.all([import('./early-style.js'), import('./early-relief.js')]).then(
+            ([module, { withRelief }]) => (earlyRenderer = {
+              ...module, earlyStyle: (eraId, options) => withRelief(module.earlyStyle(eraId, options), eraId, options),
+            }))),
           legacyCity && (reconstruction ?? import('./reconstruction.js').then(module => (reconstruction = module))),
           // Building picks in the 3D city open evidence records, so load the inspector with the scene.
           // A failed load leaves the map usable and each record entry point retries.
@@ -588,8 +592,10 @@ function refresh() {
   prevControl.disabled = !i
   nextControl.disabled = i === eras.length - 1
   const city = state.view === '3d'
+  // The plain 3D scene before 900 says how far its relief is exaggerated (early-relief.js).
+  const relief = city && !state.inspection && reliefEditions.includes(era.id) ? ' · ' + t.early.reliefTag(reliefExaggeration) : ''
   $('historic-tag').textContent = state.terrainReference ? t.early.terrainReference : city && state.inspection === 'cadastre'
-    ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction : era.title)
+    ? rt.cadastre : city && state.inspection === 'tracings' ? rt.tracings : era.label + ' · ' + (city ? t.reconstruction + relief : era.title)
   $('survey-credit').hidden = state.view === 'today' || state.view === 'print'
   $('survey-credit').innerHTML =
     icon('info') + '<span>' + h(state.terrainReference ? t.early.terrainCredit : era.credit) + '</span>'

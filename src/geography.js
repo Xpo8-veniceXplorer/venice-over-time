@@ -629,7 +629,13 @@ export function mountMap(
           if (city || early) host.setAttribute('aria-busy', 'true')
           else host.removeAttribute('aria-busy')
           if (primaryContextLost) pendingStyle = true
-          else primary.setStyle(style(), { diff: false })
+          else {
+            // MapLibre keeps a style's terrain until the next style loads and draws it against the
+            // unloaded style, so the early relief comes off first. A style still loading, as after
+            // a lost context, cannot drop it yet.
+            if (primary.getTerrain() && primary.getStyle()) primary.setTerrain(null)
+            primary.setStyle(style(), { diff: false })
+          }
         }
         configureComparison()
       }

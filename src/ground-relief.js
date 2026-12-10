@@ -421,8 +421,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {Caster[]} casters
+ * @param {(ring: number[][]) => number} [ground] The height of the ground under an outer ring, where
+ *   the extrusions stand on relief. Each shadow falls on that ground.
  */
-export function attachGroundShadows(map, scene, origin, scale, casters) {
+export function attachGroundShadows(map, scene, origin, scale, casters, ground) {
   const material = shadowMaterial()
   return attachTiles(map, scene, origin, scale, {
     casters, material, renderOrder: -10,
@@ -436,7 +438,10 @@ export function attachGroundShadows(map, scene, origin, scale, casters) {
         const base = Number(properties.base) || 0
         if (!(top > base) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
         for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
+          const start = positions.length
           prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions, base)
+          const lift = ground?.(polygon[0]) ?? 0
+          for (let z = start + 2; lift && z < positions.length; z += 3) positions[z] += lift
         }
       }
     },
