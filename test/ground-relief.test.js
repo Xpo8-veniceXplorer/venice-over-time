@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import maplibregl from 'maplibre-gl'
-import { Color, Mesh, Scene, Vector3 } from 'three'
+import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
 import {
-  attachBridgeDecks, attachGroundShadows, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands, quayDepth,
-  quayWall, shadowFade,
+  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands,
+  quayDepth, quayShadow, quayWall, shadowFade,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
 
@@ -107,6 +107,46 @@ test('the quay bands run without gaps from the kerb to the tide line', () => {
   assert.equal(quayBands[0].top, 0)
   assert.equal(quayBands.at(-1).bottom, quayDepth)
   for (let i = 1; i < quayBands.length; i++) assert.equal(quayBands[i].top, quayBands[i - 1].bottom)
+})
+
+test('a quay shades the water at its foot only where the sun stands behind the bank', () => {
+  // Heading west, so the water lies to the north and the south-west sun is behind the bank.
+  const shaded = []
+  quayShadow([[0, 0], [-10, 0]], shaded)
+  assert.equal(shaded.length, 18, 'one quad')
+  assert.ok(covered(shaded, [-5, 0.5]), 'the water at the foot of the wall')
+  assert.ok(!covered(shaded, [-5, -0.5]), 'not the street behind the bank')
+  // Heading east, the water lies to the south and the sun falls on the face of the wall.
+  const lit = []
+  quayShadow([[0, 0], [10, 0]], lit)
+  assert.equal(lit.length, 0)
+})
+
+test('in a narrow wedge of water the shade stops at the next bank', () => {
+  // West, then back east-north-east: the water lies in the 20° wedge between the two banks.
+  const turn = [Math.cos(Math.PI / 9), Math.sin(Math.PI / 9)]
+  const line = [[10, 0], [0, 0], [10 * turn[0], 10 * turn[1]]]
+  const positions = []
+  quayShadow(line, positions)
+  assert.ok(positions.length > 0)
+  // The second bank's water lies to its right: (turn[1], -turn[0]).
+  for (let i = 0; i < positions.length; i += 3) {
+    assert.ok(positions[i] * turn[1] - positions[i + 1] * turn[0] > -1e-9, `vertex ${i / 3} lies behind the second bank`)
+    assert.ok(positions[i + 1] > -1e-9, `vertex ${i / 3} lies behind the first bank`)
+  }
+  assert.ok(covered(positions, [6, 0.5]), 'the water at the foot of the first wall')
+})
+
+test('the shade lies on the water at the foot of the wall, as wide as the drop swept along the key light', () => {
+  const north = []
+  const east = []
+  quayShadow([[0, 0], [-10, 0]], north)
+  quayShadow([[0, 0], [0, 10]], east)
+  for (const positions of [north, east]) {
+    for (const z of positions.filter((_, index) => index % 3 === 2)) assert.ok(Math.abs(z + quayDepth) < 0.05)
+  }
+  assert.ok(Math.abs(Math.max(...north.filter((_, index) => index % 3 === 1)) - quayDepth * shadowStep[1]) < 1e-9)
+  assert.ok(Math.abs(Math.max(...east.filter((_, index) => index % 3 === 0)) - quayDepth * shadowStep[0]) < 1e-9)
 })
 
 /** The horizontal triangles of a deck: its treads. */
@@ -259,6 +299,37 @@ test('a tower tier casts only over the zooms its layer draws', async () => {
   const dispose = attachGroundShadows(/** @type {any} */ (map), scene, origin, scale, casters)
   await settle()
   assert.equal(scene.children.length, 2, 'the walls and the belfry, not the overview spire')
+  dispose()
+  assert.equal(scene.children.length, 0)
+})
+
+test('the near banks hide what lies below the street behind them, and the shade lies on the water', async () => {
+  // A bank heading west, so the water lies to the north and its foot is in shade.
+  const shore = { source: 'shore', tile: { z: 14, x: 1, y: 1 }, properties: {},
+    geometry: { type: 'LineString', coordinates: [[12.3352, 45.435], [12.3350, 45.435]] } }
+  const far = new Scene()
+  const disposeFar = attachQuayWalls(/** @type {any} */ (new FakeMap({ zoom: 15, layers: { 'city-water-depth': {} }, features: [shore] })),
+    far, origin, scale)
+  await settle()
+  assert.equal(far.children.length, 0, 'below the zoom where a wall is a pixel tall')
+  disposeFar()
+  const scene = new Scene()
+  const dispose = attachQuayWalls(/** @type {any} */ (new FakeMap({ zoom: 16, layers: { 'city-water-depth': {} }, features: [shore] })),
+    scene, origin, scale)
+  await settle()
+  const meshes = scene.children.filter(child => child instanceof Mesh)
+  const [walls, near, shade] = ['FrontSide', 'BackSide', 'shade'].map(kind => meshes.filter(mesh => {
+    const material = /** @type {import('three').Material} */ (mesh.material)
+    return kind === 'shade' ? material.stencilWrite : !material.stencilWrite && material.side === { FrontSide, BackSide }[kind]
+  }))
+  assert.equal(walls.length, 1)
+  assert.equal(near.length, 1)
+  assert.equal(shade.length, 1)
+  // The near banks write depth alone, so the street keeps its own colour.
+  const occluder = /** @type {import('three').Material} */ (near[0].material)
+  assert.equal(occluder.colorWrite, false)
+  assert.equal(occluder.depthWrite, true)
+  assert.deepEqual([...near[0].geometry.getAttribute('position').array], [...walls[0].geometry.getAttribute('position').array])
   dispose()
   assert.equal(scene.children.length, 0)
 })
