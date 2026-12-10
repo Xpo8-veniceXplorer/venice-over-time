@@ -3,3 +3,12 @@
 export const noticesFile = 'third-party-notices.txt'
 export const noticesLabel = { en: 'Third-party notices', it: 'Licenze di terze parti' }
 
+// The datasets the atlas adapts, credited at the foot of the reader instead of on the map
+// (CC BY 4.0 §3(a)(1), CC BY 3.0 §4(b)). The credit says each one is adapted.
+const ccBy4 = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+export const datasetCredits = [
+  { url: 'https://doi.org/10.5281/zenodo.16761169', credit: { en: '1808 land register · EPFL, adapted', it: 'Catasto napoleonico · EPFL, rielaborato' }, licence: ccBy4 },
+  { url: 'https://gaia.arpa.veneto.it/layers/geonode:v_edifici', credit: { en: 'CTRN · ARPA Veneto, adapted', it: 'CTRN · ARPA Veneto, rielaborata' }, licence: { name: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' } },
+  { url: 'https://doi.org/10.6084/m9.figshare.1293558.v3', credit: { en: 'Lagoon bathymetry 2002 · Sarretta et al., adapted', it: 'Batimetria lagunare 2002 · Sarretta et al., rielaborata' }, licence: ccBy4 },
+]
+

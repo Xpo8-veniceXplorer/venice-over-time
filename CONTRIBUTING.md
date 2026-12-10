@@ -1,12 +1,17 @@
 # Contributing to Venice Over Time
 
-Venice Over Time is an open atlas of Venice from 421 to today. Every building, canal and landmark in it rests on dated sources, and anyone can help make it more accurate.
+[Leggi in italiano](CONTRIBUTING.it.md)
+
+Venice Over Time is an open atlas of Venice from 421 to today. Every building, canal and landmark in it rests on dated sources, and anyone can help make it more accurate. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to help
 
-- **Suggest a correction.** Open a place on the map and choose **Suggest an edit**. It opens a GitHub issue that already names the place, the edition and the view. Say what is wrong or missing and, if you can, which source shows it.
-- **Add a source.** A dated plan, view, photograph, survey or written record that the atlas does not use yet is the most valuable contribution. Give the title, date, holding institution, a link or reference, and its rights.
+- **Suggest a correction.** Open a place on the map and choose **Suggest an edit**. It opens the correction form with the place, the edition and the view already filled in. Say what is wrong or missing and, if you can, which source shows it.
+- **Add a source.** A dated plan, view, photograph, survey or written record that the atlas does not use yet is the most valuable contribution. Open an issue with the **Add a source** form and give the title, date, holding institution, a link or reference, and its rights.
+- **Report a bug.** If the viewer or the research pages misbehave, open an issue with the **Report a bug** form.
 - **Change the data or the code.** Fork the repository, make the change on a branch and open a pull request. The sections below explain how.
+
+You can write issues in English or Italian.
 
 ## How sure the atlas is
 
@@ -21,16 +26,24 @@ Each modelled attribute (position, footprint, height, roof, appearance and date)
 
 A change that raises a grade needs the source that justifies it. [Evidence and audit](research/notes/city/city-evidence.md) and [Historical sources](research/notes/city/city-sources.md) describe the rules, and [Rights](docs/rights.md) lists the terms of every source the build ships.
 
+## How the 3D model is built
+
+Dated sources become data in `research/data/`: registered plans, traced outlines, dated events and evidence records. The city bake turns that data and the modern map into the walls, heights and roofs of each edition, in `public/city/tiles/` and `public/roofscape/`. The viewer in `src/` draws them. [Rebuilding the dated geography](research/notes/city/city-geography.md) gives the bake commands, which need [uv](https://docs.astral.sh/uv/) and Python 3.13.
+
+You don't need to run the bake. If your pull request changes an input to it, a maintainer re-bakes in the next wave, and your change merges together with the new tiles and roofs.
+
 ## Working on the code
 
-Use Node.js 22.12 or later.
+Use Node.js 22.12 or later. The history holds every re-baked tile, about 1 GiB, so a partial clone that downloads only the files you check out is quicker:
 
 ```sh
+git clone --filter=blob:none https://github.com/AuvreyDurelle/vx-interactive-old-map.git
+cd vx-interactive-old-map
 npm ci
 npm run dev
 ```
 
-Before you open a pull request, run the four checks. They are the merge gate:
+Run the four checks before you open a pull request. GitHub Actions runs them again on every pull request, and its `ci-ok` check must pass before the pull request can merge:
 
 ```sh
 npm run lint
@@ -39,8 +52,12 @@ npm test
 npm run build
 ```
 
-For changes to the viewer, also run the browser tests that cover it (`npm run test:e2e`, after `npx playwright install chromium`). Quote the check results in the pull request. Do not commit build output, logs or screenshots.
+For changes to the viewer, also run the browser tests that cover it (`npm run test:e2e`, after `npx playwright install chromium`), which CI does not run, and quote their results in the pull request. Do not commit build output, logs or screenshots.
 
 ## Review
 
-An independent reviewer, someone who did not make the change, checks every pull request against its sources before it merges. Corrections are credited in the pull request and its history.
+An independent reviewer, someone who did not make the change, checks every pull request against its sources. The project owner, [AuvreyDurelle](https://github.com/AuvreyDurelle), then approves and merges each pull request from an outside contributor. Corrections are credited in the pull request and its history.
+
+## Licence of contributions
+
+You keep the copyright in your contribution and license it under the terms of the files it changes: the [MIT licence](LICENSE) for code, and CC BY 4.0 for research, reader text and data, or the other licence that [Licences for the research and data](LICENSE-RESEARCH.md) gives a file. Contribute only material you have the right to license that way.
