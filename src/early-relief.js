@@ -90,12 +90,17 @@ export function reliefHeight(eraId, water, [lng, lat]) {
 }
 
 /**
- * The ground under an extrusion's outer ring, at the mean of its points as MapLibre places it.
+ * The ground under an extrusion's outer ring, at the mean of its points as MapLibre places it,
+ * leaving out the point that closes the ring.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water
  * @returns {(ring: number[][]) => number}
  */
 export function footprintGround(eraId, water) {
-  return ring => reliefHeight(eraId, water, [0, 1].map(axis => ring.reduce((sum, point) => sum + point[axis], 0) / ring.length))
+  return ring => {
+    const [first, last] = [ring[0], ring.at(-1)]
+    const points = ring.length > 1 && first[0] === last[0] && first[1] === last[1] ? ring.slice(0, -1) : ring
+    return reliefHeight(eraId, water, [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length))
+  }
 }
 
 /**
@@ -115,11 +120,14 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize) {
   const left = x / 2 ** z - margin * step
   const top = y / 2 ** z - margin * step
   const heights = new Float32Array(width * width)
-  // Beyond the model's frame the ground lies at the water, so the banks taper inside it.
-  const columns = Array.from({ length: width }, (_, i) => left + (i + 0.5) * step)
+  // MapLibre places pixel i at i / size of the tile, so each pixel samples that point. It blends
+  // neighbouring pixels, so the pixels within one of the model's frame stay at the water and the
+  // banks reach it by the frame.
+  const columns = Array.from({ length: width }, (_, i) => left + i * step)
+  const [inLeft, inRight, inTop, inBottom] = [frame.left + step, frame.right - step, frame.top + step, frame.bottom - step]
   for (let row = 0; row < width; row++) {
-    const py = top + (row + 0.5) * step
-    if (py < frame.top || py > frame.bottom) continue
+    const py = top + row * step
+    if (py < inTop || py > inBottom) continue
     for (const cell of cells) {
       if (py < cell.box[1] || py > cell.box[3] || cell.box[0] > columns[width - 1] || cell.box[2] < columns[0]) continue
       const crossings = []
@@ -132,7 +140,7 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize) {
       for (let column = 0; column < width; column++) {
         const px = columns[column]
         while (span < crossings.length && crossings[span] <= px) span++
-        if (span % 2 && px >= frame.left && px <= frame.right) heights[row * width + column] = cell.height
+        if (span % 2 && px >= inLeft && px <= inRight) heights[row * width + column] = cell.height
       }
     }
   }

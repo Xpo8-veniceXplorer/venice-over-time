@@ -15,10 +15,10 @@ const tileOf = ([lng, lat], z) => [
   Math.floor((lng + 180) / 360 * 2 ** z),
   Math.floor((1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2 * 2 ** z),
 ]
-/** The longitude and latitude of a pixel's centre in a tile. */
-function pixelCentre(z, x, y, column, row, size) {
-  const mx = (x + (column + 0.5) / size) / 2 ** z
-  const my = (y + (row + 0.5) / size) / 2 ** z
+/** The longitude and latitude where MapLibre places a pixel of a height tile: pixel i at i / size of the tile. */
+function pixelPoint(z, x, y, column, row, size) {
+  const mx = (x + column / size) / 2 ** z
+  const my = (y + row / size) / 2 ** z
   return [mx * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * my))) * 180 / Math.PI]
 }
 const rialto = [12.3358, 45.4381]
@@ -76,7 +76,7 @@ test('a relief tile keeps its water level, never rises above a cell and climbs n
   let water = 0
   for (let row = 0; row < size; row += 3) {
     for (let column = 0; column < size; column += 3) {
-      const cell = cells.find(({ geometry }) => includesPoint(geometry, pixelCentre(z, x, y, column, row, size)))
+      const cell = cells.find(({ geometry }) => includesPoint(geometry, pixelPoint(z, x, y, column, row, size)))
       const drawn = tile[row * size + column]
       assert.ok(drawn <= heights.get(cell.id) + 1e-4, `${column}, ${row} rises above ${cell.id}`)
       if (heights.get(cell.id) === 0) {
@@ -203,7 +203,9 @@ test('an extrusion\'s shadow and a landmark stand on the heights MapLibre draws'
   const houses = earlySiteFeatures('c540').features.find(({ properties }) => properties.id === 'torcello-north-timber-houses')
   const polygons = houses.geometry.type === 'Polygon' ? [houses.geometry.coordinates] : houses.geometry.coordinates
   for (const [ring] of polygons) {
-    const mean = [0, 1].map(axis => ring.reduce((sum, point) => sum + point[axis], 0) / ring.length)
+    // MapLibre leaves out the point that closes the ring.
+    const points = ring.slice(0, -1)
+    const mean = [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
     assert.ok(Math.abs(footprintGround('c540', 'working')(ring) - drawnHeight('c540', 'working', mean)) < 0.01, String(mean))
   }
   const hall = [12.39982, 45.54632]
@@ -217,10 +219,13 @@ test('beyond the model\'s frame the ground lies at the water', () => {
   const size = 128
   const tile = reliefTile('c840', 'working', z, x, y, size)
   let inside = 0
+  // MapLibre blends neighbouring pixels, so the ground reaches the water by the frame when the
+  // first pixel at or past it is still at the water.
+  const pixelDegrees = 360 / 2 ** z / size
   for (let row = 0; row < size; row++) {
     for (let column = 0; column < size; column++) {
-      const [lng] = pixelCentre(z, x, y, column, row, size)
-      if (lng < 12.24) assert.equal(tile[row * size + column], 0, `${column}, ${row}`)
+      const [lng] = pixelPoint(z, x, y, column, row, size)
+      if (lng < 12.24 + pixelDegrees) assert.equal(tile[row * size + column], 0, `${column}, ${row}`)
       else inside = Math.max(inside, tile[row * size + column])
     }
   }
