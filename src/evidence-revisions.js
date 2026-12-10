@@ -514,7 +514,7 @@ export const modeledVolumes = {
 for (const packet of [fishMarket, arsenale]) {
   for (const [id, source] of Object.entries(packet.sources)) {
     addReference(id, source.title, new URL(source.url).hostname, source.url, {
-      rights: bi(source.rights, source.rights), acquisition: 'inspected',
+      rights: bi(source.rights, 'rightsIt' in source ? source.rightsIt : source.rights), acquisition: 'inspected',
     })
   }
   for (const { properties } of packet.features) {

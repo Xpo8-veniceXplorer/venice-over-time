@@ -87,7 +87,7 @@ addReference('san-stae-santa-croce-iii', 'Città di Venezia · 4. Santa Croce, f
   })
 addReference('san-stae-lovisa-1720', 'Veduta della facciata della chiesa di S. Eustachio sopra il Canal Grande', 'Domenico Lovisa · Library of Congress',
   'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg', {
-    record: 'LCCN 2003671463', depiction: bi('About 1720', 'Circa 1720'), acquisition: 'inspected',
+    record: 'LCCN 2003671463', depiction: bi('About 1720', '1720 circa'), acquisition: 'inspected',
     limits: bi('The frontal view shows the Priuli house, not a tower, right of the façade. The bell tower behind the church is not shown.',
       'La veduta frontale mostra casa Priuli, e non una torre, a destra della facciata. Il campanile dietro la chiesa non compare.'),
   })
@@ -260,7 +260,7 @@ export const sites = {
     form(0, 'absent', 'Open canal before the first crossing', 'Canale aperto prima del primo attraversamento', 'CCNNBB', ['1846']),
     form(3, 'present', 'Neville’s low iron lattice bridge', 'Ponte ribassato in ferro a traliccio di Neville', 'CCCNBB', ['scalzi-iron-photo', 'scalzi-both-bridges', 'c1886', '1913']),
     form(6, 'present', 'Miozzi’s single Istrian-stone arch', 'Arcata unica in pietra d’Istria di Miozzi', 'BBCNBB', ['scalzi-stone-span', 'scalzi-both-bridges', 'scalzi-stone-photo']),
-  ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m e la pianta attuale guidano il modello di Miozzi. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
+  ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m del ponte di Miozzi e la pianta cartografata guidano il modello in pietra. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
 }
 
 export const detailedSiteIds = Object.keys(sites).slice(0, 8)

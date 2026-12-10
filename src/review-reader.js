@@ -91,7 +91,7 @@ function dorsoduroTodayRoofCard(record, locale) {
   const heights = height?.grade === 'C'
     ? [height.footM, height.eavesM, height.relativeM].map(m => number.format(m)).join(' / ') + ' m'
     : height ? number.format(height.wallTopM) + ' m' : ''
-  const heightLabel = height?.grade === 'C' ? 'ARPAV · piede / gronda / altezza' :
+  const heightLabel = height?.grade === 'C' ? (it ? 'ARPAV · piede / gronda / altezza' : 'ARPAV · foot / eaves / height') :
     it ? 'Sommità schematica del muro' : 'Stock wall top'
   return `<details data-dorsoduro-today-draw="${record.draw}" open>
     <summary>${h(title)} · ${h(drawLabel)} ${record.draw}</summary>
