@@ -2272,9 +2272,17 @@ dialog input {
     right: 8px;
     width: auto;
   }
-  .docs-menu summary span,
   .docs-menu summary .icon:last-child {
     display: none;
+  }
+  /* The label leaves the layout but stays the button's spoken name. */
+  .docs-menu summary span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
