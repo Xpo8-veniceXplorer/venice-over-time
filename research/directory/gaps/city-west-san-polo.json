@@ -117,34 +117,6 @@
     "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md"]
   },
   {
-    "id": "city-west-san-polo-san-boldo",
-    "areaEditions": ["san-polo/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of San Boldo takes its year from Wikipedia, which cites Corner and Zorzi; Tassini gives no year, so the date rests on one account.",
-      "it": "La demolizione di San Boldo prende l’anno da Wikipedia, che cita Corner e Zorzi; Tassini non indica l’anno, per cui la data poggia su una sola testimonianza."
-    },
-    "settle": {
-      "en": "The demolition record, or a second independent account that gives the year.",
-      "it": "Il documento della demolizione, oppure una seconda testimonianza indipendente che ne indichi l’anno."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
-    "id": "city-west-san-polo-sant-agostin-demolished",
-    "areaEditions": ["san-polo/c1886"],
-    "status": "source",
-    "text": {
-      "en": "Tassini’s dated edition of 1872 fixes the start of Sant’Agostin’s demolition, but its completion in 1873 rests on Wikipedia.",
-      "it": "L’edizione datata di Tassini del 1872 fissa l’avvio della demolizione di Sant’Agostin, ma il completamento nel 1873 poggia su Wikipedia."
-    },
-    "settle": {
-      "en": "The municipal file or another independent record of the completion.",
-      "it": "Il fascicolo municipale o un altro documento indipendente del completamento."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
     "id": "city-west-san-polo-sant-agostin-tower",
     "areaEditions": ["san-polo/1846", "san-polo/c1863", "san-polo/c1886", "san-polo/1913"],
     "status": "source",
@@ -157,20 +129,6 @@
       "it": "Un documento datato della demolizione del campanile."
     },
     "notes": ["research/notes/city/period-city-events.md"]
-  },
-  {
-    "id": "city-west-san-polo-san-mattio",
-    "areaEditions": ["san-polo/1846"],
-    "status": "source",
-    "text": {
-      "en": "The demolition of San Mattio di Rialto rests on Tassini and on Wikipedia, which cites him, so its date has no independent source.",
-      "it": "La demolizione di San Mattio di Rialto poggia su Tassini e su Wikipedia, che lo cita: la data non ha una fonte indipendente."
-    },
-    "settle": {
-      "en": "The demolition order or a second independent account.",
-      "it": "L’ordine di demolizione oppure una seconda testimonianza indipendente."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
   },
   {
     "id": "city-west-san-polo-san-nicolo-della-lattuga",

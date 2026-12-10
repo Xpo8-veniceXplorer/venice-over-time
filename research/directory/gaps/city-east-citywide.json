@@ -887,8 +887,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Twelve demolitions of churches and an oratory after 1808, among them San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
-      "it": "Dodici demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
+      "en": "Nine demolitions of churches and an oratory after 1808, among them San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
+      "it": "Nove demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
     },
     "settle": {
       "en": "A primary record or a second independent source for each demolition date.",
@@ -1150,30 +1150,6 @@
     "notes": [
       "research/notes/city/event-sources-audit.md",
       "research/notes/city/period-city-events.md"
-    ]
-  },
-  {
-    "id": "city-east-scalzi-iron-bridge",
-    "areaEditions": [
-      "cannaregio/1846",
-      "cannaregio/c1863",
-      "santa-croce/1846",
-      "santa-croce/c1863"
-    ],
-    "places": [
-      "ponte-degli-scalzi"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The 1858 date of the iron bridge at the Scalzi rests on a single source: other pages repeat the same catalogue, and Tassini (1872) gives nothing.",
-      "it": "La data del 1858 del ponte di ferro agli Scalzi si basa su una sola fonte: altre pagine ripetono lo stesso catalogo, e Tassini (1872) non dice nulla."
-    },
-    "settle": {
-      "en": "A primary record or an independent second source for the bridge’s construction.",
-      "it": "Un documento primario o una seconda fonte indipendente per la costruzione del ponte."
-    },
-    "notes": [
-      "research/notes/city/event-sources-audit.md"
     ]
   }
 ]
