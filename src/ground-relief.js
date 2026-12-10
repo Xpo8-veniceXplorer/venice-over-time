@@ -67,12 +67,13 @@ export function shadowFade(zoom) {
 
 // A quay drops this far from the street to the water. The depth is illustrative: each
 // edition's pavement level and mean water level along the quays remain unresolved (height D).
-export const quayDepth = 1.3
+// It is deeper than a typical quay so the drop still reads at city zooms.
+export const quayDepth = 2
 // Down the face from the street: the Istrian stone kerb, the brick wall and the dark weed of the tide line.
 export const quayBands = [
-  { top: 0, bottom: 0.25, colour: '#e6dfd0' },
-  { top: 0.25, bottom: 0.9, colour: '#8f6d5b' },
-  { top: 0.9, bottom: quayDepth, colour: '#3b4836' },
+  { top: 0, bottom: 0.3, colour: '#e6dfd0' },
+  { top: 0.3, bottom: 1.4, colour: '#8f6d5b' },
+  { top: 1.4, bottom: quayDepth, colour: '#3b4836' },
 ]
 const bandColours = quayBands.map(({ colour }) => new Color(colour).toArray())
 
