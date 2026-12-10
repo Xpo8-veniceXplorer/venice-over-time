@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/early-pre1000/southern-lagoon.json",
+    "title": {
+      "en": "Source register: central and southern lagoon and mainland edge before c. 1100",
+      "it": "Registro delle fonti: laguna centrale e meridionale e margine di terraferma prima del 1100 circa"
+    },
+    "summary": {
+      "en": "One record for each of the 41 sources read on the southern lagoon, the littorals and the mainland edge, with access level, relevance, editions, and graded findings that state the claim, its locator, the type of evidence and what a 3D builder should do with it.",
+      "it": "Una scheda per ciascuna delle 41 fonti consultate sulla laguna meridionale, sui lidi e sul margine di terraferma, con livello di accesso, pertinenza, edizioni e risultati graduati che indicano l'affermazione, il punto della fonte, il tipo di fonte e l'uso che ne può fare chi costruisce il modello 3D."
+    },
+    "editions": ["421", "c540", "c700", "c840", "c1200"],
+    "areas": ["lido-mainland-edge"],
+    "licence": "CC-BY-4.0"
+  }
+]

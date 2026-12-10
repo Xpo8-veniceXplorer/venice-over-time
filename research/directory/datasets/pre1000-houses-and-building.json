@@ -1,0 +1,16 @@
+[
+  {
+    "path": "research/data/early-pre1000/houses-and-building.json",
+    "title": {
+      "en": "Source register: ordinary buildings in the lagoon, 6th to 11th century",
+      "it": "Registro delle fonti: edilizia comune in laguna, secoli VI-XI"
+    },
+    "summary": {
+      "en": "Forty sources read for the houses-and-building theme, each with its access level, relevance and findings. Every finding gives its locator, evidence type, grade and what a 3D builder does with it.",
+      "it": "Quaranta fonti consultate per il tema dell'edilizia comune, ciascuna con livello di accesso, pertinenza e risultati. Per ogni risultato sono indicati la collocazione nel testo, il tipo di fonte, il grado di affidabilità e l'uso nel modello 3D."
+    },
+    "editions": ["c540", "c700", "c840"],
+    "areas": ["rivoalto", "northern-lagoon", "castello", "lido-mainland-edge"],
+    "licence": "CC-BY-4.0"
+  }
+]

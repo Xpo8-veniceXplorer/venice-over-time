@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pre1000-island-geography-ammerman-map",
+    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "Ammerman's map of the early archipelago was measured only from a small reproduction in Gelichi 2015. The article itself (Memoirs of the American Academy in Rome 48, 2003), its method and the full-size map with its soil, marsh and lake classes were not read.",
+      "it": "La carta dell'arcipelago delle origini di Ammerman è stata misurata solo su una piccola riproduzione in Gelichi 2015. L'articolo (Memoirs of the American Academy in Rome 48, 2003), il metodo e la carta a piena scala con le classi suolo, barena e lago non sono stati consultati."
+    },
+    "settle": {
+      "en": "Read Ammerman 2003 and trace the full-size map against the c. 1200 edges, keeping the soil, marsh and lake classes.",
+      "it": "Leggere Ammerman 2003 e ricalcare la carta a piena scala sui margini del 1200 circa, mantenendo le classi suolo, barena e lago."
+    },
+    "notes": ["research/notes/early/pre1000/island-geography.md"]
+  },
+  {
+    "id": "pre1000-island-geography-dorigo-maps",
+    "areaEditions": ["rivoalto/c840", "cannaregio/c1200", "dorsoduro/c1200", "san-polo/c1200", "santa-croce/c1200"],
+    "status": "rights",
+    "text": {
+      "en": "Dorigo's maps of the city's natural setting (Venezia origini, 1983) and of its physiognomy to the end of the 12th century (Venezia romanica, 2003), with his essays on the drying of the lakes of Luprio and Badoer, are known only through reviews. For c. 1000 the evidence is extrapolated back from them.",
+      "it": "Le carte di Dorigo sull'assetto naturale della città (Venezia origini, 1983) e sulla sua fisionomia fino alla fine del XII secolo (Venezia romanica, 2003), insieme ai saggi sul prosciugamento dei laghi di Luprio e dei Badoer, sono note solo attraverso le recensioni. Per il 1000 circa le si deve proiettare a ritroso."
+    },
+    "settle": {
+      "en": "Consult the cartographic supplement of Venezia romanica in a library, trace the lakes, marshes and built ground of the late 12th century, and clear the reuse terms with the publisher.",
+      "it": "Consultare in biblioteca il supplemento cartografico di Venezia romanica, ricalcare laghi, paludi e aree edificate della fine del XII secolo e definire con l'editore le condizioni di riuso."
+    },
+    "notes": ["research/notes/early/pre1000/island-geography.md"]
+  },
+  {
+    "id": "pre1000-island-geography-sea-level-low-stand",
+    "areaEditions": ["rivoalto/c700", "rivoalto/c840"],
+    "status": "contested",
+    "text": {
+      "en": "Zezza's model, followed by Gelichi's map of emerged deposits, needs a 9th-century low stand (−1.38 m against present sea level) that the repo's index-point fit does not show; Dorigo argues for a 9th–10th-century transgression and Hocquet for a rise. The size of the c. 840 islands depends on which is right.",
+      "it": "Il modello di Zezza, ripreso nella carta dei depositi emersi di Gelichi, richiede un livello marino basso nel IX secolo (−1,38 m rispetto al livello attuale) che l'interpolazione dei punti indice del progetto non mostra; Dorigo sostiene invece una trasgressione nei secoli IX-X e Hocquet un innalzamento. L'estensione delle isole dell'840 circa dipende da quale lettura sia corretta."
+    },
+    "settle": {
+      "en": "Obtain Zezza's borehole surfaces (Venezia città d'acqua, 2014) and re-run the emerged-area model with the repo's sea levels and their low and high bounds; test it against dated early medieval surfaces such as Sant'Agostin.",
+      "it": "Acquisire le superfici ricavate dai sondaggi di Zezza (Venezia città d'acqua, 2014) e ricalcolare le aree emerse con i livelli marini del progetto e i rispettivi limiti inferiore e superiore; verificarle sulle superfici altomedievali datate, come quella di Sant'Agostin."
+    },
+    "notes": ["research/notes/early/pre1000/island-geography.md", "research/notes/early/early-lagoon.md"]
+  },
+  {
+    "id": "pre1000-island-geography-city-cores",
+    "areaEditions": ["rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "The 500-core stratigraphy of the city and the levels of early medieval trampling surfaces (Primon, Mozzi et al.) are published only as an abstract, and several cores (Ponte Moro, the Molo, Molino Stucky, Corte Vicenza) are not located. Without them the natural ground at c. 840 cannot be mapped point by point.",
+      "it": "La stratigrafia della città basata su 500 carotaggi e le quote dei piani di calpestio altomedievali (Primon, Mozzi et al.) sono pubblicate solo in forma di abstract, e diversi carotaggi (Ponte Moro, Molo, Molino Stucky, Corte Vicenza) non sono localizzati. Senza questi dati la terra naturale dell'840 circa non si può cartografare punto per punto."
+    },
+    "settle": {
+      "en": "Obtain the full study or its core database from the University of Padua, with core positions and the base of the made ground, and map the natural surface against the c. 840 water.",
+      "it": "Ottenere lo studio completo o la banca dati dei carotaggi dall'Università di Padova, con la posizione dei sondaggi e la base dei riporti, e cartografare la superficie naturale rispetto al livello dell'acqua dell'840 circa."
+    },
+    "notes": ["research/notes/early/pre1000/island-geography.md"]
+  },
+  {
+    "id": "pre1000-island-geography-toponyms",
+    "areaEditions": ["rivoalto/c840"],
+    "status": "source",
+    "text": {
+      "en": "The first charter mentions of Mendigola, Canaleclo, Biria, Luprio and the Gemine were not found in the sources read; c. 1000 positions rest on 19th-century toponymy and on Castagnetti.",
+      "it": "Le prime attestazioni documentarie di Mendigola, Canaleclo, Biria, Luprio e delle Gemine non sono state trovate nelle fonti consultate; le posizioni del 1000 circa si basano sulla toponomastica ottocentesca e su Castagnetti."
+    },
+    "settle": {
+      "en": "Search the Codice diplomatico veneziano (Lanfranchi) and Lanfranchi and Zille 1958 for the earliest dated mention of each name and its parish.",
+      "it": "Cercare nel Codice diplomatico veneziano (Lanfranchi) e in Lanfranchi e Zille 1958 la più antica menzione datata di ciascun nome e la relativa parrocchia."
+    },
+    "notes": ["research/notes/early/pre1000/island-geography.md"]
+  }
+]

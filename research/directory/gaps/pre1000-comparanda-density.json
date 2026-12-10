@@ -1,0 +1,75 @@
+[
+  {
+    "id": "pre1000-comparanda-density-settled-area",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The recommended house totals for the Rialto archipelago (300-600 at c. 840, 1,200-2,400 at c. 1000) assume 25-50 ha and 70-120 ha of settled dry ground. No dated outline of the dry ground of each nucleus exists to test this.",
+      "it": "I totali di case consigliati per l'arcipelago realtino (300-600 intorno all'840, 1.200-2.400 intorno al 1000) presuppongono 25-50 e 70-120 ettari di terreno asciutto abitato. Manca un perimetro datato del terreno emerso di ciascun nucleo che permetta di verificarlo."
+    },
+    "settle": {
+      "en": "A dated reconstruction of emerged ground and reclamation fronts for each Rialto nucleus at c. 840 and c. 1000, from cores, excavations and the earliest deeds.",
+      "it": "Una ricostruzione datata delle terre emerse e dei fronti di bonifica di ciascun nucleo realtino intorno all'840 e al 1000, basata su carotaggi, scavi e sui documenti più antichi."
+    },
+    "notes": [
+      "research/notes/early/pre1000/comparanda-density.md"
+    ]
+  },
+  {
+    "id": "pre1000-comparanda-density-emporium-counts",
+    "areaEditions": [
+      "rivoalto/c840",
+      "northern-lagoon/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The house-count estimates behind the populations of Hamwic, Lundenwic, Kaupang and Birka, and the areas of Kaupang and Birka, were not reached; the comparison relies on summaries ('thousands', 400-600, 700-1,000).",
+      "it": "Non sono state raggiunte le stime del numero di case su cui si basano le popolazioni di Hamwic, Lundenwic, Kaupang e Birka, né le superfici di Kaupang e Birka; il confronto si fonda su sintesi ('migliaia', 400-600, 700-1.000)."
+    },
+    "settle": {
+      "en": "Reading Morton 1992 and Andrews 1997 (Hamwic), Cowie and Blackmore 2012 (Lundenwic), Skre 2007 (Kaupang) and the Birka Black Earth reports for houses per phase and settled area.",
+      "it": "La lettura di Morton 1992 e Andrews 1997 (Hamwic), Cowie e Blackmore 2012 (Lundenwic), Skre 2007 (Kaupang) e delle relazioni sulla Terra Nera di Birka, per ricavare le case per fase e l'area abitata."
+    },
+    "notes": [
+      "research/notes/early/pre1000/comparanda-density.md"
+    ]
+  },
+  {
+    "id": "pre1000-comparanda-density-plot-depth",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Plot frontages are known (Dorestad about 9 m, York about 5.5 m, Torcello 8-10 m, Rialto 1051 about 6 m) but no source read gives plot depths, so the houses-per-hectare figure for a waterside row (30-70) is derived, not measured. This applies to c. 1000 as well.",
+      "it": "Le larghezze dei lotti sul fronte sono note (Dorestad circa 9 m, York circa 5,5 m, Torcello 8-10 m, Rialto nel 1051 circa 6 m), ma nessuna fonte consultata ne indica la profondità: la densità di una fila di case sull'acqua (30-70 per ettaro) è quindi calcolata, non misurata. Vale anche per il 1000 circa."
+    },
+    "settle": {
+      "en": "Plot plans with depths from the York Coppergate reports, Schietzel's Hedeby plans or the Torcello Area 1000 district plan.",
+      "it": "Piante dei lotti con le profondità dalle relazioni di Coppergate a York, dalle piante di Haithabu di Schietzel o dalla pianta del quartiere dell'Area 1000 di Torcello."
+    },
+    "notes": [
+      "research/notes/early/pre1000/comparanda-density.md"
+    ]
+  },
+  {
+    "id": "pre1000-comparanda-density-italian-baselines",
+    "areaEditions": [
+      "rivoalto/c840"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The Italian city populations used as upper benchmarks are borrowed and contested: Ravenna about 10,000 (Cosentino, quoted), Naples 15,000-20,000 (Arthur), Rome 30,000-50,000 or about 25,000. Their areas and methods were not checked. This bears on the c. 1000 ceiling for Rialto.",
+      "it": "Le popolazioni delle città italiane usate come riferimento massimo sono riprese da altri autori e discusse: Ravenna circa 10.000 (Cosentino, citato), Napoli 15.000-20.000 (Arthur), Roma 30.000-50.000 oppure circa 25.000. Superfici e metodi non sono stati verificati. La questione incide sul tetto per Rialto intorno al 1000."
+    },
+    "settle": {
+      "en": "Reading Arthur 2002 (Naples), Cosentino on Ravenna and Meneghini and Santangeli Valenzani 2004 (Rome) for the house counts and areas behind each figure.",
+      "it": "La lettura di Arthur 2002 (Napoli), di Cosentino su Ravenna e di Meneghini e Santangeli Valenzani 2004 (Roma) per conoscere il numero di case e le superfici alla base di ciascuna cifra."
+    },
+    "notes": [
+      "research/notes/early/pre1000/comparanda-density.md"
+    ]
+  }
+]

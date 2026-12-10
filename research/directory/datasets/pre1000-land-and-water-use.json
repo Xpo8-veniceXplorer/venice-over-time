@@ -1,0 +1,16 @@
+[
+ {
+  "path": "research/data/early-pre1000/land-and-water-use.json",
+  "title": {
+   "en": "Source register: land and water use before 1100",
+   "it": "Registro delle fonti: uso della terra e dell'acqua prima del 1100"
+  },
+  "summary": {
+   "en": "The 43 sources read for the note on land and water between the early settlements, each with access level, relevance, editions, limits and its findings. Every finding gives the claim, a page or section, the kind of evidence, a grade and what a 3D builder does with it.",
+   "it": "Le 43 fonti lette per la nota su terra e acqua tra i primi insediamenti, ciascuna con livello di accesso, pertinenza, edizioni, limiti e risultati. Ogni risultato riporta l'affermazione, la pagina o la sezione, il tipo di fonte, un grado e l'uso che ne fa chi costruisce il modello 3D."
+  },
+  "editions": ["421", "c540", "c700", "c840"],
+  "areas": ["rivoalto", "northern-lagoon", "lido-mainland-edge", "castello", "dorsoduro", "santa-croce", "cannaregio", "san-polo"],
+  "licence": "CC-BY-4.0"
+ }
+]
