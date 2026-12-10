@@ -1,0 +1,87 @@
+[
+  {
+    "id": "san-marco-castello-reg-luce-riva-impero",
+    "areaEditions": [
+      "castello/1997",
+      "castello/today"
+    ],
+    "status": "archive",
+    "holder": "Archivio Storico Istituto Luce, Rome",
+    "text": {
+      "en": "Donadon (2019) dates the inauguration of the Riva dell’Impero to 23 March 1937 from Giornale Luce B1068, “La riva dell’Impero”, of 31 March 1937, and from the Gazzetta di Venezia of 20 and 24 March 1937. The newsreel’s catalogue record refuses automated requests, so neither it nor the press reports have been read.",
+      "it": "Donadon (2019) data l’inaugurazione della Riva dell’Impero al 23 marzo 1937 in base al Giornale Luce B1068, «La riva dell’Impero», del 31 marzo 1937, e alla Gazzetta di Venezia del 20 e 24 marzo 1937. La scheda del cinegiornale rifiuta le richieste automatiche, e né il filmato né gli articoli sono stati letti."
+    },
+    "settle": {
+      "en": "A person views Giornale Luce B1068 and the Gazzetta di Venezia of 20 and 24 March 1937 and records the date and what the quay looked like.",
+      "it": "Una persona visiona il Giornale Luce B1068 e la Gazzetta di Venezia del 20 e 24 marzo 1937 e registra la data e l’aspetto della riva."
+    },
+    "notes": [
+      "research/notes/registers/san-marco-castello.md"
+    ]
+  },
+  {
+    "id": "san-marco-castello-reg-combatti-correr",
+    "areaEditions": [
+      "castello/1846",
+      "castello/c1863",
+      "san-marco/1846"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "archive",
+    "holder": "Museo Correr, Biblioteca",
+    "text": {
+      "en": "The Combatti plan, surveyed on site and drawn in 1846 and updated to 1855, draws the interior of the Arsenale and its water entrance. The only copy read is a web reproduction too coarse for bridges, so the crossings at the entrance in 1846 stay unread.",
+      "it": "La pianta Combatti, rilevata sul luogo e disegnata nel 1846 e aggiornata al 1855, disegna l’interno dell’Arsenale e il suo ingresso d’acqua. L’unica copia letta è una riproduzione web troppo grossolana per i ponti, e gli attraversamenti dell’ingresso nel 1846 restano da leggere."
+    },
+    "settle": {
+      "en": "A full-resolution reproduction of the Correr copy, the sheets covering the Arsenale, San Pietro and the Giardini, with the library’s reuse terms.",
+      "it": "Una riproduzione ad alta risoluzione della copia del Correr, per i fogli con l’Arsenale, San Pietro e i Giardini, con le condizioni d’uso della biblioteca."
+    },
+    "notes": [
+      "research/notes/registers/san-marco-castello.md"
+    ]
+  },
+  {
+    "id": "san-marco-castello-reg-casoni-plan",
+    "areaEditions": [
+      "castello/1846"
+    ],
+    "places": [
+      "arsenale"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Casoni’s Guida per l’Arsenale (1829) describes the yard by numbered riparti keyed to a folding plan, but the plan is missing from the Internet Archive scan. Without it the riparti, such as the Galeazze and the Isolotto slips, cannot be placed.",
+      "it": "La Guida per l’Arsenale di Casoni (1829) descrive il cantiere per riparti numerati che rimandano a una tavola ripiegata, ma la tavola manca nella scansione dell’Internet Archive. Senza di essa i riparti, come le Galeazze e i cantieri dell’Isolotto, non si possono collocare."
+    },
+    "settle": {
+      "en": "A scan of the folding plan from a complete copy or from the 2011 facsimile.",
+      "it": "Una scansione della tavola ripiegata da una copia completa o dal facsimile del 2011."
+    },
+    "notes": [
+      "research/notes/registers/san-marco-castello.md"
+    ]
+  },
+  {
+    "id": "san-marco-castello-reg-tassini-edifici",
+    "areaEditions": [
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Tassini’s Edifici di Venezia distrutti o volti ad uso diverso (1885) lists buildings demolished or converted, and Italian Wikipedia cites it for Santi Filippo e Giacomo. It was not found online, so the conversion and demolition dates of the Castello churches it may give are unread.",
+      "it": "Gli Edifici di Venezia distrutti o volti ad uso diverso di Tassini (1885) elencano gli edifici demoliti o trasformati, e la Wikipedia in italiano lo cita per i Santi Filippo e Giacomo. Non è stato trovato in rete, e le date di trasformazione e demolizione delle chiese di Castello che potrebbe dare restano da leggere."
+    },
+    "settle": {
+      "en": "A reading of the entries for the Castello churches in a library copy.",
+      "it": "La lettura delle voci sulle chiese di Castello in una copia di biblioteca."
+    },
+    "notes": [
+      "research/notes/registers/san-marco-castello.md"
+    ]
+  }
+]
