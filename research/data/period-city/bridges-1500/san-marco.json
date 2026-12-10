@@ -2,6 +2,697 @@
   "$comment": "Ordinary bridges of san-marco in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
   "area": "san-marco",
   "edition": "1500",
-  "bridges": [],
-  "holds": []
+  "bridges": [
+    {
+      "id": "ponte-alla-bocca-ovest-del-rio-dei-giardinetti",
+      "name": "Ponte alla bocca ovest del rio dei Giardinetti",
+      "features": [
+        5558029692
+      ],
+      "lonLat": [
+        12.337587,
+        45.432459
+      ],
+      "vpc": "2356",
+      "pixel": [
+        1121,
+        983
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "rails"
+      },
+      "reading": {
+        "en": "An arch with a railing of posts at the mouth of the canal west of the Terranova granaries, the western branch of today’s Rio dei Giardinetti. VPC numbers it K214.",
+        "it": "Un arco con un parapetto a montanti alla bocca del rio a ovest dei granai di Terranova, il ramo occidentale dell’odierno rio dei Giardinetti. Il VPC lo numera K214."
+      },
+      "confidence": "high",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-de-la-zecca",
+      "name": "Ponte de la Zecca",
+      "features": [
+        4528818572
+      ],
+      "lonLat": [
+        12.33906,
+        45.433005
+      ],
+      "vpc": "-KFy6Jqf_zPETp-m2eZG",
+      "pixel": [
+        1255,
+        990
+      ],
+      "print": {
+        "material": "stone",
+        "profile": "arched",
+        "parapets": "walls"
+      },
+      "reading": {
+        "en": "A masonry arch with a stepped ramp at the mouth of the canal east of the Terranova granaries, beside the Zecca. The basemap names neither bridge at this mouth: the outer one along the Molo is the crossing the print draws, and the inner one (5558029702) is left out.",
+        "it": "Un arco in muratura con rampa a gradini alla bocca del rio a est dei granai di Terranova, accanto alla Zecca. La mappa di base non dà nome ai due ponti di questa bocca: quello esterno lungo il Molo è l’attraversamento disegnato nella stampa, quello interno (5558029702) è escluso."
+      },
+      "confidence": "high",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut shows a masonry arch with parapets and stepped approaches. Arched stone bridges were being built from 1486. The rise, steps and width are illustrative.",
+            "it": "La xilografia mostra un arco in muratura con parapetti e rampe a gradini. I ponti ad arco in pietra si costruivano dal 1486. Alzata, gradini e larghezza sono indicativi."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-dei-barcaroli",
+      "name": "Ponte dei Barcaroli",
+      "features": [
+        5563032682
+      ],
+      "lonLat": [
+        12.334785,
+        45.434202
+      ],
+      "vpc": "473",
+      "pixel": [
+        1010,
+        849
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal that runs south from San Paternian to San Moisè, about halfway between them, where VPC also places the Ponte dei Barcaroli. The Ponte de Piscina, 35 m further south, is the other possible reading.",
+        "it": "Un arco sul rio che scende da San Paternian a San Moisè, a metà strada circa, dove anche il VPC colloca il ponte dei Barcaroli. Il ponte de Piscina, 35 m più a sud, è l’altra lettura possibile."
+      },
+      "confidence": "medium",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-del-lovo",
+      "name": "Ponte del Lovo",
+      "features": [
+        5561305852
+      ],
+      "lonLat": [
+        12.33582,
+        45.436545
+      ],
+      "vpc": "468",
+      "pixel": [
+        1197,
+        721
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "The next arch south on the same canal after the Ponte Manin, where VPC places the Ponte del Lovo.",
+        "it": "L’arco successivo verso sud sullo stesso rio dopo il ponte Manin, dove il VPC colloca il ponte del Lovo."
+      },
+      "confidence": "medium",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-della-paglia",
+      "name": "Ponte della Paglia",
+      "features": [
+        4310142372
+      ],
+      "lonLat": [
+        12.340994,
+        45.433651
+      ],
+      "vpc": "2384",
+      "pixel": [
+        1520,
+        978
+      ],
+      "print": {
+        "material": "stone",
+        "profile": "arched",
+        "parapets": "walls"
+      },
+      "reading": {
+        "en": "A single masonry arch with solid parapets and a stepped approach, east of the Doge’s Palace where the Rio di Palazzo meets the basin.",
+        "it": "Un solo arco in muratura con parapetti pieni e una rampa a gradini, a est di Palazzo Ducale, dove il rio di Palazzo sbocca nel bacino."
+      },
+      "confidence": "high",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut shows a masonry arch with parapets and stepped approaches. Arched stone bridges were being built from 1486. The rise, steps and width are illustrative.",
+            "it": "La xilografia mostra un arco in muratura con parapetti e rampe a gradini. I ponti ad arco in pietra si costruivano dal 1486. Alzata, gradini e larghezza sono indicativi."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-manin",
+      "name": "Ponte Manin",
+      "features": [
+        5561287422
+      ],
+      "lonLat": [
+        12.335214,
+        45.437136
+      ],
+      "vpc": "467",
+      "pixel": [
+        1188,
+        688
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch at the mouth of the Rio di San Salvador on the Grand Canal, the first crossing of that canal.",
+        "it": "Un arco alla bocca del rio di San Salvador sul Canal Grande, il primo attraversamento del rio."
+      },
+      "confidence": "medium",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        }
+      }
+    },
+    {
+      "id": "ponte-san-moise",
+      "name": "Ponte San Moisè",
+      "features": [
+        5558045242
+      ],
+      "lonLat": [
+        12.335573,
+        45.433061
+      ],
+      "vpc": "474",
+      "pixel": [
+        1009,
+        917
+      ],
+      "print": {
+        "material": "timber",
+        "profile": "ramped",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "A thin, gently rising deck with no arch, beside the church the woodcut labels S. moisè, on the canal that leads to the basin. The basemap gives this outline at Campo San Moisè no name.",
+        "it": "Un impalcato sottile e appena rialzato, senza arco, accanto alla chiesa che la xilografia indica come S. moisè, sul rio che porta al bacino. La mappa di base non dà nome a questa sagoma in campo San Moisè."
+      },
+      "confidence": "high",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "B",
+          "reason": {
+            "en": "The woodcut shows a thin, almost flat deck with no arch beneath it, read as timber. The first Venetian bridges were flat timber decks on piles without steps. The height and width are illustrative.",
+            "it": "La xilografia mostra un impalcato sottile, quasi piano, senza arco, letto come legno. I primi ponti veneziani erano impalcati piani in legno su pali, senza gradini. Altezza e larghezza sono indicative."
+          }
+        }
+      }
+    }
+  ],
+  "holds": [
+    {
+      "id": "vpc-472",
+      "name": "Ponte de la Cortesia",
+      "vpc": "472",
+      "pixel": [
+        1003,
+        778
+      ],
+      "pixelSource": "vpc",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws one arch over the Rio de San Luca at proof pixel [995, 763], beside the church it labels S. Paterniano. Today two bridges cross here 17 m apart, the Ponte di San Paternian (4678248522) and the Ponte de la Cortesia (4678248512), and the print does not tell them apart.",
+        "it": "La stampa disegna un solo arco sul rio de San Luca al pixel [995, 763] della prova, accanto alla chiesa indicata come S. Paterniano. Oggi lo attraversano due ponti a 17 m di distanza, il ponte di San Paternian (4678248522) e il ponte de la Cortesia (4678248512), e la stampa non li distingue."
+      },
+      "candidates": [
+        4678248522,
+        4678248512
+      ]
+    },
+    {
+      "id": "vpc-2357",
+      "name": "Bridge K215",
+      "vpc": "2357",
+      "pixel": [
+        1149,
+        969
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-a-bridge",
+      "note": {
+        "en": "The VPC polygon falls on the façade of the Terranova granaries. The print draws one bridge on this canal, recorded at its mouth as K214.",
+        "it": "Il poligono VPC cade sulla facciata dei granai di Terranova. La stampa disegna un solo ponte su questo rio, registrato alla sua bocca come K214."
+      }
+    },
+    {
+      "id": "vpc-2311",
+      "name": "Bridge K169",
+      "vpc": "2311",
+      "pixel": [
+        1001,
+        941
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2334",
+      "name": "Bridge K192",
+      "vpc": "2334",
+      "pixel": [
+        877,
+        783
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2358",
+      "name": "Bridge K216",
+      "vpc": "2358",
+      "pixel": [
+        1182,
+        767
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2359",
+      "name": "Bridge K217",
+      "vpc": "2359",
+      "pixel": [
+        1189,
+        777
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2360",
+      "name": "Bridge K218",
+      "vpc": "2360",
+      "pixel": [
+        1150,
+        787
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2361",
+      "name": "Bridge K219",
+      "vpc": "2361",
+      "pixel": [
+        1123,
+        786
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2362",
+      "name": "Bridge K220",
+      "vpc": "2362",
+      "pixel": [
+        1148,
+        780
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2363",
+      "name": "Bridge K221",
+      "vpc": "2363",
+      "pixel": [
+        1169,
+        738
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2364",
+      "name": "Bridge K222",
+      "vpc": "2364",
+      "pixel": [
+        1158,
+        706
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2365",
+      "name": "Bridge K223",
+      "vpc": "2365",
+      "pixel": [
+        1163,
+        724
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2368",
+      "name": "Bridge K226",
+      "vpc": "2368",
+      "pixel": [
+        1283,
+        790
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2381",
+      "name": "Bridge K239",
+      "vpc": "2381",
+      "pixel": [
+        1488,
+        862
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2382",
+      "name": "Bridge K240",
+      "vpc": "2382",
+      "pixel": [
+        1489,
+        866
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2383",
+      "name": "Bridge K241",
+      "vpc": "2383",
+      "pixel": [
+        1492,
+        896
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "A hatched ramp runs beside the domes of San Marco here. It may be the stairs of a crossing of the Rio di Palazzo or a roof, and cannot be read as a bridge.",
+        "it": "Qui una rampa tratteggiata corre accanto alle cupole di San Marco. Può essere la scala di un ponte sul rio di Palazzo o un tetto, e non si può leggere come ponte."
+      }
+    },
+    {
+      "id": "vpc-469",
+      "name": "Ponte de le Pignate",
+      "vpc": "469",
+      "pixel": [
+        1218,
+        803
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position lies on a join between two sheets of the woodcut, which hides the crossing.",
+        "it": "La posizione VPC cade sulla giunzione tra due fogli della xilografia, che nasconde l’attraversamento."
+      },
+      "candidates": [
+        5602884482
+      ]
+    },
+    {
+      "id": "vpc-470",
+      "name": "Ponte de le Colonne",
+      "vpc": "470",
+      "pixel": [
+        1104,
+        839
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position lies on a join between two sheets of the woodcut, which hides the crossing.",
+        "it": "La posizione VPC cade sulla giunzione tra due fogli della xilografia, che nasconde l’attraversamento."
+      },
+      "candidates": [
+        5602862442
+      ]
+    },
+    {
+      "id": "vpc-471",
+      "name": "Ponte dei Fuseri",
+      "vpc": "471",
+      "pixel": [
+        1086,
+        837
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position lies on a join between two sheets of the woodcut, which hides the crossing.",
+        "it": "La posizione VPC cade sulla giunzione tra due fogli della xilografia, che nasconde l’attraversamento."
+      },
+      "candidates": [
+        5602856642
+      ]
+    },
+    {
+      "id": "vpc-475",
+      "name": "Ponte de la Verona",
+      "vpc": "475",
+      "pixel": [
+        918,
+        816
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The VPC position lies on a join between two sheets of the woodcut, which hides the crossing.",
+        "it": "La posizione VPC cade sulla giunzione tra due fogli della xilografia, che nasconde l’attraversamento."
+      },
+      "candidates": [
+        5602804572
+      ]
+    },
+    {
+      "id": "vpc-476",
+      "name": "Ponte S. Cristoforo",
+      "vpc": "476",
+      "pixel": [
+        811,
+        860
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-477",
+      "name": "Ponte Storto (dei Calegheri)",
+      "vpc": "477",
+      "pixel": [
+        796,
+        851
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    }
+  ]
 }

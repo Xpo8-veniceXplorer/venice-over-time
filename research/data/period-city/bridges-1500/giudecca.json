@@ -2,6 +2,56 @@
   "$comment": "Ordinary bridges of giudecca in the 1500 edition, read on Jacopo de’ Barbari’s woodcut of 1500. Method, fields and counts: research/notes/city/bridges-1500.md.",
   "area": "giudecca",
   "edition": "1500",
-  "bridges": [],
+  "bridges": [
+    {
+      "id": "ponte-de-la-croce",
+      "name": "Ponte de la Croce",
+      "features": [
+        5836987022
+      ],
+      "lonLat": [
+        12.333677,
+        45.425376
+      ],
+      "vpc": "39",
+      "pixel": [
+        678,
+        1430
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch over the canal just west of the bell tower the woodcut labels S. + (Santa Croce) on the Giudecca, with a fenced garden beyond it.",
+        "it": "Un arco sul rio appena a ovest del campanile che la xilografia indica come S. + (Santa Croce) alla Giudecca, con un orto recintato oltre."
+      },
+      "confidence": "high",
+      "grades": {
+        "existence": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        },
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by its name and by the canal and buildings around it on the print. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dal nome e dal canale e dagli edifici che lo circondano nella stampa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "form": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        }
+      }
+    }
+  ],
   "holds": []
 }

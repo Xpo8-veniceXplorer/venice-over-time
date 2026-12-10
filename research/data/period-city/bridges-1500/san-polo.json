@@ -3,5 +3,72 @@
   "area": "san-polo",
   "edition": "1500",
   "bridges": [],
-  "holds": []
+  "holds": [
+    {
+      "id": "vpc-108",
+      "name": "Ponte di Rialto",
+      "vpc": "108",
+      "pixel": [
+        1245,
+        648
+      ],
+      "pixelSource": "vpc",
+      "reason": "landmark",
+      "note": {
+        "en": "Drawn as a landmark in 1500 (src/city-landmarks.js), so the layer of ordinary bridges leaves it out.",
+        "it": "Nel 1500 è disegnato come monumento (src/city-landmarks.js), quindi lo strato dei ponti comuni lo esclude."
+      }
+    },
+    {
+      "id": "vpc-2300",
+      "name": "Ponte de Ca' Donà",
+      "vpc": "2300",
+      "pixel": [
+        822,
+        594
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The canal is drawn beside the VPC position, but no crossing on it can be read at this point.",
+        "it": "Il rio è disegnato accanto alla posizione VPC, ma in questo punto non vi si legge alcun attraversamento."
+      }
+    },
+    {
+      "id": "vpc-2301",
+      "name": "Ponte San'Agostin",
+      "vpc": "2301",
+      "pixel": [
+        816,
+        584
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The canal is drawn beside the VPC position, but no crossing on it can be read at this point.",
+        "it": "Il rio è disegnato accanto alla posizione VPC, ma in questo punto non vi si legge alcun attraversamento."
+      },
+      "candidates": [
+        5570865912
+      ]
+    },
+    {
+      "id": "vpc-2302",
+      "name": "Ponte San Polo",
+      "vpc": "2302",
+      "pixel": [
+        839,
+        650
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The Rio de San Polo is drawn here, but no crossing can be read at the VPC position. A dark band 10 px north may be a bridge.",
+        "it": "Qui è disegnato il rio de San Polo, ma nella posizione VPC non si legge alcun attraversamento. Una fascia scura 10 px più a nord potrebbe essere un ponte."
+      },
+      "candidates": [
+        5570865932
+      ]
+    }
+  ]
 }
