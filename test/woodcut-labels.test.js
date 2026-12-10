@@ -3,7 +3,7 @@ import test from 'node:test'
 import controls from '../research/data/woodcut-label-controls.json' with { type: 'json' }
 import file from '../research/data/woodcut-labels.json' with { type: 'json' }
 import {
-  affine, heldOut, insidePoint, labelFor, parseCsv, peakName, saints, sheetNames, sheetOf, transfer,
+  affine, areaCentroid, heldOut, insidePoint, labelFor, parseCsv, peakName, saints, sheetNames, sheetOf, transfer,
 } from '../scripts/woodcut-labels.mjs'
 
 test('the label controls cover all six sheets with fresh reads beyond the eleven shared landmarks', () => {
@@ -93,6 +93,12 @@ test('CSV fields keep quoted commas, quotes and line breaks', () => {
   assert.deepEqual(rows, [{ a: '1', b: 'x, "y"', c: 'z' }, { a: '2', b: 'line\nbreak', c: '' }])
 })
 
+test('a tracing with no area still gets a point between its vertices', () => {
+  const sliver = [[0, 0], [4, 2], [0, 0]]
+  assert.deepEqual(areaCentroid(sliver), [2, 1])
+  assert.deepEqual(insidePoint(sliver), [2, 1])
+})
+
 test('a label point lies inside its tracing even when the centroid does not', () => {
   const u = [[0, 0], [10, 0], [10, 10], [8, 10], [8, 2], [2, 2], [2, 10], [0, 10], [0, 0]]
   const [x, y] = insidePoint(u)
@@ -106,7 +112,7 @@ test('every label sits on the proof with a type and an English and Italian name'
   const dropped = new Set(file.dropped.map(({ vpc }) => vpc))
   for (const { vpc, type, name, at: [x, y] } of file.labels) {
     assert.ok(types.has(type) && name.en.trim() && name.it.trim(), vpc)
-    assert.ok(x >= 0 && x <= 1 && y >= 0 && y <= 1 && !dropped.has(vpc), vpc)
+    assert.ok(Number.isFinite(x) && Number.isFinite(y) && x >= 0 && x <= 1 && y >= 0 && y <= 1 && !dropped.has(vpc), vpc)
   }
   assert.ok(file.dropped.every(({ reason }) => reason.length > 20))
 })

@@ -71,6 +71,7 @@ export function frameRing(geometry) {
   return first[0] === last[0] && first[1] === last[1] ? ring : [...ring, first]
 }
 
+/** The area centroid of a closed ring. A ring with no area, a sliver of two points, gives the mean of its vertices. */
 export function areaCentroid(ring) {
   let area = 0, x = 0, y = 0
   for (let i = 0; i < ring.length - 1; i++) {
@@ -78,7 +79,9 @@ export function areaCentroid(ring) {
     const cross = x0 * y1 - x1 * y0
     area += cross; x += (x0 + x1) * cross; y += (y0 + y1) * cross
   }
-  return [x / (3 * area), y / (3 * area)]
+  if (Math.abs(area) > 1e-15) return [x / (3 * area), y / (3 * area)]
+  const open = ring.slice(0, -1)
+  return [0, 1].map(axis => open.reduce((sum, point) => sum + point[axis], 0) / open.length)
 }
 
 /** A point inside the ring: its centroid when that lies inside, otherwise the middle of the nearest inside span on the centroid's row. */
@@ -189,7 +192,7 @@ export function saints(text) {
     .replace(/\bSant'\s+/g, 'Sant\'')
 }
 
-const tidy = text => saints(text.replace(/�/g, '\'').replace(/\s+/g, ' ').trim())
+const tidy = text => saints(text.replace(/\uFFFD/g, '\'').replace(/\s+/g, ' ').trim())
 
 // Dedications whose Italian needs an article after "di", and their English with "the".
 // The patterns end at a space or the end, since \b fails after an accented letter.
@@ -200,7 +203,6 @@ const articles = [
   [/^(Celestia|Ca' di Dio|Pietà|Misericordia|Madonna)(?=\s|$)/, 'della', 'the '],
   [/^Corpus Domini(?=\s|$)/, 'del', ''],
   [/^Spirito Santo(?=\s|$)/, 'dello', ''],
-  [/^Abbazia(?=\s|$)/, 'dell\'', 'the '],
 ]
 /** English and Italian forms of "{kind} of {dedication}". */
 function dedicated([en, it], dedication) {
@@ -224,10 +226,10 @@ const spellings = new Map(Object.entries({
   'San Zan Novo, San Giovanni Nuovo': 'San Zan Novo (San Giovanni Nuovo)', 'San Zan Novo, San GIovanni Nuovo': 'San Zan Novo (San Giovanni Nuovo)',
   'Santa Maria di Zobenigo, Santa Maria del Giglio': 'Santa Maria Zobenigo (del Giglio)', 'Santa Maria Zobenigo': 'Santa Maria Zobenigo (del Giglio)',
   'San Zegolà, San Giovanni Decollato': 'San Zan Degolà (San Giovanni Decollato)', 'San Giustina': 'Santa Giustina',
-  'Santa Maria Assunta dei Gesuiti': 'Gesuiti', 'Abbazia di Valverde': 'Abbazia di Valverde (Misericordia)',
+  'Santa Maria Assunta dei Gesuiti': 'Gesuiti', 'Abbazia di Valverde': 'Santa Maria della Misericordia (Valverde)',
   'Templari': 'Templari', 'Sant\'Agostino': 'Sant\'Agostin', 'San Michele': 'San Michele in Isola',
   'Madonna del Carmine': 'Madonna del Carmine', 'Ognisanti': 'Ognissanti', 'Santa Maria de la Carita': 'Santa Maria della Carità',
-  'San Francesco de la Vigna': 'San Francesco della Vigna', 'Sant\'Elena': 'Sant\'Elena', 'Santa Maria Valverde': 'Abbazia di Valverde (Misericordia)',
+  'San Francesco de la Vigna': 'San Francesco della Vigna', 'Sant\'Elena': 'Sant\'Elena', 'Santa Maria Valverde': 'Santa Maria della Misericordia (Valverde)',
   'San Giovanni in Malta': 'San Giovanni di Malta', 'Suore Mantellate': 'Mantellate',
   'pietà Santa Maria della Visitazione': 'Pietà (Santa Maria della Visitazione)', 'San Nicolò di Castello': 'San Nicolò di Castello',
   'San Nicol\' di Castello': 'San Nicolò di Castello', 'Sant\'Antonio': 'Sant\'Antonio di Castello',
@@ -254,7 +256,9 @@ const canalSpellings = [
   [/^Rio de la Luna o dei Giardinetti$/, 'Rio de la Luna'], [/^Rio dei Santi Apostoli$/, 'Rio dei Santi Apostoli'],
   [/^Rio Sant'\s*Andrea$/, 'Rio de Sant\'Andrea'], [/^Rio di sant'Alvise$/, 'Rio de Sant\'Alvise'],
   [/^Rio della Fave$/, 'Rio de la Fava'], [/^Rio del Orimani$/, 'Rio dei Orimani'], [/^Rio del Ognissanti$/, 'Rio de Ognissanti'],
-  [/^Rio del Zecchini$/, 'Rio dei Zecchini'], [/^Riello /, 'Rielo de '],
+  [/^Rio del Zecchini$/, 'Rio dei Zecchini'], [/^Riello /, 'Rielo de '], [/\bSan (?=[AEIOU])/g, 'Sant\''],
+  [/\bSan Margherita$/, 'Santa Margherita'], [/ Della Pieta$/, ' de la Pietà'], [/ Del(la)? /, (_, la) => la ? ' de la ' : ' del '],
+  [/San Toma$/, 'San Tomà'], [/San Moise$/, 'San Moisè'], [/San Nicolo$/, 'San Nicolò'], [/^Rio di Stin$/, 'Rio di San Stin'],
 ]
 const fillSpellings = [
   [/^Rio Terà dei Savoneri$/, 'Rio Terà dei Saoneri'], [/^Rio Terà dei Catecumi$/, 'Rio Terà dei Catecumeni'],
@@ -308,7 +312,7 @@ export function labelFor({ id, layer, name: rawName }) {
     case 'wellheads': {
       const place = name.replace(/ \d+$/, '').replace(/^Wellhead of /, '').replace(/^Campo Do Pozzi$/, 'Campo dei Do Pozzi')
         .replace(/^Campo Rusolo o San Gallo$/, 'Campo Rusolo (San Gallo)').replace(/^Mater Domini$/, 'Santa Maria Mater Domini')
-        .replace(/Margarita$/, 'Margherita').replace(/\bSan Giustina$/, 'Santa Giustina')
+        .replace(/Margarita$/, 'Margherita').replace(/^Treato /, 'Teatro ').replace(/\bSan Giustina$/, 'Santa Giustina')
       return { type: 'wellhead', name: { en: `Wellhead, ${place}`, it: `Vera da pozzo, ${place.replace(/^(Campo|Corte)\b/, word => word.toLowerCase())}` } }
     }
     default: return null
@@ -336,6 +340,26 @@ export function peakName(text) {
 export const dropped = {
   '-JZhv5QYes-tOjFJ5N7q': 'The tracing lies far above the top edge of the print, so it marks nothing on it.',
   '1225': 'Named Santa Maria Assunta, the Torcello cathedral, but it traces a tower on the islands left of the TORCELLO inscription. The tower beside the inscription is their unnamed Belltower 7.',
+  '-OeSpJzY1766du9QZ4Ud': 'A second convent named San Francesco della Vigna, traced around the complex beside San Lorenzo. Their other tracing, -OeRrMN6oU4YxFOFN0LA, marks the cloisters beside the San Francesco tower.',
+  '1233': 'No tower is drawn at the traced spot on the southern tip of Murano.',
+  '2486': 'The tracing runs off the right edge of the print, so its label falls on the frame. The convent tracing, -Of6q2ZcNdiSBRrDKAqL, marks Sant’Elena.',
+  '188': 'Named after the Stazione Marittima, which lies in western Dorsoduro. The tracing is in eastern Cannaregio near the Misericordia.',
+  '-OfndWGVO3OQJoOb9auF': 'A second wellhead named Campo Rusolo, traced near San Moisè. The campo lies beside the Bacino Orseolo, where their first tracing, -OfnAdjRJ0tF_ILO6eMg, sits.',
+  '158': 'Traced at the same spot as Ponte Loredan (156) under another name. The print does not settle which bridge it is.',
+  '156': 'Traced at the same spot as Ponte de la Malvasia (158) under another name. The print does not settle which bridge it is.',
+  '151': 'Traced at the same spot as Ponte Sant’Alvise (150), beside the Sant’Alvise church, under another name.',
+  '167': 'Traced at the same spot as Ponte de la Madona de l’Orto (183), beside the Madonna dell’Orto church. The Sacca de la Misericordia lies further east.',
+  '187': 'A second Ponte de la Madona de l’Orto, traced at the same spot as Ponte dei Mori (173). The first, 183, lies beside the church.',
+  '184': 'Repeats Ponte dei Mori (173) at the same spot.',
+  '159': 'Repeats Ponte Sant’Alvise (150) at the same spot.',
+  '179': 'Repeats Ponte Sant’Antonio (175) at the same spot.',
+  '459': 'Repeats Ponte del Cristo (461) at the same spot.',
+  '2478': 'Repeats the Church of San Lorenzo (2481) at the same spot.',
+  '2690': 'Repeats the Church of San Gregorio (-K4T6wzQ5-yGED5klTl8) at the same spot.',
+  '-K5VWvuS7KHgh-_getZY': 'Repeats the Church of San Zan Degolà (2458) at the same spot.',
+  '62': 'Repeats the Convent of Sant’Anna (-OdJEl-XSB7COTonbESL) at the same spot.',
+  '45': 'Repeats the Convent of the Celestia (-OdJKqhf7uyyTMqgcnsJ), overlapping it.',
+  '204': 'Repeats the Convent of San Giovanni Battista on the Giudecca (-OepfvU3R5-ymWSxSoPA), overlapping it.',
 }
 
 const kept = new Set(['church', 'demolished-church', 'repurposed-church', 'bell-tower', 'demolished-tower', 'Convent', 'Scuole-Grandi', 'campo', 'bridge', 'canals', 'rio-tera', 'flagstaff', 'mountains', 'wellheads'])
@@ -355,7 +379,7 @@ export function buildLabels(placements, controls) {
     // A peak's tracing is a bar from the summit down to the plain, so its label sits at the top of the bar.
     const anchor = label.type === 'peak' ? ring.reduce((top, point) => point[1] > top[1] ? point : top) : insidePoint(ring)
     const [x, y] = predict(anchor)
-    if (x < 0 || y < 0 || x > proof.width || y > proof.height) throw new Error('Label off the print: ' + placement.item_id)
+    if (!(x >= 0 && y >= 0 && x <= proof.width && y <= proof.height)) throw new Error('Label off the print: ' + placement.item_id)
     labels.push({ vpc: placement.item_id, type: label.type, name: label.name, at: [round(x / proof.width), round(y / proof.height)] })
   }
   const order = ['peak', 'canal', 'church', 'bell-tower', 'convent', 'scuola', 'campo', 'bridge', 'filled-canal', 'wellhead', 'flagstaff']
