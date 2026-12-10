@@ -12127,5 +12127,29 @@
    "corrections": [],
    "outstanding": []
   }
+ },
+ "followUp": {
+  "date": "2026-12-10",
+  "reviewer": "Coordinating thread, not an author of the compared text",
+  "rows": [
+   "castello/1500",
+   "san-marco/1500",
+   "castello/c1729",
+   "dorsoduro/1500",
+   "santa-croce/1500",
+   "cannaregio/1500",
+   "cannaregio/c1729",
+   "san-polo/1500",
+   "giudecca/1500"
+  ],
+  "note": {
+   "en": "PR #377 replaced the register notes of these nine rows with its woodcut rechecks after this check ran, so their new Italian notes were compared with the English the same way. Three needed a correction, made in the register and in each row’s review record. In Castello 1500 and Cannaregio 1500 the edition name Today was written as the adverb oggi; it now reads Oggi mantiene. In Cannaregio 1500 “clears it by 2.5 m” now reads ne resta distante 2,5 m. In Castello c. 1729 the cupola Levi dates to 1670 was called a calotta; it now reads cupola. The San Marco 1500 correction listed above no longer applies, because #377 replaced that note.",
+   "it": "La PR #377 ha sostituito le note di registro di queste nove righe con le sue riverifiche sulla xilografia dopo questo controllo, quindi le nuove note italiane sono state confrontate con l’inglese allo stesso modo. Tre richiedevano una correzione, fatta nel registro e nel resoconto di revisione di ciascuna riga. In Castello 1500 e Cannaregio 1500 il nome dell’edizione Oggi era scritto come avverbio, oggi; ora si legge Oggi mantiene. In Cannaregio 1500 “clears it by 2.5 m” ora si legge ne resta distante 2,5 m. In Castello c. 1729 la cupola che Levi data al 1670 era chiamata calotta; ora si legge cupola. La correzione di San Marco 1500 elencata sopra non vale più, perché la #377 ha sostituito quella nota."
+  },
+  "corrected": [
+   "castello/1500",
+   "cannaregio/1500",
+   "castello/c1729"
+  ]
  }
 }
