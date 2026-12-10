@@ -7,3 +7,7 @@ playwright-report/
 /.cache/
 
 __pycache__/
+
+# Scratch folders left at the root. Agents keep them in the system temp folder (AGENTS.md).
+/.*/
+!/.github/
