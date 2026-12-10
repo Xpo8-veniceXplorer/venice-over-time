@@ -1,0 +1,180 @@
+// The I11 city bake: every event card cites each linked source of its event and is labelled by what its date rests on,
+// a storey count of one reads in the singular, and the card corrections of the I9 and I10 re-checks
+// (public/reviews/district-audits/bake-i11-corrections.json).
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
+import { VectorTile } from '@mapbox/vector-tile'
+import Pbf from 'pbf'
+import eventList from '../research/data/period-city/events.json' with { type: 'json' }
+import evidence from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
+import surfaces from '../research/data/period-city/event-surfaces.json' with { type: 'json' }
+import heightChecks from '../research/data/carried-back-height-checks.json' with { type: 'json' }
+import overrides from '../research/data/period-city/height-overrides.json' with { type: 'json' }
+import { featureCard } from '../src/review-reader.js'
+
+globalThis.location ??= new URL('https://example.org')
+const eras = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+const byId = Object.fromEntries(eventList.events.map(event => [event.id, event]))
+// The sources a card cites for an event: its primary record if it is linked, then each linked secondary source, in order.
+const linked = event => [event.primaryRecord, ...event.secondarySources].filter(source => source?.url).map(({ title, url }) => ({ title, url }))
+// What the date rests on, under the dated-change rule (test/dated-change-rule.test.js).
+const basis = event => event.primaryRecord?.url ? 'primary'
+  : event.corroborationPending === undefined && event.secondarySources.filter(source => source.independent === true).length >= 2
+    ? 'independent' : 'pending'
+const labels = {
+  primary: { en: 'Primary record', it: 'Fonte primaria' },
+  independent: { en: 'Two independent sources', it: 'Due fonti indipendenti' },
+  pending: { en: 'Primary record or independent corroboration needed', it: 'Serve una fonte primaria o una conferma indipendente' },
+}
+
+const root = new URL('../public/city/tiles/16/', import.meta.url)
+// Every ground wall of the z16 tiles.
+const walls = readdirSync(root).flatMap(x => readdirSync(new URL(x + '/', root)).flatMap(file => {
+  const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`${x}/${file}`, root))))).layers.buildings
+  return Array.from({ length: layer?.length ?? 0 }, (_, i) => layer.feature(i).properties).filter(p => p.tier === 'wall')
+}))
+const drawn = (id, edition) => walls.filter(p => p.building_id === id && p.first <= edition && edition <= p.last)
+// One wall for each event that a wall cites, in the first edition it draws.
+const citing = new Map()
+for (const p of walls) {
+  for (const id of String(p.event_ids ?? '').split(',').filter(Boolean)) if (!citing.has(id)) citing.set(id, p)
+}
+/** The dated-change row of an event in a rendered card. */
+function changeRow(html, title) {
+  const rows = html.split('<li><b>').slice(1).filter(row => row.includes(title))
+  assert.equal(rows.length, 1, title)
+  return rows[0]
+}
+const hrefs = html => [...html.matchAll(/<a href="([^"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'))
+
+test('the baked event tables carry every linked source of each event, in order, and the basis of its date', () => {
+  for (const [id, row] of [...Object.entries(evidence.events), ...surfaces.map(row => [row.event, row])]) {
+    assert.deepEqual(row.sources, linked(byId[id]), id)
+    assert.equal(row.basis, basis(byId[id]), id)
+    assert.equal(row.source, undefined, id)
+  }
+})
+
+test('every baked event card cites each linked source of its event and is labelled by the basis of its date', () => {
+  let cards = 0
+  for (const [id, p] of citing) {
+    if (!Object.hasOwn(evidence.events, id)) continue
+    const event = byId[id]
+    const era = eras[p.first]
+    for (const locale of ['en', 'it']) {
+      const html = featureCard(era, 'ordinary-building', locale, p)
+      const row = changeRow(html, event.title[locale])
+      assert.deepEqual(hrefs(row.split('<ul>')[1] ?? '').filter(url => !url.startsWith('research/')),
+        linked(event).map(source => source.url), `${id} ${locale}`)
+      assert.ok(row.includes(`<small>${labels[basis(event)][locale]}</small>`), `${id} ${locale}: ${basis(event)}`)
+    }
+    cards++
+  }
+  assert.ok(cards >= 100, `${cards} event cards`)
+  for (const row of surfaces) {
+    const event = byId[row.event]
+    const era = eras[row.first]
+    for (const locale of ['en', 'it']) {
+      const html = featureCard(era, row.id, locale)
+      const change = changeRow(html, event.title[locale])
+      const urls = hrefs(change.split('<ul>')[1] ?? '').filter(url => !url.startsWith('research/'))
+      for (const { url } of linked(event)) assert.ok(urls.includes(url), `${row.id} ${locale}: ${url}`)
+      assert.ok(change.includes(`<small>${labels[basis(event)][locale]}</small>`), `${row.id} ${locale}: ${basis(event)}`)
+    }
+  }
+})
+
+test('no card gives a storey count of one in the plural', () => {
+  const plural = /(?<![\d.,])1 (storeys|piani)\b/
+  for (const [key, record] of Object.entries(evidence.records)) {
+    for (const text of [record.note, ...Object.values(record.notes ?? {})]) {
+      for (const locale of ['en', 'it']) assert.doesNotMatch(text[locale], plural, `${key} ${locale}`)
+    }
+  }
+  const parcels = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/parcels-1846.geojson.gz', import.meta.url))).toString())
+  for (const { properties } of parcels.features) {
+    for (const locale of ['en', 'it']) assert.doesNotMatch(properties.note[locale], plural, `${properties.id} ${locale}`)
+  }
+  // The 17 Cannaregio walls of the re-check read the singular in both languages.
+  const [wall] = drawn('epfl1808-13719', 2)
+  const { note } = evidence.records[wall.evidence_id]
+  assert.match(note.en, /1 similar nearby surveyed footprint with 1 storey at 3\.1 m/)
+  assert.match(note.it, /1 sagoma simile vicina rilevata: 1 piano di 3,1 m/)
+})
+
+test('the Santa Chiara parcel cites the plan that cuts it back in each edition', () => {
+  for (const [edition, plan] of [[4, 'wagner-debes-c1886'], [5, '1913']]) {
+    const parts = drawn('epfl1808-2706', edition)
+    assert.ok(parts.length)
+    for (const p of parts) {
+      const { sources } = evidence.records[p.evidence_id]
+      assert.ok(sources.footprint.includes(plan), `${edition} ${plan}`)
+      assert.ok(!sources.footprint.includes(edition === 4 ? '1913' : 'wagner-debes-c1886'), String(edition))
+    }
+  }
+})
+
+test('the San Giovanni Grisostomo tower and San Rocco cards give the dates their sources give', () => {
+  for (const edition of [1, 2, 3, 4, 5]) {
+    const [tower] = drawn('osm-1629510362-14bba8ce62308626', edition)
+    const { note } = evidence.records[tower.evidence_id]
+    assert.doesNotMatch(note.en, /completed in 1590/)
+    assert.match(note.en, /Levi \(1890, §77, p\. 47\)/)
+    assert.match(note.en, /Stringa’s edition of Sansovino \(1604, book III, c\. 143\)/)
+    assert.match(note.it, /Stringa \(1604, libro III, c\. 143\)/)
+    const html = featureCard(eras[edition], 'ordinary-building', 'en', tower)
+    assert.ok(html.includes('https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n380/mode/1up'), String(edition))
+  }
+  const rocco = walls.filter(p => p.first <= 1 && 1 <= p.last && String(p.event_ids ?? '').split(',').includes('san-rocco-rebuilt'))
+  assert.ok(rocco.length)
+  for (const p of rocco) {
+    const { note } = evidence.records[p.evidence_id]
+    if (!note.en.includes('In c. 1729 the church begun in 1489')) continue
+    assert.match(note.en, /restructuring of 1725–32 had begun/)
+    assert.match(note.it, /ristrutturazione dello Scalfarotto del 1725–32 era iniziata/)
+  }
+})
+
+test('Palazzo Dolfin Manin stands at the cornice of Palazzo Bembo beside it', () => {
+  const row = overrides.walls.find(({ id }) => id === 'epfl1808-6639')
+  assert.deepEqual([row.heightM, row.editions], [18.09, { 1846: 'C', c1863: 'C', c1886: 'B', 1913: 'C' }])
+  for (const [era, grade] of Object.entries(row.editions)) {
+    for (const p of drawn('epfl1808-6639', eras.indexOf(era))) assert.deepEqual([p.height, p.height_grade], [18.09, grade], era)
+  }
+  assert.ok(heightChecks.checks.some(check => check.wallId === 'epfl1808-6639' && check.fix?.status === 'applied'))
+})
+
+test('the applied height fixes give their grades by edition and say that the bake applied them', () => {
+  const applied = heightChecks.checks.filter(check => check.fix?.status === 'applied')
+  assert.equal(applied.length, overrides.walls.length)
+  for (const { wallId, fix } of applied) {
+    const row = overrides.walls.find(({ id }) => id === wallId)
+    assert.deepEqual([fix.heightM, fix.grades, fix.grade], [row.heightM, row.editions, undefined], wallId)
+    for (const locale of ['en', 'it']) assert.doesNotMatch(fix[locale], /waits for the next bake wave|attende la prossima tornata/, `${wallId} ${locale}`)
+  }
+})
+
+test('a wall whose height comes from a dated photograph does not carry the storey-rule heading', () => {
+  for (const row of overrides.walls) {
+    for (const era of Object.keys(row.editions)) {
+      for (const p of drawn(row.id, eras.indexOf(era))) {
+        for (const locale of ['en', 'it']) {
+          const html = featureCard(era, 'ordinary-building', locale, p)
+          assert.doesNotMatch(html, /height from the storey rule|altezza dalla regola dei piani/, `${row.id} ${era} ${locale}`)
+        }
+      }
+    }
+  }
+})
+
+test('the Molino Stucky 1997 card names the two MASE flights', () => {
+  const [p] = drawn('osm-20804210-f6726d0537930a01', 6)
+  const { note } = evidence.records[p.evidence_id]
+  assert.match(note.en, /August 1996/)
+  assert.match(note.en, /9 July 1998/)
+  assert.doesNotMatch(note.en, /1994|2000/)
+  assert.match(note.it, /agosto 1996/)
+  assert.match(note.it, /9 luglio 1998/)
+})

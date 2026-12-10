@@ -1623,8 +1623,10 @@ def height_overrides(evidence):
             note = {language: f'{text} {row["note"][language]}' for language, text in record['note'].items()}
             sources = dict(record['sources'], height=sorted({evidence.source(source) for source in row['sources']}))
             notes = {**record.get('notes', {}), 'height': row['note']}
+            # The storey rule no longer gives the height, so the card does not take its heading.
+            kind = 'photographed' if record['kind'] == 'typology' else record['kind']
             changes = dict(height_grade=grade, height_method='dated-photograph',
-                           evidence_id=evidence.registered(key.rstrip('0123456789'), record['kind'], note, sources, notes))
+                           evidence_id=evidence.registered(key.rstrip('0123456789'), kind, note, sources, notes))
             plan[row['id']][SLOT[era]] = (changes, row['heightM'])
     return plan
 
@@ -1636,18 +1638,18 @@ def stucky_1997(evidence):
     """The Molino Stucky in 1997, which both orthophotos of the post-1997 inventory show (post-1997.json,
     molino-stucky-hotel), as a restyle plan: the held envelope of 1913 and Today, its height a placeholder."""
     note = dict(
-        en='The Molino Stucky stands in 1997: the black-and-white MASE orthophoto of 1994 and the colour one of 2000 '
+        en='The Molino Stucky stands in 1997: the MASE orthophotos flown in August 1996 and on 9 July 1998 '
            'both show the mill, before its conversion into the hotel that opened in 2007. The Giudecca scene of 1997 '
            'draws only the land under it, so the modern outline is carried back as an envelope, at the 11 m massing '
            'that 1913 and Today also draw. That massing is a placeholder: the CTRN records inside the outline put the '
            'lower median of their eaves at 21.93 m, so the height is graded D. The date is graded B from the two '
-           'orthophotos.',
-        it='Il Molino Stucky esiste nel 1997: l’ortofoto MASE in bianco e nero del 1994 e quella a colori del 2000 '
+           'flights, one before the edition and one after it.',
+        it='Il Molino Stucky esiste nel 1997: le ortofoto MASE riprese nell’agosto 1996 e il 9 luglio 1998 '
            'mostrano entrambe il mulino, prima della trasformazione nell’albergo aperto nel 2007. La scena della '
            'Giudecca del 1997 disegna solo il terreno su cui sorge, perciò la sagoma moderna è riportata come '
            'ingombro, con la volumetria di 11 m che disegnano anche il 1913 e oggi. Quella volumetria è provvisoria: '
            'i record CTRN nella sagoma danno una mediana inferiore delle gronde di 21,93 m, perciò l’altezza ha grado '
-           'D. La data ha grado B per le due ortofoto.')
+           'D. La data ha grado B per i due voli, uno prima e uno dopo l’edizione.')
     outline = ['osm-openfreemap-2026-11-15']
     key = evidence.key('y', 'city-1997', note, dict(
         position=outline, footprint=outline, height=['arpav-ctrn-edifici', *outline], roof=outline,
@@ -1768,7 +1770,8 @@ def transport():
         (14.68, 37.1), (14.66, 36.7), (14.2, 36.4), (13.6, 36.0), (13.0, 35.2), (12.3, 34.4), (11.7, 33.7)]))
     # Both plans draw the line across the north-west wing of the 1808 parcel on the island of Santa Chiara
     # (epfl1808-2706), with open quay between it and the lagoon and the hospital east of it. The Stazione Marittima works
-    # cleared that ground, so it stands open in c. 1886 and 1913 and the parcel cites them there.
+    # cleared that ground, so it stands open in c. 1886 and 1913, and the parcel cites the works there and, for its
+    # footprint, the plan of each edition.
     port_ground = unary_union([line(port_trunk[-4:]).buffer(4, cap_style='flat'),
                                polygon([(17.22, 41.2), *port_trunk[-4:], (14.8, 40.0), (14.8, 40.4), (15.6, 41.2)])])
     build_masks.append((4, 5, port_ground))
@@ -1781,7 +1784,7 @@ def transport():
            'del Baedeker (1913) disegnano la ferrovia del porto della Stazione Marittima, in servizio dal 1880, '
            'attraverso la sua ala nord-occidentale, con una banchina libera tra la linea e la laguna e a est della '
            'linea gli edifici che indicano come Ospitale Militare. Il muro disegna la parte a est della ferrovia, con '
-           'l’altezza stimata per l’intera particella.'))
+           'l’altezza stimata per l’intera particella.'), {4: ['wagner-debes-c1886'], 5: ['1913']})
     surface('rio-terra-san-leonardo', 'street', 2, 7,
             line([(25.84, 43.67), (27.38, 43.74), (27.84, 43.81), (28.5, 43.98)]))
     surface('via-eugenia', 'street', 2, 3,
@@ -1971,6 +1974,9 @@ if __name__ == '__main__':
     omitted_footprints[0].append(mocenigo)
     blocks = bake.integrate_blocks(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                    held_variants, special_stock, building, evidence)
+    # The c. 1886 plan that the Stazione Marittima cut cites (transport), from the Giudecca mask's catalogue.
+    plan = giudecca_mask['gradeSources']['wagner-debes-c1886']
+    evidence.cite('wagner-debes-c1886', plan['title']['en'], plan['url'])
     parcels = bake.integrate_parcels(buildings, periods, pipelines, carryback, parcel_masks, omitted_footprints, bespoke,
                                      held_variants, special_stock, building, evidence)
     mocenigo_1500(mocenigo, evidence, pipelines)

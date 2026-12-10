@@ -1,5 +1,6 @@
-// The source audit raised four events to date grade B on a second, independent account. The bake cites one source per
-// event, so the reader cites that account beside it (src/event-corroboration.js;
+// The source audit raised events to date grade B on a second, independent account. A card cites every linked source of
+// the event it cites, so it cites that account beside the first, and says what the date rests on
+// (scripts/period_city/bake.py, linked_sources and basis; src/event-citations.js;
 // public/reviews/district-audits/i5-followups-recheck.json).
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -11,7 +12,6 @@ import tileEvidence from '../research/data/period-city/tile-evidence.json' with 
 import { evidenceEditionIds } from '../src/city-evidence.js'
 import { revisions } from '../src/evidence-revisions.js'
 import { evidenceSources } from '../src/evidence-sources.js'
-import { corroborationIds, eventCorroboration } from '../src/event-corroboration.js'
 import { featureCard } from '../src/review-reader.js'
 
 const byId = Object.fromEntries(events.events.map(event => [event.id, event]))
@@ -27,25 +27,21 @@ function wall(id, eraId) {
 // The date row's grade and source list, and the dated-changes list, from a rendered card.
 const dateRow = html => html.slice(html.indexOf('<dt>Dat'), html.indexOf('</dd>', html.indexOf('<dt>Dat')))
 
-test('each corroborating account is an independent secondary source of a B event that the bake does not cite', () => {
-  for (const [id, sources] of Object.entries(eventCorroboration)) {
-    const event = byId[id]
-    assert.equal(event.dateGrade, 'B', id)
-    assert.ok(!event.primaryRecord?.url, id)
-    const linked = event.secondarySources.filter(source => source.url)
-    for (const [title, url] of sources) {
-      assert.ok(linked.slice(1).some(source => source.title === title && source.url === url), `${id}: ${title}`)
-    }
-  }
-})
+// The linked sources of an event, as a card cites them.
+const linkedUrls = event => [event.primaryRecord, ...event.secondarySources].filter(source => source?.url).map(source => source.url)
 
-test('every baked event that rests on two independent sources lists the ones the bake does not cite', () => {
+test('every baked event that rests on two independent sources cites each of them', () => {
+  let independent = 0
   for (const [id, baked] of Object.entries(tileEvidence.events)) {
+    if (baked.basis !== 'independent') continue
     const event = byId[id]
-    if (event.primaryRecord !== null || event.corroborationPending !== undefined) continue
-    const uncited = event.secondarySources.filter(source => source.independent && source.url !== baked.source.url)
-    assert.deepEqual(eventCorroboration[/** @type {keyof typeof eventCorroboration} */ (id)], uncited.map(({ title, url }) => [title, url]), id)
+    assert.ok(!event.primaryRecord?.url && event.corroborationPending === undefined, id)
+    const accounts = event.secondarySources.filter(source => source.independent && source.url)
+    assert.ok(accounts.length >= 2, id)
+    for (const { title, url } of accounts) assert.ok(baked.sources.some(source => source.url === url && source.title === title), `${id}: ${title}`)
+    independent++
   }
+  assert.ok(independent >= 10, `${independent} events`)
 })
 
 test('a wall dated by a corroborated event cites both accounts and says so, in both languages', () => {
@@ -57,38 +53,42 @@ test('a wall dated by a corroborated event cites both accounts and says so, in b
     const properties = wall(id, eraId)
     assert.equal(properties.event_ids, eventId)
     assert.equal(properties.date_grade, 'B')
-    const [[title]] = eventCorroboration[eventId]
-    const first = byId[eventId].secondarySources[0].title
+    const urls = linkedUrls(byId[eventId])
+    assert.equal(urls.length, 2)
     for (const [locale, label, lead] of [['en', 'Two independent sources', 'Primary record or independent corroboration needed'],
       ['it', 'Due fonti indipendenti', 'Serve una fonte primaria o una conferma indipendente']]) {
       const html = featureCard(eraId, 'ordinary-building', locale, properties)
       const row = dateRow(html)
-      assert.ok(row.includes(first) && row.includes(title), `${id} ${locale} date row`)
+      assert.ok(urls.every(url => row.includes(url)), `${id} ${locale} date row`)
       const changes = html.slice(html.lastIndexOf(label))
-      assert.ok(changes.includes(first) && changes.includes(title), `${id} ${locale} dated changes`)
+      assert.ok(urls.every(url => changes.includes(url)), `${id} ${locale} dated changes`)
       assert.ok(!html.includes(lead), `${id} ${locale}`)
     }
   }
 })
 
-test('a wall dated by an uncorroborated event keeps one source and the lead label', () => {
+test('a wall dated by an event still waiting for corroboration cites its sources with the lead label', () => {
   const properties = wall('osm-18047380-7470dca60f65a448', 'c1729')
   assert.equal(properties.event_ids, 'palazzo-soranzo-cappello-built')
-  assert.deepEqual(corroborationIds('palazzo-soranzo-cappello-built'), [])
+  assert.equal(tileEvidence.events['palazzo-soranzo-cappello-built'].basis, 'pending')
   const html = featureCard('c1729', 'ordinary-building', 'en', properties)
   assert.ok(html.includes('Primary record or independent corroboration needed'))
   assert.ok(!html.includes('Two independent sources'))
+  assert.ok(linkedUrls(byId['palazzo-soranzo-cappello-built']).every(url => html.includes(url)))
 })
 
 test('the San Cassiano site markers cite the 1847 account of the 1763 rebuilding', () => {
-  const [[title, url]] = eventCorroboration['teatro-san-cassiano-rebuilt']
+  const event = byId['teatro-san-cassiano-rebuilt']
+  const account = event.secondarySources.find(source => source.url.startsWith('https://archive.org/details/veneziaelesuelag22corr'))
+  assert.ok(account?.independent)
   for (const id of ['teatro-san-cassiano-rebuilt-site', 'teatro-san-cassiano-rebuilt-site-c1729']) {
-    const [event] = revisions[id].events
-    assert.equal(event.status, 'corroborated', id)
-    assert.deepEqual(event.sourceIds, ['period-city-event-teatro-san-cassiano-rebuilt', ...corroborationIds('teatro-san-cassiano-rebuilt')])
-    const source = evidenceSources[event.sourceIds[1]]
-    assert.equal(source.url, url)
-    assert.ok(JSON.stringify(source).includes(title))
+    const [row] = revisions[id].events
+    assert.equal(row.status, 'corroborated', id)
+    assert.deepEqual(row.sourceIds, ['', '-source-2', '-source-3'].map(suffix => 'period-city-event-teatro-san-cassiano-rebuilt' + suffix))
+    assert.deepEqual(row.sourceIds.map(sourceId => evidenceSources[sourceId].url), linkedUrls(event))
+    const source = evidenceSources[row.sourceIds.at(-1)]
+    assert.equal(source.url, account.url)
+    assert.ok(JSON.stringify(source).includes(account.title))
   }
 })
 

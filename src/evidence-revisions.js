@@ -6,10 +6,10 @@ import eventSurfaces from '../research/data/period-city/event-surfaces.json' wit
 import { giudecca1846Revisions } from './giudecca-1846-evidence.js'
 import { giudecca1863Revisions } from './giudecca-1863-evidence.js'
 import { cadastre1808 } from './cadastre-1808.js'
-import { addReference, bilingual as bi } from './evidence-sources.js'
+import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
-import { corroborationIds } from './event-corroboration.js'
+import { eventSourceIds, eventStatus } from './event-citations.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
@@ -227,15 +227,16 @@ addReference('redentore-osm-site', 'Il Redentore', 'OpenStreetMap · way 1548566
 
 // Water and ground that the dated event list adds to 1846–1913 (scripts/period_city/bake.py).
 const eventRevisions = Object.fromEntries(eventSurfaces.map(row => {
-  const sourceId = addReference('period-city-event-' + row.event, row.source.title, '', row.source.url)
+  // Every linked source of the event, and the status of what its date rests on (src/event-citations.js).
+  const sourceIds = eventSourceIds(row.event, row.sources)
   const range = row.earliest === row.latest ? String(row.earliest) : `${row.earliest}–${row.latest}`
-  const event = { id: 'period-city-' + row.event, earliest: row.earliest, latest: row.latest, title: row.title, sourceIds: [sourceId],
-    status: row.dateGrade === 'A' ? 'contemporary-record' : 'lead',
+  const event = { id: 'period-city-' + row.event, earliest: row.earliest, latest: row.latest, title: row.title, sourceIds,
+    status: eventStatus(row.basis),
     note: bi(`The dated event list places this change in ${range}, with date grade ${row.dateGrade}.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${row.dateGrade}.`) }
   return [row.id, {
     // A surface whose footprint rests on a further source, such as the 1500 woodcut for the Fondamente Nove band, cites it.
-    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', sourceId,
+    ...revision(row.area, row.first, row.last, row.title.en, row.title.it, ['cadastre-1808', ...sourceIds,
       .../** @type {string[]} */ ('footprintSourceIds' in row ? row.footprintSourceIds : [])],
       [event], bi(row.note.en, row.note.it)),
     // A theatre site states its own grades: no source shows what stood there before the hall.
@@ -259,7 +260,8 @@ const caniatoIsola = addReference('caniato-2000-rio-de-l-isola', 'Giovanni Cania
     limits: bi('Caniato, of the Archivio di Stato di Venezia, recalls seeing the horseshoe-shaped Rio de l’Isola at San Giacomo da l’Orio being filled a few months after the flood of November 1966, and dates the fill to 1966–67. He notes that the 1963 town plan did not provide for it.',
       'Caniato, dell’Archivio di Stato di Venezia, ricorda di aver visto interrare il rio de l’Isola a ferro di cavallo, a San Giacomo da l’Orio, pochi mesi dopo l’acqua granda del novembre 1966, e data l’interramento al 1966–67. Osserva che il piano regolatore del 1963 non lo prevedeva.'),
   })
-// The 1808 survey and Combatti's 1846 survey bracket each San Polo fill independently.
+// The 1808 survey and Combatti's 1846 survey bracket each San Polo fill independently. The event list cites these
+// dated sources too; the atlas's own records of them stand in for its entries with the same link.
 const sanPoloFills = ['rio-de-le-carampane-fill', 'rio-de-san-silvestro-fill', 'rio-de-sant-aponal-fill', 'rio-dei-nomboli-fill']
 /** @type {[string, string[]][]} */
 const fillSources = [
@@ -270,16 +272,10 @@ const fillSources = [
 for (const [event, sourceIds] of fillSources) {
   const record = eventRevisions[event + '-before']
   if (!record) throw new Error('Missing event surface ' + event)
-  record.events[0].sourceIds.push(...sourceIds)
-  if (sanPoloFills.includes(event)) record.events[0].status = 'corroborated'
-}
-// A surface dated by an event that the source audit raised to B on a second account cites that account too.
-for (const row of eventSurfaces) {
-  const sourceIds = corroborationIds(row.event)
-  if (!sourceIds.length) continue
-  const [event] = eventRevisions[row.id].events
-  event.sourceIds.push(...sourceIds)
-  event.status = 'corroborated'
+  const [row] = record.events
+  const own = new Map(sourceIds.map(id => [evidenceSources[id].url, id]))
+  row.sourceIds = row.sourceIds.map(id => own.get(evidenceSources[id].url) ?? id)
+  for (const id of sourceIds) if (!row.sourceIds.includes(id)) row.sourceIds.push(id)
 }
 
 export const revisions = {

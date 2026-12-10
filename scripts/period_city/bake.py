@@ -125,6 +125,8 @@ REGISTRY = {
     'barbari-1500-marcuola-frontage': '1500', 'wood': '1500',
     'ughi-c1729': 'c1729', 'c1729': 'c1729', 'rialto-ughi': 'c1729', 'sp1729-ughi': 'c1729',
     'ughi-c1729-santa-croce-blocks': 'c1729',
+    # The Baedeker plan of 1913, which the Stazione Marittima cut cites (EVENT_CUTS).
+    '1913': '1913',
     'epfl-1808-dorsoduro-block-controls': 'cadastre-1808', 'epfl-1808-marcuola-frontage-control': 'cadastre-1808',
     'epfl-1808-santa-croce-block-controls': 'cadastre-1808', 'sp1729-epfl': 'cadastre-1808', 'cadoro-epfl': 'cadastre-1808',
     'osm': 'today', 'cadoro-osm': 'today', 'osm-giudecca-controls': 'today',
@@ -610,17 +612,27 @@ class Context:
         return set(self.events[event_id]['effect'][state])
 
 
-def cited(event):
-    """The record an event cites: its primary record, or the first secondary source with a link if that has none."""
-    return next(record for record in [event.get('primaryRecord'), *event['secondarySources']] if record and record.get('url'))
+def linked_sources(event):
+    """The records an event's card cites: its primary record if it has a link, then every secondary source with a link,
+    in the order of the event list (research/data/period-city/events.json)."""
+    return [dict(title=record['title'], url=record['url'])
+            for record in [event.get('primaryRecord'), *event['secondarySources']] if record and record.get('url')]
+
+
+def basis(event):
+    """What an event's date rests on, under the dated-change rule (test/dated-change-rule.test.js): a primary record with
+    a link, two independent secondary sources with no corroboration pending, or neither yet."""
+    if (event.get('primaryRecord') or {}).get('url'):
+        return 'primary'
+    independent = sum(1 for source in event['secondarySources'] if source.get('independent'))
+    return 'independent' if 'corroborationPending' not in event and independent >= 2 else 'pending'
 
 
 def event_record(context, event_id, surface_id, kind, first, last, note):
     event = context.events[event_id]
-    primary = cited(event)
     return dict(id=surface_id, event=event_id, kind=kind, first=first, last=last, area=event['area'][0],
                 title=event['title'], earliest=event['earliest'], latest=event['latest'], dateGrade=event['dateGrade'],
-                source=dict(title=primary['title'], url=primary['url']), note=note)
+                sources=linked_sources(event), basis=basis(event), note=note)
 
 
 def event_surfaces(context, surface):
@@ -810,11 +822,11 @@ class Evidence:
         return identifier
 
     def event(self, record):
-        primary = cited(record)
+        primary = record.get('primaryRecord') or {}
         self.events[record['id']] = dict(
             title=record['title'], earliest=record['earliest'], latest=record['latest'], dateGrade=record['dateGrade'],
             note={'en': record['dateNote'], 'it': record['dateNote']} if isinstance(record.get('dateNote'), str) else record.get('dateNote'),
-            source=dict(title=primary['title'], url=primary['url']), inspected=bool(primary.get('inspected')))
+            sources=linked_sources(record), basis=basis(record), inspected=bool(primary.get('url') and primary.get('inspected')))
         return record['id']
 
     def write(self, catalogue):
@@ -1173,8 +1185,16 @@ DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
 # port-railway-through-water-and-houses).
 RAIL_CLEARANCES = {'railway-bridge-1846': 'railway-1846', 'santa-lucia-rail-yard': 'cannaregio-santa-lucia-first-rail-yard'}
 # Ground that a dated event cleared, which cuts the parcels in its later editions like a street, with a sentence for
-# the card of each parcel it cuts. scripts/city-geography.py adds them: event ID -> (geometry, {'en': ..., 'it': ...}).
+# the card of each parcel it cuts and the plan that shows the cut in each edition, which the parcel's footprint cites.
+# scripts/city-geography.py adds them: event ID -> (geometry, {'en': ..., 'it': ...}, {edition: [source ID, ...]}).
 EVENT_CUTS = {}
+
+
+def cut_plans(cited, edition):
+    """The plans that show, in an edition, the ground cleared by the event cuts a parcel cites (EVENT_CUTS)."""
+    return tuple(sorted({source for event_id in cited & EVENT_CUTS.keys() for source in EVENT_CUTS[event_id][2].get(edition, ())}))
+
+
 STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
                'via-xxii-marzo-cut': ((465403738, 0), (1101581806, 4))}
 
@@ -2227,7 +2247,7 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
     cuts = {event_id: union_all([context.way(way).buffer(width, cap_style='flat') if width else context.way(way)
                                  for way, width in ways]) for event_id, ways in STREET_CUTS.items()}
     cuts.update(cleared)
-    cuts.update({event_id: geometry for event_id, (geometry, _) in EVENT_CUTS.items()})
+    cuts.update({event_id: geometry for event_id, (geometry, *_) in EVENT_CUTS.items()})
     for event_id in [*removals, *cuts]:
         evidence.event(context.events[event_id])
 
@@ -2336,7 +2356,8 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                 if index is not None and rows[index][0] in carryback.today and area >= 0.8 * geometry.area and \
                         area >= 0.8 * rows[index][1].area:
                     standing[identifier][edition] = rows[index][0]
-            if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and (
+            if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and \
+                    cut_plans(cited, edition) == cut_plans(cited, runs[-1][1]) and (
                     (visible is None and runs[-1][2] is None) or
                     (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
                 runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
@@ -2413,7 +2434,9 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                 dropped['remnant'].add(identifier)
             for event_id in sorted(cited & EVENT_CUTS.keys()):
                 text = {language: f'{text[language]} {EVENT_CUTS[event_id][1][language]}' for language in text}
-            key = evidence.key('w', 'tower', text, sources) if gid in context.towers else evidence.key('p', 'parcel', text, sources)
+            plans = cut_plans(cited, first)
+            cut = dict(sources, footprint=[*sources['footprint'], *plans]) if plans else sources
+            key = evidence.key('w', 'tower', text, cut) if gid in context.towers else evidence.key('p', 'parcel', text, cut)
             for part in parts:
                 building(first, last, part, height, tone(identifier), identifier, part.representative_point(),
                          base=props.get('base', 0), wall_decimals=7, evidence_id=key, **common, **dated)
