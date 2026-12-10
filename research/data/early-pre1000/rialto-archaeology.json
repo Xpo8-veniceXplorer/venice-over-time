@@ -1,0 +1,1143 @@
+{
+  "id": "pre1000-rialto-archaeology",
+  "title": "Archaeology of the Rialto archipelago, 5th century to c. 1100: source register",
+  "theme": "Excavations, cores, reclamation works, banks, dated timbers, occupation layers, houses, burials and finds in the historic centre and its islands before c. 1100, read for how much ground was used or reclaimed at c. 700, c. 840 and c. 1000.",
+  "checked": "2026-12-10",
+  "sources": [
+    {
+      "id": "rossi-2023-priuli-manfrin",
+      "citation": "C. Rossi, G. Bosi, R. Cester, M. Fecchio, M. Mazzanti, M. Rottoli, P. Torri, \"Palazzo Priuli Manfrin a Cannaregio: nuovi dati per la prima Venezia\", Archeologia Veneta XLVI (2023), pp. 118-143",
+      "url": "https://doi.org/10.5281/zenodo.10643179",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In the courtyard PT02 of Palazzo Priuli Manfrin (Cannaregio 340-344, on the Cannaregio canal) natural silty-clay velma deposits, then a high-energy sandy channel fill placed hypothetically in the 6th-8th century, underlie the first human use at about -1.25 m relative to mean sea level: a laid surface of brushwood (US 2020) dated by radiocarbon to 772-977 (2 sigma: 772-906 at 72%, 910-977 at 28%).",
+          "locator": "pp. 124-126 and n. 8",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Position about [12.3247, 45.4439] (OSM node 14270342501 for the palace, courtyard about 20 m west, +/-20 m). Date grade A for a used brushwood surface, not a building. Do not show land here in c. 700; a wet bank edge with a brushwood standing is possible from the late 8th century."
+        },
+        {
+          "claim": "A reed (Typha) laid surface US 2006 raised the area above water, dated 893-1155 (2 sigma; 944-1052 at 71%). A row of vertical stakes US 2016, 892-1152 (940-1050 at 72.7%), is read as a pen for animals; coprophilous fungi in US 2006 and 2014 support stalling of livestock.",
+          "locator": "pp. 126-127, 138-139 and nn. 10, 13",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "c. 1000: show emerged open ground with a stake fence (pen) and garden, not houses, at the canal edge. Fence: vertical stakes without horizontal ties, east-west."
+        },
+        {
+          "claim": "The authors conclude that by the end of the first millennium the zone was emerged ground, probably garden or open vegetated ground, and that in the central medieval centuries the area was parcelled into emerged plots of mixed housing, garden and stock use facing shallow canals, velme and barene. Diet from the late 8th to 12th century: millet and panic, vegetables, chestnuts, walnuts, grapes, peaches, figs; cattle, sheep or goats kept for secondary products.",
+          "locator": "pp. 127, 138-139",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Cannaregio canal edge at c. 1000: low land with gardens, pens and marsh margins, scattered rather than built-up. No continuous frontage."
+        },
+        {
+          "claim": "The archival record puts the urban development of the Cannaregio canal sector in the 13th-14th century, with the early residential and productive nuclei between the Grand Canal bank and the Ponte delle Guglie; the palace plot belongs to that oldest nucleus. The 13th-century wall footing USM 2000 has oak and alder piles with heads at -0.60 m.",
+          "locator": "pp. 121-123 and n. 6",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Masonry on this plot starts in the 13th century. Nothing masonry before c. 1200."
+        }
+      ],
+      "limits": "Small windows dug for a building project to -2.20 m; the deposit is fragmented by modern works. Wide radiocarbon ranges. The pen and garden readings are the authors' interpretation of a few square metres. CC BY 4.0 on Zenodo."
+    },
+    {
+      "id": "dada-negrelli-2025-olivolo-preview",
+      "citation": "M. Dadà and C. Negrelli (eds), Olivolo, archeologia alle origini di Venezia. Scavi 1986-1992 a San Pietro di Castello, All'Insegna del Giglio, Sesto Fiorentino 2025: publisher's preview with front matter and S. Gelichi, \"Come uno scavo cambia le regole\", pp. 11-13 (doi 10.36153/monoarc162.01)",
+      "url": "https://www.insegnadelgiglio.it/wp-content/uploads/2026/05/anteprima-MONOARC-162-LIBRO.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Gelichi: present archaeological evidence, including the cores, and geomorphological studies give more centrality to the eastern group of the archipelago, pivoting on Olivolo, than to the central and western groups; the archipelago as a whole was frequented and used at least in the 7th-8th centuries, well before the dukes, with extensive reclamation that cannot have been improvised.",
+          "locator": "p. 12",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: weight the densest use towards Olivolo and the eastern islands; the central and western islands show scattered reclamation patches."
+        },
+        {
+          "claim": "Gelichi warns against equating reclamation with population growth ('bonifiche = aumento demografico') and against reading a progressive growth from Olivolo to Rialto into the archaeology; he calls the urban and material development of the early civitas 'claudicante ed incerto'.",
+          "locator": "pp. 11-12",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "Do not infer house counts from the extent of reclamation. Keep dated works as works, and houses only where houses are found."
+        },
+        {
+          "claim": "The chronological association between residential development 'di un certo tenore' and a rise in pottery and amphorae at Olivolo falls between the late 7th and the first decades of the 8th century. Archaeology so far has worked mostly on spaces of power and cult; ordinary colonisation remains unexplored.",
+          "locator": "p. 12-13",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Olivolo c. 700-720: a better-built residential complex near the later cathedral; ordinary houses elsewhere unknown."
+        }
+      ],
+      "limits": "Only the preview (front matter and Gelichi's introduction) was read. The excavation chapters, plans, levels and the revised phase table were not available."
+    },
+    {
+      "id": "fozzati-bortoletto-2022",
+      "citation": "L. Fozzati and M. Bortoletto, \"Le più antiche strutture urbanistiche di Venezia dalla ricerca archeologica\", Ateneo Veneto CCIX, 21/I (2022), pp. 105-121 and plates",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Fozzati-Bortoletto.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Fig. 1 locates twelve excavations on a reworked de' Barbari view: 1 ex Manifattura Tabacchi, 2 Hotel Santa Chiara, 3 Palazzo Bacchini delle Palme, 4 Ca' Foscari, 5 Casino (Ca' Vendramin Calergi), 6 Teatro Malibran, 7 San Samuele, 8 ex-Cinema San Marco, 9 Piazzetta San Marco, 10 San Lorenzo di Castello, 11 San Pietro di Castello, 12 Sant'Alvise. Eleven of the fifteen sites discussed are published, only one fully (Ca' Vendramin, 2005); two are unpublished with reports at the Soprintendenza.",
+          "locator": "pp. 112-113 and fig. 1",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Site list for the c. 700 and c. 840 locators. Positions only to the block, from the figure."
+        },
+        {
+          "claim": "Most excavations along the Grand Canal fall not on the natural bank but beyond it, inside reclaimed eulittoral ground closed by an artificial bank at the low-water line, so that the building front ended at the tide front. Ca' Foscari (Cester 2003) and Hotel Santa Chiara (2013) show expansion from a morphological high by the Grand Canal into the low ground behind with casse di colmata; Manifattura Tabacchi, less than 70 m from Santa Chiara, has the same works. Santa Chiara's reclamation advances from the Grand Canal bank towards the south-south-east, where a wide marsh survived into the early 16th century.",
+          "locator": "pp. 114-116, figs. 2-4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Model early used ground as a bank strip on the Grand Canal levee, widened by boxes into the marsh behind; the Piazzale Roma side stays marsh at every pre-1100 date."
+        },
+        {
+          "claim": "The first building at Ca' Vendramin Calergi is a perishable early medieval house dated to the 7th-8th century, on a natural rise on the bank of a Grand Canal wider than today. The western part of San Pietro di Castello was settled in the late 6th to mid-7th century on an island rise later enlarged eastwards.",
+          "locator": "pp. 115-116",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ca' Vendramin: a possible c. 700 house locator (contested; see Gelichi). Olivolo: an island core widened eastward."
+        },
+        {
+          "claim": "The Meadows, Martinelli and Fozzati model shows conterminations and reclamation from the 6th century, especially its middle, and a peak of timber use from the mid-7th; apart from Ca' Foscari, perhaps 50 years earlier, the sites show massive reclamation between 650 and 700, continuing at least into the 9th century. At Murano ex-Conterie, islets were contained in the 6th century, reclaimed from the 7th to the 9th, joined by casse di colmata from the 9th and fully reclaimed and 'urbanised' by the threshold of the 11th century.",
+          "locator": "pp. 117-119, figs. 8-9",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 700: separate reclaimed patches; c. 840: patches enlarged; c. 1000: islets joined into continuous ground at least locally (Murano analogy)."
+        }
+      ],
+      "limits": "A short synthesis with no plans, levels or unit data; dates are summarised, not tabulated. The citation of Meadows et al. is wrong (Antiquity 92, 2018, not 94)."
+    },
+    {
+      "id": "gelichi-2020-jua",
+      "citation": "S. Gelichi, \"Unconventional Places and Unconventional Biographies? Colonizing the Lagoon in the Middle Ages: The Case of Venice\", Journal of Urban Archaeology 2 (2020), pp. 103-112",
+      "url": "https://doi.org/10.1484/J.JUA.5.121531",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Olivolo was reclaimed towards the end of the 6th century and in the 7th century had a mixed-technique building with a gold tremissis of Heraclius and three Byzantine seals, two of public servants; Gelichi reads it as fiscal property or a seat of government, possibly near the Byzantine fleet.",
+          "locator": "p. 107",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700 Olivolo: one larger mixed timber and masonry building, not a town."
+        },
+        {
+          "claim": "A recent model combining eustasy and subsidence shows that most natural levels of the city were submerged at least until the 12th century, so survival relied on constant human intervention. Fig. 7.6 maps natural deposits emerged in the 9th century against those emerged by the 12th.",
+          "locator": "p. 108, fig. 7.6",
+          "evidence": "reconstruction",
+          "grade": "C",
+          "modelUse": "Land in c. 840 and c. 1000 is made ground or raised margins; untouched natural surfaces were tidal. The fig. 7.6 9th-century emerged zones are the best available outline for c. 840 land (not traced here)."
+        },
+        {
+          "claim": "Churches documented in the 9th century cluster around the San Marco basin, not across the more stable northern lands; only towards the 11th century did churches multiply and spread along the Grand Canal. Archaeological evidence for the 9th century is limited, which may reflect a lack of excavation.",
+          "locator": "p. 108",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: densest nuclei on the San Marco basin; the Grand Canal banks fill in mainly towards c. 1100."
+        }
+      ],
+      "limits": "A short essay; fig. 7.6 is a small schematic map from the Ca' Foscari laboratory with no published method in the paper. CC BY-NC 4.0."
+    },
+    {
+      "id": "housley-ammerman-mcclennen-2004",
+      "citation": "R. A. Housley, A. J. Ammerman and C. E. McClennen, \"That Sinking Feeling: Wetland Investigations of the Origins of Venice\", Journal of Wetland Archaeology 4 (2004), pp. 139-153",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At San Lorenzo di Castello the lowest cultural horizon lies at about -1.9 m relative to mean modern sea level: brick, tile, mortar, slag, undiagnostic pottery, wood and a matted reed structure. Hand augering showed it covers at least 160 m2. A series of AMS dates put it between AD 550 and 700. The apse piles of the first church have tops at -0.8 m and an AMS date on an outer ring of probably the 9th or first half of the 10th century.",
+          "locator": "p. 147",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "San Lorenzo c. 700: a used patch of at least 160 m2 (say 12 x 14 m) with building debris, not only timber, around [12.3455, 45.4373]. Its surface about 1.1 m below the c. 840 church footing tops."
+        },
+        {
+          "claim": "Pavements and living floors in early and later Venice were generally built at least 100 cm above the mean sea level of their time, because spring-tide range was about 80-100 cm; in-situ archaeology may lie up to 2 m below the 1897 datum, about 3 m below today's streets.",
+          "locator": "pp. 142, 144",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Set early floors and yards at least 1.0 m above the edition's mean water; banks of made ground stand 0.8-1.2 m above mean water."
+        },
+        {
+          "claim": "Since the mid-1980s fieldwork found fifteen sites in the northern lagoon with cultural horizons before the 9th century. Settlement in Venice was at first a dispersed series of settlements, taking an urban character only in the 8th-9th centuries; 11th-13th-century maps and parish records suggest gardens, orchards and open places even near Piazza San Marco.",
+          "locator": "pp. 140, 145, 151",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not show continuous built cover even near San Marco before c. 1100; mix houses with gardens and open plots."
+        },
+        {
+          "claim": "At San Francesco del Deserto, repeated palisades from the late 4th to the early 6th century (14 phases in under two centuries) defended and enlarged the north bank; alder for uprights, oak and elm for planks; a boat built AD 425-550 lay at -1.67 m.",
+          "locator": "pp. 147-148, fig. 4",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison for bank revetments: rows of alder posts with oak or elm planks, renewed about every decade."
+        }
+      ],
+      "limits": "A summary paper; the San Lorenzo dates are reported as a range without lab numbers here (see Ammerman et al. 1992 and the Meadows supplement). Torcello statements rely on Ammerman and McClennen 2001."
+    },
+    {
+      "id": "mombelli-2020-san-pietro-castello",
+      "citation": "F. Mombelli, San Pietro di Castello a Venezia: studio sulla ceramica tardoantica-altomedievale, MA thesis, Università Ca' Foscari Venezia, 2019/2020 (supervisor S. Gelichi)",
+      "url": "https://unitesi.unive.it/retrieve/fa0d60e1-ff93-4589-aa87-4169aba7151f/872084-1236743.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The Olivolo excavation began as a 3 x 6 m trench about 15 m south of the apse of San Pietro and reached 115 m2 by 1989, with a western extension towards the church in 1992. The top of the lagoon-bottom silt (Period 1) lies at -1.90 to -2.20 m; two large squared posts at -1.75/-1.80 m; a mortared foundation of sesquipedal bricks without piles at -1.60 to -2.00 m.",
+          "locator": "pp. 8-14, citing Tuzzato 1991, 1993, 1994",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Olivolo trench locator about 15 m south of the apse of San Pietro, near [12.3602, 45.4343] (+/-30 m); early surfaces 1.6-2.2 m below present mean sea level."
+        },
+        {
+          "claim": "Period 2: a Typha-leaf floor 4-6 cm thick, then four successive timber bank structures, parallel and stepping west to east about 2 m and 1.5 m apart, each lasting about ten years, dated in Tuzzato's account from the 6th to the start of the 7th century. They widened the east shore of the island step by step. A marine rise drowned the first use surface before resettlement.",
+          "locator": "pp. 14-20",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Olivolo east shore c. 600-700: a revetted bank of posts and inclined beams, advancing eastward in steps of 1.5-2 m. The revised sequence (Gliozzo et al. 2025) moves this period to the late 6th to late 7th century."
+        },
+        {
+          "claim": "Period 3: a first square timber building on four post pits, 3.4-3.6 m a side, with a yellow beaten-silt floor and a Roman-brick hearth 0.80 x 0.90 m; replaced by a building about 7 m square (four times the area) on footings of reused brick, roof tile and stone bonded with clay, with a floor of thin alternating silt and shell layers, later extended west to a rectangle. An infant was buried in an amphora beside a wall. The Heraclius tremissis and three seals came from its demolition layers.",
+          "locator": "pp. 20-23",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Olivolo c. 700-800: one building about 7 x 7 m (later about 7 x 10 m), low masonry footing of reused brick with timber walls above; earlier hut 3.5 m square. Footprint dimensions A, placement C."
+        },
+        {
+          "claim": "Period 4 has no structures: after the 8th century no building was found in the trench, the big building was robbed of its bricks, and mixed soils read as garden or orchard accumulated from the 9th to the 14th century. Tuzzato links the clearance to the cathedral works and reads the ground east of the apse as kept open for a garden, with a cemetery north of the church; an adult female burial lay to the south.",
+          "locator": "pp. 23-24",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Olivolo c. 840 and c. 1000: open garden ground east and south of the cathedral; no house massing in the 15-30 m behind the apse."
+        }
+      ],
+      "limits": "A thesis summarising Tuzzato's preliminary notes and unpublished reports; the period dates are the original ones, partly superseded by the 2025 monograph. Radiocarbon results on the 1992 posts were not found by the author."
+    },
+    {
+      "id": "percivaldi-2024-san-geminiano",
+      "citation": "E. Percivaldi, \"Archeologia / Venezia, in piazza San Marco scheletri altomedievali: 'Sepolti nella perduta chiesa di San Geminiano'\", Storie & Archeostorie, 21 February 2024",
+      "url": "https://storiearcheostorie.com/2024/02/21/archeologia-venezia-in-piazza-san-marco-scheletri-altomedievali-sepolti-nella-perduta-chiesa-di-san-geminiano/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Soprintendenza excavations (Semper srl, directed by Sara Bini) during the repaving of Piazza San Marco found, under and in front of the Procuratie Vecchie, walls and floor levels attributed to the early church of San Geminiano and a brick-lined tomb with at least four individuals; with bones in front of the Procuratie, seven individuals (a child of about 8, a woman and five adults over 50) are reported as 7th-8th century.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 700 and c. 840: a small church with a cemetery on the north side of the later Piazza, under the Procuratie Vecchie (about [12.3378, 45.4342], +/-50 m, from the Procuratie Vecchie (OSM way 410344923) moved into the Piazza). Label as provisional."
+        }
+      ],
+      "limits": "Press report from the Soprintendenza's release; the dating method is not stated. No plan, depth or radiocarbon result published."
+    },
+    {
+      "id": "bertoni-2024-san-geminiano",
+      "citation": "C. Bertoni, \"Quella chiesa distrutta a San Marco\", Il Giornale dell'Arte, 18 April 2024",
+      "url": "https://www.ilgiornaledellarte.com/Articolo/Quella-chiesa-distrutta-a-San-Marco",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The excavator says the early medieval walls, floors and multiple burial probably belong to San Geminiano, whose original site was roughly where the Procuratie Vecchie stand; radiocarbon checks were still to be done in April 2024; the work exposed dozens of previously unknown floor levels in the Piazza. It was the team's eighth trench campaign in the Piazza.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Keep the San Geminiano locator provisional (date C) until the radiocarbon results are published."
+        }
+      ],
+      "limits": "Interview article. The date and identification are provisional."
+    },
+    {
+      "id": "sabap-venezia-register-2026",
+      "citation": "Soprintendenza Archeologia, Belle Arti e Paesaggio per il Comune di Venezia e Laguna, register of excavation reports (relazioni di scavo), January 2026",
+      "url": "http://www.soprintendenza.venezia.beniculturali.it/relazioni-di-scavo-gennaio-2026.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The register (69 pages) lists by address, year and outcome the reports deposited for the city and lagoon. A rough count of its text gives about 1,000 rows for the historic-centre sestieri, slightly more than half marked positive. It lists among others Teatro Malibran (1999, 2000), ex-Cinema San Marco (1999-2000), Pescheria di Rialto (1998, 2000), Fondaco dei Tedeschi (2012), Isola di San Giorgio (2002), Procuratie Vecchie (2017-2021) and Palazzo Manfrin (2021-2022). It gives no period or date for the deposits found.",
+          "locator": "whole register",
+          "evidence": "document",
+          "grade": "-",
+          "modelUse": "None directly. It shows that most of the archive is unpublished: the early-period picture rests on about 15 published sites out of roughly a thousand interventions."
+        }
+      ],
+      "limits": "An administrative list. 'Positive' means archaeological deposits of any period. The count is approximate because rows wrap in the text layer."
+    },
+    {
+      "id": "gelichi-ferri-moine-2017-age-of-affirmation",
+      "citation": "S. Gelichi, M. Ferri and C. Moine, \"Venezia e la laguna tra IX e X secolo: strutture materiali, insediamenti, economie\", in S. Gasparri and S. Gelichi (eds), The Age of Affirmation. Venice, the Adriatic and the Hinterland between the 9th and 10th Centuries (SCISAM 8), Brepols, Turnhout 2017",
+      "url": "https://iris.unive.it/bitstream/10278/3699379/1/Sauro%20Gelichi,%20Margherita%20Ferri,%20Cecilia%20Moine_SCISAM_8%20(2).pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Anthropic deposits over the sterile ground average 3.5 m thick (after Zezza). Natural subsidence about 1.3 mm a year until the 17th century, then about 0.5 mm; about 23 cm lost to 20th-century gas and water pumping. Eustatic phases: transgression in the 5th-6th century, when the first reclamations with thick artificial fills appear; regression in the 9th century, when 'many of the lands of the Rialto archipelago, but not all' emerged again; a new rise by the 12th century.",
+          "locator": "pp. 88-90",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840 and c. 1000 sit in a low-water phase: more natural barena is dry than at c. 700 or c. 1100. Do not use one water plane for the whole city; contemporary floors lie at different depths."
+        },
+        {
+          "claim": "Only four excavations have dated early medieval levels (west to east): Ca' Vendramin Calergi, Ca' Foscari, San Lorenzo di Castello and San Pietro di Castello. At Ca' Foscari the 6th-8th-century fills were made to win ground from a Grand Canal much wider than now, not to raise the surface. At Olivolo a woven bank and a timber way (landing or road) were buried by about 1 m of fills carrying a square timber building, quickly replaced by a larger one on reused-brick footings. At Olivolo, about 20 m from the cathedral site, nothing survives from the 7th century to the late Middle Ages.",
+          "locator": "pp. 93-96, fig. 11",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ca' Foscari: a reclaimed strip pushed into the Grand Canal. Olivolo c. 840-1000: ground near the cathedral is marginal or open, not built."
+        },
+        {
+          "claim": "Counting only churches in documents before 1000 and John the Deacon, 9th-century religious institutions are few and all in the south-west of the archipelago around the San Marco basin, except the Olivolo cathedral; female monasteries too lie in the western part. In the 11th century churches multiply along both banks of the Grand Canal, which only then becomes the settlement focus, implying methodical reclamation in extent as well as height.",
+          "locator": "pp. 96-99, figs. 8, 10",
+          "evidence": "document",
+          "grade": "C",
+          "modelUse": "c. 840: cluster the nuclei on the San Marco basin plus Olivolo; c. 1000: add the Rialto forum and scattered Grand Canal parish nuclei; full Grand Canal frontage only towards c. 1100 and later."
+        },
+        {
+          "claim": "The Ca' Vendramin house shows that occupied ground extended beyond the nucleus known from the church census. Twelfth-century deeds near San Gregorio describe land periodically under water on which houses and ways later appear.",
+          "locator": "pp. 95-96, 99",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Allow scattered houses outside church nuclei along the Grand Canal at c. 840 and c. 1000, but at low density; San Gregorio point still tidal ground before the 12th century."
+        }
+      ],
+      "limits": "The stratigraphic columns are drawn from published preliminary reports; the authors stress they cannot be correlated with one another."
+    },
+    {
+      "id": "gelichi-et-al-2017-importare-produrre",
+      "citation": "S. Gelichi, C. Negrelli, M. Ferri, S. Cadamuro, A. Cianciosi, E. Grandi, \"Importare, produrre e consumare nella laguna di Venezia dal IV al XII secolo. Anfore, vetri e ceramiche\", in S. Gelichi and C. Negrelli (eds), Adriatico altomedievale (VI-XI secolo). Scambi, porti, produzioni, Edizioni Ca' Foscari, Venezia 2017, pp. 23-114",
+      "url": "https://doi.org/10.14277/978-88-6969-115-7",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Published lagoon contexts are scarce to the point of non-existence; of San Pietro di Castello only the coarse wares are published. Ca' Vendramin Calergi is the exception in Venice, with contexts from the 8th century to the modern era. Globular amphorae (late 7th-9th century) are reported in Venice from Ca' Vendramin Calergi and ex-Cinema San Marco.",
+          "locator": "pp. 24-26, 55-56 and n. 27",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ca' Vendramin occupation from the 8th century supports a c. 840 house there; ex-Cinema San Marco was in use in the late 7th-9th century."
+        },
+        {
+          "claim": "From the 8th century imports from outside the region almost stop; the 8th-10th centuries show institutional consolidation at Torcello and Olivolo/Rialto with a narrow range of material culture tied to the Po valley. A timber-lined pit at Jesolo has its timber wall dated 775-975 and later fills 885-970 and 975-1015 (Beta Analytic).",
+          "locator": "pp. 23, 56-59 and n. 28, 92-93",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Material culture at c. 840 and c. 1000 is plain and local: no imported glazed wares to show; timber-lined pits and wells of planks are the lagoon norm."
+        }
+      ],
+      "limits": "A study of pottery, glass and amphorae, not of settlement extent. Open access, Edizioni Ca' Foscari."
+    },
+    {
+      "id": "calaon-2021-ateneo-lecture",
+      "citation": "D. Calaon, \"Le origini di Venezia\" lecture, Ateneo Veneto, transcript (2021)",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2022/01/TRASCRIZIONE-LEZIONE-CALAON.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Calaon describes the Ca' Vendramin Calergi house as a large timber house dug along the Grand Canal with 6th, 7th, 8th and 9th-century phases, and says similar post-built structures were found in many Grand Canal excavations, naming the Ca' Foscari courtyard; he sees Rialto's commercial vocation starting in the 9th century, and suggests a planned, high-density settlement like Torcello's arose at Rialto about a century later under a duke.",
+          "locator": "transcript: the Ca' Vendramin passage (pp. 5-6 as cited in the c. 700 note) and the closing section on the Torcello house",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Supports timber post houses along the Grand Canal at c. 840; a planned denser cluster at Rialto is a hypothesis, not a finding (grade D for its layout)."
+        }
+      ],
+      "limits": "An oral lecture without references; phase dates for Ca' Vendramin differ from the published accounts."
+    },
+    {
+      "id": "ammerman-1995-more-origins",
+      "citation": "A. J. Ammerman, M. De Min, R. Housley and C. E. McClennen, \"More on the origins of Venice\", Antiquity 69 (264) (1995), pp. 501-510",
+      "url": "https://doi.org/10.1017/S0003598X00081898",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The second report of the coring project includes direct evidence from Piazza San Marco; its reference list covers the Campanile foundations, San Lorenzo, San Pietro di Castello and Torcello.",
+          "locator": "abstract and references",
+          "evidence": "core",
+          "grade": "-",
+          "modelUse": "None beyond what Ammerman et al. 2017 and its supplement already report for the Piazza cores S1-S6."
+        }
+      ],
+      "limits": "Only the publisher's extract and reference list were reachable; the Piazza results were read through the 2017 paper in the existing note."
+    },
+    {
+      "id": "tavan-2001-malibran",
+      "citation": "G. Tavan, \"Qui abitò Marco Polo, mercante-viaggiatore. Lo scavo archeologico del teatro Malibran ha permesso di indagare sulle epoche più antiche della città, fin dal VII secolo\", Il Gazzettino, 23 May 2001, reprinted on archeosub.it",
+      "url": "https://www.archeosub.it/articoli/venezia/malibran.htm",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 1998 Malibran excavation (R. Cester, directed by L. Fozzati) covered about 400 m2, 75% of the theatre floor, and went more than 2.5 m below mean sea level. In the lowest levels, crossing banks and embankments of alder and oak bound with bent willow withies, later tied with oak beams holding palisades and packed with building and household waste, are the first works of real possession of the Rivoaltine area; dendrochronology puts the felling of the bank timbers between 658 and 673.",
+          "locator": "interview with Cester",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Teatro Malibran c. 700: a grid of crossing banks and fills, not one strip. The dig went more than 2.5 m below mean sea level; the level of the banks is not given."
+        },
+        {
+          "claim": "Over this earliest phase lies a settlement of timber houses surrounded by gardens and 'piscine' (pools or ponds). The first building of some importance is the Polo house of about 1280.",
+          "locator": "interview with Cester",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "San Giovanni Grisostomo at c. 840-1000: timber houses set among gardens and ponds, not a closed frontage; no masonry house before the 13th century on this plot."
+        }
+      ],
+      "limits": "A newspaper account; the house phase is not dated. The 658-673 felling dates predate the Meadows et al. Bayesian anchoring of the floating chronology."
+    },
+    {
+      "id": "gasparri-gelichi-2026-ch8-archipelago",
+      "citation": "S. Gasparri and S. Gelichi, \"History of an Archipelago, History of a City: Olivolo, Rialto, Venice\", in Early Medieval Venice: The Islands of Refuge, 500-1000, Oxford University Press, Oxford 2026, pp. 176-196",
+      "url": "https://doi.org/10.1093/oso/9780198998181.003.0009",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Geoarchaeological cores show traces of occupation in different parts of the Rialto archipelago from at least the 6th-7th centuries; the San Pietro di Castello sequence confirms Olivolo's political importance under Byzantine control before the bishopric; the chapter analyses reclamation in relation to different modes of space use and assesses Rialto's development, 'first political then demic', before the post-10th-century expansion.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Population growth at Rialto follows the political centre and accelerates after the 10th century: keep c. 840 sparse and let c. 1000 show only the start of the expansion."
+        }
+      ],
+      "limits": "Only the abstract was accessible; the chapter text, maps and any extent figures were not read."
+    },
+    {
+      "id": "gasparri-gelichi-2026-ch9-defending",
+      "citation": "S. Gasparri and S. Gelichi, \"The Venetans and Their Enemies: Defending the Lagoon\", in Early Medieval Venice: The Islands of Refuge, 500-1000, Oxford University Press, Oxford 2026, pp. 197-210",
+      "url": "https://doi.org/10.1093/oso/9780198998181.003.0010",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Castles in the lagoon stem from a misreading of the written sources; the only fortified building must have been the ducal palace, which defended the duke from the Venetians; the city wall of the early 11th-century source remains a very evanescent archaeological object; the lagoon was defended by controlling its accesses.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "No castle massing at Olivolo and no city wall in c. 840 or c. 1000; the towered ducal palace is the only fortified structure to show."
+        }
+      ],
+      "limits": "Abstract only."
+    },
+    {
+      "id": "gasparri-gelichi-2026-ch5-eve-1000",
+      "citation": "S. Gasparri and S. Gelichi, \"Venice on the Eve of the Year 1000\", in Early Medieval Venice: The Islands of Refuge, 500-1000, Oxford University Press, Oxford 2026, pp. 96-126",
+      "url": "https://doi.org/10.1093/oso/9780198998181.003.0006",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "After the mid-9th century the urban centre of Rialto continued to grow; in the 10th century the placitum was attended by aristocrats and, through a tithe on citizens' assets, merchants and artisans; the 976 revolt burned the ducal palace.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None directly; confirms growth between c. 840 and c. 1000 without giving extent."
+        }
+      ],
+      "limits": "Abstract only; a historical chapter."
+    },
+    {
+      "id": "gelichi-2016-castles-on-the-water",
+      "citation": "S. Gelichi, \"Castles on the Water? Defences in Venice and Comacchio during the Early Middle Ages\", in N. Christie and H. Herold (eds), Fortified Settlements in Early Medieval Europe, Oxbow, Oxford 2016, pp. 263-276",
+      "url": "https://iris.unive.it/handle/10278/3677671",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The castle at Olivolo rests only on the toponym Castello, which first names a canal at the start of the 11th century, a place in 1034, and the bishops after 1050; the 1986-1992 excavations near the cathedral found no defensive structure. The 'castri Olivoli' of 840 and the Greek kastra of the De Administrando Imperio need not mean fortifications.",
+          "locator": "pp. 266-267",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Olivolo c. 840: a label or an unfortified settlement, not a walled castle."
+        },
+        {
+          "claim": "In the 976 revolt the Venetians set fire to (presumably wooden) houses in front of the palace and across the canal; the fire damaged churches and 300 houses. Pietro Tribuno's wall from the head of the rivulus de Castello to Santa Maria Zobenigo has no material evidence and looks more ideological than defensive; the Venetians defended accesses with temporary palisades and ships.",
+          "locator": "pp. 267-271, fig. 19.5",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "c. 1000: timber houses close in front of the palace and across the Rio di Palazzo; no city wall drawn, or only as a dashed conjectural line."
+        }
+      ],
+      "limits": "Author's offprint on IRIS; the castrum attribution of the Doge's Palace remains debated (see the existing c. 840 note)."
+    },
+    {
+      "id": "gliozzo-ferri-braschi-2025",
+      "citation": "E. Gliozzo, M. Ferri and E. Braschi, \"The glass assemblage from San Pietro in Castello: tracing glass technology and innovations in the Venetian lagoon\", Archaeological and Anthropological Sciences (2025)",
+      "url": "https://doi.org/10.1007/s12520-025-02317-0",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The 2021-2024 reassessment of the Olivolo sequence (Dadà and Negrelli 2025) gives Period 1 waterfront structures (4th to mid-6th century), Period 2 roads linking a building to the lagoon (end of 6th to end of 7th century), and Period 3 a new building of at least two rooms, probably timber above foundations of brick, roof tile and reused stone, with clay-packed floors (beginning of 8th to beginning of 9th century). The building was abandoned before or around the construction of the nearby cathedral; it may have been the residence of a magister militum or an archive.",
+          "locator": "introduction and fig. 1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Olivolo c. 700-800: one public or elite building of at least two rooms on a brick and stone footing; by c. 840 it is gone and the cathedral stands nearby."
+        },
+        {
+          "claim": "Olivolo lies near the port entrance, sheltered by the ancient barrier islands of Sant'Erasmo and Sant'Elena. Its glass includes the earliest plant-ash glass of the 8th century in the lagoon and Levantine natron glass only in later phases.",
+          "locator": "abstract and introduction",
+          "evidence": "excavation",
+          "grade": "-",
+          "modelUse": "Context only: window glass existed at Olivolo, so one building may show small glazed openings (grade D)."
+        }
+      ],
+      "limits": "An archaeometric paper; the phase summary is brief and has no plan, dimensions or levels."
+    },
+    {
+      "id": "gelichi-2010-reti-medievali",
+      "citation": "S. Gelichi, \"L'archeologia nella laguna veneziana e la nascita di una nuova città\", Reti Medievali Rivista XI, 2 (2010)",
+      "url": "https://iris.unive.it/bitstream/10278/25964/1/venezia%20reti%20medievali%20gelichi_10_2.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Ca' Vendramin Calergi is the only city excavation published almost in full; its sequence starts no earlier than the 8th century with a timber dwelling of horizontal beams and built hearths, not far from the canal, like the timber houses of Po-valley towns (Fidenza, Ferrara, Bologna, Concordia, Oderzo), with 8th-9th-century pottery like Comacchio's. Gelichi rejects reading it as a lagoon 'casone'.",
+          "locator": "pp. 8-9, figs. 6-8",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ordinary Rialto houses at c. 840: the north-Italian timber house on sill beams, not a reed casone."
+        },
+        {
+          "claim": "McCormick's church-building boom of the 8th-9th century rests on Dorigo's mixed lists; written sources put Rivoalto's centrality at least a century later than the 8th century, in the early 9th century.",
+          "locator": "pp. 7-8",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Do not place 8th-century churches across the archipelago at c. 700."
+        }
+      ],
+      "limits": "Already used in the earlier c. 700 and c. 840 note; read again here for the house typology."
+    },
+    {
+      "id": "gelichi-2022-other-than-self",
+      "citation": "S. Gelichi, \"The Other Than Self: Byzantium and the Venetian Identity\", in M. Veikou and I. Nilsson (eds), Spatialities of Byzantine Culture from the Human Body to the Universe, Brill, Leiden 2022, pp. 425-458",
+      "url": "https://doi.org/10.1163/9789004523005_025",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "No water cisterns are archaeologically known in the lagoon before the 12th century; at Murano 11th-century wells were found, one with a sand-filled ring 2.5 m across, a forerunner of the Venetian filter cistern. The oldest written mention of a well is 1038. None of the 24 early wellheads is in its original position and many may be fakes.",
+          "locator": "pp. 427-428, nn. 8-12",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 1000: at most simple plank or barrel wells in yards; no carved well-heads in campi."
+        }
+      ],
+      "limits": "A chapter on identity and material culture; settlement is not its subject."
+    },
+    {
+      "id": "donnici-2011-caranto",
+      "citation": "S. Donnici, R. Serandrei-Barbero, C. Bini, M. Bonardi and A. Lezziero, \"The caranto paleosol and its role in the early urbanization of Venice\", Geoarchaeology 26 (2011), pp. 514-543",
+      "url": "https://doi.org/10.1002/gea.20361",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The caranto, a Late Glacial calcic paleosol buried by Middle to Late Holocene lagoon deposits, has high compressive and shear strength and was the bearing layer for building foundations; the study rests on recent cores, including some in the historic centre.",
+          "locator": "abstract",
+          "evidence": "core",
+          "grade": "-",
+          "modelUse": "None directly. Where the caranto is shallow the early islands were firmer, but no map of its depth was read."
+        }
+      ],
+      "limits": "Abstract only; the core list and depth map were not reached."
+    },
+    {
+      "id": "ammerman-1992-new-evidence",
+      "citation": "A. J. Ammerman, M. De Min and R. Housley, \"New evidence on the origins of Venice\", Antiquity 66 (253) (1992), pp. 913-916",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/new-evidence-on-the-origins-of-venice/20B3E039BF7B28CEAD9A749978D6514B",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Excavation and coring at San Lorenzo di Castello gave AMS radiocarbon dates showing human occupation in the late 6th and 7th centuries AD.",
+          "locator": "publisher's extract",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "San Lorenzo: occupied ground from the late 6th or 7th century, so present at c. 700."
+        }
+      ],
+      "limits": "Only the extract was readable; depth and area are taken from Housley et al. 2004."
+    },
+    {
+      "id": "meadows-martinelli-fozzati-2018-supplement",
+      "citation": "J. Meadows, N. Martinelli and L. Fozzati, supplementary material to \"Archaeological evidence of early settlement in Venice: a comment on Ammerman et al. (2017)\", Antiquity 92 (2018), with the 2020 corrigendum",
+      "url": "https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "At San Lorenzo the dated sequence runs from a natural barena reed about 1 m below mortar fragments, to a reed structure at the base of the sounding, two mortar levels in core 13, a dense layer of twigs and canes that reclaimed the west side before the first church, and a stake driven into a canal bank; three structural timbers and three burials belong to the church, believed early 9th century.",
+          "locator": "pp. 4-5",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "San Lorenzo c. 700: reclaimed patch west of the church with a canal bank; c. 840: church with burials."
+        },
+        {
+          "claim": "With realistic wood-age offsets the model favours a 7th-century start at Piazza San Marco and San Lorenzo; even with unrealistically small offsets settlement there is unlikely to start much before the mid-7th century. Ca' Foscari, Teatro Malibran and ex-Cinema San Marco are tied by tree-ring cross-matching (years 226, 212 and 202-231 of the floating chronology).",
+          "locator": "pp. 2-3, 6-7",
+          "evidence": "dating",
+          "grade": "A",
+          "modelUse": "Nothing in the central archipelago before c. 640-670 except Olivolo; c. 540 shows no reclaimed ground at San Marco, Rialto or San Lorenzo."
+        }
+      ],
+      "limits": "Model code and sample notes; the five sites are dated, not mapped."
+    },
+    {
+      "id": "meadows-2012-ca-foscari",
+      "citation": "J. Meadows, N. Martinelli, O. Pignatelli, R. Cester, L. Fozzati and B. Kromer, \"Keeping the Sea Out: Early Medieval Structures at Ca' Foscari University, Venice, Italy\", Radiocarbon 54 (3-4) (2012), pp. 567-579",
+      "url": "https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D",
+      "access": "abstract",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 2004 Ca' Foscari courtyard excavation showed an unbroken sequence: redeposited natural sediment packed into wattle structures, the ground built up and extended several times with successive wattle structures, then a stone waterfront. The reference list cites an unpublished paper by Valle and Anglani on the medieval phases of ex-Cinema San Marco.",
+          "locator": "abstract and references",
+          "evidence": "excavation",
+          "grade": "A",
+          "modelUse": "Ca' Foscari: a bank pushed out in several steps; the measured patch (22 x 5.5 m) and dates are in the existing c. 700 note."
+        }
+      ],
+      "limits": "Read here only as the publisher's abstract and references; the full text was read for the earlier note."
+    },
+    {
+      "id": "calaon-2015-tecniche-edilizie",
+      "citation": "D. Calaon, \"Tecniche edilizie, materiali da costruzione e società in Laguna tra VI e X secolo. Leggere gli spolia nel contesto archeologico\", in M. Centanni and L. Sperti (eds), Pietre di Venezia. Spolia in se, spolia in re, 2015",
+      "url": "https://iris.unive.it/handle/10278/3715560",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "Early medieval architecture of the Venetia is built entirely of reused materials: foundation stones, decorated marbles, inscribed slabs, bricks, roof tiles and even rubble; elites controlled the supply of old materials and new timber.",
+          "locator": "abstract",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Any masonry footing before c. 1000 is reused Roman brick and stone, mixed; no fresh brick."
+        }
+      ],
+      "limits": "Only the repository abstract was read."
+    },
+    {
+      "id": "ammerman-2017-beneath-basilica",
+      "citation": "A. J. Ammerman, C. L. Pearson, P. I. Kuniholm, B. Selleck and E. Vio, \"Beneath the Basilica of San Marco: new light on the origins of Venice\", Antiquity 91 (360) (2017), pp. 1620-1629",
+      "url": "https://doi.org/10.15184/aqy.2017.164",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c540",
+        "c700"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Dated samples from four Piazza San Marco sites (Marciana Library M1, Piazzetta S6, before the basilica door B5, inside the basilica BS4) all fall in the 7th-8th centuries and lie between -2.38 and -4.3 m below the 1897 datum. Ammerman's relative sea-level curve puts mean sea level at about -2 m in the 2nd century and -1.6 to -1.4 m by the 8th century, so every sample lay below contemporary sea level: the authors read them all as canal in-filling.",
+          "locator": "Returning to Piazza San Marco, fig. 2",
+          "evidence": "core",
+          "grade": "C",
+          "modelUse": "c. 700 at San Marco: water and channels being filled, not dry built ground; a land surface at the edition date would stand above about -1.5 m (1897 datum)."
+        },
+        {
+          "claim": "Bortoletto later deepened Tuzzato's Olivolo trench and found the oldest levels no earlier than the 6th century; Tuzzato's 5th-century start is no longer accepted (personal communication reported by the authors).",
+          "locator": "Discussion",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "No Olivolo settlement in 421; the island is used from the 6th century (c. 540 marginal)."
+        }
+      ],
+      "limits": "The canal reading depends on the authors' sea-level curve; Meadows et al. 2018 read the same area as settled from the mid-7th century."
+    },
+    {
+      "id": "agazzi-2023-medieval-rialto",
+      "citation": "M. Agazzi, \"The Medieval Rialto: The Transformation of an Area in the Developing City\", in M. Agazzi, G. Guidarelli and M. Pilutti Namer (eds), Layers of Venice. Architecture, Arts and Antiquities at Rialto, Edizioni Ca' Foscari, Venezia 2023, pp. 3-16",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c1000",
+        "c1100"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "In 1051 the Gradenigo brothers divided a property at Rialto into four long narrow strips whose short sides fronted the canale de Rivoalto for 78 feet in all (over 23 m); it held shops, multi-storey solarii, mansiones, vacant plots, a vegetable garden and a vineyard, with private and shared calli. The fabric was still discontinuous in the 11th century; the San Silvestro vineyard was parcelled but unbuilt in 1098.",
+          "locator": "pp. 5-6",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "Rialto c. 1000-1050: strip plots about 6 m wide on the water (23 m / 4), deep, with buildings at the canal end and gardens or vineyards behind; empty plots between."
+        },
+        {
+          "claim": "The slaughter market (forum macelli) of 976 lay at the present Rialto, a peripheral lowland outside the landowners' properties; the Rialto name covered in the 9th century the area from the San Marco basin to the Grand Canal bend, linked by the rii Batario, Minutolo and the rivo Curtis.",
+          "locator": "pp. 4, 7-8",
+          "evidence": "chronicle",
+          "grade": "C",
+          "modelUse": "c. 1000: the Rialto market ground is a low open space on the bend, not built-up."
+        }
+      ],
+      "limits": "A documentary study relying on Dorigo 2003; no archaeology of the Rialto market is cited. Text CC BY 4.0."
+    },
+    {
+      "id": "bison-2025-castrum",
+      "citation": "S. Zuccato and L. Bison, \"Scavi a San Marco, riemerge il castrum altomedievale sotto Palazzo Ducale\", VeneziaToday, 23 January 2025",
+      "url": "https://www.veneziatoday.it/attualita/evidenze-scavi-castrum-piazza-san-marco.html",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "In the 21st trench of the Piazzetta campaign (Semper srl, C. Rampazzo; directed by S. Bini, Soprintendenza) a fortified wall about 1 m thick of ashlar and stone including reused Roman material lay under a later structure that carried the altinelle paving (12th century on); next to the tower base found in December. The excavator dates it by stratigraphy and building technique to an early medieval phase before 1000 and reads it as the castrum of the written sources; pottery in the Piazza is very scarce.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 840 and c. 1000: a masonry fortified building with a tower in front of the present Piazzetta facade of the Doge's Palace, about [12.3400, 45.4339] (+/-20 m, from the palace's west facade, OSM way 138803915). Wall thickness about 1 m."
+        }
+      ],
+      "limits": "Press report; mortar dating was pending and no plan is published."
+    },
+    {
+      "id": "bison-2025-scavi-conclusi",
+      "citation": "L. Bison, \"Conclusi dopo due anni gli scavi in Piazza San Marco: emerse chiese, pavimentazioni e forti\", VeneziaToday, 26 May 2025",
+      "url": "https://www.veneziatoday.it/attualita/chiusi-scavi-piazza-san-marco.html",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The campaign closed after 27 short trenches across the Piazza and Piazzetta (2023-2025). Near Caffè Quadri, walls and floors partly attributed to San Geminiano with about ten burials around it; dozens of previously unknown beaten-earth floors under the altinelle pavings; the area then resembled a campiello crossed by the rio Batario. In front of the Doge's Palace a small tower and an early medieval wall of a fortification, 'a small fortified palace'. Publication is expected in some years.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "c. 840-1000: the later Piazza is a small open ground with a church and graves and a canal (rio Batario) across it, not a paved square; the ducal building is a compact fortified palace."
+        }
+      ],
+      "limits": "Press report; dates and plans unpublished."
+    },
+    {
+      "id": "bertoni-2025-palazzo-ducale",
+      "citation": "C. Bertoni, \"Sotto Palazzo Ducale, a Venezia, c'è un complesso monumentale\", Il Giornale dell'Arte, 1 March 2025",
+      "url": "https://www.ilgiornaledellarte.com/Articolo/Sotto-Palazzo-Ducale-a-Venezia-ce-un-complesso-monumentale",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "The excavator reports walls of mixed stone and brick fragments 60-110 cm thick with foundations more than 1 m deep, under the brick paving of the late 12th century; a red beaten floor dated provisionally to the early Middle Ages abuts them: remains of a notable monumental complex in the Piazzetta long before the present palace.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Ducal castrum walls 0.6-1.1 m thick, stone and reused brick, at the Piazzetta front; floor of red beaten earth inside."
+        }
+      ],
+      "limits": "Interview; the excavator calls the reading a hypothesis pending study."
+    },
+    {
+      "id": "ilpost-2024-san-geminiano",
+      "citation": "Il Post, \"Forse abbiamo trovato i resti di una chiesa antichissima di Venezia, sotto piazza San Marco\", 21 February 2024",
+      "url": "https://www.ilpost.it/2024/02/21/resti-chiesa-antichissima-venezia-piazza-san-marco/",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "Under the masegni the trenches found a herringbone altinelle brick paving and, lower down, an identical older one, plus walls and floors some dated before 1000; the common brick-lined grave near the Procuratie Vecchie held at least five people, including a child of 8-10 and a woman, dated to the 7th-8th century.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Supports a small church and burial ground north of the later Piazza at c. 700-840 (position about [12.3378, 45.4342], +/-50 m, from the Procuratie Vecchie, OSM way 410344923, moved into the Piazza)."
+        }
+      ],
+      "limits": "Press report based on the Soprintendenza release; counts differ between reports (four or five in the grave)."
+    },
+    {
+      "id": "gabbiano-2024-torre",
+      "citation": "S. Gabbiano, \"Scoperta storica a Piazza San Marco: una torre medievale sotto il restauro\", La Piazza Web, 28 November 2024",
+      "url": "https://www.lapiazzaweb.it/news/attualita/361676/scoperta-storica-a-piazza-san-marco-una-torre-medievale-sotto-il-restauro.html",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "A square brick base about 4 m a side, at a depth of about 170 cm and resting on timber piles, was found in the Piazzetta in line with the Doge's Palace facade; first reported as a tower of the 13th century, possibly part of the castrum.",
+          "locator": "whole article",
+          "evidence": "excavation",
+          "grade": "D",
+          "modelUse": "Tower footprint about 4 x 4 m at the Piazzetta front; its date is contested (13th century here, pre-1000 in later reports)."
+        }
+      ],
+      "limits": "Short news item; the '25 m length' it prints is probably an error."
+    },
+    {
+      "id": "calaon-2022-alzare-venezia",
+      "citation": "D. Calaon, \"Perché abbiamo smesso di alzare Venezia?\", in A. Asta and M. Capulli (eds), Per aquam ad astra. Studi di archeologia delle acque in onore di Luigi Fozzati, SAP, Mantova 2022",
+      "url": "https://iris.unive.it/bitstream/10278/5112087/1/2022%20Per-aquam-ad-astra_Calaon%202022.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "Calaon writes that excavations at Torcello and in the city show that in the 9th and 10th centuries Venice was a dense city built entirely of timber, churches and seats of power apart: houses with massive corner posts, generally two storeys, timber walls often plastered, living upstairs, ground floors of planks over clay make-up. About every generation a house was renewed on a new, higher clay floor; excavations along the Grand Canal (Ca' Vendramin Calergi) show the same as Torcello.",
+          "locator": "p. 130 and nn. 3-4",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Argues for more density at c. 840-1000: two-storey plastered timber houses, rebuilt in place. Treat 'dense' as the author's judgement, not a measured density."
+        },
+        {
+          "claim": "Early medieval levels lie at least 1.3-1.5 m below present ground in Venice and the islands; Roman imperial sediments about 2 m down. Banks were raised almost every generation with posts and woven branches (volparoni) filled with building debris, turning sloping barena edges into vertical quays.",
+          "locator": "pp. 130-131",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "Model early banks as low vertical timber revetments, not sloping natural shores, wherever a settlement stands."
+        }
+      ],
+      "limits": "An essay on conservation with no new data; the density statement is not quantified. The volume also contains G. Valle's chapter on the ex-Cinema San Marco excavation, which was not available."
+    },
+    {
+      "id": "gelichi-2015-civitas-aput-rivoaltum",
+      "citation": "S. Gelichi, \"Venice in the early middle ages. The material structures and society of 'civitas aput rivoaltum' between the 9th and 10th centuries\", in C. La Rocca and P. Majocchi (eds), Urban Identities in Northern Italy (800-1100 ca.), Brepols, Turnhout 2015 (SCISAM 5), pp. 251-271",
+      "url": "https://iris.unive.it/handle/10278/3674674",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840",
+        "c1000"
+      ],
+      "relevance": "high",
+      "findings": [
+        {
+          "claim": "John the Deacon distinguishes the transfer of the palatium (810-811) from the building of a civitas by Pietro Tribuno (from c. 897), preceded, in Gelichi's reading, under Giovanni son of Orso (881-887) by permission to reclaim marsh and build houses 'contra orientem' and the making of Dorsoduro. Sparse finds show the islets round Rivoalto were inhabited before the 9th century, but there is no evidence of a shared project to organise space; only in the 9th century did a diversified group of inhabited areas come under the palace's control. John the Deacon's own text (ed. Monticolo, p. 126) places the licence under Orso I (864–881).",
+          "locator": "pp. 252-255",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: separate inhabited islets around the palace, not a planned town; a planned civitas only from c. 900, so c. 1000 can show more coherent frontage near the palace."
+        },
+        {
+          "claim": "Ammerman's map, built from probes and historical topography, shows a group of small islands, most numerous near Rivoalto, facing a Grand Canal wider than today; Gelichi accepts it for the 9th century but not the 8th. The Ca' Vendramin Calergi house shows a stable settlement of timber houses from at least the 8th century far from the palace site.",
+          "locator": "pp. 254-256, figs. 2-4",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: many small islands clustered at the Rialto bend and a wider Grand Canal; c. 700: fewer."
+        }
+      ],
+      "limits": "The figures (Ammerman's plan) were not traced; the repository file is the post-print with colour plates."
+    },
+    {
+      "id": "guidarelli-liva-musetti-2019-san-giorgio",
+      "citation": "G. Guidarelli, G. Liva and S. Musetti, \"Il complesso medievale di San Giorgio Maggiore a Venezia. Architettura, scultura, strumenti digitali per l'analisi e l'interpretazione\", Ateneo Veneto CCVI, terza serie, 18/II (2019)",
+      "url": "https://ateneoveneto.org/wp-content/uploads/2023/06/Guidarelli-1.pdf",
+      "access": "full",
+      "language": "it",
+      "editions": [
+        "c840",
+        "c1000"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "By the 982 donation the monks received the church of San Giorgio 'with all its building, books, treasure and vineyard' and the marshes belonging to it; Olmo reports a small church from 790. The 10th-century complex was rebuilt after the fire and earthquake of 1205 and 1229. No archaeological evidence of the medieval complex is available; geophysical tests were still to be made.",
+          "locator": "pp. 60-61, 74",
+          "evidence": "document",
+          "grade": "B",
+          "modelUse": "San Giorgio c. 1000: one small church with monastic buildings, a vineyard and marsh; no other settlement on the island. Form unknown (D)."
+        }
+      ],
+      "limits": "Architectural history from documents; the 790 date is a 17th-century tradition."
+    },
+    {
+      "id": "forti-thesis-archaeobotany",
+      "citation": "A. Forti, doctoral thesis on the archaeobotany of lagoon sites, Università Ca' Foscari Venezia (IRIS 10278/5108607)",
+      "url": "https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf",
+      "access": "partial",
+      "language": "it",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The early medieval bank structures at San Pietro di Castello were made mostly of alder, with deciduous oak and downy oak, elm and cherry; early medieval plant remains there include many grape seeds, peach, plum, walnut, stone pine, melon and cucumber, hemp and fig family taxa.",
+          "locator": "chapter 5 (archaeobotany), table 20",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Olivolo banks: alder posts with oak planks. Gardens or orchards with vines and fruit trees are plausible around houses (C)."
+        },
+        {
+          "claim": "The same thesis summarises the revised Torcello sequence: in Area 1000 the rectangular two-room timber houses round a courtyard with a Venetian-type well belong to Period 7, between the 11th and 13th centuries; in Area 5000, timber houses round a central court facing the canal belong to Period 6, mid-8th to end of the 9th century.",
+          "locator": "section 4.11.1",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Comparison only: the Torcello Area 1000 'type house' is later than c. 1000 in this reading; use the Area 5000 courtyard group for c. 840."
+        }
+      ],
+      "limits": "Only the archaeobotanical and site-summary chapters were read from a partial text; the Olivolo phase pages used by the earlier note (pp. 88-89) were not re-read."
+    },
+    {
+      "id": "historywalks-2024-st-marks-digs",
+      "citation": "R. Seindal, \"Archaeological digs in St. Mark's square\", History Walks in Venice, 23 February 2024 (translation of the Soprintendenza's announcement)",
+      "url": "https://historywalksvenice.com/2024/02/archaeological-digs-in-st-marks-square/",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The Soprintendenza's announcement: walls and floor levels under the Procuratie Vecchie partly attributed to San Geminiano, a brick-sided burial with at least four individuals, Berchet's 1885-1889 plan used to relocate walls, and canals that once crossed the Piazza.",
+          "locator": "whole post",
+          "evidence": "excavation",
+          "grade": "C",
+          "modelUse": "Same as the Italian reports: a canal crossing the later Piazza in the early editions."
+        }
+      ],
+      "limits": "Translation of a press release."
+    },
+    {
+      "id": "gelichi-2021-venetiae-exarchate",
+      "citation": "S. Gelichi, \"The Venetiae, the Exarchate and the Pentapolis\", in S. Cosentino (ed.), A Companion to Byzantine Italy, Brill, Leiden-Boston 2021",
+      "url": "https://iris.unive.it/retrieve/e4239dde-10c2-7180-e053-3705fe0a3322/9789004307698_15-Gelichi.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "421",
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "No permanent settlement is found in the lagoon before the 5th century except perhaps near Altino; the earliest Olivolo sequences belong to the 5th century. A 5th-6th-century sea-level rise made the inner sandbanks more favourable for occupation. The transfer of the ducal seat to Rivoalto in the early 9th century began the construction of a city 'completed just one century later'.",
+          "locator": "pp. 371-373",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "421: nothing in the Rialto archipelago; c. 540: Olivolo only; the city as a whole belongs to c. 900-1000."
+        }
+      ],
+      "limits": "A broad survey; the 5th-century start at Olivolo conflicts with Bortoletto's later finding reported by Ammerman et al. 2017."
+    },
+    {
+      "id": "insegnadelgiglio-olivolo-2025-contents",
+      "citation": "All'Insegna del Giglio, catalogue page for M. Dadà and C. Negrelli (eds), Olivolo, archeologia alle origini di Venezia (2025), with table of contents",
+      "url": "https://www.insegnadelgiglio.it/prodotto/olivolo-archeologia-alle-origini-di-venezia/",
+      "access": "abstract",
+      "language": "it",
+      "editions": [
+        "c540",
+        "c700",
+        "c840"
+      ],
+      "relevance": "medium",
+      "findings": [
+        {
+          "claim": "The 276-page monograph has chapters on the revised sequence (Dadà and Tuzzato), a 2021 georadar survey (Tuzzato), new continuous cores with sedimentological and biostratigraphic data (Rucco, Forti, Peruzzi, Palmieri), all finds classes, fauna, plant remains, and two syntheses ('Olivolo di fronte al Mediterraneo', 'Olivolo di fronte a Venezia'); the publisher stresses exceptionally preserved timber structures and reclamation systems.",
+          "locator": "catalogue description and contents",
+          "evidence": "synthesis",
+          "grade": "-",
+          "modelUse": "None until read: the georadar and core chapters are the best source for Olivolo's early island outline."
+        }
+      ],
+      "limits": "Catalogue page only; the chapters were not available."
+    },
+    {
+      "id": "gasparri-2018-first-dukes",
+      "citation": "S. Gasparri, \"The First Dukes and the Origins of Venice\", in S. Gelichi and S. Gasparri (eds), Venice and Its Neighbors from the 8th to 11th Century. Through Renovation and Continuity, Brill, Leiden-Boston 2018, pp. 5-26",
+      "url": "https://iris.unive.it/bitstream/10278/3697782/1/Venice%20Brill.pdf",
+      "access": "full",
+      "language": "en",
+      "editions": [
+        "c700",
+        "c840"
+      ],
+      "relevance": "low",
+      "findings": [
+        {
+          "claim": "The first bishopric in the heart of the lagoon was founded on Olivolo in 776; with the building of Rialto between 811 and 829 the Particiaci moved the political centre of the duchy towards the Grand Canal, marginalising Olivolo, Torcello and Malamocco; the first nucleus of the civitas Rivoalti dates from then.",
+          "locator": "pp. 15-16, 24-25",
+          "evidence": "synthesis",
+          "grade": "C",
+          "modelUse": "c. 840: weight new building towards the palace and the Grand Canal bend; Olivolo stays a bishop's island, not the growth centre."
+        }
+      ],
+      "limits": "A political history chapter; no archaeology of the archipelago."
+    }
+  ]
+}
