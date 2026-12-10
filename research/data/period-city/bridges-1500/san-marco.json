@@ -312,6 +312,83 @@
       }
     },
     {
+      "id": "ponte-di-campo-san-maurizio",
+      "name": "Ponte di campo San Maurizio",
+      "features": [
+        5558138062
+      ],
+      "lonLat": [
+        12.331207,
+        45.433071
+      ],
+      "vpc": "2306",
+      "pixel": [
+        770,
+        773
+      ],
+      "print": {
+        "material": "unclear",
+        "profile": "arched",
+        "parapets": "unclear"
+      },
+      "reading": {
+        "en": "An arch with a ramp over the canal just west of the church the woodcut labels S. Mauricio. The basemap gives this outline at Campo San Maurizio no name. VPC numbers it K164 and traces K163 and K165 on the same arch.",
+        "it": "Un arco con rampa sul rio appena a ovest della chiesa che la xilografia indica come S. Mauricio. La mappa di base non dà nome a questa sagoma in campo San Maurizio. VPC lo numera K164 e traccia K163 e K165 sullo stesso arco."
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "C",
+          "reason": {
+            "en": "Drawn on the present-day outline of the crossing, identified by the church the woodcut labels beside it and by the canal it crosses. The woodcut is not to scale, so the landings of 1500 are assumed to match the present ones.",
+            "it": "Disegnato sulla sagoma attuale dell’attraversamento, identificato dalla chiesa che la xilografia indica accanto e dal canale che attraversa. La xilografia non è in scala, quindi si assume che gli appoggi del 1500 coincidano con quelli attuali."
+          }
+        },
+        "footprint": {
+          "grade": "C",
+          "reason": {
+            "en": "The present-day outline of the crossing is carried back. The woodcut is not to scale and gives neither span nor width, so the footprint of 1500 is assumed to match today’s.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. La xilografia non è in scala e non dà né luce né larghezza, quindi si assume che l’impronta del 1500 coincida con quella attuale."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The print shows an arch but gives no measurement. The rise is illustrative, scaled from the length of the outline.",
+            "it": "La stampa mostra un arco ma non dà misure. L’alzata è indicativa, proporzionata alla lunghezza della sagoma."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut shows an arch but not its material. It is drawn as a timber deck rising without steps: the first Venetian bridges were timber on piles without steps, and arched stone bridges were begun only in 1486. The rise and width are illustrative.",
+            "it": "La xilografia mostra un arco ma non il materiale. È disegnato come un impalcato in legno che sale senza gradini: i primi ponti veneziani erano in legno su pali e senza gradini, e i ponti ad arco in pietra furono avviati solo nel 1486. Alzata e larghezza sono indicative."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The woodcut is black and white, so it grades no colour. The weathered-timber tone is inferred from the material.",
+            "it": "La xilografia è in bianco e nero, quindi non attesta alcun colore. Il tono del legno invecchiato è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "The 1500 woodcut draws a bridge at this crossing, at the proof pixel recorded.",
+            "it": "La xilografia del 1500 disegna un ponte in questo punto, al pixel della prova registrato."
+          }
+        }
+      }
+    },
+    {
       "id": "ponte-manin",
       "name": "Ponte Manin",
       "features": [
@@ -671,15 +748,19 @@
       "name": "Bridge K239",
       "vpc": "2381",
       "pixel": [
-        1488,
-        862
+        1487,
+        851
       ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
+      "pixelSource": "read",
+      "reason": "ambiguous",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      }
+        "en": "The print draws a flat deck on posts across the canal behind San Marco at proof pixel [1487, 851]. Today the Ponte Cappello (5563108462) and the Ponte dei Consorzi (5563108442) cross this stretch 19 m apart, and the print does not tell them apart.",
+        "it": "La stampa disegna un impalcato piano su pali sul rio dietro San Marco al pixel [1487, 851] della prova. Oggi il ponte Cappello (5563108462) e il ponte dei Consorzi (5563108442) attraversano questo tratto a 19 m l’uno dall’altro, e la stampa non li distingue."
+      },
+      "candidates": [
+        5563108462,
+        5563108442
+      ]
     },
     {
       "id": "vpc-2382",
@@ -690,10 +771,10 @@
         866
       ],
       "pixelSource": "vpc",
-      "reason": "not-confirmed",
+      "reason": "duplicate",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+        "en": "The VPC polygon lies a few pixels from K239’s on VPC’s scan. The print draws one crossing there, recorded as K239.",
+        "it": "Il poligono VPC dista pochi pixel da quello di K239 sulla scansione VPC. La stampa vi disegna un solo attraversamento, registrato come K239."
       }
     },
     {
@@ -701,31 +782,37 @@
       "name": "Bridge K241",
       "vpc": "2383",
       "pixel": [
-        1492,
-        896
+        1489,
+        884
       ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
+      "pixelSource": "read",
+      "reason": "ambiguous",
       "note": {
-        "en": "A hatched ramp runs beside the domes of San Marco here. It may be the stairs of a crossing of the Rio di Palazzo or a roof, and cannot be read as a bridge.",
-        "it": "Qui una rampa tratteggiata corre accanto alle cupole di San Marco. Può essere la scala di un ponte sul rio di Palazzo o un tetto, e non si può leggere come ponte."
-      }
+        "en": "The print draws a flat deck on posts across the canal behind the north-east domes of San Marco at proof pixel [1489, 884], above a hatched ramp. Today the Ponte de la Canonica (5563108492) and the Ponte Cappello (5563108462) cross here 31 m apart, and the print does not tell them apart.",
+        "it": "La stampa disegna un impalcato piano su pali sul rio dietro le cupole nord-orientali di San Marco al pixel [1489, 884] della prova, sopra una rampa tratteggiata. Oggi il ponte de la Canonica (5563108492) e il ponte Cappello (5563108462) passano qui a 31 m l’uno dall’altro, e la stampa non li distingue."
+      },
+      "candidates": [
+        5563108492,
+        5563108462
+      ]
     },
     {
       "id": "vpc-469",
       "name": "Ponte de le Pignate",
       "vpc": "469",
       "pixel": [
-        1218,
-        803
+        1216,
+        792
       ],
-      "pixelSource": "vpc",
-      "reason": "not-confirmed",
+      "pixelSource": "read",
+      "reason": "ambiguous",
       "note": {
-        "en": "The VPC position lies on a join between two sheets of the woodcut, which hides the crossing.",
-        "it": "La posizione VPC cade sulla giunzione tra due fogli della xilografia, che nasconde l’attraversamento."
+        "en": "The print draws a small arch with a stepped approach at proof pixel [1216, 792], where the canal south of the Ponte del Lovo meets the canals from the east and west. Today the Ponte de le Balote (5561319292), the Ponte dei Pignoli (5561342992) and the Ponte de le Pignate (5602884482) all cross by this junction, and the print does not tell them apart.",
+        "it": "La stampa disegna un piccolo arco con accesso a gradini al pixel [1216, 792] della prova, dove il rio a sud del ponte del Lovo incontra i rii da est e da ovest. Oggi il ponte de le Balote (5561319292), il ponte dei Pignoli (5561342992) e il ponte de le Pignate (5602884482) passano tutti presso questo incrocio, e la stampa non li distingue."
       },
       "candidates": [
+        5561319292,
+        5561342992,
         5602884482
       ]
     },
@@ -794,9 +881,12 @@
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      }
+        "en": "Arches are drawn on the canal south of the church the woodcut labels S. Mauricio, around proof pixels [780–812, 848–862], but four present-day crossings lie within 40 m of each other there and the print does not show which arch is which.",
+        "it": "Sul rio a sud della chiesa che la xilografia indica come S. Mauricio sono disegnati degli archi, attorno ai pixel [780–812, 848–862] della prova, ma lì quattro attraversamenti attuali distano meno di 40 m l’uno dall’altro e la stampa non mostra quale arco corrisponda a quale."
+      },
+      "candidates": [
+        5602793502
+      ]
     },
     {
       "id": "vpc-477",
@@ -809,9 +899,12 @@
       "pixelSource": "vpc",
       "reason": "not-confirmed",
       "note": {
-        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
-        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
-      }
+        "en": "Arches are drawn on the canal south of the church the woodcut labels S. Mauricio, around proof pixels [780–812, 848–862], but four present-day crossings lie within 40 m of each other there and the print does not show which arch is which.",
+        "it": "Sul rio a sud della chiesa che la xilografia indica come S. Mauricio sono disegnati degli archi, attorno ai pixel [780–812, 848–862] della prova, ma lì quattro attraversamenti attuali distano meno di 40 m l’uno dall’altro e la stampa non mostra quale arco corrisponda a quale."
+      },
+      "candidates": [
+        5602784992
+      ]
     },
     {
       "id": "vpc-473",
@@ -831,6 +924,145 @@
         5563032682,
         5563068742
       ]
+    },
+    {
+      "id": "vpc-2305",
+      "name": "Bridge K163",
+      "vpc": "2305",
+      "pixel": [
+        765,
+        767
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "VPC traces this polygon on the same arch as K164, recorded as the bridge at Campo San Maurizio.",
+        "it": "VPC traccia questo poligono sullo stesso arco di K164, registrato come il ponte di campo San Maurizio."
+      }
+    },
+    {
+      "id": "vpc-2307",
+      "name": "Bridge K165",
+      "vpc": "2307",
+      "pixel": [
+        760,
+        779
+      ],
+      "pixelSource": "vpc",
+      "reason": "duplicate",
+      "note": {
+        "en": "VPC traces this polygon on the same arch as K164, recorded as the bridge at Campo San Maurizio.",
+        "it": "VPC traccia questo poligono sullo stesso arco di K164, registrato come il ponte di campo San Maurizio."
+      }
+    },
+    {
+      "id": "vpc-2333",
+      "name": "Bridge K191",
+      "vpc": "2333",
+      "pixel": [
+        835,
+        728
+      ],
+      "pixelSource": "read",
+      "reason": "ambiguous",
+      "note": {
+        "en": "The print draws an arch at proof pixel [835, 728] over the canal that runs south from the Grand Canal towards Santo Stefano. Today the Ponte dei Frati (4898611882) and the Ponte Giustinian (5602837502) cross it 18 m apart, and the print does not tell them apart.",
+        "it": "La stampa disegna un arco al pixel [835, 728] della prova sul rio che dal Canal Grande scende verso Santo Stefano. Oggi il ponte dei Frati (4898611882) e il ponte Giustinian (5602837502) lo attraversano a 18 m l’uno dall’altro, e la stampa non li distingue."
+      },
+      "candidates": [
+        4898611882,
+        5602837502
+      ]
+    },
+    {
+      "id": "vpc-2283",
+      "name": "Bridge K128",
+      "vpc": "2283",
+      "pixel": [
+        699,
+        870
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Arches are drawn here, west and south of the church the woodcut labels S. maria zubenigo, but at least four present-day crossings lie within 50 m around the church and the print does not show which canal each arch crosses.",
+        "it": "Qui sono disegnati degli archi, a ovest e a sud della chiesa che la xilografia indica come S. maria zubenigo, ma attorno alla chiesa almeno quattro attraversamenti attuali distano meno di 50 m e la stampa non mostra quale rio attraversi ciascun arco."
+      }
+    },
+    {
+      "id": "vpc-2284",
+      "name": "Bridge K129",
+      "vpc": "2284",
+      "pixel": [
+        686,
+        853
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Arches are drawn here, west and south of the church the woodcut labels S. maria zubenigo, but at least four present-day crossings lie within 50 m around the church and the print does not show which canal each arch crosses.",
+        "it": "Qui sono disegnati degli archi, a ovest e a sud della chiesa che la xilografia indica come S. maria zubenigo, ma attorno alla chiesa almeno quattro attraversamenti attuali distano meno di 50 m e la stampa non mostra quale rio attraversi ciascun arco."
+      }
+    },
+    {
+      "id": "vpc-2308",
+      "name": "Bridge K166",
+      "vpc": "2308",
+      "pixel": [
+        770,
+        857
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on the façade of a long building.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sulla facciata di un lungo edificio."
+      }
+    },
+    {
+      "id": "vpc-2309",
+      "name": "Bridge K167",
+      "vpc": "2309",
+      "pixel": [
+        740,
+        905
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "Arches are drawn here, west and south of the church the woodcut labels S. maria zubenigo, but at least four present-day crossings lie within 50 m around the church and the print does not show which canal each arch crosses.",
+        "it": "Qui sono disegnati degli archi, a ovest e a sud della chiesa che la xilografia indica come S. maria zubenigo, ma attorno alla chiesa almeno quattro attraversamenti attuali distano meno di 50 m e la stampa non mostra quale rio attraversi ciascun arco."
+      }
+    },
+    {
+      "id": "vpc-2312",
+      "name": "Bridge K170",
+      "vpc": "2312",
+      "pixel": [
+        726,
+        835
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "No bridge can be read at or near the VPC position on our proof: the polygon falls on roofs.",
+        "it": "Sulla nostra prova non si legge alcun ponte nella posizione VPC o nei pressi: il poligono cade sui tetti."
+      }
+    },
+    {
+      "id": "vpc-2313",
+      "name": "Bridge K171",
+      "vpc": "2313",
+      "pixel": [
+        725,
+        740
+      ],
+      "pixelSource": "vpc",
+      "reason": "not-confirmed",
+      "note": {
+        "en": "The canal is drawn here, but nothing crosses it near the VPC position.",
+        "it": "Qui il rio è disegnato, ma nulla lo attraversa vicino alla posizione VPC."
+      }
     }
   ]
 }
