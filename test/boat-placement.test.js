@@ -100,3 +100,13 @@ test('a keeled vessel under way keeps to deep water, while small boats cross the
     for (const [x, y] of footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)) assert.ok(flats.deep(x, y), boat.id + ' runs aground')
   }
 })
+
+test('a closed yard holds only the vessels placed one by one', () => {
+  // The basin north of the rio's mouth is a walled yard, with a galley laid up in it.
+  const yard = (x, y) => x >= 200 && y > 20
+  const laidUp = { ...record, berths: [{ ...record.berths[0], id: '1500-yard-galley', coordinate: toLngLat([300, 100]) }] }
+  const { boats } = placeBoats(laidUp, { ...context, yard })
+  const inside = boats.filter(boat => footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).some(([x, y]) => yard(x, y)))
+  assert.deepEqual(inside.map(({ id }) => id), ['1500-yard-galley'])
+  assert.ok(boats.some(boat => boat.rule === 'moored' && boat.x > 200), 'moored boats stay on the basin outside the yard')
+})

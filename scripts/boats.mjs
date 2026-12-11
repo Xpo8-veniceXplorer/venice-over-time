@@ -17,12 +17,16 @@ import { datedGround } from './shore-tiles.mjs'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
+import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 export const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The block-group editions float their boats on the early lagoon's working water and the canals of their city.
 export const earlyEditions = ['c1200', 'c1346']
 export const boatEditions = [...earlyEditions, ...cityEditions]
+// Until 1913 the Arsenale is a closed state, then naval, yard: its basins hold only the vessels placed one by one,
+// never the moored boats or the boats under way. Its extent is the outer ring of the 1808 register's precinct.
+export const closedYardEditions = ['c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
 export const cityAreas = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca']
 const extent = 4096
 const zoom = 14
@@ -138,12 +142,13 @@ function pick(mix, unit) {
  * @param {any} record The edition's boat record.
  * @param {{water: (x: number, y: number) => boolean, blocked: (x: number, y: number) => boolean,
  *   areaAt: (x: number, y: number) => string | undefined, nearestArea: (x: number, y: number) => string | undefined,
- *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean}} context
- *   Local metres throughout. `deep` is the water a keeled vessel under way can cross, by default all of it.
+ *   shores: number[][][], exact?: (x: number, y: number) => boolean, deep?: (x: number, y: number) => boolean,
+ *   yard?: (x: number, y: number) => boolean}} context Local metres throughout. `deep` is the water a keeled vessel under
+ *   way can cross, by default all of it; `yard` is a closed yard that holds only the vessels placed one by one.
  * @returns {{boats: {id: string, type: string, x: number, y: number, bearing: number, rule: string, water: string,
  *   area: string, nudgedM: number, length: number, beam: number}[], stats: Record<string, Record<string, number>>}}
  */
-export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = () => true, deep = water }) {
+export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores, exact = () => true, deep = water, yard = () => false }) {
   const fleet = new Fleet()
   const size = type => record.types[type].form
   const fits = boat => footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam)
@@ -190,6 +195,7 @@ export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores
         if (!water(x + normal[0] * 2, y + normal[1] * 2)) normal = [-normal[0], -normal[1]]
         // A bank has water on one side and land on the other.
         if (!water(x + normal[0] * 2, y + normal[1] * 2) || water(x - normal[0] * 2, y - normal[1] * 2)) continue
+        if (yard(x + normal[0] * 2, y + normal[1] * 2)) continue
         const area = areaAt(x - normal[0] * 3, y - normal[1] * 3)
         if (!area) continue
         let width = 2
@@ -232,6 +238,7 @@ export function placeBoats(record, { water, blocked, areaAt, nearestArea, shores
         while (ids.has(id)) id += 'x'
         const boat = make(id, type, x, y, bearing, rule === 'moored' ? 'moored' : 'under-way', slot.area, 0, kind)
         if (rule === 'moored' && !straightBank(slot, lengthM, water)) continue
+        if (footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).some(([px, py]) => yard(px, py))) continue
         // Ships keep to the deep channels; only small boats cross the flats.
         if (rule === 'underWay' && keeled.includes(size(type).hull) &&
           !footprint([boat.x, boat.y], boat.bearing, boat.length, boat.beam).every(([px, py]) => deep(px, py))) continue
@@ -430,10 +437,18 @@ export function waterTest(id) {
   }
 }
 
+/** The closed Arsenale of an edition, as a lookup in local metres. @param {string} id @param {number[]} bounds */
+function closedYard(id, bounds) {
+  if (!closedYardEditions.includes(id)) return () => false
+  const grid = new Grid(bounds)
+  for (const polygon of arsenale.precinct.geometry.coordinates) grid.fill([polygon[0].map(toLocal)], 1)
+  return (/** @type {number} */ x, /** @type {number} */ y) => grid.at(x, y) === 1
+}
+
 /** The water, banks and areas of a block-group edition. Its dated buildings are kept clear, among them the
  * crossing on boats at Rialto. @param {string} id */
 export function earlyEditionContext(id) {
-  const { water, blocked, areaAt, nearestArea } = cityFrame()
+  const { bounds, water, blocked, areaAt, nearestArea } = cityFrame()
   const surfaces = earlySurfaces(id)
   for (const { rings, water: wet, shallow } of surfaces) water.fill(rings, wet ? shallow ? 2 : 1 : 0)
   for (const { properties, geometry } of earlySiteFeatures(id).features) {
@@ -444,6 +459,7 @@ export function earlyEditionContext(id) {
     water: (x, y) => water.at(x, y) > 0,
     deep: (x, y) => water.at(x, y) === 1,
     blocked: (x, y) => blocked.at(x, y) === 1,
+    yard: closedYard(id, bounds),
     areaAt, nearestArea,
     shores: surfaces.flatMap(({ rings }) => rings),
     exact: waterTest(id),
@@ -497,6 +513,7 @@ export function editionContext(id) {
   return {
     water: (x, y) => water.at(x, y) === 1,
     blocked: (x, y) => blocked.at(x, y) === 1,
+    yard: closedYard(id, bounds),
     areaAt, nearestArea,
     shores,
     exact: exactWater(id),

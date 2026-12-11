@@ -308,8 +308,8 @@
     "sternRiseM": 0.3,
     "deckhouses": [
      {
-      "from": 0.04,
-      "to": 0.24,
+      "from": 0.1,
+      "to": 0.65,
       "widthShare": 0.7,
       "heightM": 1.6,
       "colour": "#45382e"
@@ -764,6 +764,88 @@
     }
    }
   },
+  "light-galley-laid-up": {
+   "name": {
+    "en": "light galley, laid up (galea sottile in disarmo)",
+    "it": "galea sottile in disarmo"
+   },
+   "description": {
+    "en": "A light galley laid up in the Arsenale’s old basin with no mast or yard, as the woodcut draws the galleys beside the Bucintoro.",
+    "it": "Una galea sottile in disarmo nella darsena vecchia dell’Arsenale, senza albero né antenna, come la xilografia disegna le galee accanto al Bucintoro."
+   },
+   "years": [
+    1300,
+    1500
+   ],
+   "form": {
+    "hull": "galley",
+    "lengthM": 40,
+    "beamM": 5,
+    "freeboardM": 1.0,
+    "bowRiseM": 0.5,
+    "sternRiseM": 1.0,
+    "deckhouses": [
+     {
+      "from": 0,
+      "to": 0.08,
+      "widthShare": 0.8,
+      "heightM": 1.6,
+      "colour": "#b78170"
+     }
+    ],
+    "masts": [],
+    "colours": {
+     "hull": "#654e55"
+    }
+   },
+   "grades": {
+    "footprint": {
+     "grade": "C",
+     "reason": {
+      "en": "The 14th-century galley excavated at San Marco in Boccalama is 38 × 5 m; de Nicolò’s light galley of the mid-16th century, as Penzo reports it, is 42.4 × 5.0 m over the posts. The atlas draws 1500 at 40 × 5 m. Michael of Rhodes’s pages on its dimensions are lost.",
+      "it": "La galea del Trecento scavata a San Marco in Boccalama misura 38 × 5 m; la galea sottile di de Nicolò, della metà del Cinquecento, come la riporta Penzo, misura 42,4 × 5,0 m fra le sommità delle aste. L’atlante disegna il 1500 a 40 × 5 m. Le pagine di Michele da Rodi sulle sue misure sono perdute."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "penzo-navi-sottili",
+      "michael-galleys"
+     ]
+    },
+    "height": {
+     "grade": "C",
+     "reason": {
+      "en": "De Nicolò’s depth of 1.73 m gives about 1 m of freeboard. Laid up, the galley carries no mast, as the woodcut draws it in the old basin.",
+      "it": "L’altezza di 1,73 m data da de Nicolò dà circa 1 m di bordo libero. In disarmo la galea non porta l’albero, come la xilografia la disegna nella darsena vecchia."
+     },
+     "sourceIds": [
+      "debarbari",
+      "penzo-navi-sottili"
+     ]
+    },
+    "appearance": {
+     "grade": "C",
+     "reason": {
+      "en": "The woodcut draws the galleys in the Arsenale’s old basin as low hulls without masts. Colours follow Carpaccio’s round ships.",
+      "it": "La xilografia disegna le galee nella darsena vecchia dell’Arsenale come scafi bassi senza alberi. I colori seguono le navi tonde di Carpaccio."
+     },
+     "sourceIds": [
+      "debarbari",
+      "carpaccio-ursula"
+     ]
+    },
+    "date": {
+     "grade": "B",
+     "reason": {
+      "en": "The Boccalama galley shows the type in the 14th century, and the woodcut shows light galleys in 1500.",
+      "it": "La galea di Boccalama attesta il tipo nel Trecento e la xilografia mostra galee sottili nel 1500."
+     },
+     "sourceIds": [
+      "penzo-boccalama",
+      "debarbari"
+     ]
+    }
+   }
+  },
   "bucintoro": {
    "name": {
     "en": "Bucintoro of 1449",
@@ -1118,12 +1200,12 @@
     12.34202,
     45.431343
    ],
-   "bearing": 265,
+   "bearing": 85,
    "position": {
     "grade": "C",
     "reason": {
-     "en": "The woodcut draws a large three-masted ship at anchor in the basin. The basin fit places it here, but the fit’s check across the basin misses by 164 m.",
-     "it": "La xilografia disegna una grande nave a tre alberi alla fonda nel bacino. L’adattamento del bacino la colloca qui, ma la verifica dell’adattamento attraverso il bacino sbaglia di 164 m."
+     "en": "The woodcut draws a large ship with four masts at anchor in the basin, drawn here as the three-masted nave. The basin fit places it here, but the fit’s check across the basin misses by 164 m. Its bowsprit, hawse and anchor cable at the east end put the bow to the east.",
+     "it": "La xilografia disegna una grande nave a quattro alberi alla fonda nel bacino, resa qui come la nave a tre alberi. L’adattamento del bacino la colloca qui, ma la verifica dell’adattamento attraverso il bacino sbaglia di 164 m. Il bompresso, la cubia e la gomena dell’ancora all’estremità orientale mettono la prua a est."
     },
     "sourceIds": [
      "debarbari"
@@ -1156,12 +1238,12 @@
     12.33779,
     45.431966
    ],
-   "bearing": 265,
+   "bearing": 85,
    "position": {
     "grade": "C",
     "reason": {
-     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak.",
-     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole."
+     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak. Its bowsprit, hawse and anchor cable at the east end put the bow to the east.",
+     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole. Il bompresso, la cubia e la gomena dell’ancora all’estremità orientale mettono la prua a est."
     },
     "sourceIds": [
      "debarbari"
@@ -1194,12 +1276,12 @@
     12.33814,
     45.430767
    ],
-   "bearing": 175,
+   "bearing": 70,
    "position": {
     "grade": "C",
     "reason": {
-     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak.",
-     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole."
+     "en": "The woodcut draws three large ships at anchor off the customs point. The basin fit places them here, at the western edge of its control points, where it is weak. Its bowsprit and anchor cable at the east end and its rudder at the west put the bow to the east.",
+     "it": "La xilografia disegna tre grandi navi alla fonda davanti alla punta della Dogana. L’adattamento del bacino le colloca qui, al margine occidentale dei suoi punti di controllo, dove è debole. Il bompresso e la gomena dell’ancora a est e il timone a ovest mettono la prua a est."
     },
     "sourceIds": [
      "debarbari"
@@ -2294,7 +2376,7 @@
   },
   {
    "id": "1500-arsenale-galley-1",
-   "type": "light-galley",
+   "type": "light-galley-laid-up",
    "coordinate": [
     12.350399,
     45.435902
@@ -2314,7 +2396,7 @@
   },
   {
    "id": "1500-arsenale-galley-2",
-   "type": "light-galley",
+   "type": "light-galley-laid-up",
    "coordinate": [
     12.350567,
     45.435859

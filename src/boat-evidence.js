@@ -63,12 +63,12 @@ export function boatCard(eraId, properties, locale) {
   const size = locale === 'it'
     ? `Lunga circa ${lengthM.toLocaleString('it')} m e larga ${beamM.toLocaleString('it')} m.`
     : `About ${lengthM} m long and ${beamM} m in the beam.`
-  const where = boat.rule === 'berth' ? bi('Placed one by one.', 'Collocata singolarmente.')
+  const where = boat.rule === 'berth' ? bi('Placed one by one.', 'Collocazione individuale.')
     : boat.rule === 'moored' ? bi(`Moored along the bank of ${waters[boat.water].en}, at the edition’s density for this water.`,
-      `Ormeggiata lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
+      `All’ormeggio lungo la riva di ${waters[boat.water].it}, alla densità dell’edizione per queste acque.`)
       : bi(`Under way on ${waters[boat.water].en}.`, `In navigazione su ${waters[boat.water].it}.`)
   const nudge = boat.nudgedM ? (locale === 'it'
-    ? ` Spostata di ${boat.nudgedM} m dal punto registrato per stare interamente sull’acqua.`
+    ? ` Spostamento di ${boat.nudgedM} m dal punto registrato, per stare interamente sull’acqua.`
     : ` Moved ${boat.nudgedM} m from its recorded place to lie wholly on the water.`) : ''
   /** @type {[string, {grade: string, reason: {en: string, it: string}}][]} */
   const rows = [...Object.entries(boat.attributes).slice(0, 3), ['roof', { grade: 'N', reason: noRoof }],
