@@ -1,0 +1,913 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1100",
+  "key": "northern-lagoon/c1100",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+    "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json",
+  "reviewedHead": "cf0bd1c80d809955bba8adc9d93f6b00e94323a1",
+  "reviewRounds": 3,
+  "method": {
+    "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1100-896a6ad747d6a5cd82dcb7120e2237128f320200",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds. Market stalls were reviewed with the market.",
+    "population": 554,
+    "requested": 12,
+    "ordinary": [
+      "c1100-torcello-shed-119",
+      "c1100-murano-house-073",
+      "c1100-murano-elite-004",
+      "c1100-torcello-shed-065",
+      "c1100-murano-shed-067",
+      "c1100-murano-house-016",
+      "c1100-torcello-house-093",
+      "c1100-torcello-house-009",
+      "c1100-torcello-house-094",
+      "c1100-torcello-house-060",
+      "c1100-torcello-house-116",
+      "c1100-murano-house-077"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 10,
+    "failureRate": 0.1388888888888889,
+    "notes": [
+      "Each position and date are inferred from the documented nucleus and the generator’s illustrative bank or inland slot.",
+      "Read each building’s dimensions, wall, roof and pitch with the position, footprint, height, roof, appearance and date grades and source reasoning on its generated profile.",
+      "Compared houses with the c. 1100 table and sheds with the drawn plank T7 shed analogue. Reeds at 50° and shingles at 40° match the packet in the sample. The grade D conjectural geometry and colour are identified in the reader."
+    ]
+  },
+  "originalFailures": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Both working- and high-water 3D show only a draped footprint. The 14 m eaves, nave gable, aisle roofs and inferred reused Roman tile covering are not delivered. The site is excluded from MapLibre extrusion by roofMeshVolumes, but earlyRoofForms supplies a basilica mesh only in c. 1200 and c. 1346.",
+      "evidence": [
+        "research/data/early-c1100-sites.json",
+        "research/data/period-appearance.json",
+        "src/early-roof-forms.js",
+        "src/early-style.js"
+      ],
+      "correction": "Register the c. 1100 cathedral mesh and verify the same Torcello cameras in both water scenarios."
+    },
+    {
+      "id": "c1100-murano-house-073",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-murano-elite-004",
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The 5 × 9 m altinella-brick house uses the ordinary Torcello footprint even though the appearance reasoning classifies the masonry houses as Dorigo’s domus maiores.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives domus maiores a footprint of 8–12 by 15–20 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-093",
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 5.5 m width and 2.4 m eaves fall outside the packet.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-009",
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 5.5 m width and 2.4 m eaves fall outside the packet.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-094",
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The house is 5.5 m wide.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-060",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-116",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-murano-house-077",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.2 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    }
+  ],
+  "observations": [
+    "Torcello, Murano and Ammiana draw 160, 105 and 12 households. The inherited northern densities are distinct from the Rivoalto hamlet rule. The 29 two-level and 14 masonry houses fit the packet’s shares.",
+    "The low, working and high levels are −0.91, −0.66 and −0.41 m. Santa Fosca and the campanile are held as unresolved before 1100. The method note’s blanket clay-tile exclusion can be clarified to distinguish later curved tiles from inferred Roman flanged reuse.",
+    "Italian site and reader text follows the English. The public inventory has empty eventIds and gives the 1008 anchor in the site and place notes.",
+    "The packet says the works began for Bishop Orso in 1008. John the Deacon names Doge Pietro II as patron, while Dandolo gives Bishop Orso the initiative with paternal support. The site and place notes adopt the bishop’s agency. The biographical dictionary attributes a campanile to this phase, while both chronicles omit it, so excluding the tower is defensible and the attribution remains disputed."
+  ],
+  "siteChecks": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "grades": "C C C C C C",
+      "evidence": "John the Deacon dates the start to 1008. Lorenzoni’s Vitale phase makes the later form C. The surviving complex, the ICCD record and Venturi support the position, inferred outline, three aisles, 14 m eaves and 22° gable. Masonry is inferred from the complex and the tile card cites the earlier flanged-tile analogy at Altinum. The 3D renderer omits the volume."
+    },
+    {
+      "id": "murano-santa-maria-early-church",
+      "grades": "C C D D D B",
+      "evidence": "The carried generic church uses the February 999 charter quoted by Monticolo, the present church as a locator and the Equilo footprint analogy. Monticolo’s cited page is labelled for Torcello and also carries the Murano charter in its note. The 1141 floor and 12th-century rebuild are excluded."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on the local Vite release build",
+    "cameras": [
+      "overview",
+      "boundary",
+      "torcello"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 9,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "The cathedral remains a footprint in both 3D water settings and flat. At working water surrounding wooden houses meet the terrain at the fixed camera’s resolution. At high water the houses on reclassified marsh are hidden. No later tower or Santa Fosca appears."
+    ]
+  },
+  "regression": {
+    "stackBase": "8b108b82f9e4f71e1148acde1d38c0a17db0bb26",
+    "result": "The sea-level, archipelago, lagoon and settlement generators left git status clean before the review records were written. The c. 1000 settlement and archipelago outputs and the shared terrain output match both the stack base and the fetched #418 tip. The c. 1000, c. 1200 and c. 1346 place-note branches retain their own dates. The c. 1200 and c. 1346 cathedral meshes remain registered."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1000-1100.md",
+    "research/data/early-1000-1100.json",
+    "research/notes/early/settlement-1100.md",
+    "research/directory/datasets/c1100-edition.json",
+    "research/directory/sources/c1100-edition.json",
+    "research/directory/notes/c1100-edition.json",
+    "research/directory/gaps/c1100-edition.json",
+    "research/data/early-c1100-sites.json",
+    "research/data/early-settlement-c1100.geojson",
+    "research/data/early-north.json",
+    "research/data/period-appearance.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "src/early-roof-forms.js",
+    "src/early-style.js",
+    "research/notes/registers/northern-lagoon.md"
+  ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1100-recheck-02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "date": "2026-12-11",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "status": "failed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+        "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
+          "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+        }
+      },
+      "method": {
+        "en": "Re-checked the failed or changed features on the fetched production head. Retained the original seeded sample. Checked source notes, output dimensions and site grades with scripts, and inspected the local production build.",
+        "it": "Ricontrollati gli elementi non conformi o modificati sul commit di produzione scaricato. Conservato il campione originale. Verificati con script le note delle fonti, le dimensioni generate e i gradi dei siti, e ispezionata la build di produzione in locale."
+      },
+      "checks": {
+        "houses": {
+          "status": "passed",
+          "samples": [
+            {
+              "id": "c1100-murano-house-073",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-murano-house-077",
+              "widthM": 4.5,
+              "lengthM": 8,
+              "eavesM": 2.6
+            },
+            {
+              "id": "c1100-murano-elite-004",
+              "widthM": 8,
+              "lengthM": 15,
+              "eavesM": 5.5,
+              "wall": "altinella-brick",
+              "storeys": 2
+            },
+            {
+              "id": "c1100-torcello-house-009",
+              "widthM": 5,
+              "lengthM": 10,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-060",
+              "widthM": 4.5,
+              "lengthM": 8,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-093",
+              "widthM": 5,
+              "lengthM": 8,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-094",
+              "widthM": 5,
+              "lengthM": 10,
+              "eavesM": 3
+            },
+            {
+              "id": "c1100-torcello-house-116",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            }
+          ],
+          "finding": "All eight retained IDs and all other primary houses passed the edition-wide packet range check.",
+          "evidence": [
+            "research/data/early-settlement-c1100.geojson",
+            "research/data/early-1000-1100.json#houses.parameters.c1100",
+            "scripts/early-settlement.mjs"
+          ]
+        },
+        "cathedral": {
+          "status": "failed",
+          "finding": "The c. 1100 basilica registration restores walls, the central gable and lower aisle roofs. The surviving plan, Lorenzoni’s second phase and the heritage catalogue underpin the inferred form. All six attributes and all applicable material fields are A–C. The material override uses inferred reused Roman flanged tiles at C. Ground contact fails at the northeast corner.",
+          "evidence": [
+            "research/data/early-c1100-sites.json",
+            "research/data/period-appearance.json",
+            "src/early-roof-forms.js",
+            "src/early-roof-meshes.js",
+            "src/early-relief.js"
+          ]
+        },
+        "muranoChurch": {
+          "status": "passed",
+          "finding": "The Santa Maria di Murano volume keeps the c. 1000 form grades and material reasoning. Its 999 charter still supports date B. The site is outside Torcello and other detailed sites.",
+          "evidence": [
+            "test/detailed-site-grades.test.js",
+            "test/early-settlement-c1100.test.js",
+            "research/data/early-c1100-sites.json",
+            "research/data/period-appearance.json",
+            "research/notes/early/settlement-1100.md#churches-and-the-detailed-sites"
+          ]
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159 through Playwright, local Vite production build",
+        "camera": [
+          "12.41932,45.49833,18.00,45.0,220.0",
+          "12.41935,45.49833,18.00,60.0,230.0",
+          "12.41935,45.49833,18.00,60.0,260.0"
+        ],
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 6,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The cathedral renders with a raised nave and two lean-to roofs at working and high water. The lower-angle views expose the underside at the northeast corner. The terrain and model elevations independently confirm the gap."
+      },
+      "observations": [
+        "The site note describes the curved tiles on the surviving cathedral, while the c. 1100 material record identifies the inferred covering as reused Roman flanged tile."
+      ]
+    },
+    {
+      "run": "c1100-recheck-12a465221797a2d2bfce91207b525448af0e155d",
+      "date": "2026-12-11",
+      "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "12a465221797a2d2bfce91207b525448af0e155d",
+      "status": "failed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+        "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
+          "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
+        },
+        "failures": [
+          {
+            "id": "torcello-cathedral-orseolo",
+            "attributes": [
+              "height"
+            ],
+            "finding": "The restored 3D mesh is raised to the terrain sampled at its anchor (12.419320° E, 45.498335° N). At the northeast footprint vertex (12.419623° E, 45.498363° N), the wall bottom stands at 17.80 m above the scene datum and the rendered relief is 15.10 m at working water. At high water the values are 12.80 m and 10.10 m. The 2.70 m gap in the vertically exaggerated scene leaves the corner unsupported. The cathedral mesh is excluded from the terrain terraces by the mesh-site filter.",
+            "evidence": [
+              "src/early-relief.js#onRelief",
+              "src/early-relief.js#terraces",
+              "src/early-roof-meshes.js#basilica",
+              "src/early-style.js#earlyMeshSites",
+              "research/data/early-lagoon/geometry-c1100.json"
+            ],
+            "correction": "Bring the wall base and terrain into contact along the northeast corner, then verify the working- and high-water close views."
+          }
+        ]
+      },
+      "method": {
+        "en": "Compared the two fetched commits through the production relief and mesh builders. Measured the cathedral’s footprint and mesh base, sampled the affected settlement walls and roofs about every quarter metre, and compared the Terrarium pixels of tiles intersecting changed terraces or their margins at z0–14, across water levels and readings. Matched tile pixel hashes against those generated by the running atlas.",
+        "it": "Confrontati i due commit scaricati attraverso i generatori di produzione del rilievo e delle mesh. Misurati la pianta e la base della mesh della cattedrale e campionati muri e tetti degli edifici interessati circa ogni quarto di metro. Confrontati i pixel Terrarium delle tessere che intersecano le terrazze modificate o i loro margini agli zoom 0–14, per i diversi livelli d’acqua e le diverse letture. Confrontate le impronte digitali dei pixel con quelle delle tessere generate dall’atlante in esecuzione."
+      },
+      "checks": {
+        "cathedral": {
+          "status": "passed",
+          "northeastVertex": [
+            12.419623,
+            45.498363
+          ],
+          "measurements": [
+            {
+              "water": "low",
+              "wallBaseM": 22.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 22.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 20.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            },
+            {
+              "water": "working",
+              "wallBaseM": 17.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 17.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 15.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            },
+            {
+              "water": "high",
+              "wallBaseM": 12.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 12.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 10.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            }
+          ],
+          "finding": "The former 2.70 m northeast gap closes at all three water levels. Elevations use the scene datum and the atlas’s ×20 vertical relief."
+        },
+        "settlement": {
+          "status": "passed",
+          "nucleus": "c1100-settlement-torcello",
+          "roofUnits": [
+            "c1100-torcello-elite-006",
+            "c1100-torcello-house-040",
+            "c1100-torcello-house-034",
+            "c1100-torcello-shed-038",
+            "c1100-torcello-shed-030",
+            "c1100-torcello-shed-023",
+            "c1100-torcello-shed-035",
+            "c1100-torcello-shed-010",
+            "c1100-torcello-shed-013"
+          ],
+          "measurements": [
+            {
+              "water": "low",
+              "nucleusTerrainM": [
+                22.6,
+                22.8
+              ],
+              "drawnRoofUnits": 9,
+              "wallSamples": 844,
+              "wallFootingRelativeToTerrainM": [
+                -0.6165,
+                -0.3779
+              ],
+              "minimumExposedWallM": 0.6892,
+              "minimumRoofClearanceM": 0
+            },
+            {
+              "water": "working",
+              "nucleusTerrainM": [
+                17.6,
+                17.8
+              ],
+              "drawnRoofUnits": 9,
+              "wallSamples": 844,
+              "wallFootingRelativeToTerrainM": [
+                -0.6165,
+                -0.3779
+              ],
+              "minimumExposedWallM": 0.6892,
+              "minimumRoofClearanceM": 0
+            },
+            {
+              "water": "high",
+              "nucleusTerrainM": [
+                12.6,
+                12.8
+              ],
+              "drawnRoofUnits": 0,
+              "wallSamples": 0
+            }
+          ],
+          "finding": "The tenth record is a nucleus point. The nine roof units keep their footprints, recorded sizes and roof geometry. At low and working water their wall feet reach into the terrain and the walls and roofs remain exposed. All nine retain their existing high-water marsh visibility rule."
+        },
+        "relief": {
+          "status": "failed",
+          "beforeHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+          "comparedTileConfigurations": 147,
+          "changedTileConfigurations": 94,
+          "c1100TorcelloTile": {
+            "tile": "14/8757/5861",
+            "changedPixelsPerWaterLevel": 138,
+            "maximumRiseSceneM": 9,
+            "maximumRiseRealM": 0.45,
+            "highWaterMarshPixels": 63
+          },
+          "finding": "The c. 1100 z14 tile changes no zero-height pixel. At high water 63 raised pixels are classified as marsh. At overview scales changed pixels include zero-height channels and mudflats. The c. 540 edition also changes at z1–8. The 421, c. 700, c. 840 and c. 1000 terrace inputs are identical."
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6 via Playwright on the local Vite production build",
+        "camera": "12.41935,45.49833,18.00,60.0,260.0",
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The cathedral stands on the terrace in both close views. Additional overview loads confirmed the changed c. 1100 z9 and c. 540 z8 tiles are generated by the local atlas."
+      },
+      "tests": {
+        "command": "npm test",
+        "reviewedHead": {
+          "passed": 1254,
+          "failed": 0
+        }
+      },
+      "failures": [
+        {
+          "id": "torcello-cathedral-orseolo",
+          "attributes": [
+            "height"
+          ],
+          "finding": "At source tile 9/273/183, pixel (341, 88) at 12.421417° E, 45.498647° N lies in c1100-lagoon-channels-1 and rises from 0 to 22.80, 17.80 and 12.80 scene metres at low, working and high water. Chromium requested the changed tile in the working- and high-water overview.",
+          "evidence": [
+            "src/early-relief.js#pixelsNear",
+            "src/early-relief.js#levelTerraces",
+            "research/data/early-lagoon/geometry-c1100.json"
+          ],
+          "correction": "Keep the cathedral’s footprint level while preserving the channel at the water datum in overview tiles."
+        },
+        {
+          "id": "medieval-lido-san-nicolo-church",
+          "attributes": [
+            "height"
+          ],
+          "finding": "The z14 relief at the church is identical. In the working-water overview, the new terrace raises channel pixel (411, 336) of 8/136/91 from 0 to 29.00 scene metres. It raises mudflat pixel (312, 160) of 9/273/183 from 0 to 29.00 scene metres.",
+          "evidence": [
+            "src/early-relief.js#standingVolumes",
+            "src/early-relief.js#reliefTile",
+            "research/data/early-lagoon/geometry-c1100.json"
+          ],
+          "correction": "Preserve the relief around San Nicolò in the overview as well as in the close view."
+        },
+        {
+          "id": "altinum-episcopal-church",
+          "edition": "c540",
+          "attributes": [
+            "height"
+          ],
+          "finding": "The z14 relief at the church is identical. At working water three land pixels of 8/136/91 rise from 36.00 to 49.00 scene metres, including (420, 275) at 12.403564° E, 45.546755° N. Chromium requested the changed z8 tile in the c. 540 overview.",
+          "evidence": [
+            "src/early-relief.js#standingVolumes",
+            "src/early-relief.js#reliefTile",
+            "research/data/early-lagoon/geometry.json"
+          ],
+          "correction": "Preserve the c. 540 relief when correcting the c. 1100 site."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "cf0bd1c80d809955bba8adc9d93f6b00e94323a1",
+      "status": "passed",
+      "method": {
+        "en": "Compared every pixel in all DEM tiles in the lagoon frame at zooms 0–13 and the zoom 14 tiles within reach of any terrace in either version. The two versions have identical relief cells and extrusion terraces for these editions. Checked all four church readings, both c. 540 house readings and all three water levels. Read the mesh and decoded the Terrarium raster independently to measure ground contact.",
+        "it": "Sono stati confrontati tutti i pixel delle tessere del rilievo che intersecano la cornice lagunare ai livelli di zoom 0–13 e delle tessere a zoom 14 raggiungibili da una terrazza di una delle due versioni. Le celle del rilievo e le terrazze delle estrusioni coincidono nelle due versioni per queste edizioni. Sono state controllate tutte le quattro letture delle chiese, entrambe le letture delle case del 540 circa e tutti e tre i livelli d’acqua. L’appoggio al suolo è stato misurato sulla mesh e sul raster Terrarium decodificato separatamente."
+      },
+      "checks": {
+        "relief": {
+          "status": "passed",
+          "mainHead": "c42221d1310b618d09da250d8c5a867bacc8876e",
+          "c1100BaselineHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+          "comparedTileConfigurations": 3996,
+          "distinctTileComparisons": 999,
+          "changedTile": "14/8757/5861",
+          "changedPixelsPerWaterLevel": 138,
+          "maximumRiseSceneM": 9,
+          "maximumRiseRealM": 0.45,
+          "highWaterMarshPixels": 63,
+          "changedWaterPixels": 0,
+          "changedPixelBounds": [
+            107,
+            257,
+            126,
+            271
+          ],
+          "previousRegressionPixelsAtWorkingWater": [
+            {
+              "edition": "c540",
+              "water": "working",
+              "tile": "8/136/91",
+              "pixel": [
+                420,
+                275
+              ],
+              "before": 36,
+              "after": 36
+            },
+            {
+              "edition": "c1100",
+              "water": "working",
+              "tile": "8/136/91",
+              "pixel": [
+                411,
+                336
+              ],
+              "before": 0,
+              "after": 0
+            },
+            {
+              "edition": "c1100",
+              "water": "working",
+              "tile": "9/273/183",
+              "pixel": [
+                341,
+                88
+              ],
+              "before": 0,
+              "after": 0
+            },
+            {
+              "edition": "c1100",
+              "water": "working",
+              "tile": "9/273/183",
+              "pixel": [
+                312,
+                160
+              ],
+              "before": 0,
+              "after": 0
+            }
+          ],
+          "finding": "For c. 540, compared the actual main and PR trees. Since main predates c. 1100, ran main’s relief code with the PR’s c. 1100 data and checked that its tiles matched the pre-terrace c. 1100 commit. Only the Torcello tile differs, in the same 138 above-water pixels for each water level and church reading. These include 42 pixels in the cathedral ground, 33 in the port shore and 63 in the low island. The 63 low-island pixels class as marsh at high water. San Nicolò and c. 540 match throughout."
+        },
+        "cathedral": {
+          "status": "passed",
+          "measurements": [
+            {
+              "water": "low",
+              "vertices": 11,
+              "base": 22.8,
+              "rawGap": [
+                0,
+                0
+              ],
+              "encodedGap": [
+                0.00312,
+                0.00312
+              ],
+              "meshBottomVertices": 96,
+              "meshEncodedGap": [
+                0.00312,
+                0.00312
+              ]
+            },
+            {
+              "water": "working",
+              "vertices": 11,
+              "base": 17.8,
+              "rawGap": [
+                0,
+                0
+              ],
+              "encodedGap": [
+                0.00312,
+                0.00312
+              ],
+              "meshBottomVertices": 96,
+              "meshEncodedGap": [
+                0.00312,
+                0.00312
+              ]
+            },
+            {
+              "water": "high",
+              "vertices": 11,
+              "base": 12.8,
+              "rawGap": [
+                0,
+                0
+              ],
+              "encodedGap": [
+                0.00313,
+                0.00313
+              ],
+              "meshBottomVertices": 96,
+              "meshEncodedGap": [
+                0.00313,
+                0.00313
+              ]
+            }
+          ],
+          "finding": "All 11 plan vertices and 96 mesh bottom vertices meet the zoom 14 relief at low, working and high water. The unencoded raster matches the wall base exactly. Terrarium truncation accounts for the approximately 0.0031 m difference in scene metres."
+        },
+        "settlement": {
+          "status": "passed",
+          "nucleus": "c1100-settlement-torcello",
+          "roofUnits": [
+            "c1100-torcello-elite-006",
+            "c1100-torcello-house-040",
+            "c1100-torcello-house-034",
+            "c1100-torcello-shed-038",
+            "c1100-torcello-shed-030",
+            "c1100-torcello-shed-023",
+            "c1100-torcello-shed-035",
+            "c1100-torcello-shed-010",
+            "c1100-torcello-shed-013"
+          ],
+          "measurements": [
+            {
+              "water": "low",
+              "nucleusTerrainBeforeAndAfterM": [
+                22.59766,
+                22.79688
+              ],
+              "drawnRoofUnits": 9,
+              "footing": [
+                -0.6134,
+                -0.31636
+              ],
+              "minExposedWall": 0.69097,
+              "minRoofClearance": 0.00055,
+              "wallSamples": 953,
+              "roofSamples": 21348
+            },
+            {
+              "water": "working",
+              "nucleusTerrainBeforeAndAfterM": [
+                17.59766,
+                17.79688
+              ],
+              "drawnRoofUnits": 9,
+              "footing": [
+                -0.6134,
+                -0.31636
+              ],
+              "minExposedWall": 0.69097,
+              "minRoofClearance": 0.00055,
+              "wallSamples": 953,
+              "roofSamples": 21348
+            },
+            {
+              "water": "high",
+              "nucleusTerrainBeforeAndAfterM": [
+                12.59766,
+                12.79688
+              ],
+              "drawnRoofUnits": 0,
+              "footing": null,
+              "minExposedWall": null,
+              "minRoofClearance": null,
+              "wallSamples": 0,
+              "roofSamples": 0
+            }
+          ],
+          "finding": "The centre marker and nine roof units intersect the changed ground. At low and working water their footings reach below the encoded terrain, and the exposed walls and roofs clear it. All nine are hidden at high water by their existing marsh visibility rule."
+        }
+      },
+      "observations": [
+        {
+          "finding": "Existing extrusion terraces raise some overview pixels in cells at or below the water datum. These two working-water examples match the baselines.",
+          "examples": [
+            {
+              "edition": "c540",
+              "tile": "4/8/5",
+              "pixel": [
+                282,
+                370
+              ],
+              "cell": "c540-torcello-delta-1",
+              "sceneM": 10.6
+            },
+            {
+              "edition": "c1100",
+              "tile": "4/8/5",
+              "pixel": [
+                282,
+                371
+              ],
+              "cell": "c1100-western-flats-1",
+              "sceneM": 6.6
+            }
+          ]
+        },
+        {
+          "finding": "The cathedral keeps its zoom 14 anchor height when coarser DEMs are sampled. At every water level, the largest wall-base offset is about 9.00 scene m on the zoom 9 source raster and 1.95 scene m on the zoom 13 source raster. These offsets match the pre-terrace c. 1100 baseline. Their appearance in the overview is pending Chromium verification."
+        }
+      ],
+      "visual": {
+        "status": "passed",
+        "reviewer": "Independent browser re-check of the c. 1100 edition (Claude Opus)",
+        "date": "2026-12-11",
+        "browser": "Headless Chromium 159.0.8154.6 through the repository’s Playwright 1.65.1, with --enable-unsafe-swiftshader, on the local Vite release build of the reviewed head served by vite preview on 127.0.0.1",
+        "build": "npm ci and npm run build passed on cf0bd1c80",
+        "water": [
+          "working",
+          "high"
+        ],
+        "cameras": [
+          "c1100 · early-torcello · 12.38000,45.49821,11.65,0.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,15.00,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,15.00,60.0,225.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,17.00,60.0,225.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38000,45.42798,11.65,0.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,15.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.38000,45.51587,11.65,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,15.00,53.5,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.38000,45.51000,11.70,0.0,0.0 · 1280×800",
+          "c1100 · early-ammiana · 12.46167,45.50336,13.20,22.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41924,45.49854,17.70,45.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38000,45.39400,11.66,1.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.29300,45.41800,13.75,22.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39430,45.54880,14.70,0.0,0.0 · 1280×800",
+          "c540 · early-torcello · 12.38000,45.51000,11.70,0.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.38000,45.49821,10.56,0.0,0.0 · 600×375",
+          "c1100 · early-torcello · 12.41730,45.49660,17.70,55.0,22.0 · 600×375",
+          "c1100 · lido-mainland-edge · 12.38000,45.42798,10.56,0.0,0.0 · 600×375",
+          "c1100 · lido-mainland-edge · 12.38000,45.41000,12.35,0.0,0.0 · 600×375",
+          "c540 · early-altinum · 12.38000,45.52830,10.56,0.0,0.0 · 600×375",
+          "c540 · early-altinum · 12.39890,45.54640,17.70,55.0,22.0 · 600×375",
+          "c1100 · early-torcello · 12.41951,45.49821,12.50,34.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,13.00,53.5,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,13.50,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,14.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,12.50,52.5,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,13.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,13.50,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,14.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.53552,12.50,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54269,13.00,0.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,13.50,12.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,14.00,34.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.38500,12.50,52.5,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.47000,12.50,52.5,180.0 · 1280×800",
+          "c540 · early-altinum · 12.40000,45.50000,12.50,46.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.44231,45.50049,12.50,0.0,290.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.38500,13.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38100,45.47000,13.00,60.0,180.0 · 1280×800",
+          "c540 · early-altinum · 12.40000,45.50000,13.00,55.5,0.0 · 1280×800",
+          "c540 · early-altinum · 12.46507,45.51792,13.00,0.0,290.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,0.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,90.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,180.0 · 1280×800",
+          "c1100 · early-torcello · 12.41951,45.49821,18.00,60.0,270.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,18.00,60.0,0.0 · 1280×800",
+          "c1100 · lido-mainland-edge · 12.38152,45.42798,18.00,60.0,180.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,18.00,60.0,0.0 · 1280×800",
+          "c540 · early-altinum · 12.39963,45.54641,18.00,60.0,180.0 · 1280×800"
+        ],
+        "cameraLimits": "The atlas keeps a view inside the lagoon frame. A requested zoom of 10.5 opens level at 10.56 in a 600×375 window and at 11.65 in a 1280×800 window, so the overviews are level. Requested pitches the frame cannot hold were lowered; the cameras listed are the ones the atlas accepted.",
+        "captures": 110,
+        "consoleErrors": 0,
+        "consoleWarnings": "20, all the WebGL driver message “GPU stall due to ReadPixels” on the first load of each run",
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "failedRequests": 0,
+        "externalRequests": 0,
+        "mapStatusMessages": 0,
+        "screenshots": "System temporary directory",
+        "findings": [
+          "Torcello cathedral: at zoom 18 and pitch 60 from bearings 0, 90, 180 and 270, at 17.7 from the fixed Torcello camera and at 15 and 17, the walls and apse of the basilica mesh meet the terrace at working and high water. No underside or gap shows at the northeast corner or anywhere else. At high water the terrace stays dry and the houses on reclassified marsh are hidden, as before.",
+          "Channels and mudflats: no raised patch appears near Torcello, San Nicolò or the c. 540 Altinum church in the level 10.56 and 11.65 overviews, the pitched 12.5–15 views, the far-field views or the fixed northern-lagoon, lido-mainland-edge and Altinum cameras, at either water level. The channel east of the cathedral island stays at the water surface.",
+          "San Nicolò al Lido: the church stands on the shore at 15 and 18 with the water and sand beside it level. A thin straight line crosses the sand southwest of the church. It is flat, and it is identical in the 12a465221 control, so it predates this fix.",
+          "Altinum at c. 540: the church stands on the settlement ground at 15 (pitch lowered to 53.5 by the frame) and at 18, with no raised ground round it."
+        ],
+        "control": {
+          "head": "12a465221797a2d2bfce91207b525448af0e155d",
+          "method": "Built the regressed commit the same way and captured the level 10.56 overviews and the pitched 12.5–14 and far-field views at the same cameras, then counted screen pixels whose colour differs by more than 24 in any channel.",
+          "finding": "At Torcello the control differs from the head by 10 to 98 pixels at zooms 12.5 to 13.5, all round the cathedral: a pale raised patch covers the houses northeast of the cathedral and reaches the channel there, where the head shows the houses and the channel. The same patch shows in the distance in the San Nicolò views at 12.5 and 13. The control’s single raised overview pixels at San Nicolò and Altinum made no visible difference at any camera tried, so for those two sites the browser check confirms clean views without errors, and the relief comparison above remains the evidence that their overview tiles match the baseline."
+        }
+      },
+      "tests": {
+        "command": "npm test",
+        "reviewedHead": {
+          "passed": 1255,
+          "failed": 0
+        },
+        "reviewBranch": {
+          "passed": 1194,
+          "failed": 0
+        }
+      }
+    }
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent relief and browser re-check of the c. 1100 edition (GPT Sol, Claude Opus)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The c. 540 relief and the San Nicolò relief match the baseline. At Torcello the c. 1100 change is confined to 138 above-water pixels at zoom 14. The cathedral and the affected settlement buildings pass the zoom 14 ground checks. Headless Chromium views of Torcello, San Nicolò and the c. 540 Altinum church at working and high water show the cathedral’s walls on the ground, no raised channels or mudflats and no console or page errors.",
+      "it": "Il rilievo del 540 circa e quello di San Nicolò coincidono con il riferimento. A Torcello, per il 1100 circa, la modifica riguarda soltanto 138 pixel emersi al livello di zoom 14. La cattedrale e gli edifici interessati superano le verifiche di appoggio al suolo al livello di zoom 14. Le viste in Chromium senza interfaccia di Torcello, di San Nicolò e della chiesa di Altino del 540 circa, con acqua di riferimento e con acqua alta, mostrano i muri della cattedrale appoggiati al suolo, nessun rialzo nei canali o nelle velme e nessun errore nella console o nella pagina."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
+  }
+}

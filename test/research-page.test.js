@@ -99,7 +99,7 @@ test('the built index links every source to the files that cite it and withholds
   for (const entry of [...index.notes, ...index.datasets].filter(item => item.rendered)) assert.ok(assets.has(noteFile(entry.path)), entry.path)
   assert.ok(index.datasets.some(entry => entry.rendered), 'a Markdown data file is rendered')
   assert.equal(index.places.find(place => place.id === 'ponte-di-rialto').forms.find(form => form.edition === '1500').grades, 'CCCBBB')
-  assert.equal(index.areaEditions.length, 129)
+  assert.equal(index.areaEditions.length, 132)
   for (const { key, stages } of index.areaEditions) {
     for (const stage of ['independent', 'archaeology']) {
       const decision = stages[stage]
