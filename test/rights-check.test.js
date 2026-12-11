@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import { rows, rowsFor } from '../scripts/rights-check.mjs'
+
+const table = readFileSync(new URL('../docs/rights.md', import.meta.url), 'utf8').split('\n')
+  .filter(line => line.startsWith('| ')).map(line => line.slice(2, line.indexOf(' | ')))
+
+test('the rights checker gives each conjectural settlement export one row of the rights table', () => {
+  // Vite names each export after its file and a content hash.
+  for (const edition of ['c700', 'c840', 'c1000']) {
+    const hits = rowsFor(`assets/early-settlement-${edition}-BFD4iS2P.geojson`)
+    assert.equal(hits.length, 1, edition)
+    assert.match(rows[hits[0]][0], new RegExp(`early-settlement-${edition}-`), edition)
+  }
+  assert.deepEqual(rowsFor('assets/early-settlement-c1200-BFD4iS2P.geojson'), [])
+  // The medieval block exports keep their own row.
+  assert.equal(rowsFor('assets/blocks-c1200.geojson-Ab12Cd34.gz').length, 1)
+})
+
+test('every row of the rights checker is a row of the table in docs/rights.md', () => {
+  for (const [label] of rows) assert.ok(table.includes(label), label)
+})

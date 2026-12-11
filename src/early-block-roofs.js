@@ -2,7 +2,7 @@
 // MapLibre extrudes the walls to the eaves. Each roof runs along the unit's ridge bearing,
 // and gable walls close the ends of the roof above the eaves. Churches, campanili and palaces
 // add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own. The conjectural houses
-// of c. 700 and c. 840 take a gable at their own pitch with overhanging eaves, in the paler tone of their
+// of c. 700, c. 840 and c. 1000 take a gable at their own pitch with overhanging eaves, in the paler tone of their
 // materials and edged in ink. In the plain 3D view, which stands on the relief, they are drawn here whole, with their
 // ground shadows: each wall rises from the ground under it to one level eave plane, set by the ground under the house's
 // middle and raised where needed to clear the highest ground under the roof, and each landing is a deck laid on the ground. Their boats and ships lie on the water or the ground under them,
@@ -202,13 +202,17 @@ function splitLines(lines, step) {
   return out
 }
 
-function split(triangles, step) {
+/** @param {number[]} triangles @param {number} step
+ * @param {(points: number[][]) => boolean} [settled] Whether a triangle, read at its corners, the middles of its sides and
+ *   its middle, needs no more cutting. */
+function split(triangles, step, settled = () => false) {
   /** @type {number[]} */
   const out = []
   const cut = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
     const [ab, bc, ca] = [Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)]
     const longest = Math.max(ab, bc, ca)
-    if (longest <= step) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
+    if (longest <= step || settled([[ax, ay], [bx, by], [cx, cy], [(ax + bx) / 2, (ay + by) / 2], [(bx + cx) / 2, (by + cy) / 2],
+      [(cx + ax) / 2, (cy + ay) / 2], [(ax + bx + cx) / 3, (ay + by + cy) / 3]])) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
     // Turn the triangle, keeping its winding, so that its longest side runs from a to b.
     else if (longest === bc) cut(bx, by, bz, cx, cy, cz, ax, ay, az)
     else if (longest === ca) cut(cx, cy, cz, ax, ay, az, bx, by, bz)
@@ -370,7 +374,9 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
       // Its triangles and the ink of its rim are cut finer than the ground's spacing first, so no ground rises between two
       // points and the rim line follows the draped rim. The mast stands on the hull's floor amidships.
-      const hull = drape(split(shape.hull, hullStep))
+      // A triangle of a hull afloat clear of the banks, with the water's level floor at its corners, the middles of its
+      // sides and its middle, needs no cutting: the bank's relief, blended between pixels, reaches none of those points.
+      const hull = drape(split(shape.hull, hullStep, points => points.every(([x, y]) => groundAt(x, y) === 0)))
       if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
       add(craft, key, hull, owner)
       if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))

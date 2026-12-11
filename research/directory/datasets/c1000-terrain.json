@@ -1,0 +1,42 @@
+[
+  {
+    "path": "research/data/early-lagoon/archipelago_c1000.py",
+    "title": {
+      "en": "Rivoalto archipelago script for c. 1000",
+      "it": "Script dell’arcipelago di Rivoalto per il 1000 circa"
+    },
+    "summary": {
+      "en": "Draws what c. 1000 adds to the Rivoalto islands of c. 840, which it draws again in memory with archipelago.py: about 29 ha of made ground round the places the research adds at c. 1000 and along Pietro Tribuno’s civitas strip and eastern Dorsoduro, kept out of the zones without houses before 1000; a Grand Canal narrowed to 58–84 m north of Rialto and 116–122 m to the south; the attested lakes grown and seeded ponds added; the San Gregorio and San Giorgio marshes; one salt-pan complex on the Luprio margin, three at Murano and the San Giorgio mill lake. It has its own seed and writes rivoalto-archipelago-c1000.json, leaving the c. 840 file unchanged.",
+      "it": "Disegna ciò che il 1000 circa aggiunge alle isole di Rivoalto dell’840 circa, che ridisegna in memoria con archipelago.py: circa 29 ha di terreni di riporto intorno ai luoghi che la ricerca aggiunge intorno al 1000 e lungo la fascia della civitas di Pietro Tribuno e Dorsoduro orientale, fuori dalle zone senza case prima del 1000; un Canal Grande ristretto a 58–84 m a nord di Rialto e a 116–122 m più a sud; i laghi attestati ingranditi e stagni aggiunti con un seme casuale; le barene di San Gregorio e di San Giorgio; un complesso di saline sul margine di Luprio, tre a Murano e il lago del mulino di San Giorgio. Ha un proprio seme e scrive rivoalto-archipelago-c1000.json, senza cambiare il file dell’840 circa."
+    },
+    "editions": [
+      "c1000"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [],
+    "licence": "MIT"
+  },
+  {
+    "path": "research/data/early-lagoon/rivoalto-archipelago-c1000.json",
+    "title": {
+      "en": "Rivoalto archipelago at c. 1000",
+      "it": "Arcipelago di Rivoalto intorno al 1000"
+    },
+    "summary": {
+      "en": "What archipelago_c1000.py adds to the islands of c. 840 for c. 1000: the made ground, the lakes and ponds, the narrower Grand Canal with its measuring points and widths, the San Gregorio and San Giorgio marshes, the San Giorgio church ground and mill lake, the salt-pan complexes of the Rialto group and Murano, and the discs where the research puts no houses before 1000, with the parameters that drew them. The terrain builder reads it for c. 1000. It inherits ODbL because the parish cores that place the patches derive from OpenStreetMap.",
+      "it": "Ciò che archipelago_c1000.py aggiunge alle isole dell’840 circa per il 1000 circa: i terreni di riporto, i laghi e gli stagni, il Canal Grande più stretto con i punti di misura e le larghezze, le barene di San Gregorio e di San Giorgio, il suolo della chiesa e il lago del mulino di San Giorgio, i complessi di saline del gruppo di Rialto e di Murano, e i dischi dove la ricerca esclude case prima del 1000, con i parametri che li hanno disegnati. Il generatore del terreno lo legge per il 1000 circa. È sotto ODbL perché i centri parrocchiali che collocano le aree derivano da OpenStreetMap."
+    },
+    "editions": [
+      "c1000"
+    ],
+    "areas": [
+      "rivoalto",
+      "northern-lagoon"
+    ],
+    "places": [],
+    "licence": "ODbL-1.0"
+  }
+]

@@ -1,5 +1,1356 @@
 {
   "area": "sant-erasmo",
-  "note": "The dated input of this island area for the city bake. Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md.",
-  "editions": {}
+  "note": "The dated input of this island area for the city bake. Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md. Evidence: research/notes/registers/islands-sant-erasmo.md.",
+  "sites": {
+    "forte-sant-andrea": {
+      "clearance": {"type": "Polygon", "coordinates": [[[12.38165, 45.4342333], [12.3816358, 45.4342524], [12.3816297, 45.4342483], [12.3815083, 45.4343397], [12.3814781, 45.4343915], [12.3816103, 45.4344788], [12.3816783, 45.4344575], [12.3817985, 45.4343671], [12.3818322, 45.4343423], [12.3818357, 45.4343412], [12.3818365, 45.4343884], [12.3818343, 45.434407], [12.3818781, 45.434583], [12.381888, 45.4346309], [12.3818979, 45.4347016], [12.3819006, 45.4347351], [12.381902, 45.4348215], [12.3818973, 45.4349298], [12.3825494, 45.4353491], [12.3823439, 45.4358339], [12.3824134, 45.4358808], [12.3826397, 45.43533], [12.381995, 45.4348957], [12.381998, 45.4348256], [12.3819989, 45.4347309], [12.3819902, 45.4346454], [12.3819721, 45.4345488], [12.3819469, 45.4344584], [12.3818898, 45.4343214], [12.3818878, 45.4343199], [12.3819304, 45.4342906], [12.3817297, 45.4341551], [12.3816825, 45.4341902], [12.381688, 45.4341938], [12.3815704, 45.4341748], [12.3814416, 45.4341565], [12.381315, 45.4341462], [12.3811625, 45.4341404], [12.3810512, 45.4341424], [12.3809447, 45.4341476], [12.3808822, 45.434153], [12.380277, 45.4337364], [12.3799905, 45.4338382], [12.3800135, 45.4338774], [12.3802914, 45.4337807], [12.3803046, 45.4337888], [12.3803077, 45.4337925], [12.3803089, 45.4337967], [12.3803071, 45.4338046], [12.3803174, 45.4338117], [12.3803009, 45.4338237], [12.3808527, 45.4342177], [12.3809973, 45.4342071], [12.3810537, 45.434204], [12.3811157, 45.434203], [12.3811663, 45.4342035], [12.3812948, 45.4342085], [12.3813828, 45.4342143], [12.3815182, 45.4342287], [12.381576, 45.4342366], [12.3816019, 45.4342338], [12.38165, 45.4342333]]]}
+    },
+    "tezon-grande": {
+      "clearance": {"type": "Polygon", "coordinates": [[[12.3858349, 45.4566005], [12.3857284, 45.4565631], [12.3856577, 45.4566609], [12.3851043, 45.4564574], [12.384965, 45.4566421], [12.3861747, 45.4570863], [12.3863138, 45.4569024], [12.3857623, 45.4566985], [12.3858349, 45.4566005]]]}
+    },
+    "torre-massimiliana": {
+      "clearance": {"type": "Polygon", "coordinates": [[[12.3932722, 45.4451568], [12.3932819, 45.4451642], [12.3933039, 45.4451431], [12.3933199, 45.4451197], [12.3933295, 45.4450955], [12.3933332, 45.4450642], [12.3933271, 45.4450387], [12.3933155, 45.4450138], [12.3932964, 45.4449917], [12.3932708, 45.4449724], [12.3932372, 45.4449543], [12.3931814, 45.4449403], [12.3931308, 45.4449361], [12.3930922, 45.4449413], [12.3930461, 45.4449534], [12.3930112, 45.4449727], [12.3929805, 45.4449965], [12.3929644, 45.445018], [12.3929534, 45.4450496], [12.3929499, 45.4450784], [12.3929532, 45.445096], [12.3929643, 45.4451191], [12.3929741, 45.4451167], [12.3930011, 45.445148], [12.393037, 45.4451734], [12.3930788, 45.4451894], [12.393121, 45.4451964], [12.3931583, 45.4451967], [12.3931937, 45.4451915], [12.3932239, 45.4451826], [12.3932542, 45.4451692], [12.3932722, 45.4451568]]]}
+    },
+    "ridotto-nuovo-casemate": {
+      "clearance": {"type": "Polygon", "coordinates": [[[12.4262958, 45.4719966], [12.4262859, 45.4719892], [12.4262725, 45.4719844], [12.4262582, 45.4719805], [12.4262414, 45.4719803], [12.4261875, 45.471993], [12.4261775, 45.4719749], [12.4261697, 45.4719672], [12.4261579, 45.471961], [12.4261378, 45.4719567], [12.4261227, 45.4719566], [12.4261062, 45.4719601], [12.4260904, 45.4719668], [12.42608, 45.4719777], [12.4260743, 45.4719902], [12.4260754, 45.4720019], [12.4260831, 45.4720201], [12.4260297, 45.4720336], [12.4260066, 45.4720516], [12.4260023, 45.4720666], [12.4260021, 45.4720785], [12.4260091, 45.4720893], [12.4260223, 45.4721005], [12.4260425, 45.4721084], [12.4260556, 45.4721103], [12.4260742, 45.4721085], [12.4262761, 45.4720602], [12.4262892, 45.4720545], [12.4263005, 45.4720455], [12.4263068, 45.4720359], [12.4263092, 45.4720272], [12.4263089, 45.4720177], [12.4263049, 45.4720069], [12.4262958, 45.4719966]]]}
+    },
+    "sant-erasmo-church": {
+      "clearance": {"type": "Polygon", "coordinates": [[[12.410452, 45.4589378], [12.4104849, 45.4589119], [12.4104767, 45.4589068], [12.4104922, 45.4588945], [12.4104287, 45.4588531], [12.4104093, 45.4588683], [12.4104022, 45.4588634], [12.4102996, 45.4589359], [12.4102292, 45.4589872], [12.410251, 45.4590028], [12.4102322, 45.4590163], [12.4102594, 45.4590341], [12.4101581, 45.4591087], [12.4101781, 45.4591215], [12.4101913, 45.4591317], [12.4103096, 45.4592061], [12.4103297, 45.4592202], [12.4105305, 45.4590736], [12.4105241, 45.4590696], [12.4105756, 45.4590313], [12.4105619, 45.4590215], [12.410579, 45.4590071], [12.4105564, 45.4589957], [12.4105609, 45.4589864], [12.4105594, 45.4589711], [12.4105515, 45.4589561], [12.4105362, 45.4589425], [12.4105201, 45.4589363], [12.4104971, 45.4589327], [12.4104747, 45.4589356], [12.4104564, 45.458941], [12.410452, 45.4589378]]]}
+    }
+  },
+  "editions": {
+    "1500": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        },
+        {
+          "id": "sant-andrea-tower",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.38182, 45.434325], [12.38181, 45.434359], [12.381783, 45.434389], [12.381741, 45.434408], [12.381692, 45.434415], [12.381643, 45.434408], [12.381601, 45.434389], [12.381574, 45.434359], [12.381564, 45.434325], [12.381574, 45.434291], [12.381601, 45.434261], [12.381643, 45.434242], [12.381692, 45.434235], [12.381741, 45.434242], [12.381783, 45.434261], [12.38181, 45.434291], [12.38182, 45.434325]]]},
+          "label": {
+            "en": "Sant’Andrea · fifteenth-century castle tower",
+            "it": "Sant’Andrea · torrione del Quattrocento"
+          },
+          "note": {
+            "en": "A castle tower of the fifteenth century stood on the islet in 1500: Sanmicheli’s fort, contracted in 1543, was raised on it and it survives in the fort’s central body (Wikipedia, after Davies and Hemsoll). No source gives its size, height or finish, so the locator marks the keep’s centre, where the central body stands today, and draws no building. Position and date C.",
+            "it": "Nel 1500 sull’isolotto sorgeva un torrione del Quattrocento: il forte di Sanmicheli, appaltato nel 1543, vi fu innalzato sopra e lo conserva nel corpo centrale (Wikipedia, da Davies e Hemsoll). Nessuna fonte ne dà dimensioni, altezza o finitura, perciò il localizzatore segna il centro del mastio, dove oggi sta il corpo centrale, e non disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-monastery",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.377328, 45.4357], [12.377318, 45.435734], [12.377291, 45.435764], [12.377249, 45.435783], [12.3772, 45.43579], [12.377151, 45.435783], [12.377109, 45.435764], [12.377082, 45.435734], [12.377072, 45.4357], [12.377082, 45.435666], [12.377109, 45.435636], [12.377151, 45.435617], [12.3772, 45.43561], [12.377249, 45.435617], [12.377291, 45.435636], [12.377318, 45.435666], [12.377328, 45.4357]]]},
+          "label": {
+            "en": "La Certosa · the Carthusian monastery",
+            "it": "La Certosa · il monastero certosino"
+          },
+          "note": {
+            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. No plan is open and Denaix is not traced, so no building is drawn. Position and date C.",
+            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Nessuna pianta è aperta e Denaix non è ricalcato, perciò non si disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        },
+        {
+          "id": "lazzaretto-nuovo",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.386648, 45.45662], [12.386638, 45.456654], [12.386611, 45.456684], [12.386569, 45.456703], [12.38652, 45.45671], [12.386471, 45.456703], [12.386429, 45.456684], [12.386402, 45.456654], [12.386392, 45.45662], [12.386402, 45.456586], [12.386429, 45.456556], [12.386471, 45.456537], [12.38652, 45.45653], [12.386569, 45.456537], [12.386611, 45.456556], [12.386638, 45.456586], [12.386648, 45.45662]]]},
+          "label": {
+            "en": "Lazzaretto Nuovo · the quarantine station",
+            "it": "Lazzaretto Nuovo · il lazzaretto"
+          },
+          "note": {
+            "en": "A Senate decree of 1468 made the island a quarantine station for sailors and goods (Wikipedia; Lazzaretti Veneziani). Visentini’s plate of 1735–38 shows its enclosure wall, long ranges, a three-storey house and two pavilions, but no source ties them to a present outline except the Tezon Grande, which stands from c. 1729 as its own model. The locator marks the island and draws no building. Position and date C.",
+            "it": "Un decreto del Senato del 1468 fece dell’isola un lazzaretto per marinai e merci (Wikipedia; Lazzaretti Veneziani). La lastra di Visentini del 1735–38 ne mostra il muro di cinta, i lunghi corpi, una casa di tre piani e due padiglioni, ma nessuna fonte li lega a una sagoma odierna tranne il Tezon Grande, che dal 1729 circa è disegnato come modello proprio. Il localizzatore segna l’isola e non disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        },
+        {
+          "id": "old-parish-church",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.387496, 45.454014], [12.387486, 45.454048], [12.387459, 45.454078], [12.387417, 45.454097], [12.387368, 45.454104], [12.387319, 45.454097], [12.387277, 45.454078], [12.38725, 45.454048], [12.38724, 45.454014], [12.38725, 45.45398], [12.387277, 45.45395], [12.387319, 45.453931], [12.387368, 45.453924], [12.387417, 45.453931], [12.387459, 45.45395], [12.387486, 45.45398], [12.387496, 45.454014]]]},
+          "label": {
+            "en": "Sant’Erasmo · the old parish church",
+            "it": "Sant’Erasmo · la vecchia chiesa parrocchiale"
+          },
+          "note": {
+            "en": "The church of Santi Erme ed Erasmo, rebuilt in 1120, stood at the island’s north-west tip facing the Lazzaretto Nuovo until its demolition in 1813 (regional record; Wikipedia, after Crovato). Its own site is not located, so the locator stands at the north-west tip, 40 m inside the shore nearest the Lazzaretto, and draws no building. Position and date C.",
+            "it": "La chiesa dei Santi Erme ed Erasmo, ricostruita nel 1120, sorgeva sulla punta nord-ovest dell’isola, verso il Lazzaretto Nuovo, fino alla demolizione del 1813 (scheda regionale; Wikipedia, da Crovato). Il sito preciso non è localizzato, perciò il localizzatore sta sulla punta nord-ovest, 40 m dentro la riva più vicina al Lazzaretto, e non disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        }
+      ],
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-barbari-1500",
+          "title": "Jacopo de' Barbari, Venetie MD (1500), Minneapolis Institute of Art copy",
+          "url": "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-corner-1758",
+          "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia e di Torcello (1758), p. 62",
+          "url": "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up"
+        },
+        {
+          "id": "se-wiki-forte",
+          "title": "Wikipedia (it), Forte di Sant'Andrea",
+          "url": "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-wiki-santerasmo",
+          "title": "Wikipedia (it), Sant'Erasmo (Venezia)",
+          "url": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+        },
+        {
+          "id": "se-crv-church",
+          "title": "Regione del Veneto, heritage record of the church of Sant'Erasmo, CRV-A_0001718 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "No view or plan of 1500 examined shows these islands: de’ Barbari’s woodcut ends at Sant’Elena. The documents place the Carthusian monastery on the Certosa, the lazzaretto of 1468, the fifteenth-century castle tower at Sant’Andrea and the old parish church at Sant’Erasmo’s north-west tip, but none fixes a footprint, so each is a site locator that draws no building. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held.",
+        "it": "Nessuna veduta o pianta del 1500 esaminata mostra queste isole: la xilografia di de’ Barbari termina a Sant’Elena. I documenti collocano il monastero certosino alla Certosa, il lazzaretto del 1468, il torrione quattrocentesco a Sant’Andrea e la vecchia chiesa parrocchiale sulla punta nord-ovest di Sant’Erasmo, ma nessuno ne fissa il sedime, perciò ciascuno è un localizzatore che non disegna alcun edificio. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso."
+      }
+    },
+    "c1729": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        },
+        {
+          "id": "certosa-monastery",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.377328, 45.4357], [12.377318, 45.435734], [12.377291, 45.435764], [12.377249, 45.435783], [12.3772, 45.43579], [12.377151, 45.435783], [12.377109, 45.435764], [12.377082, 45.435734], [12.377072, 45.4357], [12.377082, 45.435666], [12.377109, 45.435636], [12.377151, 45.435617], [12.3772, 45.43561], [12.377249, 45.435617], [12.377291, 45.435636], [12.377318, 45.435666], [12.377328, 45.4357]]]},
+          "label": {
+            "en": "La Certosa · the Carthusian monastery",
+            "it": "La Certosa · il monastero certosino"
+          },
+          "note": {
+            "en": "The Carthusians held the Certosa from 1424 and built their cells around a great cloister from 1430; the church was restored in 1490–1505 (Wikipedia; Corner, 1758). Visentini’s plate of 1735–38 shows the church, bell tower and cells, and Denaix’s survey of 1809–1811 draws the monastery at the island’s east end on the waterfront facing Sant’Andrea, where the locator stands. No plan is open and Denaix is not traced, so no building is drawn. Position and date C.",
+            "it": "I certosini tennero la Certosa dal 1424 e dal 1430 costruirono le celle attorno a un grande chiostro; la chiesa fu restaurata nel 1490–1505 (Wikipedia; Corner, 1758). La lastra di Visentini del 1735–38 mostra la chiesa, il campanile e le celle, e il rilievo di Denaix del 1809–1811 disegna il monastero all’estremità est dell’isola, sulla riva verso Sant’Andrea, dove sta il localizzatore. Nessuna pianta è aperta e Denaix non è ricalcato, perciò non si disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        },
+        {
+          "id": "lazzaretto-nuovo",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.386648, 45.45662], [12.386638, 45.456654], [12.386611, 45.456684], [12.386569, 45.456703], [12.38652, 45.45671], [12.386471, 45.456703], [12.386429, 45.456684], [12.386402, 45.456654], [12.386392, 45.45662], [12.386402, 45.456586], [12.386429, 45.456556], [12.386471, 45.456537], [12.38652, 45.45653], [12.386569, 45.456537], [12.386611, 45.456556], [12.386638, 45.456586], [12.386648, 45.45662]]]},
+          "label": {
+            "en": "Lazzaretto Nuovo · the quarantine station",
+            "it": "Lazzaretto Nuovo · il lazzaretto"
+          },
+          "note": {
+            "en": "A Senate decree of 1468 made the island a quarantine station for sailors and goods (Wikipedia; Lazzaretti Veneziani). Visentini’s plate of 1735–38 shows its enclosure wall, long ranges, a three-storey house and two pavilions, but no source ties them to a present outline except the Tezon Grande, which stands from c. 1729 as its own model. The locator marks the island and draws no building. Position and date C.",
+            "it": "Un decreto del Senato del 1468 fece dell’isola un lazzaretto per marinai e merci (Wikipedia; Lazzaretti Veneziani). La lastra di Visentini del 1735–38 ne mostra il muro di cinta, i lunghi corpi, una casa di tre piani e due padiglioni, ma nessuna fonte li lega a una sagoma odierna tranne il Tezon Grande, che dal 1729 circa è disegnato come modello proprio. Il localizzatore segna l’isola e non disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        },
+        {
+          "id": "old-parish-church",
+          "kind": "site-locator",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.387496, 45.454014], [12.387486, 45.454048], [12.387459, 45.454078], [12.387417, 45.454097], [12.387368, 45.454104], [12.387319, 45.454097], [12.387277, 45.454078], [12.38725, 45.454048], [12.38724, 45.454014], [12.38725, 45.45398], [12.387277, 45.45395], [12.387319, 45.453931], [12.387368, 45.453924], [12.387417, 45.453931], [12.387459, 45.45395], [12.387486, 45.45398], [12.387496, 45.454014]]]},
+          "label": {
+            "en": "Sant’Erasmo · the old parish church",
+            "it": "Sant’Erasmo · la vecchia chiesa parrocchiale"
+          },
+          "note": {
+            "en": "The church of Santi Erme ed Erasmo, rebuilt in 1120, stood at the island’s north-west tip facing the Lazzaretto Nuovo until its demolition in 1813 (regional record; Wikipedia, after Crovato). Its own site is not located, so the locator stands at the north-west tip, 40 m inside the shore nearest the Lazzaretto, and draws no building. Position and date C.",
+            "it": "La chiesa dei Santi Erme ed Erasmo, ricostruita nel 1120, sorgeva sulla punta nord-ovest dell’isola, verso il Lazzaretto Nuovo, fino alla demolizione del 1813 (scheda regionale; Wikipedia, da Crovato). Il sito preciso non è localizzato, perciò il localizzatore sta sulla punta nord-ovest, 40 m dentro la riva più vicina al Lazzaretto, e non disegna alcun edificio. Posizione e data C."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "N",
+            "height": "N",
+            "roof": "N",
+            "appearance": "N",
+            "date": "C"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "visentini-view",
+        "tezon-grande": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-visentini-lazzaretto",
+          "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+          "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+        },
+        {
+          "id": "se-visentini-certosa",
+          "title": "Antonio Visentini, Isolario Veneto, plate I, Isola della Certosa (1735–38), ETH Zürich 2014.373.5",
+          "url": "https://e-gs.ethz.ch/de/collection/item/54487/"
+        },
+        {
+          "id": "se-visentini-andrea",
+          "title": "Antonio Visentini, Isolario Veneto, plate II, Isola del Castello di S. Andrea (1735–38), ETH Zürich 2014.373.6",
+          "url": "https://e-gs.ethz.ch/de/collection/item/54488/"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-ughi-1729",
+          "title": "Lodovico Ughi, Iconografica rappresentatione della inclita città di Venezia (1729), Library of Congress",
+          "url": "https://www.loc.gov/item/2006629148/"
+        },
+        {
+          "id": "se-denaix-29",
+          "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+          "url": "https://phaidra.unipd.it/detail/o:329331"
+        },
+        {
+          "id": "se-crv-church",
+          "title": "Regione del Veneto, heritage record of the church of Sant'Erasmo, CRV-A_0001718 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "Ughi’s plan of 1729 stops at the Punta di Sant’Antonio. Visentini’s plates of 1735–38 show the Certosa, the Sant’Andrea fort and the Lazzaretto Nuovo at B for their own date, C carried to c. 1729, but give no footprints. The Tezon Grande, whose merchants’ inscriptions of 1593 are on the standing building, is drawn as its own model; the Certosa monastery, the lazzaretto’s other buildings and the old parish church are site locators. The farms of Sant’Erasmo and the Vignole are held, since the maps of 1691 and 1777 that describe them were not seen, and no fort stood on Sant’Erasmo or the Vignole. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held.",
+        "it": "La pianta di Ughi del 1729 si ferma alla Punta di Sant’Antonio. Le lastre di Visentini del 1735–38 mostrano la Certosa, il forte di Sant’Andrea e il Lazzaretto Nuovo in B per la propria data, C se riportate al 1729 circa, ma non danno sedimi. Il Tezon Grande, le cui iscrizioni di mercanti del 1593 sono sull’edificio esistente, è disegnato come modello proprio; il monastero della Certosa, gli altri edifici del lazzaretto e la vecchia chiesa parrocchiale sono localizzatori. I poderi di Sant’Erasmo e delle Vignole restano in sospeso, perché le mappe del 1691 e del 1777 che li descrivono non sono state viste, e nessun forte sorgeva a Sant’Erasmo o alle Vignole. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso."
+      }
+    },
+    "1846": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "sea-front",
+        "tezon-grande": "standing",
+        "torre-massimiliana": "standing",
+        "ridotto-nuovo-casemate": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-visentini-lazzaretto",
+          "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+          "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+        },
+        {
+          "id": "se-crv-torre",
+          "title": "Regione del Veneto, heritage record of the Torre Massimiliana, CRV-A_0001724 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-wiki-torre",
+          "title": "Wikipedia (it), Torre Massimiliana (laguna veneta)",
+          "url": "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)"
+        },
+        {
+          "id": "se-osm-torre",
+          "title": "OpenStreetMap, Torre Massimiliana, relation 17583412 v4",
+          "url": "https://www.openstreetmap.org/relation/17583412/history/4"
+        },
+        {
+          "id": "se-crv-ridotto-nuovo",
+          "title": "Regione del Veneto, heritage record of the Ridotto Sant'Erasmo Nuovo, CRV-A_0001741 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-forti",
+          "title": "F'Orti, Fortificazioni di Sant'Erasmo",
+          "url": "https://santerasmo.it/it/fortificazioni"
+        },
+        {
+          "id": "se-osm-ridotto",
+          "title": "OpenStreetMap, Ridotto Sant'Erasmo, way 177046738 v4",
+          "url": "https://www.openstreetmap.org/way/177046738/history/4"
+        },
+        {
+          "id": "se-edifici-2022",
+          "title": "Regione del Veneto, Edifici del Veneto over the area (layer of February 2022, outlines updated 2010)",
+          "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000"
+        },
+        {
+          "id": "se-denaix-29",
+          "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+          "url": "https://phaidra.unipd.it/detail/o:329331"
+        },
+        {
+          "id": "se-molmenti-49",
+          "title": "Molmenti and Mantovani, Le isole della Laguna veneta (1910), p. 49",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n56/mode/1up"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-mose-1897",
+          "title": "The Lido inlet in 1897–1901, map labelled 1897–1901 – Magistrato (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "The cadastre’s island sheets of the 1840s are the survey for this edition, but nothing read on them may enter the bake until the archive’s clearance covers them, so the edition rests on open sources. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. ",
+        "it": "I fogli insulari del catasto degli anni Quaranta dell’Ottocento sono il rilievo di questa edizione, ma nulla di quanto vi si legge può entrare nell’elaborazione finché l’autorizzazione dell’archivio non li copre, perciò l’edizione poggia su fonti aperte. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. "
+      }
+    },
+    "c1863": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "sea-front",
+        "tezon-grande": "standing",
+        "torre-massimiliana": "standing",
+        "ridotto-nuovo-casemate": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-visentini-lazzaretto",
+          "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+          "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+        },
+        {
+          "id": "se-crv-torre",
+          "title": "Regione del Veneto, heritage record of the Torre Massimiliana, CRV-A_0001724 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-wiki-torre",
+          "title": "Wikipedia (it), Torre Massimiliana (laguna veneta)",
+          "url": "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)"
+        },
+        {
+          "id": "se-osm-torre",
+          "title": "OpenStreetMap, Torre Massimiliana, relation 17583412 v4",
+          "url": "https://www.openstreetmap.org/relation/17583412/history/4"
+        },
+        {
+          "id": "se-crv-ridotto-nuovo",
+          "title": "Regione del Veneto, heritage record of the Ridotto Sant'Erasmo Nuovo, CRV-A_0001741 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-forti",
+          "title": "F'Orti, Fortificazioni di Sant'Erasmo",
+          "url": "https://santerasmo.it/it/fortificazioni"
+        },
+        {
+          "id": "se-osm-ridotto",
+          "title": "OpenStreetMap, Ridotto Sant'Erasmo, way 177046738 v4",
+          "url": "https://www.openstreetmap.org/way/177046738/history/4"
+        },
+        {
+          "id": "se-edifici-2022",
+          "title": "Regione del Veneto, Edifici del Veneto over the area (layer of February 2022, outlines updated 2010)",
+          "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000"
+        },
+        {
+          "id": "se-denaix-29",
+          "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+          "url": "https://phaidra.unipd.it/detail/o:329331"
+        },
+        {
+          "id": "se-molmenti-49",
+          "title": "Molmenti and Mantovani, Le isole della Laguna veneta (1910), p. 49",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n56/mode/1up"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-mose-1897",
+          "title": "The Lido inlet in 1897–1901, map labelled 1897–1901 – Magistrato (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "The 1846 state is carried forward at C. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The battery of 1859–64 is held, since no open source locates it, and the Censo stabile attivato maps, which record building changes until 1868, were not consulted.",
+        "it": "Lo stato del 1846 è riportato in avanti in C. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. La batteria del 1859–64 resta in sospeso, perché nessuna fonte aperta la localizza, e le mappe del Censo stabile attivato, che registrano i cambiamenti dei fabbricati fino al 1868, non sono state consultate."
+      }
+    },
+    "c1886": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "sea-front",
+        "tezon-grande": "standing",
+        "torre-massimiliana": "standing",
+        "ridotto-nuovo-casemate": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-visentini-lazzaretto",
+          "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+          "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+        },
+        {
+          "id": "se-crv-torre",
+          "title": "Regione del Veneto, heritage record of the Torre Massimiliana, CRV-A_0001724 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-wiki-torre",
+          "title": "Wikipedia (it), Torre Massimiliana (laguna veneta)",
+          "url": "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)"
+        },
+        {
+          "id": "se-osm-torre",
+          "title": "OpenStreetMap, Torre Massimiliana, relation 17583412 v4",
+          "url": "https://www.openstreetmap.org/relation/17583412/history/4"
+        },
+        {
+          "id": "se-crv-ridotto-nuovo",
+          "title": "Regione del Veneto, heritage record of the Ridotto Sant'Erasmo Nuovo, CRV-A_0001741 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-forti",
+          "title": "F'Orti, Fortificazioni di Sant'Erasmo",
+          "url": "https://santerasmo.it/it/fortificazioni"
+        },
+        {
+          "id": "se-osm-ridotto",
+          "title": "OpenStreetMap, Ridotto Sant'Erasmo, way 177046738 v4",
+          "url": "https://www.openstreetmap.org/way/177046738/history/4"
+        },
+        {
+          "id": "se-edifici-2022",
+          "title": "Regione del Veneto, Edifici del Veneto over the area (layer of February 2022, outlines updated 2010)",
+          "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000"
+        },
+        {
+          "id": "se-denaix-29",
+          "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+          "url": "https://phaidra.unipd.it/detail/o:329331"
+        },
+        {
+          "id": "se-molmenti-49",
+          "title": "Molmenti and Mantovani, Le isole della Laguna veneta (1910), p. 49",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n56/mode/1up"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-mose-1897",
+          "title": "The Lido inlet in 1897–1901, map labelled 1897–1901 – Magistrato (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "The 1846 state is carried forward at C. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. The inlet jetties were built after the 1878 map and stood by 1897–1901; their state in c. 1886 is held. The IGM sheet of 1887 is the survey still to find.",
+        "it": "Lo stato del 1846 è riportato in avanti in C. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Le dighe della bocca furono costruite dopo la mappa del 1878 ed esistevano nel 1897–1901; il loro stato nel 1886 circa resta in sospeso. La tavoletta IGM del 1887 è il rilievo ancora da trovare."
+      }
+    },
+    "1913": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        },
+        {
+          "id": "seaward-shore",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.391498, 45.445223], [12.392546, 45.444983], [12.395375, 45.445601], [12.399201, 45.44674], [12.400522, 45.447233], [12.400618, 45.447364], [12.405004, 45.448871], [12.405006, 45.449138], [12.405546, 45.449846], [12.406027, 45.450188], [12.406185, 45.450518], [12.408299, 45.451496], [12.410349, 45.452721], [12.414083, 45.454751], [12.417404, 45.457323], [12.420317, 45.458367], [12.421089, 45.458815], [12.421198, 45.4591], [12.420375, 45.460189], [12.421711, 45.46119], [12.421932, 45.461261], [12.421874, 45.461378], [12.422045, 45.461436], [12.423463, 45.463016], [12.423973, 45.463433], [12.42396, 45.463526], [12.42409, 45.463516], [12.424061, 45.463586], [12.426551, 45.465751], [12.426591, 45.465901], [12.426737, 45.465913], [12.427229, 45.46637], [12.427463, 45.466847], [12.427055, 45.467515], [12.427255, 45.468171], [12.427704, 45.468625], [12.42765, 45.46874], [12.427982, 45.468854], [12.428169, 45.469367], [12.428258, 45.469359], [12.428885, 45.470057], [12.429197, 45.470605], [12.429573, 45.470816], [12.430163, 45.471383], [12.430176, 45.471544], [12.429781, 45.471994], [12.430171, 45.471819], [12.430792, 45.471179], [12.430887, 45.470875], [12.430298, 45.470306], [12.429923, 45.4701], [12.429609, 45.469547], [12.428986, 45.468855], [12.428897, 45.468865], [12.428707, 45.468345], [12.428376, 45.468235], [12.428426, 45.468113], [12.427979, 45.467662], [12.427779, 45.467005], [12.428187, 45.466338], [12.427954, 45.465862], [12.427465, 45.465407], [12.427315, 45.465392], [12.427274, 45.465241], [12.424781, 45.463073], [12.42481, 45.463004], [12.424691, 45.463023], [12.424692, 45.462919], [12.424188, 45.462507], [12.42277, 45.460928], [12.422595, 45.460866], [12.422653, 45.46075], [12.422436, 45.460682], [12.421098, 45.459677], [12.421922, 45.458591], [12.421813, 45.458306], [12.421042, 45.457858], [12.418128, 45.456814], [12.414807, 45.454242], [12.411073, 45.452212], [12.409023, 45.450986], [12.406908, 45.450008], [12.406751, 45.449679], [12.40627, 45.449337], [12.405729, 45.448627], [12.405723, 45.448361], [12.401334, 45.446853], [12.401247, 45.446724], [12.399925, 45.446231], [12.3961, 45.445092], [12.39306, 45.444476], [12.391774, 45.444783], [12.391498, 45.445223]]]},
+          "label": {
+            "en": "Sant’Erasmo · seaward shore, a placeholder",
+            "it": "Sant’Erasmo · riva verso mare, segnaposto"
+          },
+          "note": {
+            "en": "Before the inlet jetties, built between the 1878 and 1897–1901 maps, Sant’Erasmo’s south-east shore faced the open sea, and the 1878 map draws two dated shorelines along it. That map and its successor are published only by the MOSE site, whose terms reserve all rights, so no shoreline is derived from them (gap sant-erasmo-build-shore-reuse). The ground within 80 m of today’s south-east shore stands in as a placeholder: the island is there, so position is C, but the shoreline itself is D until an open dated map or survey gives it.",
+            "it": "Prima delle dighe della bocca, costruite tra la mappa del 1878 e quella del 1897–1901, la riva sud-est di Sant’Erasmo dava sul mare aperto, e la mappa del 1878 vi disegna due linee di riva datate. Quella mappa e la successiva sono pubblicate solo dal sito del MOSE, che riserva tutti i diritti, perciò non se ne ricava alcuna linea di riva (lacuna sant-erasmo-build-shore-reuse). Il suolo entro 80 m dalla riva sud-est odierna funge da segnaposto: l’isola c’è, perciò la posizione è C, ma la linea di riva è D finché una carta o un rilievo datato e aperto non la dia."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "photographed",
+        "tezon-grande": "standing",
+        "torre-massimiliana": "standing",
+        "ridotto-nuovo-casemate": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-visentini-lazzaretto",
+          "title": "Antonio Visentini, Isolario Veneto, plate XIII, Isola del Lazzaretto Nuovo (1735–38), ETH Zürich 2014.373.17",
+          "url": "https://e-gs.ethz.ch/de/collection/item/55483/"
+        },
+        {
+          "id": "se-crv-torre",
+          "title": "Regione del Veneto, heritage record of the Torre Massimiliana, CRV-A_0001724 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-wiki-torre",
+          "title": "Wikipedia (it), Torre Massimiliana (laguna veneta)",
+          "url": "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)"
+        },
+        {
+          "id": "se-osm-torre",
+          "title": "OpenStreetMap, Torre Massimiliana, relation 17583412 v4",
+          "url": "https://www.openstreetmap.org/relation/17583412/history/4"
+        },
+        {
+          "id": "se-crv-ridotto-nuovo",
+          "title": "Regione del Veneto, heritage record of the Ridotto Sant'Erasmo Nuovo, CRV-A_0001741 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-forti",
+          "title": "F'Orti, Fortificazioni di Sant'Erasmo",
+          "url": "https://santerasmo.it/it/fortificazioni"
+        },
+        {
+          "id": "se-osm-ridotto",
+          "title": "OpenStreetMap, Ridotto Sant'Erasmo, way 177046738 v4",
+          "url": "https://www.openstreetmap.org/way/177046738/history/4"
+        },
+        {
+          "id": "se-edifici-2022",
+          "title": "Regione del Veneto, Edifici del Veneto over the area (layer of February 2022, outlines updated 2010)",
+          "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000"
+        },
+        {
+          "id": "se-denaix-29",
+          "title": "A. Denaix, Carta topografica idrografica militare della Laguna di Venezia, sheet 29 (1809–1811)",
+          "url": "https://phaidra.unipd.it/detail/o:329331"
+        },
+        {
+          "id": "se-molmenti-49",
+          "title": "Molmenti and Mantovani, Le isole della Laguna veneta (1910), p. 49",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n56/mode/1up"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-mose-1878",
+          "title": "The Lido inlet in 1878, map labelled 1878 – Marcon (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg"
+        },
+        {
+          "id": "se-mose-1897",
+          "title": "The Lido inlet in 1897–1901, map labelled 1897–1901 – Magistrato (MOSE Venezia)",
+          "url": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+        },
+        {
+          "id": "se-molmenti-47",
+          "title": "Molmenti and Mantovani (1910), p. 47, photograph of the Sant'Andrea fort",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n54/mode/1up"
+        },
+        {
+          "id": "se-molmenti-139",
+          "title": "Molmenti and Mantovani (1910), p. 139, photograph of the Vignole landing",
+          "url": "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "The 1846 state is carried forward at C. The Tezon Grande, the Torre Massimiliana (1843–44) and the Ridotto Nuovo’s casemate (1832–33) are drawn as their own models, graded each on its sources. The Certosa, handed to the military in 1810 and then demolished at a date no open source fixes, is held; so are the lost works, churches and farms, which no open source locates. Denaix’s sheet 29 (1809–1811) is a presence check only. No ordinary building is drawn: no open source of this edition ties a farm, house or work to a present outline, so every outline is held, and the ordinary fabric is graded D. The seaward shore is today’s, a D placeholder: the inlet maps of 1878 and 1897–1901 that show it cannot be reused. The jetties, outside this area’s ground, are held. No open dated source shows the jetties or the sand spit off the shore in 1913, so they are held. Molmenti and Mantovani’s photographs, published in 1910, show the Sant’Andrea fort and the Vignole landing; the landing’s house, church and boathouse are not located, so they are held, as are the range-finder towers and the Guardia di Finanza barracks.",
+        "it": "Lo stato del 1846 è riportato in avanti in C. Il Tezon Grande, la Torre Massimiliana (1843–44) e la casamatta del Ridotto Nuovo (1832–33) sono disegnati come modelli propri, ciascuno con i gradi delle sue fonti. La Certosa, consegnata al militare nel 1810 e poi demolita in una data che nessuna fonte aperta fissa, resta in sospeso; così le opere, le chiese e i poderi scomparsi, che nessuna fonte aperta localizza. Il foglio 29 di Denaix (1809–1811) vale solo come verifica di presenza. Nessun edificio ordinario è disegnato: nessuna fonte aperta di questa edizione lega un podere, una casa o un’opera a una sagoma odierna, perciò ogni sagoma resta in sospeso e il tessuto ordinario ha grado D. La riva verso mare è quella odierna, un segnaposto D: le mappe della bocca del 1878 e del 1897–1901 che la mostrano non si possono riusare. Le dighe, fuori dal suolo di quest’area, restano in sospeso. Nessuna fonte aperta datata mostra le dighe o la lingua di sabbia davanti alla riva nel 1913, perciò restano in sospeso. Le fotografie di Molmenti e Mantovani, pubblicate nel 1910, mostrano il forte di Sant’Andrea e l’approdo delle Vignole; la casa, la chiesa e la cavana dell’approdo non sono localizzate, perciò restano in sospeso, come le torri telemetriche e la caserma della Guardia di Finanza."
+      }
+    },
+    "1997": {
+      "surfaces": [
+        {
+          "id": "certosa-ground",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3738114, 45.4320889], [12.3739189, 45.4327076], [12.3746208, 45.4330825], [12.3751284, 45.4336742], [12.3751832, 45.4337525], [12.3755272, 45.433747], [12.3757291, 45.4338072], [12.3758806, 45.4339312], [12.3767187, 45.4341225], [12.3772589, 45.4343032], [12.3776224, 45.4344556], [12.377991, 45.4346433], [12.3782384, 45.4348276], [12.3785009, 45.4351429], [12.3786827, 45.4354476], [12.3787332, 45.4356169], [12.378701, 45.4357622], [12.3786225, 45.4359376], [12.378519, 45.4361155], [12.3783262, 45.4362608], [12.3781262, 45.4363778], [12.3780543, 45.4363783], [12.3779856, 45.4363585], [12.377847, 45.4361876], [12.3775429, 45.4363132], [12.3776424, 45.436461], [12.3776437, 45.4365181], [12.3776055, 45.4365586], [12.3770067, 45.4367663], [12.3761954, 45.4371048], [12.3752976, 45.4375251], [12.375219, 45.4374229], [12.3750385, 45.4374593], [12.374926, 45.4374357], [12.3748392, 45.4373169], [12.3736936, 45.4354595], [12.3735974, 45.4350985], [12.3711191, 45.4340084], [12.3681269, 45.4327919], [12.3679949, 45.4326926], [12.3678415, 45.4321635], [12.3680593, 45.4321204], [12.368594, 45.4318412], [12.3687878, 45.4316774], [12.3689265, 45.4315977], [12.3695548, 45.4312982], [12.3696874, 45.4312977], [12.3700797, 45.4313286], [12.3718153, 45.4315772], [12.3718592, 45.4315626], [12.3718765, 45.4315864], [12.3733492, 45.4317977], [12.3735926, 45.4318632], [12.3736157, 45.4320552], [12.3738114, 45.4320889]]]},
+          "label": {
+            "en": "Ground of the Certosa",
+            "it": "Suolo della Certosa"
+          },
+          "note": {
+            "en": "The Certosa's ground is drawn on today's island outline, OpenStreetMap way 23077631 version 31. The documents date a priory here from 1199, Visentini's plate of 1735–38 shows the monastery and Denaix's survey of 1809–1811 the island with its monastery, fields and vineyards, so the island's presence and position are C. No open dated source gives its shoreline: Denaix cannot be traced while its reuse is open, and land is reported reclaimed after 1485, so the outline is D. The ground carries no building, since the monastery's footprint is held and no present outline on the island is drawn before Today.",
+            "it": "Il suolo della Certosa è disegnato sul contorno odierno dell'isola, elemento OpenStreetMap 23077631, versione 31. I documenti datano qui un priorato dal 1199, la lastra di Visentini del 1735–38 mostra il monastero e il rilievo di Denaix del 1809–1811 l'isola con il monastero, i campi e le vigne, perciò presenza e posizione dell'isola sono C. Nessuna fonte aperta datata ne dà la linea di riva: Denaix non si può ricalcare finché il riuso resta aperto, e si riferiscono terreni bonificati dopo il 1485, perciò il contorno è D. Il suolo non porta edifici: il sedime del monastero resta in sospeso e nessuna sagoma odierna dell'isola è disegnata prima di Oggi."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "certosa-marina-flats",
+          "kind": "land",
+          "geometry": {"type": "Polygon", "coordinates": [[[12.3737238, 45.4377882], [12.3736895, 45.4376409], [12.3730294, 45.4365892], [12.3723667, 45.4355591], [12.3720214, 45.4351861], [12.371518, 45.4347211], [12.3713341, 45.4345523], [12.3711239, 45.4343792], [12.3711773, 45.4343064], [12.3710386, 45.4342471], [12.3704115, 45.4339701], [12.3699584, 45.4337874], [12.3691984, 45.4334921], [12.3685117, 45.4333067], [12.3679565, 45.4331138], [12.3678157, 45.4330394], [12.3677205, 45.4329623], [12.3676743, 45.4328867], [12.3676135, 45.4327814], [12.3675654, 45.4326437], [12.3674558, 45.4323773], [12.367395, 45.4322274], [12.3672721, 45.4320296], [12.3671271, 45.4319851], [12.3668847, 45.4320206], [12.3666828, 45.432141], [12.3665136, 45.4323412], [12.366342, 45.4325893], [12.36614, 45.4328567], [12.3659759, 45.433188], [12.3660239, 45.4333209], [12.3660915, 45.4334052], [12.3662071, 45.4335164], [12.366106, 45.4336619], [12.3668249, 45.4342868], [12.367769, 45.4347234], [12.369035, 45.4354913], [12.3698933, 45.4363948], [12.3699684, 45.437061], [12.3699094, 45.4374111], [12.3699898, 45.4376445], [12.3703225, 45.4379945], [12.3706121, 45.4381263], [12.370655, 45.4383069], [12.3710306, 45.4384575], [12.3715281, 45.438529], [12.3722621, 45.438423], [12.3712867, 45.438704], [12.370525, 45.4388602], [12.3696452, 45.4389449], [12.3692161, 45.438928], [12.3692054, 45.4388903], [12.3691732, 45.4388489], [12.3687065, 45.4386193], [12.3681807, 45.4380961], [12.3675102, 45.4371212], [12.3667055, 45.4357172], [12.366389, 45.4348551], [12.3660591, 45.4337258], [12.3661503, 45.4335376], [12.3661235, 45.433515], [12.3660511, 45.4335357], [12.3659704, 45.4337067], [12.3662547, 45.4348849], [12.3665283, 45.4357319], [12.367333, 45.4371736], [12.368041, 45.4381975], [12.3685453, 45.438683], [12.3689959, 45.4389653], [12.3696396, 45.4389841], [12.3705301, 45.4388938], [12.3712919, 45.4387395], [12.3722786, 45.438448], [12.3727916, 45.4382553], [12.3732267, 45.4380798], [12.3734999, 45.4379818], [12.3735942, 45.4379167], [12.3736636, 45.4378699], [12.3737238, 45.4377882]]]},
+          "label": {
+            "en": "La Certosa · breakwater and flats, a placeholder",
+            "it": "La Certosa · frangiflutti e barene, segnaposto"
+          },
+          "note": {
+            "en": "North-west of the Certosa, inside the Vento di Venezia marina, OpenStreetMap maps a curved breakwater (way 793222645) round a pond, with a tidal flat (way 172687490) and a mud flat (way 694043791). No open source dates any of them. The breakwater may belong to the restoration and marina works of 1997–2004 (Wikipedia, La Certosa), but no source says so. So today’s ground stands in every edition as a placeholder graded D, as the island’s ground rather than the city’s paving (gap sant-erasmo-build-certosa-flats).",
+            "it": "A nord-ovest della Certosa, dentro la darsena Vento di Venezia, OpenStreetMap cartografa un frangiflutti curvo (elemento 793222645) attorno a uno specchio d’acqua, con una barena (elemento 172687490) e una velma (elemento 694043791). Nessuna fonte aperta ne data alcuno. Il frangiflutti potrebbe appartenere ai lavori di restauro e della darsena del 1997–2004 (Wikipedia, La Certosa), ma nessuna fonte lo dice. Perciò il suolo odierno resta in ogni edizione come segnaposto di grado D, come suolo dell’isola e non come pavimentazione cittadina (lacuna sant-erasmo-build-certosa-flats)."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "D",
+            "date": "D"
+          }
+        }
+      ],
+      "landmarks": {
+        "forte-sant-andrea": "photographed",
+        "tezon-grande": "standing",
+        "torre-massimiliana": "standing",
+        "ridotto-nuovo-casemate": "standing",
+        "sant-erasmo-church": "standing"
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D",
+        "appearance": "D",
+        "date": "D"
+      },
+      "sources": [
+        {
+          "id": "se-iuav-1994-20-516",
+          "title": "IUAV aerial frame 1994venezia_20_516, 3 May 1994",
+          "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/73055?f=pjson"
+        },
+        {
+          "id": "se-iuav-1999-45-1287",
+          "title": "IUAV aerial frame 1999venetocent_45_1287, 31 August 1999",
+          "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86994?f=pjson"
+        },
+        {
+          "id": "se-iuav-1999-42-1212",
+          "title": "IUAV aerial frame 1999venetocent_42_1212, 31 August 1999",
+          "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86730?f=pjson"
+        },
+        {
+          "id": "se-iuav-1999-42-1214",
+          "title": "IUAV aerial frame 1999venetocent_42_1214, 31 August 1999",
+          "url": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86734?f=pjson"
+        },
+        {
+          "id": "se-crv-church",
+          "title": "Regione del Veneto, heritage record of the church of Sant'Erasmo, CRV-A_0001718 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-osm-church",
+          "title": "OpenStreetMap, Chiesa di Sant'Erasmo, way 141996824 v7",
+          "url": "https://www.openstreetmap.org/way/141996824/history/7"
+        },
+        {
+          "id": "se-crv-torre",
+          "title": "Regione del Veneto, heritage record of the Torre Massimiliana, CRV-A_0001724 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-osm-torre",
+          "title": "OpenStreetMap, Torre Massimiliana, relation 17583412 v4",
+          "url": "https://www.openstreetmap.org/relation/17583412/history/4"
+        },
+        {
+          "id": "se-crv-ridotto-nuovo",
+          "title": "Regione del Veneto, heritage record of the Ridotto Sant'Erasmo Nuovo, CRV-A_0001741 (ALEA, 1997)",
+          "url": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa"
+        },
+        {
+          "id": "se-osm-ridotto",
+          "title": "OpenStreetMap, Ridotto Sant'Erasmo, way 177046738 v4",
+          "url": "https://www.openstreetmap.org/way/177046738/history/4"
+        },
+        {
+          "id": "se-osm-tezon",
+          "title": "OpenStreetMap, Tezon Grande, way 141997401 v5",
+          "url": "https://www.openstreetmap.org/way/141997401/history/5"
+        },
+        {
+          "id": "se-wiki-lazzaretto",
+          "title": "Wikipedia (it), Lazzaretto Nuovo",
+          "url": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+        },
+        {
+          "id": "se-edifici-2022",
+          "title": "Regione del Veneto, Edifici del Veneto over the area (layer of February 2022, outlines updated 2010)",
+          "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000"
+        },
+        {
+          "id": "se-wiki-certosa",
+          "title": "Wikipedia (it), La Certosa",
+          "url": "https://it.wikipedia.org/wiki/La_Certosa"
+        },
+        {
+          "id": "se-osm-certosa",
+          "title": "OpenStreetMap, Isola La Certosa, way 23077631 v31",
+          "url": "https://www.openstreetmap.org/way/23077631/history/31"
+        },
+        {
+          "id": "se-osm-certosa-breakwater",
+          "title": "OpenStreetMap, La Certosa, breakwater, way 793222645 v4",
+          "url": "https://www.openstreetmap.org/way/793222645"
+        },
+        {
+          "id": "se-osm-certosa-tidal-flat",
+          "title": "OpenStreetMap, La Certosa, tidal flat, way 172687490 v9",
+          "url": "https://www.openstreetmap.org/way/172687490"
+        },
+        {
+          "id": "se-osm-certosa-mud-flat",
+          "title": "OpenStreetMap, La Certosa, mud flat, way 694043791 v7",
+          "url": "https://www.openstreetmap.org/way/694043791"
+        }
+      ],
+      "note": {
+        "en": "A building is kept or removed in 1997 only where interpretable frames cover it on both sides of 17 September 1997. The IUAV frames of 3 May 1994 and 31 August 1999 bracket the area but are online only as previews about 640 pixels across, too coarse for single buildings, and the 1994 frame misses Sant’Erasmo’s north-east. So no ordinary building is drawn and the ordinary fabric is graded D. The Tezon Grande, the Torre Massimiliana, the Ridotto Nuovo’s casemate and the parish church of 1928–29, which the regional heritage records compiled in 1997 describe standing, are drawn as their own models. The Certosa’s restoration began in 1997 and its marina dates from 2004, so its buildings are held.",
+        "it": "Nel 1997 un edificio si mantiene o si rimuove solo dove fotogrammi leggibili lo coprono da entrambi i lati del 17 settembre 1997. I fotogrammi IUAV del 3 maggio 1994 e del 31 agosto 1999 delimitano l’area, ma in rete ci sono solo anteprime larghe circa 640 pixel, troppo grossolane per i singoli edifici, e il fotogramma del 1994 non copre il nord-est di Sant’Erasmo. Perciò non si disegna alcun edificio ordinario e il tessuto ordinario ha grado D. Il Tezon Grande, la Torre Massimiliana, la casamatta del Ridotto Nuovo e la chiesa parrocchiale del 1928–29, che le schede regionali compilate nel 1997 descrivono in piedi, sono disegnati come modelli propri. Il restauro della Certosa iniziò nel 1997 e la darsena è del 2004, perciò i suoi edifici restano in sospeso."
+      }
+    }
+  }
 }

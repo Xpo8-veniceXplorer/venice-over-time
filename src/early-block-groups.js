@@ -1,7 +1,7 @@
 // The c. 1200 and c. 1346 block groups built by scripts/period_city/medieval_blocks.py, with the
 // parish churches, campanili and palaces of scripts/period_city/medieval_landmarks.py, and the canals
 // built by scripts/period_city/medieval_canals.py. MapLibre draws the canals, walls and open plots.
-// early-block-roofs.js adds the pitched roofs in 3D. The c. 700 and c. 840 editions load the conjectural
+// early-block-roofs.js adds the pitched roofs in 3D. The c. 700, c. 840 and c. 1000 editions load the conjectural
 // houses and landings of scripts/early-settlement.mjs the same way, in a paler tone of their materials, with
 // their boats, ships, reed fish fences, gardens, vineyard and pens.
 import { gradeColors } from './grade-colors.js'
@@ -11,6 +11,7 @@ import { hiddenSettlement, settlementEditions } from './state.js'
 const urls = {
   c700: new URL('../research/data/early-settlement-c700.geojson', import.meta.url),
   c840: new URL('../research/data/early-settlement-c840.geojson', import.meta.url),
+  c1000: new URL('../research/data/early-settlement-c1000.geojson', import.meta.url),
   c1200: new URL('../research/data/period-city/blocks-c1200.geojson.gz', import.meta.url),
   c1346: new URL('../research/data/period-city/blocks-c1346.geojson.gz', import.meta.url),
 }
@@ -18,6 +19,7 @@ const canalUrls = {
   c1200: new URL('../research/data/period-city/canals-c1200.geojson.gz', import.meta.url),
   c1346: new URL('../research/data/period-city/canals-c1346.geojson.gz', import.meta.url),
 }
+// c. 1000 draws its houses once the app shows the edition, which lists it among the settlement editions of state.js.
 export const earlyBlockEditions = Object.keys(urls)
 /** Whether an edition draws its block source: always from c. 1200, and for c. 700 and c. 840, whose source holds
  * the conjectural houses, unless the reader has switched them off.

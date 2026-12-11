@@ -53,8 +53,8 @@ FIRM = [
     # West of 12.325 E: Luprio's western tumbe and the Cannaregio bank at Santa Lucia. Ammerman: 9.4 ha.
     ("san-simeone-profeta", (12.32451, 45.4407), 7.0),
     ("santa-lucia", (12.32103, 45.44108), 7.0),
-    # The Grand Canal bend, 12.325–12.335 E: Sant'Agostin, whose c. 1000 floor stood about 0.5 m above the
-    # water, San Polo, Luprio at San Giacomo dall'Orio, the upper bend, and on the left bank San Marcuola with
+    # The Grand Canal bend, 12.325–12.335 E: Sant'Agostin, whose construction surface of about 1000 stood about 0.5 m
+    # above the water, San Polo, Luprio at San Giacomo dall'Orio, the upper bend, and on the left bank San Marcuola with
     # Ca' Vendramin, and San Benetto; and the natural bank behind the Ca' Foscari reclamation, which advanced
     # into the canal in 610–770. Ammerman: 27.0 ha.
     ("san-polo", (12.32968, 45.43716), 7.0),
@@ -192,9 +192,9 @@ def grand_canal_axis(canal):
     return LineString(chaikin([((ring[a][0] + ring[b][0]) / 2, (ring[a][1] + ring[b][1]) / 2) for a, b in pairs]))
 
 
-def grand_canal(axis, sites):
+def grand_canal(axis, sites, measured=GRAND_CANAL_WIDTHS):
     """The canal at the measured widths, interpolated between the measuring points, clear of the sites."""
-    stations = sorted((axis.project(point(lonlat)), width) for _, lonlat, width in GRAND_CANAL_WIDTHS)
+    stations = sorted((axis.project(point(lonlat)), width) for _, lonlat, width in measured)
     def width(s):
         if s <= stations[0][0]:
             return stations[0][1]
@@ -208,7 +208,7 @@ def grand_canal(axis, sites):
               for a, b in zip(samples, samples[1:])]
     canal = unary_union(pieces).difference(sites.buffer(3, quad_segs=4))
     widths = [{"name": name, "coordinates": [round(c, 6) for c in degrees(axis.interpolate(axis.project(point(lonlat)))).coords[0]],
-               "widthM": width_m} for name, lonlat, width_m in GRAND_CANAL_WIDTHS]
+               "widthM": width_m} for name, lonlat, width_m in measured]
     return canal, widths
 
 
@@ -265,7 +265,8 @@ def clean(geometry):
     return unary_union([part for part in parts(geometry) if part.area >= MIN_ISLAND_M2])
 
 
-def main():
+def draw():
+    """The archipelago in local metres, as main() writes it. archipelago_c1000.py builds c. 1000 on it."""
     rng = random.Random(SEED)
     packet = json.loads((DATA / "early-medieval.json").read_text(encoding="utf-8"))
     dated = shape(next(feature["geometry"] for feature in packet["features"] if feature["properties"]["id"] == "medieval-grand-canal"))
@@ -303,6 +304,12 @@ def main():
     islands = clean(ground.difference(creeks).difference(canal)).simplify(SIMPLIFY_M)
     firm = clean(firm.intersection(islands)).simplify(SIMPLIFY_M).intersection(islands)
     channels = unary_union([creeks, lakes]).difference(canal).simplify(SIMPLIFY_M)
+    return {"axis": axis, "sites": sites, "canal": canal, "widths": widths, "islands": islands, "firm": firm,
+            "creeks": creeks, "lakes": lakes, "channels": channels}
+
+
+def main():
+    drawn = draw()
     OUTPUT.write_text(json.dumps({
         "method": {
             "inputs": ["research/notes/early/pre1000/island-geography.md (areas, widths and places)",
@@ -318,11 +325,11 @@ def main():
             "marsh": [[name, list(lonlat), hectares] for name, lonlat, hectares, *_ in MARSH],
             "lakes": [[name, list(lonlat), hectares] for name, lonlat, hectares in LAKES],
         },
-        "grandCanalWidths": widths,
-        "islands": multipolygon(islands),
-        "firm": multipolygon(firm),
-        "channels": multipolygon(channels),
-        "grandCanal": multipolygon(canal.simplify(SIMPLIFY_M)),
+        "grandCanalWidths": drawn["widths"],
+        "islands": multipolygon(drawn["islands"]),
+        "firm": multipolygon(drawn["firm"]),
+        "channels": multipolygon(drawn["channels"]),
+        "grandCanal": multipolygon(drawn["canal"].simplify(SIMPLIFY_M)),
         "laterTown": multipolygon(later_town().simplify(4)),
     }, separators=(",", ":")) + "\n")
 
