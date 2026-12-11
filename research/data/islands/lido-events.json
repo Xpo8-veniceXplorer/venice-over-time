@@ -6,9 +6,11 @@
   },
   "register": "research/notes/registers/islands-lido.md",
   "checked": "2026-12-11",
+  "licence": "ODbL-1.0",
+  "credit": "© OpenStreetMap contributors",
   "schema": {
-    "en": "Each event has an id, a bilingual label, a kind, the earliest and latest year of the change, a [lon, lat] position (locationApproximate when reasoned from a plan), the OpenStreetMap feature if one stands, the primary source, every source cited and the grade of its date. Positions come from the OpenStreetMap snapshot in public/modern/14.",
-    "it": "Ogni evento ha un id, un’etichetta bilingue, un tipo, il primo e l’ultimo anno del cambiamento, una posizione [lon, lat] (locationApproximate quando è ragionata da una pianta), l’elemento OpenStreetMap se esiste ancora, la fonte principale, tutte le fonti citate e il grado della sua data. Le posizioni vengono dall’estratto OpenStreetMap in public/modern/14."
+    "en": "Each event has an id, a bilingual label, a kind, the earliest and latest year of the change, a [lon, lat] position (locationApproximate when reasoned from a plan), the OpenStreetMap feature if one stands, the primary source, every source cited and the grade of its date. Positions, the Murazzi alignment and the osm ids come from the OpenStreetMap snapshot in public/modern/14, so the file is under ODbL 1.0: © OpenStreetMap contributors.",
+    "it": "Ogni evento ha un id, un’etichetta bilingue, un tipo, il primo e l’ultimo anno del cambiamento, una posizione [lon, lat] (locationApproximate quando è ragionata da una pianta), l’elemento OpenStreetMap se esiste ancora, la fonte principale, tutte le fonti citate e il grado della sua data. Le posizioni, il tracciato dei Murazzi e gli id osm vengono dall’estratto OpenStreetMap in public/modern/14, quindi il file è sotto ODbL 1.0: © OpenStreetMap contributors."
   },
   "events": [
     {
