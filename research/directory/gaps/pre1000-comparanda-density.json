@@ -16,7 +16,22 @@
     "notes": [
       "research/notes/early/pre1000/comparanda-density.md",
       "research/notes/early/gaps-archaeology-ground-and-buildings.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The map gives areas of natural land. The area actually inhabited still needs measurement. The trenches document several uses within dated intervals.",
+        "it": "Le aree naturali lette dalla carta non misurano le superfici effettivamente abitate. I saggi attestano usi differenziati entro intervalli datati."
+      },
+      "next": {
+        "en": "Date the emerged ground and reclamation front for each nucleus and measure occupied, working and open surfaces for c. 840 and c. 1000 without counting the entire ground class.",
+        "it": "Datare terreno emerso e fronte di bonifica di ciascun nucleo e misurare superfici abitate, produttive e aperte attorno all'840 e al Mille."
+      },
+      "sources": [
+        "https://doi.org/10.5281/zenodo.10643179",
+        "https://hdl.handle.net/11577/3499594"
+      ]
+    }
   },
   {
     "id": "pre1000-comparanda-density-emporium-counts",
@@ -36,7 +51,23 @@
     "notes": [
       "research/notes/early/pre1000/comparanda-density.md",
       "research/notes/early/gaps-archaeology-ground-and-buildings.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "For Hamwic, Lundenwic, Kaupang and Birka, the house counts by phase and the ratio between excavated and total settled area still need checking. The total settled areas at Kaupang and Birka remain unresolved.",
+        "it": "Per Hamwic, Lundenwic, Kaupang e Birka restano da verificare il numero di case per fase e il rapporto tra superficie scavata e superficie abitata complessiva. Per Kaupang e Birka l’estensione totale dell’abitato resta incerta."
+      },
+      "next": {
+        "en": "Extract excavated area and phase-specific dwellings, excluding workshops and replacement structures, from the four site report sets.",
+        "it": "Estrarre superficie scavata e abitazioni per fase, escludendo officine e rifacimenti, dalle quattro serie di rapporti."
+      },
+      "sources": [
+        "https://intarch.ac.uk/journal/issue25/2/4.4.53.html",
+        "https://pub.raa.se/dokumentation/85651c11-d49f-4c7f-ac8a-e57257c8e956/original/1",
+        "https://doi.org/10.1017/eaa.2023.42"
+      ]
+    }
   },
   {
     "id": "pre1000-comparanda-density-plot-depth",
@@ -55,7 +86,23 @@
     "notes": [
       "research/notes/early/pre1000/comparanda-density.md",
       "research/notes/early/gaps-archaeology-ground-and-buildings.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Frontage and building dimensions identify only part of a plot. At Coppergate four plots can be traced across several phases. Their depths still need measurement.",
+        "it": "Le misure di fronte e degli edifici sono distinte dalla profondità dei lotti. A Coppergate si riconoscono quattro lotti in più fasi."
+      },
+      "next": {
+        "en": "Measure same-phase street-to-back boundaries at Coppergate or Hedeby and canal-to-court bounds at Torcello, reporting incomplete back lines separately.",
+        "it": "Misurare confini coevi dalla strada al fondo a Coppergate o Hedeby e dal canale alla corte a Torcello, indicando separatamente i fondi incompleti."
+      },
+      "sources": [
+        "https://doi.org/10.30687/978-88-6969-729-6/002",
+        "https://etheses.whiterose.ac.uk/id/eprint/10826/1/276512_vol1.pdf",
+        "https://www.museoditorcello.cittametropolitana.ve.it/sites/default/files/pagina_base/LIBRO_Torcello_abitata_ITA-ING_LR%20CALAON.pdf"
+      ]
+    }
   },
   {
     "id": "pre1000-comparanda-density-italian-baselines",
@@ -74,6 +121,21 @@
     "notes": [
       "research/notes/early/pre1000/comparanda-density.md",
       "research/notes/early/gaps-archaeology-ground-and-buildings.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Ravenna's trenches document activity and reuse by phase. The population estimates for Ravenna, Naples and Rome still need to be compared against their respective area denominators.",
+        "it": "I saggi di Ravenna documentano attività e riuso nelle singole fasi. Le stime demografiche di Ravenna, Napoli e Roma non sono ancora confrontate sui rispettivi denominatori."
+      },
+      "next": {
+        "en": "Identify the page and calculation behind Cosentino, Arthur and Meneghini–Santangeli Valenzani, including date, population basis, inhabited area and limits.",
+        "it": "Individuare pagina e calcolo in Cosentino, Arthur e Meneghini–Santangeli Valenzani, con data, base demografica, superficie abitata e limiti."
+      },
+      "sources": [
+        "https://edizionicafoscari.it/media/pdf/books/978-88-6969-114-0/978-88-6969-114-0-ch-03_SNTuKa7.pdf",
+        "https://doi.org/10.6092/1593-2214/51"
+      ]
+    }
   }
 ]

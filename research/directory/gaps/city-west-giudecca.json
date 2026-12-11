@@ -5,14 +5,30 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "A local history attributes the first Sacca Fisola reclamation to deposits shown on plans of 1839 and 1840, but those plans have not been identified or inspected. The 1846 and c. 1863 plans show no separate patch, so the limits of the deposits, and whether they were dry land, remain open.",
-      "it": "Una storia locale attribuisce il primo imbonimento di Sacca Fisola a depositi visibili su piante del 1839 e del 1840, che però non sono state identificate né esaminate. Le piante del 1846 e del 1863 circa non mostrano un’area separata: restano aperti i limiti dei depositi e se si trattasse di terra asciutta."
+      "en": "The account identifies two printed city plans of 1839 and 1840 without bibliographic details. The later BPL plates do not depict a detached island at that scale. The earlier deposits remain unidentified.",
+      "it": "Il resoconto indica due piante a stampa della città del 1839 e 1840 senza dati bibliografici. Nelle piante BPL più tarde non compare un’isola separata a quella scala. I depositi precedenti restano da identificare."
     },
     "settle": {
       "en": "Identification and inspection of the 1839 and 1840 plans cited by Vianello.",
       "it": "L’identificazione e l’esame delle piante del 1839 e del 1840 citate da Vianello."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The local account citing Riccardo Vianello (Helvetia, 1987) mentions two printed city plans of 1839 and 1840 without cartographer, title or printer. It says deposits began in a barena. On the 1846 plate and on Ettling’s plan, the water immediately west of the Giudecca tip is inside the frame and shows no detached feature. The maps give a negative comparison for a separate island at their scale and leave the extent of any deposits and the presence of dry ground unresolved.",
+        "it": "La storia locale che cita Riccardo Vianello (Helvetia, 1987) menziona due piante a stampa della città, del 1839 e del 1840, senza indicare cartografo, titolo o stampatore. Colloca l’inizio dei depositi in una barena. Nella tavola del 1846 e nella pianta di Ettling, lo specchio d’acqua subito a ovest della punta della Giudecca rientra nella cornice e non mostra alcuna forma staccata. Alla scala delle piante manca un’isola separata. Restano da determinare l’estensione di eventuali depositi e la presenza di terra emersa."
+      },
+      "next": {
+        "en": "Identify and inspect the 1839 and 1840 plans cited by Vianello. Start with the booklet’s references and figures and check whether the original symbols represent dry ground, a barena or deposits.",
+        "it": "Identificare ed esaminare le piante del 1839 e del 1840 citate da Vianello. Partire dai riferimenti e dalle figure dell’opuscolo e verificare se i simboli originali indicano terra emersa, una barena o depositi."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=42565",
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-sacca-san-biagio-reclaimed",
@@ -20,14 +36,29 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "The reclamation of Sacca San Biagio is known only from the Ettling and Wagner & Debes plans, and Ettling’s survey date is unknown, so the works are dated only between the two depictions.",
-      "it": "L’imbonimento della sacca San Biagio è noto solo dalle piante di Ettling e di Wagner & Debes, e la data del rilievo di Ettling è ignota: i lavori sono quindi datati solo tra le due raffigurazioni."
+      "en": "The southern Sacca San Biagio first appears in the checked guidebook plates as a separate hatched patch. The date and stage of its reclamation remain open.",
+      "it": "La Sacca San Biagio meridionale compare per la prima volta nelle piante di guida esaminate come area tratteggiata separata. Data e fase dell’imbonimento restano aperte."
     },
     "settle": {
       "en": "A dated works record or plan of the reclamation.",
       "it": "Un documento o una pianta datati dei lavori di imbonimento."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Ettling’s c. 1863 plan shows no separate land beyond the San Biagio tip. Wagner & Debes grid B7 places two hatched bodies across the Canal dei Lavraneri, with the labels “Sacca S. Biagio detta Fisola” on the north and “Sacca S. Biagio” on the tapered southern body. The separate outlines and the intervening water band establish the depiction in that guide. The survey dates underlying the printed plates, the material status of the southern patch and the date of reclamation works remain uncertain.",
+        "it": "La pianta di Ettling del 1863 circa non mostra terre separate oltre la punta di San Biagio. Nel quadrante B7 di Wagner & Debes, oltre il canale dei Lavraneri, compaiono due corpi tratteggiati, con le scritte «Sacca S. Biagio detta Fisola» a nord e «Sacca S. Biagio» sul corpo meridionale affusolato. I contorni distinti e la fascia d’acqua interposta documentano la raffigurazione in quella guida. Restano incerte le date dei rilievi alla base delle tavole a stampa, la natura dell’area meridionale e la data dei lavori di imbonimento."
+      },
+      "next": {
+        "en": "A dated works record or plan of the reclamation. The city or port engineer’s records for dumping or reclamation may identify the southern patch along the Canal dei Lavraneri.",
+        "it": "Un documento o una pianta datati dei lavori di imbonimento. Gli atti comunali o portuali relativi allo scarico di materiali o all’imbonimento potrebbero individuare l’area meridionale lungo il canale dei Lavraneri."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/630,2910,900,865/600,/0/default.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-sacca-san-biagio-1913",
@@ -35,14 +66,30 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "The 1913 Baedeker plan draws Sacca San Biagio in three pieces, and a local history reports a waste station and the Pastorino works on one islet from 1909. The dates of the cuts, the works parcel and the surveyed shape of the three pieces are unknown, and the division may be only a difference of depiction.",
-      "it": "La pianta Baedeker del 1913 disegna la sacca San Biagio in tre parti, e una storia locale segnala dal 1909 una stazione dei rifiuti e lo stabilimento Pastorino su uno degli isolotti. Non si conoscono le date dei tagli, il lotto dello stabilimento né la forma rilevata delle tre parti, e la divisione potrebbe essere solo un modo di rappresentarle."
+      "en": "The 1913 guide shows three hatched bodies separated by blue bands, which may depict channels or a drawing convention. A local account places the municipal waste station and Pastorino works on an unnamed islet from 1909. Its location, the dates of any cuts and the surveyed outlines remain open.",
+      "it": "La guida del 1913 mostra tre corpi tratteggiati separati da fasce azzurre, che potrebbero indicare canali o una convenzione grafica. Una fonte locale colloca dal 1909 la stazione comunale dei rifiuti e lo stabilimento Pastorino su un isolotto senza nome. Restano da verificare la posizione dell’isolotto, le date di eventuali escavi e i contorni rilevati."
     },
     "settle": {
       "en": "A dated works plan or photograph of the islets.",
       "it": "Una pianta dei lavori o una fotografia datate degli isolotti."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1913 Baedeker plate shows three closed hatched polygons separated by blue bands near the bottom of grid B. The long wedge points towards the Lavraneri. Wagner & Debes shows one tapered body in that position. The local history places the municipal waste station and Pastorino works on one unnamed islet from 1909 and describes the 1969 incinerator separately. Later images of the incinerator leave the 1909 location unresolved. The guide plates differ in how they depict the site. The blue bands may represent channels or a drafting convention. The works parcel and the surveyed outlines remain unknown, as do the dates of any channel cuts.",
+        "it": "La tavola Baedeker del 1913 mostra, in basso nel quadrante B, tre poligoni chiusi e tratteggiati, separati da fasce azzurre. Il cuneo più lungo punta verso il Lavraneri. In quella posizione Wagner & Debes disegna un solo corpo affusolato. La storia locale colloca dal 1909 la stazione comunale dei rifiuti e lo stabilimento Pastorino su un isolotto senza nome e descrive a parte l’inceneritore del 1969. Le immagini successive dell’inceneritore lasciano irrisolta la localizzazione del 1909. Le guide raffigurano il sito in modi diversi. Le fasce azzurre potrebbero indicare canali oppure una convenzione grafica. Restano da individuare il lotto degli impianti, i contorni rilevati e le date di eventuali escavi."
+      },
+      "next": {
+        "en": "A dated works plan or photograph of the islets. The 1909 municipal Pastorino concession or its annexes could locate the occupied islet and show the docks or intervening channels.",
+        "it": "Una pianta dei lavori o una fotografia datate degli isolotti. La concessione comunale a Pastorino del 1909 o i relativi allegati potrebbero individuare l’isolotto occupato e mostrare gli approdi o i canali fra le parti."
+      },
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/630,2910,900,865/600,/0/default.jpg",
+        "https://www.conoscerevenezia.it/?p=45973"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-sacca-fisola-completed",
@@ -50,14 +97,30 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "Sacca Fisola’s completion as one island rests on Conoscere Venezia and the 1913 Baedeker plan, which give only a range, not the date of the works.",
-      "it": "Il completamento di Sacca Fisola come isola unica si fonda su Conoscere Venezia e sulla pianta Baedeker del 1913, che danno solo un intervallo e non la data dei lavori."
+      "en": "Both guidebook maps outline the main northern Fisola mass. The account places full reclamation after 1880 without dating the final works.",
+      "it": "Entrambe le piante delle guide mostrano il corpo principale della Fisola a nord. Il resoconto pone la bonifica completa dopo il 1880 senza datare le opere finali."
     },
     "settle": {
       "en": "A dated works record or plan of the final reclamation.",
       "it": "Un documento o una pianta datati dell’ultimo imbonimento."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Wagner & Debes B7 and Baedeker B–C show a single large northern figure across the Lavraneri from Stucky and distinguish it from the southern forms. The local account citing Vianello reports an initial improvement within about twenty years of the deposits and says the surface was “definitivamente bonificata” only after 1880, followed by northern sheds and gardens. The mapped outline establishes when a single northern form was depicted. The account supplies only an approximate lower bound for full reclamation.",
+        "it": "Le tavole Wagner & Debes B7 e Baedeker B–C mostrano un unico grande corpo settentrionale di fronte a Stucky, oltre il Lavraneri, distinto dalle forme meridionali. La storia locale che cita Vianello riferisce un primo intervento entro una ventina d’anni dai depositi e dice che la superficie fu «definitivamente bonificata» solo dopo il 1880, prima dei magazzini e degli orti sul lato nord. Il contorno cartografico attesta quando fu raffigurato un corpo settentrionale unico. Il resoconto offre soltanto un termine approssimativo per l’imbonimento definitivo."
+      },
+      "next": {
+        "en": "A dated works record or plan of the final reclamation. An acceptance record or survey identifying the Lavraneri frontage and the first storage plots is one lead.",
+        "it": "Un documento o una pianta datati dell’ultimo imbonimento. Una pista è un collaudo o un rilievo che individui il fronte sul Lavraneri e i primi lotti adibiti a deposito."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=42565",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/630,2910,900,865/600,/0/default.jpg",
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-sacca-fisola-housing-plans",
@@ -65,29 +128,29 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "A local history dates the public housing on Sacca Fisola to 1960–74, and the August 1996 aerial bounds only the latest year. Primary IACP or municipal lot plans would date and place the individual buildings.",
-      "it": "Una storia locale data le case popolari di Sacca Fisola al 1960–74, e la foto aerea dell’agosto 1996 fissa solo il termine finale. Le planimetrie originali dei lotti dell’IACP o del Comune permetterebbero di datare e collocare i singoli edifici."
+      "en": "The local account distinguishes IACP and Comune housing totals. The 1984 ex-Fregnan papers concern later infill and do not date the original numbered lots.",
+      "it": "Il resoconto locale distingue i totali IACP e comunali. Le carte del 1984 dell’ex Fregnan riguardano interventi successivi e non datano i lotti originari numerati."
     },
     "settle": {
       "en": "The IACP or municipal lot plans, with their dates.",
       "it": "Le planimetrie datate dei lotti dell’IACP o del Comune."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md"]
-  },
-  {
-    "id": "city-west-giudecca-ex-fregnan-second-lot",
-    "areaEditions": ["giudecca/1997"],
-    "places": ["sacca-fisola"],
-    "status": "source",
-    "text": {
-      "en": "Insula’s works sheet dates the second ex-Fregnan lot from November 1995 to January 1998, so 17 September 1997 falls inside the works, and how far the building had risen then is unknown. Conoscere Venezia cites the same sheet, so the date has one source.",
-      "it": "La scheda dei lavori di Insula data il secondo lotto ex Fregnan dal novembre 1995 al gennaio 1998: il 17 settembre 1997 cade durante il cantiere, e non si sa a che punto fosse la costruzione. Conoscere Venezia cita la stessa scheda, per cui la data ha una sola fonte."
-    },
-    "settle": {
-      "en": "The August 1996 and 9 July 1998 aerial frames, read for the second lot.",
-      "it": "I fotogrammi aerei dell’agosto 1996 e del 9 luglio 1998, letti per il secondo lotto."
-    },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The housing account dates the first IACP and UNRRA-Casa proposals to 1956. It distinguishes 17 IACP buildings with 489 flats in 1960–74 from 12 Comune buildings with about 360 flats. The 1984 definitive-programme references in Maranelli concern the later ex-Fregnan development. The August 1996 AIMA image shows roof groups around the church and ex-Fregnan area by the date of exposure. The dates and locations of the individual first-phase buildings still need to be matched to lot plans.",
+        "it": "Il resoconto sull’edilizia indica il 1956 per le prime proposte IACP e UNRRA-Casa. Distingue 17 edifici IACP con 489 alloggi del 1960–74 dai 12 edifici comunali con circa 360 alloggi. I riferimenti di Maranelli al programma definitivo del 1984 riguardano il successivo intervento ex Fregnan. La ripresa AIMA dell’agosto 1996 mostra a quella data gruppi di tetti presso la chiesa e l’area ex Fregnan. Restano da collegare alle planimetrie dei lotti le date e le posizioni dei singoli edifici della prima fase."
+      },
+      "next": {
+        "en": "Dated IACP or municipal lot plans. The 1956 submissions, later lot award and completion records, and surviving civic numbers can help place the individual buildings. The AIMA image remains a visual comparison with redistribution terms unresolved.",
+        "it": "Le planimetrie datate dei lotti dell’IACP o del Comune. Le proposte del 1956, gli atti di assegnazione e di ultimazione successivi e i numeri civici superstiti possono aiutare a collocare i singoli edifici. La ripresa AIMA serve come confronto visivo, con condizioni di ridistribuzione da accertare."
+      },
+      "sources": [
+        "https://www.conoscerevenezia.it/?p=42565",
+        "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-ex-fregnan-first-lot-archive",
@@ -95,86 +158,183 @@
     "places": ["sacca-fisola"],
     "status": "archive",
     "text": {
-      "en": "Maranelli identifies the definitive façade drawing and two construction photographs of the first ex-Fregnan lot in the IUAV Cappai–Mainardis collection. They have not yet been consulted for a building-scale check of the lot.",
-      "it": "Maranelli individua nel fondo Cappai–Mainardis dello IUAV il disegno definitivo della facciata e due fotografie di cantiere del primo lotto ex Fregnan. Non sono ancora stati consultati per una verifica del lotto alla scala dell’edificio."
+      "en": "The published first-lot façade drawing and two construction photographs establish the panel system. Their original labels and capture dates still need checking before assigning the views to particular walls.",
+      "it": "Il disegno del prospetto e due fotografie di cantiere pubblicati per il primo lotto documentano il sistema a pannelli. Restano da verificare le indicazioni originali e le date di scatto prima di assegnare le viste ai singoli muri."
     },
     "settle": {
       "en": "Consultation of Attività professionale/1/095 and Fotografie/39 in the Cappai–Mainardis collection.",
       "it": "La consultazione di Attività professionale/1/095 e Fotografie/39 nel fondo Cappai–Mainardis."
     },
     "holder": "IUAV, Cappai–Mainardis collection",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Maranelli reproduces the definitive façade detail in fig. 2 (p. 379), Cappai–Mainardis, 2. Attività professionale/1/095, Scatola 64 (NP069743), and the photographs in figs. 12–13 (p. 384), 4. Fotografie/39, Scatola 283 (NP071805). The detail shows modular windows above a plain spandrel, with a plan and partial section. The photographs show panels being delivered and hoisted to an exposed concrete frame. They corroborate the assembly sequence. The publication leaves the grid of individual blocks and the exposure dates illegible or unidentified.",
+        "it": "Maranelli riproduce il particolare definitivo della facciata nella fig. 2 (p. 379), fondo Cappai–Mainardis, 2. Attività professionale/1/095, scatola 64 (NP069743), e le fotografie nelle figg. 12–13 (p. 384), 4. Fotografie/39, scatola 283 (NP071805). Il particolare mostra finestre modulari sopra una fascia cieca, con pianta e sezione parziale. Le foto mostrano l’arrivo e il sollevamento dei pannelli verso il telaio in calcestruzzo a vista. Documentano la sequenza di montaggio. Nelle riproduzioni, la griglia dei singoli corpi e le date di ripresa restano illeggibili o non sono indicate."
+      },
+      "next": {
+        "en": "Consult Attività professionale/1/095 at full size and the prints or envelopes in Fotografie/39 at the Iuav Cappai–Mainardis collection. Cross-check the lot and elevation identifiers against the February 1984 design papers in Busta 162. Consult the holder’s reproduction terms for use of the originals.",
+        "it": "Consultare a pieno formato Attività professionale/1/095 e le stampe o le buste di Fotografie/39 nel fondo Cappai–Mainardis dello Iuav. Confrontare i riferimenti di lotto e di prospetto con gli elaborati del febbraio 1984 nella busta 162. Per l’uso degli originali valgono le condizioni di riproduzione dell’ente conservatore."
+      },
+      "sources": [
+        "https://scindeks-clanci.ceon.rs/data/pdf/1821-3952/2023/1821-39522303370M.pdf"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-molino-stucky-first-phase",
     "areaEditions": ["giudecca/c1886"],
     "status": "archive",
     "text": {
-      "en": "Two plates locate the first Stucky mill as a canal-side group, but its 1883 perimeter, building divisions, inherited fabric, elevations and roof are unresolved. A dated plan, elevation, section or photograph of 1883–89, records of 1890–94, or the existing-state plan in the 1895 application could fix them.",
-      "it": "Due tavole collocano il primo mulino Stucky come un gruppo sul canale, ma il perimetro del 1883, le divisioni interne, le preesistenze, i prospetti e la copertura restano incerti. Potrebbero chiarirli una pianta, un prospetto, una sezione o una fotografia datati 1883–89, documenti del 1890–94 o la pianta dello stato di fatto allegata alla domanda del 1895."
+      "en": "The press dates the 1883 work and the guidebook plates place the mill group. The guides disagree on the length of the return and cannot isolate the original range or its elevation.",
+      "it": "La stampa data i lavori del 1883 e le piante delle guide localizzano il complesso. Le guide divergono sulla lunghezza del risvolto e non permettono di isolare il primo corpo o il suo prospetto."
     },
     "settle": {
       "en": "A dated drawing or photograph of the first mill tied to the canal frontage.",
       "it": "Un disegno o una fotografia datati del primo mulino, riferiti al fronte sul canale."
     },
     "holder": "Archivio storico del Comune di Venezia",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The January and August 1883 Gazzetta notices report that the steam mill was under construction. The later notice names Angelo Samassa. Wagner & Debes grid B7 puts the named Stucky hatch west of the San Biagio mouth, on a group drawn as connected. The bound 1886 Baedeker scan has a shorter hatched return without a mill label. Schediwy, p. 456, describes a simple cube-like brick building in 1883 on the former SS. Biagio e Cataldo property. The reports and hatching leave the first building’s perimeter, subdivisions, inherited fabric, elevations and roof unresolved.",
+        "it": "Gli avvisi della Gazzetta del gennaio e dell’agosto 1883 danno il mulino a vapore in costruzione. Il secondo nomina Angelo Samassa. Nel quadrante B7 di Wagner & Debes il tratteggio con il nome Stucky è a ovest della bocca di San Biagio, su un gruppo raffigurato come continuo. La tavola nel Baedeker del 1886 mostra un risvolto tratteggiato più corto, senza il nome del mulino. Schediwy, p. 456, descrive nel 1883 un semplice edificio cubico in laterizio sull’ex proprietà dei SS. Biagio e Cataldo. Da notizie e tratteggi restano irrisolti il perimetro del primo edificio, le divisioni, le preesistenze, i prospetti e la copertura."
+      },
+      "next": {
+        "en": "A dated drawing or photograph of the first mill tied to the canal frontage. At the Archivio storico del Comune di Venezia, look for an 1883–89 plan, elevation, section or photograph, 1890–94 records, or the existing-state plan in the 1895 Wullekopf extension application.",
+        "it": "Un disegno o una fotografia datati del primo mulino, riferiti al fronte sul canale. All’Archivio storico del Comune di Venezia cercare una pianta, un prospetto, una sezione o una foto del 1883–89, documenti del 1890–94 oppure la pianta dello stato di fatto allegata alla domanda di ampliamento di Wullekopf del 1895."
+      },
+      "sources": [
+        "https://archive.org/details/GV1883-01/page/n74/mode/1up",
+        "https://archive.org/details/GV1883-08/page/n45/mode/1up",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/1030,2960,580,580/full/0/default.jpg",
+        "https://archive.org/details/italy01karl/page/n343/mode/1up",
+        "https://wug.akwien.at/WUG_Archiv/2012_38_2/2012_38_2_0454.pdf#page=3"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-molino-stucky-later-phases",
     "areaEditions": ["giudecca/1913", "giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "The later phases of the Molino Stucky, of 1890–96, 1907 and 1920–25, each rest on one secondary history. The Gazzetta di Venezia mentions a fire at the works in October 1896, but its OCR text is too poor to date the fire.",
-      "it": "Le fasi successive del Molino Stucky, del 1890–96, del 1907 e del 1920–25, poggiano ciascuna su una sola storia secondaria. La Gazzetta di Venezia ricorda un incendio nello stabilimento nell’ottobre 1896, ma il testo OCR è troppo scadente per datarlo."
+      "en": "The October 1896 Gazzetta corrects the reported death to the Hérion works. A Stucky fire date remains unverified. The 1905 silo drawing is a proposal. Start, completion and extents of the expansion phases remain open.",
+      "it": "La Gazzetta dell’ottobre 1896 rettifica il luogo della morte, indicandolo nello stabilimento Hérion. La data dell’eventuale incendio allo Stucky resta da verificare. Il disegno del silo del 1905 è un progetto. Restano aperti avvio, completamento e limiti degli ampliamenti."
     },
     "settle": {
       "en": "Building records for each phase, or a second independent account.",
       "it": "I documenti edilizi di ciascuna fase, oppure una seconda testimonianza indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The masthead on scan leaf 115 dates the issue to 30 October 1896. The first column of the Cronaca on leaf 117 quotes an earlier report attributing the death of Carlotta Vianello’s son to a fire at the Stucky works. Under “Per l’esattezza” the paper corrects the place of his death to the Hérion works. The passage leaves both the occurrence and the date of a Stucky fire unverified. Schediwy, p. 456, describes Wullekopf’s expansion with the printed date error “1894–1995”. Conoscere Venezia, citing Venezia, città industriale (1980), distinguishes the inland building of 1890, the silo and reported reconstruction of 1895–96, the maize mill and pasta factory of 1907, and the changes of 1920–25. Wullekopf’s signed 1905 sheet records a proposal for an 8,000-ton silo. The dates and extent of the executed phases still need corroboration.",
+        "it": "La testata a n. 115 della scansione data il fascicolo al 30 ottobre 1896. Nella prima colonna della «Cronaca», a n. 117, è richiamata una precedente notizia che attribuiva la morte del figlio di Carlotta Vianello a un incendio allo stabilimento Stucky. Sotto «Per l’esattezza» il giornale rettifica il luogo della morte, indicandolo nello stabilimento Hérion. L’esistenza e la data di un incendio allo stabilimento Stucky restano da verificare. Schediwy, p. 456, descrive l’ampliamento di Wullekopf con il refuso «1894–1995». Conoscere Venezia, citando Venezia, città industriale (1980), distingue il fabbricato interno del 1890, il silo e la ricostruzione riferita al 1895–96, il mulino per mais e il pastificio del 1907 e le modifiche del 1920–25. Il foglio firmato da Wullekopf nel 1905 documenta un progetto di silo da 8.000 tonnellate. Tempi ed estensione delle opere eseguite richiedono conferma."
+      },
+      "next": {
+        "en": "Building records for each phase or a second independent account. Seek permits and completion records for 1890–96 and 1907 under Giovanni Stucky and for 1920–25 under the successor company. A fire-brigade incident record could independently establish the date and location of a Stucky fire.",
+        "it": "I documenti edilizi di ciascuna fase, oppure una seconda testimonianza indipendente. Cercare titoli edilizi e atti di ultimazione per il 1890–96 e il 1907 a nome di Giovanni Stucky e per il 1920–25 a nome della società subentrata. Un rapporto dei vigili del fuoco potrebbe stabilire in modo indipendente data e luogo di un incendio alla Stucky."
+      },
+      "sources": [
+        "https://archive.org/details/GV1896-10/page/n117/mode/1up",
+        "https://wug.akwien.at/WUG_Archiv/2012_38_2/2012_38_2_0454.pdf#page=3",
+        "https://www.conoscerevenezia.it/?p=5314",
+        "https://commons.wikimedia.org/wiki/File:1905_Ernst_Wullekopf_watercolor_and_pen_on_cardboard_43_cm_x_53_cm_Projekt_zu_einem_Silospeicher_von_8000_Tonnen_f%C3%BCr_Herrn_G._Stucky_(Venedig).jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-junghans-first-plant",
     "areaEditions": ["giudecca/c1886", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "When the first Junghans plant on the Giudecca was built is not known, and its two sources, Wikipedia without references and Venipedia, are not shown to be independent. c. 1886 and 1913 keep the earlier state by default.",
-      "it": "Non si sa quando sia stato costruito il primo stabilimento Junghans alla Giudecca, e l’indipendenza delle due fonti, Wikipedia senza note e Venipedia, non è dimostrata. Le edizioni del 1886 circa e del 1913 mantengono per impostazione lo stato precedente."
+      "en": "The ministry identifies the former factory’s use and CZA draws its later industrial plan. Neither identifies the first built range or dates it for c. 1886 or 1913.",
+      "it": "Il ministero identifica l’uso dell’ex fabbrica e CZA rileva la pianta industriale più tarda. Nessuna fonte individua il primo corpo o lo data per il 1886 circa o il 1913."
     },
     "settle": {
       "en": "A dated plan of the Giudecca works.",
       "it": "Una pianta datata dello stabilimento alla Giudecca."
     },
-    "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The ministry’s architecture atlas identifies the premises as a former clock factory later put to another industrial use. Its own chronology begins with the 1995 design competition. CZA’s PU-002 existing-state plan shows ranges around courts and an irregular south edge at the time of redevelopment, without inherited fabric phasing. The Venipedia article was blocked on direct retrieval. The first construction date and the identification of any of the drawn ranges by 1913 remain open.",
+        "it": "L’atlante dell’architettura del ministero identifica il complesso come ex fabbrica di orologi, destinata in seguito a un’altra attività industriale. La cronologia dell’atlante parte dal concorso del 1995. La tavola dello stato di fatto PU-002 di CZA mostra corpi intorno a corti e un margine meridionale irregolare al momento della riconversione, senza distinguere le fasi delle preesistenze. Il tentativo di accedere direttamente alla voce di Venipedia è stato bloccato. Restano aperte la data della prima costruzione e l’attribuzione al 1913 di uno dei corpi raffigurati."
+      },
+      "next": {
+        "en": "A dated plan of the Giudecca works. Look for a factory plan or building permit under the original clock works proprietor and verify the address in the municipal trade directory and cadastral updates through 1913.",
+        "it": "Una pianta datata dello stabilimento alla Giudecca. Cercare un disegno di fabbrica o un titolo edilizio a nome del primo titolare dell’orologeria e verificare l’indirizzo nell’annuario commerciale comunale e negli aggiornamenti del catasto fino al 1913."
+      },
+      "sources": [
+        "https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/",
+        "https://www.zucchiarchitetti.com/wp-content/uploads/2017/06/PU-002_Esistente1-1280x943.jpg",
+        "https://venipedia.it/en/encyclopedia/ex-fabbrica-junghans"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-junghans-1997-range",
     "areaEditions": ["giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "Before a 1997 footprint of the former Junghans range at blocks A2–A3 can be published, its south wall and its junction with the adjoining building need a dated, dimensioned plan from before the conversion, with survey control and reuse terms.",
-      "it": "Prima di pubblicare l’impronta del 1997 del corpo dell’ex Junghans negli isolati A2–A3, il muro sud e il raccordo con l’edificio contiguo richiedono una pianta anteriore alla riconversione, datata e quotata, con punti di rilievo e condizioni di riuso."
+      "en": "The PU-002 existing-state image confirms continuity at A2–A3. Its date, south-wall dimensions and the exact junction with the adjoining range still lack survey control and reuse terms.",
+      "it": "La pianta dello stato di fatto PU-002 conferma la continuità ad A2–A3. Data, quote del muro sud e raccordo esatto al corpo vicino restano privi di controllo di rilievo e condizioni di riuso."
     },
     "settle": {
       "en": "A dated, dimensioned plan of the factory before the 1998–2002 conversion.",
       "it": "Una pianta datata e quotata dello stabilimento prima della riconversione del 1998–2002."
     },
-    "notes": ["research/notes/districts/giudecca.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The CZA existing-state image depicts the continuous range west of the later Campo Junghans. The A2–A3 description places the new pedestrian passage in the western part of the retained volume where it meets the approach to the square. The ministry atlas locates A2–A3 by the Campo and records the residential conversion with covered shops. The web preview identifies the range and its neighbours. Its survey date, the south wall dimensions and the junction with the adjacent building still need verification, together with survey control and reuse terms for publishing the 1997 footprint.",
+        "it": "L’immagine dello stato di fatto di CZA raffigura il corpo continuo a ovest del futuro campo Junghans. La descrizione di A2–A3 colloca il nuovo passaggio pedonale nella parte occidentale del volume conservato, dove questo incontra l’accesso al campo. L’atlante ministeriale individua A2–A3 presso il campo e registra la riconversione residenziale con negozi coperti. L’anteprima identifica il corpo e gli edifici vicini. Per pubblicare l’impronta del 1997 restano da verificare la data del rilievo, le quote del muro sud e il raccordo con l’edificio contiguo, oltre ai punti di controllo e alle condizioni di riuso."
+      },
+      "next": {
+        "en": "A dated, dimensioned plan of the factory before the 1998–2002 conversion. Request the original PU-002 drawing set and the municipal A2–A3 submission for the wall dimensions, survey control and applicable reuse terms.",
+        "it": "Una pianta datata e quotata dello stabilimento prima della riconversione del 1998–2002. Cercare le tavole originali PU-002 e la pratica comunale A2–A3 per le quote dei muri, i punti di controllo del rilievo e le condizioni di riuso applicabili."
+      },
+      "sources": [
+        "https://www.zucchiarchitetti.com/wp-content/uploads/2017/06/PU-002_Esistente1-1280x943.jpg",
+        "https://www.zucchiarchitetti.com/projects/residential/er007/",
+        "https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-junghans-conversion-start",
     "areaEditions": ["giudecca/1997"],
     "status": "source",
     "text": {
-      "en": "Cino Zucchi Architetti and the ministry’s architecture atlas both end the Junghans conversion in 2003, but neither dates the start of works; the atlas gives 1995–2003 for the whole project.",
-      "it": "Cino Zucchi Architetti e l’atlante dell’architettura del ministero chiudono entrambi la riconversione della Junghans nel 2003, ma nessuno dei due data l’avvio dei lavori; l’atlante indica 1995–2003 per l’intero progetto."
+      "en": "The ministry dates the competition to 1995, while CZA dates the masterplan 1996–97 and the A2–A3 package 1998–2002. The first physical works still lack a dated record.",
+      "it": "Il ministero data il concorso al 1995, e CZA data il piano al 1996–97 e l’intervento A2–A3 al 1998–2002. Resta da datare l’avvio materiale del primo cantiere."
     },
     "settle": {
       "en": "A dated permit or works record for the start of the conversion.",
       "it": "Un titolo edilizio o un documento dei lavori che dati l’avvio della riconversione."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-industry-housing.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "CZA dates the urban renewal plan PU002 to 1996–97 and the A2–A3 intervention ER007 to 1998–2002. The ministry chronology begins with the 1995 competition win and runs through 2003, describing both retained factory ranges and new construction. These dates identify the competition, planning and individual package. The start of physical conversion works remains undated.",
+        "it": "CZA data al 1996–97 il piano di recupero PU002 e al 1998–2002 l’intervento A2–A3 ER007. La cronologia del ministero va dalla vittoria del concorso nel 1995 al 2003 e descrive sia i corpi industriali conservati sia le nuove costruzioni. Le date individuano il concorso, il piano e il singolo intervento. L’avvio materiale della riconversione resta senza data."
+      },
+      "next": {
+        "en": "A dated permit or works record for the start of the conversion. The Comune’s redevelopment file may contain the concession or site handover and distinguish the first site-wide works from the A2–A3 contract.",
+        "it": "Un titolo edilizio o un documento dei lavori che dati l’avvio della riconversione. La pratica comunale potrebbe contenere la concessione o il verbale di consegna e distinguere i primi lavori nel complesso dall’appalto A2–A3."
+      },
+      "sources": [
+        "https://www.zucchiarchitetti.com/projects/urban-design/pu002/",
+        "https://www.zucchiarchitetti.com/projects/residential/er007/",
+        "https://atlantearchitetturacontemporanea.cultura.gov.it/en/edilizia-residenziale-ex-junghans-venezia/"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-zitelle-start",
@@ -182,14 +342,30 @@
     "places": ["le-zitelle"],
     "status": "source",
     "text": {
-      "en": "Corner and the Palladio Museum independently give the Zitelle church’s consecration in 1588, but the first stone of 1581 rests on the museum alone and the conservatory of 1561 on Corner alone.",
-      "it": "Corner e il Palladio Museum indicano in modo indipendente la consacrazione della chiesa delle Zitelle nel 1588, ma la prima pietra del 1581 poggia sul solo museo e il conservatorio del 1561 sul solo Corner."
+      "en": "Museum records distinguish material procurement in 1575–76 from the reported first stone in 1581. Stringa independently attests an altar in 1586. The works start still lacks primary or independent corroboration.",
+      "it": "La scheda del museo distingue gli acquisti del 1575–76 dalla prima pietra riferita al 1581. Stringa attesta indipendentemente l’altare nel 1586. Restano da corroborare con fonte primaria o indipendente gli inizi dei lavori."
     },
     "settle": {
       "en": "A primary record of the start of works, or a second independent account.",
       "it": "Un documento coevo dell’avvio dei lavori, oppure una seconda testimonianza indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Palladio Museum’s “Scheda” distinguishes site acquisition in 1561, major purchases of building materials in 1575–76, the first stone in 1581 and consecration in 1588. It expressly questions whether the purchases were for the church. Stringa, writing in 1604, fol. 192r, records the 1586 high-altar inscription and attributes completion to Bozzetto. Corner, p. 553, gives the 1561 conservatory and 1588 consecration. The inscription dates the altar. The church’s 1581 start and the purpose of the material purchases still need corroboration.",
+        "it": "La «Scheda» del Palladio Museum distingue l’acquisizione del sito nel 1561, i grandi acquisti di materiali nel 1575–76, la posa della prima pietra nel 1581 e la consacrazione nel 1588. La scheda stessa dubita che i materiali fossero destinati alla chiesa. Stringa nel 1604, a c. 192r, riferisce l’iscrizione del 1586 sull’altare maggiore e attribuisce a Bozzetto il completamento. Corner, p. 553, indica il 1561 per il conservatorio e il 1588 per la consacrazione. L’iscrizione data l’altare. Restano da confermare l’avvio del cantiere della chiesa nel 1581 e la destinazione dei materiali."
+      },
+      "next": {
+        "en": "A primary record of the start of works or a second independent account. Trace the 1575–76 purchases and the 1581 tradition through the museum bibliography to the Zitelle accounts or foundation instrument.",
+        "it": "Un documento coevo dell’avvio dei lavori, oppure una seconda testimonianza indipendente. Risalire dalla bibliografia del museo ai conti delle Zitelle o all’atto di fondazione per verificare gli acquisti del 1575–76 e la notizia del 1581."
+      },
+      "sources": [
+        "https://mediateca.palladiomuseum.org/palladio/opera.php?id=10",
+        "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n478/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n634/mode/1up"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-redentore-surveys",
@@ -197,15 +373,32 @@
     "places": ["il-redentore"],
     "status": "source",
     "text": {
-      "en": "The Redentore’s façade measurements, roof dimensions, neighbouring structures and waterfront line need evidence beyond Berardi’s 1742 print. The IUAV catalogue lists measured façade surveys and a 3D recording project that have not been reconciled with the model.",
-      "it": "Le misure della facciata del Redentore, le dimensioni della copertura, gli edifici vicini e la linea della riva richiedono prove che vadano oltre la stampa di Berardi del 1742. Il catalogo IUAV elenca rilievi della facciata e un progetto di rilievo tridimensionale non ancora confrontati con il modello."
+      "en": "The 1961 survey supplies a plan comparison, and Berardi supplies a dated façade view. The Iuav measured façade and 3D records were unavailable online for a height and quay comparison.",
+      "it": "Il rilievo del 1961 permette il confronto in pianta e Berardi offre una veduta datata della facciata. I rilievi Iuav della facciata e i modelli 3D non erano accessibili per il confronto di quote e fondamenta."
     },
     "settle": {
       "en": "The IUAV façade surveys and 3D models, compared with the atlas model.",
       "it": "I rilievi della facciata e i modelli 3D dello IUAV, confrontati con il modello dell’atlante."
     },
     "holder": "IUAV",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/landmark-source-comparisons.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/landmark-source-comparisons.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Iuav façade survey (11578/13651) and digital architecture collection (11578/43889) returned HTTP 403 on the catalogue and DOI routes checked. The accessible July 1961 CISA sheet shows the exterior stair, side chapels and apse in plan, and supports the model’s 28.8 m body width and 71.3 m length at the resolution of the web preview. Berardi’s 1742 engraving shows the pediments and dome and identifies the surroundings as imagined. The façade heights, roof profile, neighbouring structures and waterfront line still need measured evidence.",
+        "it": "Gli accessi verificati al rilievo di facciata Iuav (11578/13651) e alla raccolta digitale di architettura (11578/43889) hanno restituito HTTP 403, sia dal catalogo sia tramite DOI. La tavola CISA del luglio 1961 mostra in pianta la scalinata esterna, le cappelle laterali e l’abside e offre un riscontro per la larghezza di 28,8 m e la lunghezza di 71,3 m del modello, alla risoluzione dell’anteprima. L’incisione di Berardi del 1742 mostra i frontoni e la cupola e dichiara di fantasia gli elementi circostanti. Restano da misurare le altezze della facciata, la copertura, gli edifici vicini e la linea della riva."
+      },
+      "next": {
+        "en": "Compare the Iuav façade surveys and 3D models with the atlas model. Establish the survey date, vertical datum, eaves and ridge heights, and the extent of coverage along the waterfront from the Iuav files.",
+        "it": "Confrontare i rilievi della facciata e i modelli 3D dello Iuav con il modello dell’atlante. Ricavare dai documenti Iuav la data del rilievo, il riferimento altimetrico, le quote di gronda e di colmo e l’estensione del rilievo lungo la riva."
+      },
+      "sources": [
+        "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=6487",
+        "https://air.iuav.it/handle/11578/13651",
+        "https://air.iuav.it/handle/11578/43889",
+        "https://commons.wikimedia.org/wiki/File:Fabio_Berardi_after_Canaletto,_Veduta_del_Prospetto_della_Chiesa_del_SS._Redentore,_1742,_NGA_104630.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-redentore-apse-rooms",
@@ -213,14 +406,29 @@
     "places": ["il-redentore"],
     "status": "contested",
     "text": {
-      "en": "CISA’s 1961 survey plan agrees with the model’s nave width and length, but it shows rectangular rooms beside the apse where the model has round tower bases. The survey matches no edition’s date, so the footprint stays C.",
-      "it": "La pianta del rilievo CISA del 1961 concorda con larghezza e lunghezza della navata del modello, ma accanto all’abside mostra ambienti rettangolari dove il modello ha basi di torri circolari. Il rilievo non corrisponde alla data di alcuna edizione, per cui l’impronta resta di grado C."
+      "en": "The CISA survey and its redrawing distinguish rectangular rooms from the small circular elements beside the transept. The full-size survey or independent measured plan and historical phasing remain open.",
+      "it": "Il rilievo CISA e il suo ridisegno distinguono i vani rettangolari dai piccoli elementi circolari presso il transetto. Restano da ottenere il rilievo integrale o una pianta quotata indipendente e da chiarire la sequenza storica."
     },
     "settle": {
       "en": "A full-resolution reading of the 1961 plan, or another measured plan of the apse.",
       "it": "La lettura della pianta del 1961 a piena risoluzione, oppure un’altra pianta rilevata dell’abside."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The watermarked preview of the July 1961 survey R0000105 and CISA’s clearer R0001270 redrawing show broad rectangular rooms flanking the western choir. The two small circles abutting the curved transept ends are distinct features at the rooms’ east corners. On the 640 px redrawing the rooms are about 57 px deep along the axis against 37 px for the 5 m bar, or about 7.7 m at plan scale. R0001270 derives from the same survey. The comparison documents the relationship in that plan and leaves the historical footprint at grade C. The reproductions are subject to CISA’s terms.",
+        "it": "L’anteprima con filigrana del rilievo R0000105 del luglio 1961 e il più leggibile ridisegno CISA R0001270 mostrano ampi vani rettangolari ai lati del coro occidentale. I due piccoli elementi circolari, a contatto con le terminazioni curve del transetto, sono distinti e si trovano agli angoli orientali dei vani. Nel ridisegno da 640 px, la profondità lungo l’asse è di circa 57 px contro i 37 px della scala grafica di 5 m, pari a circa 7,7 m in pianta. R0001270 deriva dallo stesso rilievo. Il confronto documenta la relazione in quella pianta e lascia l’impronta storica al grado C. Le riproduzioni sono soggette alle condizioni del CISA."
+      },
+      "next": {
+        "en": "Read R0000105 at full resolution, or consult another measured plan of the apse. Verify the rooms and circular bases against the atlas and establish what period any measured plan can substantiate.",
+        "it": "Leggere R0000105 a piena risoluzione oppure consultare un’altra pianta rilevata dell’abside. Confrontare i vani e le basi circolari con il modello dell’atlante e stabilire a quale fase storica sia riferibile il rilievo."
+      },
+      "sources": [
+        "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=6487",
+        "https://mediateca.palladiomuseum.org/palladio/immagine.php?id=12648"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-redentore-site-1500",
@@ -228,57 +436,119 @@
     "places": ["il-redentore"],
     "status": "source",
     "text": {
-      "en": "In the 1500 woodcut, perspective and the few landmarks in the crop leave the frontage and parcels on the Redentore site before the church unresolved. The study strip takes Ughi’s later shore as a positional proxy.",
-      "it": "Nella xilografia del 1500 la prospettiva e i pochi punti di riferimento del ritaglio lasciano incerti il fronte e i lotti sul sito del Redentore prima della chiesa. La fascia di studio usa come riferimento di posizione la riva disegnata più tardi da Ughi."
+      "en": "De’ Barbari shows a built waterfront sequence without parcel-level location. Belli’s dated plan concerns the Croce’s southern garden, leaving the canal-facing site of the Redentore unresolved.",
+      "it": "De’ Barbari mostra una sequenza costruita sulla riva senza localizzare i singoli lotti. La pianta datata di Belli riguarda l’orto meridionale della Croce e lascia aperto il fronte del sito del Redentore sul canale."
     },
     "settle": {
       "en": "A dated plan or view of the Giudecca shore at that site from before 1577.",
       "it": "Una pianta o una veduta datata della riva della Giudecca in quel punto, anteriore al 1577."
     },
-    "notes": ["research/notes/districts/giudecca.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In de’ Barbari, the zone west of the distant eastern tower shows a narrow row of waterfront buildings and garden plots inland, in oblique perspective. The site of the later Redentore can be placed only along that sequence. Belli’s 16 November 1570 drawing, ASVe Savi b. 530, dis. 5, names the Croce and measures two sides of the nuns’ garden behind it. Its caption describes a beach almost level with the water on the lagoon side. The drawing attests to garden walls and a low shore on that reach of Giudecca before 1577. The canal-facing Redentore parcels remain unidentified.",
+        "it": "Nella veduta obliqua di de’ Barbari, a ovest della torre all’estremità orientale si vede una stretta fila di edifici sulla riva, con orti all’interno. Il sito del futuro Redentore si può collocare solo lungo quella sequenza. Nel disegno di Belli del 16 novembre 1570, ASVe Savi b. 530, dis. 5, sono indicati la Croce e due lati quotati dell’orto delle monache. La didascalia descrive una spiaggia quasi a filo d’acqua sulla riva lagunare. Il foglio attesta muri d’orto e una riva bassa in quel tratto prima del 1577. I lotti sul canale dove sorse il Redentore restano da individuare."
+      },
+      "next": {
+        "en": "A dated plan or view of the canal shore at the Redentore site from before 1577. The acquisition or foundation papers may point to a plan or named boundaries between Ponte Longo and the Croce that can be checked against the first-state woodcut.",
+        "it": "Una pianta o una veduta datata della riva del canale nel punto in cui sorse il Redentore, anteriore al 1577. Gli atti di acquisto o di fondazione potrebbero rimandare a una pianta o indicare confini fra ponte Longo e la Croce da confrontare con il primo stato della xilografia."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://asve.arianna4.cloud/patrimonio/bacc6148-90fa-48c2-bef7-dabb1dda746e"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-c1729-house-records",
     "areaEditions": ["giudecca/c1729"],
     "status": "archive",
     "text": {
-      "en": "No Giudecca house wall at Corte dei Cordami, Corte Grande or Calle del Mortorio has a verified c. 1729 position, date, height, roof or façade. The 1711 and 1740 Sant’Eufemia entries in the Catastici of the X Savi sopra le Decime, and Montorio’s condizion of 1514, remain unexamined.",
-      "it": "Nessun muro di casa della Giudecca in corte dei Cordami, corte Grande o calle del Mortorio ha posizione, data, altezza, copertura o facciata verificate per il 1729 circa. Le partite di Sant’Eufemia del 1711 e del 1740 nei Catastici dei X Savi sopra le Decime, e la condizion di Montorio del 1514, non sono ancora state esaminate."
+      "en": "The available 1740 transcription omits the Sant’Eufemia parish group. Piccoli names Corte Grande in 1729, while its connection and those of Cordami and Mortorio to later parcels still require the original tax books.",
+      "it": "La trascrizione disponibile del 1740 non comprende il gruppo parrocchiale di Sant’Eufemia. Piccoli nomina Corte Grande nel 1729, ma per collegarla ai lotti successivi, come per Cordami e Mortorio, servono i registri fiscali originali."
     },
     "settle": {
       "en": "The original parish entries, matched to the 1841 lots through the Censo stabile registers.",
       "it": "Le partite originali della parrocchia, collegate ai mappali del 1841 attraverso i registri del Censo stabile."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-giudecca-tax-parcels.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The available 1740 transcription omits the Sant’Eufemia parish group. Piccoli names Corte Grande in 1729, while its connection and those of Cordami and Mortorio to later parcels still require the original tax books.",
+        "it": "La trascrizione disponibile del 1740 non comprende il gruppo parrocchiale di Sant’Eufemia. Piccoli nomina Corte Grande nel 1729, ma per collegarla ai lotti successivi, come per Cordami e Mortorio, servono i registri fiscali originali."
+      },
+      "next": {
+        "en": "The original parish entries, matched to the 1841 lots through the Censo stabile registers.",
+        "it": "Le partite originali della parrocchia, collegate ai mappali del 1841 attraverso i registri del Censo stabile."
+      },
+      "sources": [
+        "https://github.com/epfl-timemachine/venice-1740-landregister/blob/6a01d71595738e168c9290b490c4b1bb408067a7/1740_Catastici_2026-05-12.tsv",
+        "https://asve.arianna4.cloud/patrimonio/4e326a62-10c2-4a50-994a-3194edec3b97"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-1500-registration",
     "areaEditions": ["giudecca/1500"],
     "status": "source",
     "text": {
-      "en": "The 1500 Giudecca traces have no independent control: de’ Barbari’s view has no geographic fit for the island, and the frontage groups at San Biagio and Sant’Eufemia are placed by Ughi’s later canal mouths. Whether the stock wall beside the Sant’Eufemia bridge matches the wall in the woodcut is unverified.",
-      "it": "I tracciati della Giudecca del 1500 non hanno controlli indipendenti: la veduta di de’ Barbari non ha un adattamento geografico per l’isola, e i gruppi di fronti a San Biagio e a Sant’Eufemia sono collocati in base alle foci dei rii disegnate più tardi da Ughi. Non è verificato se il muro dell’edilizia corrente accanto al ponte di Sant’Eufemia corrisponda a quello della xilografia."
+      "en": "Two crop landmarks remain visible, but the matched ground points come from later plans or stock. A 1500 wall-to-wall match and independent Giudecca fit remain open.",
+      "it": "Due riferimenti sono leggibili nei ritagli, ma le corrispondenze a terra derivano da piante posteriori o sagome moderne. Resta aperta la verifica del singolo muro e della registrazione indipendente al 1500."
     },
     "settle": {
       "en": "Verified, independent anchors for the woodcut on the Giudecca.",
       "it": "Punti di ancoraggio verificati e indipendenti per la xilografia sulla Giudecca."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/period-city-blocks.md", "research/notes/city/woodcut-1500-alignment.md", "research/notes/city/period-city.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/districts/ordinary-audit-findings.md", "research/notes/city/period-city-blocks.md", "research/notes/city/woodcut-1500-alignment.md", "research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The native San Biagio crop shows courtyard ranges and a wellhead from an angle that hides their canal-facing walls. The Sant’Eufemia crop shows an upright wall with narrow openings just west of the bridge, with a roof behind it to the left. These are image landmarks. Ughi’s bank and bridge positions and Margutti’s 1689 plan support the sequence of rii at later dates. The identity of the surviving wall with the wall in the woodcut remains unverified. The wind figure interrupts the frontage between the western and eastern sectors and prevents a continuous fit across the centre.",
+        "it": "Nel ritaglio a risoluzione nativa di San Biagio si distinguono le ali intorno alla corte e la vera da pozzo, da un’angolazione che nasconde i muri sul canale. Presso Sant’Eufemia, subito a ovest del ponte, compare un muro con aperture strette e, sulla sinistra, un tetto retrostante. Sono riferimenti interni alla veduta. Le rive e i ponti di Ughi e la pianta di Margutti del 1689 aiutano a riconoscere la sequenza dei rii a date successive. Resta da verificare se il muro oggi esistente sia quello della xilografia. La figura del vento interrompe la continuità del fronte fra i settori occidentale e orientale e impedisce un allineamento continuo attraverso il tratto centrale."
+      },
+      "next": {
+        "en": "Verified, independent anchors for the woodcut on Giudecca. Seek a dated bank line or survey identifying church corners and bridge approaches at Sant’Eufemia and San Biagio, with a fixed point available to check the fit independently.",
+        "it": "Punti di ancoraggio verificati e indipendenti per la xilografia sulla Giudecca. Cercare una linea di riva o un rilievo datati che individuino gli angoli delle chiese e gli accessi ai ponti di Sant’Eufemia e San Biagio, con un punto fisso per verificare l’allineamento in modo indipendente."
+      },
+      "sources": [
+        "https://www.clevelandart.org/art/1949.565",
+        "https://asve.arianna4.cloud/patrimonio/cad104a9-7833-4db2-b26c-5ae3e47aaf80"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-plan-controls",
     "areaEditions": ["giudecca/1846", "giudecca/c1863", "giudecca/c1886", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "The plan fits for the Giudecca extrapolate west to the sacche, which have no independent control points of the period, so the measured offsets give no bound there and the 3 m cadastral target remains open. On the 1846 plan the 30 m tolerance keeps modern outlines inside garden blocks narrower than about 60 m, and more controls would narrow it.",
-      "it": "Gli adattamenti delle piante per la Giudecca si estendono a ovest fino alle sacche, dove mancano punti di controllo indipendenti dell’epoca: lì gli scarti misurati non danno alcun limite e l’obiettivo catastale di 3 m resta aperto. Sulla pianta del 1846 la tolleranza di 30 m conserva le sagome moderne dentro isolati a giardino larghi meno di circa 60 m, e più punti di controllo la ridurrebbero."
+      "en": "The San Biagio mouth is visible on the period sheets as an adjacent control candidate. A point on the sacche themselves still lacks period survey coordinates, particularly for 1846.",
+      "it": "La bocca di San Biagio è leggibile nelle piante coeve come possibile controllo vicino. Mancano ancora punti rilevati all’epoca sulle sacche stesse, soprattutto per il 1846."
     },
     "settle": {
       "en": "More period control points, above all at the sacche and on the 1846 plan.",
       "it": "Più punti di controllo d’epoca, soprattutto sulle sacche e sulla pianta del 1846."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The 1846 BPL plate shows the San Biagio tip and the two corners at the rio’s mouth on the north waterfront. Ettling shows the same tip, and Wagner & Debes labels Stucky beside the mouth. The later plans add the western island banks. The San Biagio mouth offers a nearby check independent of the Ponte Longo and Sant’Eufemia controls. Errors at the Giudecca mouth give no error bound across the Lavraneri. The later island shore is absent from the 1846 plate. The 3 m cadastral target at the sacche and the 30 m treatment of uncertain edges on the 1846 plan still lack better local evidence.",
+        "it": "La tavola BPL del 1846 mostra la punta di San Biagio e i due spigoli alla bocca del rio sulla riva settentrionale. Ettling mostra la stessa punta e Wagner & Debes indica Stucky accanto alla bocca. Le piante successive aggiungono le rive occidentali delle isole. La bocca di San Biagio offre un possibile controllo vicino, indipendente da quelli di ponte Longo e Sant’Eufemia. Gli scarti misurati alla bocca del rio non delimitano l’errore oltre il Lavraneri. Nella tavola del 1846 manca la riva delle isole successive. Per l’obiettivo catastale di 3 m alle sacche e per affinare la tolleranza di 30 m sui bordi incerti del 1846 servono riscontri locali migliori."
+      },
+      "next": {
+        "en": "More period control points, especially at the sacche and on the 1846 plan. A dated quay or canal junction on a port-works plan could supply control for a depicted sacca. Use a separate point such as the San Biagio mouth to test the nearby fit and report the errors at the sacche separately.",
+        "it": "Più punti di controllo d’epoca, soprattutto sulle sacche e sulla pianta del 1846. Una riva o un incrocio di canali rilevati in una pianta datata dei lavori portuali potrebbero dare un controllo per una sacca raffigurata. Usare un punto distinto, come la bocca di San Biagio, per verificare l’allineamento nel tratto adiacente e riportare a parte gli scarti alle sacche."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/630,2910,900,865/600,/0/default.jpg",
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-ughi-eastern-frontage",
@@ -286,55 +556,131 @@
     "places": ["le-zitelle"],
     "status": "contested",
     "text": {
-      "en": "Ughi draws the Zitelle 153 m from the church, 131 m west and 79 m south of its site, so his frontage between Santa Croce and the island’s tip may be displaced along the shore. No mask decision depends on where his Zitelle stands.",
-      "it": "Ughi disegna le Zitelle a 153 m dalla chiesa, 131 m a ovest e 79 m a sud del sito, per cui il suo fronte tra Santa Croce e la punta dell’isola potrebbe essere spostato lungo la riva. Nessuna decisione della maschera dipende dalla posizione delle sue Zitelle."
+      "en": "Temanza’s sheet of 25 February 1774 (1773 m.v.) shows the San Zuanne tip. The 1789 catalogue describes the longer reach past Croce and Zitelle. Ughi’s local displacement and c. 1729 bank positions remain unresolved.",
+      "it": "Il foglio di Temanza del 25 febbraio 1774 (1773 m.v.) raffigura la punta di San Zuanne. Il catalogo del 1789 descrive il tratto più lungo oltre Croce e Zitelle. Restano irrisolti lo scarto locale di Ughi e le rive del 1729 circa."
     },
     "settle": {
       "en": "Another dated plan of the eastern frontage from around 1729.",
       "it": "Un’altra pianta datata del fronte orientale risalente al 1729 circa."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Ughi draws the Zitelle on the north bank east of the Croce. The 1846 figure-ground plan preserves the sequence in a later urban layout. The 1789 ASVe catalogue record, b. 23, dis. 1, describes a measured reach from San Zuanne past the Zitelle and the Croce. Temanza’s accessible b. 59, dis. 4, dated 25 February 1774 (25 February 1773 m.v.), shows the San Zuanne tip opposite San Giorgio Maggiore in the catalogue image (000736). Its coverage ends short of both the Croce and the Zitelle. These two late comparisons leave the shore around 1729 and Ughi’s 153 m displacement of the engraved Zitelle from its modern position unresolved. Publication of ASVe crops or traced lines requires the archive’s permission.",
+        "it": "Ughi disegna le Zitelle sulla riva settentrionale a est della Croce. La pianta del 1846 conserva la sequenza in un assetto urbano successivo. La scheda ASVe del 1789, b. 23, dis. 1, descrive un tratto rilevato da San Zuanne oltre le Zitelle e la Croce. Il foglio consultabile di Temanza, b. 59, dis. 4, del 25 febbraio 1774 (25 febbraio 1773 m.v.), mostra la punta di San Zuanne di fronte a San Giorgio Maggiore nell’immagine di catalogo (000736). Il foglio si ferma prima della Croce e delle Zitelle. Questi due confronti tardivi lasciano irrisolti il tracciato della riva verso il 1729 e lo scarto di 153 m tra le Zitelle incise da Ughi e la posizione attuale della chiesa. La pubblicazione di ritagli o linee ricalcate richiede il permesso dell’ASVe."
+      },
+      "next": {
+        "en": "Another dated plan of the eastern frontage from around 1729. Look for a shore survey that dimensions the Rio della Croce mouth and the Zitelle frontage. The 1789 catalogue entry can help identify the named reach.",
+        "it": "Un’altra pianta datata del fronte orientale risalente al 1729 circa. Cercare un rilievo che quoti la bocca del rio della Croce e il fronte delle Zitelle. La scheda del 1789 aiuta a riconoscere il tratto attraverso i toponimi."
+      },
+      "sources": [
+        "https://www.loc.gov/item/2006629148/",
+        "https://asve.arianna4.cloud/patrimonio/bc7c202e-1633-40a6-89da-7fa9bfa447bb",
+        "https://asve.arianna4.cloud/patrimonio/7cbf76a8-b561-493c-89fe-fdce72e1a6cf"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-ughi-ponte-longo",
     "areaEditions": ["giudecca/1500", "giudecca/c1729"],
     "status": "contested",
     "text": {
-      "en": "Ughi engraves the Rio del Ponte Longo near its mouth 15 to 20 m east of the modern rio, where the 1846 plan shows garden. Four modern outlines lie in his rio, and they keep position and footprint D with his reading.",
-      "it": "Ughi incide il rio del Ponte Longo, vicino alla foce, 15–20 m a est del rio attuale, dove la pianta del 1846 mostra un giardino. Quattro sagome moderne cadono nel suo rio e mantengono posizione e impronta di grado D con la sua lettura."
+      "en": "Piccoli’s 1733 drawing measures the timber bridge crossing. It lacks the canal mouth and does not resolve the 15–20 m discrepancy there.",
+      "it": "Il disegno di Piccoli del 1733 quota l’attraversamento ligneo. La bocca del rio è fuori dalla tavola e resta aperto lo scarto di 15–20 m in quel punto."
     },
     "settle": {
       "en": "A dated plan that fixes the course of the rio near its mouth around 1729.",
       "it": "Una pianta datata che fissi il corso del rio presso la foce attorno al 1729."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Piccoli’s plan and elevation dated 16 March 1733, b. 55, dis. 25, show six pile bents and seven bays, including a longer central bay. The note below the plan appears to give about 100 Venetian feet across the plotted bridge, roughly 35 m. Ughi places the mouth 15–20 m east of the modern rio, where the 1846 plate shows garden ground. Piccoli’s sheet constrains the span at the bridge. The canal mouth and a second fixed junction lie outside the drawing, so the position of the banks at the mouth remains uncertain.",
+        "it": "Pianta e prospetto di Piccoli del 16 marzo 1733, b. 55, dis. 25, mostrano sei stilate di pali e sette campate, con quella centrale più lunga. La nota sotto la pianta sembra indicare circa 100 piedi veneziani per l’attraversamento raffigurato, pari a circa 35 m. Ughi colloca la bocca 15–20 m a est del rio attuale, dove la tavola del 1846 mostra un’area a orto. Il foglio di Piccoli circoscrive la misura dell’attraversamento al ponte. La bocca sul canale e un secondo punto fisso sono fuori tavola, quindi la posizione delle rive alla foce resta incerta."
+      },
+      "next": {
+        "en": "A dated plan fixing the course of the rio near its mouth around 1729. A sheet covering the reach from the canal mouth to both Ponte Longo abutments would allow a direct comparison with Piccoli’s dimensions.",
+        "it": "Una pianta datata che fissi il corso del rio presso la foce attorno al 1729. Una tavola dalla bocca sul canale a entrambe le spalle di ponte Longo consentirebbe un confronto diretto con le quote di Piccoli."
+      },
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/99eb40d7-b610-4a49-b426-54c196fb49e7",
+        "https://www.loc.gov/item/2006629148/"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-off-sheet-outlines",
     "areaEditions": ["giudecca/c1863", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "Some Giudecca outlines lie off the plan sheets. Off Ettling’s sheet in c. 1863, an outline that a bracketing plan reads as kept stays unchecked, and off Baedeker’s in 1913, so does one that the c. 1886 plan reads as kept.",
-      "it": "Alcune sagome della Giudecca cadono fuori dai fogli delle piante. Fuori dal foglio di Ettling, nel 1863 circa, una sagoma che una pianta precedente o successiva legge come conservata resta non verificata, e lo stesso vale nel 1913, fuori dal foglio di Baedeker, per una sagoma che la pianta del 1886 circa legge come conservata."
+      "en": "The full frames distinguish visible western outlines from margins outside the engraving. The retained outlines beyond the c. 1863 and 1913 frames are still unchecked.",
+      "it": "I fotogrammi completi distinguono i contorni visibili a ovest dai margini esterni all’incisione. Restano da verificare le sagome conservate oltre le cornici del 1863 circa e del 1913."
     },
     "settle": {
       "en": "A dated source that covers the island’s edges in each edition.",
       "it": "Una fonte datata che copra i margini dell’isola in ciascuna edizione."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-sacche.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "In Ettling’s southwest corner, the San Biagio tip is inside the neatline and the outer water meets the key. To the southeast, the lower frame cuts coverage close to the island. The 1913 plate keeps the western sacche in grid B and cuts off coverage beyond the street and garden blocks of central Giudecca toward the southeast. Reading the frames identifies where the prints stop supplying evidence. The retained outlines beyond each plate’s frame remain unverified.",
+        "it": "Nell’angolo sud-occidentale della tavola di Ettling la punta di San Biagio è dentro la cornice e l’acqua esterna arriva alla legenda. A sud-est il margine inferiore taglia la copertura vicino all’isola. Nella tavola del 1913 le sacche occidentali rientrano nel quadrante B e la copertura si interrompe a sud-est oltre gli isolati e gli orti della Giudecca centrale. La cornice indica fin dove arriva la documentazione delle stampe. I contorni mantenuti oltre il margine di ciascuna tavola restano da verificare."
+      },
+      "next": {
+        "en": "A dated source that covers the island’s edges in each edition. Locate full-island port or municipal plans near the Ettling and 1913 dates and compare named parcels or surveyed shore segments against the respective off-sheet outlines.",
+        "it": "Una fonte datata che copra i margini dell’isola in ciascuna edizione. Cercare piante portuali o comunali dell’intera isola prossime alle date di Ettling e del 1913 e confrontare i lotti nominati o i tratti di riva rilevati con i rispettivi contorni fuori foglio."
+      },
+      "sources": [
+        "https://ark.digitalcommonwealth.org/ark:/50959/k643h212m",
+        "https://commons.wikimedia.org/wiki/File:Venice_center_1913_map.jpg"
+      ]
+    }
   },
   {
     "id": "city-west-giudecca-1912-autochromes",
     "areaEditions": ["giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "No autochrome of October 1912 has yet been matched to a Giudecca frontage.",
-      "it": "Nessuna autocromia dell’ottobre 1912 è stata finora collegata a un fronte della Giudecca."
+      "en": "All 35 accessible October plates were compared. The unnamed panoramic and water views checked could be assigned to San Marco, Dorsoduro or San Polo rather than to a Giudecca frontage.",
+      "it": "Sono state confrontate le 35 lastre accessibili di ottobre. Le vedute panoramiche e d’acqua senza luogo preciso verificate si riferiscono a San Marco, Dorsoduro o San Polo. Nessuna individua un fronte della Giudecca."
     },
     "settle": {
       "en": "A plate whose viewpoint and frontage can be identified on the Giudecca.",
       "it": "Una lastra di cui si possano riconoscere sulla Giudecca il punto di ripresa e il fronte."
     },
-    "notes": ["research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-giudecca-frontages.md"],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The original comparison covered the previews of all 35 October 1912 records in Auguste Léon’s Venice set. The independent review checked the diagnostic plates. A 4 006 S and A 71 256 XS repeat an eastward panorama past the San Marco domes and the Doge’s Palace courtyard toward Castello. A 4 007 shows the Ala Napoleonica at the west end of Piazza San Marco, between the Procuratie. A 71 253 shows the near Ponte de Borgo steps, Ponte Trevisan crossing the Rio degli Ognissanti and the distant Gesuati dome. A 4 020 S and A 71 252 XS repeat the water façade of Palazzo Barbarigo della Terrazza on the Rio di San Polo. The set yielded no identifiable Giudecca frontage. The Albert-Kahn item notices mark the images CC0 1.0.",
+        "it": "Il confronto originale ha esaminato le anteprime di tutte le 35 schede veneziane di Auguste Léon dell’ottobre 1912. La revisione indipendente ha verificato le lastre decisive per l’identificazione. A 4 006 S e A 71 256 XS ripetono un panorama verso est, oltre le cupole di San Marco e il cortile di Palazzo Ducale, verso Castello. A 4 007 mostra l’Ala Napoleonica sul lato ovest di piazza San Marco, fra le Procuratie. In A 71 253 si riconoscono i gradini di ponte de Borgo in primo piano, ponte Trevisan sul rio degli Ognissanti e la cupola lontana dei Gesuati. A 4 020 S e A 71 252 XS ripetono il fronte sull’acqua di palazzo Barbarigo della Terrazza, sul rio di San Polo. Nella serie non è emerso un fronte riconoscibile della Giudecca. Le schede Albert-Kahn indicano per le immagini CC0 1.0."
+      },
+      "next": {
+        "en": "A plate with an identifiable viewpoint and Giudecca frontage. For the October 1912 question, establish the plate date as well. A near-contemporary colour plate from elsewhere could support a comparison for the 1913 edition.",
+        "it": "Una lastra di cui si possano riconoscere sulla Giudecca il punto di ripresa e il fronte. Per la domanda sull’ottobre 1912 serve anche la datazione della lastra. Una lastra a colori di un’altra raccolta e di data vicina potrebbe sostenere un confronto per l’edizione del 1913."
+      },
+      "sources": [
+        "https://collections.albert-kahn.hauts-de-seine.fr/document/un-canal/617a7a43cf8b8968b337f6e4",
+        "https://collections.albert-kahn.hauts-de-seine.fr/document/panorama-de-la-ville-et-vue-sur-la-cour-du-palais-ducal/617a7a43cf8b8968b337e655"
+      ]
+    }
+  },
+  {
+    "id": "city-west-giudecca-ex-fregnan-second-lot-september-1997",
+    "areaEditions": ["giudecca/1997"],
+    "places": ["sacca-fisola"],
+    "status": "source",
+    "text": {
+      "en": "The August 1996 and 9 July 1998 views bracket the construction of the second ex-Fregnan lot. The wall heights and extent of roofed ranges on 17 September 1997 remain uncertain.",
+      "it": "Le riprese dell’agosto 1996 e del 9 luglio 1998 delimitano la costruzione del secondo lotto ex Fregnan. Restano incerte le altezze dei muri e l’estensione dei corpi coperti il 17 settembre 1997."
+    },
+    "settle": {
+      "en": "A site photograph, inspection record or works log dated close enough to 17 September 1997 to identify which ranges and wall heights were built by that date.",
+      "it": "Una foto, un verbale di sopralluogo o un giornale di cantiere abbastanza vicino al 17 settembre 1997 da individuare i corpi e le altezze dei muri già realizzati."
+    },
+    "notes": ["research/notes/registers/gaps-west-giudecca-industry-housing.md"]
   }
 ]

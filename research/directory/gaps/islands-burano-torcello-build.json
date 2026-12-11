@@ -6,16 +6,32 @@
     ],
     "status": "source",
     "text": {
-      "en": "No measured height of the Torcello cathedral's bell tower is registered. The models from c. 1200 to Today keep the approximate 55 m of the c. 1346 model at grade C, and no LiDAR cell covers Torcello.",
-      "it": "Non è registrata alcuna altezza misurata del campanile della cattedrale di Torcello. I modelli dal 1200 circa a oggi mantengono i 55 m indicativi del modello del 1346 circa con grado C, e nessuna cella LiDAR copre Torcello."
+      "en": "Torcello’s cathedral bell tower is modelled at approximately 55 m from c. 1200 to Today. The heritage record gives no measured height. MASE indexes two grid cells at the tower with blank contract and acquisition dates. A measured vertical section or a dated surface and terrain pair is still needed.",
+      "it": "Il campanile della cattedrale di Torcello è rappresentato alto circa 55 m dal 1200 circa a oggi. La scheda del bene non dà una misura dell’altezza. L’indice MASE riporta due celle sulla torre con contratto e data vuoti. Occorre una sezione verticale quotata o una coppia datata di modelli della superficie e del terreno."
     },
     "settle": {
       "en": "A measured survey of the tower, such as a survey card of Lionello's study of the Venetian campanili (2011), or a first-return surface with a terrain model over Torcello (human-only action 28).",
       "it": "Un rilievo misurato della torre, come una scheda dello studio di Lionello sui campanili veneziani (2011), o una superficie al primo ritorno con un modello del terreno su Torcello (azione umana 28)."
     },
     "notes": [
-      "research/notes/registers/islands-burano-torcello.md"
-    ]
+      "research/notes/registers/islands-burano-torcello.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Torcello campanile’s national record 0500267159 distinguishes its seven levels, square shaft and hipped tiled roof. It lists a 1997 east-corner photograph SBAPVE93573 and a 2014 graphic record 00267159_c. Neither the open catalogue fields nor the blank contract and date fields of the MASE 2 m and 1 m grid cells at the tower supply a measured ground-to-apex height. Burano’s 53 m survey belongs to San Martino.",
+        "it": "La scheda nazionale 0500267159 del campanile di Torcello distingue sette livelli, canna quadrata e copertura a padiglione in coppi. Elenca una fotografia dell’angolo est del 1997, SBAPVE93573, e un documento grafico del 2014, 00267159_c. Né i campi aperti del catalogo né i campi contratto e data, vuoti nelle celle MASE da 2 m e 1 m sulla torre, forniscono una misura dal terreno al colmo. Il rilievo di 53 m di Burano riguarda San Martino."
+      },
+      "next": {
+        "en": "Obtain the tower’s dimensioned elevation or vertical section, starting with 00267159_c and the Torcello survey card in Lionello’s study. Under action 28 request paired values for C45481240_0202 or D45491241_0101 with acquisition date and vertical reference.",
+        "it": "Richiedere un prospetto o una sezione verticale quotata del campanile, partendo da 00267159_c e dalla scheda di Torcello nello studio di Lionello. Con l’azione 28 richiedere i valori DSM e DTM della cella C45481240_0202 o D45491241_0101 con data e riferimento altimetrico."
+      },
+      "sources": [
+        "https://w3id.org/arco/resource/Veneto/ArchitecturalOrLandscapeHeritage/CRV-A_0001706",
+        "https://gn.mase.gov.it/portale/distribuzione-dati-pst"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-1997-untraced",
@@ -24,16 +40,33 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1997 edition keeps the Today outlines that the 1994–1998 orthophoto shows on Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto and San Francesco del Deserto. Buildings on the image that the Today outlines lack, such as a range west of the convent at San Francesco del Deserto, are not traced, and Crevan, Madonna del Monte, Sant'Ariano and La Cura were not checked.",
-      "it": "L’edizione del 1997 mantiene le sagome odierne che l’ortofoto del 1994–1998 mostra a Burano, Mazzorbo, Mazzorbetto, Torcello, San Pieretto e San Francesco del Deserto. Gli edifici dell’immagine che le sagome odierne non hanno, come un corpo a ovest del convento di San Francesco del Deserto, non sono ricalcati, e Crevan, Madonna del Monte, Sant’Ariano e La Cura non sono state verificate."
+      "en": "The 1997 edition retains present-day outlines visible on the earlier orthophoto. The August 1996 images have now also been checked at Crevan, Madonna del Monte, Sant’Ariano and La Cura. Buildings absent from today’s inventory, including the range west of San Francesco del Deserto, still need source-led tracing.",
+      "it": "L’edizione 1997 conserva le sagome odierne visibili nell’ortofoto precedente. Le immagini dell’agosto 1996 sono state verificate anche a Crevan, Madonna del Monte, Sant’Ariano e La Cura. Restano da ricalcare sulle fonti gli edifici assenti dall’inventario odierno, compreso il corpo a ovest di San Francesco del Deserto."
     },
     "settle": {
       "en": "The orthophoto's flight date over the islands, then a tracing of the missing buildings and a check of the four small islands on the same image.",
       "it": "La data di volo dell’ortofoto sulle isole, poi il ricalco degli edifici mancanti e la verifica delle quattro isolette sulla stessa immagine."
     },
     "notes": [
-      "research/notes/registers/islands-burano-torcello.md"
-    ]
+      "research/notes/registers/islands-burano-torcello.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The MASE mosaic and date index were read at all four previously unchecked island centres. At Crevan the 1996 image shows enclosed structures amid vegetation. At Madonna del Monte a long rectangular structure and a detached islet are visible. At Sant’Ariano an image seam crosses the vegetation. The La Cura window shows fields, banks and a winding channel. Each date pair is August 1996 and 9 July 1998. Small-building outlines and the range west of San Francesco del Deserto still need tracing and local checks.",
+        "it": "Sono stati letti il mosaico MASE e l’indice delle date nei centri delle quattro isole prima non verificate. Nell’immagine del 1996 a Crevan si distinguono strutture entro un recinto fra la vegetazione; a Madonna del Monte un lungo corpo rettangolare e un isolotto separato. A Sant’Ariano una giunzione delle immagini attraversa la vegetazione. Nel riquadro della Cura si vedono campi, argini e un canale sinuoso. Tutte le coppie di date sono agosto 1996 e 9 luglio 1998. Restano il ricalco e la verifica locale dei piccoli edifici e del corpo a ovest di San Francesco del Deserto."
+      },
+      "next": {
+        "en": "Use original-scale frames, terrain control and the image reuse terms to identify and trace the missing structures, starting with San Francesco del Deserto. Compare the 1998 source and independent ground points where trees, the Ariano seam or water edges obscure a corner.",
+        "it": "Utilizzare i fotogrammi in scala originale, punti di appoggio e condizioni di riuso per identificare e ricalcare gli edifici mancanti, a partire da San Francesco del Deserto. Confrontare il 1998 e punti di controllo indipendenti nei punti oscurati da alberi, giunzione di Sant’Ariano o margini d’acqua."
+      },
+      "sources": [
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1"
+      ]
+    }
   },
   {
     "id": "islands-burano-torcello-build-burano-blocks",

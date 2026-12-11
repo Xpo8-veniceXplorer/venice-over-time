@@ -135,7 +135,7 @@ The [event list](../../data/islands/burano-torcello-events.json) holds 43 events
 | Period | Events |
 | --- | --- |
 | Before 1500 | Santa Caterina rebuilt 1283–1291; bell of 1318; San Nicolò della Cavana 1303–1432; Santa Cristina abandoned 1432; San Francesco del Deserto restored by the Observants 1453 |
-| 1500 to 1806 | Burano's earlier tower and the tower at Torcello on the woodcut (1500); San Martino rebuilt, reconsecrated 1645; the Cappuccine 1533; Sant'Ariano an ossuary 1565; San Martino's tower 1703–1714; Madonna del Rosario 1712; Santa Caterina's tower restored 1762 |
+| 1500 to 1806 | Burano's earlier tower and the tower at Torcello on the woodcut (1500); San Martino rebuilt, reconsecrated 1645; the Cappuccine 1533; Sant'Ariano an ossuary 1565; San Martino's tower restored 1703–1714 (ICCD 0500242651); Madonna del Rosario 1712; Santa Caterina's tower restored 1762 |
 | 1806 to 1846 | Suppressions of 1806–1810: Santa Caterina's convent, San Matteo, Valverde, the hermit nuns, Sant'Eufemia turned fort (1807), San Mauro, San Giacomo in Paludo; San Michele demolished before 1837; Madonna del Monte gone by 1837; Crevan redoubt; San Francesco del Deserto a powder store; Santa Barbara's oratory 1811; the Borgognoni in ruins by 1825; the wooden bridge to Burano before 1837 |
 | 1846 to 1913 | San Francesco del Deserto returned to the friars 1858; the spire's angel lost 1867; Palazzo del Consiglio restored 1870–1872; lace school 1872; San Giovanni Evangelista, Sant'Antonio and the Pretorio gone, and only the Borgognoni's foundations left, by 1871; Palazzo dell'Archivio restored 1887–1889 |
 | 1913 to Today | Santa Barbara's oratory burned 1925 and a chapel rebuilt; Santa Caterina restored in the 1920s; Mazzorbo canal 1927; houses of the 1930s; tower consolidated 1964–1965 and accepted 1970; De Carlo's housing 1984–1995 |
@@ -156,24 +156,23 @@ The [event list](../../data/islands/burano-torcello-events.json) holds 43 events
 
 San Martino and the Torcello cathedral group are detailed sites. Every attribute of theirs after 900 is A, B or C with its reason; none is D.
 
+The nine ICCD records have been read in the Ministry’s structured catalogue. San Martino’s tower is attributed to the first half of the seventeenth century, with restoration in 1703–1714. Santa Caterina’s tower has a 1762 restoration. The 1870 date for the Palazzo del Consiglio records its acquisition. [All nine catalogue readings](gaps-cartography-burano.md#islands-burano-torcello-catalogue-records)
+
 ## New open questions
 
 Recorded in [the gap file](../../directory/gaps/islands-burano-torcello.json).
 
 - `islands-burano-torcello-cadastre-dating`. Which dates the house outlines on the group 8 sheets record. The restricted note gives the sheets’ own revision notes. Read the Napoleonic sheets for survey dates and dated parcel comparisons.
 - `islands-burano-torcello-burano-infill`. When Burano's built area reached the extent shown on the 1994–1998 orthophoto.
-- `islands-burano-torcello-campanile-date`. 1703–1714 against the 16th century for San Martino's tower.
 - `islands-burano-torcello-campanile-lean`. Direction established towards the south, with a small westward component on the undated survey card. Marra’s 1964–1966 series uses a different baseline. The 1954 and June 2004 series still need to be read.
 - `islands-burano-torcello-torcello-losses`. Fitting the 1688 plan, and the demolition dates of Torcello's lost churches and the Palazzo Pretorio.
 - `islands-burano-torcello-mazzorbo-losses`. Positions of the lost churches and convents of Mazzorbo, Mazzorbetto and Burano. Read the located Napoleonic sheets for dates, institutions and positions. Austrian sheet readings remain restricted under action 30.
 - `islands-burano-torcello-c1729-survey`. No survey or plan of c. 1729.
-- `islands-burano-torcello-catalogue-records`. Heritage records seen only in search summaries.
 - `islands-burano-torcello-1997-frames`. CIRCE provides JPEG previews of the 1994 and 1999 flights and AIMA dates the sampled imagery to August 1996. Full-island coverage, original scans, rectification, CTR survey dates and image reuse terms still need checking.
 - `islands-burano-torcello-mazzorbo-bridge`. When the first wooden bridge between Mazzorbo and Burano was built.
 
 ## Not verified
 
-- Nine heritage catalogue records were seen only in search summaries, because the catalogue refused automated access: 0500242651 (San Martino's tower, 1703–1714), 0500267121, 0500267122 and 0500267123 (Santa Caterina's complex, church from 1291 and tower dated 1762), 0500242300 (San Francesco del Deserto's church, 1228–1233), 0500242304 and 0500242305 (novitiates of 1858 and 1931), 0500242306 (the cavana, 1639) and 0500267154 (Palazzo del Consiglio, 1870). None is relied on.
 - A Venipedia page that reportedly shows the Napoleonic map of Burano dated 1812 refused access.
 - The von Zach *Kriegskarte* (1798–1805, Kriegsarchiv Vienna; facsimile 2005) was not consulted; its publisher's page refused access.
 - No Coronelli plate of Burano or Torcello and no IGM 1:25,000 sheet of the islands was found online.

@@ -1,0 +1,124 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c540",
+  "key": "northern-lagoon/c540",
+  "stage": "editor",
+  "status": "passed",
+  "reviewer": "Atlas historical editor · Northern lagoon water works (Claude)",
+  "date": "2026-12-11",
+  "record": "/reviews/district-audits/northern-lagoon-c540-editor-water-works.json",
+  "addendumTo": "/reviews/district-audits/northern-lagoon-c540-editor.json",
+  "note": {
+    "en": "Editor check of the 2 sites added after the editor audit of 28 November: each attribute traced to its source. Nothing else in the area–edition changed.",
+    "it": "Verifica editoriale di 2 siti aggiunti dopo la verifica editoriale del 28 novembre: ogni attributo è ricondotto alla sua fonte. Nient’altro è cambiato nell’area–edizione."
+  },
+  "provenance": {
+    "en": "Run by the implementation agent that added the sites. Independence comes from the separate independent stage.",
+    "it": "Eseguita dall’agente che ha aggiunto i siti. L’indipendenza è garantita dalla fase indipendente distinta."
+  },
+  "reviewedFiles": {
+    "research/data/early-water-works.json": "44b90defbf9c72711d2b1eaf3a7510ce23ae0f01204a6a7fe7a4d49f4498896d"
+  },
+  "scope": "Editor check of every attribute of the added water-works sites, tracing each to its source.",
+  "findings": [
+    {
+      "id": "lio-piccolo-salt-works",
+      "layer": "site",
+      "label": {
+        "en": "Lio Piccolo · Conjectural salt works",
+        "it": "Lio Piccolo · Saline ipotetiche"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/lio-piccolo/cassiodorus-variae-12-24",
+        "site/lio-piccolo/sparesera-2024-season",
+        "site/lio-piccolo/sparesera-cottica-2026",
+        "site/lio-piccolo/hocquet-saline"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "C",
+          "outcome": "supported",
+          "basis": "The excavators report many amphora-lined banks around the Sparesera villa that probably enclosed salt pans (2024 season; Cottica et al. 2026). The complex stands on the tidal flat beside the channel, south-west of the villa, its nearest edge about 130 m from the authored anchor. Its exact place is not surveyed."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic. The parts and the pan width of about 10.5 m follow deeds from 958 onwards (Hocquet). No late antique salt pan has been excavated in the lagoon."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Non-detailed site, drawn flat. No bank crest of this date is measured."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "Salt pans and their banks have no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "A pale water tint for the basins. Bank material and surface are unknown."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Cassiodorus records salt working in maritime Venetia in 537–538 without naming a place, but the Sparesera banks are undated and the possible salt warehouse was dismantled around the middle of the fifth century, so activity here around 540 is conjectural.",
+          "correctedFrom": "C"
+        }
+      }
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "layer": "site",
+      "label": {
+        "en": "Lio Piccolo · Conjectural fish pond",
+        "it": "Lio Piccolo · Peschiera ipotetica"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/lio-piccolo/sparesera-2024-season",
+        "site/lio-piccolo/cassiodorus-variae-12-24",
+        "site/lio-piccolo/della-mora-2022",
+        "site/lio-piccolo/zug-tucci-pesca"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Della Mora reads the timber-caisson banks along the Lio Piccolo shore as fish-pond or salt-pan banks grouped near building sites, but none is identified as a fish pond. The pond is placed beside the salt works with its mouth on the channel."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic basin of about 0.1 ha with a mouth on the channel. No late antique fish pond has been excavated in the lagoon."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Non-detailed site, drawn flat. No bank crest of this date is measured."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "A fish pond and its banks have no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "A water tint for the basin and a thin line for the reed fence at its mouth, after the fences of later documents (Zug Tucci). Bank material is unknown."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Fishing at the villa is attested by net weights, and Cassiodorus says in 537–538 that the people live chiefly on fish. No fish pond is dated, so its existence around 540 is conjectural, as the note says."
+        }
+      }
+    }
+  ]
+}

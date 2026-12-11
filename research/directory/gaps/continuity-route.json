@@ -57,6 +57,22 @@
     "notes": [
       "research/notes/city/city-geography.md",
       "research/notes/registers/gaps-cartography-city-history.md"
-    ]
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "At the Riva degli Schiavoni, Ughi’s 4,000-pixel LoC scan shows light decks across canal mouths, including the passage between the Palazzo delle Prigioni and the San Zaccaria front. The direct BPL 1846 and Ettling scans show repeated crossings at the Riva and on the Giudecca frontage. Small crossings can be locally identified by the canal mouth and flanking quays. The registered affine fits have district-scale errors, and the 1997 Landsat alone cannot identify individual decks.",
+        "it": "Alla Riva degli Schiavoni la scansione LoC di Ughi da 4.000 pixel mostra impalcati chiari alle foci, compreso il passaggio tra le Prigioni e il fronte verso San Zaccaria. Le scansioni BPL del 1846 ed Ettling mostrano più attraversamenti alla Riva e lungo la Giudecca. I ponti minuti si possono identificare localmente per foce e fondamenta adiacenti. Gli adattamenti registrati hanno errori a scala di quartiere e la scena Landsat del 1997 da sola non individua gli impalcati."
+      },
+      "next": {
+        "en": "Build one dated crosswalk per crossing for c. 1729, 1846, c. 1863, c. 1886, 1913 and 1997, with local plan control points and first/last dated appearances. Begin with the Riva and Giudecca canal mouths, then extend by district. Use an aerial or street photograph with sufficient resolution for the 1997 cases.",
+        "it": "Costruire per ogni attraversamento una corrispondenza datata per 1729 circa, 1846, 1863 circa, 1886 circa, 1913 e 1997, con controlli locali e prima e ultima attestazione. Iniziare dalle foci alla Riva e alla Giudecca e proseguire per sestiere. Usare per il 1997 fotografie aeree o da terra di risoluzione sufficiente."
+      },
+      "sources": [
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/full/4000,/0/default.jpg",
+        "https://ark.digitalcommonwealth.org/ark:/50959/ht2509636",
+        "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/full/3200,/0/default.jpg"
+      ]
+    }
   }
 ]
