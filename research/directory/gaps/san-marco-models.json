@@ -1,0 +1,60 @@
+[
+  {
+    "id": "piazza-tirali-pavement",
+    "areaEditions": ["san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
+    "places": ["piazza-san-marco"],
+    "status": "source",
+    "text": {
+      "en": "Tirali’s pavement of trachyte with white Istrian-stone bands is dated 1723–1734, but no registered source places its bands, so the square takes the edition’s generic trachyte from 1846. How far the works had got by c. 1729 is not dated either, so c. 1729 keeps the brick of 1500 as a hold.",
+      "it": "La pavimentazione di Tirali in trachite con fasce bianche di pietra d’Istria è datata al 1723–1734, ma nessuna fonte registrata ne colloca le fasce, perciò dal 1846 la piazza ha la trachite generica dell’edizione. Nemmeno l’avanzamento dei lavori verso il 1729 è datato, perciò il 1729 circa conserva come riserva il laterizio del 1500."
+    },
+    "settle": {
+      "en": "A measured plan or a registered orthophoto of the bands, and a dated record or view of the works around 1729.",
+      "it": "Una pianta rilevata o un’ortofoto georiferita delle fasce, e un documento o una veduta datati dei lavori intorno al 1729."
+    }
+  },
+  {
+    "id": "doges-palace-measured-elevations",
+    "areaEditions": ["san-marco/1500", "san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
+    "places": ["palazzo-ducale"],
+    "status": "source",
+    "text": {
+      "en": "The palace model takes its eaves and arcade soffit from the CTRN survey, but its bay counts, loggia and window levels, window positions and balconies are schematic, so its height stays C and its form is B only where a dated view shows it.",
+      "it": "Il modello del palazzo ricava gronda e intradosso del portico dal rilievo CTRN, ma numero delle campate, quote di loggia e finestre, posizione delle finestre e poggioli sono schematici, perciò l’altezza resta C e la forma è B solo dove una veduta datata la mostra."
+    },
+    "settle": {
+      "en": "A measured elevation of the basin, Piazzetta and canal fronts.",
+      "it": "Un prospetto rilevato dei fronti sul bacino, sulla Piazzetta e sul rio."
+    },
+    "notes": ["research/notes/city/period-city.md"]
+  },
+  {
+    "id": "piazzetta-columns-dimensions",
+    "areaEditions": ["san-marco/1500", "san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
+    "places": ["piazza-san-marco"],
+    "status": "source",
+    "text": {
+      "en": "No cited source measures the columns of San Marco and San Todaro, their bases or their figures, so the model proportions them schematically (height C). The columns are not drawn in c. 1346, where the research rates them safe, because that edition needs its own early feature.",
+      "it": "Nessuna fonte citata misura le colonne di San Marco e San Todaro, le loro basi o le loro figure, perciò il modello le proporziona in modo schematico (altezza C). Le colonne non sono disegnate nel 1346 circa, dove la ricerca le ritiene certe, perché quell’edizione richiede un proprio elemento."
+    },
+    "settle": {
+      "en": "A survey or published measurement of the shafts, capitals, bases and statues.",
+      "it": "Un rilievo o una misura pubblicata di fusti, capitelli, basi e statue."
+    },
+    "notes": ["research/notes/early/early-1200-1346.md"]
+  },
+  {
+    "id": "piazza-flagpoles",
+    "areaEditions": ["san-marco/c1729", "san-marco/1846", "san-marco/c1863", "san-marco/c1886", "san-marco/1913", "san-marco/1997", "san-marco/today"],
+    "places": ["piazza-san-marco", "basilica-di-san-marco"],
+    "status": "source",
+    "text": {
+      "en": "The three flagpoles before the Basilica are not drawn: no registered source places them or dates their bronze bases and masts.",
+      "it": "Le tre antenne davanti alla Basilica non sono disegnate: nessuna fonte registrata le colloca o ne data i basamenti bronzei e gli alberi."
+    },
+    "settle": {
+      "en": "A source for the bases’ date and a plan or orthophoto that places the three masts.",
+      "it": "Una fonte per la data dei basamenti e una pianta o un’ortofoto che collochi i tre alberi."
+    }
+  }
+]
