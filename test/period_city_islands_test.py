@@ -298,6 +298,24 @@ class DatedInput(unittest.TestCase):
                               inputs, record)
         return [item for item in drawn if item[3].startswith('island-block-')], record
 
+    def test_a_part_the_supplied_frontage_does_not_reach_stays_open_unless_it_is_narrow(self):
+        murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
+        centre = murano.representative_point()
+        geo = lambda geometry: mapping(transform(geometry, islands.geographic, interleaved=False))  # noqa: E731
+        # Three parts: a wide one the frontage reaches, a wide one and a narrow one it does not (review round 2, S8).
+        reached = box(centre.x - 50, centre.y - 25, centre.x + 50, centre.y + 25)
+        missed = box(centre.x - 50, centre.y + 40, centre.x + 50, centre.y + 90)
+        narrow = box(centre.x - 50, centre.y - 60, centre.x + 50, centre.y - 44)
+        frontage = MultiLineString([[(centre.x - 50, centre.y - 25), (centre.x + 50, centre.y - 25)]])
+        groups, _ = self.draw_groups([self.block_group(geometry=geo(MultiPolygon([reached, missed, narrow])), frontage=geo(frontage))])
+        drawn = union_all([footprint for _, footprint, _, _, _ in groups])
+        self.assertGreater(drawn.intersection(reached).area, 500)
+        self.assertLess(drawn.intersection(missed).area, 1)
+        self.assertAlmostEqual(drawn.intersection(narrow).area, narrow.area, delta=narrow.area * 0.02)
+        # Without a frontage the same group fronts every part's whole boundary.
+        groups, _ = self.draw_groups([self.block_group(geometry=geo(MultiPolygon([reached, missed, narrow])))])
+        self.assertGreater(union_all([footprint for _, footprint, _, _, _ in groups]).intersection(missed).area, 500)
+
     def test_a_unit_unchanged_across_consecutive_editions_is_drawn_once(self):
         murano = max(islands.area_polygons()['murano'], key=lambda polygon: polygon.area)
         centre = murano.representative_point()

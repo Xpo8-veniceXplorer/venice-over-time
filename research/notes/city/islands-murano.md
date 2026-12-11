@@ -12,7 +12,7 @@ The Murano island area draws its ordinary buildings in every edition from 1500, 
 | 1997 | Today's outlines that the CTR raster of 1994 hatches | Today's | C C D C D C |
 | Today | The island stock ([island bake](islands-bake.md#todays-island-stock)) | Today's | Per building |
 
-Before 1997 no modern outline stands on its own. The plan's fit allows blocks, not single buildings, so its built land is one [block group](islands-bake.md#block-groups) with the edges it fronts, today's block edges along streets, canals, campi and the lagoon. The bake renders it typologically: rows of roof units 12 m deep and 8–12 m wide along that frontage, of three storeys give or take one, with the period house façade, each with its own pitched roof, and the blocks' interiors open as courtyards and gardens. The units are not buildings, so their footprints are D. In 1846 the group's 21.6 ha give about 1,350 units covering 11.8 ha. The buildings a dated source shows standing are groups of their own 2010 outlines in the editions that source supports, each with its own note and a placeholder height: San Pietro Martire and Santa Maria degli Angeli from c. 1729, both being rebuilt in 1500; Palazzo Da Mula and Santa Chiara from 1500; Palazzo Giustinian from c. 1729, rebuilt after 1689. 1997 keeps the Today height, which on Murano is mostly the storey rule or a type median, at D. Each edition's note in the dated input gives its reasons and sources, and each wall's card repeats them.
+Before 1997 no modern outline stands on its own. The plan's fit allows blocks, not single buildings, so its built land is one [block group](islands-bake.md#block-groups) with the edges it fronts, today's block edges along streets, canals, campi and the lagoon. The bake renders it typologically: rows of roof units along that frontage, an illustrative 12 m deep and split at a nominal 8–12 m, of three storeys give or take one, with the period house façade, each with its own pitched roof, and the blocks' interiors open as courtyards and gardens. The units are not buildings, so their footprints are D. In 1846 the group's 21.6 ha give 1,312 units; a part of the group that the frontage does not reach stays open unless it is narrower than two rows. The buildings a dated source shows standing are groups of their own 2010 outlines in the editions that source supports, each with its own note and a placeholder height: San Pietro Martire and Santa Maria degli Angeli from c. 1729, both being rebuilt in 1500; Palazzo Da Mula and Santa Chiara from 1500; Palazzo Giustinian from c. 1729, rebuilt after 1689. 1997 keeps the Today height, which on Murano is mostly the storey rule or a type median, at D. Each edition's note in the dated input gives its reasons and sources, and each wall's card repeats them.
 
 ## The plan of about 1880
 
@@ -83,7 +83,8 @@ The finish-date method asks for the time each unit took ([citywide plan](../../.
 | Review round 1: Murano on block groups and dated buildings, the 1997 hatch test, the lost-building attempt and the lighthouse | 0.4 |
 | Review round 1: Donato's windows and card, the reader copy, bake, tests and screenshots | 0.35 |
 | Typological row units for block groups, with the edition merge, bake, tests and screenshots | 0.7 |
-| **All of Murano, 1500 to 1997 with its detailed site** | **6.75** |
+| Review round 2: the frontage fallback, the wording of the row dimensions, bake, tests and a screenshot | 0.3 |
+| **All of Murano, 1500 to 1997 with its detailed site** | **7.05** |
 
 ## Rebuild
 

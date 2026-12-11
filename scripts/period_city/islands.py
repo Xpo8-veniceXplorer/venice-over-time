@@ -44,8 +44,9 @@ ENTRY_KEYS = {'builtExtent', 'keep', 'remove', 'height', 'surfaces', 'blockGroup
 # (research/notes/city/islands-bake.md#block-groups).
 BLOCK_KEYS = {'id', 'geometry', 'storeys', 'type', 'grades', 'sources', 'note', 'frontage', 'depth', 'whole'}
 # A block group is drawn as a typological rendering of its built land: a band of row houses along the streets, canals
-# and quays it faces, as deep as the Venetian row house (Trincanato, Venezia minore), split into roof units 8–12 m wide
-# along the frontage, with the block's interior left open (research/notes/city/islands-bake.md#block-groups).
+# and quays it faces, after the Venetian row house (Trincanato, Venezia minore), split into roof units along the frontage,
+# with the block's interior left open (research/notes/city/islands-bake.md#block-groups). The 12 m depth is illustrative
+# and the 8–12 m widths a nominal spacing between subdivision points; no dimension was taken from Trincanato's plates.
 ROW_DEPTH = 12
 ROW_WIDTHS = (8, 9, 10, 11, 12)
 ROW_SOURCE = 'trincanato-venezia-minore-1948'
@@ -476,8 +477,8 @@ def block_record(evidence, group):
                 'it': f'{group["note"]["it"]} È disegnato come un’unica massa di {storeys} piani di 3,1 m, con la facciata del suo tipo e un tetto generato lungo l’asse maggiore.'}
         return evidence.key('i', 'block-group', note, {attribute: ids for attribute in ATTRIBUTES})
     depth = group.get('depth', ROW_DEPTH)
-    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically: a row of roof units {depth:g} m deep and 8–12 m wide along the streets, canals and quays it faces, after the Venetian row house of Trincanato’s Venezia minore, each with its own pitched roof and of {storeys} storeys give or take one, with the block’s interior left open as courtyards and gardens. The units are not individual buildings, so their footprints are D.',
-            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia: una fila di unità di copertura profonde {depth:g} m e larghe 8–12 m lungo le calli, i canali e le fondamenta su cui affaccia, secondo la casa a schiera veneziana di Venezia minore di Trincanato, ciascuna con il proprio tetto a falde e di {storeys} piani, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
+    note = {'en': f'{group["note"]["en"]} Its built land is rendered typologically, after the Venetian row house of Trincanato’s Venezia minore: a row of roof units along the streets, canals and quays it faces, each with its own pitched roof and of {storeys} storeys give or take one, with the block’s interior left open as courtyards and gardens. The row’s {depth:g} m depth is illustrative and the 8–12 m between its subdivision points a nominal spacing; neither is taken from Trincanato’s plates. The units are not individual buildings, so their footprints are D.',
+            'it': f'{group["note"]["it"]} Il costruito è reso per tipologia, secondo la casa a schiera veneziana di Venezia minore di Trincanato: una fila di unità di copertura lungo le calli, i canali e le fondamenta su cui affaccia, ciascuna con il proprio tetto a falde e di {storeys} piani, uno in più o in meno, con l’interno dell’isolato lasciato aperto come corti e orti. La profondità di {depth:g} m della fila è indicativa e gli 8–12 m fra i punti di suddivisione una spaziatura nominale; nessuna delle due è tratta dalle tavole di Trincanato. Le unità non sono singoli edifici, perciò le loro impronte hanno grado D.'}
     sources = {attribute: ids for attribute in ATTRIBUTES}
     for attribute in ('footprint', 'height', 'roof', 'appearance'):
         sources[attribute] = ids + [ROW_SOURCE]
@@ -493,16 +494,24 @@ def unit_grades(group):
 def row_units(part, frontage, depth, name):
     """Split a block group's part into roof units along the edges it fronts. Returns (unit name, polygon, ridge bearing)
     for each unit, in the order of the frontage. A part narrower than two row depths is filled; a wider one keeps its
-    interior open, and a part of about two houses or less is one unit. Seeds 8–12 m apart along the frontage, the widths
-    drawn from the hash of the part's name, divide the band into cells, so the same input gives the same units."""
-    front = frontage.intersection(part.buffer(1)) if frontage is not None else part.boundary
-    if front.is_empty:
+    interior open, and a part of about two houses or less is one unit. A group without a frontage fronts its whole
+    boundary; where a group gives its frontage, a part the frontage does not reach has no row: it stays open, unless it is
+    narrower than two row depths, when it is filled. Seeds a nominal 8–12 m apart along the frontage, the spacing drawn
+    from the hash of the part's name, divide the band into cells, so the same input gives the same units."""
+    narrow = part.buffer(-depth).is_empty
+    if frontage is None:
         front = part.boundary
+    else:
+        front = frontage.intersection(part.buffer(1))
+        if front.is_empty:
+            if not narrow:
+                return []
+            front = part.boundary
     # A part of about two houses or less is one unit.
     if part.area <= 2 * ROW_WIDTHS[-1] * depth:
         return [(name, part, ridge_bearing(part))]
     # The band ends square where the frontage stops, as a row does against a garden.
-    band = part if part.buffer(-depth).is_empty else part.intersection(front.buffer(depth, cap_style='flat'))
+    band = part if narrow else part.intersection(front.buffer(depth, cap_style='flat'))
     merged = line_merge(front) if front.geom_type == 'MultiLineString' else front
     lines = [line for line in getattr(merged, 'geoms', [merged]) if line.geom_type == 'LineString' and line.length > 0]
     seeds, bearings = [], []
