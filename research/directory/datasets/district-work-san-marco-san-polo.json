@@ -141,13 +141,14 @@
       "it": "Contorni di riferimento 10409 e 10410, San Polo 1846"
     },
     "summary": {
-      "en": "Two reference-only outlines from EPFL 1808 parcels 10409 and 10410, compared with lots 1299 and 1300 on Austrian sheet San Polo II. The sheet’s four held-out checks give an 8.73 m P90. The file holds only EPFL geometry and gives no 1846 wall heights.",
-      "it": "Due contorni di solo riferimento dalle particelle EPFL 10409 e 10410 del 1808, confrontati con i mappali 1299 e 1300 del foglio austriaco San Polo II. I quattro punti di verifica esclusi del foglio danno un P90 di 8,73 m. Il file contiene solo geometrie EPFL e non indica altezze dei muri nel 1846."
+      "en": "Reference outlines of 1808 EPFL parcels 10409 and 10410. The geometry is CC BY 4.0. The file also contains a restricted comparison with Austrian sheet II. Wall heights for 1846 remain unknown.",
+      "it": "Contorni di riferimento delle particelle EPFL 10409 e 10410 del 1808. Le geometrie sono disponibili con licenza CC BY 4.0. Il file comprende anche un confronto riservato con il foglio austriaco II. Restano ignote le altezze dei muri nel 1846."
     },
     "editions": ["1846"],
     "areas": ["san-polo"],
     "places": [],
-    "licence": "CC-BY-4.0"
+    "licence": "restricted",
+    "public": false
   },
   {
     "path": "research/data/district-work/san-polo-1846-courtyard.json",
@@ -156,13 +157,14 @@
       "it": "Corte della particella 10410, San Polo 1846"
     },
     "summary": {
-      "en": "One flat outline of the open court of 1808 parcel 10410 (way/15014), carried into 1846 because lot 1300 on Austrian sheet San Polo II shows a corresponding court. The Combatti plan revised through 1846 and Ettling’s plan of c. 1863 corroborate the surrounding block.",
-      "it": "Un unico contorno in piano della corte aperta della particella 10410 del 1808 (way/15014), riportato al 1846 perché il mappale 1300 del foglio austriaco San Polo II mostra una corte corrispondente. La pianta dei Combatti aggiornata al 1846 e quella di Ettling del 1863 circa confermano l’isolato circostante."
+      "en": "Plan outline of the court in 1808 EPFL parcel 10410 (way/15014), licensed CC BY 4.0. The file combines it with restricted Austrian-sheet evidence for 1846. The Combatti and Ettling plans document the surrounding block.",
+      "it": "Contorno in pianta della corte della particella EPFL 10410 del 1808 (way/15014), con licenza CC BY 4.0. Il file lo affianca a riscontri riservati sul foglio austriaco per il 1846. Le piante dei Combatti e di Ettling documentano l’isolato circostante."
     },
     "editions": ["1846"],
     "areas": ["san-polo"],
     "places": [],
-    "licence": "CC-BY-4.0"
+    "licence": "restricted",
+    "public": false
   },
   {
     "path": "research/data/district-work/san-polo-1846-sheet-ii.json",
@@ -171,13 +173,14 @@
       "it": "Particelle del foglio II, San Polo 1846"
     },
     "summary": {
-      "en": "Five building outlines from EPFL 1808 parcels at Campo dei Frari, Calle Larga, Calle Donà dello Spezier, Calle della Chiesa and San Stin, carried into 1846. Each is compared with the matching lot on Austrian sheet San Polo II, with overlap figures, and the 1839–40 correction campaign and its March 1841 review are cited. The sheets supply no coordinates.",
-      "it": "Cinque contorni di edifici dalle particelle EPFL del 1808 in Campo dei Frari, Calle Larga, Calle Donà dello Spezier, Calle della Chiesa e a San Stin, riportati al 1846. Ognuno è confrontato con il mappale corrispondente del foglio austriaco San Polo II, con le percentuali di sovrapposizione, e sono citate la campagna di rettifica del 1839–40 e la sua revisione del marzo 1841. I fogli non forniscono coordinate."
+      "en": "Five EPFL building outlines from 1808 at Campo dei Frari, Calle Larga, Calle Donà dello Spezier, Calle della Chiesa and San Stin, licensed CC BY 4.0. The file includes restricted comparisons with Austrian sheet II for the 1846 edition.",
+      "it": "Cinque contorni di edifici EPFL del 1808 a campo dei Frari, calle Larga, calle Donà dello Spezier, calle della Chiesa e San Stin, con licenza CC BY 4.0. Il file comprende confronti riservati con il foglio austriaco II per l’edizione del 1846."
     },
     "editions": ["1846"],
     "areas": ["san-polo"],
     "places": [],
-    "licence": "CC-BY-4.0"
+    "licence": "restricted",
+    "public": false
   },
   {
     "path": "research/data/district-work/san-polo-c1729-flat.json",
