@@ -1,0 +1,1193 @@
+{
+  "id": "early-c1100-sites",
+  "title": {
+    "en": "Sites of the c. 1100 edition",
+    "it": "Siti dell’edizione del 1100 circa"
+  },
+  "method": "research/notes/early/settlement-1100.md",
+  "note": {
+    "en": "The site records c. 1100 adds, and the state at c. 1100 of each record of c. 1000 or c. 1200 it draws, kept in a file of their own so the site packets of #418 stay as they were. src/early-sites.js draws a record listed under c1100SiteEvidence at c. 1100 with that evidence, and with the geometry given there, if any.",
+    "it": "Le schede dei siti che il 1100 circa aggiunge, e lo stato intorno al 1100 di ogni scheda del 1000 o del 1200 circa che disegna, in un file a sé perché i pacchetti dei siti di #418 restino come erano. src/early-sites.js disegna intorno al 1100 una scheda elencata in c1100SiteEvidence con quella testimonianza, e con la geometria indicata, se c’è."
+  },
+  "sources": {
+    "cadastre-1808-c1100": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the lettered church parcels at San Stin (SD), San Giovanni Elemosinario (RE), San Benetto (Q), Sant’Agostin (SG), San Giacomo di Rialto (RA), San Cassiano (RU) and Santa Maria Mater Domini (SI), and San Boldo (parcel 10740)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
+    },
+    "dorigo-1995-buildings": {
+      "title": "Wladimiro Dorigo · Le espressioni d’arte: gli edifici, Storia di Venezia II (1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "dorigo-1995-equilo": {
+      "title": "Wladimiro Dorigo · L’arredo plastico altomedioevale delle chiese di Equilo (Jesolo) (1995), pp. 271–283",
+      "url": "https://hrcak.srce.hr/file/164313",
+      "rights": "Citation only."
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi · The Medieval Rialto: The Transformation of an Area in the Developing City (2023)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "rights": "Texts CC BY 4.0."
+    },
+    "lorenzoni-1992": {
+      "title": "Giovanni Lorenzoni · Espressioni d’arte. I principali monumenti architettonici (1992)",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "john-the-deacon-c1000": {
+      "title": "John the Deacon · Istoria Veneticorum, ed. Giovanni Monticolo, Cronache veneziane antichissime I (1890), pp. 103–171",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "rights": "Citation only."
+    },
+    "procuratoria-campanile": {
+      "title": "Procuratoria di San Marco · Il campanile",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "rights": "Procuratoria di San Marco. Chronology and dimensions cited."
+    },
+    "castagnetti-1992": {
+      "title": "Andrea Castagnetti · Insediamenti e “populi”, Storia di Venezia I (1992)",
+      "url": "https://www.treccani.it/enciclopedia/insediamenti-e-populi_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "sanudo-1105-fire": {
+      "title": "Marin Sanudo · Vite dei duchi di Venezia, on the fire of January 1105, quoted in Conoscere Venezia, ‘Rio Terà dei Santi Apostoli’",
+      "url": "https://www.conoscerevenezia.it/?p=38281",
+      "rights": "Citation only. The Sanudo manuscript and edition were not consulted."
+    },
+    "procuratoria-chronology": {
+      "title": "Procuratoria di San Marco, Essential Chronology",
+      "url": "https://www.basilicasanmarco.it/en/essential-chronology/",
+      "rights": "Procuratoria di San Marco. Chronology cited."
+    },
+    "palazzo-muve": {
+      "title": "Fondazione Musei Civici di Venezia, Palazzo Ducale Guide, pp. 1, 7 and 16",
+      "url": "https://palazzoducale.visitmuve.it/wp-content/uploads/sites/2/2025/07/Guida-Ducale-ENG.pdf",
+      "rights": "MUVE. Architectural description, chronology and measurements cited."
+    },
+    "lorenzoni": {
+      "title": "Giovanni Lorenzoni, I principali monumenti architettonici, Storia di Venezia (1992), sections Il palatium and San Marco",
+      "url": "https://www.treccani.it/enciclopedia/espressioni-d-arte-i-principali-monumenti-architettonici_(Storia-di-Venezia)/",
+      "rights": "Treccani. Historical interpretations and documentation cited."
+    },
+    "john-deacon-1008": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171: the Torcello church renewed in 1008",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
+      "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3268454,
+              45.4380482
+            ],
+            [
+              12.3270743,
+              45.4380679
+            ],
+            [
+              12.3270946,
+              45.4379518
+            ],
+            [
+              12.3268657,
+              45.4379321
+            ],
+            [
+              12.3268454,
+              45.4380482
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-stin-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Stin · early church",
+          "it": "San Stin · prima chiesa"
+        },
+        "note": {
+          "en": "The division of the Badoer property at San Stin in April 1038, with stone corner markers and a public rio, names the place (Dorigo, from the Codice diplomatico veneziano, nr. 83; date B). The church burned in the fire of 1105 or 1106 and was demolished in 1810. The volume stands at the San Stin parish core, on the axis of the church parcel the 1808 register draws there (SD) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La divisione della proprietà Badoer a San Stin nell’aprile 1038, con pietre di confine e un rio pubblico, nomina il luogo (Dorigo, dal Codice diplomatico veneziano, nr. 83; data B). La chiesa bruciò nell’incendio del 1105 o 1106 e fu demolita nel 1810. Il volume sorge sul nucleo parrocchiale di San Stin, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SD) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-stin"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3345029,
+              45.4387923
+            ],
+            [
+              12.3346688,
+              45.4386798
+            ],
+            [
+              12.3345531,
+              45.4385957
+            ],
+            [
+              12.3343872,
+              45.4387082
+            ],
+            [
+              12.3345029,
+              45.4387923
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-giovanni-elemosinario-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Giovanni Elemosinario · early church",
+          "it": "San Giovanni Elemosinario · prima chiesa"
+        },
+        "note": {
+          "en": "The Gradenigo division of the Rialto market ground in July 1051 is the earliest record of the church (Agazzi and Dorigo, from the Codice diplomatico veneziano, nr. 114; date B). It stands inside the market block of c. 1100. The volume stands at the San Giovanni Elemosinario parish core, on the axis of the church parcel the 1808 register draws there (RE) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La divisione Gradenigo dell’area del mercato di Rialto nel luglio 1051 è la più antica attestazione della chiesa (Agazzi e Dorigo, dal Codice diplomatico veneziano, nr. 114; data B). Sorge entro l’isolato del mercato del 1100 circa. Il volume sorge sul nucleo parrocchiale di San Giovanni Elemosinario, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (RE) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "agazzi-2023",
+          "dorigo-1995-buildings",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-giovanni-elemosinario"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3324475,
+              45.4357513
+            ],
+            [
+              12.3324955,
+              45.435593
+            ],
+            [
+              12.3323325,
+              45.4355687
+            ],
+            [
+              12.3322845,
+              45.435727
+            ],
+            [
+              12.3324475,
+              45.4357513
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-benetto-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Benetto · early church",
+          "it": "San Benetto · prima chiesa"
+        },
+        "note": {
+          "en": "In 1069 Giovanni Aurio held a two-storey timber house on the ground of the monastery of San Benetto (Dorigo; date B). The 1808 parcel is nearly square, so the axis it gives is uncertain. The volume stands at the San Benetto parish core, on the axis of the church parcel the 1808 register draws there (Q) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Nel 1069 Giovanni Aurio aveva una casa lignea a due piani sul terreno del monastero di San Benetto (Dorigo; data B). La particella del 1808 è quasi quadrata, perciò l’asse che indica è incerto. Il volume sorge sul nucleo parrocchiale di San Benetto, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (Q) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-benetto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3284285,
+              45.4386393
+            ],
+            [
+              12.3286,
+              45.4387476
+            ],
+            [
+              12.3287115,
+              45.4386607
+            ],
+            [
+              12.32854,
+              45.4385524
+            ],
+            [
+              12.3284285,
+              45.4386393
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sant-agostin-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Sant’Agostin · early church",
+          "it": "Sant’Agostin · prima chiesa"
+        },
+        "note": {
+          "en": "A Tiepolo of the confinio of Sant’Agostino is recorded in 1088 (Castagnetti; date B), and the construction surface of about 1000 excavated there was probably laid for a first church. It burned in the fire of 1105 or 1106. The volume stands at the Sant’Agostin parish core, on the axis of the church parcel the 1808 register draws there (SG) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "Un Tiepolo del confinio di Sant’Agostino è attestato nel 1088 (Castagnetti; data B), e il piano di cantiere del 1000 circa scavato sul posto fu probabilmente steso per una prima chiesa. Bruciò nell’incendio del 1105 o 1106. Il volume sorge sul nucleo parrocchiale di Sant’Agostin, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SG) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "castagnetti-1992",
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "sant-agostin"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3354228,
+              45.4385964
+            ],
+            [
+              12.3356021,
+              45.4384945
+            ],
+            [
+              12.3354972,
+              45.4384036
+            ],
+            [
+              12.3353179,
+              45.4385055
+            ],
+            [
+              12.3354228,
+              45.4385964
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-giacomo-di-rialto-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Giacomo di Rialto · early church",
+          "it": "San Giacomo di Rialto · prima chiesa"
+        },
+        "note": {
+          "en": "Giovanni Dolfin’s 15th-century chronicle has Doge Domenico Selvo rebuild the church in 1071–1084, and its first certain record is of May 1152, so the church is probable at c. 1100 (date C). The legend of a foundation in 421 is not used. It stands inside the market block of c. 1100. The volume stands at the San Giacomo di Rialto parish core, on the axis of the church parcel the 1808 register draws there (RA) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La cronaca quattrocentesca di Giovanni Dolfin attribuisce al doge Domenico Selvo la ricostruzione della chiesa nel 1071–1084, e la sua prima attestazione certa è del maggio 1152, perciò la chiesa è probabile intorno al 1100 (data C). La leggenda di una fondazione nel 421 non è usata. Sorge entro l’isolato del mercato del 1100 circa. Il volume sorge sul nucleo parrocchiale di San Giacomo di Rialto, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (RA) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "agazzi-2023",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-giacomo-di-rialto"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.332084,
+              45.4398018
+            ],
+            [
+              12.3322818,
+              45.4397184
+            ],
+            [
+              12.332196,
+              45.4396182
+            ],
+            [
+              12.3319982,
+              45.4397016
+            ],
+            [
+              12.332084,
+              45.4398018
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-cassiano-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Cassiano · early church",
+          "it": "San Cassiano · prima chiesa"
+        },
+        "note": {
+          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. The volume stands at the San Cassiano parish core, on the axis of the church parcel the 1808 register draws there (RU) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. Il volume sorge sul nucleo parrocchiale di San Cassiano, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (RU) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "san-cassiano"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3303028,
+              45.4401464
+            ],
+            [
+              12.3304821,
+              45.4400445
+            ],
+            [
+              12.3303772,
+              45.4399536
+            ],
+            [
+              12.3301979,
+              45.4400555
+            ],
+            [
+              12.3303028,
+              45.4401464
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-maria-mater-domini-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Santa Maria Mater Domini · early church",
+          "it": "Santa Maria Mater Domini · prima chiesa"
+        },
+        "note": {
+          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. The volume stands at the Santa Maria Mater Domini parish core, on the axis of the church parcel the 1808 register draws there (SI) (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. Il volume sorge sul nucleo parrocchiale di Santa Maria Mater Domini, sull’asse della particella della chiesa che il catasto del 1808 vi disegna (SI) (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "santa-maria-mater-domini"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.328715,
+              45.4395096
+            ],
+            [
+              12.3288865,
+              45.4394013
+            ],
+            [
+              12.328775,
+              45.4393144
+            ],
+            [
+              12.3286035,
+              45.4394227
+            ],
+            [
+              12.328715,
+              45.4395096
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "sant-agata-san-boldo-early-church",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Sant’Agata (San Boldo) · early church",
+          "it": "Sant’Agata (San Boldo) · prima chiesa"
+        },
+        "note": {
+          "en": "The church burned in the fire of 1105 or 1106, so it stood a few years before (date C); no earlier record was read. Medieval-edges has no parish core for it, so the volume stands on the church the 1808 register draws as parcel 10740, “Chiesa soppressa de Santi Ubaldo, ed Agata”, demolished in 1826, on its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower is drawn.",
+          "it": "La chiesa bruciò nell’incendio del 1105 o 1106, perciò esisteva pochi anni prima (data C); non è stata letta alcuna attestazione precedente. I margini medievali non hanno un nucleo parrocchiale per essa, perciò il volume sorge sulla chiesa che il catasto del 1808 disegna come particella 10740, «Chiesa soppressa de Santi Ubaldo, ed Agata», demolita nel 1826, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Nessun campanile è disegnato."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "sanudo-1105-fire",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1100"
+        ],
+        "site": "sant-agata-san-boldo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3348619,
+              45.4390993
+            ],
+            [
+              12.3357162,
+              45.438569
+            ],
+            [
+              12.3351133,
+              45.4380908
+            ],
+            [
+              12.334259,
+              45.4386211
+            ],
+            [
+              12.3348619,
+              45.4390993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rialto-market-block",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Rialto · the market block",
+          "it": "Rialto · l’isolato del mercato"
+        },
+        "note": {
+          "en": "By 1100 a market of shops (stationes) stood on the Rialto bank on Gradenigo and Aurio land: the Gradenigo division of July 1051 lists shops, upper rooms, houses, empty plots, a garden and a vineyard, and in May 1097 the Aurio brothers gave a row of shops to the doge and people (Codice diplomatico veneziano, nr. 114 and 354, read by Dorigo and Agazzi; date B). Dorigo gives the first market block as 300 × 240 Roman feet, about 89 × 71 m (footprint C). It is drawn at San Giovanni Elemosinario, centred between that church and San Giacomo di Rialto, a metre off so that both stand inside it, with its length along their 1808 church parcels (position C); the deeds give neither its corners nor its bearing. The rows of one-storey timber stalls inside it are conjectural massing; the open ground between them is the market square. Ground has no height or roof.",
+          "it": "Entro il 1100 sulla riva di Rialto sorgeva un mercato di botteghe (stationes) su terre Gradenigo e Aurio: la divisione Gradenigo del luglio 1051 elenca botteghe, solai, case, lotti vuoti, un orto e una vigna, e nel maggio 1097 i fratelli Aurio donarono una fila di botteghe al doge e al popolo (Codice diplomatico veneziano, nr. 114 e 354, letti da Dorigo e Agazzi; data B). Dorigo indica per il primo isolato del mercato 300 × 240 piedi romani, circa 89 × 71 m (impronta C). È disegnato a San Giovanni Elemosinario, centrato tra quella chiesa e San Giacomo di Rialto, spostato di un metro perché entrambe vi sorgano dentro, con il lato lungo secondo le particelle delle due chiese nel 1808 (posizione C); gli atti non ne danno gli spigoli né l’orientamento. Le file di bancarelle lignee a un piano al suo interno sono volumi congetturali; il terreno aperto tra loro è la piazza del mercato. Un terreno non ha altezza né copertura."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "agazzi-2023",
+          "cadastre-1808-c1100"
+        ],
+        "site": "rialto-market"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3338354,
+              45.4379056
+            ],
+            [
+              12.334419,
+              45.4380914
+            ],
+            [
+              12.3346308,
+              45.4377638
+            ],
+            [
+              12.3340472,
+              45.437578
+            ],
+            [
+              12.3338354,
+              45.4379056
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-silvestro-vineyard",
+        "eras": [
+          "c1100"
+        ],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "San Silvestro · the vineyard",
+          "it": "San Silvestro · la vigna"
+        },
+        "note": {
+          "en": "In 1070 the patriarch held a house with heated rooms on several floors at San Silvestro, granted with a vineyard, and in 1098 the vineyard was parcelled but not built on, its rent reserved for the church and its belfry (Agazzi; date B). It stays open ground at c. 1100, so no conjectural house stands on it. Its place beside the church is inferred (position C); its outline, 50 × 40 m, is the nearest ground of that size to the church and is schematic (footprint D). Ground has no height or roof.",
+          "it": "Nel 1070 il patriarca teneva a San Silvestro una casa con stanze riscaldate su più piani, concessa con una vigna, e nel 1098 la vigna fu lottizzata ma non edificata, con la rendita riservata alla chiesa e al suo campanile (Agazzi; data B). Intorno al 1100 resta terreno aperto, perciò nessuna casa congetturale vi sorge. La sua posizione accanto alla chiesa è dedotta (posizione C); il perimetro di 50 × 40 m è il terreno più vicino alla chiesa di quella misura ed è schematico (impronta D). Un terreno non ha altezza né copertura."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "agazzi-2023"
+        ],
+        "site": "san-silvestro"
+      }
+    }
+  ],
+  "c1100SiteEvidence": {
+    "san-zaccaria-early-church": {
+      "note": {
+        "en": "The monastery of the will of [829] still stands at c. 1100, before the fire of 1105 or 1106 (date B from the will). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1100, prima dell’incendio del 1105 o 1106 (data B dal testamento). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings",
+        "lorenzoni-1992"
+      ]
+    },
+    "san-lorenzo-early-church": {
+      "note": {
+        "en": "Bishop Orso’s will of 853 names San Lorenzo, and the church and its nuns still stand at c. 1100 (date B from the will). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Il testamento del vescovo Orso dell’853 nomina San Lorenzo, e la chiesa con le sue monache esiste ancora intorno al 1100 (data B dal testamento). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings"
+      ]
+    },
+    "olivolo-early-cathedral": {
+      "note": {
+        "en": "Orso’s cathedral of San Pietro still stands at c. 1100; the bishop’s palace beside it burned in 1120 (date B from the will of 853). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "La cattedrale di San Pietro di Orso esiste ancora intorno al 1100; il palazzo vescovile accanto bruciò nel 1120 (data B dal testamento dell’853). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    "san-moise-early-church": {
+      "note": {
+        "en": "John the Deacon dates the church by the 810s or 820s, and it still stands at c. 1100 (date C, as at c. 840). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Giovanni Diacono data la chiesa entro gli anni Dieci o Venti del IX secolo, ed esiste ancora intorno al 1100 (data C, come intorno all’840). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000"
+      ]
+    },
+    "san-severo-early-church": {
+      "note": {
+        "en": "John the Deacon names San Severo by 820, and the will of 853 joins it to San Lorenzo in a clause that may be later; the church is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Giovanni Diacono nomina San Severo entro l’820, e il testamento dell’853 la unisce a San Lorenzo in una clausola forse più tarda; la chiesa è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000",
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-gregorio-early-church": {
+      "note": {
+        "en": "Pietro Tribuno’s chain of 897 ended at San Gregorio, and the church still stands at c. 1100 (date C, as at c. 840). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "La catena di Pietro Tribuno dell’897 terminava a San Gregorio, e la chiesa esiste ancora intorno al 1100 (data C, come intorno all’840). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-servolo-early-church": {
+      "note": {
+        "en": "The monastery church on San Servolo, named in 819, where Otto III landed in 1001, still stands at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "La chiesa del monastero di San Servolo, nominata nell’819, dove Ottone III sbarcò nel 1001, esiste ancora intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000"
+      ]
+    },
+    "san-teodoro-early-church": {
+      "note": {
+        "en": "San Teodoro, burned in 976 and repaired, still stands beside the new San Marco at c. 1100; Dorigo sees one of its wings in the arch beside the Manin monument (date B). Its early site is disputed, and the volume keeps the place it has at c. 1000, clear of the Contarini church. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "San Teodoro, bruciata nel 976 e restaurata, esiste ancora accanto al nuovo San Marco intorno al 1100; Dorigo ne vede un’ala nell’arco accanto al monumento a Manin (data B). Il sito originario è discusso, e il volume mantiene la posizione del 1000 circa, discosto dalla chiesa contariniana. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000",
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-zulian-early-church": {
+      "note": {
+        "en": "John the Deacon names San Zulian about 876, and a stone house with an upper room stood on its bank in 1115; the church stands at c. 1100 (date B). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Giovanni Diacono nomina San Zulian intorno all’876, e nel 1115 sulla sua riva sorgeva una casa di pietra con solaio; la chiesa esiste intorno al 1100 (data B). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000",
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-silvestro-early-church": {
+      "note": {
+        "en": "Victor, its priest, became patriarch about 878 (date B). In 1070 the patriarch held a house with heated rooms on several floors here, and in 1098 the church’s vineyard was parcelled, its rent reserved for the church and its belfry (Agazzi). No belfry is drawn: no source gives its form. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Vittore, suo prete, divenne patriarca intorno all’878 (data B). Nel 1070 il patriarca vi teneva una casa con stanze riscaldate su più piani, e nel 1098 la vigna della chiesa fu lottizzata, con la rendita riservata alla chiesa e al suo campanile (Agazzi). Nessun campanile è disegnato: nessuna fonte ne dà la forma. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000",
+        "agazzi-2023"
+      ]
+    },
+    "santa-maria-zobenigo-early-church": {
+      "note": {
+        "en": "The church at the west end of Pietro Tribuno’s wall of 897, burned in 976, still stands at c. 1100 (date B). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "La chiesa all’estremità occidentale del muro di Pietro Tribuno dell’897, bruciata nel 976, esiste ancora intorno al 1100 (data B). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon-c1000"
+      ]
+    },
+    "san-giorgio-maggiore-early-church": {
+      "note": {
+        "en": "The Benedictine monastery granted in 982 (date B) still stands at c. 1100 with its vineyard, marsh and mill lake. The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Il monastero benedettino concesso nel 982 (data B) esiste ancora intorno al 1100 con la sua vigna, le barene e il lago del mulino. Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    "santi-apostoli-early-church": {
+      "note": {
+        "en": "No record before 1100 names the church, but it burned in the fire of 1105 or 1106, and the deed of 1112 places the forum between San Bartolomeo and Santi Apostoli, so it is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Nessuna fonte anteriore al 1100 nomina la chiesa, ma bruciò nell’incendio del 1105 o 1106, e l’atto del 1112 colloca il foro tra San Bartolomeo e i Santi Apostoli, perciò è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings",
+        "sanudo-1105-fire"
+      ]
+    },
+    "san-bartolomeo-early-church": {
+      "note": {
+        "en": "No record before 1100 names the church; the deed of 1112 places the forum between San Demetrio, later San Bartolomeo, and Santi Apostoli, so it is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Nessuna fonte anteriore al 1100 nomina la chiesa; l’atto del 1112 colloca il foro tra San Demetrio, poi San Bartolomeo, e i Santi Apostoli, perciò è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings"
+      ]
+    },
+    "santa-maria-formosa-early-church": {
+      "note": {
+        "en": "A calle was given to the church in 1088 (Dorigo; date B). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Nel 1088 una calle fu donata alla chiesa (Dorigo; data B). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-zan-degola-early-church": {
+      "note": {
+        "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Le sue attestazioni iniziano nel 1007, lette solo attraverso opere successive, perciò la chiesa è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "dorigo-1995-buildings"
+      ]
+    },
+    "san-samuele-early-church": {
+      "note": {
+        "en": "Excavation found structures of the 9th to 11th centuries, but no record before 1100 names the church, so it is probable at c. 1100 (date C). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "Lo scavo ha trovato strutture del IX–XI secolo, ma nessuna fonte anteriore al 1100 nomina la chiesa, perciò è probabile intorno al 1100 (data C). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "murano-santa-maria-early-church": {
+      "note": {
+        "en": "The church of the charter of February 999 still stands at c. 1100, before its 12th-century rebuilding; the floor of 1141 and the present apse are later (date B). The volume is drawn as at c. 1000 (position C, footprint C); its real height, roof and fabric remain unknown (D).",
+        "it": "La chiesa della carta del febbraio 999 esiste ancora intorno al 1100, prima della ricostruzione del XII secolo; il pavimento del 1141 e l’abside attuale sono più tardi (data B). Il volume è disegnato come intorno al 1000 (posizione C, impronta C); l’altezza reale, la copertura e i materiali restano ignoti (D)."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-deacon-1008"
+      ]
+    },
+    "san-paternian-early-church": {
+      "note": {
+        "en": "Gelichi, Ferri and Moine cite a 10th-century document for San Paternian, near San Silvestro, which was not read (date C). The 1808 register draws the church as parcel 1264, demolished in 1871 for Campo Manin. The c. 1100 terrain still draws marsh there, and no disc of c. 1100 reaches it, so it stays a locator without a volume (position C).",
+        "it": "Gelichi, Ferri e Moine citano per San Paternian, vicino a San Silvestro, un documento del X secolo che non è stato letto (data C). Il catasto del 1808 disegna la chiesa come particella 1264, demolita nel 1871 per campo Manin. Il terreno del 1100 circa vi disegna ancora barena, e nessun disco del 1100 circa la raggiunge, perciò resta un indicatore senza volume (posizione C)."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": []
+    },
+    "rialto-forum": {
+      "note": {
+        "en": "The forum John the Deacon names by 942–959 is still placed between San Demetrio, later San Bartolomeo, and Santi Apostoli by the deed of 1112 that Dorigo reads, so it stands at c. 1100 (date B), across the Grand Canal from the market of shops. Its extent is unknown: the open ground drawn is 40 × 50 m (footprint D), and it keeps the conjectural houses off. A forum has no height or roof.",
+        "it": "Il foro che Giovanni Diacono nomina entro il 942–959 è ancora collocato tra San Demetrio, poi San Bartolomeo, e i Santi Apostoli dall’atto del 1112 letto da Dorigo, perciò esiste intorno al 1100 (data B), oltre il Canal Grande rispetto al mercato delle botteghe. La sua estensione è ignota: il terreno aperto disegnato misura 40 × 50 m (impronta D) e tiene lontane le case congetturali. Un foro non ha altezza né copertura."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": []
+    },
+    "ducal-campanile-base": {
+      "kind": "surface",
+      "height": 0,
+      "note": {
+        "en": "The campanile at c. 1100 is the shaft of c. 1000: the Procuratoria dates its foundations to 888–912 and work on the shaft to 939–991, and records it raised to 60 m only in 1148–1156, with the bell chamber built in 1156–1172. No source gives its height or covering before 1148, and after 900 the detailed site takes no grade D, so only the base 12 m square is drawn, at the site of the tower rebuilt in 1912 (position and footprint C), without height or roof (N). Its fabric of reused Roman brick and stone is inferred (C).",
+        "it": "Il campanile intorno al 1100 è la canna del 1000 circa: la Procuratoria data le fondazioni all’888–912 e i lavori alla canna al 939–991, e ne registra il rialzo a 60 m solo nel 1148–1156, con la cella campanaria costruita nel 1156–1172. Nessuna fonte ne dà l’altezza o la copertura prima del 1148, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato solo il basamento di 12 m di lato, sul sito della torre ricostruita nel 1912 (posizione e impronta C), senza altezza né copertura (N). La muratura di laterizi romani di reimpiego e pietra è dedotta (C)."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "C"
+      },
+      "sourceIds": [
+        "procuratoria-campanile"
+      ]
+    },
+    "ducal-castrum": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The old castle of the doges still stands at c. 1100 beside the new San Marco. John the Deacon records it repaired after 976 and Otto III lodging in it in 1001 (date B); MUVE calls it the 10th-century Old Castle, and Dorigo reads the inner wall of the Piazzetta portico as its west wall, 2.7 m below ground and without a foundation. The footprint is the enclosure of c. 840 (C), less the strip of about 50 m² under the south flank of the Contarini church, where the two could not both stand. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Il vecchio castello dei dogi esiste ancora intorno al 1100 accanto al nuovo San Marco. Giovanni Diacono ne ricorda il restauro dopo il 976 e il soggiorno di Ottone III nel 1001 (data B); il MUVE lo chiama Castello Vecchio del X secolo, e Dorigo legge il muro interno del portico della Piazzetta come il suo muro occidentale, 2,7 m sotto il suolo e senza fondazione. L’impronta è la cinta dell’840 circa (C), meno la striscia di circa 50 m² sotto il fianco meridionale della chiesa contariniana, dove i due non potevano coesistere. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve",
+        "dorigo-1995-buildings"
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              12.3405345,
+              45.4344153
+            ],
+            [
+              12.3408101,
+              45.433741
+            ],
+            [
+              12.3400093,
+              45.4335799
+            ],
+            [
+              12.3397338,
+              45.4342542
+            ],
+            [
+              12.33979534254976,
+              45.434266582296445
+            ],
+            [
+              12.3398024,
+              45.4342493
+            ],
+            [
+              12.3401227,
+              45.4343138
+            ],
+            [
+              12.340115666602228,
+              45.43433103115976
+            ],
+            [
+              12.3405345,
+              45.4344153
+            ]
+          ],
+          [
+            [
+              12.3400445,
+              45.4336244
+            ],
+            [
+              12.3407467,
+              45.4337657
+            ],
+            [
+              12.3404994,
+              45.4343708
+            ],
+            [
+              12.3397972,
+              45.4342295
+            ],
+            [
+              12.3400445,
+              45.4336244
+            ]
+          ]
+        ]
+      }
+    },
+    "ducal-castrum-towers": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The towers of the castle at c. 1100. John the Deacon names only the eastern tower, where Otto III lodged in 1001, and Dorigo reads the west side towards the brolo as a blind wall with towers, so the record, which draws three, is dated C. The footprints are the towers of c. 840 (C), less a corner of about 6 m² under the Contarini church. No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "Le torri del castello intorno al 1100. Giovanni Diacono nomina solo la torre orientale, dove Ottone III alloggiò nel 1001, e Dorigo legge il lato occidentale verso il brolo come un muro cieco con torri; perciò la scheda, che ne disegna tre, ha data C. Le impronte sono le torri dell’840 circa (C), meno un angolo di circa 6 m² sotto la chiesa contariniana. Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve",
+        "dorigo-1995-buildings"
+      ],
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.3399388,
+                45.4336219
+              ],
+              [
+                12.340062,
+                45.4336466
+              ],
+              [
+                12.3400974,
+                45.4335602
+              ],
+              [
+                12.3399742,
+                45.4335354
+              ],
+              [
+                12.3399388,
+                45.4336219
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.3398289,
+                45.4342172
+              ],
+              [
+                12.3397057,
+                45.4341924
+              ],
+              [
+                12.3396704,
+                45.4342789
+              ],
+              [
+                12.33978123798601,
+                45.43430112157674
+              ],
+              [
+                12.3398024,
+                45.4342493
+              ],
+              [
+                12.339814767539833,
+                45.434251790497406
+              ],
+              [
+                12.3398289,
+                45.4342172
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.340586,
+                45.4341263
+              ],
+              [
+                12.3407092,
+                45.4341511
+              ],
+              [
+                12.340748,
+                45.434056
+              ],
+              [
+                12.3406248,
+                45.4340312
+              ],
+              [
+                12.340586,
+                45.4341263
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    "ducal-castrum-hall": {
+      "kind": "surface",
+      "height": 0,
+      "surfaceColour": "rgba(129, 122, 108, 0.55)",
+      "note": {
+        "en": "The palace hall at c. 1100: the palace that Pietro II Orseolo finished, with a chapel inside it, still stands within the old castle (John the Deacon; date B). The footprint is the hall of c. 840 (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a plan on the ground without height or roof.",
+        "it": "La sala del palazzo intorno al 1100: il palazzo completato da Pietro II Orseolo, con una cappella al suo interno, esiste ancora entro il vecchio castello (Giovanni Diacono; data B). L’impronta è la sala dell’840 circa (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnato come pianta sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "lorenzoni",
+        "palazzo-muve"
+      ]
+    },
+    "ducal-basilica": {
+      "note": {
+        "en": "The church of Doge Domenico Contarini, begun by tradition in 1063 and consecrated in 1094 (the Procuratoria’s chronology; date C, the consecration record not read). It survives as the core of today’s basilica, so its Greek cross, five dome bays and three eastern apses give the plan and position (position A, footprint C as simplified). Lorenzoni describes its low domes and exposed brick: the model draws the brick walls to the springing of the domes at 19 m and low brick domes over them, the form drawn for c. 1200, carried back from the surviving fabric and the measured surveys (height and roof C). The marble skin, the raised lead-covered domes, the bronze horses and the marble and bronze west front are later. The west narthex drawn for c. 1200 is left out: no source read dates it to 1094. Mosaic work inside had begun in 1071–1084.",
+        "it": "La chiesa del doge Domenico Contarini, iniziata secondo la tradizione nel 1063 e consacrata nel 1094 (cronologia della Procuratoria; data C, senza lettura dell’atto di consacrazione). Sopravvive come nucleo della basilica attuale, perciò la croce greca, le cinque campate cupolate e le tre absidi orientali ne danno pianta e posizione (posizione A, impronta C in forma semplificata). Lorenzoni ne descrive le basse cupole e la muratura a mattoni a vista: il modello disegna i muri di laterizio fino all’imposta delle cupole a 19 m e sopra basse cupole in laterizio, la forma disegnata per il 1200 circa, riportata dalla fabbrica superstite e dai rilievi (altezza e copertura C). Il rivestimento marmoreo, le cupole rialzate coperte di piombo, i cavalli di bronzo e la facciata occidentale in marmo e bronzo sono più tardi. Il nartece occidentale disegnato per il 1200 circa è omesso: nessuna fonte letta lo data al 1094. All’interno i mosaici erano iniziati nel 1071–1084."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "procuratoria-chronology",
+        "lorenzoni"
+      ]
+    },
+    "torcello-cathedral-orseolo": {
+      "note": {
+        "en": "Bishop Orso Orseolo began the rebuilding in 1008 (John the Deacon), and Lorenzoni infers a second phase under Bishop Vitale, in the 1020s–1040s, that raised the church and added two side apses and a finished crypt, so by c. 1100 the cathedral stands in the form drawn for c. 1200 (date C). The outline carries back the surviving church as an approximation. The heritage catalogue records a basilica with three aisles, a raised central front and a two-pitched roof of curved tiles. The model takes the middle half of the outline as the nave, with walls to 14 m eaves and a 22° gable to a 16.8 m ridge; the aisles have lean-to roofs from 10.5 m eaves. These pitches and heights are inferred, not measured (C). The campanile and Santa Fosca are not drawn at c. 1100: no source read dates them before 1100.",
+        "it": "Il vescovo Orso Orseolo avviò la ricostruzione nel 1008 (Giovanni Diacono), e Lorenzoni deduce una seconda fase sotto il vescovo Vitale, negli anni Venti–Quaranta dell’XI secolo, che sopraelevò la chiesa e aggiunse due absidi laterali e una cripta compiuta; perciò intorno al 1100 la cattedrale ha la forma disegnata per il 1200 circa (data C). Il perimetro attuale è usato come approssimazione della chiesa medievale. La scheda del catalogo dei beni culturali descrive una basilica a tre navate con facciata centrale sopraelevata e copertura a due falde in coppi. Il modello assegna alla navata centrale la metà mediana del perimetro, con muri fino alla gronda di 14 m e un tetto a due falde di 22° con colmo a 16,8 m; le navate laterali hanno tetti a una falda dalla gronda di 10,5 m. Pendenze e altezze sono dedotte, non misurate (C). Il campanile e Santa Fosca non sono disegnati intorno al 1100: nessuna fonte letta li data prima del 1100."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992",
+        "john-deacon-1008"
+      ]
+    },
+    "medieval-lido-san-nicolo-church": {
+      "note": {
+        "en": "Domenico Contarini founded the Benedictine monastery of San Nicolò on the Lido in 1053–1063 (date C). The 1982 excavation and 2024 survey locate its 11th-century basilica by its surviving south arcade, built into the north wall of the later monastery, and parts of the south and central apse foundations survive; the north apse completes the inferred plan. The same simplified form serves c. 1100, c. 1200 and c. 1346. The portico and the rest of the monastery are omitted.",
+        "it": "Domenico Contarini fondò il monastero benedettino di San Nicolò al Lido nel 1053–1063 (data C). Lo scavo del 1982 e il rilievo del 2024 localizzano la sua basilica dell’XI secolo grazie all’arcata meridionale superstite, inglobata nella parete nord del monastero successivo, e si conservano parti delle fondazioni dell’abside sud e di quella centrale; l’abside nord completa la pianta ipotetica. La stessa forma semplificata è proposta per il 1100, il 1200 e il 1346 circa. Il portico e il resto del monastero sono omessi."
+      },
+      "grades": {
+        "date": "C"
+      },
+      "sourceIds": [
+        "lorenzoni-1992"
+      ]
+    },
+    "medieval-lido-san-nicolo-church-ground": {
+      "note": {
+        "en": "A narrow ground patch joins the surveyed basilica site of 1053–1063 to the Lido shore of c. 1100. The historical ground level and the shape of the shore are unresolved.",
+        "it": "Una stretta area di appoggio collega il sito rilevato della basilica del 1053–1063 alla riva del Lido del 1100 circa. La quota storica del suolo e il profilo della riva restano incerti."
+      },
+      "grades": {},
+      "sourceIds": []
+    }
+  }
+}

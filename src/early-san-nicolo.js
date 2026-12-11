@@ -2,7 +2,7 @@ import maplibregl from 'maplibre-gl'
 
 export const sanNicoloId = 'medieval-lido-san-nicolo-church'
 export const sanNicoloGroundId = 'medieval-lido-san-nicolo-church-ground'
-export const sanNicoloEras = ['c1200', 'c1346']
+export const sanNicoloEras = ['c1100', 'c1200', 'c1346']
 // Centre of the west front, fitted to the surviving south arcade. Local +y runs toward the apses.
 export const sanNicoloFront = /** @type {[number, number]} */ ([12.381530, 45.427920])
 export const sanNicoloBearing = 86

@@ -250,6 +250,8 @@ export function earlyDucalLandmarks(eraId, reading = defaultChurchReading) {
     return [{ id: 'ducal-first-' + selected, coordinate: ducalAnchor, bearing, pickable: true,
       build: overview => firstChurch(selected, overview) }]
   }
+  // c. 1100 draws the Contarini church of 1094 with the low brick domes of c. 1200, and none of the later works.
+  if (eraId === 'c1100') return [{ id: 'ducal-basilica', coordinate: ducalAnchor, bearing, build: overview => contariniRoof(false, overview) }]
   if (eraId !== 'c1200' && eraId !== 'c1346') return []
   const raised = eraId === 'c1346'
   return [

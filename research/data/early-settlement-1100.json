@@ -1,0 +1,1696 @@
+{
+  "id": "early-settlement-1100",
+  "title": {
+    "en": "Settlement at Rivoalto and in the lagoon, c. 1100",
+    "it": "Insediamenti a Rivoalto e in laguna, 1100 circa"
+  },
+  "status": "research",
+  "method": "research/notes/early/settlement-1100.md",
+  "extends": "research/data/early-settlement.json",
+  "note": {
+    "en": "The c. 1100 entries of the settlement packet, in a file of their own so that the packet, which the c. 700, c. 840 and c. 1000 outputs hash, stays as it was. scripts/early-settlement.mjs adds them to the packet for c. 1100 only: the parameters, an entry for each nucleus it keeps, the new nuclei, the sources and the water-and-yards entries.",
+    "it": "Le voci del 1100 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto, di cui gli esiti del 700, dell’840 e del 1000 circa registrano l’impronta, resti com’era. scripts/early-settlement.mjs le aggiunge al pacchetto solo per il 1100 circa: i parametri, una voce per ogni nucleo che mantiene, i nuovi nuclei, le fonti e le voci su acque e cortili."
+  },
+  "sources": {
+    "agazzi-2023": {
+      "title": "Michela Agazzi · The Medieval Rialto: The Transformation of an Area in the Developing City (2023)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf"
+    },
+    "lagoon-c1100": {
+      "title": "Rivoalto archipelago at c. 1100",
+      "url": "research/data/early-lagoon/rivoalto-archipelago-c1100.json"
+    }
+  },
+  "parameters": {
+    "c1100": {
+      "method": "research/notes/early/settlement-1100.md",
+      "title": {
+        "en": "Settlement at Rivoalto and in the lagoon, c. 1100",
+        "it": "Insediamenti a Rivoalto e in laguna, 1100 circa"
+      },
+      "terrain": "research/data/early-lagoon/geometry-c1100.json",
+      "archipelagoHouseholds": {
+        "value": 1837,
+        "range": [
+          1004,
+          2698
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "No population is known for c. 1100. The working value is the sum of the Rialto nuclei, 1,837 in all: the civitas grown with the packet’s density, the hamlets of c. 1000 as their ground holds them at no more than 20 per ha, and two new church hamlets; the range is the sum of their ranges.",
+          "it": "Non si conosce alcuna popolazione per il 1100 circa. Il valore di lavoro è la somma dei nuclei di Rialto. 1.837 in tutto: la civitas cresciuta con la densità del pacchetto. gli abitati del 1000 circa come il loro terreno li accoglie a non più di 20 per ha. e due nuovi abitati attorno a una chiesa; l’intervallo è la somma dei loro intervalli."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "synthesis-pre1000"
+        ]
+      },
+      "buildingsPerHousehold": {
+        "value": 2,
+        "range": [
+          1.5,
+          2.5
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "A main house and a shed or dependant’s house for each household, as at c. 1000 (1.5–2.5 roofed buildings for each household).",
+          "it": "Una casa principale e una tettoia o casa di dipendenti per ogni nucleo familiare, come intorno al 1000 (1,5–2,5 edifici coperti per nucleo)."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses"
+        ]
+      },
+      "elite": {
+        "where": "a share of the households of every nucleus, spread among them",
+        "sharePct": {
+          "value": 10,
+          "range": [
+            5,
+            15
+          ]
+        },
+        "footprintM": [
+          5,
+          9
+        ],
+        "storeys": 2,
+        "eavesM": [
+          4.5,
+          5.5
+        ],
+        "drawnEavesM": 5,
+        "roof": "shingle",
+        "grade": {
+          "form": "C",
+          "share": "D",
+          "eaves": "D"
+        },
+        "reason": {
+          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, for 10% of the households (5–15%, the c. 1100 packet), spread through each nucleus and roofed with shingle. Dorigo finds an upper floor in 4 of 57 deeds before 1100 (1013, 1038, 1069, 1070), the direction of the share (C); its value is D. The eaves are drawn at 5.0 m (4.5–5.5), as at c. 1000.",
+          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, per il 10% dei nuclei familiari (5–15%, il pacchetto del 1100 circa), distribuita in ogni nucleo e coperta di scandole. Dorigo trova un piano superiore in 4 atti su 57 anteriori al 1100 (1013, 1038, 1069, 1070), la tendenza della quota (C); il suo valore è D. La gronda è disegnata a 5,0 m (4,5–5,5), come intorno al 1000."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "dorigo-1995",
+          "torcello-scavata-2",
+          "synthesis-pre1000"
+        ]
+      },
+      "masonry": {
+        "sharePct": {
+          "value": 5,
+          "range": [
+            3,
+            8
+          ]
+        },
+        "walls": [
+          "reused-roman-brick",
+          "altinella-brick"
+        ],
+        "grade": {
+          "direction": "C",
+          "share": "D",
+          "material": "C"
+        },
+        "reason": {
+          "en": "5% of the households (3–8%, the c. 1100 packet) have a masonry house: half the two-level houses, spread among them, as Dorigo’s domus maiores, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. Dorigo finds masonry in 3 of 57 deeds before 1100 (1038, 1048, 1086), the direction of the share (C), and the oldest masonry reused Roman brick and stone; the share’s value is D. The altinella brick is the atlas’s brick from 1100.",
+          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1100 circa) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, come le domus maiores di Dorigo, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. Dorigo trova la muratura in 3 atti su 57 anteriori al 1100 (1038, 1048, 1086), la tendenza della quota (C), e le murature più antiche reimpiegano laterizi e pietre romane; il valore della quota è D. L’altinella è il mattone dell’atlante dal 1100."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "dorigo-1995"
+        ]
+      },
+      "frontageM": {
+        "value": 9,
+        "range": [
+          8,
+          10
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "8–10 m of bank for each house in the church hamlets, as at c. 840; the synthesis gives the tighter 6–8 m only for the civitas.",
+          "it": "8–10 m di riva per ogni casa negli abitati attorno alle chiese, come nell’840 circa; la sintesi dà i 6–8 m più stretti solo per la civitas."
+        },
+        "sourceIds": [
+          "synthesis-pre1000"
+        ]
+      },
+      "plannedRows": {
+        "frontageM": {
+          "value": 7,
+          "range": [
+            6,
+            8
+          ]
+        },
+        "setbacksM": [
+          2,
+          13,
+          26,
+          37
+        ],
+        "periodM": 48,
+        "densityInRowPerHa": {
+          "value": 60,
+          "range": [
+            50,
+            100
+          ]
+        },
+        "grade": "D",
+        "reason": {
+          "en": "In the civitas the houses stand in planned rows, 7 m of bank a house (6–8 m): two rows back to back, a lane of 3 m, two more rows, and so on inland, so a row holds about 60 households per ha (50–100), as the synthesis gives for planned rows and York’s rows show.",
+          "it": "Nella civitas le case sorgono in file pianificate, 7 m di riva per casa (6–8 m): due file schiena contro schiena, una calle di 3 m, altre due file, e così via verso l’interno, così che una fila accoglie circa 60 nuclei familiari per ha (50–100), come indica la sintesi per le file pianificate e mostrano le file di York."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses"
+        ]
+      },
+      "densityPerHa": {
+        "value": 14,
+        "range": [
+          8,
+          20
+        ],
+        "civitas": {
+          "value": 32.5,
+          "range": [
+            25,
+            40
+          ]
+        },
+        "grade": "D",
+        "reason": {
+          "en": "Across a nucleus, gardens and yards included: the civitas 25–40 per ha and the church hamlets and Rialto 8–20 per ha, the c. 1100 packet’s values. The civitas figure rests on the 300 houses burned in 976 in the selected strip, and is conditional on its extent and depth.",
+          "it": "Sull’intero nucleo, orti e corti compresi: la civitas 25–40 per ha e gli abitati attorno alle chiese e Rialto 8–20 per ha, i valori del pacchetto del 1100 circa. Il valore della civitas si basa sulle trecento case bruciate nel 976 nella fascia scelta, ed è condizionato dalla sua estensione e profondità."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "dorigo-1995"
+        ]
+      },
+      "nucleusExtentHa": {
+        "civitas": [
+          9,
+          15
+        ],
+        "hamlets": [
+          2,
+          8
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The civitas covers 9–15 ha, as at c. 1000. A church hamlet covers 2–8 ha: at 8–20 households per ha its 40–120 households spread further than at c. 1000, over the made ground round the churches of c. 1100.",
+          "it": "La civitas copre 9–15 ha, come intorno al 1000. Un abitato attorno a una chiesa copre 2–8 ha: a 8–20 nuclei per ha i suoi 40–120 nuclei si estendono più che intorno al 1000, sui terreni di riporto attorno alle chiese del 1100 circa."
+        },
+        "sourceIds": [
+          "early-1000-1100"
+        ]
+      },
+      "roofedSharePct": {
+        "civitas": [
+          17,
+          45
+        ],
+        "hamlets": [
+          8,
+          28
+        ],
+        "grade": "D",
+        "sourceIds": [
+          "synthesis-pre1000"
+        ]
+      },
+      "shingleSharePct": {
+        "value": 6,
+        "range": [
+          2,
+          11
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The two-level and masonry houses take shingle, as Dorigo’s masonry houses may have, and so do 6% of the other buildings, as at c. 1000; the rest are reed thatch. No clay tile: the tile kiln is first recorded in 1197.",
+          "it": "Le case su due livelli e in muratura hanno le scandole, come potevano averle le case in muratura di Dorigo, e così il 6% degli altri edifici, come intorno al 1000; gli altri hanno la canna palustre. Nessun coppo: la fornace di coppi è attestata per la prima volta nel 1197."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "dorigo-1995"
+        ]
+      },
+      "groundCheck": {
+        "spacingM": 1,
+        "boatClearM": 2,
+        "grade": "D",
+        "reason": {
+          "en": "The c. 1000 terrain leaves slivers of flat and marsh, under a metre wide, where its made ground meets the natural islands. Every house, shed and garden is also tested at points a metre apart across its footprint, so none stands on one, and a house is hidden at high water if any of those points is marsh then. A boat also keeps 2 m of water or marsh on either side of its hull and beyond its far end, so none lies across a narrow gap between two banks, where the relief would rise under it.",
+          "it": "Il terreno del 1000 circa lascia sottili strisce di velma e di barena, larghe meno di un metro, dove i terreni di riporto incontrano le isole naturali. Ogni casa, tettoia e orto è verificato anche in punti distanti un metro sulla sua impronta, così che nessuno vi sorga sopra, e una casa è nascosta con l’acqua alta se uno di quei punti è allora barena. Una barca mantiene inoltre 2 m d’acqua o di barena ai lati dello scafo e oltre la sua estremità esterna, così che nessuna stia di traverso in uno stretto varco tra due rive, dove il rilievo le salirebbe sotto."
+        }
+      },
+      "neverBefore1000": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1100.json",
+        "key": "neverAt1100",
+        "grade": {
+          "presence": "C",
+          "outline": "D"
+        },
+        "reason": {
+          "en": "The discs where the c. 1100 packet puts no house at either date: north Cannaregio, west Dorsoduro, the San Gregorio marsh, east Castello and the Giudecca. The other zones without houses before 1000 lapse at c. 1100: San Stin, beside the Frari ponds, had divided house plots by 1038.",
+          "it": "I dischi dove il pacchetto del 1100 circa non pone case a nessuna delle due date: Cannaregio settentrionale, Dorsoduro occidentale, la palude di San Gregorio, Castello orientale e la Giudecca. Le altre zone senza case prima del 1000 decadono intorno al 1100: San Stin, accanto agli stagni dei Frari, aveva lotti di case divisi entro il 1038."
+        },
+        "sourceIds": [
+          "early-1000-1100",
+          "lagoon-c1100"
+        ]
+      },
+      "neverZones": [
+        {
+          "id": "priuli-manfrin",
+          "label": {
+            "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
+            "it": "La riva del canale di Cannaregio a Palazzo Priuli Manfrin"
+          },
+          "polygon": [
+            [
+              12.325469,
+              45.4439
+            ],
+            [
+              12.3254624,
+              45.4439704
+            ],
+            [
+              12.3254428,
+              45.4440397
+            ],
+            [
+              12.3254105,
+              45.4441065
+            ],
+            [
+              12.325366,
+              45.4441698
+            ],
+            [
+              12.3253101,
+              45.4442285
+            ],
+            [
+              12.3252438,
+              45.4442815
+            ],
+            [
+              12.3251681,
+              45.4443281
+            ],
+            [
+              12.3250845,
+              45.4443673
+            ],
+            [
+              12.3249943,
+              45.4443985
+            ],
+            [
+              12.324899,
+              45.4444212
+            ],
+            [
+              12.3248004,
+              45.444435
+            ],
+            [
+              12.3247,
+              45.4444396
+            ],
+            [
+              12.3245996,
+              45.444435
+            ],
+            [
+              12.324501,
+              45.4444212
+            ],
+            [
+              12.3244057,
+              45.4443985
+            ],
+            [
+              12.3243155,
+              45.4443673
+            ],
+            [
+              12.3242319,
+              45.4443281
+            ],
+            [
+              12.3241562,
+              45.4442815
+            ],
+            [
+              12.3240899,
+              45.4442285
+            ],
+            [
+              12.324034,
+              45.4441698
+            ],
+            [
+              12.3239895,
+              45.4441065
+            ],
+            [
+              12.3239572,
+              45.4440397
+            ],
+            [
+              12.3239376,
+              45.4439704
+            ],
+            [
+              12.323931,
+              45.4439
+            ],
+            [
+              12.3239376,
+              45.4438296
+            ],
+            [
+              12.3239572,
+              45.4437603
+            ],
+            [
+              12.3239895,
+              45.4436935
+            ],
+            [
+              12.324034,
+              45.4436302
+            ],
+            [
+              12.3240899,
+              45.4435715
+            ],
+            [
+              12.3241562,
+              45.4435185
+            ],
+            [
+              12.3242319,
+              45.4434719
+            ],
+            [
+              12.3243155,
+              45.4434327
+            ],
+            [
+              12.3244057,
+              45.4434015
+            ],
+            [
+              12.324501,
+              45.4433788
+            ],
+            [
+              12.3245996,
+              45.443365
+            ],
+            [
+              12.3247,
+              45.4433604
+            ],
+            [
+              12.3248004,
+              45.443365
+            ],
+            [
+              12.324899,
+              45.4433788
+            ],
+            [
+              12.3249943,
+              45.4434015
+            ],
+            [
+              12.3250845,
+              45.4434327
+            ],
+            [
+              12.3251681,
+              45.4434719
+            ],
+            [
+              12.3252438,
+              45.4435185
+            ],
+            [
+              12.3253101,
+              45.4435715
+            ],
+            [
+              12.325366,
+              45.4436302
+            ],
+            [
+              12.3254105,
+              45.4436935
+            ],
+            [
+              12.3254428,
+              45.4437603
+            ],
+            [
+              12.3254624,
+              45.4438296
+            ],
+            [
+              12.325469,
+              45.4439
+            ]
+          ],
+          "grade": {
+            "presence": "A",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws a small bank there, which holds the gardens and pen of the bank yards and no house.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una piccola riva, che accoglie gli orti e il recinto dei lotti senza case e nessuna casa."
+          },
+          "sourceIds": [
+            "pre1000-rialto-archaeology",
+            "rossi-2023"
+          ]
+        }
+      ],
+      "largeBuilding": null
+    }
+  },
+  "nuclei": {
+    "civitas-strip": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses in planned rows along the basin from the castle to Santa Maria Zobenigo, the strip Pietro Tribuno walled in 897, round San Marco, San Geminiano and San Moisè.",
+          "it": "Case in file pianificate lungo il bacino dal castello a Santa Maria Zobenigo, la fascia che Pietro Tribuno cinse di mura nell’897, attorno a San Marco, San Geminiano e San Moisè."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 530,
+          "range": [
+            300,
+            600
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "John the Deacon’s 300 houses burned in 976 are a floor for the strip. At c. 1000 the strip holds 450 households (300–600) at 25–40 per ha. The c. 1100 packet raises the civitas from 20–35 to 25–40 per ha: the middle of the range rises by 18%, from 27.5 to 32.5, so the strip’s households rise by the same share, from 450 to 530, within 300–600.",
+            "it": "Le trecento case bruciate nel 976 secondo Giovanni Diacono sono un minimo per la fascia. Intorno al 1000 la fascia accoglie 450 nuclei familiari (300–600) a 25–40 per ha. Il pacchetto del 1100 circa porta la civitas da 20–35 a 25–40 per ha: il centro dell’intervallo sale del 18%, da 27,5 a 32,5, perciò i nuclei della fascia salgono nella stessa misura, da 450 a 530, entro 300–600."
+          },
+          "sourceIds": [
+            "synthesis-pre1000",
+            "early-1000-1100",
+            "john-deacon"
+          ]
+        },
+        "extentHa": {
+          "value": 12,
+          "range": [
+            9,
+            15
+          ],
+          "grade": "D"
+        },
+        "densityMaxPerHa": 40,
+        "rows": true
+      }
+    },
+    "san-zaccaria": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "The monastery of San Zaccaria with the houses of its dependants round it, a separate hamlet east of the castle.",
+          "it": "Il monastero di San Zaccaria con le case dei suoi dipendenti attorno, un abitato distinto a est del castello."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 78,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 78 of 80. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 78 su 80. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "radiusM": 80,
+        "radiusReason": {
+          "en": "The hamlet grew from a nucleus of c. 840 located within 60 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+          "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 60 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+        }
+      }
+    },
+    "san-lorenzo": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round San Lorenzo and San Severo, on the ground the reclamations of 864–887 joined to them.",
+          "it": "Case attorno a San Lorenzo e a San Severo, sul terreno che le bonifiche dell’864–887 vi unirono."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 70,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.0,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "anchors": [
+          {
+            "name": {
+              "en": "the church of San Lorenzo",
+              "it": "la chiesa di San Lorenzo"
+            },
+            "coordinate": [
+              12.345497,
+              45.437292
+            ],
+            "sourceId": "itwiki-san-lorenzo"
+          },
+          {
+            "name": {
+              "en": "the church of San Severo",
+              "it": "la chiesa di San Severo"
+            },
+            "coordinate": [
+              12.34359,
+              45.43619
+            ],
+            "sourceId": "early-rivoalto"
+          }
+        ],
+        "radiusM": 80,
+        "radiusReason": {
+          "en": "The hamlet grew from a nucleus of c. 840 located within 50 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+          "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 50 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+        }
+      }
+    },
+    "olivolo": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "The bishop’s seat with Orso’s cathedral and the castle; the pacts of 983 count Olivolo with Rialto.",
+          "it": "La sede del vescovo con la cattedrale di Orso e il castello; i patti del 983 contano Olivolo con Rialto."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 120,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 8.6,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "ca-foscari": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the reclaimed bank at Ca’ Foscari, grown from the cluster of c. 840.",
+          "it": "Case sulla riva bonificata di Ca’ Foscari, cresciute dal gruppo dell’840 circa."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 40,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 40 of 45. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 40 su 45. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 3.2,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "radiusM": 80,
+        "radiusReason": {
+          "en": "The hamlet grew from a nucleus of c. 840 located within 40 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+          "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 40 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+        }
+      }
+    },
+    "malibran": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the reclaimed bank at San Giovanni Grisostomo, grown from the cluster of c. 840.",
+          "it": "Case sulla riva bonificata di San Giovanni Grisostomo, cresciute dal gruppo dell’840 circa."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 57,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 57 of 70. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 57 su 70. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.0,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "radiusM": 80,
+        "radiusReason": {
+          "en": "The hamlet grew from a nucleus of c. 840 located within 50 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+          "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 50 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+        }
+      }
+    },
+    "ca-vendramin": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the rise by the Grand Canal at Ca’ Vendramin, grown from the cluster of c. 840.",
+          "it": "Case sul rilievo lungo il Canal Grande a Ca’ Vendramin, cresciute dal gruppo dell’840 circa."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 54,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 54 of 65. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 54 su 65. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 4.6,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "radiusM": 80,
+        "radiusReason": {
+          "en": "The hamlet grew from a nucleus of c. 840 located within 30 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+          "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 30 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+        }
+      }
+    },
+    "rialto-rise": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the left-bank rise from San Bartolomeo to San Salvador, round the forum of 942–959, which stays open ground.",
+          "it": "Case sul rilievo della riva sinistra da San Bartolomeo a San Salvador, attorno al foro del 942–959, che resta terreno aperto."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 80,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "anchors": [
+          {
+            "name": {
+              "en": "the San Bartolomeo parish core",
+              "it": "il nucleo parrocchiale di San Bartolomeo"
+            },
+            "coordinate": [
+              12.33646,
+              45.43755
+            ],
+            "sourceId": "medieval-edges"
+          },
+          {
+            "name": {
+              "en": "the San Salvador parish core",
+              "it": "il nucleo parrocchiale di San Salvador"
+            },
+            "coordinate": [
+              12.33655,
+              45.43669
+            ],
+            "sourceId": "medieval-edges"
+          }
+        ]
+      }
+    },
+    "grand-canal-bend": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the firm ground of the bend at San Polo and Sant’Agostin, grown from the nucleus of c. 840.",
+          "it": "Case sul terreno solido dell’ansa a San Polo e Sant’Agostin, cresciute dal nucleo dell’840 circa."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 100,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 7.1,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "santi-apostoli": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round Santi Apostoli, a probable church by c. 1000 at the north end of the forum.",
+          "it": "Case attorno ai Santi Apostoli, chiesa probabile intorno al 1000 all’estremità settentrionale del foro."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 64,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 64 of 80. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 64 su 80. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "san-zulian": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round San Zulian, where Patriarch Peter lodged for a year about 876, north of the civitas.",
+          "it": "Case attorno a San Zulian, dove il patriarca Pietro alloggiò per un anno intorno all’876, a nord della civitas."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 62,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 62 of 70. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 62 su 70. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.0,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "santa-maria-formosa": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round Santa Maria Formosa and on the ground reclaimed east of it “contra orientem” under the doges of 864–887.",
+          "it": "Case attorno a Santa Maria Formosa e sul terreno bonificato a est «contra orientem» sotto i dogi dell’864–887."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 100,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 7.1,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "sant-antonin": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the ground reclaimed “contra orientem” between San Lorenzo, the Bragora and the Olivolo channel.",
+          "it": "Case sul terreno bonificato «contra orientem» tra San Lorenzo, la Bragora e il canale di Olivolo."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 80,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "east-dorsoduro": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the eastern Dorsoduro along the Giudecca canal, by San Gregorio, at the end of the chain of 897.",
+          "it": "Case nel Dorsoduro orientale lungo il canale della Giudecca, presso San Gregorio, al capo della catena dell’897."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 80,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "rialto-nova": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
+          "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 56,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 56 of 80. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 56 su 80. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "upper-bend": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses in the upper bend of the Grand Canal between San Cassiano and Santa Maria Mater Domini.",
+          "it": "Case nell’ansa superiore del Canal Grande tra San Cassiano e Santa Maria Mater Domini."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 100,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 7.1,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "san-giacomo-dall-orio": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses on Luprio’s ground round San Giacomo dall’Orio and Sant’Agata (San Boldo), which burned in 1106.",
+          "it": "Case sul terreno di Luprio attorno a San Giacomo dall’Orio e a Sant’Agata (San Boldo), bruciata nel 1106."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 80,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000, kept: no record dates a loss before the fires of 1106. The c. 1100 packet gives the church hamlets and Rialto 8–20 households per ha, against 12–25 at c. 1000, so they spread over more of the made ground round the churches of c. 1100.",
+            "it": "I nuclei familiari del 1000 circa, mantenuti: nessuna fonte data una perdita prima degli incendi del 1106. Il pacchetto del 1100 circa assegna agli abitati attorno alle chiese e a Rialto 8–20 nuclei per ha, contro 12–25 intorno al 1000, perciò si estendono su una parte maggiore dei terreni di riporto attorno alle chiese del 1100 circa."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 5.7,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        },
+        "anchors": [
+          {
+            "name": {
+              "en": "the San Giacomo dall’Orio parish core",
+              "it": "il nucleo parrocchiale di San Giacomo dall’Orio"
+            },
+            "coordinate": [
+              12.32742,
+              45.44012
+            ],
+            "sourceId": "medieval-edges"
+          },
+          {
+            "name": {
+              "en": "the church of Sant’Agata (San Boldo)",
+              "it": "la chiesa di Sant’Agata (San Boldo)"
+            },
+            "coordinate": [
+              12.328745,
+              45.439412
+            ],
+            "sourceId": "early-1000-1100"
+          }
+        ]
+      }
+    },
+    "san-zan-degola": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round San Zan Degolà, a probable church by c. 1000, north of Luprio.",
+          "it": "Case attorno a San Zan Degolà, chiesa probabile intorno al 1000, a nord di Luprio."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 46,
+          "range": [
+            40,
+            120
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "The households of c. 1000 that the ground of the hamlet holds at no more than 20 per ha, the c. 1100 packet’s highest value for the hamlets and Rialto: 46 of 55. No record dates a loss before the fires of 1106; the difference comes from the packet’s lower densities, against 12–25 per ha at c. 1000.",
+            "it": "I nuclei familiari del 1000 circa che il terreno dell’abitato accoglie a non più di 20 per ha, il valore più alto del pacchetto del 1100 circa per gli abitati e Rialto: 46 su 55. Nessuna fonte data una perdita prima degli incendi del 1106; la differenza deriva dalle densità più basse del pacchetto, contro 12–25 per ha intorno al 1000."
+          },
+          "sourceIds": [
+            "early-1000-1100",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 3.9,
+          "range": [
+            2,
+            8
+          ],
+          "grade": "D"
+        }
+      }
+    },
+    "torcello": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses in courts round cistern-wells on the raised clay of the settled zone, on both banks of the canal.",
+          "it": "Case in corti attorno a pozzi-cisterna sull’argilla rialzata della zona abitata, su entrambe le rive del canale."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 160,
+          "range": [
+            120,
+            200
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "As at c. 1000: no record dates a change by 1100.",
+            "it": "Come intorno al 1000: nessuna fonte data un cambiamento entro il 1100."
+          },
+          "sourceIds": [
+            "pre1000-northern-lagoon",
+            "synthesis-pre1000",
+            "torcello-scavata-2"
+          ]
+        },
+        "extentHa": {
+          "value": 7,
+          "range": [
+            6,
+            10
+          ],
+          "grade": "D"
+        },
+        "densityMaxPerHa": 35
+      }
+    },
+    "murano": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Houses round Santa Maria, whose pievano is named in 999, and the ex Conterie reclamation. The terrain draws no bank near the church, so the houses stand in rows inland, without landings.",
+          "it": "Case attorno a Santa Maria, il cui pievano è nominato nel 999, e alla bonifica dell’ex Conterie. Il terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 105,
+          "range": [
+            60,
+            150
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "As at c. 1000: no record dates a change by 1100.",
+            "it": "Come intorno al 1000: nessuna fonte data un cambiamento entro il 1100."
+          },
+          "sourceIds": [
+            "itwiki-murano-duomo",
+            "pre1000-northern-lagoon",
+            "synthesis-pre1000"
+          ]
+        },
+        "extentHa": {
+          "value": 6,
+          "range": [
+            4,
+            9
+          ],
+          "grade": "D"
+        },
+        "densityMaxPerHa": 25
+      }
+    },
+    "ammiana": {
+      "c1100": {
+        "state": "present",
+        "text": {
+          "en": "Tithe payers under Orseolo; the parish church islet with house groups, mills and fish ponds.",
+          "it": "Contribuenti delle decime sotto Orseolo; l’isolotto della chiesa parrocchiale con gruppi di case, mulini e peschiere."
+        },
+        "massing": "default-on",
+        "households": {
+          "value": 25,
+          "range": [
+            10,
+            40
+          ],
+          "grade": "D",
+          "basis": {
+            "en": "As at c. 1000: no record dates a change by 1100.",
+            "it": "Come intorno al 1000: nessuna fonte data un cambiamento entro il 1100."
+          },
+          "sourceIds": [
+            "pre1000-northern-lagoon"
+          ]
+        },
+        "extentHa": {
+          "value": 1.4,
+          "range": [
+            1,
+            2
+          ],
+          "grade": "D"
+        },
+        "densityMaxPerHa": 25
+      }
+    }
+  },
+  "newNuclei": [
+    {
+      "id": "san-stin",
+      "name": {
+        "en": "San Stin",
+        "it": "San Stin"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Stin, on the plots the Badoer divided in 1038, beside the Frari ponds.",
+            "it": "Case attorno a San Stin, sui lotti che i Badoer divisero nel 1038, accanto agli stagni dei Frari."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 10,
+            "range": [
+              6,
+              14
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1100, at the packet’s working density of 14 per ha (8–20) on the 0.7 ha of ground round its church that no older hamlet holds nearer: 10 households (6–14).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1100, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 0,7 ha di terreno attorno alla sua chiesa che nessun abitato più antico occupa più da vicino: 10 nuclei familiari (6–14)."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 0.7,
+            "range": [
+              0.6,
+              8
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.32697,
+        45.438
+      ],
+      "coordinateMethod": "Parish core in medieval-edges.json.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1038,
+        "latest": 1038,
+        "text": {
+          "en": "The division of the Badoer property at San Stin in April 1038, with stone corner markers and a public rio (Dorigo).",
+          "it": "La divisione della proprietà Badoer a San Stin nell’aprile 1038, con pietre di confine e un rio pubblico (Dorigo)."
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges",
+        "early-1000-1100"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Stin parish core",
+            "it": "il nucleo parrocchiale di San Stin"
+          },
+          "coordinate": [
+            12.32697,
+            45.438
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "san-benetto",
+      "name": {
+        "en": "San Benetto",
+        "it": "San Benetto"
+      },
+      "kind": "house-cluster",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Benetto, on the monastery’s ground, where a two-storey timber house stood in 1069.",
+            "it": "Case attorno a San Benetto, sul terreno del monastero, dove nel 1069 sorgeva una casa lignea a due piani."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 30,
+            "range": [
+              18,
+              44
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "A church hamlet new at c. 1100, at the packet’s working density of 14 per ha (8–20) on the 2.2 ha of ground round its church that no older hamlet holds nearer: 30 households (18–44).",
+              "it": "Un abitato attorno a una chiesa nuovo intorno al 1100, alla densità di lavoro del pacchetto di 14 per ha (8–20) sui 2,2 ha di terreno attorno alla sua chiesa che nessun abitato più antico occupa più da vicino: 30 nuclei familiari (18–44)."
+            },
+            "sourceIds": [
+              "early-1000-1100",
+              "synthesis-pre1000"
+            ]
+          },
+          "extentHa": {
+            "value": 2.2,
+            "range": [
+              1.8,
+              8
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.33239,
+        45.43566
+      ],
+      "coordinateMethod": "Parish core in medieval-edges.json.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1069,
+        "latest": 1069,
+        "text": {
+          "en": "Giovanni Aurio’s two-storey timber house on the monastery’s ground in 1069 (Dorigo).",
+          "it": "La casa lignea a due piani di Giovanni Aurio sul terreno del monastero nel 1069 (Dorigo)."
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "medieval-edges",
+        "early-1000-1100"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Benetto parish core",
+            "it": "il nucleo parrocchiale di San Benetto"
+          },
+          "coordinate": [
+            12.33239,
+            45.43566
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ]
+    },
+    {
+      "id": "rialto-market",
+      "name": {
+        "en": "The Rialto market",
+        "it": "Il mercato di Rialto"
+      },
+      "kind": "market",
+      "area": "rivoalto",
+      "editions": {
+        "c1100": {
+          "state": "present",
+          "massing": "default-on",
+          "text": {
+            "en": "Rows of one-storey timber stalls in the market block at San Giovanni Elemosinario, on Gradenigo and Aurio land.",
+            "it": "File di bancarelle lignee a un piano nell’isolato del mercato a San Giovanni Elemosinario, su terre Gradenigo e Aurio."
+          },
+          "extentHa": {
+            "value": 0.63,
+            "range": [
+              0.63,
+              0.63
+            ],
+            "grade": "C"
+          },
+          "market": {
+            "blockId": "rialto-market-block",
+            "rowsM": [
+              33.5,
+              1.95,
+              -1.95,
+              -33.5
+            ],
+            "edgeM": 3,
+            "stall": {
+              "widthM": 2.6,
+              "depthM": 3.85,
+              "eavesM": 2.5,
+              "wall": "timber",
+              "roof": "shingle",
+              "pitchDeg": 40,
+              "grades": {
+                "footprint": "C",
+                "height": "D",
+                "roof": "D",
+                "appearance": "C"
+              },
+              "reason": {
+                "position": {
+                  "en": "The stalls stand inside the market block that Dorigo’s first market of 300 × 240 Roman feet gives at San Giovanni Elemosinario (C), in four rows along it: one along each long side and two back to back down the middle, with open market ground between. The rows are conjectural.",
+                  "it": "Le bancarelle sorgono entro l’isolato del mercato che il primo mercato di Dorigo, di 300 × 240 piedi romani, colloca a San Giovanni Elemosinario (C), in quattro file lungo di esso: una lungo ciascun lato lungo e due schiena contro schiena al centro, con terreno aperto da mercato tra loro. Le file sono congetturali."
+                },
+                "footprint": {
+                  "en": "A statio measured 7–8 by 10–12 feet, about 2.4–2.8 by 3.5–4.2 m (Dorigo, from the deeds); each stall is drawn 2.6 × 3.85 m, side by side in its row (C).",
+                  "it": "Una statio misurava 7–8 per 10–12 piedi, circa 2,4–2,8 per 3,5–4,2 m (Dorigo, dagli atti); ogni bancarella è disegnata di 2,6 × 3,85 m, affiancata alle altre nella sua fila (C)."
+                },
+                "height": {
+                  "en": "One storey, some with a timber upper floor (Dorigo); the eaves are drawn at 2.5 m (D).",
+                  "it": "Un piano, alcune con un piano superiore di legno (Dorigo); la gronda è disegnata a 2,5 m (D)."
+                },
+                "roof": {
+                  "en": "A shingle roof at 40°, as on the timber houses with shingle; no source gives a stall’s roof (D).",
+                  "it": "Un tetto di scandole a 40°, come sulle case lignee con scandole; nessuna fonte indica il tetto di una bancarella (D)."
+                },
+                "appearance": {
+                  "en": "Timber, as Dorigo’s deeds describe the stalls (C); the colour is a schematic tone (D).",
+                  "it": "Legno, come gli atti di Dorigo descrivono le bancarelle (C); il colore è una tinta schematica (D)."
+                }
+              },
+              "sourceIds": [
+                "dorigo-1995",
+                "agazzi-2023",
+                "early-1000-1100"
+              ]
+            },
+            "note": {
+              "en": "The deeds of 1051 and 1097 count shops, upper rooms and houses on the market ground, not their number or layout, so the rows of stalls are conjectural massing (D) at the deeds’ size of a statio (C).",
+              "it": "Gli atti del 1051 e del 1097 elencano botteghe, solai e case sull’area del mercato, non il loro numero né la disposizione, perciò le file di bancarelle sono volumi congetturali (D) con la misura di una statio data dagli atti (C)."
+            }
+          }
+        }
+      },
+      "coordinate": [
+        12.334988,
+        45.438595
+      ],
+      "coordinateMethod": "Centre of the market block rialto-market-block in research/data/early-c1100-sites.json.",
+      "coordinateSourceId": "early-1000-1100",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1051,
+        "latest": 1097,
+        "text": {
+          "en": "The Gradenigo division of the market ground in July 1051 and the Aurio gift of a row of shops in May 1097 (Codice diplomatico veneziano, nr. 114 and 354, read by Dorigo and Agazzi).",
+          "it": "La divisione Gradenigo dell’area del mercato nel luglio 1051 e il dono Aurio di una fila di botteghe nel maggio 1097 (Codice diplomatico veneziano, nr. 114 e 354, letti da Dorigo e Agazzi)."
+        }
+      },
+      "sourceIds": [
+        "dorigo-1995",
+        "agazzi-2023",
+        "early-1000-1100"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the market block at San Giovanni Elemosinario",
+            "it": "l’isolato del mercato a San Giovanni Elemosinario"
+          },
+          "coordinate": [
+            12.334988,
+            45.438595
+          ],
+          "sourceId": "early-1000-1100"
+        }
+      ]
+    }
+  ],
+  "waterAndYards": {
+    "underWay": {
+      "c1100": [
+        {
+          "value": 25,
+          "range": [
+            15,
+            40
+          ],
+          "area": "rivoalto",
+          "reason": {
+            "en": "Rialto and the basin at c. 1100: as at c. 1000, 15–40 small boats under way, the land-and-water theme’s count; no count for c. 1100 is known.",
+            "it": "Rialto e il bacino intorno al 1100: come intorno al 1000, 15–40 piccole barche in navigazione, il numero del tema su terre e acque; non si conosce un numero per il 1100 circa."
+          }
+        },
+        {
+          "value": 15,
+          "range": [
+            10,
+            25
+          ],
+          "nuclei": [
+            "torcello"
+          ],
+          "reason": {
+            "en": "Torcello at c. 1100: as at c. 1000, 10–25 small boats under way.",
+            "it": "Torcello intorno al 1100: come intorno al 1000, 10–25 piccole barche in navigazione."
+          }
+        }
+      ]
+    },
+    "ships": {
+      "c1100": {
+        "value": 13,
+        "range": [
+          8,
+          20
+        ],
+        "at": {
+          "civitas-strip": 3,
+          "olivolo": 2,
+          "rialto-rise": 2,
+          "grand-canal-bend": 1,
+          "torcello": 5
+        },
+        "reason": {
+          "en": "At c. 1100, as at c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels; no count for c. 1100 is known. No galleys are drawn: none survives to give their form.",
+          "it": "Intorno al 1100, come intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi; non si conosce un numero per il 1100 circa. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
+        }
+      }
+    },
+    "bankYards": {
+      "c1100": [
+        {
+          "setting": "priuli-manfrin",
+          "terrainZone": "priuli-manfrin-bank",
+          "plots": [
+            {
+              "use": "pen",
+              "centre": [
+                12.32445,
+                45.4439
+              ],
+              "bearingDeg": 90,
+              "sizeM": [
+                6,
+                8
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324305,
+                45.444002
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                10,
+                12
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324595,
+                45.443798
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                8,
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

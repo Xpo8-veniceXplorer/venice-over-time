@@ -329,6 +329,19 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     return positions
   }
   /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
+  /** A wall's feet along its run, with feet added between two wherever the ground between them dips more than half the
+   * footing below the line joining them, so a sharp fold of the ×20 relief shows no sky under the wall. On level ground
+   * and even slopes the feet stay those of `along`. @param {number[][]} points */
+  const follow = points => points.flatMap((point, i) => {
+    if (!i || !ground) return [point]
+    const between = (a, b) => {
+      const middle = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.2 ||
+        groundAt(middle[0], middle[1]) >= (groundAt(a[0], a[1]) + groundAt(b[0], b[1])) / 2 - footing / 2) return [b]
+      return [...between(a, middle), ...between(middle, b)]
+    }
+    return between(points[i - 1], point)
+  })
   const upright = (points, bottom, top) => {
     const feet = points.map(([x, y]) => bottom(groundAt(x, y)))
     const strips = fenceTriangles(points, feet, points.map(([x, y], i) => top(groundAt(x, y)) - feet[i]))
@@ -407,7 +420,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     // A conjectural house stands level at the ground under its middle, as MapLibre stands a volume, raised only as far
     // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof. A house that
     // stood on the highest ground would show a wall several times its height on the downhill side of a ×20 bank.
-    const feet = properties.conjectural ? along(rings[0], groundStep) : []
+    const feet = properties.conjectural ? follow(along(rings[0], groundStep)) : []
     let floor = 0
     if (feet.length) {
       const [cx, cy] = centroid(rings[0].slice(0, -1))

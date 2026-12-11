@@ -1,4 +1,4 @@
-// Placement of the conjectural houses of c. 700, c. 840 and c. 1000 on the firm ground of the lagoon model.
+// Placement of the conjectural houses of c. 700, c. 840, c. 1000 and c. 1100 on the firm ground of the lagoon model.
 // scripts/early-settlement.mjs feeds it the terrain, the detailed sites and the working values of
 // research/data/early-settlement.json and writes research/data/early-settlement-<edition>.geojson.
 // The app reads only that output, never this module.
@@ -8,6 +8,7 @@
 // A nucleus takes the free slots nearest its anchors (churches or excavations) up to the edge of
 // its largest extent. Where the firm ground runs out it places fewer houses and reports the shortfall.
 // The civitas of c. 1000 stands in planned rows: a tighter frontage, two rows back to back, then a lane.
+// At c. 1100 a share of the two-level houses is masonry, and the Rialto market's stalls stand in rows in its block.
 
 const earthRadius = 6371008.8
 const latitude0 = 45.437
@@ -301,11 +302,11 @@ export function bankSamples(land, water, spacing) {
  * @typedef {{frontageM: number, setbacksM: number[], periodM?: number}} RowScheme The bank spacing of a nucleus's rows and
  *   their setbacks. Without a period, rows beyond the list go on at the step between its first two; with one, the list repeats.
  * @typedef {{id: string, anchors: number[][], households: number, huts: number, elite: number, large: number,
- *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme}} NucleusTarget
+ *   extentHa: number, extentMaxHa: number, radiusM: number, densityMaxPerHa: number, rows?: RowScheme, masonry?: number}} NucleusTarget
  * @typedef {{frontageM: number, setbacksM: number[], rowPenaltyM: number, gapM: number, siteMarginM: number, groundCheckM?: number,
  *   buildingsPerHousehold: number, maxReachM: number, maxDepthM: number, sampleM: number, landing: {widthM: number, reachM: number},
  *   types: Record<string, BuildingType>, houseWidthsM: number[], houseLengthsM: number[], eavesM: number[],
- *   shingleShare: number, pitch: {thatch: number, shingle: number}}} PlacementRules
+ *   shingleShare: number, pitch: {thatch: number, shingle: number}, masonryWalls?: string[]}} PlacementRules
  */
 
 /**
@@ -494,7 +495,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       ...own.filter(slot => slot.sample === house.slot.sample && slot.row > house.row),
       ...own.filter(slot => slot.row > 0 && Math.hypot(slot.point[0] - house.slot.point[0], slot.point[1] - house.slot.point[1]) <= 25),
     ]
-    let households = 0, extra = 0, wanted = 0
+    let households = 0, extra = 0, wanted = 0, twoLevel = 0, masonry = 0
     const extraPerHousehold = rules.buildingsPerHousehold - 1
     // A nucleus holds no more households than its firm ground carries at its highest density.
     const room = Math.floor(extentWithin(nucleus, reach.get(nucleus.id)) * nucleus.densityMaxPerHa + 1e-9)
@@ -506,6 +507,10 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       const type = elite ? 'elite' : household < Math.min(nucleus.elite, 1) + nucleus.large ? 'large' : 'house'
       const house = build(type, household, own)
       if (!house) continue
+      // A share of the two-level houses, spread among them, is masonry, its walls of each brick in turn.
+      if (type === 'elite' && nucleus.masonry && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
+        Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
+      if (type === 'elite') twoLevel++
       households++
       if (house.row === 0) addLanding(house)
       const sheds = Math.round((household + 1) * extraPerHousehold) - Math.round(household * extraPerHousehold)
@@ -540,4 +545,59 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     })
   }
   return { buildings, landings, report }
+}
+
+/**
+ * The stalls of a market in rows inside its block: each row runs along the block at an offset across it, its stalls
+ * side by side and facing the lane on the side the offset's sign points away from. A stall stands only wholly on land,
+ * clear of every site but the block, and its row stops `edgeM` short of the block's ends.
+ * @param {{edition: string, nucleus: string, block: Rect, rows: number[], land: ReturnType<typeof region>,
+ *   highLand: ReturnType<typeof region>, exclusions: {id: string, polygon: Polygon}[], siteMarginM: number,
+ *   stall: {widthM: number, depthM: number, eavesM: number, wall: string, roof: string, pitch: number, edgeM: number},
+ *   groundCheckM?: number}} input
+ */
+export function placeStalls({ edition, nucleus, block, rows, land, highLand, exclusions, siteMarginM, stall, groundCheckM }) {
+  const [ux, uy] = block.u
+  const across = [uy, -ux]
+  const blocked = exclusions.map(({ polygon }) => ({ polygon, box: bounds(polygon[0]) }))
+  const clear = quad => {
+    const box = bounds(quad)
+    return !blocked.some(item => boxesMeet(item.box, box) && polygonMeetsQuad(item.polygon, quad))
+  }
+  const stalls = []
+  let target = 0
+  for (const [row, offset] of rows.entries()) {
+    const facing = offset >= 0 ? -1 : 1
+    const length = 2 * (block.halfLength - stall.edgeM)
+    const count = Math.floor(length / stall.widthM)
+    for (let k = 0; k < count; k++) {
+      target++
+      const along = -length / 2 + (k + 0.5) * stall.widthM
+      /** @type {Rect} */
+      const rect = {
+        centre: [block.centre[0] + ux * along + across[0] * offset, block.centre[1] + uy * along + across[1] * offset],
+        u: [across[0] * facing, across[1] * facing], halfLength: stall.depthM / 2, halfWidth: stall.widthM / 2,
+      }
+      const quad = corners(rect)
+      if (!land.containsQuad(quad) || !solid(land, rect, groundCheckM) || !clear(corners(rect, siteMarginM))) continue
+      stalls.push({
+        id: `${edition}-${nucleus}-stall-${String(stalls.length + 1).padStart(3, '0')}`, nucleus, type: 'stall', household: null, quad, rect,
+        eaves: stall.eavesM, storeys: 1, wall: stall.wall, roof: stall.roof, pitch: stall.pitch,
+        marshAtHigh: !highLand.containsQuad(quad) || !solid(highLand, rect, groundCheckM), row,
+        slot: { point: rect.centre, inward: rect.u, setback: 0, tier: 0 },
+      })
+    }
+  }
+  const roofedM2 = stalls.reduce((sum, { rect }) => sum + 4 * rect.halfLength * rect.halfWidth, 0)
+  const extentHa = 4 * block.halfLength * block.halfWidth / 1e4
+  return {
+    stalls,
+    report: {
+      id: nucleus, households: { placed: 0, target: 0 }, buildings: { placed: stalls.length, target }, landings: 0,
+      reachM: Math.round(block.halfLength), radiusM: Math.round(Math.hypot(block.halfLength, block.halfWidth)),
+      extentHa: Math.round(extentHa * 100) / 100, roofedM2: Math.round(roofedM2),
+      roofedSharePct: Math.round(roofedM2 / (extentHa * 1e4) * 1000) / 10, densityPerHa: 0,
+      marshAtHigh: stalls.filter(({ marshAtHigh }) => marshAtHigh).length, facingMarsh: 0, inland: 0,
+    },
+  }
 }
