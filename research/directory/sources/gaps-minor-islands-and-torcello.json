@@ -1,0 +1,57 @@
+[
+  {
+    "url": "https://archive.org/details/gpl_1797202/page/n87/mode/2up",
+    "title": "Benedetto Bordone, Libro, 1528, book II, fols. XXIXv–XXXr, Vinegia",
+    "holder": "George Peabody Library, Johns Hopkins University, via Internet Archive",
+    "type": "map",
+    "rights": "unverified",
+    "note": {
+      "en": "The original 1528 woodcut on scans 87–88 names the religious islands around Venice. Cited for labels and schematic depictions.",
+      "it": "La xilografia originale del 1528 alle scansioni 87–88 nomina le isole religiose attorno a Venezia. Citata per toponimi e raffigurazioni schematiche."
+    }
+  },
+  {
+    "url": "https://archive.org/details/storiadelloasse00radagoog/page/350/mode/1up",
+    "title": "C. A. Radaelli, Storia dello assedio di Venezia negli anni 1848 e 1849 (1865), p. 350",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Radaelli’s 1865 history dates the first Grazie powder-works explosion to 20 June 1849. Citation only.",
+      "it": "Radaelli, nella storia del 1865, data al 20 giugno 1849 la prima esplosione della polveriera delle Grazie. Solo citazione."
+    }
+  },
+  {
+    "url": "https://archive.org/details/storiadelloasse00radagoog/page/361/mode/1up",
+    "title": "C. A. Radaelli, Storia dello assedio di Venezia negli anni 1848 e 1849 (1865), p. 361",
+    "holder": "Internet Archive",
+    "type": "book",
+    "rights": "unverified",
+    "note": {
+      "en": "Retrospective account of the 14 July 1849 explosion at the Grazie powder works. The July dating starts on the preceding page. Citation only.",
+      "it": "Resoconto retrospettivo dello scoppio del 14 luglio 1849 nella polveriera delle Grazie. La data di luglio compare sulla pagina precedente. Solo citazione."
+    }
+  },
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv%3Ac0101041_igm25000&bbox=45.31%2C12.25%2C45.51%2C12.46%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326&srsName=EPSG%3A4326&outputFormat=application%2Fjson&count=100",
+    "title": "Veneto 1:25,000 IGM sheet index, lagoon window",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Index polygons and sheet names used to assign the island-centre catalogue requests. The layer does not grant reuse of historical IGM sheets.",
+      "it": "Poligoni e nomi delle tavolette usati per individuare i fogli ai centri delle isole. Lo strato non concede il riuso delle tavolette storiche IGM."
+    }
+  },
+  {
+    "url": "https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7318?f=pjson",
+    "title": "2024 AGEA mosaic, tile 128133, object 7318",
+    "holder": "AGEA",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "The imagery index returns this primary tile at San Servolo. The tile and campaign year do not give a day of flight.",
+      "it": "L’indice delle immagini restituisce questa tessera primaria a San Servolo. Il nome della tessera e l’anno della campagna non precisano il giorno del volo."
+    }
+  }
+]
