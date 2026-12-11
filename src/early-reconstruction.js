@@ -1,5 +1,5 @@
 import maplibregl from 'maplibre-gl'
-import { BufferGeometry, ConeGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeUtils, Vector2 } from 'three'
+import { BufferGeometry, Float32BufferAttribute, ShapeUtils, Vector2 } from 'three'
 import { caDaMosto } from './ca-da-mosto.js'
 import { ordinaryEarlyRoof } from './early-appearance.js'
 import { drawsEarlyBlocks } from './early-block-groups.js'
@@ -12,7 +12,8 @@ import { earlyDucalLandmarks } from './early-ducal.js'
 import { earlyPalmieriLandmarks, palmieriHouse, palmieriTowers } from './early-palmieri.js'
 import { drawsEarlyRoof } from './early-roof-forms.js'
 import { earlyRoofLandmarks } from './early-roof-meshes.js'
-import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
+import { sanNicoloBearing, sanNicoloFront, sanNicoloId } from './early-san-nicolo.js'
+import { sanNicoloBasilica } from './san-nicolo-basilica.js'
 import { earlySiteFeatures } from './early-sites.js'
 import { footprintGround, onRelief, reliefHeight, reliefShown } from './early-relief.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
@@ -70,24 +71,7 @@ function earlySanNicoloLandmarks(features) {
     pickable: true,
     build(overview) {
       const geometry = new LandmarkGeometry(overview)
-      for (const { centre, radius } of sanNicoloAisles) {
-        const outline = [[centre - radius, 0], [centre + radius, 0], ...sanNicoloApse(centre, radius)]
-        const shape = new Shape(outline.map(([x, y]) => new Vector2(x, y)))
-        const walls = new ExtrudeGeometry(shape, { depth: centre === 0 ? 9 : 6.75, bevelEnabled: false })
-        if (centre === 0) {
-          geometry.add(walls, 'wall')
-          geometry.gable(0, sanNicoloLength / 2, 9, radius * 2, sanNicoloLength, 2, 'wall', 'roof')
-          const apseCap = new ConeGeometry(radius, 2, 16, 1, false, Math.PI / 2, Math.PI)
-          geometry.add(apseCap.rotateX(Math.PI / 2).translate(0, sanNicoloLength, 10), 'roof')
-        } else {
-          const vertices = walls.getAttribute('position')
-          for (let i = 0; i < vertices.count; i++) {
-            if (vertices.getZ(i) > 0) vertices.setZ(i, 6.75 + (7 - Math.abs(vertices.getX(i))) * 0.25)
-          }
-          walls.computeVertexNormals()
-          geometry.add(walls, 'wall', 'roof')
-        }
-      }
+      sanNicoloBasilica(geometry)
       return geometry.finish('Romanesque basilica of San Nicolò al Lido')
     },
   }]

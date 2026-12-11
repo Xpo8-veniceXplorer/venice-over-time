@@ -8,6 +8,7 @@ import readerInputs from '../research/data/islands/reader-inputs.json' with { ty
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
+import { lidoFeatureIds } from './lido-evidence.js'
 
 export const islandAreas = {
   murano: { name: 'Murano', label: bi('Murano', 'Murano'),
@@ -101,7 +102,7 @@ export function islandSurfaceRevisions(inputs) {
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
   // The landmarks an area models in the edition.
-  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : []
+  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : areaId === 'lido' ? lidoFeatureIds(eraId) : []
   const entry = inputs[areaId].editions[eraId]
   if (entry) {
     // The edition's dated input: its note, grades and sources are those of every island wall it places.

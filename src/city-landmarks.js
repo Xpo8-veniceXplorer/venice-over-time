@@ -28,6 +28,7 @@ import { arsenaleGate } from './scene-location.js'
 import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
 import { santAndreaFort } from './sant-andrea-fort.js'
 import { santErasmoWorks } from './sant-erasmo-works.js'
+import { lidoSanNicolo } from './lido-san-nicolo.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -326,6 +327,9 @@ export function landmarkDefinitions(eraId) {
     pickable: true, build: vittorioEmanueleMonument })
   const scalzi = scalziDefinition(year)
   if (scalzi) landmarks.push(scalzi)
+  // The Lido's detailed site (research/data/islands/lido.json, landmarks).
+  const sanNicolo = lidoSanNicolo(eraId)
+  if (sanNicolo) landmarks.push(sanNicolo)
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))

@@ -75,8 +75,8 @@
    "it": "Dati datati dell’area insulare Lido"
   },
   "summary": {
-   "en": "The editions from 1500 to 1997 for which the Lido area builder supplies built extent, kept and removed outlines, a storey rule, dated land and water, landmark states, grades and sources (research/notes/city/islands-bake.md). It supplies none yet, so the area draws no building before Today.",
-   "it": "Le edizioni dal 1500 al 1997 per cui chi costruisce l’area Lido fornisce l’estensione edificata, le sagome mantenute e tolte, una regola dei piani, terre e acque datate, gli stati dei monumenti, i gradi e le fonti (research/notes/city/islands-bake.md). Per ora non ne fornisce alcuna, perciò l’area non disegna edifici prima di oggi."
+   "en": "The Lido's dated input to the city bake for every edition from 1500 to 1997: Malamocco's old core, as a block group in 1500 and c. 1729 and on its outlines from 1846, the buildings that dated sources identify, the 1913 plan's buildings traced as block groups, 1997's built-up land from the Landsat scene of that day, the churches', bell tower's and hotels' own heights, the dated jetties, the Batteria Rocchetta's moat and the pools, San Nicolò's clearance and landmark states, grades and sources (research/notes/city/lido-dated-input.md).",
+   "it": "I dati datati del Lido per il calcolo della città in ogni edizione dal 1500 al 1997: il nucleo antico di Malamocco, come gruppo di isolati nel 1500 e nel 1729 circa e sulle sue sagome dal 1846, gli edifici che le fonti datate identificano, gli edifici della pianta del 1913 ricalcati come gruppi di isolati, il costruito del 1997 dalla scena Landsat di quel giorno, le altezze proprie delle chiese, del campanile e degli alberghi, i moli datati, il fossato della Batteria Rocchetta e le piscine, l'area di rispetto e gli stati di San Nicolò, i gradi e le fonti (research/notes/city/lido-dated-input.md)."
   },
   "editions": [
    "1500",
@@ -87,7 +87,9 @@
    "1913",
    "1997"
   ],
-  "areas": [],
+  "areas": [
+   "lido"
+  ],
   "places": [],
   "licence": "CC-BY-4.0"
  },
