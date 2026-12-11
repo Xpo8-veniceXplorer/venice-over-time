@@ -219,10 +219,11 @@ function browse(typed) {
   const reading = typed.q ? readQuery(index, typed.q) : null
   const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
   // Links keep the words as typed. Clearing the date in use, whether read from those words or chosen, searches the
-  // words alone; choosing another date drops a typed year that was read as the date.
+  // words alone. Choosing the typed year's date reads it from the words again; choosing another drops a typed year
+  // that was read as the date.
   const dateHref = id => routeHref(route.era === id
     ? { ...filters(typed), era: '', exact: route !== typed || reading?.era ? '1' : '' }
-    : { ...filters(typed), era: id, q: route.q, exact: '' })
+    : id === reading?.era ? { ...filters(typed), era: '', exact: '' } : { ...filters(typed), era: id, q: route.q, exact: '' })
   const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
     ${reading.words ? `<span class="read-as__chip">${h(t.words)} <b>${h(reading.words)}</b></span>` : ''}
     ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
