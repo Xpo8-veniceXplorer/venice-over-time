@@ -664,7 +664,7 @@ export function reviewPanel(era, place, places, inspection, locale) {
       const sourceIds = sanMarco1500
         ? [...new Set([...row.sourceIds, '1500', 'cadastre-1808', 'san-marco-dorigo-arcade'])]
         : row.sourceIds
-      return `<section><h4>${h(row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
+      return `<section><h4>${h(row.label?.[locale] ?? row.area)}</h4><p data-area-extent="${h(row.areaId)}" hidden></p><p>${h(row.extent[locale])} ${h(row.geometry[locale])}</p>
         ${row.featureIds.includes(balbiId) ? balbiCoverageLinks(locale) : ''}
         ${row.areaId === paradisoHouse.area && era.id === paradisoHouse.edition
           ? `<p><a href="${h(paradisoLink(locale, true))}">${h(paradisoHouse.title[locale])}</a></p>` : ''}

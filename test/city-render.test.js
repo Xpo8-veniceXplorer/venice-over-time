@@ -4,7 +4,7 @@ import { createPropertyExpression, latest, validateStyleMin } from '@maplibre/ma
 import { cityStyle } from '../src/city-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
 import { readFileSync } from 'node:fs'
-import { cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
+import { cityBounds, cityModelBounds, contextLand, contextWater } from '../src/lagoon-coverage.js'
 import { insideFootprint } from '../src/state.js'
 
 globalThis.location ??= new URL('https://example.com')
@@ -164,12 +164,15 @@ test('the city model fades into the present-day context through frames over the 
     assert.ok(frames[0].properties.opacity > 0.95)
     assert.ok(frames.at(-1).properties.opacity < 0.05)
   }
-  // Each point at the edge fades towards the context across it: open water at the
-  // west edge to the muted water, the island the east edge crosses to the muted land.
+  // Each point at the edge fades towards the context across it: open water at the city rectangle's west edge to
+  // the muted water, Tronchetto, which that edge crosses, to the muted land. Where an island area joins the
+  // rectangle, as the Vignole do at its east edge, the model goes on and nothing fades.
   const under = (/** @type {number[]} */ point) => features.filter((/** @type {any} */ feature) => covers(feature, point))
     .map((/** @type {any} */ feature) => feature.properties.kind)
-  assert.deepEqual(under([west + 0.00002, 45.425]), ['water'])
-  assert.deepEqual(under([12.37397, 45.440419]), ['land'])
+  const [cityWest] = cityBounds
+  assert.deepEqual(under([cityWest + 0.00002, 45.425]), ['water'])
+  assert.deepEqual(under([cityWest + 0.00002, 45.4405]), ['land'])
+  assert.deepEqual(under([12.37397, 45.440419]), [])
   const fade = /** @type {any} */ (cityStyle('1500').layers.find(layer => layer.id === 'lagoon-context-fade'))
   assert.deepEqual(fade.paint['fill-color'], ['match', ['get', 'kind'], 'land', contextLand, contextWater])
   for (const era of editions) {

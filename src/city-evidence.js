@@ -11,6 +11,7 @@ import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } fr
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
 import { areaReview } from './area-review.js'
+import { islandAreas, islandCoverage } from './island-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
@@ -570,6 +571,7 @@ export const productionAreas = {
   'san-polo': { name: 'San Polo', extent: bi('Inner bend of the Grand Canal including the western Rialto landing.', 'Ansa interna del Canal Grande, incluso l’approdo occidentale di Rialto.'), check: bi('Check both Rialto banks and reconcile cross-boundary parcels with San Marco.', 'Verificare le due rive di Rialto e coordinare le particelle di confine con San Marco.') },
   'santa-croce': { name: 'Santa Croce', extent: bi('Western port and road approaches, Santa Chiara and the San Stae waterfront.', 'Porto e accessi stradali occidentali, Santa Chiara e fronte d’acqua di San Stae.'), check: bi('Check the port works, later terminal and the intervening shoreline changes.', 'Verificare i lavori portuali, il terminal successivo e le trasformazioni intermedie della riva.') },
   giudecca: { name: 'Giudecca', extent: bi('Giudecca, including Sacca Fisola and Sacca San Biagio where present.', 'Giudecca, comprese Sacca Fisola e Sacca San Biagio dove presenti.'), check: bi('Check early reclamation at Sacca Fisola and separate the small historical patches from the later housing island.', 'Verificare le prime bonifiche a Sacca Fisola e distinguere i lembi storici dalla successiva isola residenziale.') },
+  ...islandAreas,
 }
 
 const datedCoverageGaps = {
@@ -775,6 +777,18 @@ const candidateIds = [
 
 export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { name, extent, check }]) =>
   evidenceEditionIds.map((eraId, index) => {
+    if (Object.hasOwn(islandAreas, areaId)) {
+      // An island area has its own stock and dated input, not the city's pipelines (src/island-evidence.js).
+      const island = islandCoverage(/** @type {keyof typeof islandAreas} */ (areaId), eraId)
+      const { review, status } = areaReview(areaId, eraId)
+      return {
+        area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
+        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
+        // A city row's optional audits and historical notes have no island counterpart yet.
+        fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,
+      }
+    }
     const geometry = featureEvidence(eraId, 'ordinary-building')
     const detailed = Object.keys(sites).filter((id) => sites[id].area === areaId)
     const activeRevisions = revisionIds(eraId).filter((id) => revisions[id].area === areaId)

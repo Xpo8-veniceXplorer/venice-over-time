@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
+import { islandAreas } from '../src/island-evidence.js'
 
 const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'))
 const data = read('research/data/period-city/medieval-edges.json')
@@ -90,7 +91,8 @@ function assertGrades(values, label) {
 
 const used = new Set()
 const zones = new Map(data.zones.map(zone => [zone.id, zone]))
-const areaIds = [...new Set(areas.features.map(({ properties }) => properties.areaId))].sort()
+// Before 1500 the islands belong to the lagoon areas, not to the island production areas (research/notes/city/islands-bake.md).
+const areaIds = [...new Set(areas.features.map(({ properties }) => properties.areaId))].filter(id => !Object.hasOwn(islandAreas, id)).sort()
 
 test('every production area has an edge for c. 1200 and c. 1346', () => {
   assert.deepEqual([...data.areas].sort(), areaIds)

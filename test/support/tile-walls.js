@@ -9,7 +9,8 @@ const layers = new Map()
 export function tileFeatures(z, x, y) {
   const key = `${z}/${x}/${y}`
   if (!layers.has(key)) {
-    const layer = new VectorTile(new Pbf(readFileSync(new URL(`../../public/city/tiles/${key}.pbf`, import.meta.url)))).layers.buildings
+    // A small file can sit in Node's shared buffer pool at an offset that Pbf's number reads ignore, so copy it.
+    const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(new URL(`../../public/city/tiles/${key}.pbf`, import.meta.url))))).layers.buildings
     layers.set(key, Array.from({ length: layer?.length ?? 0 }, (_, index) => layer.feature(index)))
   }
   return layers.get(key)
