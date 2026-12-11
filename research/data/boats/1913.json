@@ -221,8 +221,8 @@
         "footprint": {
           "grade": "A",
           "reason": {
-            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the late 19th century, 10.87 × 1.42 m, and Casal’s of the early 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
-            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della fine dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, del primo Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
           },
           "sourceIds": [
             "cherini-gondole"
@@ -303,8 +303,8 @@
         "footprint": {
           "grade": "A",
           "reason": {
-            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the late 19th century, 10.87 × 1.42 m, and Casal’s of the early 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
-            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della fine dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, del primo Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
+            "en": "Two measured gondolas bracket 1913 in the table of Pergolis and Pizzarello that Cherini reproduces: Fincati’s of the second half of the 19th century, 10.87 × 1.42 m, and Casal’s of the first half of the 20th, 10.75 × 1.41 m. It is drawn at Casal’s size.",
+            "it": "Due gondole misurate inquadrano il 1913 nella tavola di Pergolis e Pizzarello riprodotta da Cherini: quella di Fincati, della seconda metà dell’Ottocento, di 10,87 × 1,42 m, e quella di Casal, della prima metà del Novecento, di 10,75 × 1,41 m. È disegnata con le misure di Casal."
           },
           "sourceIds": [
             "cherini-gondole"
@@ -1075,9 +1075,9 @@
   "underWay": {
     "rio": {
       "count": [
-        20,
-        40,
-        80
+        60,
+        150,
+        250
       ],
       "mix": {
         "gondola": 0.5,
@@ -1117,8 +1117,8 @@
     },
     "grade": "C",
     "reason": {
-      "en": "The 1912 autochromes show about one boat under way in each short rio view and four on the Grand Canal at the Camerlenghi. Baedeker (1913) gives a Grand Canal boat every 10–12 minutes and 25 minutes to San Marco, about five at once, and frequent Lido, Giudecca and lagoon boats, which set the steamers’ share.",
-      "it": "Le autocromie del 1912 mostrano circa una barca in navigazione in ogni breve veduta di rio e quattro sul Canal Grande ai Camerlenghi. Il Baedeker (1913) indica un battello sul Canal Grande ogni 10–12 minuti e 25 minuti fino a San Marco, circa cinque alla volta, e corse frequenti per il Lido, la Giudecca e la laguna, che fissano la quota dei vapori."
+      "en": "Two of the six rio autochromes of 1912 (A 4 016, A 4 021) show a boat under way, two in about 320 m of rio, about 6 per km; over about 40 km of rii that is up to about 250, and the working value is set at 150 for so thin a count. Four boats are under way on the Grand Canal at the Camerlenghi. Baedeker (1913) gives a Grand Canal boat every 10–12 minutes and 25 minutes to San Marco, about five at once, and frequent Lido, Giudecca and lagoon boats, which set the steamers’ share.",
+      "it": "Due delle sei autocromie dei rii del 1912 (A 4 016, A 4 021) mostrano una barca in navigazione, due in circa 320 m di rio, circa 6 per km; su circa 40 km di rii fanno fino a circa 250, e il valore di lavoro è fissato a 150 per un conteggio così esiguo. Quattro barche navigano sul Canal Grande ai Camerlenghi. Il Baedeker (1913) indica un battello sul Canal Grande ogni 10–12 minuti e 25 minuti fino a San Marco, circa cinque alla volta, e corse frequenti per il Lido, la Giudecca e la laguna, che fissano la quota dei vapori."
     },
     "sourceIds": [
       "kahn-a4012",
@@ -1133,15 +1133,15 @@
       "id": "1913-arsenale-quarto",
       "type": "cruiser",
       "coordinate": [
-        12.356198,
-        45.436725
+        12.3561665,
+        45.4368928
       ],
       "bearing": 103,
       "position": {
         "grade": "C",
         "reason": {
-          "en": "Wikipedia reports that the Quarto was built and fitted out at the Venice Arsenal until early 1913. She lies along the north quay of the main basin shown on the 1913 plan, a documented use rather than a dated view.",
-          "it": "Wikipedia riporta che il Quarto fu costruito e allestito all’Arsenale di Venezia fino all’inizio del 1913. È ormeggiato lungo la banchina nord del bacino principale della pianta del 1913, un uso documentato e non una veduta datata."
+          "en": "Wikipedia reports that the Quarto was built and fitted out at the Venice Arsenal until early 1913. She lies off the north quay of the main basin shown on the 1913 plan, clear of the landing there, a documented use rather than a dated view.",
+          "it": "Wikipedia riporta che il Quarto fu costruito e allestito all’Arsenale di Venezia fino all’inizio del 1913. È ormeggiato davanti alla banchina nord del bacino principale della pianta del 1913, discosto dall’approdo, un uso documentato e non una veduta datata."
         },
         "sourceIds": [
           "quarto-wikipedia",
@@ -1173,8 +1173,8 @@
       "id": "1913-marittima-steamer",
       "type": "steamer",
       "coordinate": [
-        12.311991,
-        45.437081
+        12.312474,
+        45.436877
       ],
       "bearing": 31,
       "position": {
@@ -1408,8 +1408,8 @@
   "exclusions": [
     {
       "reason": {
-        "en": "No motor launches or water taxis: motorboat building in Venice is documented from 1919 and the first licensed taxi boats date from the 1920s.",
-        "it": "Nessun motoscafo né taxi acqueo: la costruzione di motoscafi a Venezia è documentata dal 1919 e i primi taxi autorizzati risalgono agli anni Venti."
+        "en": "No motor launches or water taxis are drawn. Baedeker (1913, p. 345) lists a few motor boats of the Società Veneziana Automobili Nautiche for hire at Venezia Marina, but no dated view or size of one was found; licensed taxi boats date from the 1920s.",
+        "it": "Non sono disegnati motoscafi né taxi acquei. Il Baedeker (1913, p. 345) elenca alcuni motoscafi della Società Veneziana Automobili Nautiche a noleggio a Venezia Marina, ma non si è trovata alcuna veduta datata né misura di uno di essi; i taxi autorizzati risalgono agli anni Venti."
       }
     },
     {
