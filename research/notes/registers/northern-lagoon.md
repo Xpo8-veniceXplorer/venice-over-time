@@ -65,7 +65,7 @@ These dates have no area keys yet. The sources below bear on the c. 1000 and c. 
 
 **Italian Wikipedia, “Diocesi di Torcello”.** [it.wikipedia](https://it.wikipedia.org/wiki/Diocesi_di_Torcello). Read 10 December 2026. Repeats Rando's 1064 list and the 1106, 1151 and 1187 records, and lists Valerio (before 999 to 1008) and Orso Orseolo (1008–1018) as bishops. Traced to Rando. Reuse: CC BY-SA 4.0.
 
-**The 999 Murano record.** The redirect “Basilica dei Santi Maria e Donato” leads to the [Duomo di Murano](https://it.wikipedia.org/wiki/Duomo_di_Murano) entry already in the directory. It names the priest, Michele Monetario, and says he promised “secundum antiquam consuetudinem”, citing Lanfranchi and Zille (1958), p. 33, and Ramelli (2000), p. 33. Monticolo's note on John the Deacon (above) quotes the charter itself through Cecchetti: February 999, “plebis Amurianensis”. `c1000-murano-999` is advanced but stays open until Lanfranchi–Zille or the charter is read.
+**The 999 Murano record.** The redirect “Basilica dei Santi Maria e Donato” leads to the [Duomo di Murano](https://it.wikipedia.org/wiki/Duomo_di_Murano) entry already in the directory. It names the priest, Michele Monetario, and says he promised “secundum antiquam consuetudinem”, citing Lanfranchi and Zille (1958), p. 33, and Ramelli (2000), p. 33. Monticolo's note on John the Deacon (above) quotes the charter itself through Cecchetti: February 999, “plebis Amurianensis”. The full [text of the February 999 promise](https://saame.it/fonte/documenti-veneziani-venezia-34/) identifies Michael as the son of the late Michael Monetarius and the future parish priest. [Finding for `c1000-murano-999`](../early/gaps-lagoon-medieval-settlement.md#c1000-murano-999)
 
 ## c. 1200 and c. 1346
 

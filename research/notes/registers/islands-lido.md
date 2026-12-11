@@ -235,7 +235,6 @@ Recorded in [the gap file](../../directory/gaps/islands-lido.json). The island c
 
 - `islands-lido-denaix-reuse`: whether the atlas may trace from Denaix's sheets under CC BY-NC-SA 4.0.
 - `islands-lido-austro-italian-sheets`: CIRCE locates 20 Censo stabile attivato entries for Malamocco. Their date and correction fields require verification on the sheets before grading footprints from c. 1863 to 1913.
-- `islands-lido-crv-photographs`: the Catalogo generale's photographs of the Lido from c. 1894–1915 (IRE archive, Filippi) refused automated access. They would grade 1913 heights and fronts B.
 - `islands-lido-c1863-bathing`: whether a bathing establishment stood in c. 1863.
 - `islands-lido-jetty-dates`: when each arm of the Lido inlet's jetties was begun and finished.
 - `islands-lido-mose-works`: the dated outlines of each MOSE addition.
