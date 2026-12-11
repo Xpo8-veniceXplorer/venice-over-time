@@ -1,0 +1,502 @@
+{
+  "area": "castello",
+  "edition": "c1729",
+  "key": "castello/c1729",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent bridge recheck · Castello",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Castello's ordinary bridges in c. 1729 fail the re-check: 2 of 72 sampled attributes (2.8%) fail, above the 2% limit. castello-ponte-de-san-provolo (form · parapets) and castello-ponte-dei-penini (date (first) · presence). The other sampled bridges match Ughi at full resolution, the 1808 vectors and their records; holds, counts and the visual pass are clean. The builder fixes the listed features and I re-check only those, with the parapet forms the coordinator's harmonisation run changes.",
+    "it": "I ponti comuni di Castello nel 1729 circa non superano la riverifica: 2 attributi campionati su 72 (2,8%) non sono corretti, oltre il limite del 2%. castello-ponte-de-san-provolo (forma · parapetti) e castello-ponte-dei-penini (data (prima) · presenza). Gli altri ponti del campione concordano con Ughi a piena risoluzione, con i vettori del 1808 e con i loro documenti; sospensioni, conteggi e verifica visiva sono corretti. Il costruttore corregge gli elementi elencati e io riverifico solo quelli, insieme alle forme dei parapetti cambiate dalla fase di armonizzazione del coordinatore."
+  },
+  "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-11-bridges.json",
+  "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+  "scope": "The ordinary-bridge layer of c. 1729–1997 for Castello in c. 1729 (research/data/period-city/bridges-1729-1997/castello.json and its holds), added on branch bridges-c1729-1997. The rest of the accepted area–edition stands.",
+  "method": {
+    "en": "A single-pass re-check by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-castello-giudecca at 36a7b10a0. Read AGENTS.md, the plan's accuracy standard, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, the area file, its research-directory entries and the restricted sheet checks. Drew 12 of the area's 101 bridges in the SHA-256 order of \"<run id>:<bridge id>\". For each sampled bridge, fitted each plan's affine transform from scripts/surveys/control-points.csv and read the plans at full resolution through the holders' IIIF services (Ughi, Library of Congress ct001653, 0.20 m/px; the 1846 plan and Ettling, Boston Public Library; Wagner & Debes, Library of Congress ct000630) and the 1913 Texas scan, beside the EPFL 1808 vectors and today's basemap drawn from public/cadastre and public/modern; re-read the AIMA 1996 orthophoto on the MASE WMS; and read the cited Conoscere Venezia and Insula pages. Checked every landmark, no-present-outline and ambiguous hold, listed the basemap bridges near the area that no file draws or holds, and recounted each edition through src/bridges-period.js. Built the app, served it with vite preview and drove Playwright's headless Chromium (SwiftShader, 1280 × 800) to the district cameras of src/review-cameras.js in all six editions and to overhead and oblique close views of sampled bridges, logging console errors. A sampled bridge counts 9 attributes in each edition that draws it, or should: position, footprint, height, roof, material, colour, date (with presence), profile and parapets. Ran npm test.",
+    "it": "Una riverifica in un solo passaggio svolta da un agente Claude (claude-opus-5-5) che non ha prodotto alcuna parte dello strato dei ponti né firmato alcuno dei suoi registri, sul ramo review/bridges-castello-giudecca da 36a7b10a0. Letti AGENTS.md, lo standard di accuratezza del piano, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, il file d’area, le sue voci nella directory della ricerca e le verifiche riservate sui fogli. Estratti 12 dei 101 ponti dell’area nell’ordine SHA-256 di «<run id>:<bridge id>». Per ogni ponte del campione, ricavata la trasformazione affine di ciascuna pianta da scripts/surveys/control-points.csv e lette le piante a piena risoluzione tramite i servizi IIIF dei conservatori (Ughi, Library of Congress ct001653, 0,20 m/px; la pianta del 1846 ed Ettling, Boston Public Library; Wagner & Debes, Library of Congress ct000630) e la scansione texana del 1913, accanto ai vettori EPFL del 1808 e alla mappa di base attuale tratti da public/cadastre e public/modern; riletta l’ortofoto AIMA del 1996 sul WMS del MASE; lette le pagine citate di Conoscere Venezia e di Insula. Verificate tutte le sospensioni landmark, no-present-outline e ambiguous, elencati i ponti della mappa di base vicini all’area che nessun file disegna o sospende, e ricontata ogni edizione tramite src/bridges-period.js. Compilata l’applicazione, servita con vite preview e guidato Chromium headless di Playwright (SwiftShader, 1280 × 800) alle inquadrature di quartiere di src/review-cameras.js in tutte e sei le edizioni e a viste ravvicinate, dall’alto e oblique, dei ponti del campione, registrando gli errori di console. Un ponte del campione conta 9 attributi in ogni edizione che lo disegna, o dovrebbe disegnarlo: posizione, impronta, altezza, copertura, materiale, colore, data (con la presenza), profilo e parapetti. Eseguito npm test."
+  },
+  "checked": {
+    "sample": {
+      "runId": "castello-bridges-1729-1997@36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+      "method": "Sort the area file's bridge ids by SHA-256 of \"<run id>:<bridge id>\" (hex, ascending) and take the first 12; check each in every edition it is drawn in, and in any edition a failure shows it is due.",
+      "population": 101,
+      "sampled": [
+        {
+          "id": "castello-ponte-de-la-canonica",
+          "sha256": "00029128f401"
+        },
+        {
+          "id": "castello-ponte-de-l-arsenal-o-san-biagio",
+          "sha256": "003d6598f1f4"
+        },
+        {
+          "id": "castello-ponte-marcello",
+          "sha256": "00a3a04415ec"
+        },
+        {
+          "id": "castello-ponte-de-san-provolo",
+          "sha256": "096c9c780530"
+        },
+        {
+          "id": "castello-ponte-privato-del-piombo-est",
+          "sha256": "09aa64719bc2"
+        },
+        {
+          "id": "castello-ponte-sul-rio-de-sant-elena-nord",
+          "sha256": "0f04959e0bde"
+        },
+        {
+          "id": "castello-ponte-sant-isepo",
+          "sha256": "146f8df42fbd"
+        },
+        {
+          "id": "castello-ponte-de-l-ospedaletto",
+          "sha256": "1b07be40db53"
+        },
+        {
+          "id": "castello-ponte-cappello-castello",
+          "sha256": "1b53f25f4216"
+        },
+        {
+          "id": "castello-ponte-de-sant-antonin",
+          "sha256": "1d569ec261c6"
+        },
+        {
+          "id": "castello-ponte-de-la-corte-nova",
+          "sha256": "1d67fe9b0dda"
+        },
+        {
+          "id": "castello-ponte-dei-penini",
+          "sha256": "1eeef63418da"
+        }
+      ],
+      "drawnInThisEdition": [
+        "castello-ponte-de-la-canonica",
+        "castello-ponte-marcello",
+        "castello-ponte-de-san-provolo",
+        "castello-ponte-sant-isepo",
+        "castello-ponte-de-l-ospedaletto",
+        "castello-ponte-cappello-castello",
+        "castello-ponte-de-sant-antonin"
+      ],
+      "dueInThisEdition": [
+        "castello-ponte-dei-penini"
+      ],
+      "notDrawnInThisEdition": [
+        "castello-ponte-de-l-arsenal-o-san-biagio",
+        "castello-ponte-privato-del-piombo-est",
+        "castello-ponte-sul-rio-de-sant-elena-nord",
+        "castello-ponte-de-la-corte-nova"
+      ],
+      "attributesPerBridge": 9,
+      "attributesChecked": 72,
+      "attributesFailed": 2,
+      "failureRate": 2.78,
+      "threshold": 2
+    },
+    "bridges": [
+      {
+        "id": "castello-ponte-de-la-canonica",
+        "name": "Ponte de la Canonica",
+        "features": [
+          5563108492
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi at 0.20 m/px draws a bridge bar across the Rio di Palazzo at the foot of the Calonega, where today's outline lies; the 1808 vectors map a street across the water there; it stands today.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-marcello",
+        "name": "Ponte Marcello o Pindemonte",
+        "features": [
+          4918007982
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the \"Rio di Cà Marcelo\" (today the Rio del Piombo) about 40 m south of the Rio di Santa Marina, matching today's outline about 50 m south; the 1808 vectors map a street across the water.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-de-san-provolo",
+        "name": "Ponte de San Provolo",
+        "features": [
+          5563498822
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, rails (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the canal at the street from the Corte del Figher to San Provolo: presence passes. The form draws rails from 1729; the cited list names \"le balaustre del Ponte de San Provolo\" among the Layet foundry's works, dated 1870–1893 in the same list.",
+        "italianMatchesEnglish": true,
+        "result": "fail: form · parapets"
+      },
+      {
+        "id": "castello-ponte-sant-isepo",
+        "name": "Ponte Sant'Isepo",
+        "features": [
+          5559684462
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the canal north of San Iseppo, from the Corte Iseppo to the campo before the church, where today's Ponte Sant'Isepo lands.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-de-l-ospedaletto",
+        "name": "Ponte de l'Ospedaletto",
+        "features": [
+          5560888932
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the Rio di San Giovanni Laterano about 50 m east of its fork, at the calle to the Ospedaletto; today's bridge lies about 45 m east of the fork.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-cappello-castello",
+        "name": "Ponte Cappello",
+        "features": [
+          5560830752
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the diagonal canal south of San Giovanni Laterano (today the Rio de la Tetta), about 34 m west of its junction with the Rio di San Lorenzo; today's bridge is about 29 m from it.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-de-sant-antonin",
+        "name": "Ponte de Sant'Antonin",
+        "features": [
+          5558307542
+        ],
+        "first": "1729 by c1729 (B)",
+        "last": null,
+        "form": "stone, arched, walls (C)",
+        "grades": {
+          "position": "B",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "material": "C",
+          "colour": "C",
+          "date": "B"
+        },
+        "evidence": "Ughi draws a bar across the Rio della Pietà from the Salizada dei Greci to the campo of Sant'Antonin; the 1808 vectors map a street across the water.",
+        "italianMatchesEnglish": true,
+        "result": "pass"
+      },
+      {
+        "id": "castello-ponte-dei-penini",
+        "name": "Ponte dei Penini",
+        "features": [
+          5558410642
+        ],
+        "drawn": false,
+        "dueBy": "Ughi c. 1729 reading",
+        "first": "1852 in https://www.conoscerevenezia.it/?p=118890 (C)",
+        "evidence": "The iron-bridge list dates the Penini to 1852 (Neville) and Conoscere Venezia (?p=36401) records its rebuilding in 1999, after the 1997 edition, so iron from 1852 to 1997 passes. But Ughi draws a bar from the foot of the fondamenta west of the northern canal across the channel to the campo of San Martin, the landings of today's bridge; the entry calls Ughi unclear and starts the crossing in 1852. The 1808 vectors map water across the channel.",
+        "italianMatchesEnglish": true,
+        "result": "fail: date (first) · presence"
+      }
+    ],
+    "holds": {
+      "checked": [
+        {
+          "id": "castello-ponte-de-l-arsenal-o-del-paradiso",
+          "reason": "landmark",
+          "editions": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "candidates": [
+            5558388762
+          ],
+          "result": "pass",
+          "note": "Candidate is OSM way 555838876, the crossing research/notes/districts/arsenale-crossings.md assigns to the Arsenale model; held in all six editions as the method note's landmark section says; Italian matches."
+        },
+        {
+          "id": "castello-ponte-del-piazzale-del-porto",
+          "reason": "landmark",
+          "editions": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "candidates": [
+            5558394832
+          ],
+          "result": "pass",
+          "note": "Candidate is OSM way 555839483, the crossing research/notes/districts/arsenale-crossings.md assigns to the Arsenale model; held in all six editions as the method note's landmark section says; Italian matches."
+        },
+        {
+          "id": "castello-ponti-del-rio-de-sant-antonin",
+          "reason": "no-present-outline",
+          "editions": [
+            "c1729"
+          ],
+          "candidates": [],
+          "result": "pass",
+          "note": "Ughi draws bars on the east reach of the Rio de Sant'Antonin; event rio-de-sant-antonin-fill (1802–05, C) fills it before 1846; the 1808 vectors already map the street, so no 1808 outline exists; held in c. 1729 only; Italian matches."
+        }
+      ],
+      "inThisEdition": 17,
+      "byReason": {
+        "not-confirmed": 14,
+        "landmark": 2,
+        "no-present-outline": 1
+      },
+      "note": "Every landmark, no-present-outline and ambiguous hold of the area was checked for reason and editions (the area has no ambiguous hold). Not-confirmed holds were read where they bear on the sample: giudecca-ponte-priuli-giudecca and castello-ponte-dei-penini fail (see failures); giudecca-ponte-sant-angelo-giudecca, castello-ponte-de-la-corte-nova and castello-ponte-de-l-arsenal-o-san-biagio stand."
+    },
+    "leftOut": "Basemap bridges within 15 m of the Castello area that no file draws or holds: three cavana crossings (4478750402, 5564471862, 5279403722) and five boundary bridges left to the San Marco and Cannaregio files (5563108252 Malvasia, 5563108322 Guerra, 5563108442 Consorzi, 1388032252 Sospiri, 5603005082 Van Axel). The Arsenale gate crossings are held as landmarks; the two internal Arsenale crossings are held.",
+    "counts": {
+      "byEdition": {
+        "1846": 66,
+        "1913": 71,
+        "1997": 101,
+        "c1729": 53,
+        "c1863": 69,
+        "c1886": 70
+      },
+      "thisEdition": 53,
+      "entries": 101,
+      "periodOutlines": 0,
+      "holds": 36,
+      "agrees": true,
+      "note": "Recounted with periodBridgeEditions in src/bridges-period.js; equal to the edition rule and to the dataset summary in research/directory/datasets/bridges-1729-1997-castello-giudecca.json. The counts table of research/notes/city/bridges-1729-1997.md is still \"…\", for the coordinator to fill at merge."
+    },
+    "restricted": {
+      "result": "pass",
+      "note": "src/bridges-period.js imports only the seven area files; neither area file names an ASVe sheet, and no src file imports research/data/period-city/bridges-1729-1997-sheet-checks/. The sheet-check entries are \"public\": false and are listed, not rendered, in the research directory."
+    },
+    "italian": "Every sampled bridge's readings and grade reasons, and every checked hold's note, say the same in Italian as in English."
+  },
+  "failures": [
+    {
+      "feature": [
+        "castello-ponte-de-san-provolo"
+      ],
+      "basemapFeature": 5563498822,
+      "edition": "c1729",
+      "attribute": "form · parapets",
+      "found": "Form 1729–null: stone, arched, rails, source https://www.conoscerevenezia.it/?p=118890, grade C.",
+      "cause": {
+        "en": "The form draws rails from 1729 on the strength of the iron-bridge list, which names \"le balaustre del Ponte de San Provolo\" among the cast-iron works of the Layet foundry, whose dated works in the same list run from 1870 to 1893. No source puts a balustrade on this bridge in c. 1729, so the rails appear before their first supported date (accuracy standard, \"Nothing appears before its date\"). This form cites a record, so it is outside the coordinator's ruling on type-of-date parapets.",
+        "it": "La forma disegna ringhiere dal 1729 sulla base dell’elenco dei ponti in ferro, che cita «le balaustre del Ponte de San Provolo» tra le opere in ghisa della fonderia Layet, le cui opere datate nello stesso elenco vanno dal 1870 al 1893. Nessuna fonte attesta una balaustra su questo ponte nel 1729 circa, per cui le ringhiere compaiono prima della loro prima data documentata (standard di accuratezza, «Nulla compare prima della sua data»). Questa forma cita un documento, per cui non rientra nella decisione del coordinatore sui parapetti tipici dell’epoca."
+      },
+      "fix": {
+        "en": "Give the bridge the parapets the evidence supports before the balustrade (under the harmonised rule, none before 1850) and rails from 1850 or from a dated record of the Layet balustrade, with the reasoning in both languages.",
+        "it": "Dare al ponte i parapetti che le fonti sostengono prima della balaustra (secondo la regola armonizzata, nessuno prima del 1850) e le ringhiere dal 1850 o da un documento datato della balaustra Layet, con la motivazione nelle due lingue."
+      },
+      "evidence": [
+        "https://www.conoscerevenezia.it/?p=118890"
+      ]
+    },
+    {
+      "feature": [
+        "castello-ponte-dei-penini"
+      ],
+      "basemapFeature": 5558410642,
+      "edition": "c1729",
+      "attribute": "date (first) · presence",
+      "found": "first 1852 in (iron-bridge list, C); hold castello-ponte-dei-penini in c1729 and 1846 as not-confirmed (\"Ughi is unclear here\"); seen.c1729 \"unclear\".",
+      "cause": {
+        "en": "Ughi's plan at full resolution (Library of Congress IIIF ct001653, 0.20 m/px) draws a bridge bar from the foot of the fondamenta west of the northern canal across the channel to the campo of San Martin, the landings of the present Ponte dei Penini, in the same manner as its other bridges on the reach. 1852 is the year of the iron rebuilding by Neville, not the first year the crossing stood, so the c. 1729 edition lacks a crossing its registered plan shows.",
+        "it": "La pianta di Ughi a piena risoluzione (IIIF della Library of Congress ct001653, 0,20 m/px) disegna un ponte dal piede della fondamenta a ovest del rio settentrionale, attraverso il canale, fino al campo di San Martin: gli appoggi dell’attuale ponte dei Penini, disegnato come gli altri ponti del tratto. Il 1852 è l’anno della ricostruzione in ferro della fonderia Neville, non il primo anno in cui il passaggio esisteva, per cui l’edizione del 1729 circa non ha un attraversamento che la sua pianta registrata mostra."
+      },
+      "fix": {
+        "en": "Date the crossing from c. 1729 (by, c1729, B) with a type-of-date form until the iron bridge of 1852 and set seen.c1729 to true. The 1808 vectors map water across the channel: either carry the crossing to 1852 or split it into a -1 entry ending by 1808 and the present entry from 1852, with the reasoning. Then re-read, at full resolution, every hold and seen value that calls Ughi unclear (same cause); Ughi also draws bars at the positions of the Ponte de l'Inferno, del Purgatorio and de la Porta Monumentale on this reach.",
+        "it": "Datare il passaggio dal 1729 circa (by, c1729, B) con una forma tipica dell’epoca fino al ponte in ferro del 1852 e porre seen.c1729 a true. I vettori del 1808 mappano acqua attraverso il canale: mantenere il passaggio fino al 1852 oppure dividerlo in una voce -1 che termina entro il 1808 e nella voce attuale dal 1852, con la motivazione. Poi rileggere a piena risoluzione ogni sospensione e ogni valore di seen che dichiara Ughi non chiaro (stessa causa): Ughi disegna tratti anche nelle posizioni dei ponti de l’Inferno, del Purgatorio e de la Porta Monumentale su questo tratto."
+      },
+      "evidence": [
+        "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json",
+        "https://www.conoscerevenezia.it/?p=118890",
+        "https://www.conoscerevenezia.it/?p=36401"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "feature": "forms whose reading is the type of the date (stone, arched, walls)",
+      "blocking": false,
+      "run": "parapet harmonisation (coordinator ruling at integration, 11 December 2026)",
+      "en": "Type-of-date stone forms draw walls in every edition. At integration the coordinator harmonised the seven areas: the ordinary stone arch has no parapets before 1850 and rails from 1850 unless a dated record shows otherwise, and the builder is changing these forms in the parapet harmonisation run. As the coordinator directed, this attribute is recorded here as an observation, not a failure; the changed forms will be re-checked on their own.",
+      "it": "Le forme in pietra tipiche dell’epoca disegnano parapetti in muratura in ogni edizione. All’integrazione il coordinatore ha armonizzato le sette aree: l’arco in pietra comune non ha parapetti prima del 1850 e ha ringhiere dal 1850, salvo un documento datato che dica altro, e il costruttore sta cambiando queste forme nella fase di armonizzazione dei parapetti. Come indicato dal coordinatore, questo attributo è registrato qui come osservazione, non come mancanza; le forme cambiate saranno riverificate a parte."
+    },
+    {
+      "feature": "grades.position of bridges dated by an earlier plan",
+      "blocking": false,
+      "en": "Each bridge carries one position grade for all the editions that draw it. A bridge read on Ughi is graded B with Ughi as the reason in 1846 to 1997 too, where the note's own table grades a position carried from another edition C. Either grade position per edition or say in the note that the grade is that of the reading that dates the crossing.",
+      "it": "Ogni ponte ha un solo grado di posizione per tutte le edizioni che lo disegnano. Un ponte letto su Ughi ha grado B con Ughi come motivo anche dal 1846 al 1997, dove la tabella della nota stessa assegna C a una posizione riportata da un’altra edizione. Graduare la posizione per edizione, oppure dire nella nota che il grado è quello della lettura che data il passaggio."
+    },
+    {
+      "feature": "castello-ponte-de-l-inferno, castello-ponte-del-purgatorio, castello-ponte-de-la-porta-monumentale (holds)",
+      "blocking": false,
+      "en": "Outside the sample: Ughi draws bars along the Rio de l'Arsenal at about the positions of the Ponte de l'Inferno, del Purgatorio and de la Porta Monumentale, all held from c. 1729 as \"Ughi is unclear here\", and research/notes/districts/arsenale-crossings.md cites Paoletti (1839) for a marble bridge with statues at the land portal, which may date the Porta Monumentale crossing before 1846. Re-read them with the Penini fix.",
+      "it": "Fuori dal campione: Ughi disegna tratti lungo il rio de l’Arsenal circa nelle posizioni dei ponti de l’Inferno, del Purgatorio e de la Porta Monumentale, tutti sospesi dal 1729 circa come «Ughi qui non è chiaro», e research/notes/districts/arsenale-crossings.md cita Paoletti (1839) per un ponte di marmo con statue alla porta di terra, che potrebbe datare il passaggio della Porta Monumentale prima del 1846. Rileggerli con la correzione dei Penini."
+    },
+    {
+      "feature": "research/directory/gaps/bridges-1729-1997-castello-giudecca.json",
+      "blocking": false,
+      "en": "No position, outline or pixel from an ASVe sheet is in the area files src/bridges-period.js imports, and no src file imports the sheet checks. The gap entry, which research/directory.json ships, names the three crossings the restricted Castello sheet VI draws and the vectors miss (San Provolo, the Arco and the Storto at San Martin). That is a presence reading, not geometry; the owner may want it in the item 5 decision.",
+      "it": "Nei file d’area importati da src/bridges-period.js non c’è alcuna posizione, sagoma o pixel da un foglio dell’ASVe, e nessun file di src importa le verifiche sui fogli. La voce delle lacune, pubblicata in research/directory.json, nomina i tre attraversamenti che il foglio riservato Castello VI disegna e i vettori non riportano (San Provolo, l’Arco e lo Storto a San Martin). È una lettura di presenza, non una geometria; il proprietario potrebbe volerla nella decisione del punto 5."
+    },
+    {
+      "feature": "not-confirmed hold notes",
+      "blocking": false,
+      "en": "The not-confirmed hold notes for crossings dated from 1996 or 1997 read \"dated only from 1997. the later plans read…\", and the Italian \"dal 1997. le piante…\", with a lower-case sentence start.",
+      "it": "Le note delle sospensioni not-confirmed per i passaggi datati dal 1996 o dal 1997 leggono «dated only from 1997. the later plans read…» e in italiano «dal 1997. le piante…», con la frase che inizia in minuscolo."
+    }
+  ],
+  "visual": {
+    "browser": "Playwright Chromium headless shell 1.65.1, --enable-unsafe-swiftshader --use-angle=swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "server": "npm run build, then vite preview on 127.0.0.1",
+    "cameraPaths": [
+      "/?era=c1729&view=3d&cam=12.3528,45.4355,14.30,35.0,88.0",
+      "/?era=c1729&view=3d&cam=12.3414,45.43433,16.60,52.0,5.0"
+    ],
+    "closeViews": [
+      {
+        "bridge": "castello-ponte-marcello",
+        "path": "/?era=c1729&view=3d&cam=12.339894,45.438207,18.00,0.0,0.0"
+      },
+      {
+        "bridge": "castello-ponte-de-san-provolo",
+        "path": "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,0.0,0.0"
+      },
+      {
+        "bridge": "castello-ponte-de-san-provolo",
+        "path": "/?era=c1729&view=3d&cam=12.342166,45.434953,18.00,60.0,90.0"
+      }
+    ],
+    "checks": {
+      "decksMeetQuays": true,
+      "archesOverWater": true,
+      "floatingOrDoubled": 0
+    },
+    "errors": 0,
+    "note": "Screenshots kept in the system temp folder, not in the repository. The district cameras show the bridges small; the close views (zoom 18, the app's limit) show each sampled deck landing on both quays, its arch over water and no bridge over land or drawn twice."
+  },
+  "sources": [
+    "research/notes/city/bridges-1729-1997.md",
+    "research/data/period-city/bridges-1729-1997/castello.json",
+    "research/directory/datasets/bridges-1729-1997-castello-giudecca.json",
+    "research/directory/sources/bridges-1729-1997-castello-giudecca.json",
+    "research/directory/gaps/bridges-1729-1997-castello-giudecca.json",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/castello.json",
+    "research/notes/districts/arsenale-crossings.md",
+    "scripts/surveys/control-points.csv",
+    "https://www.loc.gov/item/2006629148/",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/info.json",
+    "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:ht250964g/info.json",
+    "https://iiif.digitalcommonwealth.org/iiif/2/commonwealth:0g359h94w/info.json",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630/info.json",
+    "https://maps.lib.utexas.edu/maps/historical/venezia_italy_1913.jpg",
+    "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://www.conoscerevenezia.it/?p=118890",
+    "https://www.conoscerevenezia.it/?p=36488",
+    "https://www.conoscerevenezia.it/?p=36401"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/bridges-1729-1997/castello.json": "1b317ea5b4fef9dcbd5bae09da45de70fdcc5e6d",
+    "research/data/period-city/bridges-1729-1997-sheet-checks/castello.json": "c85f9fa1141ca80bad5f8c50fc448f1a48182627",
+    "research/notes/city/bridges-1729-1997.md": "ae8af87edecff63b431412dbe44ff6cf36553c43",
+    "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+    "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+    "src/ground-relief.js": "752b74e8e386ccbb83f9bcd030992ab477f47f44",
+    "src/city-style.js": "c6ebaf81c54dcbf9eb299625fb60a7b495cc4e18",
+    "research/directory/datasets/bridges-1729-1997-castello-giudecca.json": "4b1210f0b43fdf1edec4241cade296a1ab1a54de",
+    "research/directory/sources/bridges-1729-1997-castello-giudecca.json": "21df04f1805d9554b9bbcff60d5687629d55c29f",
+    "research/directory/gaps/bridges-1729-1997-castello-giudecca.json": "50a5f88febb536636ea6bb684fda487a399039d3",
+    "research/notes/districts/arsenale-crossings.md": "57e6994e328a449afadb67e86df36f55952e6201",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954"
+  },
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent bridge recheck · Castello",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Castello's ordinary bridges in c. 1729 fail the re-check: 2 of 72 sampled attributes (2.8%) fail, above the 2% limit. castello-ponte-de-san-provolo (form · parapets) and castello-ponte-dei-penini (date (first) · presence). The other sampled bridges match Ughi at full resolution, the 1808 vectors and their records; holds, counts and the visual pass are clean. The builder fixes the listed features and I re-check only those, with the parapet forms the coordinator's harmonisation run changes.",
+      "it": "I ponti comuni di Castello nel 1729 circa non superano la riverifica: 2 attributi campionati su 72 (2,8%) non sono corretti, oltre il limite del 2%. castello-ponte-de-san-provolo (forma · parapetti) e castello-ponte-dei-penini (data (prima) · presenza). Gli altri ponti del campione concordano con Ughi a piena risoluzione, con i vettori del 1808 e con i loro documenti; sospensioni, conteggi e verifica visiva sono corretti. Il costruttore corregge gli elementi elencati e io riverifico solo quelli, insieme alle forme dei parapetti cambiate dalla fase di armonizzazione del coordinatore."
+    },
+    "record": "/reviews/district-audits/castello-c1729-independent-recheck-2026-12-11-bridges.json"
+  }
+}
