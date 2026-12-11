@@ -4,14 +4,14 @@
   "key": "northern-lagoon/c1100",
   "stage": "independent",
   "status": "failed",
-  "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+  "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
-    "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
+    "en": "The Orseolo cathedral meets the ground at every footprint vertex at low, working and high water. At overview zoom the new terraces raise lagoon channel pixels near Torcello and San Nicolò and change the c. 540 relief around the Altinum church. The relief regression keeps the review open.",
+    "it": "La cattedrale orseoliana poggia sul terreno in tutti i vertici della pianta con acqua bassa, media e alta. Nella vista d’insieme le nuove terrazze rialzano pixel dei canali lagunari presso Torcello e San Nicolò e modificano il rilievo del 540 circa attorno alla chiesa di Altino. Questa regressione del rilievo impedisce di chiudere la revisione."
   },
   "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json",
-  "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+  "reviewedHead": "12a465221797a2d2bfce91207b525448af0e155d",
   "reviewRounds": 2,
   "method": {
     "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
@@ -235,15 +235,40 @@
       "attributes": [
         "height"
       ],
-      "finding": "The restored 3D mesh is raised to the terrain sampled at its anchor (12.419320° E, 45.498335° N). At the northeast footprint vertex (12.419623° E, 45.498363° N), the wall bottom stands at 17.80 m above the scene datum and the rendered relief is 15.10 m at working water. At high water the values are 12.80 m and 10.10 m. The 2.70 m gap in the vertically exaggerated scene leaves the corner unsupported. The cathedral mesh is excluded from the terrain terraces by the mesh-site filter.",
+      "finding": "At source tile 9/273/183, pixel (341, 88) at 12.421417° E, 45.498647° N lies in c1100-lagoon-channels-1 and rises from 0 to 22.80, 17.80 and 12.80 scene metres at low, working and high water. Chromium requested the changed tile in the working- and high-water overview.",
       "evidence": [
-        "src/early-relief.js#onRelief",
-        "src/early-relief.js#terraces",
-        "src/early-roof-meshes.js#basilica",
-        "src/early-style.js#earlyMeshSites",
+        "src/early-relief.js#pixelsNear",
+        "src/early-relief.js#levelTerraces",
         "research/data/early-lagoon/geometry-c1100.json"
       ],
-      "correction": "Bring the wall base and terrain into contact along the northeast corner, then verify the working- and high-water close views."
+      "correction": "Keep the cathedral’s footprint level while preserving the channel at the water datum in overview tiles."
+    },
+    {
+      "id": "medieval-lido-san-nicolo-church",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The z14 relief at the church is identical. In the working-water overview, the new terrace raises channel pixel (411, 336) of 8/136/91 from 0 to 29.00 scene metres. It raises mudflat pixel (312, 160) of 9/273/183 from 0 to 29.00 scene metres.",
+      "evidence": [
+        "src/early-relief.js#standingVolumes",
+        "src/early-relief.js#reliefTile",
+        "research/data/early-lagoon/geometry-c1100.json"
+      ],
+      "correction": "Preserve the relief around San Nicolò in the overview as well as in the close view."
+    },
+    {
+      "id": "altinum-episcopal-church",
+      "edition": "c540",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The z14 relief at the church is identical. At working water three land pixels of 8/136/91 rise from 36.00 to 49.00 scene metres, including (420, 275) at 12.403564° E, 45.546755° N. Chromium requested the changed z8 tile in the c. 540 overview.",
+      "evidence": [
+        "src/early-relief.js#standingVolumes",
+        "src/early-relief.js#reliefTile",
+        "research/data/early-lagoon/geometry.json"
+      ],
+      "correction": "Preserve the c. 540 relief when correcting the c. 1100 site."
     }
   ],
   "rechecks": [
@@ -374,15 +399,188 @@
       "observations": [
         "The site note describes the curved tiles on the surviving cathedral, while the c. 1100 material record identifies the inferred covering as reused Roman flanged tile."
       ]
+    },
+    {
+      "run": "c1100-recheck-12a465221797a2d2bfce91207b525448af0e155d",
+      "date": "2026-12-11",
+      "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "12a465221797a2d2bfce91207b525448af0e155d",
+      "status": "failed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+        "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
+          "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
+        },
+        "failures": [
+          {
+            "id": "torcello-cathedral-orseolo",
+            "attributes": [
+              "height"
+            ],
+            "finding": "The restored 3D mesh is raised to the terrain sampled at its anchor (12.419320° E, 45.498335° N). At the northeast footprint vertex (12.419623° E, 45.498363° N), the wall bottom stands at 17.80 m above the scene datum and the rendered relief is 15.10 m at working water. At high water the values are 12.80 m and 10.10 m. The 2.70 m gap in the vertically exaggerated scene leaves the corner unsupported. The cathedral mesh is excluded from the terrain terraces by the mesh-site filter.",
+            "evidence": [
+              "src/early-relief.js#onRelief",
+              "src/early-relief.js#terraces",
+              "src/early-roof-meshes.js#basilica",
+              "src/early-style.js#earlyMeshSites",
+              "research/data/early-lagoon/geometry-c1100.json"
+            ],
+            "correction": "Bring the wall base and terrain into contact along the northeast corner, then verify the working- and high-water close views."
+          }
+        ]
+      },
+      "method": {
+        "en": "Compared the two fetched commits through the production relief and mesh builders. Measured the cathedral’s footprint and mesh base, sampled the affected settlement walls and roofs about every quarter metre, and compared the Terrarium pixels of tiles intersecting changed terraces or their margins at z0–14, across water levels and readings. Matched tile pixel hashes against those generated by the running atlas.",
+        "it": "Confrontati i due commit scaricati attraverso i generatori di produzione del rilievo e delle mesh. Misurati la pianta e la base della mesh della cattedrale e campionati muri e tetti degli edifici interessati circa ogni quarto di metro. Confrontati i pixel Terrarium delle tessere che intersecano le terrazze modificate o i loro margini agli zoom 0–14, per i diversi livelli d’acqua e le diverse letture. Confrontate le impronte digitali dei pixel con quelle delle tessere generate dall’atlante in esecuzione."
+      },
+      "checks": {
+        "cathedral": {
+          "status": "passed",
+          "northeastVertex": [
+            12.419623,
+            45.498363
+          ],
+          "measurements": [
+            {
+              "water": "low",
+              "wallBaseM": 22.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 22.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 20.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            },
+            {
+              "water": "working",
+              "wallBaseM": 17.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 17.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 15.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            },
+            {
+              "water": "high",
+              "wallBaseM": 12.8,
+              "footprintVertices": 11,
+              "groundMAtEveryVertex": 12.8,
+              "maxVertexGapM": 0,
+              "formerNortheastGroundM": 10.1003,
+              "meshBottomVertices": 96,
+              "maxMeshBottomGapM": 0
+            }
+          ],
+          "finding": "The former 2.70 m northeast gap closes at all three water levels. Elevations use the scene datum and the atlas’s ×20 vertical relief."
+        },
+        "settlement": {
+          "status": "passed",
+          "nucleus": "c1100-settlement-torcello",
+          "roofUnits": [
+            "c1100-torcello-elite-006",
+            "c1100-torcello-house-040",
+            "c1100-torcello-house-034",
+            "c1100-torcello-shed-038",
+            "c1100-torcello-shed-030",
+            "c1100-torcello-shed-023",
+            "c1100-torcello-shed-035",
+            "c1100-torcello-shed-010",
+            "c1100-torcello-shed-013"
+          ],
+          "measurements": [
+            {
+              "water": "low",
+              "nucleusTerrainM": [
+                22.6,
+                22.8
+              ],
+              "drawnRoofUnits": 9,
+              "wallSamples": 844,
+              "wallFootingRelativeToTerrainM": [
+                -0.6165,
+                -0.3779
+              ],
+              "minimumExposedWallM": 0.6892,
+              "minimumRoofClearanceM": 0
+            },
+            {
+              "water": "working",
+              "nucleusTerrainM": [
+                17.6,
+                17.8
+              ],
+              "drawnRoofUnits": 9,
+              "wallSamples": 844,
+              "wallFootingRelativeToTerrainM": [
+                -0.6165,
+                -0.3779
+              ],
+              "minimumExposedWallM": 0.6892,
+              "minimumRoofClearanceM": 0
+            },
+            {
+              "water": "high",
+              "nucleusTerrainM": [
+                12.6,
+                12.8
+              ],
+              "drawnRoofUnits": 0,
+              "wallSamples": 0
+            }
+          ],
+          "finding": "The tenth record is a nucleus point. The nine roof units keep their footprints, recorded sizes and roof geometry. At low and working water their wall feet reach into the terrain and the walls and roofs remain exposed. All nine retain their existing high-water marsh visibility rule."
+        },
+        "relief": {
+          "status": "failed",
+          "beforeHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+          "comparedTileConfigurations": 147,
+          "changedTileConfigurations": 94,
+          "c1100TorcelloTile": {
+            "tile": "14/8757/5861",
+            "changedPixelsPerWaterLevel": 138,
+            "maximumRiseSceneM": 9,
+            "maximumRiseRealM": 0.45,
+            "highWaterMarshPixels": 63
+          },
+          "finding": "The c. 1100 z14 tile changes no zero-height pixel. At high water 63 raised pixels are classified as marsh. At overview scales changed pixels include zero-height channels and mudflats. The c. 540 edition also changes at z1–8. The 421, c. 700, c. 840 and c. 1000 terrace inputs are identical."
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159.0.8154.6 via Playwright on the local Vite production build",
+        "camera": "12.41935,45.49833,18.00,60.0,260.0",
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The cathedral stands on the terrace in both close views. Additional overview loads confirmed the changed c. 1100 z9 and c. 540 z8 tiles are generated by the local atlas."
+      },
+      "tests": {
+        "command": "npm test",
+        "reviewedHead": {
+          "passed": 1254,
+          "failed": 0
+        }
+      }
     }
   ],
   "registryEntry": {
     "status": "failed",
-    "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+    "reviewer": "Independent relief re-check of the c. 1100 edition (GPT Sol)",
     "date": "2026-12-11",
     "note": {
-      "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
-      "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
+      "en": "The Orseolo cathedral meets the ground at every footprint vertex at low, working and high water. At overview zoom the new terraces raise lagoon channel pixels near Torcello and San Nicolò and change the c. 540 relief around the Altinum church. The relief regression keeps the review open.",
+      "it": "La cattedrale orseoliana poggia sul terreno in tutti i vertici della pianta con acqua bassa, media e alta. Nella vista d’insieme le nuove terrazze rialzano pixel dei canali lagunari presso Torcello e San Nicolò e modificano il rilievo del 540 circa attorno alla chiesa di Altino. Questa regressione del rilievo impedisce di chiudere la revisione."
     },
     "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
   }
