@@ -1632,7 +1632,7 @@
         "eras": ["c1346"],
         "kind": "building",
         "height": 18,
-        "label": {"en": "Frari · Gothic apses and crossing", "it": "Frari · cantiere gotico delle absidi"},
+        "label": {"en": "Frari · Gothic apses and crossing", "it": "Frari · absidi e crociera gotiche"},
         "note": {"en": "The Gothic church reversed the preceding orientation. The friars report that the apses and crossing were already covered a few years after work began around 1330. The cross-shaped volume marks that phase beside the predecessor. A single gable of clay tile at 22° along the main axis stands for those roofs (C). Their separate forms are unresolved.", "it": "Il cantiere gotico invertì l’orientamento precedente. Secondo i frati, absidi e crociera furono coperte pochi anni dopo l’avvio dei lavori intorno al 1330. Il volume cruciforme indica questa fase accanto alla chiesa precedente. Un unico tetto a due falde in coppi di 22° lungo l’asse principale rappresenta quelle coperture (C). Le loro forme distinte restano incerte."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-frari", "med-barbari", "med-modern-map"],
@@ -1868,7 +1868,7 @@
         "kind": "building",
         "height": 10,
         "label": {"en": "Ca’ da Mosto", "it": "Ca’ da Mosto"},
-        "note": {"en": "Dorigo describes a mid-thirteenth-century frontage with later medieval reworking. The 48 by 30 Venetian-foot proportions guide the illustrative mass. Its state around 1346 is inferred.", "it": "Dorigo descrive un fronte di metà Duecento con rimaneggiamenti medievali posteriori. Le proporzioni di 48 per 30 piedi veneziani guidano il volume indicativo. Il suo stato intorno al 1346 è ipotetico."},
+        "note": {"en": "Dorigo describes a mid-thirteenth-century frontage with later medieval reworking. The 48 by 30 Venetian-foot proportions guide the illustrative mass. Its state around 1346 is inferred.", "it": "Dorigo descrive un fronte di metà Duecento con rimaneggiamenti medievali posteriori. Le proporzioni di 48 per 30 piedi veneti guidano il volume indicativo. Il suo stato intorno al 1346 è ipotetico."},
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-dorigo", "med-modern-map"],
         "site": "medieval-cannaregio"

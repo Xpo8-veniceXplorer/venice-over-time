@@ -157,7 +157,7 @@ export const evidenceSources = {
   }),
   'catastici-1740': source('Catastici del 1740', 'Archivio di Stato di Venezia / EPFL', 'venice-1740-landregister', 'https://github.com/epfl-timemachine/venice-1740-landregister', {
     depiction: bilingual('1740 tax survey', 'Rilevamento fiscale del 1740'),
-    limits: bilingual('Parish and tax records linked to many 1808 parcels. They do not establish roof shapes or parcel geometry in 1729.', 'Registri fiscali e parrocchiali, in parte collegati al catasto 1808. Non documentano tetti né geometrie particellari nel 1729.'),
+    limits: bilingual('Parish and tax records linked to many 1808 parcels. They do not establish roof shapes or parcel geometry in 1729.', 'Registri fiscali e parrocchiali collegati a molte particelle del 1808. Non documentano le forme dei tetti né la geometria delle particelle nel 1729.'),
   }),
   aerofototeca: source('Aerofototeca', 'Regione Veneto', 'Aerofototeca regionale', 'https://idt2.regione.veneto.it/portfolio/aereofototeca/', {
     depiction: bilingual('Flights from 1929 to 2013', 'Voli dal 1929 al 2013'),

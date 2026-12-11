@@ -1,0 +1,181 @@
+{
+  "area": "san-polo",
+  "edition": "1997",
+  "key": "san-polo/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · San Polo",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 cut 7.5 m² and 3.8 m² from osm-19269730-88496c0519f0da8e and osm-20223010-54bfc881731a438c where they ran into the San Giovanni Elemosinario bell tower. The overlap falls from 11.18 m² to 0.04 m² of tile rounding, no gap opens, and from both oblique cameras the roofs stand clear of the shaft.",
+    "it": "L’I10 ha tolto 7,5 m² e 3,8 m² a osm-19269730-88496c0519f0da8e e osm-20223010-54bfc881731a438c dove entravano nel campanile di San Giovanni Elemosinario. La sovrapposizione scende da 11,18 m² a 0,04 m² di arrotondamento delle tessere, non si apre alcun vuoto e dalle due camere oblique i tetti restano staccati dalla canna."
+  },
+  "record": "/reviews/district-audits/san-polo-1997-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-polo-1997-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {},
+      "I10": {
+        "geometry": 2
+      }
+    },
+    "features": [
+      {
+        "id": "osm-19269730-88496c0519f0da8e",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 13.58,
+          "heightSource": "period-city-1997",
+          "grades": "CCCCCC",
+          "evidence": "y9",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "tower-volumes",
+            "before": "13.58 m period-city-1997 CCCCCC y9",
+            "after": "13.58 m period-city-1997 CCCCCC y9"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3345868%2C45.4386209%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-88496c0519f0da8e",
+              "cardTextSha256": "5db4a436c4c13a31184bce972c5eca390655805260d1567d0966e47a873fca84"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3345868%2C45.4386209%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-19269730-88496c0519f0da8e",
+              "cardTextSha256": "0c4b31729f06694992b65651f5503c57bb2d7b9ce7820516957c8de8ee542120"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 508.1,
+          "afterM2": 500.6,
+          "tower": "campanile-epfl1808-14856",
+          "towerName": "San Giovanni Elemosinario",
+          "towerOverlapOfAllWallsBeforeM2": 11.18,
+          "towerOverlapOfAllWallsAfterM2": 0.04,
+          "gapLeftByAllWallsM2": 0.49,
+          "check": "The wall gives up the tower’s plan and nothing else: the remaining overlap and the gap are tile rounding, and from two oblique cameras the roof stands clear of the shaft."
+        },
+        "cameras": [
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C0%2C0",
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C55%2C150",
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C55%2C330"
+        ],
+        "grades": "Height and six grades unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20223010-54bfc881731a438c",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 14.12,
+          "heightSource": "period-city-1997",
+          "grades": "CCCCCC",
+          "evidence": "y9",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "tower-volumes",
+            "before": "14.12 m period-city-1997 CCCCCC y9",
+            "after": "14.12 m period-city-1997 CCCCCC y9"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3354649%2C45.4381796%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "e72ffa6a788553d1ffca4293eb4f77c381578594d6cdd01df28fa25b28b999b7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3354649%2C45.4381796%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "e6277b38f32cfab05f743af8a4963553d749abdff0ffc08c8c605b7c53ff46f3"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 1601.2,
+          "afterM2": 1597.4,
+          "tower": "campanile-epfl1808-14856",
+          "towerName": "San Giovanni Elemosinario",
+          "towerOverlapOfAllWallsBeforeM2": 11.18,
+          "towerOverlapOfAllWallsAfterM2": 0.04,
+          "gapLeftByAllWallsM2": 0.49,
+          "check": "The wall gives up the tower’s plan and nothing else: the remaining overlap and the gap are tile rounding, and from two oblique cameras the roof stands clear of the shaft."
+        },
+        "cameras": [
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C0%2C0",
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C55%2C150",
+          "/?view=3d&era=1997&cam=12.334502%2C45.43884%2C18%2C55%2C330"
+        ],
+        "grades": "Height and six grades unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 0,
+      "of": 0,
+      "cards": []
+    },
+    "failures": [],
+    "holdsCarried": []
+  }
+}

@@ -2,6 +2,7 @@ import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { calleOrbiWallId, formentiSouthWallId, parcel2091WallId } from './domestic-facades.js'
 import { measureOrbit } from './orbit-benchmark.js'
+import { siteAtPoint } from './relief-pick.js'
 import { insideFootprint } from './state.js'
 import { modernStyle } from './modern.js'
 import { insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
@@ -240,6 +241,16 @@ export function mountMap(
       }
     })
   }
+  // A point query on the relief can miss a site smaller than the terrain's grid (relief-pick.js), so
+  // gather the sites drawn a few pixels around the point and keep the one drawn under it.
+  /** @param {maplibregl.Point} point */
+  function siteOnRelief(point) {
+    const layers = ['early-site', 'early-site-outline'].filter(id => primary.getLayer(id))
+    if (!layers.length) return
+    const near = primary.queryRenderedFeatures([[point.x - 4, point.y - 4], [point.x + 4, point.y + 4]], { layers })
+      .filter(feature => feature.source === 'early-sites' && feature.properties.id)
+    return siteAtPoint(point, near, lngLat => primary.project(lngLat), 1)
+  }
   primary.on('click', event => {
     if (sceneLoading || primaryContextLost || !primary.isStyleLoaded()) return
     // Today's city covers the right of the divider, so the edition's buildings beneath it are not picked.
@@ -257,7 +268,8 @@ export function mountMap(
       const landmark = periodLayer?.pickLandmark(event.point, primary.getCanvas(), features)
       if (landmark) return onInspect('early-site', { id: landmark })
 
-      const site = features.find(feature => ['early-sites', 'early-blocks'].includes(feature.source) && feature.properties.id)
+      const site = features.find(feature => ['early-sites', 'early-blocks'].includes(feature.source) && feature.properties.id) ??
+        (primary.getTerrain() ? siteOnRelief(event.point) : undefined)
       if (site?.source === 'early-blocks') return onInspect('early-block', { id: site.properties.id })
       if (current.id === 'c1346' && water === 'high' && site?.properties.terrainOverlay) {
         const marsh = features.find(feature => feature.layer.id === 'early-landscape' && feature.properties.classification === 'marsh')

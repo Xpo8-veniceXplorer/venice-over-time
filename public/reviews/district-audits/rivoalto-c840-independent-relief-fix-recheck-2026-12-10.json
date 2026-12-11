@@ -1,0 +1,106 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
+  "date": "2026-12-10",
+  "record": "/reviews/district-audits/rivoalto-c840-independent-relief-fix-recheck-2026-12-10.json",
+  "note": {
+    "en": "The fix stands all 13 extruded polygons of c840 level with their shadows on the ground at every water level, with the castrum, its towers and the first San Marco at 22.4, 18.0 and 13.8 m and Olivolo at 21.2, 16.8 and 13.2 m (×20). San Lorenzo, however, now stands at the water at all three levels, in a hollow 19.6, 15.2 and 11.0 m below the surface of the land it was built on, because 11 pixels of its shadow and blending margin fall on the flats and creek beside it. That puts the church’s ground at −0.99, −0.77 and −0.56 m ZMPS, 0.19 m below the excavated pile tops at low water, where the archaeology record places the pile tops below the church’s modelled ground and the research notes put floors at least 1 m above mean sea level.",
+    "it": "La correzione colloca in piano tutti i 13 poligoni estrusi del c. 840, con le ombre sul terreno, a ogni livello dell’acqua: il castrum, le sue torri e la prima San Marco a 22,4, 18,0 e 13,8 m e Olivolo a 21,2, 16,8 e 13,2 m (×20). San Lorenzo però sta ora al livello dell’acqua in tutti e tre gli scenari, in una cavità 19,6, 15,2 e 11,0 m sotto la superficie della terra su cui fu costruita, perché 11 pixel della sua ombra e del margine di interpolazione cadono sulla velma e sul rio accanto. Il terreno della chiesa scende così a −0,99, −0,77 e −0,56 m ZMPS, 0,19 m sotto le teste dei pali scavati con acqua bassa, mentre la scheda archeologica pone le teste dei pali sotto il terreno modellato della chiesa e le note di ricerca collocano i pavimenti almeno 1 m sopra il livello medio del mare."
+  },
+  "method": {
+    "en": "Independent re-check of the relief fix by Claude Opus 5.5 (claude-opus-5-5), which neither built the relief or its fix nor found the failures, on branch relief-fix-recheck at 93ada9dd. It read the fix and reader-note commits in src/early-relief.js, src/early-style.js, src/relief-pick.js, src/geography.js and src/copy.js, MapLibre 5.24.1’s extrusion centroid, terrain elevation and geometry-type code, this row’s archaeology records and the research notes on San Lorenzo and the water levels. In Node it measured every extruded polygon of every reading at low, working and high water from the zoom 14 height tiles: MapLibre’s standing point, the ground every 0.5 m under the footprint and under the key-light shadow. It compared every height pixel of the model frame at zooms 9 to 14 with the relief before the fix (edbff342) and checked slopes, single-pixel extremes and tile seams. In Chrome, with Playwright on production builds of the fix and of edbff342 served by vite preview, it repeated the measures at the failed record’s cameras (four bearings, four readings, three water levels), compared overview crops, and clicked sites and landmarks at every saved 3D and flat camera of the four editions and of c1200 and c1346 on both builds. It ran the unit tests and 59 picking end-to-end tests.",
+    "it": "Riverifica indipendente della correzione del rilievo di Claude Opus 5.5 (claude-opus-5-5), che non ha costruito né il rilievo né la correzione e non ha rilevato gli errori, sul ramo relief-fix-recheck a 93ada9dd. Ha letto i commit della correzione e della nota per il lettore in src/early-relief.js, src/early-style.js, src/relief-pick.js, src/geography.js e src/copy.js, il codice di MapLibre 5.24.1 per il centroide delle estrusioni, la quota del terreno e il tipo di geometria, le schede archeologiche di questa sezione e le note di ricerca su San Lorenzo e sui livelli dell’acqua. In Node ha misurato ogni poligono estruso di ogni lettura con acqua bassa, di riferimento e alta sulle tessere di quota dello zoom 14: il punto su cui MapLibre lo colloca, il terreno ogni 0,5 m sotto la sagoma e sotto l’ombra della luce principale. Ha confrontato ogni pixel di quota del riquadro del modello agli zoom da 9 a 14 con il rilievo precedente alla correzione (edbff342) e ha verificato pendenze, estremi di un solo pixel e giunzioni tra tessere. In Chrome, con Playwright su build di produzione della correzione e di edbff342 servite da vite preview, ha ripetuto le misure dalle inquadrature della scheda respinta (quattro orientamenti, quattro letture, tre livelli dell’acqua), ha confrontato ritagli delle viste d’insieme e ha cliccato siti e monumenti da ogni inquadratura salvata in 3D e in piano delle quattro edizioni e del c. 1200 e c. 1346 su entrambe le build. Ha eseguito i test unitari e 59 test end-to-end sulla selezione."
+  },
+  "scope": "Re-check of the three fix commits and the reader-note commit on PR #376's relief, which stand each early volume and its shadow on a level terrace and pick early sites on the relief by their projected outlines, at the low, working and high water levels. Everything else in the row passed earlier and is out of scope.",
+  "reviewedHead": "93ada9dd3e1b8cd9d63ac22b22e37df630c3ac16",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c840-independent-relief-recheck-2026-12-10.json",
+    "status": "corrections-required"
+  },
+  "archaeologyRecord": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json",
+  "verdict": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "feature": "san-lorenzo-early-church (7 m volume, 23 × 14 m), all four readings",
+      "edition": "c840",
+      "waterLevels": {
+        "low": "stands at 0 m, level, shadow on the ground; hollow cut up to 18.1 m into c840-rivoalto-south-1 (surface 19.6 m); church ground −0.99 m ZMPS, 0.19 m below the pile tops at −0.80 m",
+        "working": "stands at 0 m, level, shadow on the ground; hollow cut up to 15.2 m (surface 15.2 m); church ground −0.77 m ZMPS, 0.03 m above the pile tops",
+        "high": "stands at 0 m, level, shadow on the ground; hollow cut up to 11.0 m (surface 11.0 m); church ground −0.56 m ZMPS, 0.24 m above the pile tops"
+      },
+      "evidence": "The water-level archaeology re-check (rivoalto-c840-archaeology-recheck.json) states that the ninth- or tenth-century pile tops at −0.8 m lie at about the working level and below the church’s modelled ground. The cell’s surface, −0.01 m ZMPS at every level, meets that by 0.79 m; the fix’s ground at the water fails it at low water. Pile tops carry footings below a floor, so they bound the floor from below rather than give its level. research/notes/early/early-lagoon.md cites Housley et al.’s rule that floors stood at least 1 m above the mean sea level of their time, and research/notes/early/early-700-840.md reports natural barena about 1 m below the San Lorenzo mortar levels, with reclamation raising the ground before the first church. A church standing at mean sea level in a pit below its own reclaimed ground runs against all three. The pre-fix standing height of 9.14 m (−0.53, −0.31 and −0.10 m ZMPS) was a bank artefact, so the coordinator’s comparison with it does not support the water.",
+      "camera": "/?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=gelichi&cam=12.34550%2C45.43730%2C17.60%2C55.0%2C225.0 (also bearings 0, 135 and 315, all three levels). In these captures the shallows tint along the flats covers the hollow, so the church reads as standing at the edge of the flats.",
+      "cause": "terraces() gives a terrace that reaches the water the water’s level: terraceLevel caps the level by the revetment slope from the water over every terrace pixel. The church’s 23 footprint pixels all lie on c840-rivoalto-south-1, but 1 pixel of its shadow and 10 of its √2-pixel blending margin lie on c840-rivoalto-flats-1 and c840-rivoalto-creeks-1, so the cap is 0 at all three levels."
+    }
+  ],
+  "nits": [
+    "Italian reader note: “costruito in avanti” leaves out “from it”, the bank; “o riportato in avanti dalla riva” would match “or built out from it”. The rest of the added sentence matches the English.",
+    "At the saved Lido and mainland-edge overview (zoom 11.66) the San Lorenzo church is 1.2 px across and the ducal towers 0.6 px; a click on each opened the adjoining vineyards locator and the castrum through the new fallback, where before the fix it opened the landscape record.",
+    "At zooms 9 and 10 the San Lorenzo terrace covers whole 107 m and 54 m pixels: 1 and 5 land pixels (11,548 and 14,372 m²) lie at the water. The saved overview cameras show no visible pit at any level in crops compared with the pre-fix build.",
+    "Built-out banks lift 64 pixels of the marsh-islands cell beside Olivolo above the cell’s 6.8 and 2.4 m surface, to as much as 14.4 and 10.0 m at low and working water; the fill keeps the marsh colour."
+  ],
+  "checks": [
+    {
+      "id": "anchoring",
+      "question": "Does any site, landmark, marker or shadow float above the relief or sink into it?",
+      "result": "passed",
+      "detail": "All 13 extruded polygons of the four readings stand level at every water level: the ground under each footprint, sampled every 0.5 m from the zoom 14 tiles and with queryTerrainElevation in Chrome, equals MapLibre’s standing height within 0.01 m, and each shadow plane lies on the ground (float and cover 0.00 m). The castrum, its three towers, its hall, the four first San Marco volumes and the Dorigo atrium stand at 22.40, 18.00 and 13.80 m; Olivolo at 21.23, 16.83 and 13.20 m; San Zaccaria, unchanged, at 19.60, 15.20 and 11.00 m; San Lorenzo at 0. The southern tower, buried up to 3.97 m before, now stands 7.5 m higher at low water, on ground built out towards the basin. The pre-fix build reproduces the earlier failures: San Lorenzo at 9.14 m with up to 7.75 m buried, its shadow up to 9.14 m above the ground. The four first San Marco landmarks keep their anchors at 22.4, 18.0 and 13.8 m."
+    },
+    {
+      "id": "archaeology",
+      "question": "Does anything in the relief contradict the row’s archaeology record?",
+      "result": "failed",
+      "detail": "FAILED. San Lorenzo stands at the water in a hollow below the land cell the record places it on, at −0.99, −0.77 and −0.56 m ZMPS: 0.19 m below the excavated pile tops at low water, against the record’s statement that the pile tops lie below the church’s modelled ground (see finding). The other cited classes agree with the relief: no water or flat pixel is raised, and outside the San Lorenzo terrace no land or marsh pixel lies at the water."
+    },
+    {
+      "id": "water-and-classes",
+      "question": "Does any water or tidal flat rise up a bank, or does land read as water or water as land against the terrain classes?",
+      "result": "failed",
+      "detail": "FAILED for land only. No pixel whose sample lies in a channel or flat cell is raised at zooms 9 to 14 at any level, so the water stays level. But 60 pixels (674 m²) of c840-rivoalto-south-1, land at all three levels, lie at the water under San Lorenzo at every level, and in the close captures the shallows tint along the flats covers them. No other land or marsh pixel changed to the water."
+    },
+    {
+      "id": "relief-outside-terraces",
+      "question": "How does the relief change outside the terraces, and does any bank exceed the revetment slope?",
+      "result": "passed",
+      "detail": "At zoom 14 every change lies in the Rivoalto box; the northern lagoon and the Lido and mainland edge are unchanged pixel for pixel. Beyond each terrace’s footprint, shadow and √2-pixel margin: 1,012, 565 and 336 pixels (11,373, 6,350 and 3,776 m²) at low, working and high water, raised by up to 13.52, 9.95 and 6.33 m and cut by up to 17.59, 13.19 and 8.99 m, on c840-san-marco-settlement-ground-1, c840-rivoalto-south-1, c840-olivolo-1 and c840-rivoalto-marsh-islands-1. The steepest step is 3.00 times the bank slope, the revetment slope; all 508, 221 and 159 pixel pairs steeper than the bank slope lie within a revetment’s reach of the water, so none is a cliff inland."
+    },
+    {
+      "id": "frame-seams-spikes-holes",
+      "question": "Does the relief stay inside the model frame, without seams, spikes or holes?",
+      "result": "passed",
+      "detail": "The 208 zoom 14 tiles over the frame hold no non-finite, negative or above-maximum pixel at any level. The z13 tile drawn at 1,024 pixels, which shares the zoom 14 pixel grid, differs from the four zoom 14 tiles by at most 0.003 m; steps across tile edges stay within 1.0023 times the bank rise. The changed tiles hold 101, 77 and 62 single-pixel extremes, the same count as before the fix, so the terraces add none."
+    },
+    {
+      "id": "picking",
+      "question": "Does a click on the relief open the site drawn there, and is picking elsewhere unchanged?",
+      "result": "passed",
+      "detail": "120 clicks at 45 saved and close 3D cameras of the four editions opened the clicked site 101 times on the fix and 73 times before it; c840 accounts for 43 of 57 against 31. Every difference is a click that opened no site before: 27 now open the clicked site and 2 open an adjoining one at the zoom 11.66 overview (see nits). A click that opened a site before opens the same site now. The other 17 misses are the same on both builds: 7 clicks where a nearer volume stands in front (the castrum wall before a tower, the first San Marco before the castrum, the church before the reclaimed ground), and 10 small sites (reclamation patches, a house site, a courtyard and the first Torcello baptistery) at overview cameras of zoom 11.66 to 13.2 that open no site on either build. In the flat view, 78 clicks at 40 cameras gave the same result on both builds, and so did 587 clicks at 78 saved 3D and flat cameras of c1200 and c1346, which have no terrain, so the fallback cannot run there. The 59 picking end-to-end tests pass, including the c1346 Zattere marker and the 1500 to 1997 city picks."
+    },
+    {
+      "id": "exaggeration-text",
+      "question": "Is the exaggeration stated in both languages, and does the Italian say what the English says?",
+      "result": "passed",
+      "detail": "The tag reads “relief ×20” and “rilievo ×20” in the 3D view of all four editions. The amended note says the land and marsh rise less than 3 m above the water, which still holds (at most 53.4 m at ×20), and adds that each building stands on level ground cut into its bank or built out from it, so a building near the water stands at the water’s level. The Italian matches sentence by sentence, with one wording nit."
+    },
+    {
+      "id": "saved-cameras",
+      "question": "Do the saved early review cameras load with the relief and without errors?",
+      "result": "passed",
+      "detail": "The 40 saved 3D cameras of the four editions at working water and 5 close cameras loaded with terrain and no console error or warning on both builds, and the failed record’s cameras loaded at all three levels with terrain on early-relief and no error. The 78 saved 3D and flat cameras of c1200 and c1346 loaded without terrain and without error on both builds."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent relief fix re-check · early rows (Claude Opus 5.5)",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The fix stands all 13 extruded polygons of c840 level with their shadows on the ground at every water level, with the castrum, its towers and the first San Marco at 22.4, 18.0 and 13.8 m and Olivolo at 21.2, 16.8 and 13.2 m (×20). San Lorenzo, however, now stands at the water at all three levels, in a hollow 19.6, 15.2 and 11.0 m below the surface of the land it was built on, because 11 pixels of its shadow and blending margin fall on the flats and creek beside it. That puts the church’s ground at −0.99, −0.77 and −0.56 m ZMPS, 0.19 m below the excavated pile tops at low water, where the archaeology record places the pile tops below the church’s modelled ground and the research notes put floors at least 1 m above mean sea level.",
+      "it": "La correzione colloca in piano tutti i 13 poligoni estrusi del c. 840, con le ombre sul terreno, a ogni livello dell’acqua: il castrum, le sue torri e la prima San Marco a 22,4, 18,0 e 13,8 m e Olivolo a 21,2, 16,8 e 13,2 m (×20). San Lorenzo però sta ora al livello dell’acqua in tutti e tre gli scenari, in una cavità 19,6, 15,2 e 11,0 m sotto la superficie della terra su cui fu costruita, perché 11 pixel della sua ombra e del margine di interpolazione cadono sulla velma e sul rio accanto. Il terreno della chiesa scende così a −0,99, −0,77 e −0,56 m ZMPS, 0,19 m sotto le teste dei pali scavati con acqua bassa, mentre la scheda archeologica pone le teste dei pali sotto il terreno modellato della chiesa e le note di ricerca collocano i pavimenti almeno 1 m sopra il livello medio del mare."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-independent-relief-fix-recheck-2026-12-10.json"
+  }
+}

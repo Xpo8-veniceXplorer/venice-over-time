@@ -54,10 +54,21 @@ export { inspectedBuildingIds }
 export { giudecca1997ChurchIds } from './giudecca-evidence.js'
 
 function sourceLinks(ids, locale, eraId = '', area = undefined) {
-  return ids.map(id => sourceLink(ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id], locale)).join('')
+  // Each link once in a list: a source already listed under another ID or title, such as a wall's survey layer, is not
+  // repeated. A record without a link is always listed.
+  const listed = new Set()
+  return ids.map(id => ordinaryReviewSource(eraId, id, area) ?? evidenceSources[id]).filter(source => {
+    if (!source.url) return true
+    if (listed.has(source.url)) return false
+    listed.add(source.url)
+    return true
+  }).map(source => sourceLink(source, locale)).join('')
 }
 
 function sourceLink(source, locale) {
+  // An archival record that the atlas knows only through the sources that cite it has no link: its note says who
+  // cites it (src/event-citations.js).
+  if (!source.url) return `<li>${h(source.title[locale])} · ${h(source.limits[locale])}</li>`
   const credit = source.rights?.[locale] ?? source.credit
   return `<li><a href="${h(source.url)}" target="_blank" rel="noopener">${h(source.title[locale])}</a>${credit ? ' · ' + h(credit) : ''} · ${researchLink('source', { source: source.url }, locale)}</li>`
 }
@@ -91,7 +102,7 @@ function dorsoduroTodayRoofCard(record, locale) {
   const heights = height?.grade === 'C'
     ? [height.footM, height.eavesM, height.relativeM].map(m => number.format(m)).join(' / ') + ' m'
     : height ? number.format(height.wallTopM) + ' m' : ''
-  const heightLabel = height?.grade === 'C' ? 'ARPAV · piede / gronda / altezza' :
+  const heightLabel = height?.grade === 'C' ? (it ? 'ARPAV · piede / gronda / altezza' : 'ARPAV · foot / eaves / height') :
     it ? 'Sommità schematica del muro' : 'Stock wall top'
   return `<details data-dorsoduro-today-draw="${record.draw}" open>
     <summary>${h(title)} · ${h(drawLabel)} ${record.draw}</summary>
@@ -600,7 +611,7 @@ export function featureCard(eraId, featureId, locale, properties = {}) {
         <p>${h(note[locale])}</p>${sourceIds.length ? `<ul>${sourceLinks(sourceIds, locale)}</ul>` : ''}</details></dd></div>`
       ).join('')}</dl></details>` : ''}
     ${f.events.length ? `<details><summary>${h(t.change)}</summary><ul>${f.events.map(e =>
-      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : e.status === 'corroborated' ? t.corroborated : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
+      `<li><b>${h(e.earliest)}${e.earliest === e.latest ? '' : '–' + h(e.latest)}</b> · ${h(e.title[locale])}<p>${h(e.note[locale])}</p><small>${h(e.status === 'period-depiction' ? t.depiction : e.status === 'contemporary-record' ? t.contemporary : e.status === 'primary-record' ? t.primary : e.status === 'primary-cited' ? t.primaryCited : e.status === 'corroborated' ? t.corroborated : t.lead)}</small><ul>${sourceLinks(e.sourceIds, locale)}</ul></li>`).join('')}</ul></details>` : ''}
     <details><summary>${h(t.sources)}</summary><ul>${sourceLinks([...new Set([...f.sourceIds, ...(measured ? [properties.height_source] : [])])], locale, ordinaryEra, ordinaryArea)}</ul></details>`
 }
 

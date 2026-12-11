@@ -19,7 +19,7 @@ import { revisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
-import { doganaEvidence } from './dogana-c1729-evidence.js'
+import { doganaEvidence, doganaEvidenceFor } from './dogana-c1729-evidence.js'
 import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
 import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
@@ -34,6 +34,7 @@ import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
 
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
 
@@ -77,15 +78,31 @@ addReference('botera-gallery', 'Bussolin · Corte Botera · DSC_0061 / DSC_0070'
   })
 
 const ordinaryNotes = [
-  bi('Modern-outline proxies give a rough block pattern. Views inform some relative silhouettes.', 'Le sagome moderne suggeriscono la trama degli isolati. Le vedute documentano alcuni profili relativi.'),
-  bi('Modern-outline proxies give a rough block pattern. Ughi provides district-scale context.', 'Le sagome moderne suggeriscono la trama degli isolati. Ughi offre il contesto a scala di quartiere.'),
-  bi('Ordinary forms use modern outlines with selected dated changes. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano sagome moderne con alcune modifiche datate. Restano da verificare i fogli austriaci e le altezze locali.'),
-  bi('Ordinary forms use modern outlines. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano sagome moderne. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
-  bi('Ordinary forms use modern outlines. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
-  bi('Ordinary forms use modern outlines. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano sagome moderne. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
+  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Views inform some relative silhouettes.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Le vedute documentano alcuni profili relativi.'),
+  bi('Roof units grouped from the 1808 parcels give the block pattern, with modern outlines where the register has none. Ughi provides district-scale context.', 'Le unità di copertura raggruppate dalle particelle del 1808 danno la trama degli isolati, con sagome moderne dove il catasto non ne ha. Ughi offre il contesto a scala di quartiere.'),
+  bi('Ordinary forms use the 1808 parcel outlines with selected dated changes, and modern outlines where the register has none. Austrian sheets and local height checks remain to be reconciled.', 'Le forme ordinarie usano le sagome delle particelle del 1808 con alcune modifiche datate, e sagome moderne dove il catasto non ne ha. Restano da verificare i fogli austriaci e le altezze locali.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm corrections to cadastral parcels and the heights of unchanged buildings.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le rettifiche catastali e le altezze degli edifici rimasti invariati.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Confirm building changes on correction sheets and dated views.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche edilizie su fogli di rettifica e vedute datate.'),
+  bi('Ordinary forms use the 1808 parcel outlines, and modern outlines where the register has none. Verify changes through the last cadastral corrections and dated photography.', 'Le forme ordinarie usano le sagome delle particelle del 1808, e sagome moderne dove il catasto non ne ha. Verificare le modifiche con le ultime rettifiche catastali e la fotografia datata.'),
   bi('Ordinary forms use modern outlines. Landsat supports broad land extent. Building outlines and heights need near-date aerial checks.', 'Le forme ordinarie usano sagome moderne. Landsat documenta l’estensione generale delle terre. Edifici e altezze richiedono verifiche su riprese prossime alla data.'),
   bi('Ordinary forms combine OpenStreetMap with ARPAV building outlines and eaves. Regional survey dates vary. Inspect an individual building to distinguish a reused measurement from estimated massing.', 'Le forme ordinarie combinano OpenStreetMap con sagome e quote di gronda ARPAV. Le date di rilievo variano. Selezionando un edificio si distinguono le misure riutilizzate dalle stime dei volumi.'),
 ]
+
+// Held-out P90 of the 1808 parcel vectors against the regional building survey, by area, from
+// research/data/survey-residuals.json (parcels1808). That file is restricted, so the figures are copied here and
+// test/footprint-error-notes.test.js keeps them equal.
+const parcel1808P90 = { cannaregio: 3.87, castello: 4.41, dorsoduro: 3.66, 'san-marco': 4.58, 'san-polo': 2.75, 'santa-croce': 4.39 }
+
+/** The measured footprint error of an area's 1808 parcels, for its 1500–1913 coverage notes. */
+function footprintErrorNote(areaId, name) {
+  const p90 = parcel1808P90[areaId]
+  if (p90 === undefined) {
+    return bi(`The 1808 parcel vectors have no buildings on ${name}, so this area has no measured footprint error.`,
+      `I vettori delle particelle del 1808 non contengono edifici alla ${name}, perciò per quest’area non c’è nessun errore misurato delle sagome.`)
+  }
+  return bi(`In ${name}, 90% of the checked 1808 parcel outlines lie within ${p90.toFixed(2)} m of the regional building survey; the target is 3 m. The check uses houses unchanged since 1808 that were left out of the fit, so it does not establish the error across the whole area.`,
+    `A ${name} il 90% delle sagome di particelle del 1808 controllate dista al massimo ${p90.toFixed(2).replace('.', ',')} m dal rilievo edilizio regionale; l’obiettivo è 3 m. Il controllo usa case invariate dal 1808 escluse dall’adattamento, e non stabilisce quindi l’errore sull’intera area.`)
+}
 
 const openDeck = bi('The bridge deck is open, so it has no roof.', 'L’impalcato del ponte è scoperto e non ha copertura.')
 const openChannel = bi('The structure is absent in this edition, and the open channel has no height or roof.',
@@ -284,8 +301,9 @@ export function featureEvidence(eraId, id) {
   }
   const balbi = balbiEvidenceFor(eraId, id)
   if (balbi) return balbi
-  if (eraId === doganaEvidence.edition && id === doganaEvidence.id) {
-    const { label, note, attributes } = doganaEvidence
+  const dogana = id === doganaEvidence.id ? doganaEvidenceFor(eraId) : undefined
+  if (dogana) {
+    const { label, note, attributes } = dogana
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
     return { id, area: 'dorsoduro', state: 'present', form: label, note, attributes, sourceIds, events: [] }
   }
@@ -401,7 +419,9 @@ export function featureEvidence(eraId, id) {
   }
   if (revision) {
     const { area, first, last, label, note, events } = revision
-    const sourceIds = [...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])]
+    // Each link once: the event's own primary record, such as the 1808 cadastre of a canal fill, is not listed again
+    // beside the atlas's record of the same source.
+    const sourceIds = uniqueLinks([...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])])
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
     const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
@@ -544,7 +564,7 @@ export const productionAreas = {
   cannaregio: { name: 'Cannaregio', extent: bi('From the Santa Lucia waterfront through the Cannaregio Canal and the Ghetto.', 'Dal fronte d’acqua di Santa Lucia al canale di Cannaregio e al Ghetto.'), check: bi('Check the railway embankment, historic station footprint and the filled Rio di San Leonardo.', 'Verificare terrapieno ferroviario, pianta storica della stazione e interramento del Rio di San Leonardo.') },
   castello: { name: 'Castello', extent: bi('Eastern Venice, including the Arsenale, Giardini and Sant’Elena.', 'Venezia orientale, inclusi Arsenale, Giardini e Sant’Elena.'), check: bi('Check the Arsenale basin joins, Via Garibaldi, pavilion outlines and the reclamation at Sant’Elena.', 'Verificare unioni delle darsene, Via Garibaldi, sagome dei padiglioni e bonifica di Sant’Elena.') },
   dorsoduro: { name: 'Dorsoduro', extent: bi('Southern main-island waterfront, from Campo di Marte to the Salute, including the Dorsoduro landing of Accademia.', 'Riva meridionale dell’isola principale, da Campo di Marte alla Salute, incluso l’approdo di Accademia a Dorsoduro.'), check: bi('Check the Campo di Marte extent, the Accademia landings, and the waterfront preceding the Salute.', 'Verificare l’estensione di Campo di Marte, gli approdi di Accademia e il fronte d’acqua precedente alla Salute.') },
-  'san-marco': { name: 'San Marco', extent: bi('Basin-facing district including San Giorgio Maggiore and the eastern Rialto landing.', 'Sestiere sul bacino, inclusi San Giorgio Maggiore e l’approdo orientale di Rialto.'), check: bi('Check independent island coverage at San Giorgio Maggiore and the shared landings of Rialto and Accademia.', 'Verificare la copertura dell’isola di San Giorgio Maggiore e gli approdi condivisi di Rialto e Accademia.') },
+  'san-marco': { name: 'San Marco', extent: bi('Basin-facing district including San Giorgio Maggiore and the eastern Rialto landing.', 'Sestiere sul bacino, inclusi San Giorgio Maggiore e l’approdo orientale di Rialto.'), check: bi('Check independent island coverage at San Giorgio Maggiore and the shared landings of Rialto and Accademia.', 'Verificare la copertura autonoma dell’isola di San Giorgio Maggiore e gli approdi condivisi di Rialto e Accademia.') },
   'san-polo': { name: 'San Polo', extent: bi('Inner bend of the Grand Canal including the western Rialto landing.', 'Ansa interna del Canal Grande, incluso l’approdo occidentale di Rialto.'), check: bi('Check both Rialto banks and reconcile cross-boundary parcels with San Marco.', 'Verificare le due rive di Rialto e coordinare le particelle di confine con San Marco.') },
   'santa-croce': { name: 'Santa Croce', extent: bi('Western port and road approaches, Santa Chiara and the San Stae waterfront.', 'Porto e accessi stradali occidentali, Santa Chiara e fronte d’acqua di San Stae.'), check: bi('Check the port works, later terminal and the intervening shoreline changes.', 'Verificare i lavori portuali, il terminal successivo e le trasformazioni intermedie della riva.') },
   giudecca: { name: 'Giudecca', extent: bi('Giudecca, including Sacca Fisola and Sacca San Biagio where present.', 'Giudecca, comprese Sacca Fisola e Sacca San Biagio dove presenti.'), check: bi('Check early reclamation at Sacca Fisola and separate the small historical patches from the later housing island.', 'Verificare le prime bonifiche a Sacca Fisola e distinguere i lembi storici dalla successiva isola residenziale.') },
@@ -681,7 +701,7 @@ export const giudeccaC1729TraceNotes = {
   'giudecca-calle-del-mortorio-block-c1729': {
     title: bi('Calle del Mortorio / Montorio', 'Calle del Mortorio / Montorio'),
     note: bi('Ughi names the lane east of Sant’Eufemia. Tassini reports a principal dwelling and eight other houses declared by Zuanantonio Montorio in 1514. The 1841 revision gives separate lookup numbers for the west and east sides of the passage at the quay (567 and 565) and for the built plots farther inland on its east side (563, 562 and 560). The modeled block spans several later plots and open areas. The original 1514 declaration and the 1711 and 1740 Sant’Eufemia entries remain unexamined. Which house, if any, stood on a specific edge around 1729 and how it looked remain unresolved.',
-      'Ughi indica la calle a est di Sant’Eufemia. Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case. La rettifica del 1841 consente di cercare nei registri le particelle sui due lati del passaggio alla fondamenta (567 a ovest e 565 a est) e i lotti edificati più all’interno, sul lato orientale (563, 562 e 560). Il volume del modello comprende più particelle ottocentesche e spazi aperti. La dichiarazione originale del 1514 e le voci del 1711 e del 1740 per Sant’Eufemia restano da consultare. Restano da stabilire la posizione delle singole case intorno al 1729 e il loro aspetto.'),
+      'Ughi indica la calle a est di Sant’Eufemia. Tassini riferisce che nel 1514 Zuanantonio Montorio dichiarò una casa da statio e altre otto case. La rettifica del 1841 consente di cercare nei registri le particelle sui due lati del passaggio alla fondamenta (567 a ovest e 565 a est) e i lotti edificati più all’interno, sul lato orientale (563, 562 e 560). Il volume del modello comprende più particelle ottocentesche e spazi aperti. La dichiarazione originale del 1514 e le voci del 1711 e del 1740 per Sant’Eufemia restano da consultare. Restano da stabilire quale casa, se ve n’era una, sorgesse su un dato margine intorno al 1729 e quale aspetto avesse.'),
     sources: [giudeccaUghi, giudeccaPaganuzzi, giudeccaSheet1, montorioAccount, giudeccaParishGuide],
   },
 }
@@ -800,7 +820,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
         ...(index <= 1 && ['castello','dorsoduro'].includes(areaId) ? ['trincanato-housing'] : []),
         ...(index === 7 && areaId === 'castello' ? ['lidar-coast'] : [])],
       grades: Object.fromEntries(evidenceAttributes.map((attribute) => [attribute, geometry.attributes[attribute].grade])),
-      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index]],
+      gaps: [check, ...(datedGap ? [datedGap.note] : []), ordinaryNotes[index], ...(index <= 5 ? [footprintErrorNote(areaId, name)] : [])],
       ...(areaId === 'san-polo' && eraId === 'c1729' ? { historicalNote: vitalbaHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === '1500' ? { historicalNote: montorioHousingNote } : {}),
       ...(areaId === 'giudecca' && eraId === 'c1729' ? {

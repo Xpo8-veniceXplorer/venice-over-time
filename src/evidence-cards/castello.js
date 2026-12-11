@@ -628,7 +628,7 @@ export default [
         grade: 'C',
         text: bi(
           'The 1722 engraving after Carlevarijs and Didier Descouens’s photograph of 15 May 2012 support the continuity of the west façade’s dressed stonework, including four Corinthian half-columns, the projecting main cornice and three lower openings: a central round-arched portal and two rectangular side openings. The sample point lies on the north wing beside Calle del Te Deum, about 40 m from the west façade. Austrian cadastral sheet III (1838–1846 series) supports the wing and courtyard layout at block scale.',
-          'L’incisione del 1722 da Carlevarijs e la fotografia di Didier Descouens del 15 maggio 2012 suggeriscono la continuità della facciata occidentale in pietra lavorata, con quattro semicolonne corinzie, il cornicione principale aggettante e tre aperture inferiori: un portale centrale a tutto sesto e due aperture laterali rettangolari. Il punto campionato ricade nell’ala nord presso Calle del Te Deum, a circa 40 m dalla facciata occidentale. Il foglio III del catasto austriaco (serie 1838–1846) documenta la disposizione dell’ala e del cortile alla scala dell’isolato.',
+          'L’incisione del 1722 da Carlevarijs e la fotografia di Didier Descouens del 15 maggio 2012 sostengono la continuità della facciata occidentale in pietra lavorata, con quattro semicolonne corinzie, il cornicione principale aggettante e tre aperture inferiori: un portale centrale a tutto sesto e due aperture laterali rettangolari. Il punto campionato ricade nell’ala nord presso Calle del Te Deum, a circa 40 m dalla facciata occidentale. Il foglio III del catasto austriaco (serie 1838–1846) documenta la disposizione dell’ala e del cortile alla scala dell’isolato.',
         ),
       },
       {

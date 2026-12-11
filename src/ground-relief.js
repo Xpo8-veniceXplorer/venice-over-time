@@ -40,6 +40,40 @@ export function prismShadow(rings, top, out, base = 0) {
   }
 }
 
+/**
+ * The parts of a shadow's triangles that lie on ground at `level`, cut into pieces at most `piece`
+ * metres across. On the relief a shadow laid flat at its prism's height would float over lower
+ * ground, such as the water beyond a quay.
+ * @param {number[]} triangles Flat x, y, z positions in metres, three per vertex.
+ * @param {(point: number[]) => number} ground The ground's height at an [x, y] point.
+ * @param {number} level @param {number} [piece]
+ * @returns {number[]}
+ */
+export function shadowOnGround(triangles, ground, level, piece = 1) {
+  /** @type {number[]} */
+  const kept = []
+  const pending = []
+  for (let i = 0; i < triangles.length; i += 9) pending.push(triangles.slice(i, i + 9))
+  while (pending.length) {
+    const triangle = pending.pop()
+    const lengths = [0, 3, 6].map(a => Math.hypot(triangle[(a + 3) % 9] - triangle[a], triangle[(a + 4) % 9] - triangle[a + 1]))
+    const longest = lengths.indexOf(Math.max(...lengths))
+    if (lengths[longest] > piece) {
+      // Halve the longest edge: each half keeps the triangle's winding.
+      const [a, b] = [longest * 3, (longest * 3 + 3) % 9]
+      const middle = [0, 1, 2].map(k => (triangle[a + k] + triangle[b + k]) / 2)
+      const first = triangle.slice()
+      const second = triangle.slice()
+      first.splice(b, 3, ...middle)
+      second.splice(a, 3, ...middle)
+      pending.push(first, second)
+    } else if ([0, 3, 6].every(a => Math.abs(ground([triangle[a], triangle[a + 1]]) - level) <= 0.25)) {
+      kept.push(...triangle)
+    }
+  }
+  return kept
+}
+
 /** Flattens a mesh onto the ground along the key light. */
 export const planarShadow = new Matrix4().set(
   1, 0, shadowStep[0], 0,
@@ -427,9 +461,13 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
  * @param {Caster[]} casters
  * @param {(ring: number[][]) => number} [ground] The height of the ground under an outer ring, where
  *   the extrusions stand on relief. Each shadow falls on that ground.
+ * @param {(lngLat: number[]) => number} [groundAt] The relief's height at a point. Each shadow keeps
+ *   only the ground at its prism's height (shadowOnGround).
  */
-export function attachGroundShadows(map, scene, origin, scale, casters, ground) {
+export function attachGroundShadows(map, scene, origin, scale, casters, ground, groundAt) {
   const material = shadowMaterial()
+  const fromLocal = (/** @type {number[]} */ [x, y]) => [(origin.x + x * scale) * 360 - 180,
+    Math.atan(Math.sinh(Math.PI * (1 - 2 * (origin.y - y * scale)))) * 180 / Math.PI]
   return attachTiles(map, scene, origin, scale, {
     casters, material, renderOrder: -10,
     active(zoom) {
@@ -442,10 +480,12 @@ export function attachGroundShadows(map, scene, origin, scale, casters, ground) 
         const base = Number(properties.base) || 0
         if (!(top > base) || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
         for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
-          const start = positions.length
-          prismShadow(polygon.map(ring => ring.map(toLocal)), top, positions, base)
+          /** @type {number[]} */
+          const shadow = []
+          prismShadow(polygon.map(ring => ring.map(toLocal)), top, shadow, base)
           const lift = ground?.(polygon[0]) ?? 0
-          for (let z = start + 2; lift && z < positions.length; z += 3) positions[z] += lift
+          const kept = groundAt ? shadowOnGround(shadow, point => groundAt(fromLocal(point)), lift) : shadow
+          for (let i = 0; i < kept.length; i++) positions.push(i % 3 === 2 ? kept[i] + lift : kept[i])
         }
       }
     },

@@ -18,8 +18,7 @@ import { attachRoofscape } from './roofscape.js'
 import { attachBridgeDecks, attachGroundShadows, attachQuayWalls } from './ground-relief.js'
 import { bridge1500Forms } from './bridges-1500.js'
 import { attachSanSimeonFrontage } from './san-simeon-frontage.js'
-import { doganaC1729 } from './dogana-c1729.js'
-import { doganaEvidence } from './dogana-c1729-evidence.js'
+import { doganaFor } from './dogana-c1729.js'
 import { giustinianGateFor } from './giustinian-recanati-gate.js'
 import { attachGranaFrontage } from './grana-1913-frontage.js'
 import { attachDolfinFrontage } from './dolfin-frontage.js'
@@ -44,7 +43,8 @@ export function createPeriodSceneLayer({ eraId, grade, onBusy }) {
   if (balbi) landmarks.push(balbi)
   const pietaFrontage = grade ? undefined : pietaFrontageFor(eraId)
   if (pietaFrontage) landmarks.push(pietaFrontage)
-  if (!grade && eraId === doganaEvidence.edition) landmarks.push(doganaC1729)
+  const dogana = grade ? undefined : doganaFor(eraId)
+  if (dogana) landmarks.push(dogana)
   const gate = giustinianGateFor(eraId, grade)
   if (gate) landmarks.push(gate)
   return renderLandmarks(landmarks,

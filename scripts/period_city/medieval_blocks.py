@@ -239,6 +239,13 @@ def italian(number):
     return number.replace('.', ',')
 
 
+def del_percent(share):
+    """'del 12%', 'dell’8%' or 'dello 0%': the Italian article follows how the number is read."""
+    whole = int(float(share))
+    article = 'dello ' if float(share) == 0 else 'dell’' if whole in (1, 8, 11) or 80 <= whole <= 89 else 'del '
+    return f'{article}{italian(share)}%'
+
+
 def documented_record(rule, name):
     """The documented open ground near a parish church, with the share its plots were drawn from."""
     share = percent(rule['share'])
@@ -282,7 +289,7 @@ def setting_profiles(edition, mix):
                     en=f'The lot is drawn as an open plot, yard or garden from an assumed share of {open_share}% for this setting. '
                        'The research describes scattered settlement beyond the parish cores and houses sparse on newly reclaimed '
                        'lots. No source gives a share, so it is a modeling assumption.',
-                    it=f'Il lotto è disegnato libero, come terreno, corte od orto, secondo una quota ipotizzata del {italian(open_share)}% '
+                    it=f'Il lotto è disegnato libero, come terreno, corte od orto, secondo una quota ipotizzata {del_percent(open_share)} '
                        'per questo ambito. La ricerca descrive un abitato rado oltre i nuclei parrocchiali e case rade sui lotti '
                        'appena bonificati. Nessuna fonte indica la quota, che è quindi un’ipotesi di modello.'),
                 date=dict(

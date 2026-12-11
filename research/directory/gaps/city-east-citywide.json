@@ -721,24 +721,24 @@
     "status": "source",
     "work": {
       "priority": 7,
-      "checked": "2026-12-09",
+      "checked": "2026-12-10",
       "result": {
-        "en": "The sampled-wall check follows each surviving wall to its named CTRN eaves record. Agreement measures transfer into the map. Historical persistence and independent vertical accuracy require separate observations.",
-        "it": "Il controllo dei muri campionati risale per ciascun muro rimasto alla gronda CTRN identificata. La concordanza misura il trasferimento nella mappa. La persistenza storica e la precisione altimetrica indipendente richiedono osservazioni distinte."
+        "en": "On 10 December 2026, 233 of 322 sampled 1997 walls and 585 of 662 Today walls match their named CTRN eaves. The other 89 and 77 publish their height at C under the inferred method their cards name. Of these, 100 have no record within 1.5 m or only records centred in neighbours, 50 have an unattached record nearby, 10 are tall parts that keep their tag, two are kept walls, three have records of their own and one 1997 wall follows an inconclusive aerial check.",
+        "it": "Al 10 dicembre 2026, 233 dei 322 muri campionati del 1997 e 585 dei 662 di Oggi coincidono con la gronda CTRN indicata. Gli altri 89 e 77 pubblicano l’altezza al grado C con il metodo dedotto che le loro schede nominano. Di questi, 100 non hanno record entro 1,5 m o solo record centrati nei vicini, 50 hanno vicino un record non attribuito, 10 sono parti alte che conservano l’attributo, due sono muri conservati, tre hanno record propri e un muro del 1997 segue una verifica aerea non risolutiva."
       },
       "next": {
-        "en": "For walls without a link, obtain the original survey unit or a dated measured elevation. For 1997, verify persistence before carrying a later elevation back.",
-        "it": "Per i muri senza collegamento, reperire l’unità di rilievo originaria o una quota misurata e datata. Per il 1997 verificare la persistenza prima di retrodatare una quota successiva."
+        "en": "For 1997, verify persistence before carrying a later elevation back. Settle whether a non-tower part tagged at least 20 m should take the CTRN records centred in it, with the San Marco review, and obtain full CTRN outlines to place the unattached records.",
+        "it": "Per il 1997 verificare la persistenza prima di retrodatare una quota successiva. Decidere con la revisione di San Marco se una parte alta almeno 20 m che non è una torre debba prendere i record CTRN centrati in essa, e reperire le sagome CTRN complete per collocare i record non attribuiti."
       },
       "request": "23-mase-pst-lidar-cells"
     },
     "text": {
-      "en": "Some sampled walls in 1997 and Today still lack a linked survey elevation. For 1997, a later survey also needs dated evidence that the building and its height persisted.",
-      "it": "Alcuni muri campionati nel 1997 e in Oggi sono ancora privi di una quota di rilievo collegata. Per il 1997 servono anche fonti datate che confermino la persistenza dell’edificio e della sua altezza fino al rilievo successivo."
+      "en": "Every sampled wall in 1997 and Today without a linked survey elevation now publishes a grade-C height that names its method. For 1997, a later survey still needs dated evidence that the building and its height persisted. Two rules leave nearby survey records unused: a tall part keeps its tag over the records centred in it, and a record centred in a lane, court or on a shared wall attaches to nothing.",
+      "it": "Ogni muro campionato del 1997 e di Oggi privo di una quota di rilievo collegata pubblica ora un’altezza di grado C che ne nomina il metodo. Per il 1997 un rilievo successivo richiede ancora fonti datate che confermino la persistenza dell’edificio e della sua altezza. Due regole lasciano inutilizzati record vicini: una parte alta conserva l’attributo sui record centrati in essa, e un record centrato in una calle, in una corte o su un muro comune non si collega a nulla."
     },
     "settle": {
-      "en": "A survey height linked to each sampled wall, or a grade that states what the evidence supports.",
-      "it": "Un’altezza di rilievo collegata a ciascun muro campionato, o un grado che dichiari ciò che le fonti sostengono."
+      "en": "Dated evidence of persistence for the 1997 sample, and full CTRN outlines or a reviewed decision for the two rules.",
+      "it": "Fonti datate sulla persistenza per il campione del 1997, e sagome CTRN complete o una decisione rivista sulle due regole."
     },
     "notes": [
       "research/notes/city/city-survey-evidence.md",
@@ -779,12 +779,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "The heights carried back to 1846–1913 from the CTRN survey and from the 1808 storey estimates have not been checked against dated photographs across the sample. Survey age, frontage persistence and independent vertical accuracy remain open for historical review.",
-      "it": "Le altezze riportate indietro al 1846–1913 dal rilievo CTRN e dalle stime di piani del 1808 non sono state confrontate con fotografie datate su tutto il campione. Età del rilievo, persistenza dei fronti e precisione altimetrica indipendente restano aperte alla verifica storica."
+      "en": "Of the heights carried back to 1846–1913 from the CTRN survey, the 1808 storey estimates and the storey rule, 21 sampled rows on 18 walls have been compared with dated views. Thirteen rows on 12 walls rest on photographs, judged by height to within one ordinary storey, and eight on Ongania’s 1890 engraved panorama. Eleven of the photographed walls, in five areas, have a photograph dated before the edition’s next date, one of them on the Giudecca and none in Cannaregio or Santa Croce, short of the 30 sought. Three fail: Palazzi Minotto and Barbarigo and Palazzo Bembo are drawn 4.8 m and 9.6 m below their photographed fronts, and the Giudecca fondamenta row west of the Redentore about 4 m above its two- and three-storey houses. Their corrections wait for a bake wave. The Prigioni Nuove pass by height and stay a D placeholder.",
+      "it": "Delle altezze riportate indietro al 1846–1913 dal rilievo CTRN, dalle stime di piani del 1808 e dalla regola dei piani, 21 righe campionate su 18 muri sono state confrontate con vedute datate. Tredici righe su 12 muri si basano su fotografie, giudicate per altezza entro un piano ordinario, e otto sul panorama inciso di Ongania del 1890. Undici dei muri fotografati, in cinque aree, hanno una fotografia datata prima dell’edizione successiva, uno sulla Giudecca e nessuno a Cannaregio o a Santa Croce, meno dei 30 cercati. Tre non sono superati: i palazzi Minotto e Barbarigo e palazzo Bembo sono disegnati 4,8 m e 9,6 m sotto i fronti fotografati, e la fila della fondamenta della Giudecca a ovest del Redentore circa 4 m sopra le sue case di due e tre piani. Le loro correzioni attendono una tornata di cottura. Le Prigioni Nuove sono superate per altezza e restano un valore provvisorio di grado D."
     },
     "settle": {
-      "en": "A comparison of the sampled carried-back heights with dated photographs, to within one storey.",
-      "it": "Un confronto delle altezze campionate riportate indietro con fotografie datate, con uno scarto massimo di un piano."
+      "en": "Dated photographs of at least 30 sampled walls across the seven areas, two of them on the Giudecca, compared by height to within one storey, and a bake that applies the corrections the failing rows record.",
+      "it": "Fotografie datate di almeno 30 muri campionati nelle sette aree, due dei quali sulla Giudecca, confrontate per altezza con uno scarto massimo di un piano, e una cottura che applichi le correzioni registrate dalle righe non superate."
     },
     "notes": [
       "research/notes/city/city-survey-evidence.md",
@@ -887,8 +887,8 @@
     ],
     "status": "source",
     "text": {
-      "en": "Twelve demolitions of churches and an oratory after 1808, among them San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
-      "it": "Dodici demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, San Mattio, Santa Maria in Broglio, San Severo, Sant’Angelo, Santa Ternita, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
+      "en": "Nine demolitions of churches and an oratory after 1808, among them San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
+      "it": "Nove demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
     },
     "settle": {
       "en": "A primary record or a second independent source for each demolition date.",
@@ -1150,30 +1150,6 @@
     "notes": [
       "research/notes/city/event-sources-audit.md",
       "research/notes/city/period-city-events.md"
-    ]
-  },
-  {
-    "id": "city-east-scalzi-iron-bridge",
-    "areaEditions": [
-      "cannaregio/1846",
-      "cannaregio/c1863",
-      "santa-croce/1846",
-      "santa-croce/c1863"
-    ],
-    "places": [
-      "ponte-degli-scalzi"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The 1858 date of the iron bridge at the Scalzi rests on a single source: other pages repeat the same catalogue, and Tassini (1872) gives nothing.",
-      "it": "La data del 1858 del ponte di ferro agli Scalzi si basa su una sola fonte: altre pagine ripetono lo stesso catalogo, e Tassini (1872) non dice nulla."
-    },
-    "settle": {
-      "en": "A primary record or an independent second source for the bridge’s construction.",
-      "it": "Un documento primario o una seconda fonte indipendente per la costruzione del ponte."
-    },
-    "notes": [
-      "research/notes/city/event-sources-audit.md"
     ]
   }
 ]

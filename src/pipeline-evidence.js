@@ -1,10 +1,9 @@
 // Evidence for walls baked from the citywide pipelines (scripts/period_city/bake.py).
 // Each wall carries its six attribute grades and an evidence key into research/data/period-city/tile-evidence.json.
 import table from '../research/data/period-city/tile-evidence.json' with { type: 'json' }
-import citySourceChecks from '../research/directory/sources/city-source-checks.json' with { type: 'json' }
 import arsenale from '../research/data/district-work/castello-arsenale-precinct.json' with { type: 'json' }
 import { evidenceAttributes } from './evidence-editions.js'
-import { corroborationIds, eventCorroboration } from './event-corroboration.js'
+import { eventSourceIds, eventStatus, uniqueLinks } from './event-citations.js'
 import { addReference, bilingual as bi } from './evidence-sources.js'
 
 /** @typedef {{ en: string, it: string }} Localized */
@@ -27,32 +26,17 @@ const formosaDrum = {
 for (const [id, { title, url }] of Object.entries(table.references)) {
   addReference(id, title.en, '', url, { title: bi(title.en, title.it) })
 }
-// A date row that cites an event's source cites its corroboration beside it (src/event-corroboration.js).
-const corroborated = new Map(Object.keys(eventCorroboration).map(id => ['period-city-event-' + id, corroborationIds(id)]))
-// The bake cites an event's first secondary source. Santa Maria della Fava's revision dates the new church only to the early
-// eighteenth century, so its date row and dated change also cite the account that gives 1705–1715
-// (public/reviews/district-audits/castello-c1729-independent-final-recheck-i7.json).
-const datedBy = new Map([['period-city-event-santa-maria-della-fava-rebuilt', [addReference('santa-maria-della-fava-corner-1758',
-  'Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 92', '',
-  'https://archive.org/details/notiziestoriched00corn/page/n139/mode/1up')]],
-  ['period-city-event-santa-maria-nova-demolished', [
-    addReference('santa-maria-nova-tassini', 'Giuseppe Tassini, Curiosità veneziane (1872), S. Maria Nova (Campo)', '',
-      'https://archive.org/details/bub_gb_O6jAykzH6-sC'),
-    addReference('santa-maria-nova-levi', 'Cesare Augusto Levi, I campanili di Venezia (1890), §124, p. 81', '',
-      'https://archive.org/details/icampanilidivene00levi/page/n82/mode/1up'),
-  ]],
-])
+// A row that cites an event cites every linked source of it, in the order of the event list (src/event-citations.js).
+const eventSources = new Map(Object.entries(table.events).map(([id, event]) => ['period-city-event-' + id,
+  eventSourceIds(id, event.sources, 'primaryRecord' in event ? event.primaryRecord : undefined)]))
 /** @param {string[]} ids */
-const withCorroboration = ids => ids.flatMap(id => [id, ...(corroborated.get(id) ?? []), ...(datedBy.get(id) ?? [])])
+const withEventSources = ids => uniqueLinks(ids.flatMap(id => eventSources.get(id) ?? [id]))
 const events = Object.fromEntries(Object.entries(table.events).map(([id, event]) => {
-  const reuse = citySourceChecks.find(source => source.url === event.source.url)?.reuse
-  const sourceId = addReference('period-city-event-' + id, event.source.title, '', event.source.url, reuse ? { rights: reuse } : {})
   const range = event.earliest === event.latest ? String(event.earliest) : `${event.earliest}–${event.latest}`
-  const corroboration = corroborated.get(sourceId) ?? []
   return [id, {
     id: 'period-city-' + id, earliest: event.earliest, latest: event.latest, title: event.title,
-    sourceIds: [sourceId, ...corroboration, ...(datedBy.get(sourceId) ?? [])],
-    status: event.dateGrade === 'A' ? 'contemporary-record' : corroboration.length ? 'corroborated' : 'lead',
+    sourceIds: eventSources.get('period-city-event-' + id) ?? [],
+    status: eventStatus(event.basis, !('primaryLinked' in event) || event.primaryLinked),
     note: event.note?.en && event.note.it && event.note.en !== event.note.it ? event.note : bi(`The dated event list places this change in ${range}, with date grade ${event.dateGrade}. The atlas applies it to the editions after that date.`,
       `L’elenco degli eventi datati colloca questa trasformazione nel ${range}, con grado della data ${event.dateGrade}. L’atlante la applica alle edizioni successive.`),
   }]
@@ -69,6 +53,8 @@ const forms = {
   block: bi('Roof unit of a block carried back from the 1808 cadastre', 'Unità di tetto di un isolato desunto dal catasto del 1808'),
   'block-group': bi('Block traced from a period source', 'Isolato da un tracciato d’epoca'),
   typology: bi('Ordinary building, height from the storey rule', 'Edificio ordinario, altezza dalla regola dei piani'),
+  // A storey-rule wall whose height a dated photograph replaces (research/data/period-city/height-overrides.json).
+  photographed: bi('Ordinary building, height from a dated photograph', 'Edificio ordinario, altezza da una fotografia datata'),
   'kept-tall': bi('Church, tower or tall building kept from the modern outline', 'Chiesa, torre o edificio alto dalla sagoma moderna'),
   traced: bi('Lost building traced from period sources', 'Edificio scomparso ricostruito da fonti d’epoca'),
   vessel: bi('Vessel drawn as a plain hull', 'Imbarcazione disegnata come scafo semplice'),
@@ -108,7 +94,7 @@ export function pipelineEvidence(properties, base) {
   const today = properties.height_source === 'period-city-today'
   const attributes = Object.fromEntries(evidenceAttributes.map(attribute => [attribute, {
     grade: String(properties[attribute + '_grade'] ?? base.attributes[attribute].grade),
-    sourceIds: withCorroboration(record.sources[attribute] ?? []),
+    sourceIds: withEventSources(record.sources[attribute] ?? []),
     note: record.notes?.[attribute] ?? (today && attribute !== 'height' ? todayOutline : note),
   }]))
   const openRoof = ['city-1997', 'city-today'].includes(record.kind) ? arsenaleRoofs.get(String(properties.building_id)) : undefined
@@ -138,6 +124,6 @@ export function pipelineEvidence(properties, base) {
   const dated = String(properties.event_ids ?? '').split(',').filter(id => Object.hasOwn(events, id)).map(id => events[id])
   return {
     ...base, ordinaryReview: false, form: forms[/** @type {keyof typeof forms} */ (record.kind)] ?? base.form, note, attributes,
-    sourceIds: [...new Set(withCorroboration(Object.values(record.sources).flat()))], events: [...base.events, ...dated],
+    sourceIds: [...new Set(withEventSources(Object.values(record.sources).flat()))], events: [...base.events, ...dated],
   }
 }

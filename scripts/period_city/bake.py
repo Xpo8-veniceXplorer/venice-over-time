@@ -125,6 +125,8 @@ REGISTRY = {
     'barbari-1500-marcuola-frontage': '1500', 'wood': '1500',
     'ughi-c1729': 'c1729', 'c1729': 'c1729', 'rialto-ughi': 'c1729', 'sp1729-ughi': 'c1729',
     'ughi-c1729-santa-croce-blocks': 'c1729',
+    # The Baedeker plan of 1913, which the Stazione Marittima cut cites (EVENT_CUTS).
+    '1913': '1913',
     'epfl-1808-dorsoduro-block-controls': 'cadastre-1808', 'epfl-1808-marcuola-frontage-control': 'cadastre-1808',
     'epfl-1808-santa-croce-block-controls': 'cadastre-1808', 'sp1729-epfl': 'cadastre-1808', 'cadoro-epfl': 'cadastre-1808',
     'osm': 'today', 'cadoro-osm': 'today', 'osm-giudecca-controls': 'today',
@@ -266,6 +268,10 @@ def church_entry(site, identifier, edition):
 def comma(value):
     return f'{value:g}'.replace('.', ',')
 
+def il_percent(share):
+    """'il 12%' or 'l’87%': the Italian article follows how the number is read."""
+    return ('l’' if share in (1, 8, 11) or 80 <= share <= 89 else 'il ') + f'{share}%'
+
 
 def levi_page(row):
     """One reference per scanned leaf, shared by towers described on the same page."""
@@ -371,7 +377,7 @@ def roof_note(entry):
         share = round(100 * roof['recordShare'])
         en += (f'CTRN survey record {entry["sourceId"]}, centred in the part with {share}% of it inside, gives eaves of '
                f'{height:g} m, so the wall stands at the eaves and the tagged roof rises above it.')
-        it += (f'Il record {entry["sourceId"]} del rilievo CTRN, centrato nella parte e per il {share}% al suo interno, dà '
+        it += (f'Il record {entry["sourceId"]} del rilievo CTRN, centrato nella parte e per {il_percent(share)} al suo interno, dà '
                f'una gronda di {comma(height)} m: il muro sta alla gronda e il tetto indicato sale sopra di essa.')
     else:
         en += (f'No survey record measures the part on its own, so the wall stands at the tagged height less the roof, '
@@ -576,6 +582,9 @@ class Context:
         self.institutional = {gid: sorted(values & INSTITUTIONAL.keys()) for gid, values in qualities.items()
                               if values & INSTITUTIONAL.keys() and gid not in self.religious}
         areas = json.loads((ROOT / 'research/data/production-areas.geojson').read_text())['features']
+        # The plans of the landmark models that each edition draws, which scripts/city-geography.py sets
+        # (research/data/period-city/landmark-cutouts.json).
+        self.landmark_models = {}
         self.coverage = union_all([project(shape(item['geometry'])) for item in areas
                                    if item['properties']['name'] in SESTIERI])
         self.san_giorgio = union_all([project(shape(item['geometry'])) for item in areas
@@ -603,17 +612,40 @@ class Context:
         return set(self.events[event_id]['effect'][state])
 
 
-def cited(event):
-    """The record an event cites: its primary record, or the first secondary source with a link if that has none."""
-    return next(record for record in [event.get('primaryRecord'), *event['secondarySources']] if record and record.get('url'))
+def linked_sources(event):
+    """The records an event's card cites: its primary record if it has a link, then every secondary source with a link,
+    in the order of the event list (research/data/period-city/events.json)."""
+    return [dict(title=record['title'], url=record['url'])
+            for record in [event.get('primaryRecord'), *event['secondarySources']] if record and record.get('url')]
+
+
+def basis(event):
+    """What an event's date rests on, under the dated-change rule (test/dated-change-rule.test.js): a primary record,
+    linked or not, two independent secondary sources with no corroboration pending, or neither yet."""
+    if event.get('primaryRecord'):
+        return 'primary'
+    independent = sum(1 for source in event['secondarySources'] if source.get('independent'))
+    return 'independent' if 'corroborationPending' not in event and independent >= 2 else 'pending'
+
+
+def primary_fields(event):
+    """Whether an event's primary record has a link, and the record itself where it has none: the card cites it by its
+    title and its note, which says who cites it and whether it was inspected, in English and Italian."""
+    record = event.get('primaryRecord')
+    if not record:
+        return {}
+    if record.get('url'):
+        return dict(primaryLinked=True)
+    if not isinstance(record['note'], dict):
+        raise ValueError(f'{event["id"]}: a primary record without a link needs its note in English and Italian')
+    return dict(primaryLinked=False, primaryRecord=dict(title=record['title'], note=record['note'], inspected=record['inspected']))
 
 
 def event_record(context, event_id, surface_id, kind, first, last, note):
     event = context.events[event_id]
-    primary = cited(event)
     return dict(id=surface_id, event=event_id, kind=kind, first=first, last=last, area=event['area'][0],
                 title=event['title'], earliest=event['earliest'], latest=event['latest'], dateGrade=event['dateGrade'],
-                source=dict(title=primary['title'], url=primary['url']), note=note)
+                sources=linked_sources(event), basis=basis(event), **primary_fields(event), note=note)
 
 
 def event_surfaces(context, surface):
@@ -803,11 +835,12 @@ class Evidence:
         return identifier
 
     def event(self, record):
-        primary = cited(record)
+        primary = record.get('primaryRecord') or {}
         self.events[record['id']] = dict(
             title=record['title'], earliest=record['earliest'], latest=record['latest'], dateGrade=record['dateGrade'],
             note={'en': record['dateNote'], 'it': record['dateNote']} if isinstance(record.get('dateNote'), str) else record.get('dateNote'),
-            source=dict(title=primary['title'], url=primary['url']), inspected=bool(primary.get('inspected')))
+            sources=linked_sources(record), basis=basis(record), **primary_fields(record),
+            inspected=bool(primary.get('url') and primary.get('inspected')))
         return record['id']
 
     def write(self, catalogue):
@@ -1043,7 +1076,7 @@ def modern_heights(buildings, bespoke, reviewed, special, carryback):
                     # An OpenStreetMap height that includes the roof gives way to the CTRN record covering the outline.
                     tagged, share, eaves = row['match']['taggedHeight'], round(100 * row['match']['coverShare']), row['height']
                     en = f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {row["sourceId"]}, which covers {share}% of the outline, gives eaves of {eaves:g} m, so the eaves are used. The survey dates from 2007 or earlier with later updates, so the measurement carried forward to Today is graded C.'
-                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
+                    it = (f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {row["sourceId"]} del rilievo CTRN, che copre {il_percent(share)} della sagoma, dà una gronda di {eaves:g} m, perciò si usa la gronda. Il rilievo risale al 2007 o prima, con aggiornamenti successivi: la misura riportata a oggi ha grado C.'
                           .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{eaves:g} m', f'{eaves:g} m'.replace('.', ',')))
                 roof = row.get('roof')
                 if roof:
@@ -1160,6 +1193,22 @@ DEMOLITION_SITES = {'granai-di-terranova-demolished': 180833795, 'santa-croce-ch
 # Where the present site polygon misses the demolished building, the 1808 Sommarioni name its parcels:
 # geometry 15982 "Chiesa di San Basilio" and 15983 "Campanile della Chiesa suddetta".
 DEMOLISHED_PARCELS = {'san-basilio-demolished': ('15982', '15983')}
+# The railway's own ground clears the 1808 houses lying mostly inside it, as the traced c. 1886 yard does for the first
+# station: the 1846 formation from the bridge's opening, and the c. 1863 yard that Ettling draws from its reclamation
+# (event ID -> the feature of its geometryRef; public/reviews/district-audits/continuity-route-2026-12.json,
+# port-railway-through-water-and-houses).
+RAIL_CLEARANCES = {'railway-bridge-1846': 'railway-1846', 'santa-lucia-rail-yard': 'cannaregio-santa-lucia-first-rail-yard'}
+# Ground that a dated event cleared, which cuts the parcels in its later editions like a street. In each edition the
+# card of each parcel it cuts takes a sentence, and its footprint cites the plan that shows the cut and that the sentence
+# names. scripts/city-geography.py adds them: event ID -> (geometry, {edition: {'en': ..., 'it': ..., 'plans': [...]}}).
+EVENT_CUTS = {}
+
+
+def cut_details(cited, edition):
+    """The sentences and plans, in an edition, of the event cuts a parcel cites (EVENT_CUTS)."""
+    return [EVENT_CUTS[event_id][1][edition] for event_id in sorted(cited & EVENT_CUTS.keys()) if edition in EVENT_CUTS[event_id][1]]
+
+
 STREET_CUTS = {'strada-nova-cut': ((163084742, 5), (744568914, 5), (639439410, 5)),
                'via-xxii-marzo-cut': ((465403738, 0), (1101581806, 4))}
 
@@ -1192,6 +1241,13 @@ STOREY_NOTES = {
         'Most of this outline stands on ground that the 1808 cadastre does not map as land, so no 1808 parcel replaces it.',
         'La sagoma ricade per lo più su un terreno che il catasto del 1808 non indica come terraferma: nessuna particella del 1808 la sostituisce.'),
 }
+
+
+def inside_model(context, geometry, edition):
+    """Whether a church, bell-tower or chapel parcel lies mostly inside a landmark model of the edition, which draws
+    that church, so none of the parcel stands (continuity-route-2026-12.json, circular-landmark-masks)."""
+    model = context.landmark_models.get(edition)
+    return model is not None and geometry.intersection(model).area >= 0.5 * geometry.area
 
 
 def church_remainders(parts):
@@ -1849,10 +1905,10 @@ class Carryback:
         block = edition in BLOCK_EDITIONS
         parcel = host['id'][len('roof-'):-len(host['block_id']) - 1] if block else host['id']
         record = 'roof unit carried back from the 1808 cadastre' if block else '1808 parcel'
-        record_it = 'unità di tetto desunta dal catasto del 1808' if block else 'particella del 1808'
+        record_it = 'l’unità di tetto desunta dal catasto del 1808' if block else 'la particella del 1808'
         note = {
             'en': f'This modern outline is kept for {kept_for[0]}, so it stands in place of the {record} that covers the largest part of it. Its height is that record’s estimate, and its roof, appearance and date are inferred as for that record.',
-            'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}, e sostituisce la {record_it} che ne copre la parte maggiore. L’altezza è la stima di quel record; copertura, aspetto e data sono dedotti come per quel record.',
+            'it': f'Questa sagoma moderna è mantenuta per {kept_for[1]}, e sostituisce {record_it} che ne copre la parte maggiore. L’altezza è la stima di quel record; copertura, aspetto e data sono dedotti come per quel record.',
         }
         sources = host['sources']
         values = grades({attribute: 'C' for attribute in ATTRIBUTES}, height=host['grades']['height'],
@@ -2194,11 +2250,18 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
     cannaregio = json.loads((ROOT / station['file']).read_text())['features']
     removals['santa-lucia-first-station'] = [project(shape(item['geometry'])) for item in cannaregio
                                              if item['properties']['id'] in station['ids']]
+    for event_id, feature_id in RAIL_CLEARANCES.items():
+        ref, = (ref for ref in context.events[event_id]['geometryRef'] if ref['type'] == 'repo' and feature_id in ref['ids'])
+        # The bake writes public/city/revisions.geojson, so it reads that file's features from this run.
+        items = periods if ref['file'] == 'public/city/revisions.geojson' else json.loads((ROOT / ref['file']).read_text())['features']
+        removals[event_id] = [project(make_valid(shape(item['geometry']))) for item in items
+                              if item['properties']['id'] == feature_id]
     for event_id in sites:
         removals[event_id] = [*removals.get(event_id, []), sites[event_id]]
     cuts = {event_id: union_all([context.way(way).buffer(width, cap_style='flat') if width else context.way(way)
                                  for way, width in ways]) for event_id, ways in STREET_CUTS.items()}
     cuts.update(cleared)
+    cuts.update({event_id: geometry for event_id, (geometry, *_) in EVENT_CUTS.items()})
     for event_id in [*removals, *cuts]:
         evidence.event(context.events[event_id])
 
@@ -2278,6 +2341,9 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                               if edition in context.slots(event_id, 'before'))
             if any(edition in context.slots(event_id, 'after') for event_id in removed[identifier]):
                 visible = None
+            elif religious and inside_model(context, geometry, edition):
+                dropped['landmarkModel'].add(identifier)
+                visible = None
             else:
                 tree = cutters[edition]
                 nearby = tree.geometries.take(tree.query(geometry, predicate='intersects'))
@@ -2304,7 +2370,8 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
                 if index is not None and rows[index][0] in carryback.today and area >= 0.8 * geometry.area and \
                         area >= 0.8 * rows[index][1].area:
                     standing[identifier][edition] = rows[index][0]
-            if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and (
+            if runs and runs[-1][1] == preceding(edition) and runs[-1][3] == cited and \
+                    cut_details(cited, edition) == cut_details(cited, runs[-1][1]) and (
                     (visible is None and runs[-1][2] is None) or
                     (visible is not None and runs[-1][2] is not None and visible.equals(runs[-1][2]))):
                 runs[-1] = (runs[-1][0], edition, runs[-1][2], cited)
@@ -2379,7 +2446,12 @@ def integrate_parcels(buildings, periods, context, carryback, masks, omitted, be
             } if remnant else note
             if remnant:
                 dropped['remnant'].add(identifier)
-            key = evidence.key('w', 'tower', text, sources) if gid in context.towers else evidence.key('p', 'parcel', text, sources)
+            details = cut_details(cited, first)
+            for detail in details:
+                text = {language: f'{text[language]} {detail[language]}' for language in text}
+            plans = sorted({plan for detail in details for plan in detail['plans']})
+            cut = dict(sources, footprint=[*sources['footprint'], *plans]) if plans else sources
+            key = evidence.key('w', 'tower', text, cut) if gid in context.towers else evidence.key('p', 'parcel', text, cut)
             for part in parts:
                 building(first, last, part, height, tone(identifier), identifier, part.representative_point(),
                          base=props.get('base', 0), wall_decimals=7, evidence_id=key, **common, **dated)
@@ -2515,6 +2587,10 @@ def integrate_blocks(buildings, periods, context, carryback, masks, omitted, bes
             if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and not omitted_churches.is_empty and \
                     parcel_shapes[parcel].intersection(omitted_churches).area >= 0.5 * parcel_areas[parcel]:
                 hidden[edition]['later-construction'] += 1
+                continue
+            if parcel in parcel_shapes and context.religious.get(geometry_id(parcel)) and \
+                    inside_model(context, parcel_shapes[parcel], edition):
+                hidden[edition]['landmark-model'] += 1
                 continue
             # A church parcel that lies mostly inside a present church standing as the earlier church stands with it.
             # Where the present outline stands in for the church, the parcel is that church, which the outline draws, so
