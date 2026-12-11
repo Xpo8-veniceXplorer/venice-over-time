@@ -20,9 +20,10 @@ const drumTop = 30
 // outline has them; the northern recess is only 1.2 m deep. The terrace over the narthex is at the mapped 13 m.
 const front = -28.4
 const terrace = 13
+// Each recess value is the westmost point of the recess's back across its door, as the backs are slanted.
 const portals = [
-  { y: -15.95, width: 5.5, recess: -25.3, depth: 3 }, { y: -8.1, width: 6.2, recess: -25.25, depth: 3 },
-  { y: 2.8, width: 9.0, recess: -25.4, depth: 3 }, { y: 13.45, width: 6.1, recess: -25.8, depth: 3 },
+  { y: -15.95, width: 5.5, recess: -25.55, depth: 3 }, { y: -8.1, width: 6.2, recess: -25.25, depth: 3 },
+  { y: 2.8, width: 9.0, recess: -25.6, depth: 3 }, { y: 13.45, width: 6.1, recess: -25.8, depth: 3 },
   { y: 21.1, width: 4.6, recess: -25.95, depth: 1.2 },
 ]
 // Pinnacles stand between the upper arches and at both ends.

@@ -80,14 +80,26 @@ test('the palace’s lattice and windows lie on the face of both Gothic fronts',
   }
 })
 
-test('the Basilica’s portals stand in front of their mapped recesses', () => {
+test('the Basilica’s portals stand in front of their mapped recesses across their doors', () => {
   const model = landmarkDefinitions('today').find(({ id }) => id === basilicaId).build(false)
   model.updateMatrixWorld(true)
-  // The back of each recess in the mapped outline, from south to north.
-  for (const [y, back] of [[-15.95, -25.2], [-8.1, -25.13], [2.8, -25.3], [13.45, -25.71], [21.1, -25.9]]) {
-    const door = hit(model, [-40, y, 1.5], [1, 0, 0])
-    assert.equal(door.object.material.name, 'landmark-ink', `portal at ${y}`)
-    assert.ok(door.point.x < back, `portal at ${y} stands at ${door.point.x}`)
+  // The back of each recess in the mapped outline (OpenStreetMap way 138800932 in the model's frame), south to north.
+  const backs = [[[-26.26, -18.91], [-25.17, -16.61], [-25.28, -13.96], [-26.26, -12.81]], [[-24.99, -11.43], [-25.27, -4.81]],
+    [[-26.19, -1.93], [-25.09, 0.37], [-25.6, 6.18], [-26.98, 7.45]], [[-25.77, 10.16], [-25.65, 16.66]],
+    [[-27.03, 17.93], [-25.88, 18.9], [-25.93, 23.28], [-27.31, 24.55]]]
+  const back = (line, y) => {
+    for (let i = 1; i < line.length; i++) {
+      const [[x0, y0], [x1, y1]] = [line[i - 1], line[i]]
+      if (y >= y0 && y <= y1) return x0 + (x1 - x0) * (y - y0) / (y1 - y0)
+    }
+    throw new RangeError(`${y} is outside the recess`)
+  }
+  for (const [i, [y, half]] of [[-15.95, 1.375], [-8.1, 1.55], [2.8, 2.25], [13.45, 1.525], [21.1, 1.15]].entries()) {
+    for (const edge of [y - half * 0.95, y, y + half * 0.95]) {
+      const door = hit(model, [-40, edge, 1.5], [1, 0, 0])
+      assert.equal(door.object.material.name, 'landmark-ink', `portal at ${edge}`)
+      assert.ok(door.point.x < back(backs[i], edge) - 0.05, `portal at ${edge} stands at ${door.point.x}`)
+    }
   }
 })
 
@@ -111,21 +123,33 @@ test('roof masks apply in order: the Loggetta goes, the upper west front gives w
 
 test('the shipped San Marco roofs lose the old dome caps, upper west front roof and Loggetta roof', () => {
   const index = JSON.parse(readFileSync(new URL('../public/roofscape/index.json', import.meta.url), 'utf8'))
-  for (const edition of [0, 6, 7]) {
-    let removed = 0
+  // Faces each mask removes, by edition: the Loggetta's roof (tiled only in 1997 and Today), the upper west front's
+  // and the dome caps.
+  const expected = { 0: [false, true, true], 6: [true, true, true], 7: [true, true, true] }
+  for (const [edition, removes] of Object.entries(expected).map(([key, value]) => [Number(key), value])) {
+    const removed = [0, 0, 0]
     for (const [name, x, y] of index.chunks.filter(([id]) => ['0_-540', '0_0'].includes(id))) {
       const data = JSON.parse(gunzipSync(readFileSync(new URL(`../public/roofscape/${name}.json.gz`, import.meta.url))).toString())
       const masks = chunkRoofMasks(index.origin, x, y)
-      const before = roofscapeBuffers(data, edition, index.quantization).positions
-      const after = roofscapeBuffers(data, edition, index.quantization, masks).positions
-      removed += (before.length - after.length) / 9
-      for (let i = 0; i < after.length; i += 9) {
-        const [cx, cy, cz] = [0, 1, 2].map(axis => (after[i + axis] + after[i + 3 + axis] + after[i + 6 + axis]) / 3)
-        const mask = masks.find(({ ring }) => insideRing(cx, cy, ring))
-        assert.ok(!mask || cz <= mask.dropAbove, `${name} edition ${edition}: roof at ${cz.toFixed(1)} m stays inside a model`)
+      const rings = roofMasks.map(({ ring }) => masks.find(mask => mask.dropAbove === roofMasks.find(item => item.ring === ring).dropAbove))
+      const faces = positions => {
+        const found = []
+        for (let i = 0; i < positions.length; i += 9) {
+          const [cx, cy, cz] = [0, 1, 2].map(axis => (positions[i + axis] + positions[i + 3 + axis] + positions[i + 6 + axis]) / 3)
+          found.push({ z: cz, mask: rings.findIndex(mask => mask && insideRing(cx, cy, mask.ring)) })
+        }
+        return found
+      }
+      const before = faces(roofscapeBuffers(data, edition, index.quantization).positions)
+      const after = faces(roofscapeBuffers(data, edition, index.quantization, masks).positions)
+      for (const { z, mask } of after) {
+        assert.ok(mask < 0 || z <= roofMasks[mask].dropAbove, `${name} edition ${edition}: roof at ${z.toFixed(1)} m stays inside a model`)
+      }
+      for (const [i] of roofMasks.entries()) {
+        removed[i] += before.filter(({ z, mask }) => mask === i && z > roofMasks[i].dropAbove).length
       }
     }
-    assert.ok(removed > 20, `edition ${edition}: ${removed} faces removed`)
+    assert.deepEqual(removed.map(count => count > 0), removes, `edition ${edition}: ${removed} faces removed`)
   }
 })
 
