@@ -37,8 +37,8 @@
       "it": "Il proprietario ha riferito il 10 dicembre di aver ricevuto il nulla osta per i fogli urbani. Restano da depositare nell’azione 1 l’atto rilasciato, la data e gli estremi, la dicitura di credito e gli usi ammessi. La procedura generale dell’archivio non precisa i fogli o i derivati compresi nel singolo atto."
     },
     "settle": {
-      "en": "File the issued reference, date, exact credit and any fee or restriction for each permitted city-sheet use under action 1. Confirm the agreement against the Dorsoduro IV and IX entries in rights item 5.",
-      "it": "Registrare nell’azione 1 gli estremi, la data, il credito esatto e gli eventuali canoni o vincoli per ogni uso dei fogli urbani. Confrontare l’atto con le voci Dorsoduro IV e IX al punto 5 dei diritti."
+      "en": "The archive’s written clearance for each proposed use, with its credit line and any fee.",
+      "it": "Il nulla osta scritto dell’archivio per ciascun uso previsto, con la dicitura di credito e l’eventuale canone."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -69,8 +69,8 @@
       "it": "Il catalogo ASVe descrive la serie 006 come fogli napoleonici aggiornati con allegati e rettifiche. L’intervallo di catalogo è 1838–1846; la data di copia, rettifica o attivazione può differire da quella del rilievo sottostante. L’azione umana 1 registra una risposta sugli usi, senza cronologia dei singoli rilievi."
     },
     "settle": {
-      "en": "Obtain the archive’s dating by sheet identifier for groups 0–7, distinguishing the underlying survey and every revision. Start with Cannaregio VIII, Dorsoduro IV and IX and the sheets used in the residual register.",
-      "it": "Acquisire dall’archivio le date per identificativo di foglio dei gruppi 0–7, distinguendo rilievo e rettifiche. Iniziare da Cannaregio VIII, Dorsoduro IV e IX e dai fogli usati nel registro dei residui."
+      "en": "The survey and correction dates of each sheet, supplied by the archive in reply to the same enquiry as the clearance.",
+      "it": "Le date di rilevamento e di rettifica di ciascun foglio, fornite dall’archivio in risposta alla stessa richiesta del nulla osta."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -615,8 +615,8 @@
       "it": "Il WMS del Veneto elenca ora ortofoto_agea_2024 con gli strati integrale e di sintesi. Un GetMap a 12,333–12,341 E, 45,435–45,441 N ha restituito un JPEG di 1.024 × 768. GetFeatureInfo nello stesso punto ha dato RGB e alfa sullo strato di sintesi, senza data di ripresa o licenza. Il mosaico nazionale AGEA del 2024 restituisce la tessera 128134 a 20 cm in un punto di Venezia. Restano aperti le date di ripresa, la corrispondenza con il mosaico regionale, il campionamento delle coperture e le condizioni per pubblicare i colori derivati."
     },
     "settle": {
-      "en": "Find the regional AGEA 2024 flight index and data-specific terms, then sample the full-resolution layer against the Today roof masks using period-palettes.py. File its date range, output and provenance in the bake wave.",
-      "it": "Individuare l’indice di volo AGEA 2024 e le condizioni specifiche regionali, poi campionare lo strato integrale con le maschere dei tetti attuali tramite period-palettes.py. Registrare intervallo di ripresa, risultati e provenienza nella ricostruzione."
+      "en": "A rerun of the palette script on the 2024 layer from a network the regional service accepts, with its flight dates and terms recorded.",
+      "it": "Una nuova esecuzione dello script delle tavolozze sullo strato del 2024 da una rete accettata dal servizio regionale, con date di volo e condizioni registrate."
     },
     "holder": "Regione del Veneto",
     "notes": [
