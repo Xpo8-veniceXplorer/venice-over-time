@@ -186,8 +186,15 @@ surface('san-michele-lagoon-before-cemetery', 'water', 0, 1, project(Polygon([
     (12.344308, 45.445514), (12.344115, 45.445628), (12.344082, 45.445601), (12.342966, 45.446265),
 ])).difference(san_michele_precinct).difference(san_cristoforo_islet), True)
 build_masks.append((0, 1, san_cristoforo_islet))
-# The Cappella Emiliani at the island's tip was begun in 1528, so the 1500 edition leaves it out.
-CAPPELLA_EMILIANI = {'osm-8150536582-54b7228d737b5d5e', 'osm-8150536652-d7357b9f75e0f0ff'}
+# The 1500 edition keeps the church, its campanile and the fifteenth-century first cloister. It leaves out the Cappella
+# Emiliani at the island's tip, begun in 1528, and the ranges south of the first cloister: the city's leaflet dates the
+# monastery on that side to 1501–1575, with the second cloister of 1501–1520 (san-michele-lagoon-before-cemetery).
+SAN_MICHELE_AFTER_1500 = {
+    'osm-8150536582-54b7228d737b5d5e', 'osm-8150536652-d7357b9f75e0f0ff',  # Cappella Emiliani
+    'osm-1388412070-5c35bf531d87dd6e', 'osm-8150536480-d37aade982150070', 'osm-8150536480-2dfc58108e3464f0',
+    'osm-1388412070-c6ecb7d12b08444f', 'osm-1388004650-a040e49b9bc9869d', 'osm-1388004650-673db107a0a2c1d2',
+    'osm-1388004650-845c3439e3918ad1', 'osm-8156659820-213b481d5c404eee',
+}
 surface('santelena-parade-ground', 'reclaimed', 4, 5, polygon([
     (59.09, 30.48), (61.5, 30.66), (63.51, 30.56), (64.16, 29.59),
     (64.11, 27.97), (62.62, 26.6), (59.24, 27.21), (58.8, 27.55),
@@ -1953,7 +1960,7 @@ if __name__ == '__main__':
     pescheria_1997()
     # Frozen San Marco 1913 draw 29. The theatre replaced the garden in the 1950s.
     omit_stock({'osm-19269730-b85da4625c20c8c0'}, 5)
-    omit_stock(CAPPELLA_EMILIANI, 0)
+    omit_stock(SAN_MICHELE_AFTER_1500, 0)
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
     # Giudecca stock that the final reviews found on open ground in an edition's registered plan.

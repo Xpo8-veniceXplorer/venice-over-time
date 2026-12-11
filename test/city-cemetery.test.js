@@ -82,8 +82,9 @@ test('the inspector grades the cemetery in both languages, with no D, and only i
       continue
     }
     const grades = Object.fromEntries(Object.entries(evidence.attributes).map(([key, value]) => [key, value.grade]))
-    // Only the 1913 plan reaches the island, so only 1913 places the cemetery from its own edition's plan.
-    assert.deepEqual(grades, { position: era === '1913' ? 'B' : 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'B' }, era)
+    // Only the 1913 plan reaches the island, so only 1913 places and dates the cemetery from its own edition's plan.
+    const plan = era === '1913' ? 'B' : 'C'
+    assert.deepEqual(grades, { position: plan, footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: plan }, era)
     assert.ok(evidence.attributes.position.sourceIds.includes('1913'), era)
     for (const source of evidence.sourceIds) assert.ok(evidenceSources[source], source)
     for (const locale of ['en', 'it']) {

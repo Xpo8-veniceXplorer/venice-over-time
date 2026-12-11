@@ -20,6 +20,13 @@ export const islandHistory = addReference('isola-san-michele-history', 'Isola di
       'Fonte secondaria citata per la cronologia. Cita l’archivio fotografico delle isole lagunari del Comune di Venezia.'),
   })
 
+export const cityLeaflet = addReference('san-michele-city-leaflet', 'Isola di San Michele · Il cimitero di Venezia',
+  'Comune di Venezia · leaflet', 'https://www.comune.venezia.it/sites/comune.venezia.it/files/immagini/Ambiente/Pieghevole%20mappa%20selezione%20tombe%20artistiche%20e%20personaggi%20illustri%20in%20sanmichele_cimitero%20di%20venezia.pdf', {
+    title: bi('Comune di Venezia · San Michele, the cemetery of Venice', 'Comune di Venezia · Isola di San Michele, il cimitero di Venezia'),
+    rights: bi('The city’s visitor leaflet, cited for the chronology of the church, the monastery and the cemetery.',
+      'Pieghevole del Comune per i visitatori, citato per la cronologia della chiesa, del monastero e del cimitero.'),
+  })
+
 // The cemetery as the 1913 plan draws it, shifted 20 m west and 10 m south to fit the church and the central
 // semicircular path, kept to the modern island and clear of the monastery's precinct. The sheet ends at 12.3492° E.
 const outline = [
@@ -35,8 +42,11 @@ const outline = [
 ]
 
 const chronology = bi(
-  'Gian Antonio Selva’s cemetery on the island of San Cristoforo della Pace was finished in May 1813 and blessed on 28 June. The narrow canal between San Cristoforo and San Michele was filled between 1835 and 1839 (other accounts give 1836 or 1837), so the cemetery covered the joined island before 1846. Annibale Forcellini’s layout was carried out, in part, from 1870–71.',
-  'Il cimitero di Gian Antonio Selva sull’isola di San Cristoforo della Pace fu ultimato nel maggio 1813 e benedetto il 28 giugno. Lo stretto canale fra San Cristoforo e San Michele fu interrato fra il 1835 e il 1839 (altre fonti indicano il 1836 o il 1837), perciò prima del 1846 il cimitero occupava l’isola unificata. Il progetto di Annibale Forcellini fu realizzato, in parte, dal 1870-71.')
+  'Gian Antonio Selva’s cemetery on the island of San Cristoforo della Pace was finished in May 1813 and blessed on 28 June. The narrow canal between San Cristoforo and San Michele was filled between 1835 and 1839, joining the two burial grounds into one island. Annibale Forcellini’s layout was carried out, in part, from 1870–71.',
+  'Il cimitero di Gian Antonio Selva sull’isola di San Cristoforo della Pace fu ultimato nel maggio 1813 e benedetto il 28 giugno. Lo stretto canale fra San Cristoforo e San Michele fu interrato fra il 1835 e il 1839, unendo i due cimiteri in un’unica isola. Il progetto di Annibale Forcellini fu realizzato, in parte, dal 1870-71.')
+const depicted = bi(' The edition’s plan draws the cemetery.', ' La pianta dell’edizione disegna il cimitero.')
+const inferred = bi(' No dated plan shows the cemetery in this edition, so its date is inferred from that chronology.',
+  ' Nessuna pianta datata mostra il cimitero in questa edizione, perciò la data è dedotta da questa cronologia.')
 
 /** The evidence attributes of the cemetery ground in an edition, or undefined where it is not drawn. */
 export function cityCemeteryAttributes(eraId, id) {
@@ -47,9 +57,9 @@ export function cityCemeteryAttributes(eraId, id) {
       ? { grade: 'B', sourceIds: ['1913', 'today'], note: bi(
         'The 1913 plan names the island Cimitero and marks its fields with crosses, with the church of San Michele at the north corner. The outline is traced on that plan after a local shift of 20 m west and 10 m south, fitted on the church and the central semicircular path.',
         'La pianta del 1913 chiama l’isola Cimitero e segna i campi con croci, con la chiesa di San Michele all’angolo nord. Il perimetro è ricalcato su quella pianta dopo uno spostamento locale di 20 m a ovest e 10 m a sud, adattato sulla chiesa e sul viale semicircolare centrale.') }
-      : { grade: 'C', sourceIds: [cemeteryHistory, islandHistory, '1913'], note: bi(
-        'No registered plan of this edition reaches the island: the 1846 and c. 1863 sheets end at the Fondamente Nove, and the c. 1886 sheet draws open lagoon there. The cemetery covered the island from the late 1830s, so the outline traced on the 1913 plan is carried back.',
-        'Nessuna pianta registrata di questa edizione raggiunge l’isola: i fogli del 1846 e del 1863 circa si fermano alle Fondamente Nove, e quello del 1886 circa vi disegna laguna aperta. Il cimitero occupava l’isola dalla fine degli anni Trenta dell’Ottocento, perciò si riporta indietro il perimetro ricalcato sulla pianta del 1913.') },
+      : { grade: 'C', sourceIds: [cityLeaflet, cemeteryHistory, islandHistory, '1913'], note: bi(
+        'No registered plan of this edition reaches the island: the 1846 and c. 1863 sheets end at the Fondamente Nove, and the c. 1886 sheet draws open lagoon there. The burial grounds of San Cristoforo and San Michele were joined into one island by 1839, so the outline traced on the 1913 plan is carried back.',
+        'Nessuna pianta registrata di questa edizione raggiunge l’isola: i fogli del 1846 e del 1863 circa si fermano alle Fondamente Nove, e quello del 1886 circa vi disegna laguna aperta. I cimiteri di San Cristoforo e di San Michele furono uniti in un’unica isola entro il 1839, perciò si riporta indietro il perimetro ricalcato sulla pianta del 1913.') },
     footprint: { grade: 'C', sourceIds: drawn ? ['1913', 'today'] : ['1913', 'today', islandHistory], note: drawn
       ? bi('The outline follows the 1913 plan, kept to the modern island and clear of the monastery’s precinct at the north corner. The sheet ends at 12.3492° E, so ground farther east is not drawn. The south-west strip and the outer squares of the modern cemetery lie off the plan’s island and are left out.',
         'Il perimetro segue la pianta del 1913, entro l’isola attuale e fuori dal recinto del monastero all’angolo nord. Il foglio si ferma a 12,3492° E, perciò il terreno più a est non è disegnato. La striscia a sud-ovest e i riquadri esterni del cimitero attuale cadono fuori dall’isola della pianta e sono esclusi.')
@@ -61,7 +71,9 @@ export function cityCemeteryAttributes(eraId, id) {
     appearance: { grade: 'C', sourceIds: ['1913'], note: bi(
       'The 1913 plan marks the fields with crosses between paths. The model draws them in one lawn-and-gravel tone, as it draws the modern cemetery. Paths, trees, graves and monuments are not drawn.',
       'La pianta del 1913 segna i campi con croci fra i viali. Il modello li disegna in un unico tono di prato e ghiaia, come il cimitero attuale. Viali, alberi, tombe e monumenti non sono disegnati.') },
-    date: { grade: 'B', sourceIds: drawn ? [cemeteryHistory, islandHistory, '1913'] : [cemeteryHistory, islandHistory], note: chronology },
+    date: drawn
+      ? { grade: 'B', sourceIds: ['1913', cityLeaflet, cemeteryHistory, islandHistory], note: bi(chronology.en + depicted.en, chronology.it + depicted.it) }
+      : { grade: 'C', sourceIds: [cityLeaflet, cemeteryHistory, islandHistory], note: bi(chronology.en + inferred.en, chronology.it + inferred.it) },
   }
 }
 
