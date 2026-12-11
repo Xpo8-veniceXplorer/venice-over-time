@@ -4,7 +4,7 @@ This register collects the evidence for the `minor-islands` area of the [lagoon 
 
 The [event list](../../data/islands/minor-islands-events.json) gives the dated events; for each edition and island, the best open source with a separate grade for extent, footprint, height, roof, appearance and shoreline; and an inventory that gives every island in the footprint an owner or a documented exception. It is under ODbL 1.0, because its locators, ids and inventory come from OpenStreetMap (© OpenStreetMap contributors), as [LICENSE-RESEARCH.md](../../../LICENSE-RESEARCH.md) requires. It holds no reading of the Austrian cadastre sheets. Those readings are in a [restricted companion note](islands-minor-cadastre.md), withheld from the public site while [human-only action 30](../../../docs/human-actions.md#actions) is open.
 
-It registers 44 new sources and cites 15 that the directory already holds: the Austrian series record and six Giudecca e isole sheet records, the 1994 and 2000 orthophotos, the regional aerial photo library, the CTRN layer, the Veneto LiDAR, the Ministry's record of Poveglia, the INA report on San Marco in Boccalama and the Archeosub page on its sources.
+It registers 45 new sources and cites 15 that the directory already holds: the Austrian series record and six Giudecca e isole sheet records, the 1994 and 2000 orthophotos, the regional aerial photo library, the CTRN layer, the Veneto LiDAR, the Ministry's record of Poveglia, the INA report on San Marco in Boccalama and the Archeosub page on its sources.
 
 | Kind | New | Editions they serve best |
 | --- | ---: | --- |
@@ -16,7 +16,7 @@ It registers 44 new sources and cites 15 that the directory already holds: the A
 | Heritage and archive guides: two Carte da legare histories, the Spazi della Follia record of San Clemente, the Città metropolitana record of San Servolo and the regional catalogue record of the San Lazzaro convent | 5 | c. 1863 to Today |
 | Scholarship: San Servolo (2025), San Lazzaro (2022), Lazzaretto Vecchio (2025), Santo Spirito (2026), the Tresse containment fill (2007) and an Ateneo Veneto lecture on Sacca Sessola (2025) | 6 | c. 1729 to Today |
 | Press and aggregator: VeneziaToday on the Tresse (2019) and the Artificial Islands entry on it | 2 | 1997, Today |
-| Reference entries: Italian Wikipedia on Sacca Sessola, La Grazia, Santo Spirito, Sant'Angelo della Polvere, Spignon and the Motte di Volpego | 6 | dates and presence only |
+| Reference entries: Italian Wikipedia on Sacca Sessola, La Grazia, Santo Spirito, Sant'Angelo della Polvere, Spignon, the Motte di Volpego and the Parco San Giuliano | 7 | dates and presence only |
 
 It also adds page links to two books already registered: ten pages of Corner's *Notizie storiche* (1758) and ten pages of *Venezia e le sue lagune*, vol. II part 2 (1847).
 
@@ -52,10 +52,10 @@ It also adds page links to two books already registered: ten pages of Corner's *
 | Spignon | lighthouse way 146173719 | First mapped 1886, after Wikipedia | Ruined lighthouse with four small buildings |
 | San Marco in Boccalama | Under water | 1328 (priory defended) | Lost |
 | Buel del Lovo | way 57688940 | Undated (fish-canning works) | Abandoned industrial buildings |
-| San Giuliano | way 40917075 | Napoleonic fort, not researched here | Part of the mainland park |
+| San Giuliano | way 40917075 | An old toll tower, gone by 1847; later buildings undated | Within the Parco San Giuliano |
 | San Giacomo in Paludo, Santa Cristina | ways 23077378, 23077749 | 1046; before 1325 (burano-torcello register) | Ruins; private |
 
-**Two Tresse.** The Trezze battery, between Tronchetto and Marghera on the Vittorio Emanuele canal, is the 19th-century fortified islet that OpenStreetMap names "Isola delle Tresse" (way 157271376). Isola Nuova delle Tresse (way 107637330), opposite Porto Marghera's second industrial zone, is a 20th-century fill of rubble and refuse, later a basin for dredged sediment; the Artificial Islands entry also calls it "Isola delle Tresse". The event list keeps them apart.
+**Two Tresse.** The Trezze battery, between Tronchetto and Marghera on the Vittorio Emanuele canal, is the 19th-century fortified islet that OpenStreetMap names "Isola delle Tresse" (way 157271376). Isola Nuova delle Tresse (way 107637330), opposite Porto Marghera's second industrial zone, is a 20th-century fill of rubble and refuse, later a basin for dredged sediment; the Artificial Islands entry also calls it "Isola delle Tresse". The event list keeps them apart, and excludes the Nuova's fill from every edition before 1900, holding it in 1913.
 
 **Every in-bounds island.** The event list's `inventory` takes every island and islet that OpenStreetMap tags in the footprint (12.24°–12.52° E, 45.33°–45.56° N; snapshot of 11 December 2026), with Spignon and the Motte di Volpego, which it does not tag as islands, and the lost San Marco in Boccalama. Where the model's [production areas](../../data/production-areas.geojson) hold an island, that area is its owner; elsewhere the inventory proposes one or records an exception:
 
@@ -64,9 +64,9 @@ It also adds page links to two books already registered: ten pages of Corner's *
 | minor-islands, with buildings or a dated history | 27 |
 | minor-islands, researched in the burano-torcello register (San Giacomo in Paludo, Santa Cristina) | 2 |
 | minor-islands, ground with no building known (Isola del Bacan, Monte dell'Oro, the Motta San Lorenzo, the Motta dei Cunicci, the Motte di Volpego and four unnamed islets) | 9 |
-| Held by another area: the city areas, the San Michele work, murano, burano-torcello, sant-erasmo, lido | 35 |
+| Held by another area: the city areas, the San Michele work, murano, burano-torcello, sant-erasmo, lido (by the model's production areas, by name or by the polygon the island lies in) | 37 |
 | Proposed for burano-torcello as "small islands around" Burano and Torcello, not in the model's areas, otherwise minor-islands | 51 |
-| Proposed for sant-erasmo, in the Vignole and Sant'Erasmo shallows, not in the model's areas, otherwise minor-islands | 7 |
+| Proposed for sant-erasmo, in the Vignole and Sant'Erasmo shallows, not in the model's areas, otherwise minor-islands | 5 |
 | Exception: part of the mainland (Forte Marghera and its moat islets) | 6 |
 | Exception pending: the Porto Marghera port fills (Isola dei Petroli and one islet) | 2 |
 | Exception pending: islets off the Cavallino–Treporti shore | 6 |
@@ -75,7 +75,7 @@ The proposals and pending exceptions are recorded as an open question for the co
 
 **Lost and ground.** San Marco in Boccalama is placed at c. 1346 below. The Motte di Volpego, small mounds south of Fusina near which it stood, carry no building, with an ISPRA tide gauge nearby: ground and water, not stock. Monte dell'Oro, the Motta San Lorenzo (San Lorenzo di Ammiana) and the Motta dei Cunicci are archaeological sites of the northern lagoon before 1500; from 1500 no building is known on them, so they too are ground.
 
-**The model's extra islands.** San Giacomo in Paludo and Santa Cristina are researched in the burano-torcello register, whose dated events this area uses; here they are held before 1997 until their outlines are fitted. Buel del Lovo, a fish-canning works abandoned after the war in the Comune's inventory, and San Giuliano, a Napoleonic fort now in the mainland park, are undated and held before 1997.
+**The model's extra islands.** San Giacomo in Paludo and Santa Cristina are researched in the burano-torcello register, whose dated events this area uses; here they are held before 1997 until their outlines are fitted. Buel del Lovo, a fish-canning works abandoned after the war in the Comune's inventory, is undated and held before 1997. San Giuliano is an islet at Punta San Giuliano, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump ([Wikipedia](https://it.wikipedia.org/wiki/Parco_San_Giuliano)); the 1847 text ([p. 490](https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up)) records an old toll tower of San Giuliano and a former convent nearby, of which "nulla più resta quivi d'antico al presente". No open source read here dates any later building on it, so it is held before 1997.
 
 **Islands not yet made.** Sacca Sessola is absent before 1860, and La Grazia before the mid-13th century. San Lazzaro, San Servolo and San Clemente were enlarged by dated fills, so their shorelines before those fills are held.
 
@@ -192,7 +192,7 @@ The Austrian sheets would give footprints at A, but they are held under action 3
 
 ### 1913
 
-The IGM sheets of 1908 and 1910 are the nearest surveys before this edition and are unseen (see c. 1886). Dated changes: San Servolo lost its infirmary and other wings in 1903–1905. San Lazzaro reached 16,970 m² with a new boathouse in 1912, and its church outline, with the 1899 apse, is admitted from this edition. Sacca Sessola is contested between a hospital built from 1892 and used in the cholera of 1911 (Wikipedia) and one only planned from 1904 (Ateneo). Tessera held the navy's radio station early in the 20th century, after the Comune's page, but nothing dates a battery island.
+The IGM issues of 1908 and 1910 are the nearest listed editions before this one; they are unseen, and their survey dates are open (see c. 1886). Dated changes: San Servolo lost its infirmary and other wings in 1903–1905. San Lazzaro reached 16,970 m² with a new boathouse in 1912, and its church outline, with the 1899 apse, is admitted from this edition. Sacca Sessola is contested between a hospital built from 1892 and used in the cholera of 1911 (Wikipedia) and one only planned from 1904 (Ateneo). Tessera held the navy's radio station early in the 20th century, after the Comune's page, but nothing dates a battery island.
 
 **What the evidence supports.** The c. 1886 state with the dated demolitions at C. For Sacca Sessola, presence of hospital buildings at C at best, footprint unresolved. The batteries held.
 
@@ -206,7 +206,7 @@ Build 1997 from the dated flights, not by subtracting from Today: start from Tod
 
 **Isola Nuova delle Tresse.** [VeneziaToday, 25 November 2019](https://www.veneziatoday.it/cronaca/isola-tresse-fanghi-scavi-laguna-venezia.html): Italia Nostra has watched the island since 1994, and its capacity was to be enlarged again. Favaretti and others, ["Modalità di coltivazione e comportamento nel tempo di una colmata di fanghi dragati nella Laguna di Venezia"](https://www.research.unipd.it/handle/11577/1779819) (2007): embanked cells of dredged mud behind a perimeter bentonite cut-off; only the abstract was read. The [Artificial Islands entry](https://artificialislands.org/island/isola-nuova-delle-tresse), an aggregator that cites no sources: rubble and refuse tipped at Bottenighi through the 20th century; about 0.5 km² in 1994, raised and widened in stages since; no building. Reuse: unverified.
 
-**What the evidence supports.** Every island's extent, footprint, height, roof, appearance and shoreline at C, admitted only where both orthophoto layers show the building. The Tresse shoreline changes with each stage, so only a dated survey fixes it.
+**What the evidence supports.** Every island's extent, footprint, height, roof, appearance and shoreline at C, admitted only where both orthophoto layers show the building. Isola Nuova delle Tresse is land, not stock: its extent and shoreline are graded C apart from its buildings, which are N because none is recorded, and its shoreline changes with each stage, so only a dated survey fixes it. Before 1900 it is excluded: remove today's land of the fill and draw lagoon in its place. Its 1913 state is held.
 
 ### Today
 

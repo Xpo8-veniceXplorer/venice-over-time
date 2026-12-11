@@ -724,8 +724,8 @@
    ],
    "grade": "C",
    "note": {
-    "en": "Absent before 1860. Not on Visentini's 1777 map. About 16 ha. Bought by the Comune in 1875.",
-    "it": "Assente prima del 1860. Non compare nella carta di Visentini del 1777. Circa 16 ha. Acquistata dal Comune nel 1875."
+    "en": "Absent before 1860. Not on the anonymous map published by Viero in 1777. About 16 ha. Bought by the Comune in 1875.",
+    "it": "Assente prima del 1860. Non compare nella carta anonima pubblicata da Viero nel 1777. Circa 16 ha. Acquistata dal Comune nel 1875."
    }
   },
   {
@@ -1291,6 +1291,13 @@
       "en": "The marsh rose in the mid-13th century (Corner, p. 544).",
       "it": "La barena emerse alla metà del XIII secolo (Corner, p. 544)."
      }
+    },
+    {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
     }
    ],
    "held": [
@@ -1491,7 +1498,15 @@
      }
     }
    },
-   "absent": [],
+   "absent": [
+    {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
+    }
+   ],
    "held": [
     {
      "island": "sant-angelo-della-polvere",
@@ -1674,6 +1689,13 @@
       "en": "Made in 1860–1870.",
       "it": "Formata nel 1860–1870."
      }
+    },
+    {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
     }
    ],
    "held": [
@@ -1743,8 +1765,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -1804,17 +1826,18 @@
      "status": "present",
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.15",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
       "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
      ],
      "extent": "C",
-     "footprint": "C",
+     "footprint": null,
      "height": "C",
      "roof": "C",
      "appearance": "C",
      "shoreline": null,
      "basis": {
-      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. A view gives no footprint, and no open plan of the period has been read, so geometry is held. Mekhitar's monastery (1717–1740) was under way; the plate shows a church with a bell gable and no tall tower. San Lazzaro is a proposed detailed site, so it carries C massing from the type of a small hospital church, with the reason recorded, placed only after a historical fit; no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
-      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Una veduta non dà impronte, e nessuna pianta aperta del periodo è stata letta, quindi la geometria resta sospesa. Il monastero di Mechitar (1717–1740) era in costruzione; la tavola mostra una chiesa con campanile a vela e nessuna torre alta. San Lazzaro è un sito di dettaglio proposto, quindi porta una massa C dal tipo di una piccola chiesa ospedaliera, con la motivazione registrata, collocata solo dopo un adattamento storico; nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
+      "en": "Phase: Mekhitar's rebuilding, 1717–1740 (Harutyunyan and Samuelyan; the regional record quotes the cession of 1717: a ruined church and a crumbling house). Visentini's plate, B at 1735–1738 and C by persistence here, shows a small church with a bell gable and long ranges behind a wall, and no tall tower: height, roof and appearance C from it. No dated plan has been read, so the footprint and shoreline are held. San Lazzaro is a proposed detailed site: no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
+      "it": "Fase: la ricostruzione di Mechitar, 1717–1740 (Harutyunyan e Samuelyan; la scheda regionale cita la cessione del 1717: una chiesetta diruta e un caseggiato cadente). La tavola di Visentini, B al 1735–1738 e C per persistenza qui, mostra una piccola chiesa con campanile a vela e lunghi corpi dietro un muro, senza torre alta: altezza, tetto e aspetto C da essa. Non è stata letta alcuna pianta datata, quindi impronta e contorno restano sospesi. San Lazzaro è un sito di dettaglio proposto: nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
      }
     },
     "lazzaretto-vecchio": {
@@ -1986,6 +2009,13 @@
    },
    "absent": [
     {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
+    },
+    {
      "island": "sacca-sessola",
      "reason": {
       "en": "Made in 1860–1870.",
@@ -2051,13 +2081,6 @@
      }
     },
     {
-     "island": "isola-nuova-delle-tresse",
-     "reason": {
-      "en": "Tipped through the 20th century; no dated stage before 1994 was found.",
-      "it": "Colmata nel corso del Novecento; non si è trovata alcuna fase datata prima del 1994."
-     }
-    },
-    {
      "island": "san-marco-in-boccalama",
      "reason": {
       "en": "Last recorded as a priory in 1441; drowned by the 16th century (INA Quarterly).",
@@ -2095,8 +2118,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -2304,20 +2327,18 @@
      "status": "present",
      "sources": [
       "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
-      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
-      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache",
       "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
       "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
      ],
      "extent": "C",
-     "footprint": "C",
+     "footprint": null,
      "height": "C",
      "roof": "C",
      "appearance": "C",
      "shoreline": null,
      "basis": {
-      "en": "San Lazzaro: the Mekhitarist monastery, rebuilt by Mekhitar, with its bell tower; the 1815 fill and the printing wing of 1823–1825 are dated (Harutyunyan and Samuelyan). The church outline includes the apse of 1899, so it is held. San Lazzaro is a proposed detailed site, so it carries C massing from the type of a small hospital church, with the reason recorded, placed only after a historical fit; no attribute is D. The Austrian island sheets would give footprints at A after a fit, but they are held under human-only action 30, so geometry is held except the buildings below that a dated source shows standing. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
-      "it": "San Lazzaro: il monastero mechitarista, rifatto da Mechitar, con il suo campanile; la colmata del 1815 e l'ala della tipografia del 1823–1825 sono datate (Harutyunyan e Samuelyan). Il contorno della chiesa comprende l'abside del 1899, quindi resta sospeso. San Lazzaro è un sito di dettaglio proposto, quindi porta una massa C dal tipo di una piccola chiesa ospedaliera, con la motivazione registrata, collocata solo dopo un adattamento storico; nessun attributo è D. I fogli austriaci delle isole darebbero impronte a grado A dopo un adattamento, ma sono sospesi dall'azione umana 30, quindi la geometria resta sospesa tranne gli edifici sotto elencati che una fonte datata mostra esistenti. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
+      "en": "Phase: Mekhitar's monastery, finished in 1740, with the printing pavilion of 1789, the fill to the north of 1815, the printing wing of 1823–1825 and the boundary wall begun in 1836 (Harutyunyan and Samuelyan); the 1847 text (p. 497) describes the church and convent rebuilt by Mekhitar and his bell tower with an oriental top. The bell tower's outline is admitted at C. Storeys and hipped pantile roofs from the regional record, a description of the present building, are C by persistence. Other footprints and the shoreline after the 1815 fill are held until a dated plan gives them. San Lazzaro is a proposed detailed site: no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
+      "it": "Fase: il monastero di Mechitar, completato nel 1740, con il padiglione della tipografia del 1789, la colmata a nord del 1815, l'ala della tipografia del 1823–1825 e il muro di cinta iniziato nel 1836 (Harutyunyan e Samuelyan); il testo del 1847 (p. 497) descrive la chiesa e il convento rifatti da Mechitar e il suo campanile con la cima di gusto orientale. Il contorno del campanile è ammesso a grado C. Piani e tetti a padiglione in coppi dalla scheda regionale, che descrive l'edificio attuale, sono C per persistenza. Le altre impronte e il contorno dopo la colmata del 1815 restano sospesi finché una pianta datata non li fornisce. San Lazzaro è un sito di dettaglio proposto: nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
      },
      "retained": [
       {
@@ -2412,6 +2433,13 @@
    },
    "absent": [
     {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
+    },
+    {
      "island": "sacca-sessola",
      "reason": {
       "en": "Made in 1860–1870.",
@@ -2477,13 +2505,6 @@
      }
     },
     {
-     "island": "isola-nuova-delle-tresse",
-     "reason": {
-      "en": "Tipped through the 20th century; no dated stage before 1994 was found.",
-      "it": "Colmata nel corso del Novecento; non si è trovata alcuna fase datata prima del 1994."
-     }
-    },
-    {
      "island": "san-marco-in-boccalama",
      "reason": {
       "en": "Last recorded as a priory in 1441; drowned by the 16th century (INA Quarterly).",
@@ -2521,8 +2542,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -2716,17 +2737,18 @@
      "status": "present",
      "sources": [
       "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
-      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
      ],
      "extent": "C",
-     "footprint": "C",
+     "footprint": null,
      "height": "C",
      "roof": "C",
      "appearance": "C",
      "shoreline": null,
      "basis": {
-      "en": "The 1846 state carried forward at C with the dated changes in the event list; geometry held except the buildings below. Dated: the library rotunda of 1866, the museum and observatory of 1869–1875, the apse of 1899 and the 1912 boathouse. San Lazzaro is a proposed detailed site, so it carries C massing from the type of a small hospital church, with the reason recorded, placed only after a historical fit; no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
-      "it": "Lo stato del 1846 riportato avanti a grado C con i cambiamenti datati dell'elenco degli eventi; geometria sospesa tranne gli edifici sotto elencati. Datati: la rotonda della biblioteca del 1866, il museo e l'osservatorio del 1869–1875, l'abside del 1899 e la cavana del 1912. San Lazzaro è un sito di dettaglio proposto, quindi porta una massa C dal tipo di una piccola chiesa ospedaliera, con la motivazione registrata, collocata solo dopo un adattamento storico; nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
+      "en": "Phase: as in 1846; no dated change between 1846 and 1863 is recorded. The bell tower's outline is admitted at C; storeys and roofs C by persistence from the regional record; other footprints and the shoreline held. San Lazzaro is a proposed detailed site: no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
+      "it": "Fase: come nel 1846; non è registrato alcun cambiamento datato tra il 1846 e il 1863. Il contorno del campanile è ammesso a grado C; piani e tetti C per persistenza dalla scheda regionale; altre impronte e contorno sospesi. San Lazzaro è un sito di dettaglio proposto: nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
      },
      "retained": [
       {
@@ -2828,7 +2850,15 @@
      }
     }
    },
-   "absent": [],
+   "absent": [
+    {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
+    }
+   ],
    "held": [
     {
      "island": "ottagono-abbandonato",
@@ -2887,13 +2917,6 @@
      }
     },
     {
-     "island": "isola-nuova-delle-tresse",
-     "reason": {
-      "en": "Tipped through the 20th century; no dated stage before 1994 was found.",
-      "it": "Colmata nel corso del Novecento; non si è trovata alcuna fase datata prima del 1994."
-     }
-    },
-    {
      "island": "san-marco-in-boccalama",
      "reason": {
       "en": "Last recorded as a priory in 1441; drowned by the 16th century (INA Quarterly).",
@@ -2931,8 +2954,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -3133,19 +3156,18 @@
     "san-lazzaro-degli-armeni": {
      "status": "present",
      "sources": [
-      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
-      "https://igmi.esercito.difesa.it/prodotto/910434/",
-      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
      ],
      "extent": "C",
-     "footprint": "C",
+     "footprint": null,
      "height": "C",
      "roof": "C",
      "appearance": "C",
      "shoreline": null,
      "basis": {
-      "en": "The 1846 state carried forward at C with the dated changes in the event list; geometry held except the buildings below. Dated: the library rotunda of 1866, the museum and observatory of 1869–1875, the apse of 1899 and the 1912 boathouse. San Lazzaro is a proposed detailed site, so it carries C massing from the type of a small hospital church, with the reason recorded, placed only after a historical fit; no attribute is D. The IGM 1:25,000 sheets of 1887 and 1908–1910 have not been seen. Before grading them, record each sheet's survey date, coverage, reuse terms, local fit and feature resolution; generalized building symbols at that scale are presence evidence only, never footprints. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
-      "it": "Lo stato del 1846 riportato avanti a grado C con i cambiamenti datati dell'elenco degli eventi; geometria sospesa tranne gli edifici sotto elencati. Datati: la rotonda della biblioteca del 1866, il museo e l'osservatorio del 1869–1875, l'abside del 1899 e la cavana del 1912. San Lazzaro è un sito di dettaglio proposto, quindi porta una massa C dal tipo di una piccola chiesa ospedaliera, con la motivazione registrata, collocata solo dopo un adattamento storico; nessun attributo è D. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 non sono state viste. Prima di graduarle, registrare per ogni tavoletta data del rilievo, copertura, condizioni di riuso, adattamento locale e risoluzione degli elementi; i simboli generalizzati degli edifici a quella scala sono solo prove di presenza, mai impronte. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
+      "en": "Phase: the 1846 monastery with the round library room of 1866 and the astronomical observatory of 1869–1875, when the sala dell'Accademia became a museum (Harutyunyan and Samuelyan). The bell tower's outline is admitted at C; the rotunda and observatory have no dated outline and are held, as are the other footprints and the shoreline. San Lazzaro is a proposed detailed site: no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
+      "it": "Fase: il monastero del 1846 con la sala rotonda della biblioteca del 1866 e l'osservatorio astronomico del 1869–1875, quando la sala dell'Accademia divenne museo (Harutyunyan e Samuelyan). Il contorno del campanile è ammesso a grado C; rotonda e osservatorio non hanno un contorno datato e restano sospesi, come le altre impronte e il contorno dell'isola. San Lazzaro è un sito di dettaglio proposto: nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
      },
      "retained": [
       {
@@ -3281,7 +3303,15 @@
      ]
     }
    },
-   "absent": [],
+   "absent": [
+    {
+     "island": "isola-nuova-delle-tresse",
+     "reason": {
+      "en": "A 20th-century fill of rubble, refuse and dredged sediment. Exclude it: remove today's land of the fill and draw lagoon in its place.",
+      "it": "Una colmata novecentesca di macerie, rifiuti e sedimenti dragati. Escluderla: togliere la terra attuale della colmata e disegnare laguna al suo posto."
+     }
+    }
+   ],
    "held": [
     {
      "island": "ottagono-abbandonato",
@@ -3340,13 +3370,6 @@
      }
     },
     {
-     "island": "isola-nuova-delle-tresse",
-     "reason": {
-      "en": "Tipped through the 20th century; no dated stage before 1994 was found.",
-      "it": "Colmata nel corso del Novecento; non si è trovata alcuna fase datata prima del 1994."
-     }
-    },
-    {
      "island": "san-marco-in-boccalama",
      "reason": {
       "en": "Last recorded as a priory in 1441; drowned by the 16th century (INA Quarterly).",
@@ -3377,8 +3400,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -3579,19 +3602,18 @@
     "san-lazzaro-degli-armeni": {
      "status": "present",
      "sources": [
-      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
-      "https://igmi.esercito.difesa.it/prodotto/910434/",
-      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
      ],
      "extent": "C",
-     "footprint": "C",
+     "footprint": null,
      "height": "C",
      "roof": "C",
      "appearance": "C",
      "shoreline": null,
      "basis": {
-      "en": "The 1846 state carried forward at C with the dated changes in the event list; geometry held except the buildings below. Dated: the library rotunda of 1866, the museum and observatory of 1869–1875, the apse of 1899 and the 1912 boathouse. San Lazzaro is a proposed detailed site, so it carries C massing from the type of a small hospital church, with the reason recorded, placed only after a historical fit; no attribute is D. The IGM 1:25,000 sheets of 1887 and 1908–1910 have not been seen. Before grading them, record each sheet's survey date, coverage, reuse terms, local fit and feature resolution; generalized building symbols at that scale are presence evidence only, never footprints. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
-      "it": "Lo stato del 1846 riportato avanti a grado C con i cambiamenti datati dell'elenco degli eventi; geometria sospesa tranne gli edifici sotto elencati. Datati: la rotonda della biblioteca del 1866, il museo e l'osservatorio del 1869–1875, l'abside del 1899 e la cavana del 1912. San Lazzaro è un sito di dettaglio proposto, quindi porta una massa C dal tipo di una piccola chiesa ospedaliera, con la motivazione registrata, collocata solo dopo un adattamento storico; nessun attributo è D. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 non sono state viste. Prima di graduarle, registrare per ogni tavoletta data del rilievo, copertura, condizioni di riuso, adattamento locale e risoluzione degli elementi; i simboli generalizzati degli edifici a quella scala sono solo prove di presenza, mai impronte. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
+      "en": "Phase: the c. 1886 monastery with the church apse extended in 1899 and the boathouse moved to the western corner in 1912, when the island measured 16,970 m² (Harutyunyan and Samuelyan). The bell tower's outline and today's church outline, which includes the 1899 apse, are admitted at C. Other footprints and the 1912 shoreline are held until a dated plan gives them. San Lazzaro is a proposed detailed site: no attribute is D. Shoreline: today's as a placeholder (D) except on San Lazzaro, San Servolo and San Clemente, whose dated fills hold it until a dated plan gives it.",
+      "it": "Fase: il monastero del 1886 circa con l'abside della chiesa prolungata nel 1899 e la cavana spostata all'angolo occidentale nel 1912, quando l'isola misurava 16.970 m² (Harutyunyan e Samuelyan). Il contorno del campanile e quello attuale della chiesa, che comprende l'abside del 1899, sono ammessi a grado C. Le altre impronte e il contorno del 1912 restano sospesi finché una pianta datata non li fornisce. San Lazzaro è un sito di dettaglio proposto: nessun attributo è D. Contorno: quello attuale come segnaposto (D) tranne a San Lazzaro, San Servolo e San Clemente, dove le colmate datate lo sospendono finché una pianta datata non lo fornisce."
      },
      "retained": [
       {
@@ -3803,8 +3825,8 @@
     {
      "island": "isola-nuova-delle-tresse",
      "reason": {
-      "en": "Tipped through the 20th century; no dated stage before 1994 was found.",
-      "it": "Colmata nel corso del Novecento; non si è trovata alcuna fase datata prima del 1994."
+      "en": "Tipped through the 20th century; whether any fill existed by 1913 is undated. Held: draw neither land nor buildings until a dated source shows them.",
+      "it": "Colmata nel corso del Novecento; non è datato se nel 1913 esistesse già una colmata. Sospesa: non disegnare né terra né edifici finché una fonte datata non li mostra."
      }
     },
     {
@@ -3838,8 +3860,8 @@
     {
      "island": "san-giuliano",
      "reason": {
-      "en": "A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings. Held here until its outlines are fitted to a dated source.",
-      "it": "Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
+      "en": "An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet. Held here until its outlines are fitted to a dated source.",
+      "it": "Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto. Sospesa qui finché i suoi contorni non sono adattati a una fonte datata."
      }
     }
    ]
@@ -3871,7 +3893,8 @@
       "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
       "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
       "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
-      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
      ],
      "extent": "C",
      "footprint": "C",
@@ -3880,8 +3903,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. Phase: after the fills of 1947–1949 (about 3 ha), the manuscript tower of 1967 and the fire of 1975 that destroyed the 1866 rotunda (Harutyunyan and Samuelyan).",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Fase: dopo le colmate del 1947–1949 (circa 3 ha), la torre dei manoscritti del 1967 e l'incendio del 1975 che distrusse la rotonda del 1866 (Harutyunyan e Samuelyan)."
      }
     },
     "san-clemente": {
@@ -4279,14 +4302,14 @@
       "https://artificialislands.org/island/isola-nuova-delle-tresse"
      ],
      "extent": "C",
-     "footprint": "C",
-     "height": "C",
-     "roof": "C",
-     "appearance": "C",
+     "footprint": "N",
+     "height": "N",
+     "roof": "N",
+     "appearance": "N",
      "shoreline": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. A dredged-sediment containment island, about 0.5 km² in 1994 and enlarged in stages since; no building is recorded, and its shoreline changes with each stage.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Un'isola di contenimento dei sedimenti dragati, circa 0,5 km² nel 1994 e ampliata per fasi da allora; non è documentato alcun edificio, e il contorno cambia a ogni fase."
+      "en": "Land, not stock: extent here is the land of the fill, at C from the orthophoto layers (capture dates unconfirmed) and the press report that Italia Nostra watched the island from 1994; no building is recorded, so footprint, height, roof and appearance are N. The shoreline is graded separately, C. A dredged-sediment containment island, about 0.5 km² in 1994 and enlarged in stages since; no building is recorded, and its shoreline changes with each stage.",
+      "it": "Terra, non edificato: l'estensione qui è la terra della colmata, a grado C dai livelli di ortofoto (date di ripresa non confermate) e dall'articolo secondo cui Italia Nostra sorveglia l'isola dal 1994; non è documentato alcun edificio, quindi impronta, altezza, tetto e aspetto sono N. Il contorno è graduato a parte, C. Un'isola di contenimento dei sedimenti dragati, circa 0,5 km² nel 1994 e ampliata per fasi da allora; non è documentato alcun edificio, e il contorno cambia a ogni fase."
      }
     },
     "spignon": {
@@ -4371,7 +4394,9 @@
       "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
       "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
       "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
-      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://it.wikipedia.org/wiki/Parco_San_Giuliano",
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
      ],
      "extent": "C",
      "footprint": "C",
@@ -4380,8 +4405,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the orthophotos. The registered layers are labelled 1994 and 2000, but those are layer names: their capture dates over these islands are unconfirmed (the Murano register found an August 1996 capture in the '1994' layer), and no frame identifier was recorded. So extent, footprint and shoreline are C, and a building is admitted only where both layers show it. A needs the frame identifier, the capture date, the coverage and a measured agreement for each island. Heights carried from Today, and the 1998 photographs and the Comune's pages of about 2001, are C for 1997. An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto alle ortofoto. I livelli registrati si chiamano 1994 e 2000, ma sono nomi di livello: le date di ripresa su queste isole non sono confermate (il registro di Murano ha trovato una ripresa dell'agosto 1996 nel livello '1994'), e non è stato registrato alcun identificativo di fotogramma. Quindi estensione, impronta e contorno sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano. Il grado A richiede l'identificativo del fotogramma, la data di ripresa, la copertura e una concordanza misurata per ogni isola. Le altezze riportate da oggi, le fotografie del 1998 e le pagine del Comune del 2001 circa sono C per il 1997. Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto."
      }
     }
    },
@@ -4461,8 +4486,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked.",
-      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata."
+      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Phase: after the fills of 1947–1949 (about 3 ha), the manuscript tower of 1967 and the fire of 1975 that destroyed the 1866 rotunda (Harutyunyan and Samuelyan).",
+      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Fase: dopo le colmate del 1947–1949 (circa 3 ha), la torre dei manoscritti del 1967 e l'incendio del 1975 che distrusse la rotonda del 1866 (Harutyunyan e Samuelyan)."
      }
     },
     "san-clemente": {
@@ -4794,14 +4819,14 @@
       "https://artificialislands.org/island/isola-nuova-delle-tresse"
      ],
      "extent": "C",
-     "footprint": "C",
-     "height": "C",
-     "roof": "C",
-     "appearance": "C",
+     "footprint": "N",
+     "height": "N",
+     "roof": "N",
+     "appearance": "N",
      "shoreline": "C",
      "basis": {
-      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. A dredged-sediment containment island, about 0.5 km² in 1994 and enlarged in stages since; no building is recorded, and its shoreline changes with each stage.",
-      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Un'isola di contenimento dei sedimenti dragati, circa 0,5 km² nel 1994 e ampliata per fasi da allora; non è documentato alcun edificio, e il contorno cambia a ogni fase."
+      "en": "Land, not stock: a dredged-sediment containment island raised in stages; extent and shoreline C until a dated current survey is read, and no building recorded, so footprint, height, roof and appearance are N. A dredged-sediment containment island, about 0.5 km² in 1994 and enlarged in stages since; no building is recorded, and its shoreline changes with each stage.",
+      "it": "Terra, non edificato: un'isola di contenimento dei sedimenti dragati rialzata per fasi; estensione e contorno C finché non si legge un rilievo attuale datato, e nessun edificio documentato, quindi impronta, altezza, tetto e aspetto sono N. Un'isola di contenimento dei sedimenti dragati, circa 0,5 km² nel 1994 e ampliata per fasi da allora; non è documentato alcun edificio, e il contorno cambia a ogni fase."
      }
     },
     "spignon": {
@@ -4871,7 +4896,9 @@
     "san-giuliano": {
      "status": "present",
      "sources": [
-      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "https://it.wikipedia.org/wiki/Parco_San_Giuliano",
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
      ],
      "extent": "C",
      "footprint": "C",
@@ -4880,8 +4907,8 @@
      "appearance": "C",
      "shoreline": "C",
      "basis": {
-      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. A Napoleonic fort and its island at the mainland edge, now in the Parco di San Giuliano. Not researched in this register beyond the restricted readings.",
-      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Un forte napoleonico e la sua isola al margine della terraferma, oggi nel parco di San Giuliano. Non studiata in questo registro oltre le letture riservate."
+      "en": "Building footprints come from the regional CTRN layer, a survey of its own, earlier date, and OpenStreetMap, which gives no survey date; their agreement does not fix the present state, so footprints are C until checked against a dated current measurement, such as a dated orthophoto. The shoreline is graded separately: OpenStreetMap's coastline is undated and the CTRN building layer does not measure shorelines, so it is C until a dated survey of the shore is read. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. An islet at Punta San Giuliano, at the mainland edge, now within the Parco San Giuliano, laid out from 1990 on ground long used as a dump (Wikipedia). The 1847 text (p. 490) records an old toll tower of San Giuliano and a former convent nearby, of which 'nulla più resta quivi d'antico al presente'. No open source read here dates any later building on the islet.",
+      "it": "Le impronte degli edifici vengono dal livello regionale CTRN, un rilievo di data propria e anteriore, e da OpenStreetMap, che non dà una data di rilievo; il loro accordo non fissa lo stato attuale, quindi le impronte sono C finché non si confrontano con una misura attuale datata, come un'ortofoto datata. Il contorno è graduato a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN degli edifici non misura le rive, quindi è C finché non si legge un rilievo datato della riva. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Un isolotto a Punta San Giuliano, al margine della terraferma, oggi nel parco San Giuliano, realizzato dal 1990 su un terreno a lungo usato come discarica (Wikipedia). Il testo del 1847 (p. 490) ricorda un'antica torre daziaria di San Giuliano e un vicino ex convento, dei quali 'nulla più resta quivi d'antico al presente'. Nessuna fonte aperta letta qui data edifici successivi sull'isolotto."
      }
     }
    },
@@ -6317,10 +6344,10 @@
     12.38048,
     45.44124
    ],
-   "owner": "sant-erasmo-proposed",
+   "owner": "sant-erasmo",
    "note": {
-    "en": "proposed for sant-erasmo, in the Vignole–Sant'Erasmo shallows; not named in its register (PR #396); otherwise minor-islands by the plan's catch-all. No building is known in the sources read here.",
-    "it": "proposta per sant-erasmo, nei bassifondi delle Vignole e di Sant'Erasmo; non nominata nel suo registro (PR #396); altrimenti minor-islands per la clausola residuale del piano. Nessun edificio è noto nelle fonti lette qui."
+    "en": "sant-erasmo (plan; register PR #396)",
+    "it": "sant-erasmo (piano; registro PR #396)"
    }
   },
   {
@@ -6356,10 +6383,10 @@
     12.37593,
     45.44031
    ],
-   "owner": "sant-erasmo-proposed",
+   "owner": "sant-erasmo",
    "note": {
-    "en": "proposed for sant-erasmo, in the Vignole–Sant'Erasmo shallows; not named in its register (PR #396); otherwise minor-islands by the plan's catch-all. No building is known in the sources read here.",
-    "it": "proposta per sant-erasmo, nei bassifondi delle Vignole e di Sant'Erasmo; non nominata nel suo registro (PR #396); altrimenti minor-islands per la clausola residuale del piano. Nessun edificio è noto nelle fonti lette qui."
+    "en": "sant-erasmo (plan; register PR #396)",
+    "it": "sant-erasmo (piano; registro PR #396)"
    }
   },
   {
