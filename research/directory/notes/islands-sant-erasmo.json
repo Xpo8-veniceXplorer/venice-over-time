@@ -1,0 +1,48 @@
+[
+  {
+    "path": "research/notes/registers/islands-sant-erasmo.md",
+    "title": {
+      "en": "Sant'Erasmo source register, 1500 to Today",
+      "it": "Registro delle fonti di Sant'Erasmo, dal 1500 a oggi"
+    },
+    "summary": {
+      "en": "Registers 36 new sources for Sant'Erasmo, the Vignole with the Sant'Andrea fort, the Lazzaretto Nuovo and the Certosa, for the editions from 1500 to Today and for c. 1200 and c. 1346: three of Visentini's copper plates of 1735–38, Tironi's drawing of 1778–79, de' Barbari's woodcut, Corner (1758), three pages of Molmenti and Mantovani (1910), six regional heritage records of 1997, archive guides and map catalogues, owner and ministry records, web surveys, five Wikipedia entries, the regional building layer and seven OpenStreetMap features. It finds that no view or plan before 1735 shows these islands, that the Certosa monastery stood until 1810 and was then demolished, that every fort except Sant'Andrea dates from after 1797, and that Sant'Erasmo's south-west tip faced the sea until the jetties of 1882–1910. It gives what the evidence supports in each edition, the Certosa defect, and nine open questions. Readings of the Austrian cadastre sheets are kept in a separate restricted note.",
+      "it": "Registra 36 nuove fonti per Sant'Erasmo, le Vignole con il forte di Sant'Andrea, il Lazzaretto Nuovo e la Certosa, per le edizioni dal 1500 a oggi e per il 1200 e il 1346 circa: tre lastre di Visentini del 1735–38, il disegno di Tironi del 1778–79, la veduta di de' Barbari, Corner (1758), tre pagine di Molmenti e Mantovani (1910), sei schede regionali del 1997, guide d'archivio e cataloghi di mappe, schede del proprietario e del ministero, rassegne in rete, cinque voci di Wikipedia, lo strato regionale degli edifici e sette elementi di OpenStreetMap. Ne risulta che nessuna veduta o pianta anteriore al 1735 mostra queste isole, che il monastero della Certosa rimase in piedi fino al 1810 e fu poi demolito, che tutti i forti tranne Sant'Andrea sono posteriori al 1797 e che la punta sud-ovest di Sant'Erasmo dava sul mare fino alle dighe del 1882–1910. Indica ciò che le fonti sostengono in ogni edizione, il difetto della Certosa e nove questioni aperte. Le letture dei fogli del catasto austriaco sono in una nota riservata a parte."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "sant-erasmo"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/registers/islands-sant-erasmo-cadastre.md",
+    "title": {
+      "en": "Sant'Erasmo area: Austrian cadastre readings (restricted)",
+      "it": "Area di Sant'Erasmo: letture del catasto austriaco (riservato)"
+    },
+    "summary": {
+      "en": "Readings of the Austrian cadastre sheets for the Sant'Erasmo area: group 12, S. Erasmo con Vignole, and the sheet that carries the Certosa. Restricted until human-only action 30 is filed; nothing in it may enter the bake or a published file.",
+      "it": "Letture dei fogli del catasto austriaco per l'area di Sant'Erasmo: gruppo 12, S. Erasmo con Vignole, e il foglio che comprende la Certosa. Riservato finché l'azione umana 30 non sarà evasa; nulla di quanto contiene può entrare nell'elaborazione o in un file pubblicato."
+    },
+    "editions": [
+      "1846"
+    ],
+    "areas": [
+      "sant-erasmo"
+    ],
+    "licence": "restricted",
+    "public": false
+  }
+]

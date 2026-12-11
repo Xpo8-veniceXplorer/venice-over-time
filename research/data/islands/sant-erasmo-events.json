@@ -1,0 +1,1153 @@
+{
+  "schema": "island-events/1",
+  "area": "sant-erasmo",
+  "method": "research/notes/registers/islands-sant-erasmo.md",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0) for the locations and OpenStreetMap ids",
+  "note": {
+    "en": "Dated events for Sant'Erasmo, the Vignole with the Sant'Andrea fort, the Lazzaretto Nuovo and the Certosa. Years are bounds; null means no bound was found. grade is the date grade only: A where a contemporary record fixes the date or the observed state, C where the date is reported by a later source or inferred; B is kept for visual attributes, given in the note at the source's own date, and is C when carried to another edition. position says what location is: outline, a standing building at the same site, from today's OpenStreetMap; label, an approximate point from the island or a place name, not geometry, to be placed only after a historical fit; reference, the point of a later structure, given while the event's own site is held. In the editions table, grade is the best grade for built-extent footprints from the open sources; restricted gives what the Austrian sheets would add once the island clearance is confirmed. Nothing here was read on those sheets.",
+    "it": "Eventi datati per Sant'Erasmo, le Vignole con il forte di Sant'Andrea, il Lazzaretto Nuovo e la Certosa. Gli anni sono limiti; null significa che non si è trovato un limite. grade è solo il grado della data: A dove un documento coevo fissa la data o lo stato osservato, C dove la data è riferita da una fonte successiva o dedotta; B è riservato agli attributi visivi, indicati nella nota alla data della fonte, ed è C se riportato a un'altra edizione. position dice che cosa sia la posizione: outline, un edificio esistente sullo stesso sito, dall'OpenStreetMap attuale; label, un punto approssimato dall'isola o da un toponimo, non una geometria, da collocare solo dopo un adattamento storico; reference, il punto di una struttura successiva, dato mentre il sito dell'evento resta in sospeso. Nella tabella delle edizioni grade è il miglior grado dei sedimi dell'estensione costruita dalle fonti aperte; restricted indica ciò che i fogli austriaci aggiungerebbero una volta confermata l'autorizzazione per le isole. Nulla qui è stato letto su quei fogli."
+  },
+  "editions": {
+    "c1200": {
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+        "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No survey. Documented places only: Sant'Erasmo's church (rebuilt 1120), the Lazzaretto Nuovo's Benedictine cell and the Certosa grant of December 1199, with no church until 1219. These islands belong to the lagoon areas before 1500.",
+        "it": "Nessun rilievo. Solo luoghi documentati: la chiesa di Sant'Erasmo (ricostruita nel 1120), la cella benedettina del Lazzaretto Nuovo e la concessione della Certosa del dicembre 1199, senza chiesa fino al 1219. Prima del 1500 queste isole appartengono alle aree lagunari."
+      }
+    },
+    "c1346": {
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+        "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No survey. As c. 1200, with the Augustinian priory of Sant'Andrea on the Certosa and its church consecrated in 1219. All label points, not geometry.",
+        "it": "Nessun rilievo. Come nel 1200 circa, con il priorato agostiniano di Sant'Andrea alla Certosa e la sua chiesa consacrata nel 1219. Tutti punti d'etichetta, non geometrie."
+      }
+    },
+    "1500": {
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg",
+        "https://it.wikipedia.org/wiki/La_Certosa",
+        "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+        "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo",
+        "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No view or plan of 1500 shows these islands: de' Barbari's woodcut ends at Sant'Elena. Landmarks and small block groups by island, from documents: the Carthusian monastery, the Lazzaretto Nuovo, the Sant'Andrea tower, Sant'Erasmo's old church and farms.",
+        "it": "Nessuna veduta o pianta del 1500 mostra queste isole: la xilografia di de' Barbari termina a Sant'Elena. Emergenze e piccoli gruppi di isolati per isola, dai documenti: il monastero certosino, il Lazzaretto Nuovo, il torrione di Sant'Andrea, la vecchia chiesa e i poderi di Sant'Erasmo."
+      }
+    },
+    "c1729": {
+      "sources": [
+        "https://e-gs.ethz.ch/de/collection/item/54487/",
+        "https://e-gs.ethz.ch/de/collection/item/54488/",
+        "https://e-gs.ethz.ch/de/collection/item/55483/",
+        "https://www.nga.gov/artworks/52900-isola-del-lazaretto-nuovo",
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Visentini's plates show the Certosa, the Sant'Andrea fort and the Lazzaretto Nuovo at B for 1735–38; carried to c. 1729 they are C. Footprints from today's standing outlines at C where the plates show the same form; the Certosa monastery has no footprint source and is held. No fort on Sant'Erasmo or the Vignole.",
+        "it": "Le lastre di Visentini mostrano la Certosa, il forte di Sant'Andrea e il Lazzaretto Nuovo in B per il 1735–38; riportate al 1729 circa sono C. Sedimi dai contorni esistenti in C dove le lastre mostrano la stessa forma; il monastero della Certosa non ha una fonte per il sedime e resta in sospeso. Nessun forte a Sant'Erasmo o alle Vignole."
+      }
+    },
+    "1846": {
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+        "https://it.wikipedia.org/wiki/La_Certosa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Open fallback: a modern outline is carried back only where a dated source shows that building standing in or near 1846, at C with the reason; otherwise it is held. Forts and churches stand at label points from their dated events, the Torre Massimiliana (1843–44) included. No monastery on the Certosa.",
+        "it": "Ripiego aperto: un contorno moderno si riporta indietro solo dove una fonte datata mostra quell'edificio esistente nel 1846 o vicino, in C con la ragione; altrimenti resta in sospeso. Forti e chiese stanno su punti d'etichetta dai loro eventi datati, compresa la Torre Massimiliana (1843–44). Nessun monastero alla Certosa."
+      },
+      "restricted": {
+        "sources": [
+          "https://asve.arianna4.cloud/patrimonio/2585ccbc-a245-4bf0-83a4-9515bd597ea0",
+          "https://asve.arianna4.cloud/patrimonio/9a877e05-02c6-441a-a6b2-1630ae8677a1",
+          "https://asve.arianna4.cloud/patrimonio/555b1aa9-a543-48e3-acc5-5a5356d2a5b8"
+        ],
+        "grade": "A",
+        "note": {
+          "en": "The Austrian sheets of group 12, and the sheet that carries the Certosa, would give footprints at A after a local fit with held-out points. Until the archive confirms the island clearance (human-only action 30) nothing read on them enters the bake or a published file; the readings are in the restricted cadastre note, public false.",
+          "it": "I fogli austriaci del gruppo 12, e il foglio che comprende la Certosa, darebbero sedimi di grado A dopo un adattamento locale con punti di controllo. Finché l'archivio non conferma l'autorizzazione per le isole (azione umana 30) nulla di quanto vi si legge entra nell'elaborazione o in un file pubblicato; le letture sono nella nota riservata sul catasto, public false."
+        }
+      }
+    },
+    "c1863": {
+      "sources": [
+        "http://www.guidageneralearchivistato.beniculturali.it/document.aspx?uri=hap%3Alocalhost%2Fguidagenerale%2FGG0910059124",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "1846 carried forward at C, with the battery of 1859–64. The Censo stabile attivato maps record buildings only until 1868 and were not consulted.",
+        "it": "Il 1846 riportato in avanti in C, con la batteria del 1859–64. Le mappe del Censo stabile attivato registrano i fabbricati solo fino al 1868 e non sono state consultate."
+      },
+      "restricted": {
+        "sources": [
+          "https://asve.arianna4.cloud/patrimonio/2585ccbc-a245-4bf0-83a4-9515bd597ea0",
+          "https://asve.arianna4.cloud/patrimonio/9a877e05-02c6-441a-a6b2-1630ae8677a1",
+          "https://asve.arianna4.cloud/patrimonio/555b1aa9-a543-48e3-acc5-5a5356d2a5b8"
+        ],
+        "grade": "C",
+        "note": {
+          "en": "Carried forward from the 1846 sheets, the footprints are C by persistence unless a dated source fixes them at this edition. Same clearance as 1846.",
+          "it": "Riportati in avanti dai fogli del 1846, i sedimi sono C per persistenza, salvo che una fonte datata li fissi a questa edizione. Stessa autorizzazione del 1846."
+        }
+      }
+    },
+    "c1886": {
+      "sources": [
+        "http://www.guidageneralearchivistato.beniculturali.it/document.aspx?uri=hap%3Alocalhost%2Fguidagenerale%2FGG0910059124",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "As c. 1863. The IGM 1:25,000 sheet 51 II N.E. of 1887 is the dated survey to find. The inlet jetties begin in 1882.",
+        "it": "Come nel 1863 circa. La tavoletta IGM 1:25.000 51 II N.E. del 1887 è il rilievo datato da trovare. Le dighe foranee iniziano nel 1882."
+      },
+      "restricted": {
+        "sources": [
+          "https://asve.arianna4.cloud/patrimonio/2585ccbc-a245-4bf0-83a4-9515bd597ea0",
+          "https://asve.arianna4.cloud/patrimonio/9a877e05-02c6-441a-a6b2-1630ae8677a1",
+          "https://asve.arianna4.cloud/patrimonio/555b1aa9-a543-48e3-acc5-5a5356d2a5b8"
+        ],
+        "grade": "C",
+        "note": {
+          "en": "Carried forward from the 1846 sheets, the footprints are C by persistence unless a dated source fixes them at this edition. Same clearance as 1846.",
+          "it": "Riportati in avanti dai fogli del 1846, i sedimi sono C per persistenza, salvo che una fonte datata li fissi a questa edizione. Stessa autorizzazione del 1846."
+        }
+      }
+    },
+    "1913": {
+      "sources": [
+        "https://archive.org/details/leisoledellalagu00molm/page/n54/mode/1up",
+        "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No dated plan or photograph of 1913. Molmenti and Mantovani's photographs, published in 1910, show the Sant'Andrea fort and the Vignole landing at B for their own date and C carried to 1913. The state of the works of 1 April 1913 gives uses at C. No range-finder tower yet.",
+        "it": "Nessuna pianta o fotografia datata al 1913. Le fotografie di Molmenti e Mantovani, pubblicate nel 1910, mostrano il forte di Sant'Andrea e l'approdo delle Vignole in B per la propria data e in C riportate al 1913. Lo stato delle opere al 1° aprile 1913 dà gli usi in C. Ancora nessuna torre telemetrica."
+      },
+      "restricted": {
+        "sources": [
+          "https://asve.arianna4.cloud/patrimonio/2585ccbc-a245-4bf0-83a4-9515bd597ea0",
+          "https://asve.arianna4.cloud/patrimonio/9a877e05-02c6-441a-a6b2-1630ae8677a1",
+          "https://asve.arianna4.cloud/patrimonio/555b1aa9-a543-48e3-acc5-5a5356d2a5b8"
+        ],
+        "grade": "C",
+        "note": {
+          "en": "Carried forward from the 1846 sheets, the footprints are C by persistence unless a dated source fixes them at this edition. Same clearance as 1846.",
+          "it": "Riportati in avanti dai fogli del 1846, i sedimi sono C per persistenza, salvo che una fonte datata li fissi a questa edizione. Stessa autorizzazione del 1846."
+        }
+      }
+    },
+    "1997": {
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Which buildings stood must come from the dated flights, each building kept, removed or restored; they were not read for this register. The 1997 heritage records describe the Sant'Erasmo church, tower, Ridotto Nuovo, battery building and farms (C).",
+        "it": "Quali edifici esistessero va ricavato dai voli datati, edificio per edificio mantenuto, rimosso o ripristinato; non sono stati letti per questo registro. Le schede regionali del 1997 descrivono chiesa, torre, Ridotto Nuovo, edificio della batteria e poderi di Sant'Erasmo (C)."
+      }
+    },
+    "today": {
+      "sources": [
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4280,12.3600,45.4780,12.4400,urn:ogc:def:crs:EPSG::4326&srsName=urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=3000",
+        "https://www.openstreetmap.org/copyright",
+        "https://www.openstreetmap.org/relation/17583412/history/4",
+        "https://www.openstreetmap.org/way/1206353099/history/2",
+        "https://www.openstreetmap.org/way/141997401/history/5",
+        "https://www.openstreetmap.org/way/141996824/history/7",
+        "https://www.openstreetmap.org/way/23077631/history/31",
+        "https://www.openstreetmap.org/way/177046738/history/4"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The 2010 regional outlines (593 on Sant'Erasmo, 149 on the Vignole, 53 on the Certosa, 9 on the Lazzaretto Nuovo, 9 on Sant'Andrea) and today's OpenStreetMap (16 buildings on the Certosa) disagree widely. Footprints are C until compared outline by outline; A only where the two agree with a current dated source.",
+        "it": "I contorni regionali del 2010 (593 a Sant'Erasmo, 149 alle Vignole, 53 alla Certosa, 9 al Lazzaretto Nuovo, 9 a Sant'Andrea) e l'OpenStreetMap attuale (16 edifici alla Certosa) divergono molto. Sedimi C finché non confrontati contorno per contorno; A solo dove i due concordano con una fonte datata attuale."
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "se-certosa-priory",
+      "label": {
+        "en": "Augustinian priory of Sant'Andrea founded on the Certosa",
+        "it": "Fondazione del priorato agostiniano di Sant'Andrea alla Certosa"
+      },
+      "kind": "foundation",
+      "earliest": 1199,
+      "latest": 1219,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+        "https://it.wikipedia.org/wiki/La_Certosa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bishop Marco Nicola grants the island to Domenico Franco in December 1199 for a church and monastery of Sant'Andrea, and soon after allows a second church. Franco dies there in 1204; the church is consecrated on 19 February 1219 (Corner, after the grant). No church in c. 1200; a priory in c. 1346. Placed by island only. Other attributes at the source's own date: position C; carried to another edition they are C.",
+        "it": "Il vescovo Marco Nicola concede l'isola a Domenico Franco nel dicembre 1199 per una chiesa e un monastero di Sant'Andrea, e poco dopo consente una seconda chiesa. Franco vi muore nel 1204; la chiesa è consacrata il 19 febbraio 1219 (Corner, dalla concessione). Nessuna chiesa nel 1200 circa; un priorato nel 1346 circa. Collocato solo per isola. Altri attributi alla data della fonte: posizione C; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-carthusians",
+      "label": {
+        "en": "Certosa given to the Carthusians",
+        "it": "La Certosa passa ai certosini"
+      },
+      "kind": "change-of-use",
+      "earliest": 1420,
+      "latest": 1424,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up",
+        "https://it.wikipedia.org/wiki/La_Certosa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A decree of 1 June 1420 orders the decaying monastery restored; in 1424 Martin V transfers it from the Augustinians to the Carthusians. A vote of 1382 to do the same had been annulled.",
+        "it": "Un decreto del 1° giugno 1420 ordina il restauro del monastero cadente; nel 1424 Martino V lo trasferisce dagli agostiniani ai certosini. Una delibera del 1382 nello stesso senso era stata annullata."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-rebuilding",
+      "label": {
+        "en": "Carthusian cloister and church rebuilt",
+        "it": "Ricostruzione del chiostro e della chiesa certosina"
+      },
+      "kind": "construction",
+      "earliest": 1430,
+      "latest": 1505,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/La_Certosa",
+      "sources": [
+        "https://it.wikipedia.org/wiki/La_Certosa",
+        "https://archive.org/details/leisoledellalagu00molm/page/n57/mode/1up",
+        "https://archive.org/details/notiziestoriched00corn/page/n108/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Cells around the great cloister from 1430 and the church restored in 1490–1505 (Wikipedia); the church rebuilt by Pietro Lombardo (Molmenti and Mantovani, 1910). Corner records a new, larger cloister and a new church inside the monastery, dedicated on 3 August 1721. The three accounts are not reconciled. No plan is known.",
+        "it": "Celle attorno al chiostro grande dal 1430 e chiesa restaurata nel 1490–1505 (Wikipedia); chiesa rifatta da Pietro Lombardo (Molmenti e Mantovani, 1910). Corner ricorda un chiostro nuovo più ampio e una chiesa nuova all'interno del monastero, dedicata il 3 agosto 1721. I tre racconti non sono conciliati. Non si conosce una pianta."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-visentini",
+      "label": {
+        "en": "Visentini's view of the Certosa",
+        "it": "La veduta della Certosa di Visentini"
+      },
+      "kind": "depiction",
+      "earliest": 1735,
+      "latest": 1738,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://e-gs.ethz.ch/de/collection/item/54487/",
+      "sources": [
+        "https://e-gs.ethz.ch/de/collection/item/54487/"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "The copper plate, dated 1735–1738 by ETH Zürich and engraved in reverse, shows the church with a long gabled nave, a domed chapel and a bell tower with a cupola, rows of cells with chimneys and a wall along the water. It grades form and general extent at its own date, not footprints, colour or the construction dates. Other attributes at the source's own date: appearance B; extent B; carried to another edition they are C.",
+        "it": "La lastra, datata 1735–1738 dall'ETH di Zurigo e incisa a rovescio, mostra la chiesa con lunga navata a capanna, una cappella a cupola e un campanile con cupolino, file di celle con camini e un muro lungo l'acqua. Gradua forma ed estensione generale alla propria data, non sedimi, colori o date di costruzione. Altri attributi alla data della fonte: aspetto B; estensione B; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-powder-house",
+      "label": {
+        "en": "Powder house on the Certosa",
+        "it": "Casello delle polveri alla Certosa"
+      },
+      "kind": "construction",
+      "earliest": 1550,
+      "latest": 1632,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/La_Certosa",
+      "sources": [
+        "https://it.wikipedia.org/wiki/La_Certosa",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wikipedia dates its construction to 1632; Bunkerarcheo documents a powder house from the second half of the 16th century. Neither cites a document. Wikipedia places the surviving 17th-century powder house at the southern tip facing Sant'Elena, the only historic building left. Locate it on a dated survey before drawing it.",
+        "it": "Wikipedia ne data la costruzione al 1632; Bunkerarcheo documenta un casello delle polveri dalla seconda metà del Cinquecento. Nessuno dei due cita un documento. Wikipedia colloca il casello seicentesco superstite sulla punta sud verso Sant'Elena, unico edificio storico rimasto. Va localizzato su un rilievo datato prima di disegnarlo."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-demolition",
+      "label": {
+        "en": "Certosa monastery suppressed and demolished",
+        "it": "Soppressione e demolizione della Certosa"
+      },
+      "kind": "demolition",
+      "earliest": 1807,
+      "latest": 1812,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/leisoledellalagu00molm/page/n57/mode/1up",
+      "sources": [
+        "https://archive.org/details/leisoledellalagu00molm/page/n57/mode/1up",
+        "https://it.wikipedia.org/wiki/La_Certosa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The monks are moved to the Montello in December 1807. In 1810 the site is handed to the military, \"indi demolito\" (Molmenti and Mantovani, 1910); new powder depots replace the old ones in 1812 (Wikipedia). The monastery is absent from 1846 onward.",
+        "it": "I monaci sono trasferiti al Montello nel dicembre 1807. Nel 1810 il luogo è consegnato al militare, «indi demolito» (Molmenti e Mantovani, 1910); nel 1812 nuovi depositi di polvere sostituiscono i vecchi (Wikipedia). Il monastero manca dal 1846 in poi."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-1913",
+      "label": {
+        "en": "Certosa as powder magazine and radio-telegraph station",
+        "it": "La Certosa polveriera e stazione radiotelegrafica"
+      },
+      "kind": "use",
+      "earliest": 1913,
+      "latest": 1913,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The army's state of the works of 1 April 1913, quoted by Scroccaro (2011) through Bunkerarcheo, lists the Certosa as a powder magazine and a radio-telegraph station. Not read in the original.",
+        "it": "Lo stato di efficienza delle opere al 1° aprile 1913, citato da Scroccaro (2011) tramite Bunkerarcheo, elenca la Certosa come polveriera e stazione radiotelegrafica. Non letto nell'originale."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-decline",
+      "label": {
+        "en": "Certosa works and residences closed",
+        "it": "Chiusura degli impianti e delle residenze della Certosa"
+      },
+      "kind": "abandonment",
+      "earliest": 1958,
+      "latest": 1968,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/La_Certosa",
+      "sources": [
+        "https://it.wikipedia.org/wiki/La_Certosa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The pyrotechnic works close in 1958 and the military residences in 1968; the island decays until restoration begins in 1997.",
+        "it": "Il laboratorio pirotecnico chiude nel 1958 e le residenze militari nel 1968; l'isola decade fino all'avvio dei restauri nel 1997."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-certosa-marina",
+      "label": {
+        "en": "Certosa restored as a park and marina",
+        "it": "La Certosa restaurata come parco e darsena"
+      },
+      "kind": "reuse",
+      "earliest": 1997,
+      "latest": 2004,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/La_Certosa",
+      "sources": [
+        "https://it.wikipedia.org/wiki/La_Certosa",
+        "https://www.openstreetmap.org/way/23077631/history/31"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Restoration by the Magistrato alle Acque, the Consorzio Venezia Nuova and the city from 1997; the restored sheds go to the Vento di Venezia marina from November 2004. Sixteen buildings stand inside the island outline in OpenStreetMap, most at the south-west marina. Footprints C until checked against the CTRN. Other attributes at the source's own date: footprint C; carried to another edition they are C.",
+        "it": "Restauri del Magistrato alle Acque, del Consorzio Venezia Nuova e del Comune dal 1997; i capannoni restaurati vanno alla darsena Vento di Venezia dal novembre 2004. In OpenStreetMap sorgono sedici edifici entro il contorno dell'isola, quasi tutti alla darsena di sud-ovest. Sedimi C finché non verificati sulla CTRN. Altri attributi alla data della fonte: sedime C; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-sant-andrea-tower",
+      "label": {
+        "en": "Fifteenth-century tower at Sant'Andrea",
+        "it": "Torrione quattrocentesco a Sant'Andrea"
+      },
+      "kind": "construction",
+      "earliest": 1400,
+      "latest": 1499,
+      "location": [
+        12.38113,
+        45.43481
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Sanmicheli's fort was raised on an earlier castle tower of the 15th century, which survives in its central body (Wikipedia; Bunkerarcheo: early 15th century). For 1500, a single tower on the islet, massing C. Other attributes at the source's own date: position C; carried to another edition they are C.",
+        "it": "Il forte di Sanmicheli sorse su un torrione quattrocentesco, conservato nel corpo centrale (Wikipedia; Bunkerarcheo: inizio del Quattrocento). Per il 1500, una sola torre sull'isolotto, massa C. Altri attributi alla data della fonte: posizione C; riportati a un'altra edizione sono C."
+      },
+      "position": "reference"
+    },
+    {
+      "id": "se-sant-andrea-fort",
+      "label": {
+        "en": "Sanmicheli's fort of Sant'Andrea",
+        "it": "Il forte di Sant'Andrea di Sanmicheli"
+      },
+      "kind": "construction",
+      "earliest": 1543,
+      "latest": 1571,
+      "location": [
+        12.38113,
+        45.43481
+      ],
+      "osm": 1206353099,
+      "primary": "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Forte_di_Sant'Andrea",
+        "https://archive.org/details/leisoledellalagu00molm/page/n57/mode/1up",
+        "https://e-gs.ethz.ch/de/collection/item/54488/",
+        "https://archive.org/details/leisoledellalagu00molm/page/n54/mode/1up",
+        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Contracted in 1543, suspended in 1549, resumed and finished in 1570–71 (Wikipedia; Molmenti and Mantovani give 1544 and 1571). Its form is depicted by Visentini (1735–38, reversed), by the photograph published in 1910 and by the Demanio's photographs of 2024: a curved rusticated water front with gun ports at water level, and a central brick keep of two storeys. Footprint from today's outline, C until fitted. Other attributes at the source's own date: appearance B; footprint C; carried to another edition they are C.",
+        "it": "Appaltato nel 1543, sospeso nel 1549, ripreso e finito nel 1570–71 (Wikipedia; Molmenti e Mantovani danno 1544 e 1571). La forma è raffigurata da Visentini (1735–38, a rovescio), dalla fotografia pubblicata nel 1910 e dalle fotografie del Demanio del 2024: fronte d'acqua curvo e bugnato con cannoniere a pelo d'acqua e mastio centrale in mattoni a due piani. Sedime dal contorno attuale, C fino all'adattamento. Altri attributi alla data della fonte: aspetto B; sedime C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-sant-andrea-lunette",
+      "label": {
+        "en": "Lunette added to the Sant'Andrea fort",
+        "it": "Lunetta aggiunta al forte di Sant'Andrea"
+      },
+      "kind": "construction",
+      "earliest": 1646,
+      "latest": 1650,
+      "location": [
+        12.38113,
+        45.43481
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bunkerarcheo dates a lunette on the gorge front to 1646–1650, with alterations under Napoleon. No source cited.",
+        "it": "Bunkerarcheo data una lunetta sul fronte di gola al 1646–1650, con rimaneggiamenti in età napoleonica. Nessuna fonte citata."
+      },
+      "position": "reference"
+    },
+    {
+      "id": "se-sant-andrea-today",
+      "label": {
+        "en": "Sant'Andrea fort today",
+        "it": "Il forte di Sant'Andrea oggi"
+      },
+      "kind": "state",
+      "earliest": 2013,
+      "latest": 2024,
+      "location": [
+        12.38113,
+        45.43481
+      ],
+      "osm": 1206353099,
+      "primary": "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf",
+      "sources": [
+        "https://www.agenziademanio.it/export/sites/demanio/download/schedeapprofondimento/SCHEDA-VENEZIA_SANTANDREA_REVD.pdf",
+        "https://beniabbandonati.cultura.gov.it/beni/isola-ex-forte-di-s-andrea/"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "About 2.5 ha with 17 buildings of about 9,000 m² in all, state property, protected by a decree of 28 August 2013 and in very poor condition. When each of the 17 buildings was built is not recorded in any source read. Other attributes at the source's own date: extent C; carried to another edition they are C.",
+        "it": "Circa 2,5 ha con 17 edifici per circa 9.000 m² complessivi, demanio dello Stato, tutelato da provvedimento del 28 agosto 2013 e in pessimo stato. Quando sia stato costruito ciascuno dei 17 edifici non risulta da alcuna fonte letta. Altri attributi alla data della fonte: estensione C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-lazzaretto-benedictine",
+      "label": {
+        "en": "Walled vineyard and Benedictine cell on the Lazzaretto Nuovo",
+        "it": "Vigna murata e cella benedettina al Lazzaretto Nuovo"
+      },
+      "kind": "foundation",
+      "earliest": 1015,
+      "latest": 1468,
+      "location": [
+        12.38652,
+        45.45662
+      ],
+      "osm": null,
+      "primary": "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo",
+      "sources": [
+        "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A \"Vigna Murada\" in a deed of 1015 and a cell of the Benedictines of San Giorgio from the late 11th century, already in the northern lagoon note. A small cell at C in c. 1200 and c. 1346. Other attributes at the source's own date: position C; carried to another edition they are C.",
+        "it": "Una «Vigna Murada» in un atto del 1015 e una cella dei benedettini di San Giorgio dalla fine dell'XI secolo, già nella nota sulla laguna nord. Una piccola cella, C, nel 1200 e nel 1346 circa. Altri attributi alla data della fonte: posizione C; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-lazzaretto-1468",
+      "label": {
+        "en": "Lazzaretto Nuovo founded",
+        "it": "Istituzione del Lazzaretto Nuovo"
+      },
+      "kind": "change-of-use",
+      "earliest": 1468,
+      "latest": 1468,
+      "location": [
+        12.38652,
+        45.45662
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo",
+        "https://lazzarettiveneziani.it/it/i-lazzaretti/storia-del-lazzaretto-nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A Senate decree of 1468 makes the island a quarantine station for sailors and goods.",
+        "it": "Un decreto del Senato del 1468 fa dell'isola un luogo di contumacia per marinai e merci."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-tezon-grande",
+      "label": {
+        "en": "Tezon Grande standing",
+        "it": "Il Tezon Grande in piedi"
+      },
+      "kind": "construction",
+      "earliest": 1468,
+      "latest": 1593,
+      "location": [
+        12.38563,
+        45.45677
+      ],
+      "osm": 141997401,
+      "primary": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Merchants' inscriptions of 1593 and 1595 on its walls show the long warehouse stood by 1593. Its construction date is not known. Footprint from today's outline, C until fitted. Other attributes at the source's own date: footprint C; carried to another edition they are C.",
+        "it": "Le iscrizioni dei mercanti del 1593 e del 1595 sulle pareti mostrano che il lungo magazzino esisteva nel 1593. La data di costruzione non è nota. Sedime dal contorno attuale, C fino all'adattamento. Altri attributi alla data della fonte: sedime C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-lazzaretto-views",
+      "label": {
+        "en": "Views of the Lazzaretto Nuovo",
+        "it": "Vedute del Lazzaretto Nuovo"
+      },
+      "kind": "depiction",
+      "earliest": 1735,
+      "latest": 1779,
+      "location": [
+        12.38652,
+        45.45662
+      ],
+      "osm": null,
+      "primary": "https://e-gs.ethz.ch/de/collection/item/55483/",
+      "sources": [
+        "https://e-gs.ethz.ch/de/collection/item/55483/",
+        "https://www.nga.gov/artworks/52900-isola-del-lazaretto-nuovo"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "Visentini's plate (1735–38, reversed) and Tironi's drawing (1778–79) show the enclosure wall, two pyramid-roofed pavilions, the prior's house with its roof belvedere and the long quarantine ranges with rows of chimneys. They grade form at their own dates, 1735–38 and 1778–79. Other attributes at the source's own date: appearance B; extent B; carried to another edition they are C.",
+        "it": "La lastra di Visentini (1735–38, a rovescio) e il disegno di Tironi (1778–79) mostrano il muro di cinta, due padiglioni con tetto a piramide, la casa del priore con altana e le lunghe file di stanze di contumacia con i camini. Graduano la forma alle proprie date, 1735–38 e 1778–79. Altri attributi alla data della fonte: aspetto B; estensione B; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-lazzaretto-fortified",
+      "label": {
+        "en": "Lazzaretto Nuovo fortified",
+        "it": "Il Lazzaretto Nuovo fortificato"
+      },
+      "kind": "construction",
+      "earliest": 1798,
+      "latest": 1806,
+      "location": [
+        12.38652,
+        45.45662
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Fortified under the first Austrian rule (Batterie du Lazzaretto Nuovo, F.P. 60), with two powder houses documented from the second half of the 16th century. Molmenti and Mantovani call it a powder magazine in 1910.",
+        "it": "Fortificato durante la prima dominazione austriaca (Batterie du Lazzaretto Nuovo, F.P. 60), con due caselli delle polveri documentati dalla seconda metà del Cinquecento. Molmenti e Mantovani lo dicono polveriera nel 1910."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-lazzaretto-army-leaves",
+      "label": {
+        "en": "Army leaves the Lazzaretto Nuovo",
+        "it": "L'esercito lascia il Lazzaretto Nuovo"
+      },
+      "kind": "abandonment",
+      "earliest": 1975,
+      "latest": 1975,
+      "location": [
+        12.38652,
+        45.45662
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lazzaretto_Nuovo"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Decommissioned by the army in 1975 (Wikipedia, unsourced); since then restored and run as an eco-museum.",
+        "it": "Dismesso dall'esercito nel 1975 (Wikipedia, senza fonte); da allora restaurato e gestito come ecomuseo."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-old-church",
+      "label": {
+        "en": "Old church of Sant'Erasmo at the north-west tip",
+        "it": "La vecchia chiesa di Sant'Erasmo sulla punta nord-ovest"
+      },
+      "kind": "demolition",
+      "earliest": 1120,
+      "latest": 1813,
+      "location": [
+        12.39374,
+        45.45334
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+        "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Rebuilt by the parish priest Ariodano in 1120 (regional record, after Piamonte 1975) and demolished in 1813 (Wikipedia, after Crovato 2009; the record says early 19th century). It stood at the north-west tip facing the Lazzaretto Nuovo. The locator is the village label, not the church site. Other attributes at the source's own date: position C; carried to another edition they are C.",
+        "it": "Ricostruita dal pievano Ariodano nel 1120 (scheda regionale, da Piamonte 1975) e demolita nel 1813 (Wikipedia, da Crovato 2009; la scheda dice inizio Ottocento). Sorgeva sulla punta nord-ovest di fronte al Lazzaretto Nuovo. Il localizzatore è l'etichetta del paese, non il sito della chiesa. Altri attributi alla data della fonte: posizione C; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-church-1841",
+      "label": {
+        "en": "New church of Sant'Erasmo in a central position",
+        "it": "Nuova chiesa di Sant'Erasmo in posizione centrale"
+      },
+      "kind": "construction",
+      "earliest": 1841,
+      "latest": 1841,
+      "location": [
+        12.40825,
+        45.45897
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Built in 1841 \"in posizione più centrale\" as the population grew (Wikipedia, after Crovato 2009). Whether it stood on the site of the present church is not known.",
+        "it": "Costruita nel 1841 «in posizione più centrale» con la crescita della popolazione (Wikipedia, da Crovato 2009). Non è noto se sorgesse sul sito della chiesa attuale."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-church-1928",
+      "label": {
+        "en": "Present church of Sant'Erasmo",
+        "it": "La chiesa attuale di Sant'Erasmo"
+      },
+      "kind": "construction",
+      "earliest": 1928,
+      "latest": 1929,
+      "location": [
+        12.41038,
+        45.45904
+      ],
+      "osm": 141996824,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+        "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Rebuilt in 1928 by Brenno Del Giudice (regional record) and consecrated to Cristo Re on 27 October 1929 (Wikipedia). Single nave with an apse and side porticoes and a two-pitch roof in coppi, as described in 1997. Other attributes at the source's own date: roof C; appearance C; carried to another edition they are C.",
+        "it": "Riedificata nel 1928 da Brenno Del Giudice (scheda regionale) e consacrata a Cristo Re il 27 ottobre 1929 (Wikipedia). Navata unica con abside e portici laterali e tetto a due falde in coppi, come descritta nel 1997. Altri attributi alla data della fonte: tetto C; aspetto C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-punta-vela-1552",
+      "label": {
+        "en": "Farm at Punta Vela on Gallo's map",
+        "it": "Il podere di Punta Vela nella mappa di Gallo"
+      },
+      "kind": "depiction",
+      "earliest": 1552,
+      "latest": 1552,
+      "location": [
+        12.42616,
+        45.47203
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001739%22%29&verbo=queryplain&view=%40completa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The regional record of Ca' Bianca La Vela reports Domenico Gallo's map of 1552 showing Punta Vela enclosed, with a vineyard, a triangular pond and the main house with its boathouse on the site of the present one. The map was not seen, so this is C until it is.",
+        "it": "La scheda regionale di Ca' Bianca La Vela riferisce che la mappa di Domenico Gallo del 1552 mostra Punta Vela recintata, con vigna, laghetto triangolare e casa padronale con cavana sul sito di quella attuale. La mappa non è stata vista, quindi resta C finché non lo sarà."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-testa-di-ponte",
+      "label": {
+        "en": "Sant'Erasmo bridgehead",
+        "it": "Testa di ponte di Sant'Erasmo"
+      },
+      "kind": "construction",
+      "earliest": 1798,
+      "latest": 1806,
+      "location": [
+        12.39374,
+        45.45334
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "https://santerasmo.it/it/fortificazioni"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A hornwork with a wet ditch and an open gorge (Brückenkopf St. Erasmo, F.P. 61) of the first Austrian rule, opposite the Lazzaretto Nuovo at the Capannone stop. Traces and a powder magazine remain; now a public quay and garden.",
+        "it": "Opera a corno con fossato acqueo e gola aperta (Brückenkopf St. Erasmo, F.P. 61) della prima dominazione austriaca, di fronte al Lazzaretto Nuovo alla fermata Capannone. Ne restano tracce e una polveriera; oggi riva e giardino pubblici."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-ridotto-vecchio",
+      "label": {
+        "en": "Ridotto Sant'Erasmo Vecchio",
+        "it": "Ridotto Sant'Erasmo Vecchio"
+      },
+      "kind": "construction",
+      "earliest": 1798,
+      "latest": 1806,
+      "location": [
+        12.40825,
+        45.45897
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "https://santerasmo.it/it/fortificazioni"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An earth lunette facing the Canale di Tre Porti (F.P. 63) of the first Austrian rule, given a blockhouse in 1832–33. Gone, with a 20th-century range-finder tower on its site.",
+        "it": "Lunetta in terra rivolta al canale di Treporti (F.P. 63) della prima dominazione austriaca, munita di blockhaus nel 1832–33. Scomparsa; sul suo sedime una torre telemetrica novecentesca."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-forte-sant-erasmo",
+      "label": {
+        "en": "French fort at the south-west tip of Sant'Erasmo",
+        "it": "Il forte francese sulla punta sud-ovest di Sant'Erasmo"
+      },
+      "kind": "construction",
+      "earliest": 1808,
+      "latest": 1814,
+      "location": [
+        12.39316,
+        45.44507
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa",
+        "https://santerasmo.it/it/fortificazioni",
+        "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An earth redoute with a moat (Redoute St. Erasmo Rechts, F.P. 62), dated c. 1808 by Bunkerarcheo and 1811–1814 by the regional record and the other sources. Its polygonal earthwork and moat survive around the tower.",
+        "it": "Ridotto in terra con fossato (Redoute St. Erasmo Rechts, F.P. 62), datato al 1808 circa da Bunkerarcheo e al 1811–1814 dalla scheda regionale e dalle altre fonti. Il terrapieno poligonale e il fossato sopravvivono attorno alla torre."
+      },
+      "position": "reference"
+    },
+    {
+      "id": "se-torre-massimiliana",
+      "label": {
+        "en": "Torre Massimiliana",
+        "it": "Torre Massimiliana"
+      },
+      "kind": "construction",
+      "earliest": 1843,
+      "latest": 1844,
+      "location": [
+        12.39316,
+        45.44507
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa",
+        "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)",
+        "https://santerasmo.it/it/fortificazioni",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A circular two-storey gun tower built by the Austrians in 1843–44 inside the French fort, with gun ports on the first floor and guns on the roof platform. Four sources agree on the dates but none is a primary record. The regional record's \"punta Sud-Est\" is an error: the tower stands at the south-west tip. Appearance C from the 1997 description. Other attributes at the source's own date: height C; appearance C; carried to another edition they are C.",
+        "it": "Torre d'artiglieria circolare a due piani costruita dagli austriaci nel 1843–44 dentro il forte francese, con cannoniere al primo piano e pezzi sulla piattaforma di copertura. Quattro fonti concordano sulle date ma nessuna è un documento primario. La «punta Sud-Est» della scheda regionale è un errore: la torre sorge sulla punta sud-ovest. Aspetto C dalla descrizione del 1997. Altri attributi alla data della fonte: altezza C; aspetto C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-ridotto-nuovo",
+      "label": {
+        "en": "Ridotto Sant'Erasmo Nuovo at Punta Vela",
+        "it": "Ridotto Sant'Erasmo Nuovo a Punta Vela"
+      },
+      "kind": "construction",
+      "earliest": 1811,
+      "latest": 1833,
+      "location": [
+        12.42616,
+        45.47203
+      ],
+      "osm": 177046738,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001741%22%29&verbo=queryplain&view=%40completa",
+        "https://santerasmo.it/it/fortificazioni"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An earth lunette with a water moat (Redoute de la Pointe de St. Erasme, F.P. 64) of 1811–1814, given a trilobed brick casemate behind a Carnot wall in 1832–33. The casemate survives: one storey, pavilion roof in coppi, as described in 1997. Other attributes at the source's own date: roof C; carried to another edition they are C.",
+        "it": "Lunetta in terra con fossato acqueo (Redoute de la Pointe de St. Erasme, F.P. 64) del 1811–1814, munita nel 1832–33 di una casamatta trilobata in mattoni dietro un muro alla Carnot. La casamatta sopravvive: un piano, tetto a padiglione in coppi, come descritta nel 1997. Altri attributi alla data della fonte: tetto C; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-batteria",
+      "label": {
+        "en": "Sant'Erasmo battery",
+        "it": "Batteria di Sant'Erasmo"
+      },
+      "kind": "construction",
+      "earliest": 1859,
+      "latest": 1864,
+      "location": [
+        12.40825,
+        45.45897
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A closed earthwork near the middle of the island (Strand-Batterie, F.P. 75), built 1859–1864 (regional record, after Stefinlongo; Bunkerarcheo: c. 1859). Only its semicircular trace remains, with a range-finder tower and a service building of 1914–1939 inside it.",
+        "it": "Opera chiusa in terra verso il centro dell'isola (Strand-Batterie, F.P. 75), costruita nel 1859–1864 (scheda regionale, da Stefinlongo; Bunkerarcheo: 1859 circa). Ne resta la traccia semicircolare, con una torre telemetrica e un edificio di servizio del 1914–1939 al suo interno."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-guardia-di-finanza",
+      "label": {
+        "en": "Guardia di Finanza barracks near the tower",
+        "it": "Caserma della Guardia di Finanza presso la torre"
+      },
+      "kind": "construction",
+      "earliest": 1843,
+      "latest": 1914,
+      "location": [
+        12.39316,
+        45.44507
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001725%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001725%22%29&verbo=queryplain&view=%40completa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A long one-storey building with a hipped roof, dated only to between 1843 and 1913–14 by the regional record. Hold it from every edition before 1997 until a dated map shows it.",
+        "it": "Lungo edificio a un piano con tetto a padiglione, datato dalla scheda regionale solo tra il 1843 e il 1913–14. Va escluso da ogni edizione anteriore al 1997 finché una mappa datata non lo mostri."
+      },
+      "position": "reference"
+    },
+    {
+      "id": "se-jetties",
+      "label": {
+        "en": "Sant'Erasmo cut off from the sea by the inlet jetties",
+        "it": "Sant'Erasmo separato dal mare dalle dighe foranee"
+      },
+      "kind": "shoreline",
+      "earliest": 1882,
+      "latest": 1910,
+      "location": [
+        12.39316,
+        45.44507
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=45",
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001724%22%29&verbo=queryplain&view=%40completa"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Before the Punta Sabbioni and Lido jetties of 1882–1910 the south-west tip faced the open sea. No dated survey of the seaward shore between 1846 and 1913 was read.",
+        "it": "Prima delle dighe foranee di Punta Sabbioni e del Lido del 1882–1910 la punta sud-ovest dava sul mare aperto. Non è stato letto alcun rilievo datato della riva verso mare tra il 1846 e il 1913."
+      },
+      "position": "reference"
+    },
+    {
+      "id": "se-telemetric-towers",
+      "label": {
+        "en": "Range-finder towers on Sant'Erasmo",
+        "it": "Torri telemetriche di Sant'Erasmo"
+      },
+      "kind": "construction",
+      "earliest": 1914,
+      "latest": 1939,
+      "location": [
+        12.40825,
+        45.45897
+      ],
+      "osm": null,
+      "primary": "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+      "sources": [
+        "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001730%22%29&verbo=queryplain&view=%40completa",
+        "https://santerasmo.it/it/fortificazioni"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Three range-finder towers along the shore, one with its service building inside the battery's trace, dated 1914–1939 by the regional record. Not in 1913.",
+        "it": "Tre torri telemetriche lungo la riva, una con l'edificio di servizio entro la traccia della batteria, datate 1914–1939 dalla scheda regionale. Non nel 1913."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-torre-restored",
+      "label": {
+        "en": "Torre Massimiliana restored",
+        "it": "Restauro della Torre Massimiliana"
+      },
+      "kind": "restoration",
+      "earliest": 2004,
+      "latest": 2004,
+      "location": [
+        12.39316,
+        45.44507
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Torre_Massimiliana_(laguna_veneta)",
+        "https://santerasmo.it/it/fortificazioni"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Restored by Carlo Cappai and Maria Alessandra Segantini (2004) after use as a store and abandonment in the late 1990s. In 1997 it was disused.",
+        "it": "Restaurata da Carlo Cappai e Maria Alessandra Segantini (2004) dopo l'uso come magazzino e l'abbandono a fine anni Novanta. Nel 1997 era in disuso."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-vignole-redoubts",
+      "label": {
+        "en": "Filippini and Garzina redoubts on the Vignole",
+        "it": "Ridotti Filippini e Garzina alle Vignole"
+      },
+      "kind": "construction",
+      "earliest": 1798,
+      "latest": 1806,
+      "location": [
+        12.37884,
+        45.44124
+      ],
+      "osm": null,
+      "primary": "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46",
+      "sources": [
+        "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Two works of the first Austrian rule in support of the Sant'Andrea fort: the Garzina battery (F.P. 47), gone, and the Filippini redoubt (F.P. 48), a powder magazine from the early 1900s and now a private house.",
+        "it": "Due opere della prima dominazione austriaca a sostegno del forte di Sant'Andrea: la batteria Garzina (F.P. 47), scomparsa, e il ridotto Filippini (F.P. 48), polveriera dai primi del Novecento e oggi abitazione privata."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-vignole-photo",
+      "label": {
+        "en": "The Vignole landing photographed",
+        "it": "L'approdo delle Vignole fotografato"
+      },
+      "kind": "depiction",
+      "earliest": null,
+      "latest": 1910,
+      "location": [
+        12.37884,
+        45.44124
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up",
+      "sources": [
+        "https://archive.org/details/leisoledellalagu00molm/page/n152/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "F. Trombini's photograph, published in 1910, shows a two-storey house with a pitched roof, a small church with a pointed spire and a timber boathouse at the landing. Form only; the photograph's own date is not given. Other attributes at the source's own date: appearance B; carried to another edition they are C.",
+        "it": "La fotografia di F. Trombini, pubblicata nel 1910, mostra una casa a due piani con tetto a falde, una chiesetta con guglia appuntita e una cavana in legno all'approdo. Solo la forma; la data dello scatto non è indicata. Altri attributi alla data della fonte: aspetto B; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    },
+    {
+      "id": "se-sant-andrea-photo",
+      "label": {
+        "en": "Sant'Andrea fort photographed",
+        "it": "Il forte di Sant'Andrea fotografato"
+      },
+      "kind": "depiction",
+      "earliest": null,
+      "latest": 1910,
+      "location": [
+        12.38113,
+        45.43481
+      ],
+      "osm": 1206353099,
+      "primary": "https://archive.org/details/leisoledellalagu00molm/page/n54/mode/1up",
+      "sources": [
+        "https://archive.org/details/leisoledellalagu00molm/page/n54/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Photograph published in 1910: the curved rusticated front with gun ports at water level and, behind the rampart, a brick block of two storeys with small windows and a flat top. Other attributes at the source's own date: appearance B; carried to another edition they are C.",
+        "it": "Fotografia pubblicata nel 1910: il fronte curvo bugnato con cannoniere a pelo d'acqua e, dietro il terrapieno, un corpo in mattoni a due piani con piccole finestre e sommità piana. Altri attributi alla data della fonte: aspetto B; riportati a un'altra edizione sono C."
+      },
+      "position": "outline"
+    },
+    {
+      "id": "se-woodcut-absence",
+      "label": {
+        "en": "No island of the area in de' Barbari's woodcut",
+        "it": "Nessuna isola dell'area nella veduta di de' Barbari"
+      },
+      "kind": "depiction",
+      "earliest": 1500,
+      "latest": 1500,
+      "location": [
+        12.37329,
+        45.43441
+      ],
+      "osm": null,
+      "primary": "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_Barbari_-_View_of_Venice_-_Minneapolis_Institute_of_Art.jpg",
+        "https://www.loc.gov/item/2006629148/"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "The woodcut ends at Sant'Elena and shows open water to the north-east; Ughi's plan of 1729 ends at the Punta di Sant'Antonio. Neither depicts any island of this area. Appearance N: there is nothing to grade from them. Other attributes at the source's own date: appearance N; carried to another edition they are C.",
+        "it": "La veduta termina a Sant'Elena e a nord-est mostra acqua aperta; la pianta di Ughi del 1729 termina alla punta di Sant'Antonio. Nessuna delle due raffigura isole di quest'area. Aspetto N: non vi è nulla da graduare. Altri attributi alla data della fonte: aspetto N; riportati a un'altra edizione sono C."
+      },
+      "position": "label"
+    }
+  ]
+}
