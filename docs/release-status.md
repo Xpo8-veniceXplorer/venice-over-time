@@ -148,7 +148,7 @@ The route found no doubled water, tile seams, floating landings, flicker or anac
 
 ## Checks on the candidate
 
-Every check ran on `f44e6ca0`. The full record is in [the handoff](city-release-handoff.md#release-candidate-pass--11-december-2026).
+Every check ran on `f44e6ca0`. The full record is in [the handoff](city-release-handoff.md#release-candidate-pass--11-december-2026). After code review added the catalogue's sources to twelve dated observations on the landmark cards, the four checks, the rights check, the Python suite and the browser suite (169 passed) ran again on `b421d6bc`.
 
 | Check | Result |
 | --- | --- |

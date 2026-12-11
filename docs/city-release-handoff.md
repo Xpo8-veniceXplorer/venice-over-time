@@ -2,7 +2,18 @@
 
 ## Release candidate pass — 11 December 2026
 
-The release candidate is Git revision `f44e6ca0f9030c16b1d02f373e96e0291dfe48e1`, collection `f7cdf4fe3eabaaf50d042de87dcc9d83ba7a0e3e1dd0199e6caec91580e35a3e`, with 2,526 manifested files. It follows the I9, I10 and I11 bakes and the relief fixes, after all 86 area–editions passed their re-checks. Every check below ran on that revision. The commits after it change only `docs/`, which the build does not ship. Node.js 22.18.0, Chrome through `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. Logs, staging copies and images stayed outside the repository.
+The release candidate is Git revision `f44e6ca0f9030c16b1d02f373e96e0291dfe48e1`, collection `f7cdf4fe3eabaaf50d042de87dcc9d83ba7a0e3e1dd0199e6caec91580e35a3e`, with 2,526 manifested files. It follows the I9, I10 and I11 bakes and the relief fixes, after all 86 area–editions passed their re-checks. Every check below ran on that revision. Code review then changed two things:
+- the landmark cards now cite the dated event list's sources for twelve dated observations, among them the 1902 and 1912 newspaper reports on the Campanile;
+- the rights check's font rule is narrower.
+
+On the final head `b421d6bc` (collection `bf93493f93af8921517f6e8db1033af01bf6fff7f22ab806b20b11dfdd756c01`, 2,526 files), these checks passed again:
+- lint and typecheck;
+- `npm test` (1,033);
+- the build and the rights check (2,526 of 2,526);
+- the Python suite (84);
+- the browser suite (169 passed).
+
+The staging rehearsal, the dossier and the phone runs below were not repeated, because those fixes change only card text and the check script. Node.js 22.18.0, Chrome through `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`. Logs, staging copies and images stayed outside the repository.
 
 | Check | Result |
 | --- | --- |
