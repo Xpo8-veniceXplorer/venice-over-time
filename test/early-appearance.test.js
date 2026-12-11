@@ -204,3 +204,22 @@ test('early surface paint and its bilingual record follow the same dated materia
     }
   }
 })
+
+test('at c. 1000 the first Torcello church shows the mosaic floor of 864–867, and c. 700 and c. 840 its cocciopesto', () => {
+  const id = 'torcello-cathedral-first'
+  const surface = era => appearanceFor(era, id).surface
+  assert.equal(surface('c700').value, 'cocciopesto')
+  assert.equal(surface('c840').value, 'cocciopesto')
+  assert.equal(surface('c1000').value, 'mosaic')
+  assert.equal(surface('c1000').grade, 'C')
+  // The map tint follows the floor, and so do the reader’s note and the floor’s record in both languages.
+  const tint = era => earlyStyle(era).sources['early-sites'].data.features.find(({ properties }) => properties.id === id).properties.surfaceColour
+  assert.equal(tint('c700'), tint('c840'))
+  assert.notEqual(tint('c1000'), tint('c840'))
+  const { note } = earlySiteRecord(id, 'c1000').properties
+  assert.match(note.en, /mosaic floor raised under Bishop Deusdedit II \(864–867\)/)
+  assert.match(surface('c1000').note.en, /mosaic floor laid about 0\.30 m above the first church’s cocciopesto under Bishop Deusdedit II \(864–867\)/)
+  assert.match(surface('c1000').note.it, /pavimento a mosaico posato circa 0,30 m sopra il cocciopesto/)
+  assert.match(earlyFeatureCard(id, 'c1000', undefined, 'en'), /mosaic floor laid/)
+  assert.match(earlyFeatureCard(id, 'c1000', undefined, 'it'), /pavimento a mosaico posato/)
+})

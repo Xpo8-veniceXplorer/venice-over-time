@@ -189,16 +189,18 @@ test('Sparesera distinguishes the possible warehouse, later court and schematic 
 })
 
 test('northern place notes open the edition’s archaeological record and retain the report link', () => {
+  // At c. 1000 the Torcello card opens the ninth-century church where the site packet draws it for that edition.
+  const torcello1000 = earlySiteRecord('torcello-cathedral-first', 'c1000') ? 'torcello-cathedral-first' : null
   const cases = [
     ['altinum', ['altinum-episcopal-church-site', 'altinum-episcopal-church', 'altinum-episcopal-spoliation']],
     ['torcello', ['torcello-late-roman-occupation', 'torcello-port-warehouse', 'torcello-cathedral-first',
-      'torcello-cathedral-first', 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
+      'torcello-cathedral-first', torcello1000, 'torcello-cathedral-orseolo', 'torcello-cathedral-orseolo']],
     ['ammiana', ['ammiana-late-roman-villa', 'ammiana-reclamation', 'ammiana-cemetery',
-      null, 'ammiana-benedictine-site', 'ammiana-benedictine-site']],
+      null, null, 'ammiana-benedictine-site', 'ammiana-benedictine-site']],
     ['lio-piccolo', ['lio-piccolo-timber-building', 'lio-piccolo-brick-courtyard']],
     ['san-francesco-del-deserto', ['san-francesco-north-bank-palisades', 'san-francesco-north-bank-palisades-uncertain',
-      null, null, null, 'san-francesco-minorite-site']],
-    ['murano', [null, null, null, null, 'medieval-murano-donato-ground', 'medieval-murano-donato-ground']],
+      null, null, null, null, 'san-francesco-minorite-site']],
+    ['murano', [null, null, null, null, null, 'medieval-murano-donato-ground', 'medieval-murano-donato-ground']],
     ['equilo', []],
     ['cittanova', []],
   ]

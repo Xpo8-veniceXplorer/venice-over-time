@@ -172,12 +172,14 @@ function earlyRecord(row, era) {
       c540: 'The quay and reused-brick warehouse footing mark the port site. The sixth-century start and the modeled warehouse plan are inferred.',
       c700: 'Ground markers locate the quay and early housing evidence. The schematic church floor and baptistery represent phases whose dates straddle c. 700.',
       c840: 'The early church floor and baptistery site mark the episcopal phase. The later church floor attributed to 864–867 follows this view.',
+      c1000: 'The fixed view shows Torcello before the cathedral rebuilding begun in 1008.',
     }[eraId] ?? 'The fixed view shows the cathedral complex after rebuilding began in 1008. The medieval outlines are approximate.', { place:'early-torcello', district:false })
   }
   if ((areaId === 'rivoalto' && era.year >= 700) || areaId === 'san-marco') {
     const caption = {
       c700: 'This view shows the basin and reclamation before the ducal palace and first San Marco.',
       c840: 'The basin view shows the provisional ducal complex beside one proposed plan for the first San Marco.',
+      c1000: 'The basin view shows the ducal centre as repaired after the fire of 976, with Pietro Tribuno’s civitas strip running west to Santa Maria Zobenigo.',
       c1200: 'The same basin view shows the basilica and the ducal precinct after Ziani’s works.',
       c1346: 'The same basin view shows the Gothic works alongside earlier elements of the ducal precinct.',
     }[eraId]

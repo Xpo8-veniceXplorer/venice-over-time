@@ -1,0 +1,53 @@
+[
+  {
+    "id": "c1000-early-square-extent",
+    "areaEditions": ["rivoalto/c1000"],
+    "status": "source",
+    "text": {
+      "en": "The c. 1000 terrain draws only the ground under San Marco, the castle and the campanile base. The smaller square in front of San Marco, before Ziani's enlargement of 1172–1178, is still drawn as tidal basin, because no dated record fixes its extent.",
+      "it": "Il terreno del 1000 circa disegna solo il suolo sotto San Marco, il castello e il basamento del campanile. La piazza più piccola davanti a San Marco, prima dell'ampliamento di Ziani del 1172–1178, è ancora disegnata come bacino di marea, perché nessun documento datato ne fissa l'estensione."
+    },
+    "settle": {
+      "en": "A dated core, excavation or deed that bounds the square before 1172, for example a dated paving or fill level under the present Piazza.",
+      "it": "Un carotaggio, uno scavo o un atto datato che delimiti la piazza prima del 1172, per esempio un livello datato di pavimentazione o di riporto sotto la Piazza attuale."
+    },
+    "notes": [
+      "research/notes/early/settlement-1000.md",
+      "research/notes/early/early-1000-1100.md"
+    ]
+  },
+  {
+    "id": "c1000-san-paternian-ground",
+    "areaEditions": ["rivoalto/c1000"],
+    "status": "source",
+    "text": {
+      "en": "San Paternian is among the nineteen churches of c. 1000, but the terrain draws marsh at its 1808 church parcel, so the church is a locator without a volume.",
+      "it": "San Paternian è tra le diciannove chiese del 1000 circa, ma il terreno disegna barena sulla sua particella del 1808, perciò la chiesa è un segnaposto senza volume."
+    },
+    "settle": {
+      "en": "Dated evidence of ground at San Paternian around 1000: a core, an excavation or a deed describing the church's site.",
+      "it": "Una prova datata di terreno emerso a San Paternian intorno al Mille: un carotaggio, uno scavo o un atto che descriva il sito della chiesa."
+    },
+    "notes": [
+      "research/notes/early/settlement-1000.md",
+      "research/notes/early/pre1000/churches-and-elite.md"
+    ]
+  },
+  {
+    "id": "c1000-mazzorbo-burano-ground",
+    "areaEditions": ["northern-lagoon/c1000"],
+    "status": "source",
+    "text": {
+      "en": "The northern-lagoon note gives Torcello with Mazzorbo and Burano 200–300 households at c. 1000, but the terrain draws no firm ground at Mazzorbo or Burano, so only Torcello's 160 are drawn.",
+      "it": "La nota sulla laguna nord attribuisce a Torcello con Mazzorbo e Burano 200–300 nuclei familiari intorno al 1000, ma il terreno non disegna suolo stabile a Mazzorbo né a Burano, perciò sono disegnati solo i 160 di Torcello."
+    },
+    "settle": {
+      "en": "Dated ground at Mazzorbo and Burano around 1000, from cores or excavations, drawn into the northern-lagoon terrain of c. 1000.",
+      "it": "Un suolo datato a Mazzorbo e Burano intorno al Mille, da carotaggi o scavi, disegnato nel terreno della laguna nord del 1000 circa."
+    },
+    "notes": [
+      "research/notes/early/settlement-1000.md",
+      "research/notes/early/pre1000/northern-lagoon.md"
+    ]
+  }
+]

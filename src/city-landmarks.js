@@ -23,8 +23,11 @@ import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
 import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
 import { minorIslandsLandmarks } from './minor-islands-landmarks.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { muranoDonatoLandmarks } from './murano-donato-editions.js'
 import { arsenaleGate } from './scene-location.js'
 import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
+import { santAndreaFort } from './sant-andrea-fort.js'
+import { santErasmoWorks } from './sant-erasmo-works.js'
 
 const years = new Map(editions('en').map(({ id, year }) => [id, year]))
 
@@ -326,6 +329,11 @@ export function landmarkDefinitions(eraId) {
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))
+  landmarks.push(...muranoDonatoLandmarks(eraId))
+  // The Sant'Andrea fort, the sant-erasmo area's detailed site, and its named structures, in the forms its dated input records.
+  const fort = santAndreaFort(eraId)
+  if (fort) landmarks.push(fort)
+  landmarks.push(...santErasmoWorks(eraId))
   return landmarks
 }
 
