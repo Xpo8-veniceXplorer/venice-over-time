@@ -324,8 +324,24 @@
     },
     "notes": [
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-lagoon-medieval-monuments.md"
-    ]
+      "research/notes/early/gaps-lagoon-medieval-monuments.md",
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The Procuratoria names the west entrances, from the left, as Sant’Alipio, San Pietro, the principal portal and San Clemente, followed by the Zen chapel window. It distinguishes four twelfth-century openings from the thirteenth-century revetment and the carved arches of the principal portal. Dorigo also dates the broad decorative transformation. Neither account identifies an exposed pre-1204 stone-to-brick joint or an earlier facing in a specified bay.",
+        "it": "La Procuratoria enumera da sinistra gli accessi di Sant’Alipio e San Pietro, il portale maggiore e quello di San Clemente, seguiti dalla finestra della cappella Zen. Distingue quattro aperture del XII secolo dal rivestimento duecentesco e dagli arconi scolpiti del portale maggiore. Anche il Dorigo inquadra cronologicamente la trasformazione decorativa generale. Nessuno dei due testi individua in una specifica campata un giunto visibile tra pietra e laterizio anteriore al 1204 o un rivestimento più antico."
+      },
+      "next": {
+        "en": "Consult the Procuratoria’s bay-labelled restoration elevations and photographs taken when marble slabs were lifted. Identify the masonry joint and relative sequence separately at Sant’Alipio, San Pietro, the main portal and San Clemente.",
+        "it": "Consultare presso la Procuratoria i prospetti di restauro distinti per campata e le fotografie eseguite a lastre marmoree sollevate. Individuare il giunto murario e la sequenza relativa separatamente a Sant’Alipio, San Pietro, portale maggiore e San Clemente."
+      },
+      "sources": [
+        "https://www.basilicasanmarco.it/basilica/scultura-2/la-decorazione-delle-facciate/",
+        "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/"
+      ]
+    }
   },
   {
     "id": "early-campanile-spire",
@@ -775,8 +791,24 @@
     },
     "notes": [
       "research/notes/city/period-city-medieval.md",
-      "research/notes/early/gaps-lagoon-medieval-sites.md"
-    ]
+      "research/notes/early/gaps-lagoon-medieval-sites.md",
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "The diocesan inventory of Sant’Elena Imperatrice, record 2138, dates the foundation to 1175, the arrival of the relics to 1211, assignment to the Augustinian canons to 1233 and rebuilding to 1439. The detached complex in the 1500 woodcut therefore postdates the rebuilding. Neither its depiction nor the church inventory identifies a medieval bank or wall tied to the c. 1200 and c. 1346 ground plans.",
+        "it": "La scheda diocesana 2138 di Sant’Elena Imperatrice data la fondazione al 1175, la traslazione delle reliquie al 1211, l’affidamento ai canonici agostiniani al 1233 e la ricostruzione al 1439. Il complesso isolato della xilografia del 1500 è dunque successivo alla ricostruzione. Né la veduta né la scheda individuano una riva o un muro medievali riferibili alle piante del 1200 e del 1346 circa."
+      },
+      "next": {
+        "en": "Check the Soprintendenza’s archaeological records for trenches at Campo della Chiesa and the former monastery. Locate a section through a bank or wall tied to the standing church, with stratigraphic dating applicable to each medieval edition.",
+        "it": "Controllare nell’archivio archeologico della Soprintendenza le trincee in Campo della Chiesa e nell’ex monastero. Individuare una sezione di riva o di muratura riferita alla chiesa attuale, con datazione stratigrafica pertinente a ciascuna edizione medievale."
+      },
+      "sources": [
+        "https://chieseitaliane.chiesacattolica.it/chieseitaliane/AccessoEsterno.do?mode=guest&type=auto&code=2138",
+        "https://www.clevelandart.org/art/1949.565"
+      ]
+    }
   },
   {
     "id": "early-church-sizes",
@@ -1019,31 +1051,6 @@
     ]
   },
   {
-    "id": "early-population-c1200",
-    "areaEditions": [
-      "cannaregio/c1200",
-      "castello/c1200",
-      "dorsoduro/c1200",
-      "giudecca/c1200",
-      "san-marco/c1200",
-      "san-polo/c1200",
-      "santa-croce/c1200"
-    ],
-    "status": "source",
-    "text": {
-      "en": "How many people lived in the city of Venice around 1200? The published fourteenth-century estimates concern later populations.",
-      "it": "Quante persone abitavano nella città di Venezia verso il 1200? Le stime pubblicate per il Trecento riguardano popolazioni successive."
-    },
-    "settle": {
-      "en": "A dated citywide estimate or contemporary count with a documented conversion and geographic scope.",
-      "it": "Una stima datata per la città o un conteggio coevo con conversione e ambito geografico documentati."
-    },
-    "notes": [
-      "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-lagoon-medieval-records.md"
-    ]
-  },
-  {
     "id": "early-population-1338-extrapolation",
     "areaEditions": [
       "cannaregio/c1346",
@@ -1065,8 +1072,24 @@
     },
     "notes": [
       "research/notes/early/early-1200-1346.md",
-      "research/notes/early/gaps-lagoon-medieval-records.md"
-    ]
+      "research/notes/early/gaps-lagoon-medieval-records.md",
+      "research/notes/registers/gaps-piazza-and-medieval-evidence.md"
+    ],
+    "work": {
+      "checked": "2026-12-11",
+      "result": {
+        "en": "Felloni, p. 297 n. 4, explicitly attributes the 30,000 arms-bearing men to the Dogado in Caroldo. He gives Lane’s estimate as 160,000 inhabitants across that territory, about three quarters of them in the capital, and reports Mueller’s concurrence. The arithmetic implies roughly 5⅓ residents per arms-bearing man across the Dogado. It does not establish that the authors used 5⅓ as a household-size assumption. Carile distinguishes the surviving Caroldo witnesses and their coverage. The three original passages have yet to be collated.",
+        "it": "Felloni, p. 297 n. 4, attribuisce espressamente al Dogado i 30.000 uomini atti alle armi riferiti dal Caroldo. Riporta la stima del Lane di 160.000 abitanti per quel territorio, di cui circa tre quarti nella capitale, e la concordanza del Mueller. Il rapporto fra i due totali è di circa 5⅓ abitanti del Dogado per uomo atto alle armi. Dal rapporto non si può dedurre che gli autori assumessero 5⅓ come dimensione di un nucleo familiare. Carile distingue i testimoni superstiti del Caroldo e la loro copertura. Resta da collazionare i tre passi originali."
+      },
+      "next": {
+        "en": "Check Caroldo under Francesco Dandolo for 1338 in the Marciana manuscript tradition (Marc. It. VII, 128 A or the relevant portion of 2448), Lane’s Storia di Venezia, pp. 23–24 and 533 as cited by Felloni, and Mueller’s “Peste e demografia,” pp. 93–96. Transcribe their geographic labels and explain each conversion separately.",
+        "it": "Collazionare nel Caroldo il 1338 sotto Francesco Dandolo, nella tradizione marciana (Marc. It. VII, 128 A o nella parte pertinente del 2448), con il Lane, Storia di Venezia, pp. 23–24 e 533 citate dal Felloni, e il Mueller, «Peste e demografia», pp. 93–96. Trascrivere le definizioni territoriali e ricostruire separatamente ogni conversione."
+      },
+      "sources": [
+        "https://www.storiapatriagenova.it/Docs/Biblioteca_Digitale/SB/396b22c37e8bbc6c44c30828fc127900/Estratti/deb6e3f7520a75561c8d93d9ef02cb78.pdf",
+        "https://www.treccani.it/enciclopedia/gian-giacomo-caroldo_(Dizionario-Biografico)/"
+      ]
+    }
   },
   {
     "id": "early-material-shares",
