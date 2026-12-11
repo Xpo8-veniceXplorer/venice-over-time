@@ -1,0 +1,49 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c700",
+  "key": "northern-lagoon/c700",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Torcello’s conjectural settlement contains 45 households and 26 landings. Its buildings face water or marsh along the banks, with two buildings in inland rows.",
+    "it": "L’abitato congetturale di Torcello comprende 45 nuclei familiari e 26 approdi. Lungo le rive gli edifici si affacciano sull’acqua o sulla barena, mentre due sorgono in file più interne."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c700-independent-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F2",
+      "severity": "should",
+      "record": "c700-settlement-torcello",
+      "claim": "The landing card described moored boats although all 30 landing boats are drawn up on marsh.",
+      "outcome": "resolved in 5f905433."
+    }
+  ],
+  "checksRun": [
+    "Read-only buildEditions() reproduced the GeoJSON byte for byte.",
+    "The Torcello group record confirmed 45 households, 26 landings and two inland buildings."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Torcello’s conjectural settlement contains 45 households and 26 landings. Its buildings face water or marsh along the banks, with two buildings in inland rows.",
+      "it": "L’abitato congetturale di Torcello comprende 45 nuclei familiari e 26 approdi. Lungo le rive gli edifici si affacciano sull’acqua o sulla barena, mentre due sorgono in file più interne."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c700-independent-pre1000-fill.json"
+  }
+}

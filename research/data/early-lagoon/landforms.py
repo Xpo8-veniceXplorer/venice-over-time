@@ -72,7 +72,7 @@ SAN_MOISE_WORKS = patch((12.3364, 45.4333), 0.15, 1.5, 72)
 #   the works.
 SAN_MOISE_GROUND = patch((12.33628, 45.4332), 0.35, 1.5, 38)
 # - Ground under the churches of c. 840 the regional proxies leave in water: San Severo (Justinian lodged
-#   there before December 820), at the church parcel of the 1808 cadastre; San Gregorio (two conspirators hanged near
+#   there before Leo V's death in December 820), at the church parcel of the 1808 cadastre; San Gregorio (two conspirators hanged near
 #   it in the 820s), at its parish core; and San Servolo, whose monks lived "in loco angusto … infra
 #   paludes" in 819, at the island's centre. Each holds a church of 13 × 18 m with its yard.
 EARLY_CHURCH_GROUND = [

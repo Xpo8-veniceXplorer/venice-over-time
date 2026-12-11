@@ -128,23 +128,23 @@
     },
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The index-point fit supports the three water levels, conditional on the stated datum conversion. All 14 terrain cells retain their working classes, and the reader’s 4.59 km² sensitivity figure matches the audit.",
-        "it": "La stima basata sui punti indice sostiene i tre livelli dell’acqua, a condizione che valga la conversione dichiarata allo zero mareografico. Tutte le 14 unità di terreno mantengono la classe nello scenario di riferimento e i 4,59 km² indicati nella scheda corrispondono alla verifica."
+        "en": "The 421 edition shows Rivoalto and Olivolo as a tidal landscape. Its ten terrain records depict marsh, flats and channels, with no buildings.",
+        "it": "Nell’edizione del 421 Rivoalto e Olivolo appaiono come un paesaggio di marea. Le dieci schede del terreno descrivono barene, velme e canali, senza edifici."
       },
-      "record": "/reviews/district-audits/rivoalto-421-independent-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-421-independent-pre1000-fill.json"
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 4.11 km² in this row.",
-        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 4,11 km²."
+        "en": "The model draws four schematic ponds based on later written records, including the lacus Badovariorum, named in 1038. Their position and their existence in 421 remain unresolved.",
+        "it": "Il modello raffigura quattro specchi d’acqua schematici sulla base di fonti scritte più tarde, tra cui il lacus Badovariorum, citato nel 1038. Restano incerti sia la loro posizione sia la loro esistenza nel 421."
       },
-      "record": "/reviews/district-audits/rivoalto-421-archaeology-recheck-port.json"
+      "record": "/reviews/district-audits/rivoalto-421-archaeology-pre1000-fill.json"
     }
   },
   "lido-mainland-edge/421": {
@@ -624,13 +624,13 @@
   "rivoalto/c700": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The derived levels preserve the working terrain classes beneath all five site records. The excavated San Lorenzo horizon at −1.90 m ZMPS lies 1.07 m below the fitted working level, and its contemporary water level remains unknown.",
-        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte e cinque le evidenze rappresentate. L’orizzonte di scavo di San Lorenzo, a −1,90 m ZMPS, si trova 1,07 m sotto il livello di riferimento stimato e il livello dell’acqua dell’epoca resta ignoto."
+        "en": "The model places 35 households across San Geminiano and Olivolo, with 25 conjectural landings. Buildings face open water or marsh where a bank is available, and the rest stand in inland rows.",
+        "it": "Il modello distribuisce 35 nuclei familiari tra San Geminiano e Olivolo, con 25 approdi congetturali. Dove c’è una riva, gli edifici si affacciano sull’acqua o sulla barena. Gli altri sorgono in file più interne."
       },
-      "record": "/reviews/district-audits/rivoalto-c700-independent-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c700-independent-pre1000-fill.json"
     },
     "research": {
       "status": "passed",
@@ -664,25 +664,25 @@
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 2 terrain records change water class over 5.06 km² in this row.",
-        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 2 unità cambiano classe al variare del livello dell’acqua, per 5,06 km²."
+        "en": "At Olivolo, excavation uncovered a large building and one timber hut. The research estimates two to five huts nearby, and most of the 25 households shown for c. 700 are extrapolated across the unexcavated part of the island.",
+        "it": "A Olivolo, gli scavi hanno portato alla luce un grande edificio e una capanna di legno. La ricerca stima che nei dintorni vi fossero da due a cinque capanne, mentre la maggior parte dei 25 nuclei familiari rappresentati intorno al 700 deriva da una stima estesa alla parte dell’isola non scavata."
       },
-      "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck-port.json"
+      "record": "/reviews/district-audits/rivoalto-c700-archaeology-pre1000-fill.json"
     }
   },
   "rivoalto/c840": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The derived levels preserve the working terrain classes beneath all 18 site records. The San Lorenzo pile tops at −0.80 m ZMPS are about 3 cm below the fitted working level.",
-        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte le 18 evidenze rappresentate. Le sommità dei pali di San Lorenzo, a −0,80 m ZMPS, si trovano circa 3 cm sotto il livello di riferimento stimato."
+        "en": "The model places 398 households across Rivoalto. Houses occupy 3.24 ha at the ducal centre and 2.49 ha at San Lorenzo, and both cards explain that limited firm ground makes the settlements denser. The four schematic church volumes use a neutral tone because their wall materials are uncertain.",
+        "it": "Il modello colloca 398 nuclei familiari a Rivoalto. Le case occupano 3,24 ha presso la sede ducale e 2,49 ha a San Lorenzo. Le due schede spiegano che la scarsità di terreno solido rende gli abitati più fitti. I volumi schematici delle quattro chiese hanno una tinta neutra, perché il materiale delle pareti è incerto."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-independent-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c840-independent-pre1000-fill.json"
     },
     "research": {
       "status": "passed",
@@ -716,25 +716,25 @@
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 2 terrain records change water class over 2.08 km² in this row.",
-        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 2 unità cambiano classe al variare del livello dell’acqua, per 2,08 km²."
+        "en": "The c. 840 map shows eight churches, with San Marco and San Moisè on reclaimed ground and San Severo, San Gregorio and San Servolo on small, schematic patches of dry ground. The individual houses are conjectural and their dates are inferred (grade C). The atlas follows John the Deacon in placing Justinian’s stay at San Severo before Leo V’s death in December 820.",
+        "it": "La mappa dell’840 circa mostra otto chiese, con San Marco e San Moisè su terreni di bonifica e San Severo, San Gregorio e San Servolo su piccole aree emerse rappresentate schematicamente. Le singole case sono congetturali e la loro datazione è dedotta (grado C). Seguendo Giovanni Diacono, l’atlante colloca il soggiorno di Giustiniano a San Severo prima della morte di Leone V, avvenuta nel dicembre 820."
       },
-      "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json"
+      "record": "/reviews/district-audits/rivoalto-c840-archaeology-pre1000-fill.json"
     }
   },
   "rivoalto/c540": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The three derived water levels reproduce, and all 14 terrain cells retain their working classes. The polygon audit finds 11 sensitive cells covering 7.98 km².",
-        "it": "La derivazione riproduce i tre livelli dell’acqua e tutte le 14 unità di terreno mantengono la classe nello scenario di riferimento. La verifica dei poligoni individua 11 unità sensibili, per 7,98 km²."
+        "en": "Around 540 the model shows Rivoalto’s rises at marsh level. The ten terrain records show a tidal landscape with no buildings.",
+        "it": "Intorno al 540 il modello colloca i dossi di Rivoalto alla quota delle barene. Le dieci schede del terreno descrivono un paesaggio di marea privo di edifici."
       },
-      "record": "/reviews/district-audits/rivoalto-c540-independent-recheck.json"
+      "record": "/reviews/district-audits/rivoalto-c540-independent-pre1000-fill.json"
     },
     "research": {
       "status": "passed",
@@ -768,13 +768,13 @@
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent archaeology re-check of corrected channels · Rivoalto",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The Marittima basins and Tronchetto cut no longer appear as early channels. Within the earlier review polygon the remaining 92 m² follow its boundary, with zero channel area 10 m inside. The 2002 channels and the creeks inferred from the c. 1200 city both carry position and date D. 5 terrain records change water class over 6.96 km² in this row.",
-        "it": "I bacini della Marittima e il canale del Tronchetto non figurano più come canali antichi. Nel poligono della precedente verifica i 92 m² residui seguono il margine, senza superficie di canale oltre i primi 10 m. Sia i canali desunti dal rilievo del 2002 sia i rii ricavati dalla città del 1200 circa hanno posizione e data di grado D. In questa sezione 5 unità cambiano classe al variare del livello dell’acqua, per 6,96 km²."
+        "en": "The marsh channels are drawn 14–24 m wide, and the four schematic ponds are placed from later records. Their location and existence around 540 remain uncertain.",
+        "it": "I canali di barena sono disegnati con larghezze di 14–24 m e i quattro specchi d’acqua schematici sono collocati sulla base di fonti più tarde. La posizione e l’esistenza degli specchi d’acqua intorno al 540 restano incerte."
       },
-      "record": "/reviews/district-audits/rivoalto-c540-archaeology-recheck-port.json"
+      "record": "/reviews/district-audits/rivoalto-c540-archaeology-pre1000-fill.json"
     }
   },
   "san-marco/1997": {
@@ -846,13 +846,13 @@
   "northern-lagoon/c700": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The derived levels preserve the working terrain classes beneath all six site records. The reader’s 14 sensitive cells covering about 67.5 km² match the audit.",
-        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto tutte e sei le evidenze rappresentate. Le 14 unità sensibili indicate nella scheda, per circa 67,5 km², corrispondono alla verifica."
+        "en": "Torcello’s conjectural settlement contains 45 households and 26 landings. Its buildings face water or marsh along the banks, with two buildings in inland rows.",
+        "it": "L’abitato congetturale di Torcello comprende 45 nuclei familiari e 26 approdi. Lungo le rive gli edifici si affacciano sull’acqua o sulla barena, mentre due sorgono in file più interne."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-independent-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-independent-pre1000-fill.json"
     },
     "research": {
       "status": "passed",
@@ -886,25 +886,25 @@
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent northern lagoon archaeology re-check",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 10 sensitive records out of 24 (67.3 km²), and all 6 site records retain their terrain classes at low, working and high water. The Ammiana cemetery and the Torcello site markers remain on modelled land at all three levels.",
-        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 10 delle 24 unità cambiano classe (67,3 km²), come riportato nel testo. Tutte le 6 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. Il cimitero di Ammiana e i simboli dei siti di Torcello restano su terreno emerso in tutti e tre gli scenari."
+        "en": "Four conjectural merchant ships are drawn in the deep channels off Torcello. Their centres lie approximately 70–80 m from the centre of the schematic quay.",
+        "it": "Quattro navi mercantili congetturali sono raffigurate nei canali profondi davanti a Torcello. I loro centri distano circa 70–80 m dal centro della banchina schematica."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-navigation-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c700-archaeology-pre1000-fill.json"
     }
   },
   "northern-lagoon/c840": {
     "independent": {
       "status": "passed",
-      "reviewer": "Independent atlas re-check · early rows (GPT Sol)",
-      "date": "2026-11-28",
+      "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The derived levels preserve the working terrain classes beneath both site records. The reader’s 15 sensitive cells covering about 72.8 km² match the audit.",
-        "it": "I livelli derivati lasciano invariate le classi del terreno nello scenario di riferimento sotto entrambe le evidenze rappresentate. Le 15 unità sensibili indicate nella scheda, per circa 72,8 km², corrispondono alla verifica."
+        "en": "At Murano the terrain has no modelled bank near the church, so 40 households occupy inland rows with no landings. At Ammiana the 0.50 ha San Lorenzo islet holds nine households from a wider community estimated at 10–25.",
+        "it": "A Murano il terreno del modello non presenta rive vicino alla chiesa, perciò 40 nuclei familiari sono disposti in file all’interno, senza approdi. Ad Ammiana l’isolotto di San Lorenzo, di 0,50 ha, ospita nove nuclei familiari di una comunità più ampia, stimata tra 10 e 25."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-independent-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-independent-pre1000-fill.json"
     },
     "research": {
       "status": "passed",
@@ -938,13 +938,13 @@
     },
     "archaeology": {
       "status": "passed",
-      "reviewer": "Independent northern lagoon archaeology re-check",
-      "date": "2026-12-09",
+      "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+      "date": "2026-12-11",
       "note": {
-        "en": "The identified navigation works are excluded from the shared 2002 channel proxy. Its position and date are both grade D. The final polygons reproduce the reader’s 11 sensitive records out of 24 (73.1 km²), and all 2 site records retain their terrain classes at low, working and high water. The Torcello church and baptistery markers remain on modelled land at all three levels.",
-        "it": "Le opere di navigazione identificate sono escluse dal tracciato schematico dei canali ricavato dal rilievo del 2002. Posizione e data sono entrambe di grado D. Nei poligoni definitivi 11 delle 24 unità cambiano classe (73,1 km²), come riportato nel testo. Tutte le 2 schede dei siti conservano le classi di terreno con acqua bassa, di riferimento e alta. I simboli della chiesa e del battistero di Torcello restano su terreno emerso in tutti e tre gli scenari."
+        "en": "The dated reclamation at Murano and the recorded community at Ammiana anchor the reconstruction. The conjectural buildings at both sites and the nine landings on Ammiana’s islet carry date grade C.",
+        "it": "La ricostruzione si basa sulla bonifica datata di Murano e sulla comunità documentata di Ammiana. Gli edifici congetturali di entrambi i siti e i nove approdi dell’isolotto di Ammiana hanno una datazione di grado C."
       },
-      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-navigation-recheck.json"
+      "record": "/reviews/district-audits/northern-lagoon-c840-archaeology-pre1000-fill.json"
     }
   },
   "dorsoduro/c1346": {

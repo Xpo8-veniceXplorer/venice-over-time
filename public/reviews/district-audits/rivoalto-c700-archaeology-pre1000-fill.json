@@ -1,0 +1,56 @@
+{
+  "area": "rivoalto",
+  "edition": "c700",
+  "key": "rivoalto/c700",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "At Olivolo, excavation uncovered a large building and one timber hut. The research estimates two to five huts nearby, and most of the 25 households shown for c. 700 are extrapolated across the unexcavated part of the island.",
+    "it": "A Olivolo, gli scavi hanno portato alla luce un grande edificio e una capanna di legno. La ricerca stima che nei dintorni vi fossero da due a cinque capanne, mentre la maggior parte dei 25 nuclei familiari rappresentati intorno al 700 deriva da una stima estesa alla parte dell’isola non scavata."
+  },
+  "record": "/reviews/district-audits/rivoalto-c700-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "7eabe78cefe5737dd5eefa0caee899d71cd5bc20",
+  "reviewRounds": 3,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c700-archaeology-recheck-port.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F3",
+      "severity": "should",
+      "record": "research/data/early-settlement.json Olivolo c700 basis",
+      "claim": "The arithmetic gave Olivolo the remainder of the archipelago total without separating the excavated structures from the estimate.",
+      "outcome": "resolved in 7eabe78c: the basis separates the excavated large building and timber hut, the estimated huts and the island-wide extrapolation."
+    },
+    {
+      "id": "F4",
+      "severity": "should",
+      "record": "scripts/early-settlement.mjs profiles",
+      "claim": "Work huts at Ca’ Foscari and Malibran inherited date A from the dated bank timbers.",
+      "outcome": "resolved in 5f905433: conjectural buildings take date C where their works are dated A or B."
+    }
+  ],
+  "checksRun": [
+    "git rev-parse refs/heads/early-editions-fill returned 7eabe78cefe5737dd5eefa0caee899d71cd5bc20.",
+    "git diff --check passed; a Node comparison confirmed the corrected bilingual profile, identical feature geometry and matching input hashes in both GeoJSON outputs."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "At Olivolo, excavation uncovered a large building and one timber hut. The research estimates two to five huts nearby, and most of the 25 households shown for c. 700 are extrapolated across the unexcavated part of the island.",
+      "it": "A Olivolo, gli scavi hanno portato alla luce un grande edificio e una capanna di legno. La ricerca stima che nei dintorni vi fossero da due a cinque capanne, mentre la maggior parte dei 25 nuclei familiari rappresentati intorno al 700 deriva da una stima estesa alla parte dell’isola non scavata."
+    },
+    "record": "/reviews/district-audits/rivoalto-c700-archaeology-pre1000-fill.json"
+  }
+}

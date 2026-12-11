@@ -1,0 +1,64 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "archaeology",
+  "status": "passed",
+  "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The c. 840 map shows eight churches, with San Marco and San Moisè on reclaimed ground and San Severo, San Gregorio and San Servolo on small, schematic patches of dry ground. The individual houses are conjectural and their dates are inferred (grade C). The atlas follows John the Deacon in placing Justinian’s stay at San Severo before Leo V’s death in December 820.",
+    "it": "La mappa dell’840 circa mostra otto chiese, con San Marco e San Moisè su terreni di bonifica e San Severo, San Gregorio e San Servolo su piccole aree emerse rappresentate schematicamente. Le singole case sono congetturali e la loro datazione è dedotta (grado C). Seguendo Giovanni Diacono, l’atlante colloca il soggiorno di Giustiniano a San Severo prima della morte di Leone V, avvenuta nel dicembre 820."
+  },
+  "record": "/reviews/district-audits/rivoalto-c840-archaeology-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "a5dd3b7c0e53245791c483f25bb0620049f53e37",
+  "reviewRounds": 4,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F4",
+      "severity": "should",
+      "record": "scripts/early-settlement.mjs profiles",
+      "claim": "The pact dates communities and seventh-century timbers date bank works; neither gives an A date to individual houses.",
+      "outcome": "resolved in 5f905433: conjectural buildings take date C."
+    },
+    {
+      "id": "F7",
+      "severity": "should",
+      "record": "research/data/early-rivoalto.json San Severo; src/early-landscape.js church ground; research/data/early-lagoon/sources.json; research notes",
+      "claim": "Justinian's stay at San Severo was dated to the 820s although John places it before Leo V's death in December 820.",
+      "outcome": "resolved in a5dd3b7c: every account gives the December 820 bound, and the 820s and 821 appear only as competing accounts."
+    },
+    {
+      "id": "nit",
+      "severity": "nit",
+      "record": "src/early-landscape.js; landforms.py; early-700-840.md",
+      "claim": "'Before December 820' is narrower than 'before Leo V's death in December 820'.",
+      "outcome": "fixed before merging without a further round."
+    }
+  ],
+  "checksRun": [
+    "git grep across src/, research/data/ and research/notes/early/ verified the chronology at a5dd3b7c; git diff --check passed.",
+    "A Node read of the settlement data confirmed grade C for the individual houses.",
+    "EPFL 1808 cadastre spot check located San Severo on parcel 3786; the church footprint tests passed for all four new volumes."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent archaeology re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The c. 840 map shows eight churches, with San Marco and San Moisè on reclaimed ground and San Severo, San Gregorio and San Servolo on small, schematic patches of dry ground. The individual houses are conjectural and their dates are inferred (grade C). The atlas follows John the Deacon in placing Justinian’s stay at San Severo before Leo V’s death in December 820.",
+      "it": "La mappa dell’840 circa mostra otto chiese, con San Marco e San Moisè su terreni di bonifica e San Severo, San Gregorio e San Servolo su piccole aree emerse rappresentate schematicamente. Le singole case sono congetturali e la loro datazione è dedotta (grado C). Seguendo Giovanni Diacono, l’atlante colloca il soggiorno di Giustiniano a San Severo prima della morte di Leone V, avvenuta nel dicembre 820."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-archaeology-pre1000-fill.json"
+  }
+}
