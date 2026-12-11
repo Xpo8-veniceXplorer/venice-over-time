@@ -1,72 +1,82 @@
 [
   {
     "id": "vpc-cartography-rio-terra-sant-ana",
-    "areaEditions": ["castello/1500", "castello/c1729"],
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729"
+    ],
     "status": "source",
     "text": {
-      "en": "The Venice Project Center traces the Rio Terà de Sant’Ana in Castello as an open canal on de’ Barbari’s 1500 woodcut. The event register has no fill for it, so the atlas has no date for when it became a street.",
-      "it": "Il Venice Project Center traccia il rio terà de Sant’Ana a Castello come canale aperto sulla xilografia di de’ Barbari del 1500. Il registro degli eventi non ne riporta l’interramento, quindi l’atlante non ha una data per la sua trasformazione in strada."
+      "en": "VPC item 104 locates an open reach by Sant’Ana on the 1500 woodcut. On the direct Ughi scan the channel labelled Rio di Castello runs past the shaded Sant’Anna site to the Canal di Castello. The parallel south channel reads Rio di S. Iseppo. The 1807 Via Eugenia account dates the principal Castello canal’s conversion and leaves the precise correspondence of the VPC polygon with the part adjoining Sant’Anna open.",
+      "it": "Il VPC 104 colloca un tratto aperto presso Sant’Ana nella xilografia del 1500. Nella scansione diretta di Ughi il rio di Castello passa accanto al simbolo ombreggiato di Sant’Anna e raggiunge il canale di Castello. Il rio parallelo più a sud è il rio di S. Iseppo. Il resoconto su via Eugenia data la trasformazione del canale principale nel 1807 e lascia aperta la coincidenza precisa del poligono VPC con la parte presso Sant’Anna."
     },
     "settle": {
-      "en": "A dated record of the fill, or its state on the Ughi plan of c. 1729 and the 1808 cadastre to bound it.",
-      "it": "Un documento datato dell’interramento, o il suo stato sulla pianta di Ughi del 1729 circa e sul catasto del 1808 per delimitarlo."
+      "en": "Tie the ends of VPC 104 to Sant’Anna, the church of San Domenico and Canal di Castello, then compare those junctions in the Napoleonic original and avenue work plans. Distinguish the surviving Rio de Sant’Ana from the filled part of the principal canal and from Sant’Isepo.",
+      "it": "Collegare gli estremi di VPC 104 a Sant’Anna, San Domenico e canale di Castello, poi confrontare gli incroci nell’originale napoleonico e nei piani di cantiere del viale. Distinguere il rio de Sant’Ana superstite dal tratto interrato del canale principale e da Sant’Isepo."
     },
-    "notes": ["research/notes/city/woodcut-labels.md"]
+    "notes": [
+      "research/notes/city/woodcut-labels.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
+    ]
   },
   {
     "id": "vpc-cartography-rio-terra-riva-de-biasio",
-    "areaEditions": ["santa-croce/1500", "santa-croce/c1729"],
+    "areaEditions": [
+      "santa-croce/1500",
+      "santa-croce/c1729"
+    ],
     "status": "source",
     "text": {
-      "en": "The Venice Project Center traces the Rio Terà de Riva de Biasio in Santa Croce as an open canal on de’ Barbari’s 1500 woodcut. The event register has no fill for it.",
-      "it": "Il Venice Project Center traccia il rio terà de Riva de Biasio a Santa Croce come canale aperto sulla xilografia di de’ Barbari del 1500. Il registro degli eventi non ne riporta l’interramento."
+      "en": "In the ASVe scans, b. 59 dis. 7 bis (8 May 1775) has the named Riva, boatmen’s hut and a bridged Rio at the end. Turn b. 796 dis. 1 (19 July 1779) through 180 degrees to align the Grand Canal: the Rio otturato is at the corresponding end, next to the new landing, with the named Spinola palace opposite. Ughi labels the quay Riva di Biasio beside the Riello di S. Gio. Decollato. The Rielo del Cazza account gives a consistent 1779 fill date, but the woodcut item 310 still needs a local identity check.",
+      "it": "Nelle scansioni ASVe, b. 59 dis. 7 bis (8 maggio 1775) reca la riva, il casello dei barcaioli e il rio con ponte all’estremità. Ruotando di 180 gradi b. 796 dis. 1 (19 luglio 1779) per allineare il Canal Grande, il Rio otturato occupa l’estremità corrispondente, presso il nuovo pontile, con il palazzo Spinola all’altro capo. Ughi indica Riva di Biasio accanto al riello di S. Gio. Decollato. Il resoconto del Cazza concorda sull’interramento del 1779; per l’elemento 310 della xilografia serve ancora l’identificazione locale."
     },
     "settle": {
-      "en": "A dated record of the fill, or its state on the Ughi plan of c. 1729 and the 1808 cadastre to bound it.",
-      "it": "Un documento datato dell’interramento, o il suo stato sulla pianta di Ughi del 1729 circa e sul catasto del 1808 per delimitarlo."
+      "en": "Check item 310 against the two nearby branches in the 1500 view and follow the Spinola frontage and Calle de Ca’ Bembo to the 1808 parcel plan. If the late sheets depict the same target as item 310, record the observed between-surveys interval of 8 May 1775 to 19 July 1779.",
+      "it": "Controllare l’elemento 310 rispetto ai due rami vicini nella veduta del 1500 e seguire il fronte Spinola e calle de Ca’ Bembo fino alla mappa particellare del 1808. Se i disegni tardi rappresentano lo stesso rio dell’elemento 310, registrare l’intervallo osservato dall’8 maggio 1775 al 19 luglio 1779."
     },
-    "notes": ["research/notes/city/woodcut-labels.md"]
-  },
-  {
-    "id": "vpc-cartography-rio-terra-san-polo",
-    "areaEditions": ["san-polo/1500", "san-polo/c1729"],
-    "status": "source",
-    "text": {
-      "en": "The Venice Project Center traces the Rio Terà de San Polo as an open canal on de’ Barbari’s 1500 woodcut. The event register has no fill for it.",
-      "it": "Il Venice Project Center traccia il rio terà de San Polo come canale aperto sulla xilografia di de’ Barbari del 1500. Il registro degli eventi non ne riporta l’interramento."
-    },
-    "settle": {
-      "en": "A dated record of the fill, or its state on the Ughi plan of c. 1729 and the 1808 cadastre to bound it.",
-      "it": "Un documento datato dell’interramento, o il suo stato sulla pianta di Ughi del 1729 circa e sul catasto del 1808 per delimitarlo."
-    },
-    "notes": ["research/notes/city/woodcut-labels.md", "research/notes/city/bridges-1500.md"]
+    "notes": [
+      "research/notes/city/woodcut-labels.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
+    ]
   },
   {
     "id": "vpc-cartography-rio-terra-saoneri",
-    "areaEditions": ["san-polo/1500", "san-polo/c1729"],
+    "areaEditions": [
+      "san-polo/1500",
+      "san-polo/c1729"
+    ],
     "status": "source",
     "text": {
-      "en": "The Venice Project Center traces the Rio Terà dei Saoneri in San Polo as an open canal on de’ Barbari’s 1500 woodcut. The event register has no fill for it.",
-      "it": "Il Venice Project Center traccia il rio terà dei Saoneri a San Polo come canale aperto sulla xilografia di de’ Barbari del 1500. Il registro degli eventi non ne riporta l’interramento."
+      "en": "The local chronology identifies the Rio dei Saoneri between the Frari and the Rio di San Polo, with a western fill to Calle dei Saoneri in 1779 and an eastern fill in 1824 leaving the Rio Amalteo. Tassini 1872 pp. 502–503 also names Calle dei Saoneri in his independent description of the bent Rio dei Nomboli; pp. 650–651 describe soap makers at the old Ponte dei Savoni without giving either fill year. The two descriptions must be placed on the map before identifying VPC 315 or using either date on the Nomboli branch.",
+      "it": "La cronologia locale identifica il rio dei Saoneri tra i Frari e il rio di San Polo, con interramento occidentale fino a calle dei Saoneri nel 1779 e orientale nel 1824, lasciando il rio Amalteo. Anche Tassini 1872 pp. 502–503 nomina calle dei Saoneri nella descrizione indipendente del rio dei Nomboli, dal percorso angolato; alle pp. 650–651 descrive i saponai presso il ponte dei Savoni senza riportare gli anni di interramento. Le descrizioni vanno localizzate sulla mappa prima di identificare VPC 315 o applicare una delle date al ramo dei Nomboli."
     },
     "settle": {
-      "en": "A dated record of the fill, or its state on the Ughi plan of c. 1729 and the 1808 cadastre to bound it.",
-      "it": "Un documento datato dell’interramento, o il suo stato sulla pianta di Ughi del 1729 circa e sul catasto del 1808 per delimitarlo."
+      "en": "Read the state of each straight reach at Calle dei Saoneri on Ughi and on the 1808 map, separating it from adjacent Rio dei Nomboli feature way/16440. Seek the municipal 1779 and 1824 works records, which the published dates do not identify.",
+      "it": "Leggere lo stato di ciascun tratto rettilineo presso calle dei Saoneri su Ughi e sul catasto del 1808, distinguendolo dal vicino elemento dei Nomboli way/16440. Cercare i fascicoli municipali del 1779 e 1824, che le date pubblicate non identificano."
     },
-    "notes": ["research/notes/city/woodcut-labels.md"]
+    "notes": [
+      "research/notes/city/woodcut-labels.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
+    ]
   },
   {
     "id": "vpc-cartography-santi-filippo-e-giacomo",
-    "areaEditions": ["castello/1500", "castello/c1729"],
+    "areaEditions": [
+      "castello/1500",
+      "castello/c1729"
+    ],
     "status": "source",
     "text": {
-      "en": "The Venice Project Center lists the church of Santi Filippo e Giacomo as demolished and traces it on the views of 1525, 1635 and 1696 and the Ughi plan of c. 1729. This research has not covered it: it has no event and no note.",
-      "it": "Il Venice Project Center elenca la chiesa dei Santi Filippo e Giacomo come demolita e la traccia sulle vedute del 1525, del 1635 e del 1696 e sulla pianta di Ughi del 1729 circa. Questa ricerca non l’ha ancora trattata: non ha né un evento né una nota."
+      "en": "The pinned VPC items.csv gives the demolished-church classification to item -KFdwqTrckEw2HRYd3IH for 1525, 1635, 1696 and 1729. Item 277 in the 1500 data is an island label. Neither substitutes for a direct church reading. The published Castello register traces the reported suppression in 1807 and altered façade to a later summary citing Tassini. This is evidence for investigating conversion and survival of fabric, with demolition as a separate claim.",
+      "it": "Il file items.csv VPC fissato classifica come chiesa demolita l’elemento -KFdwqTrckEw2HRYd3IH per 1525, 1635, 1696 e 1729. L’elemento 277 dei dati del 1500 è un’etichetta di isola. Nessuno dei due sostituisce la lettura diretta della chiesa. Il registro di Castello riconduce la soppressione riferita al 1807 e la facciata alterata a una sintesi successiva che cita Tassini. Le indicazioni orientano verso il riuso e la permanenza dell’edificio, con la demolizione da provare separatamente."
     },
     "settle": {
-      "en": "A dated record of the church’s suppression and demolition, and its site checked on the 1500 woodcut and the Ughi plan.",
-      "it": "Un documento datato della soppressione e della demolizione della chiesa, e il sito verificato sulla xilografia del 1500 e sulla pianta di Ughi."
+      "en": "Read the 1807 suppression and disposal papers and match the parcel and standing fabric to the Ughi site just west of San Zaccaria. Verify the c. 1500 identification against the woodcut and an independently named church site.",
+      "it": "Leggere gli atti di soppressione e alienazione del 1807 e abbinare particella e murature esistenti al sito Ughi subito a ovest di San Zaccaria. Verificare l’identificazione del 1500 circa sulla xilografia e con una fonte indipendente che nomini la chiesa."
     },
-    "notes": ["research/notes/city/woodcut-labels.md"]
+    "notes": [
+      "research/notes/city/woodcut-labels.md",
+      "research/notes/registers/gaps-cartography-print-and-cemetery.md"
+    ]
   }
 ]
