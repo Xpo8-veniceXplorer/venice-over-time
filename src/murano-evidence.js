@@ -4,6 +4,9 @@ import { addReference, bilingual as bi } from './evidence-sources.js'
 
 export const muranoDonatoId = 'murano-donato'
 export const muranoCampanileId = 'murano-donato-campanile'
+export const muranoLighthouseId = 'murano-lighthouse'
+// The stone tower stands from 1934–1936; the iron one of 1912 is held until a dated plan or photograph places it.
+export const muranoLighthouseEras = ['1997', 'today']
 /** The state of the site in each edition, as research/data/islands/murano.json records it; Today keeps the restored form. */
 export const muranoDonatoStates = /** @type {const} */ ({
   1500: 'medieval', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
@@ -70,18 +73,19 @@ function churchRecord(eraId) {
   const form = bi(restored ? 'Santi Maria e Donato · restored form' : state === 'medieval' ? 'Santi Maria e Donato' : 'Santi Maria e Donato · before the restoration',
     restored ? 'Santi Maria e Donato · forma restaurata' : state === 'medieval' ? 'Santi Maria e Donato' : 'Santi Maria e Donato · prima del restauro')
   const note = bi(
-    `${survey1862 ? 'The church as Forcellini surveyed it in 1862, closed and shored since 1858.' : restored ? 'The church as Rahtgens surveyed it about 1900–1903, carried to this edition: the restoration was finished in 1873.' : 'The church carried back from Forcellini’s survey of 1862.'}${annexes.en}`,
-    `${survey1862 ? 'La chiesa come la rilevò Forcellini nel 1862, chiusa e puntellata dal 1858.' : restored ? 'La chiesa come la rilevò Rahtgens verso il 1900–1903, riportata a questa edizione: il restauro finì nel 1873.' : 'La chiesa riportata indietro dal rilievo di Forcellini del 1862.'}${annexes.it}`)
-  const persist = bi(survey1862 ? ' Measured at this edition’s date.' : ' Carried from the nearest survey by persistence.', survey1862 ? ' Misurato alla data di questa edizione.' : ' Riportato dal rilievo più vicino per persistenza.')
+    `${survey1862 ? 'The church as Forcellini surveyed it in 1862. It was closed and shored from 1858 and the works were let only in February 1866, so the state he measured is the state of c. 1863.' : restored ? 'The church as Rahtgens surveyed it about 1900–1903, carried to this edition: the restoration was finished in 1873.' : 'The church carried back from Forcellini’s survey of 1862.'}${annexes.en}`,
+    `${survey1862 ? 'La chiesa come la rilevò Forcellini nel 1862. Era chiusa e puntellata dal 1858 e i lavori furono appaltati solo nel febbraio 1866, perciò lo stato che misurò è quello del 1863 circa.' : restored ? 'La chiesa come la rilevò Rahtgens verso il 1900–1903, riportata a questa edizione: il restauro finì nel 1873.' : 'La chiesa riportata indietro dal rilievo di Forcellini del 1862.'}${annexes.it}`)
+  const persist = bi(survey1862 ? ' Measured by Forcellini in 1862, the bracketing survey of this edition, when the church stood closed and unchanged between the works of 1858 and those of 1866.' : ' Carried from the nearest survey by persistence.',
+    survey1862 ? ' Misurato da Forcellini nel 1862, il rilievo che delimita questa edizione, quando la chiesa era chiusa e immutata fra i lavori del 1858 e quelli del 1866.' : ' Riportato dal rilievo più vicino per persistenza.')
   const join = (/** @type {{en: string, it: string}} */ a, /** @type {{en: string, it: string}} */ b) => bi(a.en + b.en, a.it + b.it)
   const attributes = {
     position: { grade: 'C', sourceIds: [outline, locator], note: bi('Placed on the standing church’s surveyed outline and on the c. 1346 model’s axis.', 'Collocata sulla sagoma rilevata della chiesa esistente e sull’asse del modello del 1346 circa.') },
     footprint: { grade: 'C', sourceIds: [outline, rahtgens, ruskin], note: sentences.footprint },
     height: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(sentences.height, persist) },
-    roof: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(bi('Gabled nave, choir and transept and lean-to aisles, as the west elevations and sections show. The covering is not named in any source read and is drawn as tile, from type.', 'Navata, coro e transetto a capanna e navate laterali a spiovente, come mostrano prospetti e sezioni. Il manto non è nominato da alcuna fonte letta ed è reso in coppi, per tipo.'), persist) },
+    roof: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(bi('The roof form: gabled nave, choir and transept and lean-to aisles, as the west elevations and sections show. Its covering is graded with the appearance.', 'La forma del tetto: navata, coro e transetto a capanna e navate laterali a spiovente, come mostrano prospetti e sezioni. Il manto è valutato con l’aspetto.'), persist) },
     appearance: restored && eraId === 'c1886'
-      ? { grade: 'B', sourceIds: [naya, ruskin], note: bi('Naya’s photograph of the 1880s shows the restored apse in brick and marble; colours are inferred (C).', 'La fotografia di Naya degli anni 1880 mostra l’abside restaurata in laterizio e marmo; i colori sono dedotti (C).') }
-      : { grade: 'C', sourceIds: [ruskin, rahtgens], note: bi('Brick walls with marble trim, as Ruskin and Rahtgens describe; colours and window detail are inferred.', 'Muri in laterizio con finiture in marmo, come li descrivono Ruskin e Rahtgens; colori e dettagli delle finestre sono dedotti.') },
+      ? { grade: 'B', sourceIds: [naya, ruskin], note: bi('Naya’s photograph of the 1880s shows the restored apse in brick and marble; colours and the tile covering of the roof, which no source read names, are inferred (C).', 'La fotografia di Naya degli anni 1880 mostra l’abside restaurata in laterizio e marmo; i colori e il manto in coppi del tetto, che nessuna fonte letta nomina, sono dedotti (C).') }
+      : { grade: 'C', sourceIds: [ruskin, rahtgens], note: bi(`Brick walls with marble trim, as Ruskin and Rahtgens describe; colours and window detail are inferred.${restored ? '' : ' The side walls are drawn without openings, because no measured drawing places those of this date.'} The roof covering is not named in any source read and is drawn as tile, from type.`, `Muri in laterizio con finiture in marmo, come li descrivono Ruskin e Rahtgens; colori e dettagli delle finestre sono dedotti.${restored ? '' : ' I fianchi sono disegnati senza aperture, perché nessun disegno misurato colloca quelle di questa data.'} Il manto del tetto non è nominato da alcuna fonte letta ed è reso in coppi, per tipo.`) },
     date: state === 'medieval'
       ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the church.', 'La xilografia del 1500 circa mostra la chiesa.') }
       : { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: bi(survey1862 ? 'Forcellini’s survey fixes the state in 1862; the works were let only in February 1866.' : 'The annexes and the restoration are dated from the parish archive and the restoration files that Rahtgens read.', survey1862 ? 'Il rilievo di Forcellini fissa lo stato nel 1862; i lavori furono appaltati solo nel febbraio 1866.' : 'Gli annessi e il restauro sono datati dall’archivio parrocchiale e dagli atti del restauro letti da Rahtgens.') },
@@ -117,8 +121,41 @@ function campanileRecord(eraId) {
   return { form, note, attributes }
 }
 
-/** The evidence record of the church or the tower in an edition from 1500 to Today. */
+const wikipediaFaro = addReference('faro-di-murano-wikipedia', 'Wikipedia (it) · Faro di Murano', 'Wikipedia',
+  'https://it.wikipedia.org/wiki/Faro_di_Murano', {
+    acquisition: 'inspected', rights: bi('CC BY-SA 4.0', 'CC BY-SA 4.0'),
+    limits: bi('Gives the stone tower 35 m, its Istrian stone, the black bands near the top and the glass lantern, and has it working in 1934; it cites no survey for the height.',
+      'Dà alla torre in pietra 35 m, la pietra d’Istria, le fasce nere verso la sommità e la lanterna di vetro, e la dice in funzione nel 1934; non cita un rilievo per l’altezza.'),
+  })
+const burFaro = addReference('bur-faro-murano', 'Regione Veneto · Venezia, Isola di Murano, Faro (BUR no. 8, 2020)', 'Regione del Veneto',
+  'https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057', {
+    acquisition: 'inspected',
+    limits: bi('Dates the timber, iron (1912) and stone (1936) towers; the encyclopedia has the stone tower working in 1934.',
+      'Data le torri in legno, in ferro (1912) e in pietra (1936); l’enciclopedia dice la torre in pietra in funzione nel 1934.'),
+  })
+
+function lighthouseRecord() {
+  const form = bi('Murano lighthouse', 'Faro di Murano')
+  const note = bi('The Istrian-stone lighthouse that the engineer Mario Moro built in 1934–1936 on the bank facing the lagoon, farther out than the iron tower of 1912, whose site is not known and which is not drawn.',
+    'Il faro in pietra d’Istria costruito dall’ingegnere Mario Moro nel 1934–1936 sulla riva verso la laguna, più in fuori della torre in ferro del 1912, il cui sito non è noto e che non è disegnata.')
+  const attributes = {
+    position: { grade: 'C', sourceIds: [outline, wikipediaFaro], note: bi('On the 2010 survey outline of the tower.', 'Sulla sagoma del rilievo del 2010 della torre.') },
+    footprint: { grade: 'C', sourceIds: [outline], note: bi('The round 5.8 m outline of the 2010 survey.', 'La sagoma rotonda di 5,8 m del rilievo del 2010.') },
+    height: { grade: 'C', sourceIds: [wikipediaFaro], note: bi('35 m in all, as the encyclopedia gives it without a survey; the levels of the gallery and lantern are scaled from its description.', '35 m in tutto, come li dà l’enciclopedia senza un rilievo; le quote del ballatoio e della lanterna sono scalate dalla sua descrizione.') },
+    roof: { grade: 'C', sourceIds: [wikipediaFaro], note: bi('A glass lantern under a low cap, from the encyclopedia’s description.', 'Una lanterna di vetro sotto una bassa copertura, dalla descrizione dell’enciclopedia.') },
+    appearance: { grade: 'C', sourceIds: [wikipediaFaro], note: bi('Istrian stone with two black bands near the top, as described; their exact heights and the reliefs over the door are not drawn.', 'Pietra d’Istria con due fasce nere verso la sommità, come descritto; le quote esatte delle fasce e i rilievi sopra la porta non sono disegnati.') },
+    date: { grade: 'C', sourceIds: [wikipediaFaro, burFaro], note: bi('Built in 1934–1936: the encyclopedia has it working in 1934 and the regional record dates it 1936.', 'Costruito nel 1934–1936: l’enciclopedia lo dice in funzione nel 1934 e la scheda regionale lo data 1936.') },
+  }
+  return { form, note, attributes }
+}
+
+/** The evidence record of the church, the tower or the lighthouse in an edition from 1500 to Today. */
 export function muranoDonatoEvidence(/** @type {string} */ eraId, /** @type {string} */ id) {
+  if (id === muranoLighthouseId && muranoLighthouseEras.includes(eraId)) {
+    const { form, note, attributes } = lighthouseRecord()
+    const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+    return { id, area: 'murano', state: 'present', events: [], form, note, attributes, sourceIds }
+  }
   if (!Object.hasOwn(muranoDonatoStates, eraId) || ![muranoDonatoId, muranoCampanileId].includes(id)) return undefined
   const { form, note, attributes } = id === muranoDonatoId ? churchRecord(eraId) : campanileRecord(eraId)
   const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]

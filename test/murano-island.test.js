@@ -37,26 +37,50 @@ function bounds(model) {
   return new Box3().setFromObject(model)
 }
 
-test('Murano’s ordinary walls stand in each edition only inside its dated extent, and none on the Sacche before their fills', () => {
-  for (const era of eras.slice(0, 7)) {
+test('before 1997 Murano draws block groups and dated buildings, not single modern outlines, and nothing on the Sacche', () => {
+  for (const era of eras.slice(0, 6)) {
     const edition = eras.indexOf(era)
     const entry = input.editions[era]
     const drawn = walls.filter(p => p.first <= edition && edition <= p.last)
-    assert.ok(drawn.length > (era === '1500' || era === 'c1729' ? 150 : 300), `${era}: ${drawn.length}`)
+    // Every wall is a block group's (review round 1, S1 and S2), in the city's block source with a period façade type.
+    assert.deepEqual(drawn.filter(p => !String(p.building_id).startsWith('island-block-murano-')).map(p => p.building_id), [], era)
+    // The tiles drop the ridge bearing, which only the roofscape reads (scripts/tile-city.mjs).
+    assert.ok(drawn.every(p => p.height_source === 'period-city-blocks' && ['casa', 'palazzo', 'none'].includes(p.facade_type)), era)
+    assert.ok(drawn.length >= (era === '1500' ? 2 : 50), `${era}: ${drawn.length}`)
     // The tiles keep the anchor to six decimals, a few centimetres from the bake's own point.
-    const outside = drawn.filter(p => !entry.keep?.includes(p.building_id) && !inside([p.building_lon, p.building_lat], entry.builtExtent) &&
-      edgeDistance([p.building_lon, p.building_lat], entry.builtExtent) > 0.1)
-    assert.deepEqual([...new Set(outside.map(p => p.building_id))], [], era)
-    for (const surface of entry.surfaces ?? []) {
+    const outside = drawn.filter(p => !entry.blockGroups.some((/** @type {any} */ group) =>
+      inside([p.building_lon, p.building_lat], group.geometry) || edgeDistance([p.building_lon, p.building_lat], group.geometry) < 0.1))
+    assert.deepEqual(outside.map(p => p.building_id), [], era)
+    for (const surface of entry.surfaces.filter((/** @type {any} */ { kind }) => kind === 'water')) {
       assert.deepEqual(drawn.filter(p => inside([p.building_lon, p.building_lat], surface.geometry)).map(p => p.building_id), [], `${era} ${surface.id}`)
     }
-    for (const id of entry.remove) assert.ok(!drawn.some(p => p.building_id === id), `${era} ${id}`)
   }
-  // Sacca San Mattia and Sacca Serenella are water until 1913, and built over in 1997.
-  for (const point of [[12.3510, 45.4630], [12.3457, 45.4561]]) {
-    for (const era of eras.slice(0, 6)) assert.ok(input.editions[era].surfaces.some(({ kind, geometry }) => kind === 'water' && inside(point, geometry)), era)
+  // San Pietro Martire, being rebuilt in 1500, is marked but not drawn; it stands from c. 1729.
+  const pietro = [12.352602, 45.455067]
+  for (const [era, standing] of [['1500', false], ['c1729', true]]) {
+    const edition = eras.indexOf(era)
+    assert.equal(walls.some(p => p.first <= edition && edition <= p.last && p.building_id === 'island-block-murano-san-pietro-martire'), standing, era)
   }
-  assert.ok(walls.some(p => p.first <= 6 && 6 <= p.last && p.building_lon < 12.3470 && p.building_lat > 45.4550 && p.building_lat < 45.4585))
+  assert.ok(input.editions['1500'].surfaces.some((/** @type {any} */ { kind, geometry }) => kind === 'site-locator' && inside(pietro, geometry)))
+  // In 1997 the stock stands inside the extent or by ID, less every outline the raster does not hatch.
+  const drawn = walls.filter(p => p.first <= 6 && 6 <= p.last)
+  const entry = input.editions['1997']
+  for (const id of entry.remove) assert.ok(!drawn.some(p => p.building_id === id), id)
+  assert.ok(entry.remove.includes('island-ctrn-6a77a51b-af2c-4e52-a349-d3390798cdf4'))
+  assert.ok(drawn.some(p => p.building_lon < 12.3470 && p.building_lat > 45.4550 && p.building_lat < 45.4585))
+})
+
+test('the stone lighthouse stands from 1997 at 35 m on its outline, and the iron one of 1912 is held', () => {
+  for (const era of eras) {
+    const tower = landmarkDefinitions(era).find(({ id }) => id === 'murano-lighthouse')
+    assert.equal(Boolean(tower), era === '1997' || era === 'today', era)
+    if (tower) assert.ok(Math.abs(bounds(tower.build(false)).max.z - 35) < 0.01, era)
+    const card = featureEvidence(era, 'murano-lighthouse')
+    assert.equal(Boolean(card), Boolean(tower), era)
+  }
+  // The Today stock outline, a 2.76 m pavilion of the small-building median, gives way to the model.
+  const edition = eras.indexOf('1997')
+  assert.ok(!walls.some(p => p.first <= edition && edition <= p.last && p.building_id === 'island-ctrn-3419252e-66e1-4c17-8485-ef7af05410d8'))
 })
 
 test('Santi Maria e Donato and its bell tower stand in every edition from 1500 in their dated states', () => {
@@ -92,7 +116,7 @@ test('Santi Maria e Donato and its bell tower stand in every edition from 1500 i
 
 test('each site clearance in the Murano input holds every vertex of its model in every edition', () => {
   for (const era of eras) {
-    for (const { id, coordinate, bearing, build } of landmarkDefinitions(era).filter(({ id }) => id.startsWith('murano-donato'))) {
+    for (const { id, coordinate, bearing, build } of landmarkDefinitions(era).filter(({ id }) => Object.hasOwn(input.sites, id))) {
       const [ring] = input.sites[id].clearance.coordinates[0]
       const turn = bearing * Math.PI / 180
       const scale = 6378137 * Math.cos(coordinate[1] * Math.PI / 180)
@@ -116,6 +140,23 @@ test('each site clearance in the Murano input holds every vertex of its model in
       assert.ok(checked > 1000, `${era} ${id}`)
     }
   }
+})
+
+test('the church’s side walls take the restored windows only from the restoration, and the c. 1863 roof grade is its measured form', () => {
+  for (const era of eras) {
+    const church = landmarkDefinitions(era).find(({ id }) => id === muranoDonatoId)?.build(false)
+    const openings = church?.children.find(({ material }) => /** @type {any} */ (material).name === 'landmark-donato-ink')
+    const position = /** @type {any} */ (openings)?.geometry.getAttribute('position')
+    let side = 0
+    for (let i = 0; position && i < position.count; i++) if (Math.abs(position.getX(i)) > 5.5) side++
+    assert.equal(side > 0, muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (era)] === 'restored', `${era} ${side}`)
+  }
+  const survey = featureEvidence('c1863', muranoDonatoId)
+  assert.equal(survey?.attributes.roof.grade, 'A')
+  assert.doesNotMatch(survey?.attributes.roof.note.en ?? '', /tile/)
+  assert.equal(survey?.attributes.appearance.grade, 'C')
+  assert.match(survey?.attributes.appearance.note.en ?? '', /covering .* drawn as tile, from type/)
+  assert.match(survey?.note.en ?? '', /surveyed it in 1862.*state of c\. 1863/)
 })
 
 test('the detailed site carries six grades with sources in every edition, A only at Forcellini’s survey and no D', () => {

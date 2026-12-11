@@ -6,14 +6,17 @@ import { BufferGeometry, Float32BufferAttribute } from 'three'
 import { donatoApse, donatoFinishes } from './early-donato.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { donatoAnchor, donatoBearing } from './murano-donato.js'
-import { muranoCampanileId, muranoDonatoId, muranoDonatoStates } from './murano-evidence.js'
+import { muranoCampanileId, muranoDonatoId, muranoDonatoStates, muranoLighthouseEras, muranoLighthouseId } from './murano-evidence.js'
 
-export { muranoCampanileId, muranoDonatoId, muranoDonatoStates }
+export { muranoCampanileId, muranoDonatoId, muranoDonatoStates, muranoLighthouseId }
 /** @type {[number, number]} */
 export const campanileCoordinate = [12.3569369, 45.4572362]
 // The edges of the surveyed tower outline run 19.1° south of east, turned against the church (Rahtgens 1903, p. 92).
 export const campanileBearing = 19.14
 export const campanileHeight = 45
+/** @type {[number, number]} */
+export const lighthouseCoordinate = [12.3545967, 45.4527992]
+export const lighthouseHeight = 35
 
 const brick = 'donato-brick'
 const recess = 'donato-recess'
@@ -89,15 +92,18 @@ function church(state, year, overview) {
   donatoApse(g)
 
   if (!overview) {
-    // Two windows to a bay in the aisles and the clerestory: the restored rhythm (Rahtgens, p. 22). Before 1858 the
-    // clerestory had the large lunettes of the eighteenth century, which no measured drawing places; their bays stay dark.
-    for (const side of [-1, 1]) {
-      for (let y = west + 3.3; y < nave[1] - 1; y += 3.3) {
-        sideOpening(g, side * half, y, 2.6, 1.1, 3.2, side)
-        sideOpening(g, side * naveHalf, y, 10.6, 1, 2.6, side)
+    // The aisle and clerestory windows of the restoration (Rahtgens, p. 22), two to a bay. Before 1858 the clerestory
+    // had the large lunettes of the eighteenth century, and earlier still openings no source places; no measured
+    // drawing positions either, so those editions draw the side walls plain.
+    if (state === 'restored') {
+      for (const side of [-1, 1]) {
+        for (let y = west + 3.3; y < nave[1] - 1; y += 3.3) {
+          sideOpening(g, side * half, y, 2.6, 1.1, 3.2, side)
+          sideOpening(g, side * naveHalf, y, 10.6, 1, 2.6, side)
+        }
       }
     }
-    // The west front: the portal and the triple light under the gable (figs. 4 and 4a).
+    // The west front: the portal and the triple light under the gable, on both west elevations (figs. 4 and 4a).
     g.archedPanel(0, west - 0.12, 0, 2.4, 4.2, ink)
     for (const x of [-1.1, 0, 1.1]) g.archedPanel(x, west - 0.12, 13.2, 0.7, 2, ink)
     for (const x of [-3.9, 3.9]) g.archedPanel(x, west - 0.08, 1.2, 1.6, 11.2, recess)
@@ -173,7 +179,21 @@ function campanile(state, overview) {
   return g.finish('Campanile of Santi Maria e Donato', finishes)
 }
 
-/** The landmark models of the site in an edition from 1500 to Today, or none before 1500. */
+function lighthouse(overview) {
+  // The Istrian-stone tower of 1934–1936 on its 5.8 m surveyed outline, 35 m high, with the black bands near its top and
+  // the glass lantern the encyclopedia describes. The intermediate levels are scaled from that description.
+  const g = new LandmarkGeometry(overview)
+  g.round(0, 0, 0, 3.1, 3.1, 0.8, marble, 24)
+  g.round(0, 0, 0.8, 2.9, 2.35, 27.2, 'donato-stone', 24)
+  for (const [base, height] of [[21.5, 1.6], [24.6, 1.6]]) g.round(0, 0, base, 2.47, 2.42, height, ink, 24)
+  g.round(0, 0, 28, 2.95, 2.95, 0.55, marble, 24)
+  g.round(0, 0, 28.55, 1.6, 1.6, 3.6, 'donato-glass', 16)
+  g.round(0, 0, 32.15, 1.75, 0.25, 2.85, roof, 16)
+  return g.finish('Murano lighthouse', { ...finishes, 'donato-stone': '#e3dccb', 'donato-glass': '#a9b7b8' })
+}
+
+/** The landmark models of Murano in an edition from 1500 to Today: Santi Maria e Donato, its bell tower and, from 1997, the
+ * stone lighthouse. None before 1500. */
 export function muranoDonatoLandmarks(eraId) {
   const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
   if (!state) return []
@@ -183,5 +203,7 @@ export function muranoDonatoLandmarks(eraId) {
       build: (/** @type {boolean} */ overview) => church(state, year, overview) },
     { id: muranoCampanileId, coordinate: campanileCoordinate, bearing: campanileBearing, pickable: true, checkExtrusions: true,
       build: (/** @type {boolean} */ overview) => campanile(state, overview) },
+    ...(muranoLighthouseEras.includes(eraId) ? [{ id: muranoLighthouseId, coordinate: lighthouseCoordinate, bearing: 0, pickable: true,
+      checkExtrusions: true, build: lighthouse }] : []),
   ]
 }

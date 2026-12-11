@@ -53,5 +53,24 @@
     ],
     "places": [],
     "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/islands/murano-1997.json",
+    "title": {
+      "en": "Murano’s Today outlines against the CTR raster of 1994",
+      "it": "Le sagome odierne di Murano sul raster CTR del 1994"
+    },
+    "summary": {
+      "en": "Each of the 1,245 Today outlines of Murano with its share of ink inside it and along its edge on the CTR raster of element 128093 (1994), and whether it stands in 1997 (hatched inside), is disputed and held, or is absent. Written by scripts/island-murano.py; the 1997 entry of research/data/islands/murano.json removes every outline not carried.",
+      "it": "Ciascuna delle 1.245 sagome odierne di Murano con la quota d’inchiostro al suo interno e lungo il bordo sul raster CTR dell’elemento 128093 (1994), e se è presente nel 1997 (tratteggiata all’interno), controversa e in sospeso, o assente. Scritto da scripts/island-murano.py; la voce 1997 di research/data/islands/murano.json toglie ogni sagoma non riportata."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "murano"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

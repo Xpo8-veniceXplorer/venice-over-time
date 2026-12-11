@@ -36,12 +36,12 @@ const total = (counts, keys) => keys.reduce((sum, key) => sum + (counts[key] ?? 
 
 /** @type {Record<keyof typeof islandAreas, {editions: Record<string, any>}>} */
 const inputs = /** @type {Record<keyof typeof islandAreas, {editions: Record<string, any>}>} */ (Object.fromEntries(
-  Object.entries(/** @type {Record<string, {sources: Record<string, object>, surfaces: Record<string, object>, editions: Record<string, any>}>} */ (readerInputs))
+  Object.entries(/** @type {Record<string, {sources: object[], surfaces: object[], editions: Record<string, any>}>} */ (readerInputs))
     .map(([areaId, { sources, surfaces, editions }]) => [areaId, {
       editions: Object.fromEntries(Object.entries(editions).map(([eraId, entry]) => [eraId, {
         ...entry,
-        sources: entry.sources.map((/** @type {string} */ id) => ({ id, ...sources[id] })),
-        surfaces: entry.surfaces?.map((/** @type {string} */ id) => ({ id, ...surfaces[id] })),
+        sources: entry.sources.map((/** @type {number} */ index) => sources[index]),
+        surfaces: entry.surfaces?.map((/** @type {number} */ index) => surfaces[index]),
       }])),
     }])))
 
