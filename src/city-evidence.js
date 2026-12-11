@@ -11,13 +11,13 @@ import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } fr
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
 import { areaReview } from './area-review.js'
-import { islandAreas, islandCoverage } from './island-evidence.js'
+import { islandAreas, islandCoverage, islandRevisions } from './island-evidence.js'
 import { minorIslandsEvidence } from './minor-islands-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
 import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
-import { revisions, modeledVolumes } from './evidence-revisions.js'
+import { revisions as cityRevisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
@@ -39,6 +39,9 @@ import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
+// The island areas' dated surfaces join the city's here rather than in evidence-revisions.js, which the startup
+// script loads: the island inputs then load only with the inspector (test/startup-bundle.test.js).
+const revisions = { ...cityRevisions, ...islandRevisions }
 
 const eufemiaPlan = 'giudecca-eufemia-tower-plan'
 const { title: towerPlanTitle, url: towerPlanUrl } = giudeccaEarlyFrontageSources[eufemiaPlan]
@@ -786,7 +789,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       const { review, status } = areaReview(areaId, eraId)
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: island.featureIds, sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds: island.featureIds ?? [], sourceIds: island.sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,

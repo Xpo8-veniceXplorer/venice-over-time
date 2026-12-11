@@ -45,7 +45,7 @@ Each of today’s 176 outlines was compared with the national orthophotos of the
 
 ## The modelled bell towers and church
 
-The register admits the outlines of Mekhitar’s bell tower on San Lazzaro from 1846, of San Lazzaro’s church from 1913 and of San Vitale’s bell tower on Poveglia from c. 1729, but the island stock gives a 6.2 m storey-rule height to both towers, whose footprints are too small for the LiDAR eaves band. They are modelled in [`minor-islands-landmarks.js`](../../../src/minor-islands-landmarks.js) on their OpenStreetMap outlines, and their survey footprints are left out of every dated edition. Today still draws the survey footprints inside the models.
+The register admits the outlines of Mekhitar’s bell tower on San Lazzaro from 1846, of San Lazzaro’s church from 1913 and of San Vitale’s bell tower on Poveglia from c. 1729, but the island stock gives a 6.2 m storey-rule height to both towers, whose footprints are too small for the LiDAR eaves band. They are modelled in [`minor-islands-landmarks.js`](../../../src/minor-islands-landmarks.js) on their OpenStreetMap outlines. The input’s `sites` clear those outlines, so no island wall stands inside either tower in any edition, Today included.
 
 Their heights come from the 2 m MASE coastal surface model and terrain model of 9–12 February 2008, cells `C45401236` (San Lazzaro) and `C45381232` (Poveglia), read with `scripts/fetch-veneto-lidar.py` on 11 December 2026. Each figure is the surface model less the terrain model in the cells whose centres fall inside the outline.
 

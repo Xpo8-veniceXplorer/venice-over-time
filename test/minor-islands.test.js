@@ -26,7 +26,7 @@ test('San Lazzaro’s tower stands from 1846, its church only in 1913, and Poveg
     assert.equal(povegliaTowerEditions.includes(era), entry.landmarks['poveglia-bell-tower'] === 'present', era)
   }
   for (const era of eras) {
-    assert.deepEqual(coverageFor(era, 'minor-islands').featureIds, drawn(era), era)
+    assert.deepEqual(coverageFor(era, 'minor-islands').featureIds.filter(id => parts.includes(id)), drawn(era), era)
     for (const id of drawn(era)) {
       // A detailed site after 900 takes no D, and every attribute cites its sources.
       const { attributes } = featureEvidence(era, id)

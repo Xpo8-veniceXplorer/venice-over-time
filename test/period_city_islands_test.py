@@ -28,12 +28,11 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_only_the_minor_islands_supply_editions_yet(self):
+    def test_the_checked_in_inputs_are_valid(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertEqual(sorted(inputs['minor-islands']['editions']), sorted(islands.INPUT_EDITIONS))
-        self.assertTrue(all(not data['editions'] for area, data in inputs.items() if area != 'minor-islands'))
+        self.assertTrue(all(set(data['editions']) <= set(islands.INPUT_EDITIONS) for data in inputs.values()))
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
@@ -81,7 +80,7 @@ class DatedInput(unittest.TestCase):
             (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='lake', geometry=murano)])}), 'each surface'),
             (dict(area='murano', editions={'1846': entry(towers=[])}), 'unknown keys'),
             (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='water', geometry=murano, label={'en': 'x'})])}),
-             'label needs an English and an Italian'),
+             'needs an English and an Italian label'),
             (dict(area='murano', editions={'1846': entry(surfaces=[dict(id='a', kind='water', geometry=murano,
                                                                         grades=dict(GRADES, roof='E'))])}), 'grades must give'),
             # The review's cases: a water polygon over Rialto, a restricted source, a point extent, a string keep list,
@@ -193,6 +192,11 @@ class MinorIslands(unittest.TestCase):
                 anchor = footprint.representative_point()
                 eras |= {islands.ERA[slot] for slot in islands.standing_slots(self.input, item['properties']['id'], anchor)}
         return eras - {'today'}
+
+    def test_every_edition_is_supplied_and_the_two_towers_are_cleared_for_their_models(self):
+        self.assertEqual(sorted(self.input), sorted(islands.INPUT_EDITIONS))
+        sites = islands.load_inputs()['minor-islands']['sites']
+        self.assertEqual(sorted(sites), ['poveglia-campanile', 'san-lazzaro-campanile'])
 
     def test_sacca_sessola_is_lagoon_without_stock_before_its_fill_of_1860_1870(self):
         sacca = self.islands['23074620']

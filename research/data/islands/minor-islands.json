@@ -1,6 +1,36 @@
 {
   "area": "minor-islands",
   "note": "The dated input of this island area for the city bake, from the minor islands’ register (research/notes/registers/islands-minor.md and research/data/islands/minor-islands-events.json). Each edition from 1500 to 1997 that it supplies draws island buildings, land and water; an edition it leaves out draws no island building. Schema: research/notes/city/islands-bake.md.",
+  "sites": {
+    "poveglia-campanile": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3317924, 45.3810618],
+            [12.3317452, 45.3811056],
+            [12.3318038, 45.3811367],
+            [12.331851, 45.381093],
+            [12.3317924, 45.3810618]
+          ]
+        ]
+      }
+    },
+    "san-lazzaro-campanile": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3618103, 45.4125058],
+            [12.3618012, 45.4125507],
+            [12.3618831, 45.4125589],
+            [12.3618922, 45.412514],
+            [12.3618103, 45.4125058]
+          ]
+        ]
+      }
+    }
+  },
   "editions": {
     "1500": {
       "surfaces": [
