@@ -6,7 +6,9 @@ Checked 11 December 2026. The material examined here includes documentary bounda
 
 Hocquet's *Le saline* counts 494 transactions to 1199 and 119 *fondamenti* used at some time from the tenth to the fifteenth century. He describes the 958 De Arcones grant for draining a ducal marsh, with responsibilities for upkeep, a much earlier witness than most of his mapped installations. The 991 Brondolo act, SAAME Venezia 29, records five pans at Chioggia Minore. Venezia 30 conveys rights to fishing waters at Poveglia in 996. Sant'Ilario's grant and Giustiniano's will name mills or mill assets without excavated sluices. This verifies dates of documents and narrows where to seek physical evidence. [Hocquet](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/) · [SAAME Venezia 29](https://saame.it/fonte/documenti-veneziani-venezia-29/) · [Venezia 30](https://saame.it/fonte/documenti-veneziani-venezia-30/) · [Giustiniano's will](https://saame.it/fonte/documenti-veneziani-venezia-4/)
 
-**Testo.** Atti di X secolo attestano saline e acque da pesca, con delimitazioni di diversa precisione. Il censimento di Hocquet copre più secoli.
+**Proposed text.** Tenth-century acts attest salt pans and fishing waters with boundaries of varying precision. Hocquet's inventory spans several centuries.
+
+**Testo proposto.** Atti di X secolo attestano saline e acque da pesca, con delimitazioni di diversa precisione. Il censimento di Hocquet copre più secoli.
 
 **Next / Prossima verifica.** Read the 958 De Arcones boundary and the full Hocquet map, then tie a dated dike, sluice or fence slot to one named installation. / Leggere i confini di De Arcones del 958 e la carta integrale di Hocquet, quindi associare un argine, una chiusa o una traccia di recinto datati a un impianto nominato.
 
@@ -14,7 +16,9 @@ Hocquet's *Le saline* counts 494 transactions to 1199 and 119 *fondamenti* used 
 
 The San Marco core table locates BS4 under the basilica and B5 before it, with dated samples at different elevations. It gives a series of depositional observations, without a section intercepting both banks of the Batario. Agazzi pp. 4–6 documents the rio di San Giovanni as a means of entry to the Gradenigo estate in 1051 and locates its filled course along present Calle del Paradiso. Neither evidence set measures both sides of an early canal. [San Marco supplementary Table S1](https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X17001648/resource/name/S0003598X17001648sup001.pdf) · [Agazzi](https://doi.org/10.30687/978-88-6969-729-6/002)
 
-**Testo.** Le carote del centro e l'atto del 1051 attestano colmate e percorsi. Manca una sezione fra due sponde coeve.
+**Proposed text.** The city-centre cores and the 1051 act document fills and routes. A section between two contemporary banks is still needed.
+
+**Testo proposto.** Le carote del centro e l'atto del 1051 attestano colmate e percorsi. Manca una sezione fra due sponde coeve.
 
 **Next / Prossima verifica.** Measure the bed and both bank contacts in a datum-tied transect across Batario or San Giovanni, with samples dating the same operational phase at both edges. / Misurare fondo e due sponde su un transetto quotato di Batario o San Giovanni con campioni che datino la stessa fase d'uso su entrambi i lati.
 
@@ -22,7 +26,9 @@ The San Marco core table locates BS4 under the basilica and B5 before it, with d
 
 Agazzi reproduces Dorigo's sheets for the main Rialto market (figs. 3–4). The 1051 property division explicitly includes dwellings, shops, a vineyard, a vegetable plot and vacant land, demonstrating local mixed uses. Hocquet's review interprets the wider mapped urbanization at a later date. The early core and excavation windows date local conversion of tidal surfaces; a medieval parish area is an unsuitable denominator when its water edge and phase differ. [Agazzi, figs. 3–4](https://doi.org/10.30687/978-88-6969-729-6/002) · [Hocquet's review](https://doi.org/10.3917/rhis.042.0413i)
 
-**Testo.** Carte locali e atti attestano usi misti, con coperture ed epoche diverse. Le percentuali anteriori al Mille restano ipotesi.
+**Proposed text.** Local maps and deeds attest mixed land uses with different geographic coverage and dates. Pre-1000 percentages remain estimates.
+
+**Testo proposto.** Carte locali e atti attestano usi misti, con coperture ed epoche diverse. Le percentuali anteriori al Mille restano ipotesi.
 
 **Next / Prossima verifica.** Register the full Dorigo plates, classify only documented water and land uses, and test the earlier date intervals against the excavation and core chronology. / Registrare le tavole complete, classificare solo gli usi documentati e confrontare le date proposte con cronologia di scavi e carote.
 
@@ -30,7 +36,9 @@ Agazzi reproduces Dorigo's sheets for the main Rialto market (figs. 3–4). The 
 
 The Bologna record of Medas and Lezziero names a flat-bottomed wreck from Passaora, Sant'Erasmo. The available descriptions give preserved length and width over 2.50 × 0.80 m, spruce planking and five floors, with a sixth–seventh-century radiocarbon attribution. The accessible portal routes returned challenge pages on this check. The Comacchio *Shipwreck of Santa Maria in Padovetere* full report gives a separate excavated hull and its chronology and offers typological comparisons. Monticolo p. 136 distinguishes *gumbariae* as a local term, and p. 115 names *zalandriae* for two specially built warships. The terms classify vessels in a later chronicle, without tying them to excavated hull forms. [Passaora record](https://hdl.handle.net/11585/846843) · [Padovetere report](https://www.insegnadelgiglio.it/wp-content/uploads/2023/05/Beltrame-Costa-The-Shipwreck-9788892851993.pdf) · [Monticolo](https://archive.org/details/cronachevenezian00mont)
 
-**Testo.** Passaora attesta un fondo piano frammentario. Il relitto di Padovetere è un confronto esterno e i nomi navali della cronaca non identificano scafi scavati.
+**Proposed text.** Passaora preserves part of a flat bottom. The Padovetere wreck offers an external comparison. The vessel names in the chronicle still need evidence linking them to excavated hull types.
+
+**Testo proposto.** Passaora attesta un fondo piano frammentario. Il relitto di Padovetere è un confronto esterno e i nomi navali della cronaca non identificano scafi scavati.
 
 **Next / Prossima verifica.** Read the Passaora plate, sample context and hull construction and compare a corpus of attestations of each naval term and independently dated lagoon wrecks. / Leggere tavola, contesto del campione e costruzione di Passaora, confrontando attestazioni dei termini navali e relitti lagunari datati indipendentemente.
 
@@ -38,7 +46,9 @@ The Bologna record of Medas and Lezziero names a flat-bottomed wreck from Passao
 
 Dorigo 2000 p. 8 places the Badoer lake in Santi Simone e Giuda and Gallion and identifies later fills. The historical chronology of reclamation supplies an upper bound for open water at documented places. Zezza's late antique and ninth-century models place different relative sea levels over a natural surface and do not date the excavation or damming of an enclosed lake. The canal chronology in the competing accounts cannot determine the spring or marine origin of lake sediment. [Dorigo, pp. 7–8](https://www.insula.it/images/pdf/resource/quadernipdf/Q05-02.pdf) · [Zezza, fig. 7](http://www.senecio.it/sag/Zezza%20F_Venezia.pdf) · [Badoer locality and textual record](pre1000/island-geography.md)
 
-**Testo.** La documentazione colloca il lacus Badovariorum e i suoi interramenti. La data di origine dell'acqua libera resta indeterminata.
+**Proposed text.** The documents locate the lacus Badovariorum and its fills. The date when open water first formed remains unknown.
+
+**Testo proposto.** La documentazione colloca il lacus Badovariorum e i suoi interramenti. La data di origine dell'acqua libera resta indeterminata.
 
 **Next / Prossima verifica.** Read dated cores across the historical lake and adjacent higher ground, using the contact from saltmarsh to open water or from excavation to filling. / Leggere carote datate trasversali al lago e al rialzo circostante, usando il contatto fra barena e acqua libera o fra scavo e riempimento.
 
@@ -46,7 +56,9 @@ Dorigo 2000 p. 8 places the Badoer lake in Santi Simone e Giuda and Gallion and 
 
 At Torcello the field sequence has multiple waterfront alignments, and Area 1000's shallow separating channel is a local case. The Ammerman reproduction gives firm, marsh and water classes at a scale much coarser than individual landing creeks. At Malibran the earliest model phase constrains dated timber use near a canal; the complete cross-section is absent. At Ammiana the 2012 review's *ponte vetere* and fisheries occur in later property documents, which cannot locate earlier marsh creeks. [Torcello excavations](early-700-840.md) · [Ammerman map measurements](pre1000/island-geography.md) · [Malibran sample sequence](https://static.cambridge.org/content/id/urn:cambridge.org:id:article:S0003598X1800159X/resource/name/S0003598X1800159Xsup001.pdf) · [Ammiana documents](../registers/northern-lagoon.md)
 
-**Testo.** Le testimonianze individuano sponde o canali locali. Le classi della carta ridotta non collocano gli accessi d'acqua delle singole abitazioni.
+**Proposed text.** Sources locate some banks and channels. The reduced map's classes leave water access for individual dwellings unlocated.
+
+**Testo proposto.** Le testimonianze individuano sponde o canali locali. Le classi della carta ridotta non collocano gli accessi d'acqua delle singole abitazioni.
 
 **Next / Prossima verifica.** Compare labelled channels in the original map with dated bank and channel sections at Olivolo, Torcello, Malibran, Santi Apostoli, Ammiana and Murano. / Confrontare i canali della carta originale con sezioni di sponda e alveo datate a Olivolo, Torcello, Malibran, Santi Apostoli, Ammiana e Murano.
 
@@ -62,7 +74,9 @@ The land-and-water theme uses one small boat per one to two houses and gives int
 
 Calaon's figure 2 shows a settlement across an open spread and identifies the Marciana witness, Lat. XIV 77, cc. 22v–23r. The visible opening and lower crease in a reproduced spread locate the drawing within the photographed opening but do not resolve inserted leaves, hand or relationship to the facing text. The 1977 reproduction citation in Trovò gives an earlier publication route. [Calaon, fig. 2](https://engramma.it/eOS/index.php?id_articolo=3385) · [Trovò's reproduction citation](https://it.readkong.com/page/i-sistemi-fondali-dell-architettura-storica-di-venezia-3676786)
 
-**Testo.** La figura riprodotta identifica segnatura e carte. La relazione materiale e testuale del disegno con il codice resta da verificare.
+**Proposed text.** The reproduced figure identifies the shelfmark and leaves. The drawing's physical and textual relationship with the codex still needs checking.
+
+**Testo proposto.** La figura riprodotta identifica segnatura e carte. La relazione materiale e testuale del disegno con il codice resta da verificare.
 
 **Next / Prossima verifica.** Inspect folios 22v–23r and adjacent leaves for quire structure, watermark, hand and captions, and obtain the Marciana terms for online reuse. / Controllare cc. 22v–23r e carte adiacenti per fascicolo, filigrana, mano e didascalie e acquisire le condizioni della Marciana per il riuso online.
 
@@ -70,7 +84,9 @@ Calaon's figure 2 shows a settlement across an open spread and identifies the Ma
 
 Calaon labels fig. 2 a sixteenth-century drawing and gives the medieval-copy theory as a probability. Diplovatazio's biographer places the preparation of the redaction in 1521–1522. This gives a date for the work, with the separate issue of when the drawing was inserted or copied. The alleged fifteenth-century Insula caption was not recovered from the available Quaderni search. A published earlier date for a particular source model would still require separate evidence of its relationship to this drawing. [Calaon](https://engramma.it/eOS/index.php?id_articolo=3385) · [Diplovatazio biography](https://www.treccani.it/enciclopedia/tommaso-diplovatazio_(Dizionario-Biografico)/)
 
-**Testo.** La redazione del trattato è collocabile nel 1521–1522. La data materiale del disegno e quella di un eventuale modello restano da distinguere.
+**Proposed text.** The treatise was prepared in 1521–1522. The dates of the physical drawing and any earlier model require separate evidence.
+
+**Testo proposto.** La redazione del trattato è collocabile nel 1521–1522. La data materiale del disegno e quella di un eventuale modello restano da distinguere.
 
 **Next / Prossima verifica.** Identify the Insula issue and page and compare its wording to codicological evidence and the 1977 reproduction's caption. / Identificare fascicolo e pagina di Insula e confrontarne la didascalia con il codice e la riproduzione del 1977.
 
@@ -78,7 +94,9 @@ Calaon labels fig. 2 a sixteenth-century drawing and gives the medieval-copy the
 
 The museum guide preview credits the medieval text to Sauro Gelichi and graphics to Inklink. Its contents assign p. 54 onward to the late antique and medieval city. The preview offers introductory text, and its rights page forbids reproduction for direct or indirect profit. Rucco et al.'s excavated harbour reconstructions are a separate, traceable archaeological visual source with their own terms. [Museum guide preview and credits](https://www.insegnadelgiglio.it/wp-content/uploads/2017/10/anteprima-Museo-Delta-Antico.pdf) · [Port reconstruction](https://doi.org/10.19282/ac.28.1.2017.14)
 
-**Testo.** L'anteprima identifica autori e condizioni generali ma non mostra il pannello medievale da riprodurre.
+**Proposed text.** The preview identifies the authors and general reuse terms. The medieval panel itself still needs identification and inspection.
+
+**Testo proposto.** L'anteprima identifica autori e condizioni generali ma non mostra il pannello medievale da riprodurre.
 
 **Next / Prossima verifica.** Identify the specific p. 54ff. plate and museum installation and obtain written public-reuse terms for the atlas. / Identificare tavola da p. 54 e installazione museale e acquisire condizioni scritte di riuso pubblico.
 
@@ -86,7 +104,9 @@ The museum guide preview credits the medieval text to Sauro Gelichi and graphics
 
 The Medas references distinguish the 6.40 m Piave oak logboat from the partially preserved plank boat at Passaora. The full authored study *La navigazione lungo le idrovie* describes independently dated Po comparanda, including Boretto, fig. 6, and illustrates the variety of inland propulsion and fastening. It cites Medas's 2008 Piave article, but supplies no drawing of both requested boats. The Padovetere report supplies a further published survey and its own chronology. [Medas 2008](https://hdl.handle.net/11585/846888) · [Medas and Lezziero 2009](https://hdl.handle.net/11585/846843) · [Medas, Boretto fig. 6](https://www.archeomedia.net/wp-content/uploads/2021/02/Medas_La_navigazione_lungo_le_idrovie_pa.pdf) · [Padovetere report](https://www.insegnadelgiglio.it/wp-content/uploads/2023/05/Beltrame-Costa-The-Shipwreck-9788892851993.pdf)
 
-**Testo.** Monossile del Piave e scafo a tavole di Passaora sono reperti distinti. I rilievi pubblicati per gli scafi padani sono confronti esterni.
+**Proposed text.** The Piave logboat and the Passaora plank hull are distinct finds. Published surveys of vessels from the Po provide external comparisons.
+
+**Testo proposto.** Monossile del Piave e scafo a tavole di Passaora sono reperti distinti. I rilievi pubblicati per gli scafi padani sono confronti esterni.
 
 **Next / Prossima verifica.** Retrieve the two requested articles with measured profile and sections and check whether the quoted widths apply to the preserved piece or the reconstructed full hull. / Reperire i due contributi con profili e sezioni quotati e verificare se le larghezze si riferiscono ai frammenti conservati o allo scafo ricostruito.
 
@@ -94,6 +114,8 @@ The Medas references distinguish the 6.40 m Piave oak logboat from the partially
 
 Balzani et al. 2005 §IV combines time-of-flight scans into a church model with average measurement error below 7 mm. Later sections describe higher-resolution mosaic and funerary stone measurements. This measures standing fabric. Torcello Abitata's public metadata for the Area 5000 model identifies Phase 3, late-medieval and sixteenth-century use. The separate well-head model describes reuse of a Roman monument, without dating its installation. Both models are viewable on their original pages and the public metadata marks them as unavailable for download. [Balzani et al., §§IV–VI](https://vcgdata.isti.cnr.it/Publications/2005/BCCCDMPPSTU05/torcello_3DARCH05.pdf) · [Area 5000 model](https://sketchfab.com/3d-models/torcello-archaeological-excavation-2017-c921fe65d50d495d866b7d288fc78144) · [Torcello well-head model](https://sketchfab.com/3d-models/vera-da-pozzo-torcello-43fbb9b5553544a19471159077c93e67)
 
-**Testo.** Il rilievo misura la basilica superstite e i due modelli pubblici sono di sola visualizzazione. La fase dell'Area 5000 raffigurata è successiva al Mille.
+**Proposed text.** The survey measures the surviving basilica. The two public models are view-only. The Area 5000 phase shown dates after 1000.
+
+**Testo proposto.** Il rilievo misura la basilica superstite e i due modelli pubblici sono di sola visualizzazione. La fase dell'Area 5000 raffigurata è successiva al Mille.
 
 **Next / Prossima verifica.** Obtain scope, formats and written reuse terms from ISTI-CNR, the Patriarchate and Torcello Abitata, and match any available early layer to the excavation context. / Acquisire da ISTI-CNR, Patriarcato e Torcello Abitata ambito, formati e condizioni scritte, associando eventuali livelli antichi al contesto di scavo.
