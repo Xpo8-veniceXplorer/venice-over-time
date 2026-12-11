@@ -1,0 +1,790 @@
+{
+  "area": "dorsoduro",
+  "edition": "c1600",
+  "key": "dorsoduro/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent c. 1600 review · Dorsoduro",
+  "date": "2026-12-11",
+  "note": {
+    "en": "c. 1600 shows the Santissima Trinità precinct and the earlier customs house at the Punta della Dogana, with no Salute and no belvedere, the earlier Angelo Raffaele and the old Carmini tower, and San Trovaso, San Sebastiano and the Carmini chancel in their c. 1729 form. The Zattere shore is the same in 1500, c. 1600 and c. 1729. None of the 146 sampled attributes fails. Nits for the builder: the reader lacks the carried-back sentence the research note promises, the edition note overstates its check against plans, and the Trinità card keeps a 1500 note.",
+    "it": "Il 1600 circa mostra il complesso della Santissima Trinità e la dogana precedente alla Punta della Dogana, senza la Salute né il belvedere, l’Angelo Raffaele precedente e il vecchio campanile dei Carmini, e San Trovaso, San Sebastiano e il presbiterio dei Carmini nella forma del 1729 circa. La riva delle Zattere è la stessa nel 1500, nel 1600 circa e nel 1729 circa. Nessuno dei 146 attributi del campione è non superato. Restano rilievi minori per chi costruisce: la scheda non ha la frase sul riporto dal 1729 circa che la nota di ricerca promette, la nota dell’edizione esagera il confronto con le piante, e la scheda della Trinità mantiene una nota del 1500."
+  },
+  "record": "/reviews/district-audits/dorsoduro-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "pullRequest": 431,
+  "method": {
+    "en": "Independent review by a Claude agent (claude-opus-5-5) that built none of the c. 1600 edition and signed none of its records, in one pass at 7eb2636d (origin/period-city-c1600, PR #431). Read AGENTS.md, the plan’s accuracy standard and its 1500, c. 1729 and “How each date looks” sections, research/notes/city/period-city-1600.md, research/data/period-city/c1600.json, c1600-build.json, the c1600 entries of bake-overrides.json and scripts/period_city/c1600.py. Drew 12 ordinary walls with `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era c1600 --run dorsoduro-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` (the first 12 of the SHA-256 order of auditPlan) and took the row’s mandatory records from mandatoryAuditIds. Decoded every sampled wall’s runs from the published tiles, rendered its card with featureCard in English and Italian, and read each detailed site and dated change with featureEvidence against events.json and the build decisions. Checked the shore tiles of 1500, c. 1600 and c. 1729 byte for byte and by geometry, and the reverted sites’ walls run by run. Ran npm run build and vite preview and drove Google Chrome 158 headless (Playwright 1.65.1, 1280 × 800) to the fixed review cameras of Dorsoduro and the Giudecca (src/review-cameras.js), the basin, the Giudecca canal and close cameras at the reverted and detailed sites, in c. 1600, c. 1729 and 1500, recording console errors. Opened the cited web sources listed under sources.",
+    "it": "Revisione indipendente di un agente Claude (claude-opus-5-5) che non ha costruito l’edizione del 1600 circa né firmato alcuna delle sue schede, in un solo passaggio su 7eb2636d (origin/period-city-c1600, PR #431). Letti AGENTS.md, lo standard di accuratezza del piano e le sue sezioni sul 1500, sul 1729 circa e su “How each date looks”, research/notes/city/period-city-1600.md, research/data/period-city/c1600.json, c1600-build.json, le voci c1600 di bake-overrides.json e scripts/period_city/c1600.py. Estratti 12 muri ordinari con `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era c1600 --run dorsoduro-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` (i primi 12 nell’ordine SHA-256 di auditPlan) e prese le schede obbligatorie della riga da mandatoryAuditIds. Decodificati dalle tessere pubblicate gli intervalli di ogni muro estratto, generata la sua scheda con featureCard in inglese e in italiano, e letti con featureEvidence ogni sito dettagliato e ogni cambiamento datato, confrontandoli con events.json e con le decisioni di costruzione. Confrontate byte per byte e per geometria le tessere della riva del 1500, del 1600 circa e del 1729 circa, e intervallo per intervallo i muri dei siti ripristinati. Eseguiti npm run build e vite preview e guidato Google Chrome 158 headless (Playwright 1.65.1, 1280 × 800) alle inquadrature fisse di Dorsoduro e della Giudecca (src/review-cameras.js), al bacino, al canale della Giudecca e a inquadrature ravvicinate dei siti ripristinati e dettagliati, nel 1600 circa, nel 1729 circa e nel 1500, registrando gli errori della console. Aperte le fonti web citate elencate in sources."
+  },
+  "scope": "First and only review of dorsoduro/c1600: the seeded sample, the mandatory records, the reverted sites (Trinità, Salute, Dogana, Angelo Raffaele, Carmini tower, Eremite), San Trovaso, San Sebastiano, the Carmini chancel, the Zattere shore, the Santa Margherita wellheads and the Italian.",
+  "sample": {
+    "run": "dorsoduro-c1600-7eb2636d",
+    "method": "`node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area dorsoduro --era c1600 --run dorsoduro-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` orders the 2655 published ordinary walls of the row by the SHA-256 hash of [area, edition, run, id]. The first 12 of that order are the sample. The mandatory IDs are mandatoryAuditIds for the row.",
+    "population": 2655,
+    "ordinary": [
+      "roof-epfl1808-5395-block-434c258048b28ea5",
+      "roof-epfl1808-3318-block-f6ea19d12e7ae56c",
+      "roof-epfl1808-4023-block-deb6d5d34bfa70c3",
+      "roof-epfl1808-5048-block-9a86fca2459341c2",
+      "roof-epfl1808-3184-block-9efd5274d17dced2",
+      "roof-epfl1808-3653-block-abb860e515f1390e",
+      "roof-epfl1808-4691-way-9562-block-29dc50f0c2938837",
+      "roof-epfl1808-2228-way-9962-block-aa80a097638f9874",
+      "roof-epfl1808-3922-block-862f5e2b1afb8907",
+      "roof-epfl1808-3944-block-9b58d73e39151a09",
+      "roof-epfl1808-3906-way-8722-block-4fea46dbb9eafb89",
+      "roof-epfl1808-3839-block-3f2646c66f122115"
+    ],
+    "mandatory": [
+      "accademia-1986-structure",
+      "accademia-2017-2018-restoration",
+      "campo-di-marte-earlier-water",
+      "period-city-rielo-de-san-sebastian-fill",
+      "period-city-rio-de-ca-canal-fill",
+      "period-city-rio-de-la-carita-fill",
+      "period-city-rio-de-sant-agnese-south-fill",
+      "period-city-rio-dei-ognissanti-fill",
+      "period-city-rio-dei-saloni-fill",
+      "period-city-rio-dei-sechi-fill",
+      "ponte-dell-accademia",
+      "ponte-dell-accademia-1854",
+      "ponte-dell-accademia-1913",
+      "ponte-dell-accademia-1933",
+      "rielo-de-san-sebastian-fill-before",
+      "rio-de-ca-canal-fill-before",
+      "rio-de-la-carita-fill-before",
+      "rio-de-sant-agnese-south-fill-before",
+      "rio-dei-ognissanti-fill-before",
+      "rio-dei-saloni-fill-before",
+      "rio-dei-sechi-fill-before",
+      "santa-maria-della-salute",
+      "santa-maria-della-salute-1630",
+      "santa-maria-della-salute-1687"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 146,
+    "failed": 0,
+    "failureRate": 0.0,
+    "threshold": 0.02,
+    "verdict": "passed",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, when it is D although the atlas holds evidence for a better grade, or when it is D in one of the atlas’s detailed sites (detailedSiteIds) after 900. A defect in reader or note text that leaves the grade supported is listed under nits, not counted.",
+    "ordinaryRecords": [
+      {
+        "draw": 1,
+        "id": "roof-epfl1808-5395-block-434c258048b28ea5",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 434c258048b28ea5, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 2,
+        "id": "roof-epfl1808-3318-block-f6ea19d12e7ae56c",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 6.2,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group f6ea19d12e7ae56c, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the two-storey baseline at 6.2 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 3,
+        "id": "roof-epfl1808-4023-block-deb6d5d34bfa70c3",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group deb6d5d34bfa70c3, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 4,
+        "id": "roof-epfl1808-5048-block-9a86fca2459341c2",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b56",
+        "heightM": 6.2,
+        "facade": "casa-a-schiera",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 9a86fca2459341c2, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the two-storey baseline at 6.2 m (C, b56), appearance the casa-a-schiera type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 5,
+        "id": "roof-epfl1808-3184-block-9efd5274d17dced2",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 9efd5274d17dced2, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 6,
+        "id": "roof-epfl1808-3653-block-abb860e515f1390e",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa-a-schiera",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group abb860e515f1390e, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa-a-schiera type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 7,
+        "id": "roof-epfl1808-4691-way-9562-block-29dc50f0c2938837",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b56",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 29dc50f0c2938837, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the four-storey baseline at 12.4 m (C, b56), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 8,
+        "id": "roof-epfl1808-2228-way-9962-block-aa80a097638f9874",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group aa80a097638f9874, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 9,
+        "id": "roof-epfl1808-3922-block-862f5e2b1afb8907",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b56",
+        "heightM": 6.2,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 862f5e2b1afb8907, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the two-storey baseline at 6.2 m (C, b56), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 10,
+        "id": "roof-epfl1808-3944-block-9b58d73e39151a09",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 9b58d73e39151a09, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the three-storey baseline at 9.3 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1. It lies 10.7 m outside the outline of the Angelo Raffaele (OSM way 138843126), so it is correctly carried back rather than reverted."
+      },
+      {
+        "draw": 11,
+        "id": "roof-epfl1808-3906-way-8722-block-4fea46dbb9eafb89",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 6.2,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 4fea46dbb9eafb89, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the two-storey baseline at 6.2 m (C, b57), appearance the casa type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      },
+      {
+        "draw": 12,
+        "id": "roof-epfl1808-3839-block-3f2646c66f122115",
+        "runs": [
+          "0-0",
+          "0.5-1"
+        ],
+        "c1600Run": "0.5-1",
+        "evidence": "b57",
+        "heightM": 6.2,
+        "facade": "casa-a-schiera",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "A roof unit of the 1808 parcels in block group 3f2646c66f122115, extended from c. 1729 (1-1) to c. 1600 (0.5-1) outside every reverted site; its 1500 run stays 1500’s. Position, footprint and roof follow the 1808 parcel (C), height is the two-storey baseline at 6.2 m (C, b57), appearance the casa-a-schiera type and the joined palette (C), date C on Ughi and the 1808 cadastre. The card shows the same six grades in English and Italian. See nit N1."
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "santa-maria-della-salute",
+        "state": "inferred: Santissima Trinità precinct before the votive church",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The c. 1600 form is the 1500 Trinità precinct, drawn by the trinita1500 model (src/city-landmarks.js draws it in 1500 and c1600 only); the Salute model needs year ≥ 1687 and is absent. The 1500 walls of the Trinità (block-before-trinita-cleared-for-salute, roof-epfl1808-16015) and of the Salute site (roof-epfl1808-5765) are extended to 0.5, and the c. 1729 walls citing salute-built are left out. Corner’s history (inspected on conoscerevenezia.it) gives the first stone of the Salute on 1 April 1631 on the Trinità’s site and Zanetti the demolition of church, monastery and scuola, so the Trinità stood in 1600. No attribute is D. See nit N3 for the note."
+      },
+      {
+        "id": "ponte-dell-accademia",
+        "state": "absent: open channel before the first bridge",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Absent until the iron bridge of 1854; the model needs year ≥ 1854. Height and roof N with their reason."
+      },
+      {
+        "id": "campo-di-marte-earlier-water",
+        "state": "present: water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Water in 1500 and c. 1729 (first 0, last 1), so water in c. 1600. Height C on a water surface rather than N, as in the accepted c. 1729 row; see observations."
+      },
+      {
+        "id": "rielo-de-san-sebastian-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-de-ca-canal-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-de-la-carita-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-de-sant-agnese-south-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-dei-ognissanti-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-dei-saloni-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      },
+      {
+        "id": "rio-dei-sechi-fill-before",
+        "state": "present: open canal",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Open water in c. 1600: its fill event is dated after 1729 and the 1808 register maps the reach as water."
+      }
+    ],
+    "events": [
+      {
+        "id": "period-city-rielo-de-san-sebastian-fill",
+        "dates": "1773–1830",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-de-ca-canal-fill",
+        "dates": "1862–1863",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-de-la-carita-fill",
+        "dates": "1817–1839",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-de-sant-agnese-south-fill",
+        "dates": "1863–1865",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-dei-ognissanti-fill",
+        "dates": "1866–1867",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-dei-saloni-fill",
+        "dates": "1840–1844",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "period-city-rio-dei-sechi-fill",
+        "dates": "1883–1951",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "ponte-dell-accademia-1854",
+        "dates": "1854",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "ponte-dell-accademia-1913",
+        "dates": "1913",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "ponte-dell-accademia-1933",
+        "dates": "1933",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "accademia-1986-structure",
+        "dates": "1986",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "accademia-2017-2018-restoration",
+        "dates": "2017–2018",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "santa-maria-della-salute-1630",
+        "dates": "1630",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      },
+      {
+        "id": "santa-maria-della-salute-1687",
+        "dates": "1687",
+        "decision": "holds",
+        "check": "Dated after 1600, so c. 1600 shows the state before it."
+      }
+    ]
+  },
+  "detailedSitesAndDatedChanges": [
+    {
+      "feature": "Punta della Dogana: dogana-da-mar-built (1676–1682), reverted",
+      "decision": "holds",
+      "check": "c. 1600 extends block-before-dogana-da-mar-built (0–0.5, 9 m, CCCCCC, b8) and leaves out the c. 1729 warehouse outline osm-19269730-6bfe1bc016e5b557 and roof-epfl1808-5769 (1–1). doganaSeats in src/dogana-c1729.js has no c1600 seat, so no belvedere is drawn; the dogana-point camera shows the 1500 state of the point exactly, with no gap between the reverted ranges and the c. 1729 fabric."
+    },
+    {
+      "feature": "San Trovaso: san-trovaso-rebuilt (1584–1591), kept",
+      "decision": "holds",
+      "check": "Complete in 1600 (Corner: first stone 26 July 1584, finished within seven years). The c. 1729 church walls (c0/c1, 0.5–5, CCCCCC, heights 5.8–21 m from Today) stand; the 1500 walls citing the event stay 0–0."
+    },
+    {
+      "feature": "San Sebastiano: san-sebastiano-rebuilt (1506–1548), kept",
+      "decision": "holds",
+      "check": "Complete in 1600. osm-1388413080-e3f38b66f8968a85 stands at 16 m (c1, 0.5–5, CCCCCC); the 1500 walls citing the event stay 0–0."
+    },
+    {
+      "feature": "Carmini chancel: carmini-chancel-rebuilt (1507–1514), kept; carmini-campanile-rebuilt (1676–1688), reverted",
+      "decision": "holds",
+      "check": "The church body osm-1388437500-251656516714aac4 stands in its c. 1729 form (c4, 0.5–5, 20 m, CCCCCC). The bell tower takes its 1500 run (osm-8180401322-029202a202400220, 0–0.5, 44 m, CDDDDC, e109): the old tower stood until Sardi rebuilt it, and the D grades are those of the accepted 1500 row for an event-dated wall, not a detailed site."
+    },
+    {
+      "feature": "Angelo Raffaele: angelo-raffaele-rebuilt (1618–1639), reverted",
+      "decision": "holds",
+      "check": "The 1500 walls (e24, e92 and the two tower placeholders e102/e103, DDDDDC) are extended to 0.5 and 14 c. 1729 walls are left out, as bake-overrides records. The earlier church stood until the rebuilding from 1618 (Corner and Wikipedia)."
+    },
+    {
+      "feature": "Eremite: eremite-church-built (1693–1694), reverted",
+      "decision": "holds",
+      "check": "The one c. 1729 wall is left out."
+    },
+    {
+      "feature": "Zattere: zattere-quay (1520–1729), kept as the shared shore",
+      "decision": "holds",
+      "check": "The shore tiles under the Zattere (14/8752/5865, 14/8752/5866, 14/8753/5866, 14/8754/5866) are byte-identical in 1500, c. 1600 and c. 1729, and 14/8753/5865 differs only by vertex encoding (symmetric difference under 9 m²). No edition draws a quay line, so the quay’s unknown extent in 1600 rests on the open question c1600-quays-extent, as c1600-build.json says."
+    }
+  ],
+  "failures": [],
+  "nits": [
+    {
+      "id": "N1",
+      "record": "research/notes/city/period-city-1600.md (How the bake builds it); src/pipeline-evidence.js and src/review-reader.js",
+      "finding": {
+        "en": "The note says a wall carried back from c. 1729 keeps its c. 1729 evidence “and the reader adds that the feature is carried back from c. 1729 because no dated change between 1600 and 1729 removes it (C)”. The reader adds no such sentence: the c. 1600 card of every sampled carried-back wall differs from its c. 1729 card only in the joined colour note, and its date row cites Ughi and the 1808 cadastre, both later than 1600. The grade C is supported, since the area row and the build record state the rule, so no attribute is counted as failed.",
+        "it": "La nota dice che un muro riportato indietro dal 1729 circa mantiene i riscontri del 1729 circa “e la scheda aggiunge che l’elemento è riportato dal 1729 circa perché nessun cambiamento datato fra il 1600 e il 1729 lo rimuove (C)”. La scheda non aggiunge questa frase: la scheda del 1600 circa di ogni muro estratto riportato indietro differisce da quella del 1729 circa solo per la nota sul colore unito, e la riga della data cita Ughi e il catasto del 1808, entrambi posteriori al 1600. Il grado C è sostenuto, perché la riga dell’area e il registro di costruzione enunciano la regola, perciò nessun attributo è contato come non superato."
+      },
+      "fix": {
+        "en": "Render the sentence on the date row of every wall whose run the bake extended from c. 1729 to slot 0.5 (first 0.5 in the tiles), or correct the note.",
+        "it": "Mostrare la frase nella riga della data di ogni muro il cui intervallo la cottura ha esteso dal 1729 circa allo slot 0,5 (first 0,5 nelle tessere), oppure correggere la nota."
+      }
+    },
+    {
+      "id": "N2",
+      "record": "research/data/period-city/c1600.json editionNote; research/notes/city/period-city-1600.md (Edition title and note)",
+      "finding": {
+        "en": "The edition note ends “checked against plans of 1597–1630” (IT “verificata su piante del 1597–1630”). The packet’s own comparisons are one plan, the Rijksmuseum impression of Scolari’s plate, whose state is after 1631 (gap c1600-scolari-impression-state), and Arzenti’s view of 1620–1630, a painting; no plan of 1597 was found and neither was traced or measured.",
+        "it": "La nota dell’edizione termina con “verificata su piante del 1597–1630” (EN “checked against plans of 1597–1630”). I confronti della scheda stessa sono una pianta, l’esemplare del Rijksmuseum della lastra di Scolari, il cui stato è posteriore al 1631 (lacuna c1600-scolari-impression-state), e la veduta di Arzenti del 1620–1630, un dipinto; nessuna pianta del 1597 è stata trovata e nessuna delle due è stata ricalcata o misurata."
+      },
+      "fix": {
+        "en": "Say what was done, for example “compared by eye with Scolari’s plan, in an impression later than 1631, and Arzenti’s view of 1620–1630”, in both languages.",
+        "it": "Dire ciò che è stato fatto, per esempio “confrontata a vista con la pianta di Scolari, in un esemplare posteriore al 1631, e con la veduta di Arzenti del 1620–1630”, in entrambe le lingue."
+      }
+    },
+    {
+      "id": "N3",
+      "record": "src/evidence-landmarks.js, santa-maria-della-salute form at 0 used for c. 1600",
+      "finding": {
+        "en": "The c. 1600 card of the Trinità precinct shows the shared note, which says “the dated woodcut grades the date B” though the c. 1600 date is C, and its date row cites the Salute’s events but not trinita-cleared-for-salute, the clearance of 1631 that dates the end of the state shown.",
+        "it": "La scheda del 1600 circa del complesso della Trinità mostra la nota comune, che dice “la xilografia datata dà alla data il grado B” mentre la data del 1600 circa è C, e la sua riga della data cita gli eventi della Salute ma non trinita-cleared-for-salute, la demolizione del 1631 che data la fine dello stato mostrato."
+      },
+      "fix": {
+        "en": "Give the c. 1600 form its own note and cite trinita-cleared-for-salute on its date.",
+        "it": "Dare alla forma del 1600 circa una nota propria e citare trinita-cleared-for-salute nella data."
+      }
+    }
+  ],
+  "observations": [
+    "Roof fittings: research/data/roof-fitting-rules.json has no c1600 edition, so c. 1600 draws no chimneys or altane, while 1500 and c. 1729 both do (dogana-point and carmini cameras). Nothing appears early; the omission is not recorded as a decision or a gap.",
+    "Campo Santa Margherita: the isolated block on 1808 parcel 4310 (roof-epfl1808-4310-block-dc1475725d1c65a2) is the Scuola dei Varoteri, which Italian Wikipedia lists as “(1725)”. 1500, c. 1600 and c. 1729 all draw it and no event row dates it. Worth an event row; outside this sample.",
+    "campo-di-marte-earlier-water grades the height of a water surface C rather than N (also in c. 1729).",
+    "The gap c1600-quays-extent (research/directory/gaps/settlement-and-new-editions.json) lists dorsoduro/c1729 and cannaregio/c1729 but not the c1600 rows it concerns.",
+    "The Salute site note shown in c. 1600 describes 1500 (“the dated woodcut grades the date B”) and c. 1729, while the c. 1600 date is C and cites the Salute events rather than trinita-cleared-for-salute; see nit N3."
+  ],
+  "visual": {
+    "browser": "Google Chrome 158.0.8127.108 headless, Playwright 1.65.1, 1280 × 800, local npm run build served by vite preview",
+    "consoleErrors": 0,
+    "editionsCompared": [
+      "c1600",
+      "c1729",
+      "1500"
+    ],
+    "cameras": [
+      {
+        "name": "dorsoduro-overview",
+        "url": "/?era=c1600&view=3d&cam=12.32440,45.43160,14.50,35.0,100.0",
+        "result": "Fixed overview camera. Block pattern as c. 1729; no floating feature; no console error."
+      },
+      {
+        "name": "dorsoduro-boundary",
+        "url": "/?era=c1600&view=3d&cam=12.32894,45.43169,16.40,52.0,305.0",
+        "result": "Fixed boundary camera. As c. 1729 except at the Punta della Dogana, which shows the Trinità and the earlier customs house."
+      },
+      {
+        "name": "basin",
+        "url": "/?era=c1600&view=3d&cam=12.33900,45.43180,15.60,55.0,200.0",
+        "result": "No Salute dome, no ship or galley; the Trinità’s brick ranges at the point. c. 1729 shows the Salute and ships."
+      },
+      {
+        "name": "dogana-point",
+        "url": "/?era=c1600&view=3d&cam=12.33520,45.43180,17.20,55.0,165.0",
+        "result": "Identical to 1500 at the point: the long customs range, the Trinità precinct, no belvedere; no gap where the reverted ranges meet the carried-back blocks."
+      },
+      {
+        "name": "angelo-raffaele",
+        "url": "/?era=c1600&view=3d&cam=12.31900,45.43220,17.80,55.0,30.0",
+        "result": "No gap at the reverted church; the 1500 walls meet the c. 1729 blocks."
+      },
+      {
+        "name": "carmini",
+        "url": "/?era=c1600&view=3d&cam=12.32220,45.43300,17.80,55.0,300.0",
+        "result": "The church and the 44 m tower stand; no gap."
+      },
+      {
+        "name": "san-trovaso",
+        "url": "/?era=c1600&view=3d&cam=12.32600,45.43080,17.80,55.0,20.0",
+        "result": "The church stands in its c. 1729 form."
+      },
+      {
+        "name": "zattere-east",
+        "url": "/?era=c1600&view=3d&cam=12.32900,45.42700,16.60,58.0,0.0",
+        "result": "Shore as 1500 and c. 1729."
+      },
+      {
+        "name": "campo-santa-margherita",
+        "url": "/?era=c1600&view=3d&cam=12.32385,45.43455,18.00,50.0,340.0",
+        "result": "Both wellheads stand on the campo floor, not floating."
+      }
+    ],
+    "summary": "Nothing appears before its date at the cameras, nothing floats, no gap opens where the reverted Dogana, Trinità, Angelo Raffaele and Carmini tower meet the c. 1729 fabric, and the console logged no error."
+  },
+  "sources": [
+    {
+      "source": "Italian Wikipedia, Gondola, revision 152935227",
+      "url": "https://it.wikipedia.org/w/index.php?title=Gondola&oldid=152935227",
+      "result": "Reached; checked for the boat review."
+    },
+    {
+      "source": "Conoscere Venezia, the Trinità after Corner (1763) and Zanetti (1733)",
+      "url": "https://www.conoscerevenezia.it/?p=24289",
+      "result": "Reached: first stone of the Salute on 1 April 1631 on the Trinità’s site; church, monastery and scuola demolished."
+    },
+    {
+      "source": "Canal Grande catalogue, Fabbriche Nuove (new event row fabbriche-nuove-built)",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove",
+      "result": "Reached: Sansovino; begun 1554, finished in about two years, as the row says."
+    },
+    {
+      "source": "Ministero della cultura, Palazzo delle prigioni (new event row prigioni-nuove-built)",
+      "url": "https://cultura.gov.it/luogo/palazzo-delle-prigioni",
+      "result": "Not reached: the connection was reset twice. The row is outside these areas."
+    },
+    {
+      "source": "Italian Wikipedia, Campo Santa Margherita",
+      "url": "https://it.wikipedia.org/wiki/Campo_Santa_Margherita",
+      "result": "Reached for the observation on the Scuola dei Varoteri."
+    }
+  ],
+  "checksRun": [
+    "npm test at 7eb2636d before writing: 1297/1297 passed.",
+    "The 12 ordinary draws: every wall has runs 0-0 and 0.5-1, its c. 1600 card six grades CCCCCC equal to the tile’s, in English and Italian.",
+    "Wellheads: campo-santa-margherita-north and -south are in campo-fixtures-c1600.json standing; no wall standing at slot 0.5 or 1 covers any point of either 2.4 m step; campoFixtureEvidence(…, \"c1600\") gives C, C, C, N, C and date C with the file’s reason in both languages."
+  ],
+  "wellheads": [
+    {
+      "id": "campo-santa-margherita-north",
+      "coordinate": [
+        12.3239709,
+        45.4347295
+      ],
+      "standing": true,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "openGround": "No c. 1600 or c. 1729 wall covers the 2.4 m step.",
+      "decision": "holds"
+    },
+    {
+      "id": "campo-santa-margherita-south",
+      "coordinate": [
+        12.3237699,
+        45.4344054
+      ],
+      "standing": true,
+      "grades": {
+        "position": "C",
+        "footprint": "C",
+        "height": "C",
+        "roof": "N",
+        "appearance": "C",
+        "date": "C"
+      },
+      "openGround": "No c. 1600 or c. 1729 wall covers the 2.4 m step.",
+      "decision": "holds"
+    }
+  ],
+  "italian": "The Italian edition note matches the English sentence for sentence (nit N2 applies to both). The 12 sampled cards give the same grades, sources and links in Italian as in English, and their Italian reads correctly.",
+  "sourcesNote": "The packet’s 20 source entries and five source images each carry a title and URL, and every link cited in research/ has its research-directory entry (npm test). The six new event rows (loggetta-built, prigioni-nuove-built, fabbriche-vecchie-built, fabbriche-nuove-built, ca-vendramin-calergi-built, arsenale-novissimo-slips-built) each record primaryRecord null with primaryRecordMissing, date grade C, a dateNote and corroborationPending, and none lies in these areas. The c. 1600 directory entries (gaps/c1600-edition.json, datasets/c1600-edition.json, sources/c1600-edition.json and the c1600-* gaps in settlement-and-new-editions.json) are bilingual and their Italian matches the English.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent c. 1600 review · Dorsoduro",
+    "date": "2026-12-11",
+    "note": {
+      "en": "c. 1600 shows the Santissima Trinità precinct and the earlier customs house at the Punta della Dogana, with no Salute and no belvedere, the earlier Angelo Raffaele and the old Carmini tower, and San Trovaso, San Sebastiano and the Carmini chancel in their c. 1729 form. The Zattere shore is the same in 1500, c. 1600 and c. 1729. None of the 146 sampled attributes fails. Nits for the builder: the reader lacks the carried-back sentence the research note promises, the edition note overstates its check against plans, and the Trinità card keeps a 1500 note.",
+      "it": "Il 1600 circa mostra il complesso della Santissima Trinità e la dogana precedente alla Punta della Dogana, senza la Salute né il belvedere, l’Angelo Raffaele precedente e il vecchio campanile dei Carmini, e San Trovaso, San Sebastiano e il presbiterio dei Carmini nella forma del 1729 circa. La riva delle Zattere è la stessa nel 1500, nel 1600 circa e nel 1729 circa. Nessuno dei 146 attributi del campione è non superato. Restano rilievi minori per chi costruisce: la scheda non ha la frase sul riporto dal 1729 circa che la nota di ricerca promette, la nota dell’edizione esagera il confronto con le piante, e la scheda della Trinità mantiene una nota del 1500."
+    },
+    "record": "/reviews/district-audits/dorsoduro-c1600-independent.json"
+  }
+}

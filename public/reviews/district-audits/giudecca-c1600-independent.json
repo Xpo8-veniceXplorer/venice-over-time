@@ -1,0 +1,576 @@
+{
+  "area": "giudecca",
+  "edition": "c1600",
+  "key": "giudecca/c1600",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent c. 1600 review · Giudecca",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The Redentore (1577–1592) and the Zitelle (1581–1588) stand complete, and the island’s edge and blocks are carried back from c. 1729 unchanged; no Giudecca change is reverted. None of the 89 sampled Giudecca attributes fails. Of San Giorgio Maggiore, checked here though it lies in the San Marco area, one attribute fails: the 6 m façade locator covers one 8.7 m edge of a 34.7 m front. With it, 1 of 101 attributes fails, under the 2% threshold.",
+    "it": "Il Redentore (1577–1592) e le Zitelle (1581–1588) sono compiuti, e la riva e gli isolati dell’isola sono riportati invariati dal 1729 circa; nessun cambiamento della Giudecca è ripristinato. Nessuno dei 89 attributi del campione della Giudecca è non superato. Di San Giorgio Maggiore, verificato qui benché appartenga all’area di San Marco, un attributo non è superato: la fascia di 6 m che segna la facciata copre un solo lato di 8,7 m di un fronte di 34,7 m. Contandolo, 1 attributo su 101 non è superato, sotto la soglia del 2%."
+  },
+  "record": "/reviews/district-audits/giudecca-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "pullRequest": 431,
+  "method": {
+    "en": "Independent review by a Claude agent (claude-opus-5-5) that built none of the c. 1600 edition and signed none of its records, in one pass at 7eb2636d (origin/period-city-c1600, PR #431). Read AGENTS.md, the plan’s accuracy standard and its 1500, c. 1729 and “How each date looks” sections, research/notes/city/period-city-1600.md, research/data/period-city/c1600.json, c1600-build.json, the c1600 entries of bake-overrides.json and scripts/period_city/c1600.py. Drew 12 ordinary walls with `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area giudecca --era c1600 --run giudecca-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` (the first 12 of the SHA-256 order of auditPlan) and took the row’s mandatory records from mandatoryAuditIds. Decoded every sampled wall’s runs from the published tiles, rendered its card with featureCard in English and Italian, and read each detailed site and dated change with featureEvidence against events.json and the build decisions. Checked the shore tiles of 1500, c. 1600 and c. 1729 byte for byte and by geometry, and the reverted sites’ walls run by run. Ran npm run build and vite preview and drove Google Chrome 158 headless (Playwright 1.65.1, 1280 × 800) to the fixed review cameras of Dorsoduro and the Giudecca (src/review-cameras.js), the basin, the Giudecca canal and close cameras at the reverted and detailed sites, in c. 1600, c. 1729 and 1500, recording console errors. Opened the cited web sources listed under sources.",
+    "it": "Revisione indipendente di un agente Claude (claude-opus-5-5) che non ha costruito l’edizione del 1600 circa né firmato alcuna delle sue schede, in un solo passaggio su 7eb2636d (origin/period-city-c1600, PR #431). Letti AGENTS.md, lo standard di accuratezza del piano e le sue sezioni sul 1500, sul 1729 circa e su “How each date looks”, research/notes/city/period-city-1600.md, research/data/period-city/c1600.json, c1600-build.json, le voci c1600 di bake-overrides.json e scripts/period_city/c1600.py. Estratti 12 muri ordinari con `node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area giudecca --era c1600 --run giudecca-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` (i primi 12 nell’ordine SHA-256 di auditPlan) e prese le schede obbligatorie della riga da mandatoryAuditIds. Decodificati dalle tessere pubblicate gli intervalli di ogni muro estratto, generata la sua scheda con featureCard in inglese e in italiano, e letti con featureEvidence ogni sito dettagliato e ogni cambiamento datato, confrontandoli con events.json e con le decisioni di costruzione. Confrontate byte per byte e per geometria le tessere della riva del 1500, del 1600 circa e del 1729 circa, e intervallo per intervallo i muri dei siti ripristinati. Eseguiti npm run build e vite preview e guidato Google Chrome 158 headless (Playwright 1.65.1, 1280 × 800) alle inquadrature fisse di Dorsoduro e della Giudecca (src/review-cameras.js), al bacino, al canale della Giudecca e a inquadrature ravvicinate dei siti ripristinati e dettagliati, nel 1600 circa, nel 1729 circa e nel 1500, registrando gli errori della console. Aperte le fonti web citate elencate in sources."
+  },
+  "scope": "First and only review of giudecca/c1600: the seeded sample, the mandatory records, the Redentore, the Zitelle, the island’s edge and the Italian, and, as the brief asked, San Giorgio Maggiore and its façade locator in the San Marco production area.",
+  "sample": {
+    "run": "giudecca-c1600-7eb2636d",
+    "method": "`node scripts/city-audit-tiles.mjs | uv run --with shapely==2.2.0 python scripts/city-audit-inventory.py --area giudecca --era c1600 --run giudecca-c1600-7eb2636d | node scripts/evidence-audit.mjs sample -` orders the 168 published ordinary walls of the row by the SHA-256 hash of [area, edition, run, id]. The first 12 of that order are the sample. The mandatory IDs are mandatoryAuditIds for the row.",
+    "population": 168,
+    "ordinary": [
+      "osm-20804210-c8da60de148cee30",
+      "osm-23827960-2da5a6ae48d0428d",
+      "osm-19269850-175f98d4d669b13d",
+      "osm-23827960-466129dce05eac01",
+      "osm-19269850-0577857e5864c10d",
+      "osm-1388010670-43eb866cb603c690",
+      "osm-490573610-02c806af27d48fc2",
+      "osm-20804210-7ae4f6fb7122500a",
+      "osm-23827960-b753535e21b3e279",
+      "osm-19269850-badec63fdbc05b9a",
+      "osm-23827960-49abaf0b27ba585b",
+      "osm-19269850-96765817ad895f7e"
+    ],
+    "mandatory": [
+      "il-redentore",
+      "il-redentore-1577",
+      "il-redentore-1592",
+      "sacca-fisola-1886",
+      "sacca-fisola-1956",
+      "sacca-fisola-before-housing",
+      "sacca-fisola-housing-construction"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 101,
+    "failed": 1,
+    "failureRate": 0.0099,
+    "threshold": 0.02,
+    "verdict": "passed",
+    "countingRule": "Each ordinary record and each site or revision counts six attributes; each dated event counts one, its date and record, because events carry no per-attribute grades. An attribute fails when its cited source or the drawn geometry does not support the grade, when it is D although the atlas holds evidence for a better grade, or when it is D in one of the atlas’s detailed sites (detailedSiteIds) after 900. A defect in reader or note text that leaves the grade supported is listed under nits, not counted.",
+    "ordinaryRecords": [
+      {
+        "draw": 1,
+        "id": "osm-20804210-c8da60de148cee30",
+        "runs": [
+          "0-0",
+          "0.5-2",
+          "4-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-2",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-2); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 2,
+        "id": "osm-23827960-2da5a6ae48d0428d",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 3,
+        "id": "osm-19269850-175f98d4d669b13d",
+        "runs": [
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "gz2",
+        "heightM": 16.01,
+        "facade": "none",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "D",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "The Zitelle outline (church and hospice wings, OSM relation 2382773), event-dated by zitelle-church-built (1581–1588), so it stands in 1600. Height 16.01 m at the median of CTRN 2813309, 2812329 and 2813310 (C); the church body (CTRN 2813552, 19.52 m) and the dome drum (CTRN 2813380, 22.36 m) stand above it as their own volumes from 0.5. Roof D: the drawn roof is the generated roof and no source gives the dome’s profile; the atlas does not list the Zitelle among its detailed sites, and the accepted Giudecca rows carry the same D. Date C on the Palladio Museum and FAI."
+      },
+      {
+        "draw": 4,
+        "id": "osm-23827960-466129dce05eac01",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 5,
+        "id": "osm-19269850-0577857e5864c10d",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s8",
+        "heightM": 9.3,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 9.3 m by the storey rule (C, s8), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 6,
+        "id": "osm-1388010670-43eb866cb603c690",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 7,
+        "id": "osm-490573610-02c806af27d48fc2",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "industrial",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian. Its façade type is industrial, the reader’s workshop or warehouse type, which is not anachronistic in 1600."
+      },
+      {
+        "draw": 8,
+        "id": "osm-20804210-7ae4f6fb7122500a",
+        "runs": [
+          "0-0",
+          "0.5-2",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-2",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-2); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 9,
+        "id": "osm-23827960-b753535e21b3e279",
+        "runs": [
+          "0-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0-5",
+        "evidence": "s0",
+        "heightM": 6.2,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, stands in both 1500 and c. 1729 in one run (0-5). Position and footprint C on the outline, height 6.2 m by the storey rule (C, s0), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 10,
+        "id": "osm-19269850-badec63fdbc05b9a",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 11,
+        "id": "osm-23827960-49abaf0b27ba585b",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      },
+      {
+        "draw": 12,
+        "id": "osm-19269850-96765817ad895f7e",
+        "runs": [
+          "0-0",
+          "0.5-5",
+          "6-6",
+          "7-7"
+        ],
+        "c1600Run": "0.5-5",
+        "evidence": "s4",
+        "heightM": 12.4,
+        "facade": "casa",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "D",
+          "date": "D"
+        },
+        "decision": "holds",
+        "check": "A modern outline kept where the 1808 cadastre does not map the Giudecca, extended from c. 1729 to c. 1600 (0.5-5); its 1500 run stays 1500’s. Position and footprint C on the outline, height 12.4 m by the storey rule (C, s4), roof C, appearance and date D: nothing is known of this building’s face or date, which D allows for an ordinary building, as in the accepted c. 1729 row. The card shows the same grades in English and Italian."
+      }
+    ],
+    "mandatory": [
+      {
+        "id": "il-redentore",
+        "state": "present: Palladian church with dome and twin towers",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Built 1577–1592 (il-redentore-1577 and -1592, primary records), so complete in 1600; the model needs year ≥ 1592 and is drawn. Every attribute is C: the c. 1729 appearance B from Berardi’s print is not carried back, as the rule for sources after 1600 requires. No D. The giudecca-early-frontage record applies to c. 1729 only, so c. 1600 draws the plain model."
+      },
+      {
+        "id": "sacca-fisola-before-housing",
+        "state": "present: water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "decision": "holds",
+        "check": "Water from 1500 to 1997 (first 0, last 5); Sacca Fisola is not drawn as land in 1600."
+      }
+    ],
+    "events": [
+      {
+        "id": "il-redentore-1577",
+        "dates": "1577",
+        "decision": "holds",
+        "check": "Before 1600; the church stands."
+      },
+      {
+        "id": "il-redentore-1592",
+        "dates": "1592",
+        "decision": "holds",
+        "check": "Before 1600; the church stands complete."
+      },
+      {
+        "id": "sacca-fisola-1886",
+        "dates": "1886",
+        "decision": "holds",
+        "check": "After 1600."
+      },
+      {
+        "id": "sacca-fisola-1956",
+        "dates": "1956",
+        "decision": "holds",
+        "check": "After 1600."
+      },
+      {
+        "id": "sacca-fisola-housing-construction",
+        "dates": "1960–1974",
+        "decision": "holds",
+        "check": "After 1600."
+      }
+    ]
+  },
+  "detailedSitesAndDatedChanges": [
+    {
+      "feature": "Le Zitelle: zitelle-built and zitelle-church-built (1581–1588), kept",
+      "decision": "holds",
+      "check": "Complete in 1600. The outline (draw 3) and the CTRN volumes of the church body and dome drum stand from 0.5; the zitelle camera shows the church between its hospice wings."
+    },
+    {
+      "feature": "Island edge",
+      "decision": "holds",
+      "check": "No Giudecca event is reverted (redentore-built, zitelle-built and zitelle-church-built are all “after”). The shore tiles under the Giudecca are byte-identical in 1500, c. 1600 and c. 1729, and the giudecca-overview, giudecca-boundary and giudecca-canal cameras show the same edge as c. 1729."
+    },
+    {
+      "feature": "San Giorgio Maggiore: san-giorgio-maggiore-church (1565–1611), San Marco production area, checked here as the brief asked",
+      "decision": "one attribute fails",
+      "check": "The church walls stand from 0.5 (k4/k7, CCCCDC) and the old campanile’s placeholder as in c. 1729. The site record’s c. 1600 form is CCDDDC (see observations). The façade locator san-giorgio-maggiore-facade-c1600 stands at 0.5 only, with grades CCNNNC and a bilingual note; its footprint fails (F1)."
+    }
+  ],
+  "failures": [
+    {
+      "id": "F1",
+      "feature": "san-giorgio-maggiore-facade-c1600",
+      "area": "san-marco (production area); briefed under the Giudecca",
+      "attribute": "footprint",
+      "grade": "C",
+      "finding": {
+        "en": "The note describes “a strip 6 m deep along the front, where it stands today”. The drawn strip is about 53 m², the 6 m depth of one 8.7 m edge, the north wing of the front. The west front of OSM way 138804537 runs 34.7 m in three edges (7.5, 18.5 and 8.7 m, bearing 19.5°, with two 2 m steps). scripts/period_city/c1600.py takes only the single outline edge nearest the `towards` point (the campanile, 570.4 m away), and that edge ties with the north flank’s.",
+        "it": "La nota descrive “una fascia profonda 6 m lungo il fronte, dove sorge oggi”. La fascia disegnata misura circa 53 m², i 6 m di profondità di un solo lato di 8,7 m, l’ala nord del fronte. Il fronte occidentale della way OSM 138804537 corre per 34,7 m in tre lati (7,5, 18,5 e 8,7 m, orientamento 19,5°, con due risalti di 2 m). scripts/period_city/c1600.py prende solo il lato della sagoma più vicino al punto `towards` (il campanile, a 570,4 m), e quel lato è a pari distanza con il fianco nord."
+      },
+      "fix": {
+        "en": "Draw the strip along the whole west front (the three edges and their steps), for example by taking every edge whose outward normal faces the towards point, and re-bake c. 1600.",
+        "it": "Disegnare la fascia lungo tutto il fronte occidentale (i tre lati e i loro risalti), per esempio prendendo ogni lato la cui normale esterna guarda il punto towards, e rifare la cottura del 1600 circa."
+      }
+    }
+  ],
+  "nits": [
+    {
+      "id": "N1",
+      "record": "research/notes/city/period-city-1600.md (How the bake builds it); src/pipeline-evidence.js and src/review-reader.js",
+      "finding": {
+        "en": "The note says a wall carried back from c. 1729 keeps its c. 1729 evidence “and the reader adds that the feature is carried back from c. 1729 because no dated change between 1600 and 1729 removes it (C)”. The reader adds no such sentence: the c. 1600 card of every sampled wall extended from c. 1729 repeats its c. 1729 card apart from the joined colour note. On the Giudecca the sampled walls grade their date D, which claims nothing, or cite their own dated event (draw 3, the Zitelle), so no attribute here depends on the missing sentence.",
+        "it": "La nota dice che un muro riportato indietro dal 1729 circa mantiene i riscontri del 1729 circa “e la scheda aggiunge che l’elemento è riportato dal 1729 circa perché nessun cambiamento datato fra il 1600 e il 1729 lo rimuove (C)”. La scheda non aggiunge questa frase: la scheda del 1600 circa di ogni muro estratto esteso dal 1729 circa ripete quella del 1729 circa salvo la nota sul colore unito. Sulla Giudecca i muri estratti hanno la data D, che non afferma nulla, o citano un proprio evento datato (estrazione n. 3, le Zitelle), perciò nessun attributo dipende qui dalla frase mancante."
+      },
+      "fix": {
+        "en": "Render the sentence on the date row of every wall whose run the bake extended from c. 1729 to slot 0.5 (first 0.5 in the tiles), or correct the note.",
+        "it": "Mostrare la frase nella riga della data di ogni muro il cui intervallo la cottura ha esteso dal 1729 circa allo slot 0,5 (first 0,5 nelle tessere), oppure correggere la nota."
+      }
+    },
+    {
+      "id": "N2",
+      "record": "research/data/period-city/c1600.json editionNote; research/notes/city/period-city-1600.md (Edition title and note)",
+      "finding": {
+        "en": "The edition note ends “checked against plans of 1597–1630” (IT “verificata su piante del 1597–1630”). The packet’s own comparisons are one plan, the Rijksmuseum impression of Scolari’s plate, whose state is after 1631 (gap c1600-scolari-impression-state), and Arzenti’s view of 1620–1630, a painting; no plan of 1597 was found and neither was traced or measured.",
+        "it": "La nota dell’edizione termina con “verificata su piante del 1597–1630” (EN “checked against plans of 1597–1630”). I confronti della scheda stessa sono una pianta, l’esemplare del Rijksmuseum della lastra di Scolari, il cui stato è posteriore al 1631 (lacuna c1600-scolari-impression-state), e la veduta di Arzenti del 1620–1630, un dipinto; nessuna pianta del 1597 è stata trovata e nessuna delle due è stata ricalcata o misurata."
+      },
+      "fix": {
+        "en": "Say what was done, for example “compared by eye with Scolari’s plan, in an impression later than 1631, and Arzenti’s view of 1620–1630”, in both languages.",
+        "it": "Dire ciò che è stato fatto, per esempio “confrontata a vista con la pianta di Scolari, in un esemplare posteriore al 1631, e con la veduta di Arzenti del 1620–1630”, in entrambe le lingue."
+      }
+    }
+  ],
+  "observations": [
+    "San Giorgio Maggiore’s c. 1600 form (src/evidence-landmarks.js, form at 0.5) carries the c. 1729 grades CCDDDC: height, roof and appearance D. The brief calls it a detailed site, but detailedSiteIds in src/city-evidence.js lists eight sites without it, and the accepted san-marco/c1729 review held the same D as placeholders outside the detailed sites, so it is not counted. Its walls carry height and roof C (Today heights, CTRN 2813553 for the church body) and appearance D. The coordinator may want C with reasoning, since the church body stood complete in 1600.",
+    "Two small octagonal towers stand alone in the water off San Giorgio’s north-west corner in 1500, c. 1600 and c. 1729 alike (san-giorgio-facade camera). They are not walls in the city tiles; they read like the harbour lights of the nineteenth-century basin. Outside the Giudecca; for the san-marco/c1600 reviewer.",
+    "The Zitelle outline (draw 3) keeps roof D for the generated roof over church and wings; the accepted Giudecca rows of c. 1729 and later carry the same.",
+    "c. 1600 draws no chimneys or altane (no c1600 entry in research/data/roof-fitting-rules.json), unlike 1500 and c. 1729.",
+    "Draws 1 and 8 run 0.5–2 and draw 9 runs 0–5: the sample mixes walls extended from c. 1729 with walls standing in both neighbours, as the rule expects."
+  ],
+  "visual": {
+    "browser": "Google Chrome 158.0.8127.108 headless, Playwright 1.65.1, 1280 × 800, local npm run build served by vite preview",
+    "consoleErrors": 0,
+    "editionsCompared": [
+      "c1600",
+      "c1729",
+      "1500"
+    ],
+    "cameras": [
+      {
+        "name": "giudecca-overview",
+        "url": "/?era=c1600&view=3d&cam=12.32580,45.42700,14.30,32.0,0.0",
+        "result": "Fixed overview camera. As c. 1729; no floating feature."
+      },
+      {
+        "name": "giudecca-boundary",
+        "url": "/?era=c1600&view=3d&cam=12.32690,45.42790,15.70,52.0,10.0",
+        "result": "Fixed boundary camera across the Giudecca canal to the Zattere. As c. 1729 except the Trinità in place of the Salute across the water; the canal carries only gondolas, rowing boats and cargo boats."
+      },
+      {
+        "name": "giudecca-canal",
+        "url": "/?era=c1600&view=3d&cam=12.31750,45.42820,16.00,55.0,95.0",
+        "result": "Edge and waterfront as c. 1729; no ship."
+      },
+      {
+        "name": "redentore",
+        "url": "/?era=c1600&view=3d&cam=12.33220,45.42720,17.00,55.0,190.0",
+        "result": "The Redentore stands with its dome on the Giudecca front."
+      },
+      {
+        "name": "zitelle",
+        "url": "/?era=c1600&view=3d&cam=12.33930,45.42700,17.60,55.0,170.0",
+        "result": "The Zitelle church body and drum stand between the hospice wings."
+      },
+      {
+        "name": "san-giorgio-facade",
+        "url": "/?era=c1600&view=3d&cam=12.34310,45.42960,17.80,55.0,135.0",
+        "result": "Church and monastery as c. 1729; the façade locator is mostly under the church walls (72% of its 53 m²) and not visible. Two octagonal towers stand in the water, as in 1500 and c. 1729 (observation)."
+      },
+      {
+        "name": "basin",
+        "url": "/?era=c1600&view=3d&cam=12.33900,45.43180,15.60,55.0,200.0",
+        "result": "No Salute, no ships; San Giorgio and the Giudecca as c. 1729."
+      }
+    ],
+    "summary": "Nothing appears before its date on the Giudecca, nothing floats there, no gap opens, and the console logged no error."
+  },
+  "sources": [
+    {
+      "source": "Italian Wikipedia, Gondola, revision 152935227",
+      "url": "https://it.wikipedia.org/w/index.php?title=Gondola&oldid=152935227",
+      "result": "Reached; checked for the boat review."
+    },
+    {
+      "source": "Conoscere Venezia, the Trinità after Corner (1763) and Zanetti (1733)",
+      "url": "https://www.conoscerevenezia.it/?p=24289",
+      "result": "Reached: first stone of the Salute on 1 April 1631 on the Trinità’s site; church, monastery and scuola demolished."
+    },
+    {
+      "source": "Canal Grande catalogue, Fabbriche Nuove (new event row fabbriche-nuove-built)",
+      "url": "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-sinistro/59-fabbriche-nuove",
+      "result": "Reached: Sansovino; begun 1554, finished in about two years, as the row says."
+    },
+    {
+      "source": "Ministero della cultura, Palazzo delle prigioni (new event row prigioni-nuove-built)",
+      "url": "https://cultura.gov.it/luogo/palazzo-delle-prigioni",
+      "result": "Not reached: the connection was reset twice. The row is outside these areas."
+    },
+    {
+      "source": "Italian Wikipedia, Campo Santa Margherita",
+      "url": "https://it.wikipedia.org/wiki/Campo_Santa_Margherita",
+      "result": "Reached for the observation on the Scuola dei Varoteri."
+    }
+  ],
+  "checksRun": [
+    "npm test at 7eb2636d before writing: 1297/1297 passed.",
+    "The 12 ordinary draws: c. 1600 card grades equal the tile’s in English and Italian; no draw lies within 500 m of a reverted site.",
+    "Façade locator: shapely measures the strip at about 53 m², 72% under walls standing at 0.5; the west front edges of OSM way 138804537 measure 7.5, 18.5 and 8.7 m at bearing 19.5°."
+  ],
+  "italian": "The Italian edition note matches the English (nit N2 applies to both). The 12 sampled cards give the same grades and links in Italian as in English, and the locator’s Italian note matches its English.",
+  "sourcesNote": "The packet’s 20 source entries and five source images each carry a title and URL, and every link cited in research/ has its research-directory entry (npm test). The six new event rows (loggetta-built, prigioni-nuove-built, fabbriche-vecchie-built, fabbriche-nuove-built, ca-vendramin-calergi-built, arsenale-novissimo-slips-built) each record primaryRecord null with primaryRecordMissing, date grade C, a dateNote and corroborationPending, and none lies in these areas. The c. 1600 directory entries (gaps/c1600-edition.json, datasets/c1600-edition.json, sources/c1600-edition.json and the c1600-* gaps in settlement-and-new-editions.json) are bilingual and their Italian matches the English.",
+  "tallies": {
+    "giudeccaArea": {
+      "attributesChecked": 89,
+      "failed": 0
+    },
+    "withSanGiorgio": {
+      "attributesChecked": 101,
+      "failed": 1
+    }
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent c. 1600 review · Giudecca",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The Redentore (1577–1592) and the Zitelle (1581–1588) stand complete, and the island’s edge and blocks are carried back from c. 1729 unchanged; no Giudecca change is reverted. None of the 89 sampled Giudecca attributes fails. Of San Giorgio Maggiore, checked here though it lies in the San Marco area, one attribute fails: the 6 m façade locator covers one 8.7 m edge of a 34.7 m front. With it, 1 of 101 attributes fails, under the 2% threshold.",
+      "it": "Il Redentore (1577–1592) e le Zitelle (1581–1588) sono compiuti, e la riva e gli isolati dell’isola sono riportati invariati dal 1729 circa; nessun cambiamento della Giudecca è ripristinato. Nessuno dei 89 attributi del campione della Giudecca è non superato. Di San Giorgio Maggiore, verificato qui benché appartenga all’area di San Marco, un attributo non è superato: la fascia di 6 m che segna la facciata copre un solo lato di 8,7 m di un fronte di 34,7 m. Contandolo, 1 attributo su 101 non è superato, sotto la soglia del 2%."
+    },
+    "record": "/reviews/district-audits/giudecca-c1600-independent.json"
+  }
+}
