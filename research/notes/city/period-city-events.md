@@ -86,7 +86,11 @@ The bake carries every 1808 parcel into 1846–1913 unless an event removes it. 
 - **The Santa Maria Nova bell tower (B)**, demolished in January 1839. Levi (1890) and the encyclopaedia agree independently.
 - **Twelve more (C):** San Vio, San Mattio, Santa Maria in Broglio, the Umiltà, San Boldo, San Severo, the Incurabili church, Sant’Angelo, the Santa Ternita church, the Santa Maria Nova church, San Stin and the Anconetta oratory (1855). Each rests on Tassini’s *Curiosità veneziane* (1872) and Wikipedia, which may not be independent, or on one of them alone.
 
-Moschini’s 1815 guide calls several churches “atterrata” years before other accounts date their demolition, among them Santa Marina and San Nicolò della Lattuga. It is cited as a contemporary witness, never alone.
+For Santa Marina in Castello, Moschini (1815, vol. II, p. 668) writes “già atterrata” when describing the transfer of the Marcello monument. This testimony conflicts with the reported 1820 demolition.
+
+**Next city bake.** Update the Lattuga clause in the Moschini secondary source note for `santa-marina-demolished` to record that San Nicolò della Lattuga was already demolished by 1815 (vol. II, p. 507). Refresh both medieval canal datasets, which store the checksum of the entire `events.json` file.
+
+**Prossima rigenerazione dei dati della città.** Aggiornare il passaggio sulla Lattuga nella nota della fonte secondaria di Moschini per `santa-marina-demolished`, indicando che San Nicolò della Lattuga era già demolita entro il 1815 (vol. II, p. 507). Rigenerare i due dataset dei rii medievali, che registrano il checksum dell’intero file `events.json`.
 
 Where houses or a public building replaced a church, the bake’s church rule carries a modern outline lying mostly on the church parcel back to 1846, as part of the church. Two replacements are now dated: the Santa Marina houses are the demolition’s after state, from 1846, and the San Vio chapel (1864–72) has its own construction event, from c. 1886. San Severo’s prisons and the Albergo Luna at the Ascensione have no replacement footprint or date in the list yet, so their modern outlines remain undated.
 
@@ -150,7 +154,7 @@ These are the slots where the evidence does not settle the state. Each record ca
 
 ## Not yet covered
 
-These visible changes were found but not entered, because no dated source was read for them:
+These visible changes still lack the dating or geometry needed for an event:
 
 - the Clock Tower wings, which the bake already starts in c. 1729
 - the completion of the Corderie
@@ -168,7 +172,7 @@ These visible changes were found but not entered, because no dated source was re
 - the Celestia church, demolished after 1810 on no dated source
 - the churches of San Daniele (demolished 1839) and the Santo Sepolcro, which the register folds into their convents’ large outlines (relation/59 and relation/96), so no church outline can be removed on its own
 - the replacement footprints and dates for San Severo’s prisons (after 1829) and the Albergo Luna on the Ascensione site
-- San Nicolò della Lattuga (dei Frari), held: the register folds the church into the suppressed convent and court of parcel 11728 (geometry 1923, relation/629 and relation/439), which still stand in 1846–1913. Moschini (1815) calls the church razed and Wikipedia gives about 1830, and the church outline cannot be isolated from the convent
+- San Nicolò della Lattuga (dei Frari) was demolished by 1815. In describing the provenance of a Crucifixion panel, Moschini (vol. II, p. 507) calls its former home the “chiesa atterrata di s. Niccolò de’ Frari”. The bake carries the combined convent and court footprint of parcel 11728 (geometry 1923, relation/629 and relation/439) into 1846–1913. The exact demolition year and the church’s separate footprint remain open. [San Polo source check](../registers/gaps-west-san-polo-sites.md#the-church-and-the-suppressed-convent-at-the-frari)
 - the Sant’Agostin bell tower, held: the 1808 parcel SH (geometry 15921) holds the tower, the cemetery and part of a rented house, and no source read dates the tower’s end, so the parcel stays standing
 - buildings that went up on the cleared Corpus Domini ground and have no footprint: a long range and a house on the Austrian sheet, the railway wax works (c. 1863), warehouses (c. 1886) and Direzione Compartimentale (1913)
 - the Patronato for women released from prison, begun on the Servi site on 30 June 1862, which OpenStreetMap maps only as part of larger blocks
