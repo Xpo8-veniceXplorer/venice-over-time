@@ -1,4 +1,5 @@
 // Pure helpers for the research page: routes, search and the relations between entries.
+import { evidenceAttributes as attributes } from '../evidence-editions.js'
 import { timelinePositions } from '../timeline.js'
 
 const pages = ['note', 'dataset', 'source', 'place', 'ae']
@@ -13,6 +14,7 @@ export function parseRoute(search) {
     page: page ?? 'browse', id: page ? params.get(page) : null, tab,
     q: params.get('q') ?? '', era: params.get('era') ?? '', district: params.get('district') ?? '',
     type: params.get('type') ?? '', status: params.get('status') ?? '', show: Number(params.get('show')) || 0,
+    view: params.get('view') === 'trail' ? 'trail' : '', attr: attributes.includes(params.get('attr')) ? params.get('attr') : '',
   }
 }
 
@@ -218,4 +220,28 @@ export function submissionMail(contact, form) {
   ].filter(Boolean)
   const body = [...lines, '', shows].join('\r\n')
   return `mailto:${contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+/**
+ * The evidence behind one attribute of a place at one date: the map records for that date, those with a finding
+ * for the attribute first, the notes and data files citing their sources, and the place's open questions at that
+ * date or at no particular date. The files citing the first record's source form the picked path.
+ */
+export function placeTrail(index, placeId, era, attribute) {
+  const records = index.sources.flatMap((source, i) => (source.uses ?? [])
+    .filter(use => use.place === placeId && use.editions.includes(era))
+    .map(use => ({ source, i, use, finding: use.findings.find(item => item.attribute === attribute) })))
+    .sort((a, b) => Number(!a.finding) - Number(!b.finding))
+  const picked = records[0]?.finding ? records[0].source : null
+  const files = new Map()
+  for (const { source } of records)
+    for (const ref of source.citedBy) {
+      if (ref[0] !== 'n' && ref[0] !== 'd') continue
+      const entry = (ref[0] === 'n' ? index.notes : index.datasets)[Number(ref.slice(1))]
+      const item = files.get(entry.path) ?? { kind: ref[0] === 'n' ? 'note' : 'dataset', entry, picked: false }
+      item.picked ||= source === picked
+      files.set(entry.path, item)
+    }
+  const gaps = index.gaps.filter(gap => gap.places?.includes(placeId) && (!gap.areaEditions.length || gap.areaEditions.some(key => key.endsWith('/' + era))))
+  return { records, files: [...files.values()].sort((a, b) => Number(b.picked) - Number(a.picked)), gaps }
 }

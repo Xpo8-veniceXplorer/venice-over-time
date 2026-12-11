@@ -9,7 +9,7 @@ import { illustration } from '../markup.js'
 import { eraBands, timelinePositions } from '../timeline.js'
 import {
   areaMapQuery, byHolder, coveringFiles, fileCovers, filterFiles, filterGaps, filterPlaces, filterSources, httpUrl, parseRoute, placeSources, routeHref,
-  sourceUse, submissionHref, submissionMail, tabs, yearPosition,
+  placeTrail, sourceUse, submissionHref, submissionMail, tabs, yearPosition,
 } from './model.js'
 
 const mount = /** @type {HTMLElement} */ (document.getElementById('research'))
@@ -381,6 +381,57 @@ function placeHero(place, sources, gaps, mapHref) {
       <h2>${h(local(latest.form))}</h2>${gradeRow(latest.grades)}<p class="muted">${h(t.modelledAt(modelled.length))}</p></div></aside>` : ''}</section>`
 }
 
+/** The secondary view of a place: one attribute at one date, followed from the map record to its sources and the research. */
+function trailPage(id, route) {
+  const place = index.places.find(item => item.id === id)
+  if (!place) return missing()
+  document.title = place.name + ' · ' + t.trail + ' · ' + t.brand
+  const forms = place.forms.filter(form => form.state !== 'absent')
+  const findingsAt = era => index.sources.reduce((n, source) => n + (source.uses ?? [])
+    .filter(use => use.place === id && use.editions.includes(era)).reduce((m, use) => m + use.findings.length, 0), 0)
+  const era = forms.some(form => form.edition === route.era) ? route.era
+    : forms.reduce((best, form) => findingsAt(form.edition) > findingsAt(best) ? form.edition : best, forms[0]?.edition ?? '')
+  const form = forms.find(item => item.edition === era)
+  const counts = Object.fromEntries(evidenceAttributes.map(name => [name, placeTrail(index, id, era, name).records.filter(record => record.finding).length]))
+  const attr = route.attr || evidenceAttributes.find(name => counts[name]) || evidenceAttributes[0]
+  const grade = name => form?.grades[evidenceAttributes.indexOf(name)] ?? ''
+  const href = values => routeHref({ place: id, view: 'trail', era, attr, ...values })
+  const trail = placeTrail(index, id, era, attr)
+  const found = trail.records.filter(record => record.finding), cited = trail.records.filter(record => !record.finding)
+  const picked = found[0]?.source
+  const unique = list => [...new Map(list.map(({ source }) => [source.url, source])).values()]
+  const sources = unique(found), others = unique(cited).filter(source => !sources.includes(source))
+  const node = (on, body, href = '') => href ? `<a class="node${on ? ' node--picked' : ''}" href="${h(href)}">${body}</a>` : `<div class="node${on ? ' node--picked' : ''}">${body}</div>`
+  const column = (n, name, body) => `<div class="trail__column"><h3 class="trail__head"><span>${n}</span>${h(t.columns[name])}</h3>${body}</div>`
+  const g = grade(attr)
+  const header = `<section class="place-hero place-hero--compact"><div class="place-hero__text"><p class="eyebrow">${h([t.place, place.district].filter(Boolean).join(' · '))}</p><h1 class="title">${h(place.name)}</h1>
+    ${place.aliases.length ? `<p class="lede">${h(place.aliases.join(' · '))}</p>` : ''}</div></section>
+    <div class="place-bar">${viewToggle(id, 'trail')}</div>`
+  if (!forms.length) return `<main class="page place">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name, routeHref({ place: id })], [t.trail]])}${header}<p class="section-note">${h(t.noRecords)}</p></main>`
+  return `<main class="page place">${crumbs([[t.research, '?'], [t.tabs.places, routeHref({ tab: 'places' })], [place.name, routeHref({ place: id })], [t.trail]])}
+    ${header}
+    <section class="section place-section"><h2 class="section-title">${h(t.trailTitle)}</h2><p class="section-note">${h(t.trailIntro)}</p>
+      <h3 class="trail__step"><span>1</span>${h(t.pickDate)}</h3>
+      <div class="filmstrip filmstrip--dates">${forms.map(item => `<a class="frame" href="${h(href({ era: item.edition, attr: '' }))}"${item.edition === era ? ' aria-current="true"' : ''}>
+        <span class="frame__image">${editionThumb(item.edition)}</span><b>${h(edition(item.edition))}</b>${gradeRow(item.grades)}</a>`).join('')}</div>
+      <h3 class="trail__step"><span>2</span>${h(t.pickAttribute)} · ${h(edition(era))}</h3>
+      <div class="trail-attrs">${evidenceAttributes.map((name, i) => `<a class="trail-attr" href="${h(href({ attr: name }))}"${name === attr ? ' aria-current="true"' : ''}>
+        <span class="grade grade--${h(grade(name).toLowerCase())}">${h(grade(name))}</span><b>${h(t.attributes[i])}</b><small>${h(t.gradeNames[grade(name)] ?? '')} · ${h(t.findings(counts[name]))}</small></a>`).join('')}</div>
+      <p class="muted trail-legend">${h(t.gradesNote)}</p>
+    </section>
+    <section class="trail" aria-label="${h(t.trailTitle)}">
+      ${column(1, 'feature', node(true, `<small>${h(edition(era))}</small><b>${h(place.name)}</b><span>${h(local(form.form))}</span><small>${h(place.district)}</small>`))}
+      ${column(2, 'grade', node(true, `<span class="grade grade--${h(g.toLowerCase())}">${h(g)}</span><b>${h(t.attributes[evidenceAttributes.indexOf(attr)])}</b><span>${h(t.gradeNames[g] ?? '')}</span>`))}
+      ${column(3, 'records', (found.map((record, k) => node(!k, `<small>${h(local(record.use.title))} · ${h(record.finding.grade)}</small><p>${h(local(record.finding.note))}</p><small class="mono">${h(record.use.feature)}</small>`)).join('') || `<p class="muted">${h(t.noFinding)}</p>`)
+        + (cited.length ? `<p class="trail__aside">${h(t.alsoCited)} (${cited.length})</p>` : ''))}
+      ${column(4, 'sources', (sourceNode => (sources.map(sourceNode).join('') || (others.length ? '' : `<p class="muted">${h(t.noRecords)}</p>`))
+        + (others.length ? `<details class="trail__more"><summary>${h(t.alsoCited)} (${others.length})</summary>${others.map(sourceNode).join('')}</details>` : ''))(source => node(source === picked, `<small>${h([t.typeOne[source.type], source.date].filter(Boolean).join(' · '))}</small><b>${h(source.title)}</b>${rights(source.rights)}`, routeHref({ source: source.url }))))}
+      ${column(5, 'files', trail.files.slice(0, 8).map(({ kind, entry, picked: on }) => node(on, `<small>${h(kind === 'note' ? t.note : t.dataset)}</small><b>${h(local(entry.title))}</b>`, fileHref(kind, entry.path))).join('')
+        + (trail.files.length > 8 ? `<p class="trail__aside">+${trail.files.length - 8}</p>` : '') || `<p class="muted">${h(t.noFiles)}</p>`)}
+      ${column(6, 'questions', trail.gaps.map(gap => node(false, `${gapStatus(gap.status)}<p>${h(local(gap.text))}</p>`, routeHref({ place: id }) + '#questions')).join('') || `<p class="muted">${h(t.noQuestions)}</p>`)}
+    </section></main>`
+}
+
 function placePage(id) {
   const place = index.places.find(item => item.id === id)
   if (!place) return missing()
@@ -465,7 +516,7 @@ function render() {
   copyTexts.clear()
   document.title = t.research + ' · ' + t.brand
   const page = route.page === 'note' ? filePage('note', route.id) : route.page === 'dataset' ? filePage('dataset', route.id)
-    : route.page === 'place' ? placePage(route.id) : route.page === 'ae' ? areaPage(route.id) : browse(route)
+    : route.page === 'place' ? (route.view === 'trail' ? trailPage(route.id, route) : placePage(route.id)) : route.page === 'ae' ? areaPage(route.id) : browse(route)
   const search = document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'q' ? document.activeElement.selectionStart : null
   mount.innerHTML = header() + page + footer()
   if (search !== null) {
