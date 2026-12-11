@@ -12,6 +12,7 @@ import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { eventSourceIds, eventStatus } from './event-citations.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
 import { cemeteryHistory, cityLeaflet, islandHistory } from './city-cemetery.js'
+import { islandRevisions } from './island-evidence.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 const maggioreContract = addReference('arsenale-maggiore-contract-1887', 'Camera dei deputati · Allegato n. 8', '1887 · cap. 37, pp. 52–53',
@@ -284,6 +285,8 @@ export const revisions = {
   ...waterfrontRevisions,
   ...giudecca1846Revisions,
   ...giudecca1863Revisions,
+  // The dated land and water of the island areas' inputs (research/data/islands/<area>.json).
+  ...islandRevisions,
   'redentore-pre-church-site': {
     ...revision('giudecca', 0, 0, 'Giudecca waterfront before Il Redentore',
       'Riva della Giudecca prima del Redentore', redentoreSources, [], bi(

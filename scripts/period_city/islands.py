@@ -27,6 +27,9 @@ MARGIN = 330
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
+# A flat surface of land or water has no height or roof, so its own grades may be N.
+SURFACE_GRADES = GRADES | {'N'}
+SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 # The editions an area's dated input can supply. Today always draws the island stock.
 INPUT_EDITIONS = tuple(era for era in SLOT if era != 'today')
 # Kinds of the surface revisions (public/city/revisions.geojson) that the style draws as dated ground or water.
@@ -125,6 +128,15 @@ def validate(data, area, scope):
     def text(value):
         return isinstance(value, str) and value.strip() != ''
 
+    # The stock outlines that an island detailed site's own model draws instead, in every edition and Today.
+    sites = data.get('detailedSites', {})
+    if not isinstance(sites, dict) or not all(
+            re.fullmatch(SLUG, str(key)) and isinstance(value, dict) and set(value) == {'stock'} and isinstance(value['stock'], list)
+            and value['stock'] and all(isinstance(item, str) for item in value['stock']) for key, value in sites.items()):
+        problems.append('detailedSites must map site ids to {"stock": [building IDs]}')
+    elif unknown := sorted({item for value in sites.values() for item in value['stock']} - scope['stock']):
+        problems.append(f'detailedSites names IDs outside the {area} stock: {", ".join(unknown[:5])}')
+
     def owned(geometry, where, what):
         if not scope['own'].covers(geometry):
             problems.append(f'{where}: {what} leaves the area and the water around it')
@@ -165,11 +177,21 @@ def validate(data, area, scope):
         for surface in surfaces:
             geometry = polygonal(surface.get('geometry')) if isinstance(surface, dict) else None
             if geometry is None or surface.get('kind') not in SURFACE_KINDS or \
-                    not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(surface.get('id', ''))):
+                    not re.fullmatch(SLUG, str(surface.get('id', ''))):
                 problems.append(f'{where}: each surface needs a slug id, a valid polygonal geometry and a kind of '
                                 f'{sorted(SURFACE_KINDS)}')
             else:
                 owned(geometry, where, f'surface {surface["id"]}')
+                # A surface may grade and explain itself; otherwise it takes its entry's grades and note.
+                if set(surface) - {'id', 'kind', 'geometry', 'note', 'grades'}:
+                    problems.append(f'{where}: surface {surface["id"]} has unknown keys')
+                own = surface.get('grades')
+                if own is not None and (not isinstance(own, dict) or set(own) != set(ATTRIBUTES) or
+                                        not set(own.values()) <= SURFACE_GRADES):
+                    problems.append(f'{where}: surface {surface["id"]} grades must give A–D or N for each of {", ".join(ATTRIBUTES)}')
+                own = surface.get('note')
+                if own is not None and not (isinstance(own, dict) and text(own.get('en')) and text(own.get('it'))):
+                    problems.append(f'{where}: surface {surface["id"]} needs an English and an Italian note')
         landmarks = entry.get('landmarks', {})
         if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
             problems.append(f'{where}: landmarks must map landmark ids to states')
@@ -334,11 +356,17 @@ def stock(building, evidence, masks, inputs, record):
         features = json.load(source)['features']
     rows = [(area, polygon) for area, items in area_polygons().items() for polygon in items]
     tree = STRtree([polygon for _, polygon in rows])
+    replaced = {area: {identifier for site in inputs[area].get('detailedSites', {}).values() for identifier in site['stock']}
+                for area in AREAS}
     for area in AREAS:
         record[area].update(todayWalls=0, datedWalls={}, detachedFragments=0)
+        if replaced[area]:
+            record[area]['replacedBySites'] = len(replaced[area])
     for item in features:
         props = item['properties']
         area = props['area']
+        if props['id'] in replaced[area]:
+            continue
         entries = inputs[area]['editions']
         footprint = make_valid(project(shape(item['geometry'])))
         anchor = footprint.representative_point()

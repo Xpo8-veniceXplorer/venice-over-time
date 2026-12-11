@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from shapely import transform, union_all
-from shapely.geometry import Point, Polygon, box, mapping
+from shapely.geometry import Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
@@ -28,11 +28,83 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_supply_no_edition_yet(self):
+    def test_the_checked_in_inputs_are_valid(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertTrue(all(not data['editions'] for data in inputs.values()))
+        self.assertEqual(sorted(inputs['sant-erasmo']['editions']), sorted(islands.INPUT_EDITIONS))
+
+    def sant_erasmo(self):
+        """The sant-erasmo input and its stock, with each outline's representative point in the metric frame."""
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'sant-erasmo']
+        points = {item['properties']['id']: islands.project(shape(item['geometry'])).representative_point() for item in stock}
+        return islands.load_inputs()['sant-erasmo']['editions'], points
+
+    def test_the_certosa_has_dated_ground_and_no_modern_outline_before_today(self):
+        # Before PR #392 the bake drew six modern outlines on the west of the Certosa from 1500 to 1913. The monastery's
+        # footprint is held and no present outline on the island has a dated match (research/notes/registers/islands-sant-erasmo.md).
+        entries, points = self.sant_erasmo()
+        certosa = islands.project(shape(next(item['geometry'] for item in json.loads((islands.DATA / 'production-areas.geojson').read_text())['features']
+                                             if item['properties']['name'] == 'La Certosa')))
+        on_certosa = [identifier for identifier, point in points.items() if certosa.covers(point)]
+        self.assertGreater(len(on_certosa), 40)
+        for identifier in on_certosa:
+            self.assertEqual(islands.standing_slots(entries, identifier, points[identifier]), [SLOT['today']], identifier)
+        for era in islands.INPUT_EDITIONS:
+            land = [islands.project(shape(item['geometry'])) for item in entries[era]['surfaces'] if item['kind'] == 'land']
+            self.assertTrue(any(ground.buffer(1).covers(certosa) for ground in land), era)
+
+    def test_dated_buildings_stand_only_from_their_dates(self):
+        entries, points = self.sant_erasmo()
+        first = {
+            'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e': 'c1729',  # Tezon Grande, inscriptions of 1593
+            'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6': '1846',  # Ridotto Nuovo casemate, 1832–33
+            'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56': '1846',  # Torre Massimiliana, 1843–44
+            'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d': '1997',  # parish church, 1928–29
+        }
+        for identifier, era in first.items():
+            self.assertEqual(islands.standing_slots(entries, identifier, points[identifier]),
+                             [slot for slot in SLOTS if slot >= SLOT[era]], identifier)
+        drawn = {identifier for entry in entries.values() for identifier in entry.get('keep', [])}
+        self.assertEqual(drawn, set(first))
+        self.assertTrue(all('builtExtent' not in entry for entry in entries.values()))
+
+    def test_a_detailed_site_replaces_its_stock_outlines_and_names_only_its_own_stock(self):
+        scope = self.scope('sant-erasmo')
+        valid = dict(area='sant-erasmo', detailedSites={'forte-sant-andrea': {'stock': ['island-ctrn-a']}}, editions={})
+        self.assertIs(islands.validate(valid, 'sant-erasmo', scope), valid)
+        for sites, message in [({'forte-sant-andrea': {'stock': ['island-ctrn-x']}}, 'outside the sant-erasmo stock'),
+                               ({'forte-sant-andrea': ['island-ctrn-a']}, 'detailedSites must map'),
+                               ({'Forte': {'stock': ['island-ctrn-a']}}, 'detailedSites must map')]:
+            with self.assertRaisesRegex(ValueError, message):
+                islands.validate(dict(valid, detailedSites=sites), 'sant-erasmo', scope)
+        surface = dict(id='ground', kind='land', geometry=mapping(box(12.380, 45.434, 12.381, 45.435)))
+        for extra, message in [(dict(grades=dict(GRADES, height='E')), 'grades must give'), (dict(note={'en': 'x'}), 'Italian note'),
+                               (dict(label='x'), 'unknown keys')]:
+            with self.assertRaisesRegex(ValueError, message):
+                islands.validate(dict(area='sant-erasmo', editions={'1846': entry(surfaces=[dict(surface, **extra)])}), 'sant-erasmo', scope)
+        fort = set(islands.load_inputs()['sant-erasmo']['detailedSites']['forte-sant-andrea']['stock'])
+        self.assertEqual(len(fort), 3)
+
+    def test_the_stock_a_detailed_site_replaces_is_not_drawn_even_today(self):
+        drawn = []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, *args, **kwargs):
+                return 'i0'
+
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['sant-erasmo'] = islands.load_inputs()['sant-erasmo']
+        record = {area: {} for area in islands.AREAS}
+        islands.stock(lambda *args, **kwargs: drawn.append(args[5]), Evidence(), {slot: Polygon() for slot in SLOTS}, inputs, record)
+        fort = inputs['sant-erasmo']['detailedSites']['forte-sant-andrea']['stock']
+        self.assertTrue(drawn)
+        self.assertFalse(set(fort) & set(drawn))
+        self.assertEqual(record['sant-erasmo']['replacedBySites'], 3)
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])

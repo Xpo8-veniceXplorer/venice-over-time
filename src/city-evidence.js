@@ -22,6 +22,7 @@ import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
 import { doganaEvidence, doganaEvidenceFor } from './dogana-c1729-evidence.js'
 import { carminiEdition, carminiEvidence, carminiTowerId } from './carmini-1846-evidence.js'
+import { santAndreaFortEvidence, santAndreaFortId, santAndreaFortState } from './sant-andrea-fort-evidence.js'
 import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './fondaco-turchi-evidence.js'
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
@@ -292,6 +293,8 @@ export function featureEvidence(eraId, id) {
       'Il museo data A 4 007 all’ottobre 1912. L’edizione del 1913 ripropone l’aspetto visibile nella lastra.') }
     return record
   }
+  const fort = santAndreaFortEvidence(eraId, id)
+  if (fort) return fort
   if (eraId === carminiEdition && id === carminiTowerId) {
     const { label, note, attributes } = carminiEvidence
     const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
@@ -781,9 +784,13 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       // An island area has its own stock and dated input, not the city's pipelines (src/island-evidence.js).
       const island = islandCoverage(/** @type {keyof typeof islandAreas} */ (areaId), eraId)
       const { review, status } = areaReview(areaId, eraId)
+      // The area's dated surfaces and its detailed site in this edition.
+      const featureIds = [...revisionIds(eraId).filter((id) => revisions[id].area === areaId),
+        ...(areaId === 'sant-erasmo' && santAndreaFortState(eraId) ? [santAndreaFortId] : [])]
+      const sourceIds = [...new Set([...island.sourceIds, ...featureIds.flatMap((id) => featureEvidence(eraId, id).sourceIds)])]
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds, sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,
