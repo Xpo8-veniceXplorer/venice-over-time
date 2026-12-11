@@ -98,8 +98,29 @@ export function basilicaPaint(part, fallback) {
     basilicaBodyIds, part === 'wall' ? marble : lead, fallback])
 }
 
-/** The roof triangles inside the Basilica: those above this height give way to the domes, the rest take lead. */
-export const basilicaRoofMask = { ring: basilicaOutline, dropAbove: 29.5, colour: lead }
+// The tile outlines of the Basilica's upper west front (way 431003619) and of the Loggetta in 1997 and Today.
+/** @type {[number, number][]} */
+const basilicaUpperFront = [
+  [12.339368, 45.434437], [12.339427, 45.434449], [12.339417, 45.434482], [12.339411, 45.43449], [12.339352, 45.434479],
+  [12.33936, 45.434458], [12.339342, 45.434501], [12.33947, 45.434528], [12.339503, 45.434437], [12.339379, 45.434415],
+]
+/** @type {[number, number][]} */
+const loggettaTile = [
+  [12.339261, 45.434076], [12.339245, 45.434072], [12.339272, 45.434019], [12.339194, 45.434002], [12.339218, 45.434008],
+  [12.339204, 45.434038], [12.339204, 45.434051], [12.339197, 45.434071], [12.339186, 45.434091], [12.339169, 45.434109],
+  [12.339155, 45.434135], [12.339208, 45.434147], [12.339234, 45.434095], [12.33925, 45.434099],
+]
+
+/**
+ * Roof triangles the models replace, first match first. Inside a ring, triangles above `dropAbove` are left out and
+ * the rest take `colour`: the Loggetta's roof goes, the upper west front's roof gives way to the model's barrels, and
+ * over the rest of the Basilica the domes replace everything above the drums.
+ */
+export const roofMasks = [
+  { ring: loggettaTile, dropAbove: -Infinity, colour: lead },
+  { ring: basilicaUpperFront, dropAbove: 25.5, colour: lead },
+  { ring: basilicaOutline, dropAbove: 29.5, colour: lead },
+]
 
 /** Ray crossing on a small ring. @param {number} x @param {number} y @param {number[][]} ring */
 export function insideRing(x, y, ring) {

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
 import { test } from 'node:test'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { Raycaster, Vector3 } from 'three'
@@ -6,9 +8,9 @@ import { cityStyle } from '../src/city-style.js'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { dogesPalaceWingIds } from '../src/doges-palace.js'
-import { roofscapeBuffers } from '../src/roofscape.js'
+import { chunkRoofMasks, roofscapeBuffers } from '../src/roofscape.js'
 import { appearanceFor } from '../src/period-materials.js'
-import { basilicaDomeIds, basilicaId, dogesPalaceId, loggettaId, modelWallIds, monumentIds, piazzettaColumnsId } from '../src/san-marco-models.js'
+import { basilicaDomeIds, basilicaId, dogesPalaceId, insideRing, loggettaId, modelWallIds, monumentIds, piazzettaColumnsId, roofMasks } from '../src/san-marco-models.js'
 
 globalThis.location ??= new URL('https://example.com')
 
@@ -64,6 +66,69 @@ test('the Ponte dei Sospiri crosses the Rio di Palazzo from c. 1729 and the cana
   assert.ok(windows(palace('c1729')) > windows(palace('1500')))
 })
 
+test('the palace’s lattice and windows lie on the face of both Gothic fronts', () => {
+  const model = palace('today')
+  // Sweep the upper wall above the windows: the white lattice shows along the whole front, on the wall's face.
+  for (const [ray, length] of [[u => hit(model, [u, -10, 24.5], [0, 1, 0]), 73.62], [u => hit(model, [-10, u, 24.5], [1, 0, 0]), 77.47]]) {
+    let lattice = 0
+    for (let u = 2; u < length - 2; u += 0.1) {
+      const surface = ray(u)
+      if (surface.object.material.name === 'landmark-trim') lattice++
+      assert.ok(Math.min(surface.point.x, surface.point.y) > -0.1 || surface.object.material.name !== 'landmark-wall', `wall at ${u}`)
+    }
+    assert.ok(lattice > 100, `${lattice} lattice hits`)
+  }
+})
+
+test('the Basilica’s portals stand in front of their mapped recesses', () => {
+  const model = landmarkDefinitions('today').find(({ id }) => id === basilicaId).build(false)
+  model.updateMatrixWorld(true)
+  // The back of each recess in the mapped outline, from south to north.
+  for (const [y, back] of [[-15.95, -25.2], [-8.1, -25.13], [2.8, -25.3], [13.45, -25.71], [21.1, -25.9]]) {
+    const door = hit(model, [-40, y, 1.5], [1, 0, 0])
+    assert.equal(door.object.material.name, 'landmark-ink', `portal at ${y}`)
+    assert.ok(door.point.x < back, `portal at ${y} stands at ${door.point.x}`)
+  }
+})
+
+test('roof masks apply in order: the Loggetta goes, the upper west front gives way to the barrels, the domes above the drums', () => {
+  const square = (x, z) => [x, 0, z, x + 16, 0, z, x, 16, z]
+  const inner = [[-1, -1], [2, -1], [2, 2], [-1, 2]]
+  const outer = [[-1, -1], [9, -1], [9, 9], [-1, 9]]
+  const masks = [{ ring: inner, dropAbove: 25.5, colour: '#777e82' }, { ring: outer, dropAbove: 29.5, colour: '#777e82' }]
+  const kept = roofscapeBuffers([[0, 7, 0, [...square(0, 27 * 16), ...square(80, 27 * 16)], []]], 7, 16, masks)
+  // At 27 m the inner ring drops the face, while the outer ring keeps the one outside the inner ring.
+  assert.equal(kept.positions.length, 9)
+  assert.equal(kept.positions[0], 5)
+  assert.deepEqual(roofMasks.map(({ dropAbove }) => dropAbove), [-Infinity, 25.5, 29.5])
+
+  // A dropped face does not claim the evidence range of the next one.
+  const references = [['a', 0, 9, 0, 0, null, 5], ['b', 9, 9, 0, 0, null, 6]]
+  const referenced = roofscapeBuffers([[0, 7, 0, [...square(0, 40 * 16), ...square(160, 40 * 16)], [], references]], 7, 16,
+    [{ ring: inner, dropAbove: 29.5, colour: '#777e82' }])
+  assert.deepEqual(referenced.ordinaryReviews.map(({ id, start, end }) => [id, start, end]), [['b', 0, 1]])
+})
+
+test('the shipped San Marco roofs lose the old dome caps, upper west front roof and Loggetta roof', () => {
+  const index = JSON.parse(readFileSync(new URL('../public/roofscape/index.json', import.meta.url), 'utf8'))
+  for (const edition of [0, 6, 7]) {
+    let removed = 0
+    for (const [name, x, y] of index.chunks.filter(([id]) => ['0_-540', '0_0'].includes(id))) {
+      const data = JSON.parse(gunzipSync(readFileSync(new URL(`../public/roofscape/${name}.json.gz`, import.meta.url))).toString())
+      const masks = chunkRoofMasks(index.origin, x, y)
+      const before = roofscapeBuffers(data, edition, index.quantization).positions
+      const after = roofscapeBuffers(data, edition, index.quantization, masks).positions
+      removed += (before.length - after.length) / 9
+      for (let i = 0; i < after.length; i += 9) {
+        const [cx, cy, cz] = [0, 1, 2].map(axis => (after[i + axis] + after[i + 3 + axis] + after[i + 6 + axis]) / 3)
+        const mask = masks.find(({ ring }) => insideRing(cx, cy, ring))
+        assert.ok(!mask || cz <= mask.dropAbove, `${name} edition ${edition}: roof at ${cz.toFixed(1)} m stays inside a model`)
+      }
+    }
+    assert.ok(removed > 20, `edition ${edition}: ${removed} faces removed`)
+  }
+})
+
 test('the models replace the tile pieces in the walls, window grids and chimneys of every edition', () => {
   for (const era of cityEditions) {
     const layer = cityStyle(era).layers.find(({ id }) => id === 'city-buildings')
@@ -71,6 +136,12 @@ test('the models replace the tile pieces in the walls, window grids and chimneys
     const feature = id => ({ type: 3, properties: { building_id: id, tier: 'wall', first: 0, last: 7 } })
     for (const id of modelWallIds) assert.equal(walls.filter({ zoom: 17 }, feature(id)), false, `${era} ${id}`)
     assert.equal(walls.filter({ zoom: 17 }, feature('osm-1388040650-35c7af70dd15ecc1')), true, era)
+    // The Tracings view draws no models, so it keeps the tile pieces. (The Cadastre view draws no buildings.)
+    for (const view of [{ tracings: true }]) {
+      const reference = cityStyle(era, view).layers.find(({ id }) => id === 'city-buildings')
+      const kept = featureFilter(/** @type {import('@maplibre/maplibre-gl-style-spec').FilterSpecification} */ (reference.filter))
+      for (const id of modelWallIds) assert.equal(kept.filter({ zoom: 17 }, feature(id)), true, `${era} ${id}`)
+    }
   }
   for (const id of dogesPalaceWingIds) assert.ok(monumentIds.includes(id))
 })
@@ -81,7 +152,7 @@ test('roof triangles inside the Basilica take lead and those above its drums giv
   const batch = [0, 7, 0, [...square(0, 160), ...square(0, 640), ...square(320, 640)], []]
   const ring = [[-1, -1], [5, -1], [5, 5], [-1, 5]]
   const plain = roofscapeBuffers([batch], 7, 16)
-  const masked = roofscapeBuffers([batch], 7, 16, { ring, dropAbove: 29.5, colour: '#777e82' })
+  const masked = roofscapeBuffers([batch], 7, 16, [{ ring, dropAbove: 29.5, colour: '#777e82' }])
   assert.equal(plain.positions.length, 27)
   assert.equal(masked.positions.length, 18)
   assert.deepEqual(masked.positions.slice(9), plain.positions.slice(18))
@@ -119,9 +190,7 @@ test('the Basilica’s five raised lead domes, portals, horses and crowning stan
     assert.ok(shell.point.z > 31, era)
     // The portals open as dark doors in their recesses, 3 m behind the buttresses.
     for (const y of [-15.95, -8.1, 2.8, 13.45, 21.1]) {
-      const door = hit(model, [-40, y, 1.5], [1, 0, 0])
-      assert.equal(door.object.material.name, 'landmark-ink', `${era} portal at ${y}`)
-      assert.ok(door.point.x > -25.6, `${era} portal at ${y}`)
+      assert.equal(hit(model, [-40, y, 1.5], [1, 0, 0]).object.material.name, 'landmark-ink', `${era} portal at ${y}`)
     }
     // The gilded horses stand on the terrace before the central upper arch.
     const horses = hit(model, [-40, 2.8 - 0.8, 15.2], [1, 0, 0])

@@ -16,13 +16,14 @@ const domes = [
   { x: 35.5, y: 1.9, radius: 7.5, top: 41 },
 ]
 const drumTop = 30
-// The west front: its buttresses stand at x = -28.4 and the portal recesses 3 m behind them, as the mapped outline has
-// them. The terrace over the narthex is at the mapped 13 m.
+// The west front: its buttresses stand at x = -28.4 and each portal at the back of its own recess, as the mapped
+// outline has them; the northern recess is only 1.2 m deep. The terrace over the narthex is at the mapped 13 m.
 const front = -28.4
-const recess = -25.4
 const terrace = 13
 const portals = [
-  { y: -15.95, width: 5.5 }, { y: -8.1, width: 6.2 }, { y: 2.8, width: 9.0 }, { y: 13.45, width: 6.1 }, { y: 21.1, width: 4.6 },
+  { y: -15.95, width: 5.5, recess: -25.3, depth: 3 }, { y: -8.1, width: 6.2, recess: -25.25, depth: 3 },
+  { y: 2.8, width: 9.0, recess: -25.4, depth: 3 }, { y: 13.45, width: 6.1, recess: -25.8, depth: 3 },
+  { y: 21.1, width: 4.6, recess: -25.95, depth: 1.2 },
 ]
 // Pinnacles stand between the upper arches and at both ends.
 const pinnacles = [-21.2, -12.0, -2.65, 8.1, 17.3, 26.9]
@@ -72,7 +73,7 @@ function dome(g, { x, y, radius, top }, overview) {
   g.box(x, y, top + 1.25, 0.16, 1.0, 0.16, 'gilt')
 }
 
-function portal(g, { y, width }, overview) {
+function portal(g, { y, width, recess, depth }, overview) {
   const steps = overview ? 6 : 14
   const central = width > 8
   const half = width / 2
@@ -83,13 +84,13 @@ function portal(g, { y, width }, overview) {
   face(g, [[y - half + 0.5, spring], [y + half - 0.5, spring], ...arc(y, spring, half - 0.5, 0, Math.PI, steps)],
     recess - 0.08, 0.1, 'gilt')
   // Stepped archivolts, each a little further out.
-  for (const [inner, outer, x] of [[half - 0.5, half - 0.1, recess - 0.3], [half - 0.1, half + 0.3, recess - 1.2]]) {
+  for (const [inner, outer, x] of [[half - 0.5, half - 0.1, recess - 0.3], [half - 0.1, half + 0.3, recess - Math.min(1.2, depth - 0.3)]]) {
     face(g, band(y, spring, inner, outer, steps), x, 0.6, 'trim')
   }
-  // Clusters of marble columns in the jambs.
+  // Clusters of marble columns in the jambs, as many as the recess holds.
   for (const side of [-1, 1]) {
-    for (const [offset, x] of [[half - 0.35, recess - 0.5], [half - 0.1, recess - 1.4], [half + 0.1, recess - 2.3]]) {
-      g.round(x, y + side * offset, 0, 0.2, 0.18, spring, 'trim', 8)
+    for (const [offset, back] of [[half - 0.35, 0.5], [half - 0.1, 1.4], [half + 0.1, 2.3]]) {
+      if (back < depth) g.round(recess - back, y + side * offset, 0, 0.2, 0.18, spring, 'trim', 8)
     }
   }
 }

@@ -4,9 +4,11 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 // The Doge's Palace from 1500, in local metres from the corner of the Molo and the Piazzetta (dogesPalaceAnchor in
 // src/san-marco-models.js). x runs east along the basin front and y north along the Piazzetta front.
 
-// The wing outlines of OpenStreetMap ways 430896949, 431003726 and 431003719 as the city tiles draw them.
-const basinWing = [[0, 0], [73.62, -0.19], [73.82, 20.24], [57.24, 20.2], [52.99, 26.65], [17.7, 26.74], [-0.1, 11.8]]
-const piazzettaWing = [[-0.1, 11.8], [17.7, 26.74], [18.73, 77.45], [0.42, 77.47]]
+// The wing outlines of OpenStreetMap ways 430896949, 431003726 and 431003719 as the city tiles draw them, with the
+// basin and Piazzetta fronts squared onto the frame's axes (they stray by up to 0.42 m), so the arcades, the lattice
+// and the windows lie on the wall's face.
+const basinWing = [[0, 0], [73.62, 0], [73.82, 20.24], [57.24, 20.2], [52.99, 26.65], [17.7, 26.74], [0, 11.8]]
+const piazzettaWing = [[0, 11.8], [17.7, 26.74], [18.73, 77.45], [0, 77.47]]
 const canalWing = [[57.24, 20.2], [75.26, 20.7], [78.44, 101.75], [53.86, 102.69], [52.99, 26.65]]
 // The open arcade and loggia run along the basin and Piazzetta fronts in a strip 5.3 m deep.
 const strip = 5.3
