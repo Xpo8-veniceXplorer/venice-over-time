@@ -1,11 +1,11 @@
 {
- "licence": "CC BY 4.0. Contains no reading of the Austrian cadastre sheets: those stay restricted under human-only action 30 and are recorded only in the withheld register note.",
+ "licence": "ODbL 1.0, because the locators and ids come from OpenStreetMap. © OpenStreetMap contributors. Contains no reading of the Austrian cadastre sheets: those stay restricted under human-only action 30 and are recorded only in the withheld register note.",
  "purpose": {
   "en": "Dated events and, for each edition and island of the minor-islands area, the best open source and the grade it supports for each attribute. See research/notes/registers/islands-minor.md.",
   "it": "Eventi datati e, per ogni edizione e isola dell'area minor-islands, la migliore fonte aperta e il grado che consente per ciascun attributo. Vedi research/notes/registers/islands-minor.md."
  },
  "checked": "2026-12-11",
- "grades": "A measured, B depicted, C inferred, D placeholder, N not applicable (docs/citywide-3d-delivery-plan.md, Accuracy standard). An event's grade is the grade of its date. In editions, extent, footprint, height, roof and appearance are graded separately.",
+ "grades": "A measured, B depicted, C inferred, D placeholder, N not applicable (docs/citywide-3d-delivery-plan.md, Accuracy standard). An event's grade is the grade of its date. In editions, extent, footprint, height, roof and appearance are graded separately: each is the best the cited open sources support at that edition, under the condition stated in basis. A survey, view or photograph grades attributes at its own date; carried to another edition it is C by persistence.",
  "locators": "Every location is the centre of today's OpenStreetMap island outline, a label-only locator. Placing a building, or an island at an earlier shoreline, needs a historical fit first.",
  "events": [
   {
@@ -1511,14 +1511,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.7"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "san-giorgio-in-alga": {
@@ -1527,14 +1527,14 @@
       "https://doi.org/10.16903/ethz-grs-2014.0373.12",
       "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. After the fire of July 1716 (1847, p. 491); the plate shows the rebuilt church.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Dopo l'incendio del luglio 1716 (1847, p. 491); la tavola mostra la chiesa ricostruita."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed. After the fire of July 1716 (1847, p. 491); the plate shows the rebuilt church.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Dopo l'incendio del luglio 1716 (1847, p. 491); la tavola mostra la chiesa ricostruita."
      }
     },
     "la-grazia": {
@@ -1542,14 +1542,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.13"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "san-lazzaro-degli-armeni": {
@@ -1558,14 +1558,14 @@
       "https://doi.org/10.16903/ethz-grs-2014.0373.15",
       "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. Mekhitar's monastery (1717–1740) was under way: the plate shows a church with a bell gable and no tall tower. San Lazzaro is a proposed detailed site, and every attribute here is B or C.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Il monastero di Mechitar (1717–1740) era in costruzione: la tavola mostra una chiesa con campanile a vela e nessuna torre alta. San Lazzaro è un sito di dettaglio proposto, e qui ogni attributo è B o C."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed. Mekhitar's monastery (1717–1740) was under way: the plate shows a church with a bell gable and no tall tower. San Lazzaro is a proposed detailed site, and every attribute here is C with its reason recorded.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Il monastero di Mechitar (1717–1740) era in costruzione: la tavola mostra una chiesa con campanile a vela e nessuna torre alta. San Lazzaro è un sito di dettaglio proposto, e qui ogni attributo è C con la sua motivazione."
      }
     },
     "lazzaretto-vecchio": {
@@ -1573,14 +1573,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.16"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "poveglia": {
@@ -1588,14 +1588,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.20"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "san-secondo": {
@@ -1603,14 +1603,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.22"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "san-servolo": {
@@ -1619,14 +1619,14 @@
       "https://doi.org/10.16903/ethz-grs-2014.0373.23",
       "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. The plate may show the buildings before the rebuilding of 1734–1759.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. La tavola può mostrare gli edifici prima della ricostruzione del 1734–1759."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed. The plate may show the buildings before the rebuilding of 1734–1759.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. La tavola può mostrare gli edifici prima della ricostruzione del 1734–1759."
      }
     },
     "santo-spirito": {
@@ -1634,14 +1634,14 @@
      "sources": [
       "https://doi.org/10.16903/ethz-grs-2014.0373.24"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
-     "height": "B",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
-      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+      "en": "Visentini's plate is B for what stood, heights, roofs and appearance at its own date, 1735–1738, and C by persistence at c. 1729. Footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini è B per cosa c'era, altezze, tetti e aspetto alla sua data, 1735–1738, e C per persistenza intorno al 1729. Le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
      }
     },
     "sant-angelo-della-polvere": {
@@ -1650,14 +1650,14 @@
       "https://doi.org/10.16903/ethz-grs-2014.0373.2",
       "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "D",
      "height": "D",
      "roof": "D",
      "appearance": "D",
      "basis": {
-      "en": "On Visentini's 1777 map; almost deserted after the lightning of 1589 (1847, p. 491).",
-      "it": "Nella carta di Visentini del 1777; quasi deserta dopo il fulmine del 1589 (1847, p. 491)."
+      "en": "On Visentini's 1777 map (B at 1777, C by persistence at c. 1729); almost deserted after the lightning of 1589 (1847, p. 491).",
+      "it": "Nella carta di Visentini del 1777 (B al 1777, C per persistenza intorno al 1729); quasi deserta dopo il fulmine del 1589 (1847, p. 491)."
      }
     },
     "ottagono-di-poveglia": {
@@ -1920,8 +1920,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file. San Lazzaro is a proposed detailed site: its 1815 fill, 1823–1825 printing wing and bell tower with an oriental top (1847, p. 497) are dated, and the regional record gives two and three levels and hipped pantile roofs.",
-      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file. San Lazzaro è un sito di dettaglio proposto: la colmata del 1815, l'ala della tipografia del 1823–1825 e il campanile con la cima di gusto orientale (1847, p. 497) sono datati, e la scheda regionale indica due e tre livelli e tetti a padiglione in coppi."
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file. San Lazzaro is a proposed detailed site: its 1815 fill, 1823–1825 printing wing and bell tower with an oriental top (1847, p. 497) are dated, and the regional record gives two and three levels and hipped pantile roofs for the present state, C by persistence here.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file. San Lazzaro è un sito di dettaglio proposto: la colmata del 1815, l'ala della tipografia del 1823–1825 e il campanile con la cima di gusto orientale (1847, p. 497) sono datati, e la scheda regionale indica due e tre livelli e tetti a padiglione in coppi per lo stato attuale, C per persistenza qui."
      }
     },
     "lazzaretto-vecchio": {
@@ -2337,8 +2337,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "santo-spirito": {
@@ -2353,8 +2353,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-clemente": {
@@ -2364,14 +2364,14 @@
       "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
       "https://igmi.esercito.difesa.it/prodotto/910434/"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
      "height": "C",
      "roof": "C",
-     "appearance": "B",
+     "appearance": "C",
      "basis": {
-      "en": "The quadrilateral asylum of eleven corridors around the kept church (1875 report): form B, footprint C until the IGM sheet is read.",
-      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata (resoconto del 1875): forma B, impronta C finché non si legge la tavoletta IGM."
+      "en": "The quadrilateral asylum of eleven corridors around the kept church: B for its form in 1875 (the visit report), C by persistence here; footprint C until the IGM sheet is read.",
+      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata: B per la forma nel 1875 (il resoconto della visita), C per persistenza qui; impronta C finché non si legge la tavoletta IGM."
      }
     },
     "san-secondo": {
@@ -2386,8 +2386,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-giorgio-in-alga": {
@@ -2402,8 +2402,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "sant-angelo-della-polvere": {
@@ -2418,8 +2418,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "la-grazia": {
@@ -2434,8 +2434,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-servolo": {
@@ -2451,8 +2451,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
      }
     },
     "san-lazzaro-degli-armeni": {
@@ -2468,8 +2468,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
      }
     },
     "lazzaretto-vecchio": {
@@ -2484,8 +2484,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "ottagono-di-poveglia": {
@@ -2617,8 +2617,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "santo-spirito": {
@@ -2633,8 +2633,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-clemente": {
@@ -2644,14 +2644,14 @@
       "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
       "https://igmi.esercito.difesa.it/prodotto/910434/"
      ],
-     "extent": "B",
+     "extent": "C",
      "footprint": "C",
      "height": "C",
      "roof": "C",
-     "appearance": "B",
+     "appearance": "C",
      "basis": {
-      "en": "The quadrilateral asylum of eleven corridors around the kept church (1875 report): form B, footprint C until the IGM sheet is read.",
-      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata (resoconto del 1875): forma B, impronta C finché non si legge la tavoletta IGM."
+      "en": "The quadrilateral asylum of eleven corridors around the kept church: B for its form in 1875 (the visit report), C by persistence here; footprint C until the IGM sheet is read.",
+      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata: B per la forma nel 1875 (il resoconto della visita), C per persistenza qui; impronta C finché non si legge la tavoletta IGM."
      }
     },
     "san-secondo": {
@@ -2666,8 +2666,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-giorgio-in-alga": {
@@ -2682,8 +2682,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "sant-angelo-della-polvere": {
@@ -2698,8 +2698,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "la-grazia": {
@@ -2714,8 +2714,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "san-servolo": {
@@ -2731,8 +2731,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
      }
     },
     "san-lazzaro-degli-armeni": {
@@ -2748,8 +2748,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
      }
     },
     "lazzaretto-vecchio": {
@@ -2764,8 +2764,8 @@
      "roof": "C",
      "appearance": "C",
      "basis": {
-      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
-      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A at their own dates once obtained, so A for c. 1886 and C by persistence for 1913; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A alle loro date una volta acquisite, quindi A per il 1886 circa e C per persistenza per il 1913; non è verificato su quale tavoletta cada ogni isola."
      }
     },
     "ottagono-di-poveglia": {
@@ -2894,12 +2894,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "san-lazzaro-degli-armeni": {
@@ -2912,12 +2912,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "san-clemente": {
@@ -2930,12 +2930,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "sacca-sessola": {
@@ -2949,12 +2949,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "la-grazia": {
@@ -2968,12 +2968,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "santo-spirito": {
@@ -2987,12 +2987,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "poveglia": {
@@ -3006,12 +3006,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "lazzaretto-vecchio": {
@@ -3024,12 +3024,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "san-secondo": {
@@ -3043,12 +3043,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "san-giorgio-in-alga": {
@@ -3061,12 +3061,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "sant-angelo-della-polvere": {
@@ -3080,12 +3080,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "ottagono-di-poveglia": {
@@ -3098,12 +3098,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "ottagono-abbandonato": {
@@ -3116,12 +3116,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "ottagono-alberoni": {
@@ -3134,12 +3134,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "ottagono-san-pietro": {
@@ -3152,12 +3152,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "campana": {
@@ -3170,12 +3170,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "ex-poveglia": {
@@ -3188,12 +3188,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "fisolo": {
@@ -3206,12 +3206,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "trezze": {
@@ -3224,12 +3224,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "campalto": {
@@ -3242,12 +3242,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     },
     "tessera": {
@@ -3260,12 +3260,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
-      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000. Extent and footprint are A only where both flights show the outline unchanged; where they differ, each records its own date and the 1997 footprint is held, or C with the reason. No outline is admitted unless a flight shows the building standing. Heights carried from Today are C by persistence. The 1998 photographs and the Comune's pages of about 2001 are B at their own dates and C for 1997.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000. Estensione e impronta sono A solo dove entrambi i voli mostrano il contorno invariato; dove differiscono, ciascuno vale per la propria data e l'impronta del 1997 resta sospesa, o C con la motivazione. Nessun contorno è ammesso se un volo non mostra l'edificio in piedi. Le altezze riportate da oggi sono C per persistenza. Le fotografie del 1998 e le pagine del Comune del 2001 circa sono B alla loro data e C per il 1997."
      }
     }
    },
@@ -3282,12 +3282,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/172262441 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/172262441 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/172262441 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/172262441 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "san-lazzaro-degli-armeni": {
@@ -3297,12 +3297,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074594 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074594 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074594 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074594 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "san-clemente": {
@@ -3312,12 +3312,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074603 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074603 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074603 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074603 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "sacca-sessola": {
@@ -3327,12 +3327,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074620 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074620 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074620 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074620 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "la-grazia": {
@@ -3342,12 +3342,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/47207246 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/47207246 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/47207246 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/47207246 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "santo-spirito": {
@@ -3358,12 +3358,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074615 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074615 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074615 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074615 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "poveglia": {
@@ -3373,12 +3373,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline relation/3375307 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap relation/3375307 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline relation/3375307 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola relation/3375307 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "lazzaretto-vecchio": {
@@ -3388,12 +3388,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/8418972 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/8418972 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/8418972 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/8418972 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "san-secondo": {
@@ -3403,12 +3403,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074644 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074644 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074644 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074644 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "san-giorgio-in-alga": {
@@ -3418,12 +3418,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074658 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074658 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23074658 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23074658 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "sant-angelo-della-polvere": {
@@ -3433,12 +3433,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23124038 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23124038 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23124038 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23124038 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "ottagono-di-poveglia": {
@@ -3448,12 +3448,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/95196479 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/95196479 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/95196479 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/95196479 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "ottagono-abbandonato": {
@@ -3463,12 +3463,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/146055198 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/146055198 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/146055198 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/146055198 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "ottagono-alberoni": {
@@ -3478,12 +3478,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/160484107 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/160484107 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/160484107 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/160484107 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "ottagono-san-pietro": {
@@ -3493,12 +3493,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/157328491 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/157328491 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/157328491 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/157328491 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "campana": {
@@ -3508,12 +3508,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/93486706 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/93486706 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/93486706 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/93486706 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "ex-poveglia": {
@@ -3523,12 +3523,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077212 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077212 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23077212 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23077212 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "fisolo": {
@@ -3538,12 +3538,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077219 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077219 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23077219 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23077219 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "trezze": {
@@ -3553,12 +3553,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/157271376 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/157271376 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/157271376 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/157271376 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "campalto": {
@@ -3568,12 +3568,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077271 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077271 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23077271 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23077271 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     },
     "tessera": {
@@ -3583,12 +3583,12 @@
      ],
      "extent": "A",
      "footprint": "A",
-     "height": "A",
-     "roof": "B",
-     "appearance": "B",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
      "basis": {
-      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23033444 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
-      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23033444 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+      "en": "Extent and footprint are A only where the regional CTRN outline, a measured survey at its own date, agrees with the OpenStreetMap outline (intersection over union at least 0.8, areas within 10%) or with a current dated orthophoto; otherwise C with the reason. The OpenStreetMap island outline way/23033444 is a locator only. Heights wait on a surface model or a dated eaves height, never the bare-earth DTM; LiDAR coverage south of 45.40° N is unchecked. Roof and appearance C until a current colour orthophoto is read.",
+      "it": "Estensione e impronta sono A solo dove il contorno regionale CTRN, rilievo misurato alla sua data, coincide con il contorno OpenStreetMap (intersezione su unione almeno 0,8, aree entro il 10%) o con un'ortofoto datata attuale; altrimenti C con la motivazione. Il contorno OpenStreetMap dell'isola way/23033444 serve solo a localizzarla. Le altezze attendono un modello di superficie o un'altezza di gronda datata, mai il DTM del terreno nudo; la copertura LiDAR a sud di 45,40° N non è verificata. Tetto e aspetto C finché non si legge un'ortofoto a colori attuale."
      }
     }
    },
