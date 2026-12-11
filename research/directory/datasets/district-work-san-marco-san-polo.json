@@ -249,12 +249,13 @@
       "it": "Scheda del sestiere di San Polo: Frari, San Rocco e Campo San Polo"
     },
     "summary": {
-      "en": "Sixty-one dated features from 1500 to Today: the Frari and its bell tower, San Rocco, the Scuola Grande di San Rocco, the San Polo church, Campo San Polo, the Rio di San Polo, the Rielo de San Tomà and its later fill, and eight surveyed buildings Today. Outlines come from period plans, the 1808 cadastre and OpenStreetMap, with CTRN heights as massing analogues. Austrian sheets serve as a contextual check.",
-      "it": "Sessantuno elementi datati dal 1500 a Oggi: i Frari e il loro campanile, San Rocco, la Scuola Grande di San Rocco, la chiesa di San Polo, Campo San Polo, il Rio di San Polo, il Rielo de San Tomà con il successivo interramento e otto edifici rilevati per Oggi. Le sagome derivano dalle piante d’epoca, dal catasto del 1808 e da OpenStreetMap, con le altezze della CTRN come riferimento volumetrico. I fogli austriaci servono come verifica di contesto."
+      "en": "Sixty-one dated features from 1500 to Today: the Frari and its bell tower, San Rocco, the Scuola Grande di San Rocco, the San Polo church, Campo San Polo, the Rio di San Polo, the Rielo de San Tomà and its later fill, and eight surveyed buildings Today. Outlines come from period plans, the 1808 cadastre and OpenStreetMap, with CTRN heights as massing analogues. The packet includes restricted Austrian-sheet comparisons. OpenStreetMap geometry is ODbL 1.0, EPFL geometry is CC BY 4.0 and ARPAV CTRN data are CC BY 3.0.",
+      "it": "Sessantuno elementi datati dal 1500 a Oggi: i Frari e il loro campanile, San Rocco, la Scuola Grande di San Rocco, la chiesa di San Polo, Campo San Polo, il Rio di San Polo, il Rielo de San Tomà con il successivo interramento e otto edifici rilevati per Oggi. Le sagome derivano dalle piante d’epoca, dal catasto del 1808 e da OpenStreetMap, con le altezze della CTRN come riferimento volumetrico. Il fascicolo comprende confronti riservati con i fogli austriaci. Le geometrie OpenStreetMap sono distribuite con licenza ODbL 1.0, le geometrie EPFL con CC BY 4.0 e i dati CTRN di ARPAV con CC BY 3.0."
     },
     "editions": ["1500", "c1729", "1846", "c1863", "c1886", "1913", "1997", "today"],
     "areas": ["san-polo"],
     "places": ["campo-san-polo", "basilica-dei-frari", "scuola-grande-di-san-rocco", "san-rocco"],
-    "licence": "ODbL-1.0"
+    "licence": "restricted",
+    "public": false
   }
 ]

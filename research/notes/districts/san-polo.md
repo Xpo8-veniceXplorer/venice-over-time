@@ -1,6 +1,6 @@
 # San Polo candidate traces
 
-The [candidate packet](../../data/district-work/san-polo.json) covers Campo San Polo and the adjacent rio, the Frari and San Rocco precinct, and the route between Campo San Stin and Rio Terà San Tomà. It includes samples from all eight editions. The east limit is the Campo San Polo neighborhood. The Rialto approach and market have their own workstream. Each record represents one edition. The publication gate in the [delivery plan](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) remains open for district coverage, accuracy audit and specialist and Italian-language review.
+The [restricted district dataset](../../data/district-work/san-polo.json) covers Campo San Polo and the adjacent rio, the Frari and San Rocco precinct, and the route between Campo San Stin and Rio Terà San Tomà. It includes samples from all eight editions. The east limit is the Campo San Polo neighborhood. The Rialto approach and market have their own workstream. Each record represents one edition. The publication gate in the [delivery plan](../../../docs/citywide-3d-delivery-plan.md#accuracy-standard) remains open for district coverage, accuracy audit and specialist and Italian-language review.
 
 | Edition | Candidate features | What appears in the sources |
 | --- | ---: | --- |
