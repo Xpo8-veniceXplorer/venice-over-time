@@ -35,5 +35,54 @@
       "san-stae"
     ],
     "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/boats/c1600.json",
+    "title": {
+      "en": "Boat record for c. 1600",
+      "it": "Scheda delle barche del 1600 circa"
+    },
+    "summary": {
+      "en": "The c. 1600 edition’s boats: the gondola, rowing boat and cargo boat of 1500, whose forms are supported in 1600, carried forward with their grades no better than C; mooring densities and boats under way between those counted for 1500 and c. 1729, weighted by date; no ship or galley placed; and what is left out.",
+      "it": "Le barche dell’edizione del 1600 circa: la gondola, la barca a remi e il burchio del 1500, le cui forme sono attestate nel 1600, riportati con gradi non migliori di C; densità degli ormeggi e barche in navigazione fra quelle contate per il 1500 e il 1729 circa, pesate secondo la data; nessuna nave né galea collocata; e ciò che è escluso."
+    },
+    "editions": [
+      "c1600"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "giudecca",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/period-city/campo-fixtures-c1600.json",
+    "title": {
+      "en": "Wellheads and the flagstaff in c. 1600",
+      "it": "Vere da pozzo e antenna nel 1600 circa"
+    },
+    "summary": {
+      "en": "Which of the fifteen wellheads and the San Luca flagstaff that 1500 draws from de’ Barbari’s woodcut also stand in c. 1600: all sixteen, as each footprint stays on open ground in c. 1600 and c. 1729, with the date graded C for each form and the reason.",
+      "it": "Quali delle quindici vere da pozzo e dell’antenna di San Luca che il 1500 disegna dalla xilografia di de’ Barbari stanno anche nel 1600 circa: tutte e sedici, poiché ogni impronta resta su suolo libero nel 1600 circa e nel 1729 circa, con la data graduata C per ciascuna forma e la ragione."
+    },
+    "editions": [
+      "1500",
+      "c1600"
+    ],
+    "areas": [
+      "cannaregio",
+      "castello",
+      "dorsoduro",
+      "san-marco",
+      "san-polo",
+      "santa-croce"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

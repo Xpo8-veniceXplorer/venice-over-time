@@ -19,7 +19,7 @@ import { earlySiteFeatures } from '../src/early-sites.js'
 import { giudeccaWaterTile, omittedWaterIds } from '../src/giudecca-water.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-export const cityEditions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
+export const cityEditions = ['1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
 // The block-group editions float their boats on the early lagoon's working water and the canals of their city.
 export const earlyEditions = ['c1200', 'c1346']
 export const boatEditions = [...earlyEditions, ...cityEditions]
@@ -27,7 +27,7 @@ export const boatEditions = [...earlyEditions, ...cityEditions]
 const pierEditions = ['1997', 'today']
 // Until 1913 the Arsenale is a closed state, then naval, yard: its basins hold only the vessels placed one by one,
 // never the moored boats or the boats under way.
-export const closedYardEditions = ['c1200', 'c1346', '1500', 'c1729', '1846', 'c1863', 'c1886', '1913']
+export const closedYardEditions = ['c1200', 'c1346', '1500', 'c1600', 'c1729', '1846', 'c1863', 'c1886', '1913']
 export const cityAreas = ['cannaregio', 'castello', 'dorsoduro', 'san-marco', 'san-polo', 'santa-croce', 'giudecca']
 const extent = 4096
 const zoom = 14

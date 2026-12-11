@@ -4,6 +4,7 @@ From c. 1200 to Today each edition shows still boats and ships on its water: sma
 
 - [c. 1200 and c. 1346](../early/boats-1200-1346.md)
 - [1500](boats-1500.md)
+- [c. 1600](period-city-1600.md#boats)
 - [c. 1729](boats-c1729.md)
 - [1846, c. 1863 and c. 1886](boats-1846-1886.md)
 - [1913, 1997 and Today](boats-1913-today.md)

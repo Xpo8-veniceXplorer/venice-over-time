@@ -24,6 +24,15 @@ import { santAndreaFortState } from '../src/sant-andrea-fort-evidence.js'
 import { santErasmoWorkStands, tezonGrandeId } from '../src/sant-erasmo-works-evidence.js'
 import { muranoCampanileId, muranoDonatoId, muranoDonatoStates } from '../src/murano-evidence.js'
 import { povegliaTowerEditions, povegliaTowerId, sanLazzaroStates } from '../src/minor-islands-evidence.js'
+import { Scene } from 'three'
+import maplibregl from 'maplibre-gl'
+import fixturesC1600 from '../research/data/period-city/campo-fixtures-c1600.json' with { type: 'json' }
+import { campoFixtureEvidence, campoFixtureForms, campoFixtures1500, campoFixturesFor } from '../src/campo-fixture-evidence.js'
+import { attachCampoFixtures } from '../src/campo-fixtures-1500.js'
+import boats1500 from '../research/data/boats/1500.json' with { type: 'json' }
+import boatsC1600 from '../research/data/boats/c1600.json' with { type: 'json' }
+import boatsC1729 from '../research/data/boats/c1729.json' with { type: 'json' }
+import { boatEditionIds } from '../src/boat-records.js'
 import { appearanceFor } from '../src/period-materials.js'
 import { basilicaId, dogesPalaceId, loggettaId, piazzettaColumnsId } from '../src/san-marco-models.js'
 import cutouts from '../research/data/period-city/landmark-cutouts.json' with { type: 'json' }
@@ -219,4 +228,90 @@ test('the island areas are built back from c. 1729, with Palazzo Giustinian and 
   assert.equal(featureEvidence('c1600', 'san-martino-bell-tower').attributes.date.grade, 'C')
   assert.equal(featureEvidence('1500', 'san-martino-bell-tower').attributes.date.grade, 'B')
   assert.match(featureEvidence('c1600', 'forte-sant-andrea').attributes.date.note.en, /carried back to c\. 1600/)
+})
+
+test('c. 1600 keeps the wellheads and the San Luca flagstaff of 1500 on open ground, with their date at C', () => {
+  // Every fixture of 1500 is decided once, and each one kept stands clear of every c. 1600 and c. 1729 wall.
+  const decided = [...fixturesC1600.standing, ...fixturesC1600.held.map(({ id }) => id)]
+  assert.deepEqual(decided.toSorted(), campoFixtures1500.map(({ id }) => id).toSorted())
+  const kept = campoFixturesFor('c1600')
+  assert.deepEqual(kept.map(({ id }) => id), fixturesC1600.standing)
+  assert.equal(kept.length, 16)
+  const inRing = ([px, py], ring) => {
+    let inside = false
+    for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = ring[i - 1]
+      const [bx, by] = ring[i]
+      if ((ay > py) !== (by > py) && px < ax + (bx - ax) * (py - ay) / (by - ay)) inside = !inside
+    }
+    return inside
+  }
+  const n = 2 ** 16
+  for (const fixture of kept) {
+    const [lng, lat] = fixture.coordinate
+    const half = (fixture.kind === 'wellhead' ? campoFixtureForms.wellhead.step[0] : campoFixtureForms.flagstaff.pedestal[0]) / 2
+    const corners = [[0, 0], [-half, -half], [-half, half], [half, -half], [half, half]]
+      .map(([east, north]) => [lng + east / 78100, lat + north / 111200])
+    const [x, y] = [Math.floor((lng + 180) / 360 * n), Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n)]
+    for (const at of [slot, editionSlot('c1729')]) {
+      const rings = []
+      for (const tx of [x - 1, x, x + 1]) {
+        for (const ty of [y - 1, y, y + 1]) {
+          const path = new URL(`../public/city/tiles/16/${tx}/${ty}.pbf`, import.meta.url)
+          if (!existsSync(path)) continue
+          const layer = new VectorTile(new Pbf(Uint8Array.from(readFileSync(path)))).layers.buildings
+          for (let i = 0; i < (layer?.length ?? 0); i++) {
+            const feature = layer.feature(i)
+            const { tier, first, last } = feature.properties
+            if (tier !== 'wall' || first > at || last < at) continue
+            const geometry = feature.toGeoJSON(tx, ty, 16).geometry
+            rings.push(...(geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates))
+          }
+        }
+      }
+      assert.ok(rings.length > 20, `${fixture.id}: walls around it`)
+      for (const point of corners) {
+        assert.ok(!rings.some(([outer, ...holes]) => inRing(point, outer) && !holes.some(hole => inRing(point, hole))),
+          `${fixture.id} stands inside a wall in slot ${at}`)
+      }
+    }
+    // The woodcut dates it in 1500 (B); c. 1600 carries it, so C. The other grades are those of 1500.
+    const early = campoFixtureEvidence(fixture)
+    const late = campoFixtureEvidence(fixture, 'c1600')
+    assert.equal(early.grades.date.grade, 'B')
+    assert.equal(late.grades.date.grade, 'C')
+    assert.ok(late.grades.date.reason.en && late.grades.date.reason.it)
+    for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance']) assert.deepEqual(late.grades[attribute], early.grades[attribute])
+  }
+  // The c. 1600 scene draws them, each instance naming its c. 1600 record.
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+  const scene = new Scene()
+  const remove = attachCampoFixtures(scene, 'c1600', origin, origin.meterInMercatorCoordinateUnits())
+  assert.deepEqual(scene.children.map(mesh => [mesh.name, mesh.count]),
+    [['campo-fixtures/wellhead', 15], ['campo-fixtures/pedestal', 1], ['campo-fixtures/mast', 1]])
+  assert.ok(scene.children[0].userData.campoFixtures.every(({ grades }) => grades.date.grade === 'C'))
+  remove()
+})
+
+test('c. 1600 has boats of the types in use in 1600, between the densities of 1500 and c. 1729', () => {
+  assert.ok(boatEditionIds.includes('c1600'))
+  // Every type's supported years take in 1600, and none is graded B: no view of about 1600 has been read for boats.
+  for (const [id, type] of Object.entries(boatsC1600.types)) {
+    assert.ok(type.years[0] <= 1600 && 1600 <= type.years[1], id)
+    for (const [attribute, { grade }] of Object.entries(type.grades)) assert.match(grade, /^[CD]$/, `${id} ${attribute}`)
+  }
+  // Each working density or count lies between the two neighbours', and each range takes in both of theirs.
+  for (const [rule, key] of [['moored', 'per100m'], ['underWay', 'count']]) {
+    for (const water of ['rio', 'canal', 'open']) {
+      const [early, late, own] = [boats1500, boatsC1729, boatsC1600].map(record => record[rule][water][key])
+      assert.ok(own[1] >= Math.min(early[1], late[1]) && own[1] <= Math.max(early[1], late[1]), `${rule} ${water}`)
+      assert.ok(own[0] <= Math.min(early[0], late[0]) && own[2] >= Math.max(early[2], late[2]), `${rule} ${water}`)
+    }
+  }
+  // No ship or galley is placed until a view of about 1600 is read for them.
+  assert.deepEqual(boatsC1600.berths, [])
+  assert.ok(boatsC1600.exclusions.some(({ reason }) => /c1600-boats-ships/.test(reason.en)))
+  const shipped = JSON.parse(read('public/city/boats/c1600.json'))
+  assert.equal(shipped.edition, 'c1600')
+  assert.ok(shipped.boats.length > 2000)
 })

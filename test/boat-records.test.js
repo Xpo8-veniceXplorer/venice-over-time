@@ -7,7 +7,7 @@ import { cityModelBounds } from '../src/lagoon-coverage.js'
 
 const folder = new URL('../research/data/boats/', import.meta.url)
 const editionYears = {
-  '421': 421, c540: 540, c700: 700, c840: 840, c1200: 1200, c1346: 1346, '1500': 1500,
+  '421': 421, c540: 540, c700: 700, c840: 840, c1200: 1200, c1346: 1346, '1500': 1500, c1600: 1600,
   c1729: 1729, '1846': 1846, c1863: 1863, c1886: 1886, '1913': 1913, '1997': 1997, today: 2026,
 }
 const hulls = ['flat', 'gondola', 'round', 'galley', 'ship']

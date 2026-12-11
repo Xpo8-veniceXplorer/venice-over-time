@@ -4,6 +4,7 @@ const urls = {
   c1200: new URL('../research/data/boats/c1200.json', import.meta.url),
   c1346: new URL('../research/data/boats/c1346.json', import.meta.url),
   '1500': new URL('../research/data/boats/1500.json', import.meta.url),
+  c1600: new URL('../research/data/boats/c1600.json', import.meta.url),
   c1729: new URL('../research/data/boats/c1729.json', import.meta.url),
   '1846': new URL('../research/data/boats/1846.json', import.meta.url),
   c1863: new URL('../research/data/boats/c1863.json', import.meta.url),

@@ -1,0 +1,44 @@
+{
+  "$comment": "Which of the wellheads and the flagstaff that 1500 draws from de’ Barbari’s woodcut (campo-fixtures-1500.json) also stand in c. 1600, and why. research/notes/city/period-city-1600.md#wellheads-and-the-flagstaff describes the decision.",
+  "edition": "c1600",
+  "from": "1500",
+  "rule": {
+    "en": "A fixture of 1500 stands in c. 1600 where the woodcut shows it and its footprint stays on open ground in both c. 1600 and c. 1729, from which c. 1600 is built back. Its position, footprint, height and appearance keep their 1500 grades, all C. Its date is C, as no view of about 1600 has been read for it.",
+    "it": "Un elemento del 1500 sta nel 1600 circa dove la xilografia lo mostra e la sua impronta resta su suolo libero sia nel 1600 circa sia nel 1729 circa, da cui il 1600 circa è ricostruito a ritroso. Posizione, impronta, altezza e aspetto mantengono i gradi del 1500, tutti C. La data è C, perché nessuna veduta del 1600 circa è stata letta per esso."
+  },
+  "date": {
+    "wellhead": {
+      "grade": "C",
+      "reason": {
+        "en": "The woodcut draws the wellhead standing in 1500, and its campo is still open ground there in c. 1600 and c. 1729. Public cistern wells stayed in use: the Great Council ordered them in 1322 and 1424, and the city counted about 180 public wells in 1858. No view of about 1600 has been read for it, so C.",
+        "it": "La xilografia disegna la vera in piedi nel 1500, e il suo campo vi è ancora suolo libero nel 1600 circa e nel 1729 circa. I pozzi pubblici a cisterna restarono in uso: il Maggior Consiglio li ordinò nel 1322 e nel 1424, e la città contava circa 180 pozzi pubblici nel 1858. Nessuna veduta del 1600 circa è stata letta per essa, perciò C."
+      }
+    },
+    "flagstaff": {
+      "grade": "C",
+      "reason": {
+        "en": "The woodcut draws the mast with its banner in 1500, and a pedestal with the emblems of the Carità and the painters stands in the campo today, a later replacement whose date is not recorded. The Republic let both fly their emblems here after the conspiracy of 1310, and no source read says when the right lapsed. No view of about 1600 has been read for the mast, so C.",
+        "it": "La xilografia disegna l’antenna con lo stendardo nel 1500, e oggi nel campo sta un piedistallo con gli emblemi della Carità e dei pittori, un rifacimento successivo di data non registrata. La Repubblica concesse a entrambi di issarvi i propri emblemi dopo la congiura del 1310, e nessuna fonte letta dice quando il diritto venne meno. Nessuna veduta del 1600 circa è stata letta per l’antenna, perciò C."
+      }
+    }
+  },
+  "standing": [
+    "campo-san-gallo",
+    "campo-san-fantin-west",
+    "campo-san-fantin-south",
+    "campo-san-geremia",
+    "campo-san-provolo",
+    "campo-santa-giustina",
+    "campo-santa-margherita-north",
+    "campo-santa-margherita-south",
+    "campo-santa-maria-formosa-east",
+    "campo-santa-maria-formosa-middle",
+    "campo-santa-maria-formosa-north",
+    "campo-santi-apostoli",
+    "campo-san-giacomo-dall-orio",
+    "campo-sant-aponal",
+    "campo-santa-maria-mater-domini",
+    "campo-san-luca-flagstaff"
+  ],
+  "held": []
+}

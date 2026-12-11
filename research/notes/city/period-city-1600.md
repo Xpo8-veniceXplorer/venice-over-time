@@ -22,6 +22,18 @@ The edition id is `c1600`, at slot 0.5 between 1500 and c. 1729, with mask bit 8
 - **Islands.** The five island areas are built back the same way from their dated inputs (`research/data/islands/<area>.json`): island walls, block groups and dated surfaces that first stand in c. 1729 are extended to slot 0.5, and keep their c. 1729 grades, which are C and D with no B. The build’s `islands` table decides every island event whose dates reach past 1600 and begin by 1729, other than a depiction or a record of presence (`research/data/islands/<area>-events.json`). Two are reverted. Palazzo Giustinian at Murano, rebuilt for the bishops from 1689, is left out, as in 1500. San Martino’s bell tower at Burano is the earlier tower of 1500, because Wikipedia dates the standing tower to 1703–1714 and the 2023 report calls it 18th-century. Marra (1970) calls it 16th-century, which is an open question. The other landmark models keep their c. 1729 state: San Martino, which the 2023 Patriarchate report calls late 16th-century; Santi Maria e Donato before its restoration; the Sant’Andrea fort of Visentini’s view, finished in 1570–71, whose lunette of 1646–50 neither edition draws; the Tezon Grande, standing by 1593; and Poveglia’s bell tower, carried back from the plate of 1735–38. The other events are recorded as changes that neither input draws. The Lido has no dated input before Today, so c. 1600 draws it as 1500 and c. 1729 do.
 - **Bridges.** Ordinary bridges are not drawn, an open question in the research directory.
 
+### Boats
+
+The [c. 1600 boat record](../../data/boats/c1600.json) follows the [boats method](boats-method.md).
+
+- **Types.** The gondola, rowing boat and cargo boat of the 1500 record, whose forms are supported in 1600, are carried forward with their grades no better than C. Italian Wikipedia dates the gondola’s change towards today’s form to 1600–1700 and the all-black finish to the Senate’s sumptuary decrees from 1609, so the form of about 1500 stands.
+- **Densities.** No view of about 1600 has been counted. The moored densities and the boats under way lie between those counted for 1500 on the woodcut and for c. 1729 on Canaletto’s views, weighted by date: 1600 is 100 of the 229 years between them. Each range takes in both editions’ ranges. All are graded C.
+- **Ships and galleys.** None is placed. The 1500 ship and galley forms are supported only to 1500, and the c. 1729 ones only from the 1700s, apart from the galea of 1550–1730. No view of about 1600 has been read for the vessels in the basin or the Arsenale. Arzenti’s view and Scolari’s plan are the candidates, an open question in the research directory.
+
+### Wellheads and the flagstaff
+
+c. 1600 keeps all fifteen wellheads and the San Luca flagstaff that 1500 draws from the woodcut ([decision](../../data/period-city/campo-fixtures-c1600.json), [1500 fixtures](campo-fixtures-1500.md)). Each footprint stays on open ground in both c. 1600 and c. 1729. Public cistern wells stayed in use: the city counted about 180 public wells in 1858. A pedestal with the emblems of the Carità and the painters still stands at San Luca, a later replacement. Position, footprint, height and appearance keep their 1500 grades, all C. The date falls from B to C, as no view of about 1600 has been read for them.
+
 ### Comparisons
 
 The built edition was compared by eye with the Rijksmuseum impression of Scolari’s plan (RP-P-1952-235, the Commons file at 3,840 pixels) and with Arzenti’s view (the Commons file at 3,840 pixels), at the Rialto, Piazzetta, basin and Grand Canal mouth cameras. Neither was traced or measured.
