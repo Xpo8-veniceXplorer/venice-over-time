@@ -158,7 +158,7 @@ export const copy = {
       backToEdition: 'Back to the historical edition',
       settlement: 'Conjectural houses',
       settlementOptions: { '': 'Shown at the working values', hidden: 'Hidden' },
-      settlementNote: 'Houses in pale tones, outlined in ink, are conjecture. Their number, size, height and roof are grade D. Each cluster stands on the firm ground nearest the church or excavation that locates its settlement.',
+      settlementNote: 'Houses in pale tones, outlined in ink, are conjecture. Their number, size, height and roof are grade D. Each cluster stands on the firm ground nearest the church or excavation that locates its settlement. The switch also covers the boats, ships, reed fish fences, gardens and animal pens drawn with them, grade D in number and place.',
     },
     intro:
       'Explore Venice through historical surveys, a Renaissance woodcut, and today’s map.',
@@ -324,7 +324,7 @@ export const copy = {
       backToEdition: 'Torna all’edizione storica',
       settlement: 'Case congetturali',
       settlementOptions: { '': 'Mostrate ai valori di lavoro', hidden: 'Nascoste' },
-      settlementNote: 'Le case in tinta chiara, contornate a inchiostro, sono ipotetiche. Numero, dimensioni, altezza e copertura sono di grado D. Ogni gruppo sorge sul terreno solido più vicino alla chiesa o allo scavo che localizza il suo abitato.',
+      settlementNote: 'Le case in tinta chiara, contornate a inchiostro, sono ipotetiche. Numero, dimensioni, altezza e copertura sono di grado D. Ogni gruppo sorge sul terreno solido più vicino alla chiesa o allo scavo che localizza il suo abitato. L’interruttore comprende anche barche, navi, chiusure da pesca in canne, orti e recinti per animali disegnati con le case, di grado D per numero e posizione.',
     },
     intro:
       'Esplora Venezia attraverso le mappe storiche, una xilografia rinascimentale e la cartografia attuale.',

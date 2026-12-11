@@ -3,12 +3,14 @@
 // and gable walls close the ends of the roof above the eaves. Churches, campanili and palaces
 // add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own. The conjectural houses
 // of c. 700 and c. 840 take a gable at their own pitch with overhanging eaves, in the paler tone of their
-// materials and edged in ink, and stand on the relief of those editions.
+// materials and edged in ink, and stand on the relief of those editions. Their boats and ships float on the
+// water, their reed fish fences stand in it, and their gardens and pens are fenced on the relief.
 import maplibregl from 'maplibre-gl'
 import {
   BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
 } from 'three'
 import { conjecturalTone, loadEarlyBlocks } from './early-block-groups.js'
+import { fenceTriangles, hullTriangles, rigTriangles } from './early-boats.js'
 import { gradeColors } from './grade-colors.js'
 import { periodMaterials } from './period-materials.js'
 
@@ -157,7 +159,9 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
 
 /**
  * Build the edition's roofs. From c. 1200 every house is drawn at every water level. A conjectural house whose
- * ground the model shows as marsh at high water is left out at high water.
+ * ground the model shows as marsh at high water is left out at high water, with its landing, boats and plots.
+ * The conjectural boats, ships and fish fences stand on the water, which the relief keeps level at height 0, but for
+ * the boats drawn up on the marsh at their landings, which lie on the relief.
  * @param {import('./early-block-groups.js').EarlyBlocks} blocks
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
@@ -176,6 +180,10 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
   const landmarkRoofs = new Map()
   /** @type {Map<string, Batch>} */
   const landmarkWalls = new Map()
+  /** @type {Map<string, Batch>} */
+  const craft = new Map()
+  /** @type {Map<string, Batch>} */
+  const fences = new Map()
   /** @type {number[]} */
   const ink = []
   /** @type {string[]} */
@@ -195,9 +203,32 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     return positions
   }
   for (const { geometry, properties } of blocks.parts) {
+    if (properties.conjectural && water === 'high' && properties.marsh_at_high) continue
+    if (properties.conjectural && ['boat', 'ship', 'fence', 'open-plot'].includes(properties.kind)) {
+      const owner = ids.push(String(properties.id)) - 1
+      const graded = grade && String(properties[grade + '_grade'] ?? 'D')
+      const key = graded ? 'grade-' + graded : 'conjectural-' + properties.wall
+      if (properties.kind === 'fence') {
+        add(fences, key, fenceTriangles(/** @type {GeoJSON.LineString} */ (geometry).coordinates.map(local), 0, Number(properties.height)), owner)
+        continue
+      }
+      const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0]
+      if (properties.kind === 'open-plot') {
+        // Each corner stands on the relief under it, so the fence follows a bank's slope as the draped plot does.
+        add(fences, key, fenceTriangles(ring.map(local), ground ? ring.map(point => ground([point])) : 0, Number(properties.height)), owner)
+        continue
+      }
+      const outline = ring.slice(0, -1).map(local)
+      const { hull, lines } = hullTriangles(outline, Number(properties.height))
+      if (properties.kind === 'ship') hull.push(...rigTriangles(outline, Number(properties.height), Number(properties.mast)))
+      // A boat drawn up on the marsh lies on the relief under it.
+      const rest = properties.drawn_up && ground ? ground(ring) : 0
+      add(craft, key, lift(hull, rest), owner)
+      if (!graded) ink.push(...lift(lines, rest))
+      continue
+    }
     const landmark = properties.kind === 'landmark-part'
     if (properties.kind !== 'roof-unit' && !landmark) continue
-    if (properties.conjectural && water === 'high' && properties.marsh_at_high) continue
     const owner = ids.push(String(properties.id)) - 1
     const rings = /** @type {GeoJSON.Polygon} */ (geometry).coordinates.map(ring => ring.map(local))
     const eaves = Number(properties.height)
@@ -223,7 +254,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       ? { colour: conjecturalTone(periodMaterials[key.slice(12)].baseColor), roughness: periodMaterials[key.slice(12)].roughness }
       : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
   for (const [part, meshes] of /** @type {[string, Map<string, Batch>][]} */ ([['block-roof', roofs], ['block-gable', walls],
-    ['landmark-roof', landmarkRoofs], ['landmark-gable', landmarkWalls]])) {
+    ['landmark-roof', landmarkRoofs], ['landmark-gable', landmarkWalls], ['block-craft', craft], ['block-fence', fences]])) {
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
       if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
@@ -231,7 +262,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
     }
   }
   if (ink.length) {
-    // The ridge, eaves and verges of the conjectural roofs, drawn as a sketch model is.
+    // The ridge, eaves and verges of the conjectural roofs and the gunwales of the boats, drawn as a sketch model is.
     const geometry = new BufferGeometry()
     geometry.setAttribute('position', new Float32BufferAttribute(ink, 3))
     const lines = new LineSegments(geometry, new LineBasicMaterial({ color: '#4d3d2b', transparent: true, opacity: 0.5 }))

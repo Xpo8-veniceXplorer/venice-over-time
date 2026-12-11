@@ -4,7 +4,7 @@
   "method": "research/notes/early/settlement-700-840.md",
   "generator": "scripts/early-settlement.mjs",
   "inputs": {
-    "research/data/early-settlement.json": "c7159399c965fa7b9c755a54a3fbc08a7ce2206f333af5cf831e68e5f76b679f",
+    "research/data/early-settlement.json": "52c45a2470f28d4d368f59a4fd1b2c136cbebbf6d8dd9a25c2a450e6692b42e9",
     "research/data/early-lagoon/geometry.json": "98da46c8da9556ee13b289c0fcb888bea4387dc0a89d7fc0557ab0d0e179c933",
     "earlySites": "80b5989427ea1e5cff9e1bacf145b056c53e734d1b68543490a33f7470286c8e"
   },
@@ -26,6 +26,45 @@
         30,
         40
       ]
+    },
+    "waterAndYards": {
+      "boats": {
+        "placed": 54,
+        "target": 54
+      },
+      "ships": {
+        "placed": 4,
+        "target": 4
+      },
+      "fences": {
+        "placed": 0,
+        "target": 6
+      },
+      "gardens": {
+        "placed": 64,
+        "target": 80
+      },
+      "vineyards": {
+        "placed": 0,
+        "target": 0
+      },
+      "pens": {
+        "placed": 10,
+        "target": 10
+      },
+      "shipsRange": [
+        2,
+        6
+      ],
+      "underWay": {
+        "placed": 10,
+        "target": 10,
+        "range": [
+          5,
+          15
+        ]
+      },
+      "saltPans": 0
     }
   },
   "profiles": {
@@ -898,6 +937,349 @@
       }
     }
   },
+  "waterYards": {
+    "boat": {
+      "note": {
+        "en": "One small boat for every one to two households drawn, one for every one and a half as the working value: the land-and-water theme’s count of small boats moored at house landings, and the synthesis’s “small boats moored at most houses”. Calaon and Dorigo both have every house on the water with its own landing.",
+        "it": "Una piccola barca ogni uno o due nuclei familiari disegnati, una ogni uno e mezzo come valore di lavoro: è il numero di barche ormeggiate agli approdi delle case del tema su terre e acque, e le «piccole barche ormeggiate presso la maggior parte delle case» della sintesi. Per Calaon e per Dorigo ogni casa stava sull’acqua con il proprio approdo."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "Each boat lies alongside the landing of a conjectural house, or across its head, wholly on open water or tidal flat at the working level. A landing takes a second boat on its other side only while the nucleus still needs boats. A landing that faces marsh has its boat drawn up on the marsh beside it, as boats were left at low water.",
+          "it": "Ogni barca è ormeggiata lungo l’approdo di una casa congetturale, o di traverso alla sua testata, interamente su acqua aperta o velma al livello di riferimento. Un approdo riceve una seconda barca sull’altro lato solo se il nucleo ne richiede ancora. Un approdo rivolto a una barena ha la sua barca tirata in secco sulla barena accanto, come si lasciavano le barche con la bassa marea."
+        },
+        "footprint": {
+          "en": "Two kinds, half each, as the visual-references theme gives for c. 700 and c. 840: logboats and flat plank boats. The footprint is graded D because the plank boat’s size is inferred; the logboat’s is C. The oak logboat of the first half of the 9th century from the Piave, 6.40 m long and 0.62–0.70 m wide (A for the find, C for its use in the lagoon), drawn at 6.4 × 0.7 m with 0.3 m of freeboard (D). The flat-bottomed plank boat is known from a 6th–7th-century fragment of 2.50 × 0.80 m at Sant’Erasmo. The theme infers 6–10 × 1.2–1.8 m for the whole boat; it is drawn at the low end, 7 × 1.4 m, with 0.4 m of freeboard (D).",
+          "it": "Due tipi, metà ciascuno, come indica il tema dei riferimenti visivi per il 700 e l’840 circa: piroghe monossili e barche piatte in tavole. La sagoma ha grado D perché la misura della barca in tavole è dedotta; quella della piroga è di grado C. La piroga di rovere della prima metà del IX secolo dal Piave, lunga 6,40 m e larga 0,62–0,70 m (A per il reperto, C per l’uso in laguna), disegnata di 6,4 × 0,7 m con 0,3 m di bordo libero (D). La barca a fondo piatto in tavole è nota da un frammento del VI–VII secolo di 2,50 × 0,80 m a Sant’Erasmo. Il tema ne deduce 6–10 × 1,2–1,8 m per l’intera barca; è disegnata al limite inferiore, 7 × 1,4 m, con 0,4 m di bordo libero (D)."
+        },
+        "height": {
+          "en": "Freeboard of 0.3 m for the logboat and 0.4 m for the plank boat above the water; no hull side survives to its full height (D).",
+          "it": "Bordo libero di 0,3 m per la piroga e di 0,4 m per la barca in tavole sopra l’acqua; nessuna fiancata si conserva per l’intera altezza (D)."
+        },
+        "appearance": {
+          "en": "Bare timber: oak for the logboat, a spruce bottom for the plank boat (C for the material). No paint or pigment is known, so the colour is D.",
+          "it": "Legno nudo: rovere per la piroga, fondo di abete per la barca in tavole (C per il materiale). Non si conosce alcuna pittura o pigmento, perciò il colore è di grado D."
+        },
+        "date": {
+          "en": "Most Po valley logboats with laboratory dates fall in the 6th–12th century, the Piave boat in the first half of the 9th; the Sant’Erasmo plank boat is of the 6th–7th century (C).",
+          "it": "La maggior parte delle piroghe padane con datazione di laboratorio cade tra VI e XII secolo, quella del Piave nella prima metà del IX; la barca in tavole di Sant’Erasmo è del VI–VII secolo (C)."
+        }
+      },
+      "sources": [
+        "pre1000-land-water",
+        "pre1000-visual-references",
+        "medas-2008",
+        "medas-lezziero-2009",
+        "synthesis-pre1000",
+        "pre1000-houses"
+      ]
+    },
+    "boat-under-way": {
+      "note": {
+        "en": "Torcello at c. 700: 5–15 small boats under way, the land-and-water theme’s count; it gives none for the Rialto group at this date.",
+        "it": "Torcello nel 700 circa: 5–15 piccole barche in navigazione, il numero del tema su terre e acque; per il gruppo di Rialto a questa data non ne indica."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "On channels and tidal flats within 400 m of the nuclei, 8–20 m off a bank and at least 2 m clear of it, heading along the bank, 40 m or more apart. Only small boats cross the flats.",
+          "it": "Su canali e velme entro 400 m dai nuclei, a 8–20 m da una riva e ad almeno 2 m da essa, con la prua lungo la riva, ad almeno 40 m l’una dall’altra. Solo le piccole barche attraversano le velme."
+        },
+        "footprint": {
+          "en": "Two kinds, half each, as the visual-references theme gives for c. 700 and c. 840: logboats and flat plank boats. The footprint is graded D because the plank boat’s size is inferred; the logboat’s is C. The oak logboat of the first half of the 9th century from the Piave, 6.40 m long and 0.62–0.70 m wide (A for the find, C for its use in the lagoon), drawn at 6.4 × 0.7 m with 0.3 m of freeboard (D). The flat-bottomed plank boat is known from a 6th–7th-century fragment of 2.50 × 0.80 m at Sant’Erasmo. The theme infers 6–10 × 1.2–1.8 m for the whole boat; it is drawn at the low end, 7 × 1.4 m, with 0.4 m of freeboard (D).",
+          "it": "Due tipi, metà ciascuno, come indica il tema dei riferimenti visivi per il 700 e l’840 circa: piroghe monossili e barche piatte in tavole. La sagoma ha grado D perché la misura della barca in tavole è dedotta; quella della piroga è di grado C. La piroga di rovere della prima metà del IX secolo dal Piave, lunga 6,40 m e larga 0,62–0,70 m (A per il reperto, C per l’uso in laguna), disegnata di 6,4 × 0,7 m con 0,3 m di bordo libero (D). La barca a fondo piatto in tavole è nota da un frammento del VI–VII secolo di 2,50 × 0,80 m a Sant’Erasmo. Il tema ne deduce 6–10 × 1,2–1,8 m per l’intera barca; è disegnata al limite inferiore, 7 × 1,4 m, con 0,4 m di bordo libero (D)."
+        },
+        "height": {
+          "en": "Freeboard of 0.3 m for the logboat and 0.4 m for the plank boat above the water; no hull side survives to its full height (D).",
+          "it": "Bordo libero di 0,3 m per la piroga e di 0,4 m per la barca in tavole sopra l’acqua; nessuna fiancata si conserva per l’intera altezza (D)."
+        },
+        "appearance": {
+          "en": "Bare timber: oak for the logboat, a spruce bottom for the plank boat (C for the material). No paint or pigment is known, so the colour is D.",
+          "it": "Legno nudo: rovere per la piroga, fondo di abete per la barca in tavole (C per il materiale). Non si conosce alcuna pittura o pigmento, perciò il colore è di grado D."
+        },
+        "date": {
+          "en": "Most Po valley logboats with laboratory dates fall in the 6th–12th century, the Piave boat in the first half of the 9th; the Sant’Erasmo plank boat is of the 6th–7th century (C).",
+          "it": "La maggior parte delle piroghe padane con datazione di laboratorio cade tra VI e XII secolo, quella del Piave nella prima metà del IX; la barca in tavole di Sant’Erasmo è del VI–VII secolo (C)."
+        }
+      },
+      "sources": [
+        "pre1000-land-water",
+        "pre1000-visual-references",
+        "medas-2008",
+        "medas-lezziero-2009",
+        "housley-2004"
+      ]
+    },
+    "ship": {
+      "note": {
+        "en": "At c. 700, 2–6 small and medium merchant ships of 10–16 m at the Torcello quay, and no galleys.",
+        "it": "Nel 700 circa, 2–6 navi mercantili piccole e medie di 10–16 m alla banchina di Torcello, e nessuna galea."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "C",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "Moored along a deep channel, never in a small creek, as near the nucleus as the water allows. Ships keep to channels deep enough for them.",
+          "it": "Ormeggiate lungo un canale profondo, mai in un rio minore, il più vicino al nucleo che l’acqua consenta. Le navi restano nei canali abbastanza profondi."
+        },
+        "size": {
+          "en": "A small coaster of 11 × 3.6 m and a merchant ship of 15 × 4.4 m, after the 7th–10th-century wrecks of Yenikapı, Bozburun and Serçe Limanı (C by comparison).",
+          "it": "Una piccola nave da cabotaggio di 11 × 3,6 m e una nave mercantile di 15 × 4,4 m, sul modello dei relitti del VII–X secolo di Yenikapı, Bozburun e Serçe Limanı (C per confronto)."
+        },
+        "height": {
+          "en": "Freeboard of 1.0 and 1.3 m and a single mast with its yard across, drawn schematically after the square-sailed ships of the Classe mosaic; no sail is set (D). The Padovetere barge’s freeboard of about 0.9 m is the nearest measured value.",
+          "it": "Bordo libero di 1,0 e 1,3 m e un solo albero con il pennone di traverso, disegnati in modo schematico sulle navi a vela quadra del mosaico di Classe; nessuna vela è spiegata (D). Il bordo libero di circa 0,9 m della chiatta di Padovetere è il valore misurato più vicino."
+        },
+        "appearance": {
+          "en": "Bare timber (C for the material); the colour is D.",
+          "it": "Legno nudo (C per il materiale); il colore è di grado D."
+        },
+        "date": {
+          "en": "Ships of these types are dated by their wrecks to the 7th–11th century; John the Deacon has sixty Venetian ships sail for Taranto about 840 (C).",
+          "it": "Navi di questi tipi sono datate dai relitti tra VII e XI secolo; secondo Giovanni Diacono sessanta navi veneziane salparono per Taranto intorno all’840 (C)."
+        },
+        "footprint": {
+          "en": "A small coaster of 11 × 3.6 m and a merchant ship of 15 × 4.4 m, after the 7th–10th-century wrecks of Yenikapı, Bozburun and Serçe Limanı (C by comparison).",
+          "it": "Una piccola nave da cabotaggio di 11 × 3,6 m e una nave mercantile di 15 × 4,4 m, sul modello dei relitti del VII–X secolo di Yenikapı, Bozburun e Serçe Limanı (C per confronto)."
+        }
+      },
+      "sources": [
+        "pre1000-land-water",
+        "pre1000-visual-references",
+        "pulak-2015",
+        "john-deacon",
+        "housley-2004"
+      ]
+    },
+    "fence": {
+      "note": {
+        "en": "One reed fish fence for every 15 households drawn (10–30). No count survives before 1000: the doge’s fishermen are named in 819, the people of the lagoon lived on fish in Cassiodorus, and the Poveglia lease of 996 names five fishing waters, each closed with fences. The rate gives several fences on the flats round each larger nucleus.",
+        "it": "Una chiusura da pesca in canne ogni 15 nuclei familiari disegnati (10–30). Prima del 1000 non si conserva alcun numero: i pescatori del doge sono nominati nell’819, secondo Cassiodoro la gente della laguna viveva di pesce, e la concessione di Poveglia del 996 nomina cinque acque da pesca, ciascuna chiusa da graticci. Il rapporto dà alcune chiusure sulle velme intorno a ogni nucleo maggiore."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "D",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "On the tidal flat near a nucleus, 4–8 m off a marsh or island edge and up to 150 m beyond the houses’ reach, at least 6 m from any landing or boat. Never in a channel and never across one: the fence stands wholly on flat that the working level covers.",
+          "it": "Sulla velma vicino a un nucleo, a 4–8 m dal margine di una barena o di un’isola e fino a 150 m oltre il raggio delle case, ad almeno 6 m da ogni approdo o barca. Mai in un canale e mai di traverso: il graticcio sta interamente sulla velma coperta al livello di riferimento."
+        },
+        "footprint": {
+          "en": "A straight run of 30, 45 or 60 m along the edge, the length of a creek mouth or a short stretch of marsh edge. No early length is recorded.",
+          "it": "Un tratto rettilineo di 30, 45 o 60 m lungo il margine, la larghezza di una bocca di ghebo o un breve tratto di barena. Non è registrata alcuna lunghezza antica."
+        },
+        "height": {
+          "en": "Reeds set upright and close, about 1.2 m above the bed (1.0–1.5 m), so about 0.9 m above the water at the working level, where the flats lie about 0.25 m under water.",
+          "it": "Canne infisse diritte e fitte, alte circa 1,2 m sul fondo (1,0–1,5 m), quindi circa 0,9 m sopra l’acqua al livello di riferimento, che copre le velme di circa 0,25 m."
+        },
+        "appearance": {
+          "en": "Lagoon reed (C for the material, from the grisiole of the later documents and Carpaccio’s long reed fences); the colour is D.",
+          "it": "Canna di laguna (C per il materiale, dalle grisiole dei documenti più tardi e dai lunghi graticci di canne del Carpaccio); il colore è di grado D."
+        },
+        "date": {
+          "en": "The type is known from documents of 996 and after and from later practice (C for the type). Its use at c. 700 and c. 840 is inferred from the fishermen of 819 (D).",
+          "it": "Il tipo è noto da documenti dal 996 in poi e dalla pratica successiva (C per il tipo). Il suo uso nel 700 e nell’840 circa è dedotto dai pescatori dell’819 (D)."
+        }
+      },
+      "sources": [
+        "pre1000-land-water",
+        "pre1000-visual-references",
+        "zug-tucci-1992"
+      ]
+    },
+    "garden": {
+      "note": {
+        "en": "One garden or orchard plot behind each household drawn, the top of the theme’s “one per house or per few houses”. At c. 840 this keeps gardens, vines and pens near the 1–3% of the Rialto group’s ground that the land-use shares derive.",
+        "it": "Un orto o frutteto dietro ogni nucleo familiare disegnato, il valore più alto di «uno per casa o per poche case» del tema. Nell’840 circa ciò mantiene orti, vigne e recinti vicino all’1–3% del suolo del gruppo di Rialto che le quote d’uso del suolo ricavano."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "Behind its house, beyond the sheds, on firm ground of the nucleus, as in the estate cluster of the houses theme: a house on the water, a court behind, gardens beyond.",
+          "it": "Dietro la sua casa, oltre le tettoie, sul terreno solido del nucleo, come nel gruppo a corte del tema sulle case: la casa sull’acqua, la corte dietro, gli orti oltre."
+        },
+        "footprint": {
+          "en": "Garden or vineyard plots of 5–15 m a side lay next to the houses (D), drawn 8, 10 or 12 m wide and 10, 12 or 14 m deep.",
+          "it": "Accanto alle case stavano orti o vigne di 5–15 m di lato (D), disegnati larghi 8, 10 o 12 m e profondi 10, 12 o 14 m."
+        },
+        "height": {
+          "en": "A wattle fence about 1 m high round each plot: wattle or plank fences marked plot edges (C), the height is D.",
+          "it": "Un graticcio di vimini alto circa 1 m intorno a ogni lotto: graticci o tavole segnavano i limiti dei lotti (C), l’altezza è di grado D."
+        },
+        "appearance": {
+          "en": "Garden ground with fruit trees and vines is shown as a tint; peach, plum and vine are found by the houses at Torcello and Olivolo (A for presence). The colour is D.",
+          "it": "Il terreno a orto con alberi da frutto e viti è reso con una tinta; pesco, susino e vite sono attestati presso le case a Torcello e a Olivolo (A per la presenza). Il colore è di grado D."
+        },
+        "date": {
+          "en": "Gardens behind the houses round the ducal centre, San Zaccaria and Olivolo at c. 840, and garden patches at the dated reclamation sites at c. 700 (C).",
+          "it": "Orti dietro le case intorno al centro ducale, a San Zaccaria e a Olivolo nell’840 circa, e orti presso le aree di bonifica datate nel 700 circa (C)."
+        }
+      },
+      "sources": [
+        "pre1000-land-water",
+        "pre1000-houses",
+        "pre1000-visual-references"
+      ]
+    },
+    "vineyard": {
+      "note": {
+        "en": "Orso’s will of 853 names a house with vineyards enclosed by walls at San Lorenzo (B for 853); that they stood thirteen years earlier is inferred (C).",
+        "it": "Il testamento di Orso dell’853 nomina a San Lorenzo una casa con vigne cinte da muri (B per l’853); che esistessero tredici anni prima è dedotto (C)."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "D",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "Behind the San Lorenzo houses, on firm ground of the nucleus.",
+          "it": "Dietro le case di San Lorenzo, sul terreno solido del nucleo."
+        },
+        "footprint": {
+          "en": "One walled vineyard of 20 × 30 m stands for the vineyards of the will; their size is not given (D).",
+          "it": "Una vigna cinta da muro di 20 × 30 m rappresenta le vigne del testamento, la cui estensione non è indicata (D)."
+        },
+        "height": {
+          "en": "A wall about 1.2 m high of reused brick (D); the will says only that the vineyards were enclosed by walls.",
+          "it": "Un muro alto circa 1,2 m di laterizi di reimpiego (D); il testamento dice soltanto che le vigne erano cinte da muri."
+        },
+        "appearance": {
+          "en": "Vine rows are shown as a tint inside the wall. Neither the wall’s material nor any colour is recorded (D).",
+          "it": "I filari sono resi con una tinta entro il muro. Né il materiale del muro né alcun colore sono documentati (D)."
+        },
+        "date": {
+          "en": "Orso’s will of 853 names a house with vineyards enclosed by walls at San Lorenzo (B for 853); that they stood thirteen years earlier is inferred (C).",
+          "it": "Il testamento di Orso dell’853 nomina a San Lorenzo una casa con vigne cinte da muri (B per l’853); che esistessero tredici anni prima è dedotto (C)."
+        }
+      },
+      "sources": [
+        "saame-venezia-5",
+        "pre1000-land-water",
+        "pre1000-houses"
+      ]
+    },
+    "pen": {
+      "note": {
+        "en": "One stock pen for every 8 households drawn (5–15). The Ca’ Vendramin bones show sheep and goats kept near the house for milk and wool (C), and Forti proposes pigs among the vines (C); no count of animals or pens survives.",
+        "it": "Un recinto per gli animali ogni 8 nuclei familiari disegnati (5–15). Le ossa di Ca’ Vendramin mostrano pecore e capre tenute presso la casa per latte e lana (C), e Forti propone maiali tra le viti (C); non si conserva alcun numero di animali o di recinti."
+      },
+      "grades": {
+        "position": "D",
+        "footprint": "D",
+        "height": "D",
+        "roof": "N",
+        "appearance": "D",
+        "date": "C",
+        "material": "C",
+        "colour": "D"
+      },
+      "reasoning": {
+        "roof": {
+          "en": "",
+          "it": ""
+        },
+        "position": {
+          "en": "Behind its house on firm ground of the nucleus, beyond the garden where there is room, as on the reclaimed fringes where pens stood.",
+          "it": "Dietro la sua casa sul terreno solido del nucleo, oltre l’orto se c’è spazio, come sui margini bonificati dove stavano i recinti."
+        },
+        "footprint": {
+          "en": "6 × 8 m, room for a few sheep, goats or pigs of one household (D).",
+          "it": "6 × 8 m, lo spazio per poche pecore, capre o maiali di un nucleo familiare (D)."
+        },
+        "height": {
+          "en": "A fence of vertical stakes without horizontal ties, as at Palazzo Priuli Manfrin, 892–1152 (A for the form there), drawn 1.1 m high (D).",
+          "it": "Un recinto di pali verticali senza traverse, come a Palazzo Priuli Manfrin, 892–1152 (A per la forma in quel sito), disegnato alto 1,1 m (D)."
+        },
+        "appearance": {
+          "en": "Trampled, dunged ground inside bare timber stakes (C for the material); the colour is D.",
+          "it": "Terreno calpestato e concimato entro pali di legno nudo (C per il materiale); il colore è di grado D."
+        },
+        "date": {
+          "en": "Animals kept by the house in the 7th–9th century at Ca’ Vendramin (C); the Manfrin pen is later, 892–1152.",
+          "it": "Animali tenuti presso la casa nel VII–IX secolo a Ca’ Vendramin (C); il recinto di Manfrin è più tardo, 892–1152."
+        }
+      },
+      "sources": [
+        "fecchio-2023",
+        "rossi-2023",
+        "pre1000-followups",
+        "pre1000-land-water"
+      ]
+    }
+  },
   "sources": {
     "calaon-2006": {
       "title": "Diego Calaon, Prima di Venezia, doctoral thesis (2006)",
@@ -915,6 +1297,10 @@
       "title": "c. 700 and c. 840 · From scattered islands to Rivoalto",
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/early-700-840.md"
     },
+    "fecchio-2023": {
+      "title": "M. Fecchio, ‘La risorsa animale agli albori di Venezia urbana. I resti faunistici altomedievali dello scavo di Ca’ Vendramin Calergi’ (2023)",
+      "url": "https://hdl.handle.net/11577/3499594"
+    },
     "gliozzo-2025": {
       "title": "Elisabetta Gliozzo, Margherita Ferri and Elisa Braschi, Archaeological and Anthropological Sciences (2025)",
       "url": "https://doi.org/10.1007/s12520-025-02317-0"
@@ -923,9 +1309,17 @@
       "title": "Wikinger Museum Haithabu, ‘Haus 1’",
       "url": "https://haithabu.de/de/haus-1-herberge_copy"
     },
+    "housley-2004": {
+      "title": "Housley, Ammerman and McClennen, ‘That sinking feeling’ (2004)",
+      "url": "https://repository.royalholloway.ac.uk/file/3f95bce6-3672-f586-14f6-db35113d5cee/8/ThatSinkingFeeling.pdf"
+    },
     "itwiki-san-lorenzo": {
       "title": "Italian Wikipedia, ‘Chiesa di San Lorenzo (Venezia)’",
       "url": "https://it.wikipedia.org/wiki/Chiesa_di_San_Lorenzo_(Venezia)"
+    },
+    "john-deacon": {
+      "title": "Giovanni Monticolo (ed.), Cronache veneziane antichissime I (1890): John the Deacon",
+      "url": "https://archive.org/details/cronachevenezian00mont"
     },
     "lagoon-geometry": {
       "title": "Early lagoon landforms (generated terrain)",
@@ -935,6 +1329,14 @@
       "title": "Meadows et al., ‘Keeping the sea out: early medieval structures at Ca’ Foscari University, Venice’, Radiocarbon (2012)",
       "url": "https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D"
     },
+    "medas-2008": {
+      "title": "S. Medas, ‘Rinvenimento di una piroga monossile altomedievale nel fiume Piave in territorio di Ponte di Piave (Treviso)’ (2008)",
+      "url": "https://hdl.handle.net/11585/846888"
+    },
+    "medas-lezziero-2009": {
+      "title": "S. Medas and A. Lezziero, ‘Relitto altomedievale di barca a fondo piatto rinvenuto nel canale Passaora, Isola di Sant’Erasmo’ (2009)",
+      "url": "https://hdl.handle.net/11585/846843"
+    },
     "pactum-lotharii-840": {
       "title": "Josip Banić (ed.), Pactum Lotharii (840), Fontes Istrie medievalis 2, 840_PL",
       "url": "https://fontesistrie.eu/840_PL"
@@ -942,6 +1344,10 @@
     "percivaldi-2024": {
       "title": "Percivaldi, ‘Archeologia: Venezia, in piazza San Marco scheletri altomedievali sepolti nella perduta chiesa di San Geminiano’, Storie & Archeostorie (2024)",
       "url": "https://storiearcheostorie.com/2024/02/21/archeologia-venezia-in-piazza-san-marco-scheletri-altomedievali-sepolti-nella-perduta-chiesa-di-san-geminiano/"
+    },
+    "pre1000-followups": {
+      "title": "Follow-ups to the first-wave gaps and the newest work, 2018–2026",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/followups-and-recent.md"
     },
     "pre1000-houses": {
       "title": "Ordinary buildings and how they were built, 6th to 11th century",
@@ -951,6 +1357,10 @@
       "title": "The islands of the Rialto archipelago: where dry ground lay, c. 700 to c. 1000",
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/island-geography.md"
     },
+    "pre1000-land-water": {
+      "title": "Land and water between the early settlements, 6th century to c. 1100",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/land-and-water-use.md"
+    },
     "pre1000-northern-lagoon": {
       "title": "Settlement in the northern lagoon and on the north-east coast, 5th century to c. 1100",
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/northern-lagoon.md"
@@ -958,6 +1368,18 @@
     "pre1000-rialto-archaeology": {
       "title": "Archaeology of the Rialto archipelago, 5th century to c. 1100",
       "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/rialto-archaeology.md"
+    },
+    "pre1000-visual-references": {
+      "title": "Visual references for the lagoon before 1000",
+      "url": "https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/research/notes/early/pre1000/visual-references.md"
+    },
+    "pulak-2015": {
+      "title": "Cemal Pulak, Rebecca Ingram and Michael Jones, ‘Eight Byzantine shipwrecks from the Theodosian Harbour excavations at Yenikapı in Istanbul’ (2015)",
+      "url": "https://doi.org/10.1111/1095-9270.12083"
+    },
+    "rossi-2023": {
+      "title": "Rossi et al., ‘Palazzo Priuli Manfrin a Cannaregio: nuovi dati per la prima Venezia’, Archeologia Veneta XLVI (2023)",
+      "url": "https://doi.org/10.5281/zenodo.10643179"
     },
     "saame-venezia-5": {
       "title": "SAAME, Documenti veneziani, Venezia 5 (will of Bishop Orso, 853)",
@@ -982,17 +1404,21 @@
     "torcello-scavata-2": {
       "title": "Diego Calaon, Camilla Sainati and Anita Granzo, ‘La sequenza e le fasi archeologiche dello scavo’, in Calaon, Zendri and Biscontin (eds), Torcello scavata 2 (2014)",
       "url": "https://iris.unive.it/retrieve/handle/10278/3715411/167068/Torcello%20scavata%202_Cap_2_3_Calaon_Sainati_Granzo.pdf"
+    },
+    "zug-tucci-1992": {
+      "title": "Hannelore Zug Tucci, ‘Pesca e caccia in laguna’, in Storia di Venezia I (Treccani, 1992)",
+      "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/"
     }
   },
   "documented": {},
   "features": [
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.4342]},"properties":{"id":"c700-settlement-san-geminiano","kind":"block-group","setting":"san-geminiano","area":"rivoalto","conjectural":true,"households":10,"households_target":10,"households_range":[5,15],"huts":0,"buildings":13,"buildings_target":13,"landings":10,"extent_ha":1.3,"extent_target_ha":1.3,"extent_range_ha":[1,2],"density_per_ha":7.7,"roofed_share_pct":3.9,"reach_m":130,"facing_marsh":13,"inland":0,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.345497,45.437292]},"properties":{"id":"c700-settlement-san-lorenzo","kind":"block-group","setting":"san-lorenzo","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.3,"reach_m":22,"facing_marsh":0,"inland":1,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.35986,45.43454]},"properties":{"id":"c700-settlement-olivolo","kind":"block-group","setting":"olivolo","area":"rivoalto","conjectural":true,"households":25,"households_target":25,"households_range":[15,35],"huts":0,"buildings":31,"buildings_target":31,"landings":15,"extent_ha":4.16,"extent_target_ha":3.3,"extent_range_ha":[2.5,5],"density_per_ha":6,"roofed_share_pct":3.1,"reach_m":130,"facing_marsh":29,"inland":2,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3266,45.4345]},"properties":{"id":"c700-settlement-ca-foscari","kind":"block-group","setting":"ca-foscari","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":2,"buildings_target":2,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":4.6,"reach_m":41,"facing_marsh":0,"inland":0,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.439]},"properties":{"id":"c700-settlement-malibran","kind":"block-group","setting":"malibran","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.3,"reach_m":22,"facing_marsh":0,"inland":1,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.33617,45.43309]},"properties":{"id":"c700-settlement-san-moise-ex-cinema","kind":"block-group","setting":"san-moise-ex-cinema","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":2,"buildings_target":2,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":4.6,"reach_m":122,"facing_marsh":2,"inland":0,"marsh_at_high":0}},
-    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.41935,45.49858]},"properties":{"id":"c700-settlement-torcello","kind":"block-group","setting":"torcello","area":"northern-lagoon","conjectural":true,"households":45,"households_target":45,"households_range":[30,60],"huts":0,"buildings":56,"buildings_target":56,"landings":26,"extent_ha":3,"extent_target_ha":3,"extent_range_ha":[2,4],"density_per_ha":15,"roofed_share_pct":7.2,"reach_m":103,"facing_marsh":54,"inland":2,"marsh_at_high":56}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.4342]},"properties":{"id":"c700-settlement-san-geminiano","kind":"block-group","setting":"san-geminiano","area":"rivoalto","conjectural":true,"households":10,"households_target":10,"households_range":[5,15],"huts":0,"buildings":13,"buildings_target":13,"landings":10,"extent_ha":1.3,"extent_target_ha":1.3,"extent_range_ha":[1,2],"density_per_ha":7.7,"roofed_share_pct":3.9,"reach_m":130,"facing_marsh":13,"inland":0,"marsh_at_high":0,"boats":7,"boats_target":7,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":1,"gardens":10,"gardens_target":10,"vineyards":0,"vineyards_target":0,"pens":1,"pens_target":1}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.345497,45.437292]},"properties":{"id":"c700-settlement-san-lorenzo","kind":"block-group","setting":"san-lorenzo","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.3,"reach_m":22,"facing_marsh":0,"inland":1,"marsh_at_high":0,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.35986,45.43454]},"properties":{"id":"c700-settlement-olivolo","kind":"block-group","setting":"olivolo","area":"rivoalto","conjectural":true,"households":25,"households_target":25,"households_range":[15,35],"huts":0,"buildings":31,"buildings_target":31,"landings":15,"extent_ha":4.16,"extent_target_ha":3.3,"extent_range_ha":[2.5,5],"density_per_ha":6,"roofed_share_pct":3.1,"reach_m":130,"facing_marsh":29,"inland":2,"marsh_at_high":0,"boats":17,"boats_target":17,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":2,"gardens":25,"gardens_target":25,"vineyards":0,"vineyards_target":0,"pens":3,"pens_target":3}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3266,45.4345]},"properties":{"id":"c700-settlement-ca-foscari","kind":"block-group","setting":"ca-foscari","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":2,"buildings_target":2,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":4.6,"reach_m":41,"facing_marsh":0,"inland":0,"marsh_at_high":0,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.3378,45.439]},"properties":{"id":"c700-settlement-malibran","kind":"block-group","setting":"malibran","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":1,"buildings":1,"buildings_target":1,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":2.3,"reach_m":22,"facing_marsh":0,"inland":1,"marsh_at_high":0,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.33617,45.43309]},"properties":{"id":"c700-settlement-san-moise-ex-cinema","kind":"block-group","setting":"san-moise-ex-cinema","area":"rivoalto","conjectural":true,"households":0,"households_target":0,"households_range":[0,0],"huts":2,"buildings":2,"buildings_target":2,"landings":0,"extent_ha":0.09,"extent_target_ha":0.09,"extent_range_ha":[0.03,0.15],"density_per_ha":0,"roofed_share_pct":4.6,"reach_m":122,"facing_marsh":2,"inland":0,"marsh_at_high":0,"boats":0,"boats_target":0,"ships":0,"ships_target":0,"under_way":0,"fences":0,"fences_target":0,"gardens":0,"gardens_target":0,"vineyards":0,"vineyards_target":0,"pens":0,"pens_target":0}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[12.41935,45.49858]},"properties":{"id":"c700-settlement-torcello","kind":"block-group","setting":"torcello","area":"northern-lagoon","conjectural":true,"households":45,"households_target":45,"households_range":[30,60],"huts":0,"buildings":56,"buildings_target":56,"landings":26,"extent_ha":3,"extent_target_ha":3,"extent_range_ha":[2,4],"density_per_ha":15,"roofed_share_pct":7.2,"reach_m":103,"facing_marsh":54,"inland":2,"marsh_at_high":56,"boats":30,"boats_target":30,"ships":4,"ships_target":4,"under_way":10,"fences":0,"fences_target":3,"gardens":29,"gardens_target":45,"vineyards":0,"vineyards_target":0,"pens":6,"pens_target":6}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3372178,45.4344389],[12.3373052,45.4344012],[12.3373421,45.4344434],[12.3372547,45.434481],[12.3372178,45.4344389]]]},"properties":{"id":"c700-san-geminiano-house-001","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":1,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":121.5,"width":5.5,"length":8,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.338405,45.4339889],[12.3382933,45.434033],[12.3382619,45.4339938],[12.3383737,45.4339497],[12.338405,45.4339889]]]},"properties":{"id":"c700-san-geminiano-house-002","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"house","household":2,"wall":"wattle-and-daub","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.4,"ridge":119.3,"width":5,"length":10,"row":1,"conjectural":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3381545,45.4340799],[12.3380874,45.4341063],[12.3380655,45.4340789],[12.3381325,45.4340525],[12.3381545,45.4340799]]]},"properties":{"id":"c700-san-geminiano-shed-001","kind":"roof-unit","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","building":"shed","household":2,"wall":"timber","roof":"reed-thatch","pitch":50,"overhang":0.4,"storeys":1,"height":2.2,"ridge":119.3,"width":3.5,"length":6,"row":3,"conjectural":true}},
@@ -1149,6 +1575,148 @@
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.420237,45.4984365],[12.4201859,45.4984338],[12.420188,45.4984141],[12.4202391,45.4984168],[12.420237,45.4984365]]]},"properties":{"id":"c700-torcello-landing-023","kind":"landing","block_id":"c700-settlement-torcello","setting":"torcello","house":"c700-torcello-house-034","wall":"timber","height":0.4,"ridge":85.8,"conjectural":true,"marsh_at_high":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4174251,45.4980273],[12.4174681,45.4980077],[12.4174834,45.4980242],[12.4174405,45.4980439],[12.4174251,45.4980273]]]},"properties":{"id":"c700-torcello-landing-024","kind":"landing","block_id":"c700-settlement-torcello","setting":"torcello","house":"c700-torcello-house-037","wall":"timber","height":0.4,"ridge":123.1,"conjectural":true,"marsh_at_high":true}},
     {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4197435,45.4991503],[12.419728,45.499116],[12.4197549,45.49911],[12.4197704,45.4991443],[12.4197435,45.4991503]]]},"properties":{"id":"c700-torcello-landing-025","kind":"landing","block_id":"c700-settlement-torcello","setting":"torcello","house":"c700-torcello-house-040","wall":"timber","height":0.4,"ridge":17.6,"conjectural":true,"marsh_at_high":true}},
-    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4186244,45.4990052],[12.4186545,45.4989761],[12.4186773,45.4989877],[12.4186472,45.4990168],[12.4186244,45.4990052]]]},"properties":{"id":"c700-torcello-landing-026","kind":"landing","block_id":"c700-settlement-torcello","setting":"torcello","house":"c700-torcello-house-041","wall":"timber","height":0.4,"ridge":144,"conjectural":true,"marsh_at_high":true}}
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4186244,45.4990052],[12.4186545,45.4989761],[12.4186773,45.4989877],[12.4186472,45.4990168],[12.4186244,45.4990052]]]},"properties":{"id":"c700-torcello-landing-026","kind":"landing","block_id":"c700-settlement-torcello","setting":"torcello","house":"c700-torcello-house-041","wall":"timber","height":0.4,"ridge":144,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373296,45.4343775],[12.3374825,45.4343116],[12.3375362,45.434373],[12.3373832,45.4344388],[12.3373296,45.4343775]]]},"properties":{"id":"c700-san-geminiano-garden-001","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":1,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3375111,45.4343099],[12.3375984,45.4342723],[12.3376387,45.4343182],[12.3375513,45.4343559],[12.3375111,45.4343099]]]},"properties":{"id":"c700-san-geminiano-pen-001","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":1,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3382225,45.4339629],[12.338066,45.4340245],[12.3379908,45.4339304],[12.3381472,45.4338688],[12.3382225,45.4339629]]]},"properties":{"id":"c700-san-geminiano-garden-002","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":2,"width":12,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373349,45.4342167],[12.337451,45.4341786],[12.3375053,45.43426],[12.3373892,45.4342981],[12.3373349,45.4342167]]]},"properties":{"id":"c700-san-geminiano-garden-003","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":3,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3383316,45.4341392],[12.3382132,45.4341735],[12.3381643,45.4340904],[12.3382827,45.434056],[12.3383316,45.4341392]]]},"properties":{"id":"c700-san-geminiano-garden-004","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":4,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3380254,45.4340192],[12.337898,45.4340797],[12.3378118,45.4339903],[12.3379392,45.4339299],[12.3380254,45.4340192]]]},"properties":{"id":"c700-san-geminiano-garden-005","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":5,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3371721,45.4340948],[12.337319,45.4340627],[12.3373647,45.4341657],[12.3372179,45.4341978],[12.3371721,45.4340948]]]},"properties":{"id":"c700-san-geminiano-garden-006","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":6,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3373989,45.4344553],[12.3375458,45.434383],[12.3376046,45.4344419],[12.3374578,45.4345142],[12.3373989,45.4344553]]]},"properties":{"id":"c700-san-geminiano-garden-007","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":7,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3384435,45.4343102],[12.3383212,45.434337],[12.338283,45.4342511],[12.3384054,45.4342244],[12.3384435,45.4343102]]]},"properties":{"id":"c700-san-geminiano-garden-008","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":8,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3381044,45.4338267],[12.3380066,45.4338848],[12.3379403,45.4338299],[12.3380382,45.4337718],[12.3381044,45.4338267]]]},"properties":{"id":"c700-san-geminiano-garden-009","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":9,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3375543,45.4346034],[12.3376876,45.434519],[12.3377906,45.4345992],[12.3376574,45.4346835],[12.3375543,45.4346034]]]},"properties":{"id":"c700-san-geminiano-garden-010","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","household":10,"width":12,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3605436,45.4350556],[12.3604658,45.4349625],[12.3605984,45.4349079],[12.3606762,45.435001],[12.3605436,45.4350556]]]},"properties":{"id":"c700-olivolo-garden-001","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":1,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3603945,45.4351794],[12.3603426,45.4351174],[12.360409,45.4350901],[12.3604608,45.4351522],[12.3603945,45.4351794]]]},"properties":{"id":"c700-olivolo-pen-001","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-olivolo","setting":"olivolo","household":1,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3602346,45.4350521],[12.3601087,45.4349624],[12.3602,45.4348993],[12.3603259,45.434989],[12.3602346,45.4350521]]]},"properties":{"id":"c700-olivolo-garden-002","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":2,"width":10,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600057,45.4352119],[12.3598912,45.4351398],[12.3599939,45.4350595],[12.3601084,45.4351315],[12.3600057,45.4352119]]]},"properties":{"id":"c700-olivolo-garden-003","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":3,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.360791,45.4351219],[12.3607823,45.4350322],[12.3608846,45.4350273],[12.3608933,45.4351171],[12.360791,45.4351219]]]},"properties":{"id":"c700-olivolo-garden-004","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":4,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604307,45.4349561],[12.3603529,45.434863],[12.3604413,45.4348266],[12.3605191,45.4349197],[12.3604307,45.4349561]]]},"properties":{"id":"c700-olivolo-garden-005","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":5,"width":8,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599078,45.4351013],[12.3597999,45.4350244],[12.3598912,45.4349613],[12.3599991,45.4350382],[12.3599078,45.4351013]]]},"properties":{"id":"c700-olivolo-garden-006","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":6,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3597227,45.4351908],[12.3596273,45.4351308],[12.35973,45.4350504],[12.3598254,45.4351105],[12.3597227,45.4351908]]]},"properties":{"id":"c700-olivolo-garden-007","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":7,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599376,45.4353864],[12.359804,45.4353024],[12.3598724,45.4352488],[12.360006,45.4353328],[12.3599376,45.4353864]]]},"properties":{"id":"c700-olivolo-garden-008","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":8,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604475,45.4338059],[12.3603965,45.4339267],[12.3602982,45.4339062],[12.3603492,45.4337855],[12.3604475,45.4338059]]]},"properties":{"id":"c700-olivolo-garden-009","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":9,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3602531,45.433728],[12.360224,45.433797],[12.3601503,45.4337817],[12.3601794,45.4337127],[12.3602531,45.433728]]]},"properties":{"id":"c700-olivolo-pen-002","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-olivolo","setting":"olivolo","household":9,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3607925,45.4350047],[12.3607838,45.434915],[12.3609117,45.4349089],[12.3609204,45.4349986],[12.3607925,45.4350047]]]},"properties":{"id":"c700-olivolo-garden-010","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":10,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600691,45.4336477],[12.3600105,45.4337276],[12.3598738,45.4336783],[12.3599323,45.4335983],[12.3600691,45.4336477]]]},"properties":{"id":"c700-olivolo-garden-011","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":11,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3609631,45.4351509],[12.3609881,45.4350444],[12.3610892,45.4350561],[12.3610643,45.4351625],[12.3609631,45.4351509]]]},"properties":{"id":"c700-olivolo-garden-012","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":13,"width":8,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3609353,45.4350201],[12.3609561,45.4349313],[12.3610826,45.4349459],[12.3610618,45.4350347],[12.3609353,45.4350201]]]},"properties":{"id":"c700-olivolo-garden-013","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":13,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3607361,45.4337307],[12.3607318,45.4338386],[12.3605781,45.4338356],[12.3605824,45.4337277],[12.3607361,45.4337307]]]},"properties":{"id":"c700-olivolo-garden-014","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":14,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3597471,45.4350371],[12.3596326,45.434965],[12.3597181,45.4348981],[12.3598326,45.4349701],[12.3597471,45.4350371]]]},"properties":{"id":"c700-olivolo-garden-015","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":15,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599988,45.4337436],[12.3599402,45.4338236],[12.3598034,45.4337743],[12.359862,45.4336943],[12.3599988,45.4337436]]]},"properties":{"id":"c700-olivolo-garden-016","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":16,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598923,45.4336312],[12.3598167,45.4337039],[12.3597132,45.4336508],[12.3597888,45.4335782],[12.3598923,45.4336312]]]},"properties":{"id":"c700-olivolo-garden-017","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":17,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598071,45.4337435],[12.3597466,45.4338016],[12.3596845,45.4337698],[12.359745,45.4337117],[12.3598071,45.4337435]]]},"properties":{"id":"c700-olivolo-pen-003","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-olivolo","setting":"olivolo","household":17,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.359779,45.4355307],[12.3597125,45.4354333],[12.3598512,45.4353867],[12.3599177,45.435484],[12.359779,45.4355307]]]},"properties":{"id":"c700-olivolo-garden-018","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":18,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3595567,45.4351399],[12.3594525,45.4350374],[12.3595569,45.4349852],[12.359661,45.4350877],[12.3595567,45.4351399]]]},"properties":{"id":"c700-olivolo-garden-019","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":19,"width":10,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3601557,45.4338954],[12.3601121,45.4339988],[12.3599892,45.4339733],[12.3600329,45.4338698],[12.3601557,45.4338954]]]},"properties":{"id":"c700-olivolo-garden-020","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":20,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3596853,45.4354126],[12.3596363,45.4353296],[12.3597547,45.4352951],[12.3598037,45.4353782],[12.3596853,45.4354126]]]},"properties":{"id":"c700-olivolo-garden-021","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":21,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3595954,45.4349537],[12.3594618,45.4348696],[12.3595302,45.4348161],[12.3596638,45.4349001],[12.3595954,45.4349537]]]},"properties":{"id":"c700-olivolo-garden-022","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":22,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599968,45.4338743],[12.3599265,45.4339703],[12.3598353,45.4339374],[12.3599056,45.4338415],[12.3599968,45.4338743]]]},"properties":{"id":"c700-olivolo-garden-023","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":23,"width":8,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3609045,45.4336593],[12.3609341,45.4337468],[12.3607844,45.4337717],[12.3607548,45.4336842],[12.3609045,45.4336593]]]},"properties":{"id":"c700-olivolo-garden-024","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":24,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3598362,45.4335022],[12.3597454,45.4335893],[12.3596213,45.4335257],[12.359712,45.4334385],[12.3598362,45.4335022]]]},"properties":{"id":"c700-olivolo-garden-025","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-olivolo","setting":"olivolo","household":25,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4174951,45.4976078],[12.4176266,45.4975518],[12.4176931,45.4976287],[12.4175617,45.4976847],[12.4174951,45.4976078]]]},"properties":{"id":"c700-torcello-garden-001","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":1,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4175448,45.497492],[12.4176324,45.4974546],[12.4176723,45.4975007],[12.4175847,45.4975381],[12.4175448,45.497492]]]},"properties":{"id":"c700-torcello-pen-001","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":1,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4173834,45.49734],[12.4174929,45.4972933],[12.4175461,45.4973548],[12.4174365,45.4974015],[12.4173834,45.49734]]]},"properties":{"id":"c700-torcello-garden-002","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":2,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4176436,45.497554],[12.417753,45.4975071],[12.4178064,45.4975685],[12.4176971,45.4976154],[12.4176436,45.497554]]]},"properties":{"id":"c700-torcello-garden-003","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":3,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4172883,45.4972647],[12.4174198,45.4972087],[12.417473,45.4972702],[12.4173415,45.4973262],[12.4172883,45.4972647]]]},"properties":{"id":"c700-torcello-garden-004","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":4,"width":8,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.417652,45.4974252],[12.4177834,45.4973692],[12.4178499,45.4974461],[12.4177185,45.4975021],[12.417652,45.4974252]]]},"properties":{"id":"c700-torcello-garden-005","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":5,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4175391,45.4978307],[12.4176922,45.497765],[12.4177724,45.4978571],[12.4176193,45.4979228],[12.4175391,45.4978307]]]},"properties":{"id":"c700-torcello-garden-006","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":6,"width":12,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4176515,45.4976665],[12.4177827,45.4976103],[12.417863,45.4977024],[12.4177317,45.4977586],[12.4176515,45.4976665]]]},"properties":{"id":"c700-torcello-garden-007","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":7,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4175478,45.4973223],[12.4176574,45.4972756],[12.4177372,45.4973678],[12.4176277,45.4974145],[12.4175478,45.4973223]]]},"properties":{"id":"c700-torcello-garden-008","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":8,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4176387,45.4972365],[12.4177482,45.4971898],[12.417828,45.4972821],[12.4177185,45.4973288],[12.4176387,45.4972365]]]},"properties":{"id":"c700-torcello-garden-009","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":9,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4177922,45.4973447],[12.4178799,45.4973074],[12.4179198,45.4973535],[12.4178321,45.4973908],[12.4177922,45.4973447]]]},"properties":{"id":"c700-torcello-pen-002","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":9,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4174327,45.4971717],[12.4175861,45.4971064],[12.4176526,45.4971832],[12.4174992,45.4972486],[12.4174327,45.4971717]]]},"properties":{"id":"c700-torcello-garden-010","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":10,"width":10,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4170179,45.4972641],[12.4171275,45.4972175],[12.4171807,45.497279],[12.4170711,45.4973256],[12.4170179,45.4972641]]]},"properties":{"id":"c700-torcello-garden-011","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":11,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4177442,45.4977902],[12.4178535,45.4977433],[12.417907,45.4978047],[12.4177976,45.4978516],[12.4177442,45.4977902]]]},"properties":{"id":"c700-torcello-garden-012","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":12,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4189301,45.4988314],[12.4189903,45.4987128],[12.4191352,45.498749],[12.419075,45.4988676],[12.4189301,45.4988314]]]},"properties":{"id":"c700-torcello-garden-013","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":15,"width":12,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4189989,45.4986958],[12.4190419,45.4986111],[12.4191868,45.4986473],[12.4191438,45.498732],[12.4189989,45.4986958]]]},"properties":{"id":"c700-torcello-garden-014","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":15,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4198958,45.4985339],[12.4197695,45.4985184],[12.4197917,45.4984298],[12.4199179,45.4984453],[12.4198958,45.4985339]]]},"properties":{"id":"c700-torcello-garden-015","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":16,"width":10,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4193182,45.4988472],[12.4193381,45.4987766],[12.4194135,45.4987871],[12.4193936,45.4988577],[12.4193182,45.4988472]]]},"properties":{"id":"c700-torcello-pen-003","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":17,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4194524,45.4989271],[12.4194676,45.4988378],[12.4196203,45.4988505],[12.4196052,45.4989399],[12.4194524,45.4989271]]]},"properties":{"id":"c700-torcello-garden-016","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":18,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4196991,45.4985919],[12.4195981,45.4985794],[12.4196114,45.4985263],[12.4197124,45.4985387],[12.4196991,45.4985919]]]},"properties":{"id":"c700-torcello-pen-004","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":27,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.418633,45.4988522],[12.4187044,45.4987367],[12.4188455,45.4987796],[12.4187741,45.4988951],[12.418633,45.4988522]]]},"properties":{"id":"c700-torcello-garden-017","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":28,"width":12,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4187499,45.4987309],[12.4188213,45.4986154],[12.4189389,45.4986512],[12.4188675,45.4987667],[12.4187499,45.4987309]]]},"properties":{"id":"c700-torcello-garden-018","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":28,"width":10,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4171205,45.4971574],[12.417252,45.4971014],[12.4173317,45.4971936],[12.4172003,45.4972496],[12.4171205,45.4971574]]]},"properties":{"id":"c700-torcello-garden-019","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":30,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.417608,45.497097],[12.4177395,45.497041],[12.417806,45.4971179],[12.4176745,45.4971739],[12.417608,45.497097]]]},"properties":{"id":"c700-torcello-garden-020","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":30,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4172739,45.497092],[12.4174054,45.497036],[12.4174851,45.4971283],[12.4173537,45.4971843],[12.4172739,45.497092]]]},"properties":{"id":"c700-torcello-garden-021","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":30,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4174273,45.4970267],[12.4175368,45.4969801],[12.4176166,45.4970723],[12.4175071,45.497119],[12.4174273,45.4970267]]]},"properties":{"id":"c700-torcello-garden-022","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":30,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4200511,45.4983718],[12.4198721,45.4983626],[12.4198797,45.4982908],[12.4200586,45.4983001],[12.4200511,45.4983718]]]},"properties":{"id":"c700-torcello-garden-023","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":34,"width":8,"length":14,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4176573,45.4979974],[12.4177862,45.4979385],[12.4178562,45.4980139],[12.4177273,45.4980728],[12.4176573,45.4979974]]]},"properties":{"id":"c700-torcello-garden-024","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4177693,45.4978873],[12.4178767,45.4978382],[12.4179606,45.4979286],[12.4178532,45.4979777],[12.4177693,45.4978873]]]},"properties":{"id":"c700-torcello-garden-025","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4178982,45.4978284],[12.418027,45.4977695],[12.418097,45.4978449],[12.4179681,45.4979037],[12.4178982,45.4978284]]]},"properties":{"id":"c700-torcello-garden-026","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":10,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4178477,45.4976422],[12.4179552,45.4975931],[12.4180391,45.4976835],[12.4179316,45.4977326],[12.4178477,45.4976422]]]},"properties":{"id":"c700-torcello-garden-027","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":12,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4180171,45.4977258],[12.4181245,45.4976767],[12.4181804,45.497737],[12.418073,45.4977861],[12.4180171,45.4977258]]]},"properties":{"id":"c700-torcello-garden-028","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":8,"length":10,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.418094,45.4978087],[12.4182229,45.4977498],[12.4183068,45.4978403],[12.4181779,45.4978991],[12.418094,45.4978087]]]},"properties":{"id":"c700-torcello-garden-029","kind":"open-plot","item":"garden","use":"garden","block_id":"c700-settlement-torcello","setting":"torcello","household":37,"width":12,"length":12,"wall":"woven-branches","height":1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4197004,45.4988282],[12.4196149,45.4987885],[12.4196574,45.4987435],[12.4197429,45.4987832],[12.4197004,45.4988282]]]},"properties":{"id":"c700-torcello-pen-005","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":38,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4188204,45.4988939],[12.4188807,45.4988357],[12.4189429,45.4988674],[12.4188826,45.4989256],[12.4188204,45.4988939]]]},"properties":{"id":"c700-torcello-pen-006","kind":"open-plot","item":"pen","use":"pen","block_id":"c700-settlement-torcello","setting":"torcello","household":41,"width":6,"length":8,"wall":"timber","height":1.1,"conjectural":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.337144,45.4345229],[12.3371622,45.4345077],[12.3371966,45.4344928],[12.3372204,45.43449],[12.337206,45.4345036],[12.3371716,45.4345184],[12.337144,45.4345229]]]},"properties":{"id":"c700-san-geminiano-boat-001","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"plank-boat","landing":"c700-san-geminiano-landing-001","length":7,"beam":1.4,"height":0.4,"ridge":121.5,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3385127,45.4339434],[12.3384936,45.4339582],[12.3384584,45.433972],[12.3384345,45.4339743],[12.3384496,45.4339611],[12.3384848,45.4339472],[12.3385127,45.4339434]]]},"properties":{"id":"c700-san-geminiano-boat-002","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"plank-boat","landing":"c700-san-geminiano-landing-002","length":7,"beam":1.4,"height":0.4,"ridge":119.3,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3370746,45.4344247],[12.337095,45.4344146],[12.3371284,45.4344036],[12.3371489,45.4344003],[12.3371322,45.4344093],[12.3370988,45.4344203],[12.3370746,45.4344247]]]},"properties":{"id":"c700-san-geminiano-boat-003","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"logboat","landing":"c700-san-geminiano-landing-003","length":6.4,"beam":0.7,"height":0.3,"ridge":115.1,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3385547,45.4340045],[12.3385332,45.4340175],[12.3384959,45.4340283],[12.3384717,45.4340285],[12.338489,45.4340167],[12.3385264,45.4340059],[12.3385547,45.4340045]]]},"properties":{"id":"c700-san-geminiano-boat-004","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"plank-boat","landing":"c700-san-geminiano-landing-004","length":7,"beam":1.4,"height":0.4,"ridge":112.4,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3384354,45.4338538],[12.3384181,45.4338696],[12.3383847,45.4338855],[12.3383611,45.4338891],[12.3383746,45.4338751],[12.338408,45.4338592],[12.3384354,45.4338538]]]},"properties":{"id":"c700-san-geminiano-boat-005","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"plank-boat","landing":"c700-san-geminiano-landing-005","length":7,"beam":1.4,"height":0.4,"ridge":124.1,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3370108,45.4343298],[12.3370338,45.4343182],[12.3370723,45.4343098],[12.3370964,45.4343111],[12.3370777,45.4343218],[12.3370391,45.4343302],[12.3370108,45.4343298]]]},"properties":{"id":"c700-san-geminiano-boat-006","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"plank-boat","landing":"c700-san-geminiano-landing-006","length":7,"beam":1.4,"height":0.4,"ridge":107.3,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3372028,45.4345755],[12.3372203,45.434563],[12.3372506,45.4345481],[12.3372699,45.4345424],[12.3372557,45.4345533],[12.3372255,45.4345682],[12.3372028,45.4345755]]]},"properties":{"id":"c700-san-geminiano-boat-007","kind":"boat","item":"boat","block_id":"c700-settlement-san-geminiano","setting":"san-geminiano","boat":"logboat","landing":"c700-san-geminiano-landing-007","length":6.4,"beam":0.7,"height":0.3,"ridge":125.1,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3606285,45.4353208],[12.3606072,45.4353077],[12.3605868,45.4352833],[12.3605832,45.4352665],[12.3606022,45.4352769],[12.3606227,45.4353014],[12.3606285,45.4353208]]]},"properties":{"id":"c700-olivolo-boat-001","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-001","length":7,"beam":1.4,"height":0.4,"ridge":30.4,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3605764,45.4353486],[12.3605559,45.4353385],[12.36053,45.4353201],[12.3605188,45.4353076],[12.3605364,45.4353156],[12.3605623,45.4353341],[12.3605764,45.4353486]]]},"properties":{"id":"c700-olivolo-boat-002","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"logboat","landing":"c700-olivolo-landing-002","length":6.4,"beam":0.7,"height":0.3,"ridge":44.6,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604938,45.4354199],[12.3604678,45.435412],[12.3604377,45.4353931],[12.360427,45.4353779],[12.3604497,45.4353837],[12.3604798,45.4354026],[12.3604938,45.4354199]]]},"properties":{"id":"c700-olivolo-boat-003","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-003","length":7,"beam":1.4,"height":0.4,"ridge":48.1,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3607724,45.4353013],[12.3607616,45.4352829],[12.3607589,45.4352546],[12.3607663,45.4352385],[12.3607768,45.4352538],[12.3607795,45.435282],[12.3607724,45.4353013]]]},"properties":{"id":"c700-olivolo-boat-004","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-004","length":7,"beam":1.4,"height":0.4,"ridge":3.9,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3603621,45.435523],[12.360336,45.4355151],[12.360306,45.4354962],[12.3602953,45.435481],[12.360318,45.4354868],[12.360348,45.4355057],[12.3603621,45.435523]]]},"properties":{"id":"c700-olivolo-boat-005","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-005","length":7,"beam":1.4,"height":0.4,"ridge":48.1,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3604123,45.4335473],[12.3604133,45.4335672],[12.3604018,45.4335943],[12.3603868,45.4336076],[12.3603846,45.4335907],[12.3603961,45.4335636],[12.3604123,45.4335473]]]},"properties":{"id":"c700-olivolo-boat-006","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-006","length":7,"beam":1.4,"height":0.4,"ridge":163.5,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3603017,45.4335111],[12.3602974,45.4335308],[12.3602789,45.433556],[12.3602607,45.4335671],[12.360263,45.4335502],[12.3602814,45.433525],[12.3603017,45.4335111]]]},"properties":{"id":"c700-olivolo-boat-007","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-007","length":7,"beam":1.4,"height":0.4,"ridge":152.8,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3602806,45.4355708],[12.3602577,45.4355591],[12.3602343,45.435536],[12.3602286,45.4355195],[12.3602489,45.4355287],[12.3602723,45.4355518],[12.3602806,45.4355708]]]},"properties":{"id":"c700-olivolo-boat-008","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-008","length":7,"beam":1.4,"height":0.4,"ridge":35.5,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3608854,45.4353078],[12.360885,45.4352902],[12.360891,45.4352647],[12.3608987,45.435251],[12.3608998,45.4352657],[12.3608939,45.4352913],[12.3608854,45.4353078]]]},"properties":{"id":"c700-olivolo-boat-009","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"logboat","landing":"c700-olivolo-landing-009","length":6.4,"beam":0.7,"height":0.3,"ridge":170.7,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.360528,45.4335485],[12.3605362,45.4335675],[12.3605351,45.4335959],[12.3605255,45.4336114],[12.3605171,45.4335955],[12.3605183,45.4335672],[12.360528,45.4335485]]]},"properties":{"id":"c700-olivolo-boat-010","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-010","length":7,"beam":1.4,"height":0.4,"ridge":178.4,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3601485,45.4334485],[12.3601376,45.4334643],[12.3601158,45.4334852],[12.3601001,45.433495],[12.3601086,45.4334815],[12.3601303,45.4334606],[12.3601485,45.4334485]]]},"properties":{"id":"c700-olivolo-boat-011","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"logboat","landing":"c700-olivolo-landing-011","length":6.4,"beam":0.7,"height":0.3,"ridge":143.8,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3601502,45.4356332],[12.3601305,45.4356189],[12.3601131,45.4355934],[12.3601115,45.4355765],[12.3601293,45.4355879],[12.3601467,45.4356135],[12.3601502,45.4356332]]]},"properties":{"id":"c700-olivolo-boat-012","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-012","length":7,"beam":1.4,"height":0.4,"ridge":25.6,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3599654,45.4356836],[12.3599518,45.4356688],[12.3599377,45.4356449],[12.359934,45.4356304],[12.359946,45.4356425],[12.3599601,45.4356664],[12.3599654,45.4356836]]]},"properties":{"id":"c700-olivolo-boat-013","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"logboat","landing":"c700-olivolo-landing-013","length":6.4,"beam":0.7,"height":0.3,"ridge":22.5,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3606393,45.4335297],[12.3606542,45.4335466],[12.3606636,45.4335742],[12.36066,45.4335909],[12.3606461,45.4335771],[12.3606368,45.4335495],[12.3606393,45.4335297]]]},"properties":{"id":"c700-olivolo-boat-014","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-014","length":7,"beam":1.4,"height":0.4,"ridge":13.4,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3600356,45.4333839],[12.3600269,45.4334029],[12.3600031,45.4334258],[12.3599826,45.4334348],[12.3599886,45.4334183],[12.3600125,45.4333955],[12.3600356,45.4333839]]]},"properties":{"id":"c700-olivolo-boat-015","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-015","length":7,"beam":1.4,"height":0.4,"ridge":143.8,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3606694,45.4352978],[12.3606531,45.4352845],[12.3606344,45.4352621],[12.3606279,45.4352481],[12.3606422,45.4352589],[12.3606609,45.4352813],[12.3606694,45.4352978]]]},"properties":{"id":"c700-olivolo-boat-016","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"logboat","landing":"c700-olivolo-landing-001","length":6.4,"beam":0.7,"height":0.3,"ridge":30.4,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.3605448,45.435378],[12.3605195,45.435369],[12.3604912,45.4353488],[12.3604818,45.4353332],[12.3605039,45.43534],[12.3605323,45.4353601],[12.3605448,45.435378]]]},"properties":{"id":"c700-olivolo-boat-017","kind":"boat","item":"boat","block_id":"c700-settlement-olivolo","setting":"olivolo","boat":"plank-boat","landing":"c700-olivolo-landing-002","length":7,"beam":1.4,"height":0.4,"ridge":44.6,"wall":"timber","conjectural":true,"drawn_up":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4170813,45.497698],[12.4170996,45.4976828],[12.4171341,45.4976681],[12.417158,45.4976653],[12.4171435,45.4976788],[12.4171089,45.4976935],[12.4170813,45.497698]]]},"properties":{"id":"c700-torcello-boat-001","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-001","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.417017,45.4976133],[12.4170357,45.4976016],[12.4170673,45.4975882],[12.4170872,45.4975834],[12.417072,45.4975935],[12.4170404,45.497607],[12.417017,45.4976133]]]},"properties":{"id":"c700-torcello-boat-002","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-002","length":6.4,"beam":0.7,"height":0.3,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4171637,45.4977825],[12.4171823,45.4977708],[12.4172138,45.4977573],[12.4172337,45.4977525],[12.4172185,45.4977626],[12.417187,45.4977762],[12.4171637,45.4977825]]]},"properties":{"id":"c700-torcello-boat-003","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-003","length":6.4,"beam":0.7,"height":0.3,"ridge":121.4,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.416935,45.4975288],[12.4169533,45.4975136],[12.4169879,45.4974989],[12.4170117,45.4974961],[12.4169972,45.4975097],[12.4169627,45.4975244],[12.416935,45.4975288]]]},"properties":{"id":"c700-torcello-boat-004","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-004","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4172577,45.4979008],[12.417276,45.4978856],[12.4173104,45.4978708],[12.4173343,45.4978679],[12.4173198,45.4978815],[12.4172854,45.4978963],[12.4172577,45.4979008]]]},"properties":{"id":"c700-torcello-boat-005","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-005","length":7,"beam":1.4,"height":0.4,"ridge":121.4,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4168911,45.4974781],[12.4169095,45.4974629],[12.416944,45.4974482],[12.4169678,45.4974454],[12.4169533,45.4974589],[12.4169188,45.4974736],[12.4168911,45.4974781]]]},"properties":{"id":"c700-torcello-boat-006","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-006","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4173018,45.4979514],[12.4173201,45.4979362],[12.4173546,45.4979214],[12.4173784,45.4979186],[12.4173639,45.4979322],[12.4173295,45.4979469],[12.4173018,45.4979514]]]},"properties":{"id":"c700-torcello-boat-007","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-007","length":7,"beam":1.4,"height":0.4,"ridge":121.4,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4201988,45.4987513],[12.4201739,45.4987491],[12.4201387,45.4987414],[12.4201204,45.4987342],[12.4201414,45.4987354],[12.4201766,45.4987431],[12.4201988,45.4987513]]]},"properties":{"id":"c700-torcello-boat-008","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-008","length":6.4,"beam":0.7,"height":0.3,"ridge":72.7,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4201537,45.4988462],[12.4201289,45.4988437],[12.4200939,45.4988356],[12.4200758,45.4988281],[12.4200967,45.4988296],[12.4201317,45.4988378],[12.4201537,45.4988462]]]},"properties":{"id":"c700-torcello-boat-009","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-009","length":6.4,"beam":0.7,"height":0.3,"ridge":71.7,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4189987,45.4991559],[12.4190027,45.4991386],[12.4190151,45.4991142],[12.4190262,45.4991017],[12.4190235,45.4991163],[12.4190111,45.4991407],[12.4189987,45.4991559]]]},"properties":{"id":"c700-torcello-boat-010","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-010","length":6.4,"beam":0.7,"height":0.3,"ridge":160.4,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4202344,45.4986472],[12.4202094,45.4986474],[12.420173,45.4986429],[12.4201536,45.4986373],[12.4201746,45.4986367],[12.4202109,45.4986412],[12.4202344,45.4986472]]]},"properties":{"id":"c700-torcello-boat-011","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-011","length":6.4,"beam":0.7,"height":0.3,"ridge":80.1,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4191909,45.499198],[12.4191913,45.4991805],[12.4191984,45.4991551],[12.4192068,45.4991416],[12.4192072,45.4991563],[12.4192001,45.4991817],[12.4191909,45.499198]]]},"properties":{"id":"c700-torcello-boat-012","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-012","length":6.4,"beam":0.7,"height":0.3,"ridge":168.8,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4193382,45.4992092],[12.4193367,45.4991917],[12.419341,45.499166],[12.4193479,45.4991521],[12.4193499,45.4991667],[12.4193456,45.4991924],[12.4193382,45.4992092]]]},"properties":{"id":"c700-torcello-boat-013","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-013","length":6.4,"beam":0.7,"height":0.3,"ridge":173.2,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4200875,45.4989464],[12.4200638,45.4989408],[12.4200314,45.4989283],[12.4200156,45.4989186],[12.4200358,45.4989228],[12.4200681,45.4989353],[12.4200875,45.4989464]]]},"properties":{"id":"c700-torcello-boat-014","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-014","length":6.4,"beam":0.7,"height":0.3,"ridge":61.1,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4195007,45.499216],[12.41949,45.4991976],[12.4194872,45.4991693],[12.4194946,45.4991532],[12.4195051,45.4991685],[12.4195079,45.4991967],[12.4195007,45.499216]]]},"properties":{"id":"c700-torcello-boat-015","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-015","length":7,"beam":1.4,"height":0.4,"ridge":3.9,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4189069,45.4991331],[12.418912,45.4991159],[12.4189258,45.4990918],[12.4189376,45.4990797],[12.4189341,45.4990942],[12.4189203,45.4991182],[12.4189069,45.4991331]]]},"properties":{"id":"c700-torcello-boat-016","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-016","length":6.4,"beam":0.7,"height":0.3,"ridge":158,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4202669,45.4985167],[12.4202419,45.4985169],[12.4202055,45.4985126],[12.420186,45.498507],[12.420207,45.4985064],[12.4202434,45.4985107],[12.4202669,45.4985167]]]},"properties":{"id":"c700-torcello-boat-017","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-017","length":6.4,"beam":0.7,"height":0.3,"ridge":80.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.420049,45.4990094],[12.4200216,45.4990043],[12.4199879,45.4989886],[12.4199742,45.4989747],[12.4199978,45.4989781],[12.4200315,45.4989938],[12.420049,45.4990094]]]},"properties":{"id":"c700-torcello-boat-018","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-018","length":7,"beam":1.4,"height":0.4,"ridge":56.5,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4195941,45.499213],[12.4195811,45.4991953],[12.4195748,45.4991673],[12.4195802,45.4991508],[12.4195926,45.4991654],[12.4195988,45.4991934],[12.4195941,45.499213]]]},"properties":{"id":"c700-torcello-boat-019","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-019","length":7,"beam":1.4,"height":0.4,"ridge":8.9,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.419905,45.4991174],[12.4198843,45.4991075],[12.419858,45.4990894],[12.4198465,45.4990771],[12.4198643,45.4990849],[12.4198906,45.4991031],[12.419905,45.4991174]]]},"properties":{"id":"c700-torcello-boat-020","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-020","length":6.4,"beam":0.7,"height":0.3,"ridge":45.5,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4187245,45.4990839],[12.4187269,45.4990641],[12.418743,45.4990381],[12.4187602,45.4990262],[12.4187595,45.4990431],[12.4187434,45.4990691],[12.4187245,45.4990839]]]},"properties":{"id":"c700-torcello-boat-021","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-021","length":7,"beam":1.4,"height":0.4,"ridge":156.6,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4167973,45.4973587],[12.4168162,45.4973472],[12.416848,45.4973341],[12.4168679,45.4973295],[12.4168525,45.4973395],[12.4168207,45.4973527],[12.4167973,45.4973587]]]},"properties":{"id":"c700-torcello-boat-022","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-022","length":6.4,"beam":0.7,"height":0.3,"ridge":120.5,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4202807,45.4984122],[12.4202559,45.498414],[12.420219,45.4984121],[12.4201989,45.4984079],[12.4202197,45.4984058],[12.4202565,45.4984077],[12.4202807,45.4984122]]]},"properties":{"id":"c700-torcello-boat-023","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-023","length":6.4,"beam":0.7,"height":0.3,"ridge":85.8,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4174074,45.4980708],[12.417425,45.4980552],[12.4174588,45.4980398],[12.4174825,45.4980365],[12.4174686,45.4980503],[12.4174348,45.4980658],[12.4174074,45.4980708]]]},"properties":{"id":"c700-torcello-boat-024","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-024","length":7,"beam":1.4,"height":0.4,"ridge":123.1,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4197919,45.4991697],[12.4197802,45.4991542],[12.4197691,45.4991295],[12.4197672,45.4991148],[12.4197777,45.4991276],[12.4197888,45.4991523],[12.4197919,45.4991697]]]},"properties":{"id":"c700-torcello-boat-025","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-025","length":6.4,"beam":0.7,"height":0.3,"ridge":17.6,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4186299,45.4990503],[12.4186385,45.4990313],[12.4186622,45.4990084],[12.4186827,45.4989993],[12.4186768,45.4990158],[12.418653,45.4990387],[12.4186299,45.4990503]]]},"properties":{"id":"c700-torcello-boat-026","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-026","length":7,"beam":1.4,"height":0.4,"ridge":144,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4171106,45.4977318],[12.4171289,45.4977166],[12.4171634,45.4977019],[12.4171872,45.4976991],[12.4171727,45.4977127],[12.4171382,45.4977274],[12.4171106,45.4977318]]]},"properties":{"id":"c700-torcello-boat-027","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-001","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4170374,45.4976472],[12.4170557,45.497632],[12.4170903,45.4976173],[12.4171141,45.4976145],[12.4170996,45.4976281],[12.4170651,45.4976428],[12.4170374,45.4976472]]]},"properties":{"id":"c700-torcello-boat-028","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-002","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4171884,45.4978109],[12.4172071,45.4977992],[12.4172386,45.4977857],[12.4172584,45.4977809],[12.4172432,45.497791],[12.4172118,45.4978045],[12.4171884,45.4978109]]]},"properties":{"id":"c700-torcello-boat-029","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","landing":"c700-torcello-landing-003","length":6.4,"beam":0.7,"height":0.3,"ridge":121.4,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4169642,45.4975626],[12.4169826,45.4975474],[12.4170171,45.4975327],[12.4170409,45.49753],[12.4170264,45.4975435],[12.4169919,45.4975582],[12.4169642,45.4975626]]]},"properties":{"id":"c700-torcello-boat-030","kind":"boat","item":"boat","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","landing":"c700-torcello-landing-004","length":7,"beam":1.4,"height":0.4,"ridge":121.3,"wall":"timber","conjectural":true,"drawn_up":true,"marsh_at_high":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4202565,45.498822],[12.4202593,45.4987882],[12.4202929,45.4987505],[12.4203312,45.4987381],[12.4203321,45.4987676],[12.4202985,45.4988054],[12.4202565,45.498822]]]},"properties":{"id":"c700-torcello-ship-001","kind":"ship","item":"ship","block_id":"c700-settlement-torcello","setting":"torcello","boat":"coaster","length":11,"beam":3.6,"height":1,"mast":8,"ridge":148,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4201933,45.4989758],[12.420179,45.4989319],[12.4201987,45.4988727],[12.4202371,45.4988444],[12.4202536,45.4988818],[12.4202339,45.4989409],[12.4201933,45.4989758]]]},"properties":{"id":"c700-torcello-ship-002","kind":"ship","item":"ship","block_id":"c700-settlement-torcello","setting":"torcello","boat":"merchant-ship","length":15,"beam":4.4,"height":1.3,"mast":10.5,"ridge":166.8,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4200665,45.4991068],[12.4200691,45.499073],[12.4201025,45.4990352],[12.4201407,45.4990227],[12.4201417,45.4990522],[12.4201084,45.4990901],[12.4200665,45.4991068]]]},"properties":{"id":"c700-torcello-ship-003","kind":"ship","item":"ship","block_id":"c700-settlement-torcello","setting":"torcello","boat":"coaster","length":11,"beam":3.6,"height":1,"mast":8,"ridge":148.2,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4183882,45.4989139],[12.41844,45.4989405],[12.4184804,45.4989942],[12.4184779,45.4990332],[12.4184305,45.4990126],[12.4183902,45.4989589],[12.4183882,45.4989139]]]},"properties":{"id":"c700-torcello-ship-004","kind":"ship","item":"ship","block_id":"c700-settlement-torcello","setting":"torcello","boat":"merchant-ship","length":15,"beam":4.4,"height":1.3,"mast":10.5,"ridge":27.8,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4171472,45.4947711],[12.4171648,45.4947555],[12.4171986,45.49474],[12.4172223,45.4947367],[12.4172084,45.4947506],[12.4171746,45.494766],[12.4171472,45.4947711]]]},"properties":{"id":"c700-torcello-under-way-001","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":123.1,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4232636,45.4982507],[12.4232788,45.4982339],[12.42331,45.4982159],[12.4233331,45.4982109],[12.4233214,45.4982257],[12.4232901,45.4982436],[12.4232636,45.4982507]]]},"properties":{"id":"c700-torcello-under-way-002","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":129.3,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4240463,45.4996362],[12.4240243,45.4996278],[12.4239956,45.4996116],[12.4239825,45.4996001],[12.4240012,45.4996067],[12.42403,45.4996229],[12.4240463,45.4996362]]]},"properties":{"id":"c700-torcello-under-way-003","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","length":6.4,"beam":0.7,"height":0.3,"ridge":51.1,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4182509,45.4943546],[12.4182312,45.494369],[12.4181955,45.4943822],[12.4181715,45.4943839],[12.4181871,45.494371],[12.4182229,45.4943578],[12.4182509,45.4943546]]]},"properties":{"id":"c700-torcello-under-way-004","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":117.7,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.416447,45.4950055],[12.4164646,45.4949899],[12.4164984,45.4949744],[12.4165221,45.4949711],[12.4165082,45.494985],[12.4164744,45.4950004],[12.416447,45.4950055]]]},"properties":{"id":"c700-torcello-under-way-005","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":123.1,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4222627,45.4986226],[12.4222388,45.4986279],[12.4222022,45.4986312],[12.4221813,45.4986299],[12.4222011,45.4986249],[12.4222377,45.4986217],[12.4222627,45.4986226]]]},"properties":{"id":"c700-torcello-under-way-006","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"logboat","length":6.4,"beam":0.7,"height":0.3,"ridge":97.2,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4142674,45.4960024],[12.4142498,45.496018],[12.4142159,45.4960335],[12.4141923,45.4960368],[12.4142061,45.4960229],[12.41424,45.4960074],[12.4142674,45.4960024]]]},"properties":{"id":"c700-torcello-under-way-007","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":123.1,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4213264,45.4987818],[12.4213009,45.4987904],[12.4212608,45.498794],[12.4212374,45.4987897],[12.4212585,45.4987815],[12.4212986,45.4987779],[12.4213264,45.4987818]]]},"properties":{"id":"c700-torcello-under-way-008","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":97.2,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4232662,45.4988273],[12.423284,45.4988427],[12.4232981,45.4988693],[12.4232976,45.4988862],[12.4232813,45.4988737],[12.4232672,45.4988472],[12.4232662,45.4988273]]]},"properties":{"id":"c700-torcello-under-way-009","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":20.5,"wall":"timber","conjectural":true}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[12.4211648,45.4991631],[12.4211893,45.4991531],[12.4212289,45.4991473],[12.4212526,45.4991503],[12.4212325,45.4991596],[12.421193,45.4991654],[12.4211648,45.4991631]]]},"properties":{"id":"c700-torcello-under-way-010","kind":"boat","item":"boat-under-way","block_id":"c700-settlement-torcello","setting":"torcello","boat":"plank-boat","length":7,"beam":1.4,"height":0.4,"ridge":101.8,"wall":"timber","conjectural":true}}
   ]
 }

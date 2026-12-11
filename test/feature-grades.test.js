@@ -204,10 +204,12 @@ test('every early site, terrain cell and block record resolves six grades and re
     for (const { properties: f } of blocks.records.values()) {
       if (f.kind === 'block-group') continue
       const landmark = f.kind === 'landmark-part' ? blocks.landmarks[f.landmark] : undefined
+      // The conjectural boats, fences, gardens and pens share the grades and sources of their kind.
+      const item = f.item ? blocks.waterYards[f.item] : undefined
       const profile = f.kind === 'canal' ? blocks.canals.profiles[f.reach] : blocks.profiles[f.setting]
-      const grades = landmark?.grades ?? (f.kind === 'canal' ? f.grades : f.kind === 'open-plot' ? profile.plotGrades
+      const grades = item?.grades ?? landmark?.grades ?? (f.kind === 'canal' ? f.grades : f.kind === 'open-plot' ? profile.plotGrades
         : f.kind === 'landing' ? profile.landingGrades : profile.grades)
-      const sourceIds = landmark ? Object.values(landmark.sources).flat()
+      const sourceIds = item ? item.sources : landmark ? Object.values(landmark.sources).flat()
         : f.kind === 'canal' ? profile.sources : Object.values(profile.sources).flat()
       for (const gap of gaps(grades, sourceIds, key => Object.hasOwn(blocks.sources, key))) failures.push(`${eraId} ${f.id}: ${gap}`)
     }

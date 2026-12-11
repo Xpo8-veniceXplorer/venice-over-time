@@ -123,7 +123,7 @@ The Rialto archipelago totals 35 households at c. 700 and 398 at c. 840.
 
 ### How the houses are placed
 
-Houses stand only on ground that the edition’s terrain ([geometry.json](../../data/early-lagoon/geometry.json)) classes as land at the working water: never on water, mudflat or marsh. A house whose ground is marsh at high water is hidden in the high-water scenario. Each nucleus fills the slots on the banks nearest its anchors, a row further back counting as 15 m further away. The first rows on water banks come first, then those on marsh edges. Deeper rows, still facing the bank, serve a nucleus only when those are full, as at Murano, where the terrain draws no creek within 400 m of the church. A nucleus reaches no further than the uncertainty of its position plus the radius of its largest extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. Where the ground runs out, it places fewer houses, and the generator prints the shortfall. Buildings keep 1 m apart and 2 m from every detailed site and never-before-1000 zone. A slot nearer another nucleus’s anchors belongs to that nucleus.
+Houses stand only on ground that the edition’s terrain ([geometry.json](../../data/early-lagoon/geometry.json)) classes as land at the working water: never on water, mudflat or marsh. A house whose ground is marsh at high water is hidden in the high-water scenario. Each nucleus fills the slots on the banks nearest its anchors, a row further back counting as 15 m further away. The first rows on water banks come first, then those on marsh edges. Deeper rows, still facing the bank, serve a nucleus only when those are full, as at Murano, where the terrain draws no creek within 400 m of the church. A nucleus reaches no further than the uncertainty of its position plus the radius of its largest extent, and never beyond 300 m. It holds no more households than its firm ground carries at the highest density of its range. Where the ground runs out, it places fewer houses, and the generator prints the shortfall. Buildings keep 1 m apart and 2 m from every detailed site and never-before-1000 zone. A site’s court counts as part of the site, so nothing stands in the court of the ducal castrum. A slot nearer another nucleus’s anchors belongs to that nucleus.
 
 The never-before-1000 zones of [island geography](pre1000/island-geography.md#where-house-clusters-may-be-drawn) are drawn as polygons in the packet: north Cannaregio beyond the Misericordia, the Giudecca, west Dorsoduro, the San Gregorio marsh interior, the Luprio–Dorsoduro marsh, the Frari–San Tomà ponds and east Castello beyond Olivolo. Their presence is C and their outlines D.
 
@@ -133,7 +133,7 @@ Regenerate the houses after any change to the packet, the terrain or the site fo
 node scripts/early-settlement.mjs
 ```
 
-It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojson) and [early-settlement-c840.geojson](../../data/early-settlement-c840.geojson), one feature a line, and prints the placed count against the target for each nucleus. Each output records the hashes of its inputs and a summary of the counts. `npm test` checks that the outputs are what the generator writes, that no house stands in water or marsh or inside a detailed site or never-before-1000 zone, and that each nucleus draws its working value or reports its shortfall.
+It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojson) and [early-settlement-c840.geojson](../../data/early-settlement-c840.geojson), one feature a line, and prints the placed count against the target for each nucleus, with its boats, fences, gardens and pens on the line below. Each output records the hashes of its inputs and a summary of the counts. `npm test` checks that the outputs are what the generator writes, that no house stands in water or marsh or inside a detailed site or never-before-1000 zone, and that each nucleus draws its working value or reports its shortfall.
 
 | Material | Atlas material id | Colour | Grade and reasoning |
 | --- | --- | --- | --- |
@@ -145,6 +145,24 @@ It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojs
 | Clay floors and yards | `compacted-clay` | #a0774e | C. Excavated make-up. Colour by type |
 | Reused Roman brick in footings | `reused-roman-brick` | #a1654f | C. Olivolo Period 3 and the Torcello warehouse |
 
+## Water and yards
+
+The generator also draws what the [land and water](pre1000/land-and-water-use.md), [visual references](pre1000/visual-references.md) and [houses](pre1000/houses-and-building.md) themes put round the houses, from the `waterAndYards` block of the packet. All of it is conjectural, switches on and off with the houses and is counted from the households drawn at each nucleus. Counts, sizes and positions are D unless marked; the packet records each value with its grade, reasoning and sources.
+
+| Feature | Rule | Size | Grades |
+| --- | --- | --- | --- |
+| Moored boats | One for every 1.5 households drawn (one for every 1–2), alongside the landing of a house or across its head, wholly on open water or tidal flat at the working level. A landing takes a second boat only while its nucleus needs more | Half logboats of 6.4 × 0.7 m with 0.3 m of freeboard, after the Piave logboat of the first half of the 9th century; half flat-bottomed plank boats of 7 × 1.4 m with 0.4 m of freeboard | Logboat size C, plank boat size D; position and height D; date C |
+| Boats under way | 10 (5–15) round Rialto and the basin at c. 840 and round Torcello at c. 700, on channels and flats within 400 m of the nuclei, 8–20 m off a bank | As the moored boats | D; date C |
+| Ships | 4 (2–6): at c. 840 two at Olivolo and two at the ducal centre, at c. 700 four at the Torcello quay. Along a deep channel, never in a creek; no galleys | A coaster of 11 × 3.6 m and a merchant ship of 15 × 4.4 m, after wrecks of the 7th–10th century; a mast with its yard across and no sail | Size C; position and height D; date C |
+| Reed fish fences | One for every 15 households drawn (10–30), on the tidal flat 4–8 m off a marsh or island edge, at least 6 m from any landing or boat, never in a channel or across one | Straight runs of 30, 45 or 60 m, about 1.2 m above the bed and 0.9 m above the working water | Material C; position, length, height and date D |
+| Gardens | One behind each household drawn, beyond its sheds, on firm ground of its nucleus | 8–12 m wide and 10–14 m deep (5–15 m a side), in a wattle fence 1 m high | Date C; position, size and height D |
+| Walled vineyard | One at San Lorenzo at c. 840, for the vineyards inside walls of Orso’s will of 853 | 20 × 30 m, inside a wall 1.2 m high | Date C; the rest D |
+| Animal pens | One for every 8 households drawn (5–15), behind its house, for the sheep and goats kept by the house at Ca’ Vendramin | 6 × 8 m, in a fence of stakes 1.1 m high without ties, the form of the Palazzo Priuli Manfrin pen | Date C; the rest D |
+
+The land-and-water theme gives boats under way and ships only for Torcello at c. 700 and for Rialto and the basin at c. 840 ([how many on the water](pre1000/land-and-water-use.md#how-many-on-the-water)), so none are drawn at Rialto at c. 700 or at Torcello at c. 840. No salt pan is drawn: none is documented in the lagoon before De Arcones in 958 ([Hocquet](https://www.treccani.it/enciclopedia/le-saline_(Storia-di-Venezia)/)). No well is drawn with the houses: there is none in the c. 700 clusters, and at c. 840 at most one or two carved well-heads, at the palace and San Zaccaria.
+
+Where the terrain draws marsh rather than water in front of a landing, its boat is drawn up on the marsh beside the landing. Where the firm ground of a nucleus runs out, its gardens and pens are fewer. The generator prints what it could not place on the line below each nucleus. The houses at Murano have no landing, so Murano has no moored boats.
+
 ## What must not appear
 
 - No tiled roofscape and no masonry houses in either edition, except reused brick footings and the elite houses named above.
@@ -152,6 +170,7 @@ It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojs
 - No houses in the never-before-1000 zones above, among them Dorsoduro’s west, the Giudecca (Spinalunga) and north Cannaregio.
 - No massing at Gemine, Luprio, Canaleclo or Metamauco. They are labels.
 - No massing at Burano in c. 840, an optional cluster that is not drawn.
+- No salt pans before 958, no galleys before about 852 and no gondola-shaped boats.
 
 ## Gaps
 
@@ -161,3 +180,5 @@ It writes [early-settlement-c700.geojson](../../data/early-settlement-c700.geojs
 - Gemine and Luprio are not located closely enough for massing.
 - The house counts per nucleus are the synthesis working values, grade D. No source gives a population for c. 700 or c. 840.
 - Since the terrain gained ground at San Geminiano, San Moisè and Torcello in c. 700 and round the ducal seat in c. 840 ([method](../../data/early-lagoon/README.md#before-900-rounded-outlines-the-2002-channels-and-the-rivoalto-archipelago)), every nucleus places its working value of households but San Lorenzo di Ammiana, whose 0.5 ha cell holds 9 of its 17 at c. 840. The ducal core and San Zaccaria lack a few sheds behind their houses. The generator prints each shortfall.
+- The terrain model draws marsh, not water, in front of most landings at Olivolo, Torcello, Malibran, Santi Apostoli and San Lorenzo di Ammiana, so their boats lie drawn up on the marsh. It draws no bank near the houses at Murano, so Murano has no moored boats. Creeks through that marsh would float them.
+- The land-and-water theme gives no count of boats under way or ships for Rialto at c. 700 or for Torcello at c. 840, so none are drawn there.
