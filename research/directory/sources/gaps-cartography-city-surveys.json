@@ -1,0 +1,13 @@
+[
+  {
+    "url": "https://idt2-geoserver.regione.veneto.it/geoserver/rv/wms?service=WMS&request=GetCapabilities",
+    "title": "Veneto regional WMS capabilities",
+    "holder": "Regione del Veneto",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "Lists ortofoto_agea_2024 and its full and overview layers. A Venice GetMap request returned imagery on 11 December 2026. The layer group gives no flight date or reuse terms.",
+      "it": "Elenca ortofoto_agea_2024 con gli strati integrale e di sintesi. Una richiesta GetMap su Venezia ha restituito un’immagine l’11 dicembre 2026. Il gruppo non riporta date di volo o condizioni di riuso."
+    }
+  }
+]
