@@ -44,6 +44,40 @@ export function insideModel(point) {
     modelRegion.polygons.some(([shell, ...holes]) => insideRing(point, shell) && !holes.some(hole => insideRing(point, hole)))
 }
 
+const mercatorY = (/** @type {number} */ lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2
+
+/**
+ * The steepest pitch, up to `maxPitch` in steps of half a degree, at which all four corners of a `width` × `height`
+ * pixel view land on level ground inside `bounds`. MapLibre's maxBounds keeps only the level, unrotated view inside
+ * its bounds, so a tilted view sees past them. `fov` is the vertical field of view, MapLibre's default unless changed.
+ * @param {{center: number[], zoom: number, bearing: number, width: number, height: number, fov?: number}} view
+ * @param {number[]} bounds @param {number} [maxPitch]
+ */
+export function framePitchLimit({ center: [lng, lat], zoom, bearing, width, height, fov = 36.87 }, [west, south, east, north], maxPitch = 60) {
+  const worldSize = 512 * 2 ** zoom
+  const [x, y] = [(lng + 180) / 360, mercatorY(lat)]
+  const [left, right, top, bottom] = [(west + 180) / 360, (east + 180) / 360, mercatorY(north), mercatorY(south)]
+  const distance = height / 2 / Math.tan(fov * Math.PI / 360)
+  const turn = bearing * Math.PI / 180
+  const inside = (/** @type {number} */ pitch) => {
+    const tilt = pitch * Math.PI / 180
+    return [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([side, up]) => {
+      // The ray through the corner meets the ground `ahead` of the centre along the bearing and `across` it to the right.
+      const drop = distance * Math.cos(tilt) - up * height / 2 * Math.sin(tilt)
+      if (drop <= 0) return false
+      const scale = distance * Math.cos(tilt) / drop
+      const ahead = scale * (up * height / 2 * Math.cos(tilt) + distance * Math.sin(tilt)) - distance * Math.sin(tilt)
+      const across = scale * side * width / 2
+      // Mercator y grows southward; the bearing turns the view clockwise from north.
+      const px = x + (across * Math.cos(turn) + ahead * Math.sin(turn)) / worldSize
+      const py = y + (across * Math.sin(turn) - ahead * Math.cos(turn)) / worldSize
+      return px >= left && px <= right && py >= top && py <= bottom
+    })
+  }
+  for (let pitch = maxPitch; pitch > 0; pitch -= 0.5) if (inside(pitch)) return pitch
+  return 0
+}
+
 /** @returns {import('maplibre-gl').GeoJSONSourceSpecification} */
 export function lagoonContextSource() {
   return { type: 'geojson', data: releasePath('/modern/lagoon-context.geojson') }

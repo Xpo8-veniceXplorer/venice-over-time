@@ -5,7 +5,7 @@ import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
 import { insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
-import { insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
+import { framePitchLimit, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
@@ -173,10 +173,18 @@ export function mountMap(
     pitchWithRotate: true,
     locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
   }
+  // The early scene stops at the lagoon frame, and maxBounds holds only the level view inside it, so a tilted
+  // view would see where the landscape ends. The tilt drops until the whole view stays inside the frame. The
+  // northern frame shows the ground beyond the atlas on purpose.
+  /** @param {{center: maplibregl.LngLat, zoom: number, bearing: number}} next */
+  const pitchLimit = ({ center, zoom, bearing }) => current.mode === 'early' && !frame
+    ? framePitchLimit({ center: [center.lng, center.lat], zoom, bearing, width: base.clientWidth, height: base.clientHeight }, lagoonBounds)
+    : 60
   const primary = new maplibregl.Map({
     ...options,
     ...cameraLimits,
     transformConstrain: frame ? constrainNorthernFrame : null,
+    transformCameraUpdate: next => ({ pitch: Math.min(next.pitch, pitchLimit(next)) }),
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -771,6 +779,9 @@ export function mountMap(
       } else if (splitChanged) configureComparison()
       applySplit(next.split)
       if (frame !== next.frame) move(next.camera, next.frame)
+      // A later edition may hold a steeper tilt than an early one allows.
+      const limit = pitchLimit({ center: primary.getCenter(), zoom: primary.getZoom(), bearing: primary.getBearing() })
+      if (primary.getPitch() > limit) primary.jumpTo({ pitch: limit })
       positionPins()
       status()
       if (wasLoadingScene) {
