@@ -3,16 +3,16 @@
   "edition": "c1100",
   "key": "rivoalto/c1100",
   "stage": "independent",
-  "status": "failed",
-  "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "The Contarini basilica has low brick domes beside the old castle plans and the campanile base. The market, vineyard and eight new church volumes retain unsupported detailed attributes. Five of 72 ordinary-building attributes differ from the research packet.",
-    "it": "La basilica contariniana ha cupole basse in laterizio accanto alle piante del castello e al basamento del campanile. Il mercato, la vigna e gli otto nuovi volumi ecclesiastici conservano attributi di dettaglio privi di riscontro. Cinque dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+    "en": "Rialto’s market block and 124 stalls now have cited grade C readings for the corrected attributes. The forum and San Silvestro vineyard are locators, and the re-checked houses fit the packet. The 26 generic church volumes follow the c. 1000 treatment outside the detailed sites.",
+    "it": "L’isolato del mercato di Rialto e le sue 124 bancarelle hanno ora riscontri citati di grado C per gli attributi corretti. Il foro e la vigna di San Silvestro sono indicatori di posizione e le case ricontrollate rientrano negli intervalli del pacchetto. I 26 volumi ecclesiastici schematici seguono il criterio del 1000 circa al di fuori dei siti di dettaglio."
   },
   "record": "/reviews/district-audits/rivoalto-c1100-independent.json",
-  "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
-  "reviewRounds": 1,
+  "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+  "reviewRounds": 2,
   "method": {
     "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
     "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
@@ -53,7 +53,7 @@
       "Compared houses with the c. 1100 table and sheds with the drawn plank T7 shed analogue. Reeds at 50° and shingles at 40° match the packet in the sample. The grade D conjectural geometry and colour are identified in the reader."
     ]
   },
-  "failures": [
+  "originalFailures": [
     {
       "id": "san-stin-early-church",
       "attributes": [
@@ -361,13 +361,138 @@
     "research/data/period-appearance.json",
     "research/data/early-lagoon/rivoalto-archipelago-c1100.json"
   ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1100-recheck-02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "date": "2026-12-11",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "status": "passed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+        "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "The Contarini basilica has low brick domes beside the old castle plans and the campanile base. The market, vineyard and eight new church volumes retain unsupported detailed attributes. Five of 72 ordinary-building attributes differ from the research packet.",
+          "it": "La basilica contariniana ha cupole basse in laterizio accanto alle piante del castello e al basamento del campanile. Il mercato, la vigna e gli otto nuovi volumi ecclesiastici conservano attributi di dettaglio privi di riscontro. Cinque dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+        }
+      },
+      "method": {
+        "en": "Re-checked the failed or changed features on the fetched production head. Retained the original seeded sample. Checked source notes, output dimensions and site grades with scripts, and inspected the local production build.",
+        "it": "Ricontrollati gli elementi non conformi o modificati sul commit di produzione scaricato. Conservato il campione originale. Verificati con script le note delle fonti, le dimensioni generate e i gradi dei siti, e ispezionata la build di produzione in locale."
+      },
+      "checks": {
+        "houses": {
+          "status": "passed",
+          "samples": [
+            {
+              "id": "c1100-ca-foscari-house-003",
+              "widthM": 4.5,
+              "lengthM": 10,
+              "eavesM": 2.6
+            },
+            {
+              "id": "c1100-santa-maria-formosa-house-078",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-civitas-strip-house-402",
+              "widthM": 5,
+              "lengthM": 8,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-east-dorsoduro-house-066",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            }
+          ],
+          "editionWide": "All 2,114 primary houses passed. The 1,901 one-storey houses are 4.5–5 × 8–10 m at 2.6–3.0 m eaves; the 105 timber two-storey houses are 5 × 9 m at 5.5 m eaves; the 108 masonry domus maiores are 8 × 15 m at 5.5 m eaves. Measured footprint dimensions agree with their nominal values within 0.012 m of coordinate rounding.",
+          "evidence": [
+            "research/data/early-settlement-c1100.geojson",
+            "research/data/early-1000-1100.json#houses.parameters.c1100",
+            "scripts/early-settlement.mjs"
+          ]
+        },
+        "market": {
+          "status": "passed",
+          "finding": "The 89 × 71 m block has appearance C. The 1051 Gradenigo division lists empty plots and a garden, supporting an inference of unpaved settled ground. All 124 stall footprints lie inside the block. Each stall is 2.6 × 3.85 m nominally, timber, one storey, with 2.6 m eaves and a shingle gable. Footprint, height, roof and appearance are C in the market profile from Dorigo’s reading of the stationes and the period deeds. Stall colour remains schematic (D).",
+          "evidence": [
+            "research/data/early-c1100-sites.json",
+            "research/data/early-settlement-c1100.geojson",
+            "research/data/early-1000-1100.json#anchors.gradenigo-1051",
+            "research/notes/early/settlement-1100.md#the-rialto-market"
+          ]
+        },
+        "locators": {
+          "status": "passed",
+          "ids": [
+            "san-silvestro-vineyard",
+            "rialto-forum"
+          ],
+          "finding": "Both are Point locators with footprint, height, roof and appearance N. The vineyard date is C from Agazzi’s secondary account of the 1098 parcelling. The forum retains date B from John the Deacon and the 1112 deed read by Dorigo.",
+          "evidence": [
+            "research/data/early-c1100-sites.json",
+            "research/data/early-1000-1100.json#anchors.san-silvestro-1098"
+          ]
+        },
+        "hamlets": {
+          "status": "passed",
+          "finding": "The generated Rivoalto output has 21 block groups, comprising the civitas, 19 church hamlets and the separate market group. The English and Italian dataset summaries both say nineteen church hamlets.",
+          "evidence": [
+            "research/data/early-settlement-c1100.geojson",
+            "research/directory/datasets/c1100-edition.json"
+          ]
+        },
+        "churches": {
+          "status": "passed",
+          "carriedVolumes": 18,
+          "newVolumes": 8,
+          "detailedSiteMemberships": [],
+          "finding": "The 18 carried generic volumes preserve their c. 1000 height, form grades and material records, with the same rationale for the unknown height, roof and fabric. The eight 11th-century additions use the same Equilo plan analogy and 7 m schematic volume, with C position and footprint and D for height, roof and appearance. Each new site has its own dated evidence. The site membership predicates in the detailed-site test match none of the 26 generic volumes. Among churches, those predicates match only the Contarini church and the Orseolo cathedral. Neither carries grade D, including material and colour.",
+          "evidence": [
+            "test/detailed-site-grades.test.js",
+            "test/early-settlement-c1100.test.js",
+            "research/data/early-c1100-sites.json",
+            "research/data/period-appearance.json",
+            "research/notes/early/settlement-1100.md#churches-and-the-detailed-sites"
+          ]
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159 through Playwright, local Vite production build",
+        "camera": "12.33499,45.43860,18.00,45.0,325.0",
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The four contiguous stall rows, including two back to back, and the open market spaces render at both water levels. The two schematic church volumes remain visible inside the block."
+      },
+      "observations": [
+        "The two earlier records contain 15 failed ordinary-house attributes across 12 IDs. All 12 of those IDs survive, and the generated positions can differ from the original sample.",
+        "Five carried churches have edition-specific date changes with cited reasons. San Moisè, San Severo, San Gregorio and San Servolo move from B to C. Santa Maria Formosa moves from C to B on the 1088 record. The eight new churches have no c. 1000 counterparts.",
+        "The market profile labels the conjectural arrangement D in its introductory note and separately grades the individual stall attributes C. Its note could identify the row layout as the conjectural part more directly."
+      ]
+    }
+  ],
   "registryEntry": {
-    "status": "failed",
-    "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
     "date": "2026-12-11",
     "note": {
-      "en": "The Contarini basilica has low brick domes beside the old castle plans and the campanile base. The market, vineyard and eight new church volumes retain unsupported detailed attributes. Five of 72 ordinary-building attributes differ from the research packet.",
-      "it": "La basilica contariniana ha cupole basse in laterizio accanto alle piante del castello e al basamento del campanile. Il mercato, la vigna e gli otto nuovi volumi ecclesiastici conservano attributi di dettaglio privi di riscontro. Cinque dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+      "en": "Rialto’s market block and 124 stalls now have cited grade C readings for the corrected attributes. The forum and San Silvestro vineyard are locators, and the re-checked houses fit the packet. The 26 generic church volumes follow the c. 1000 treatment outside the detailed sites.",
+      "it": "L’isolato del mercato di Rialto e le sue 124 bancarelle hanno ora riscontri citati di grado C per gli attributi corretti. Il foro e la vigna di San Silvestro sono indicatori di posizione e le case ricontrollate rientrano negli intervalli del pacchetto. I 26 volumi ecclesiastici schematici seguono il criterio del 1000 circa al di fuori dei siti di dettaglio."
     },
     "record": "/reviews/district-audits/rivoalto-c1100-independent.json"
   }

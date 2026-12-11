@@ -3,16 +3,16 @@
   "edition": "c1100",
   "key": "lido-mainland-edge/c1100",
   "stage": "independent",
-  "status": "failed",
-  "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+  "status": "passed",
+  "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "San Nicolò uses the surviving arcade and excavated apses to place the basilica. The rendered roof has a grade D material entry, and the site’s supporting ground has three grade D attributes. The settlement inventory contains no ordinary buildings in this area.",
-    "it": "A San Nicolò l’arcata superstite e le absidi scavate permettono di collocare la basilica. Il materiale della copertura disegnata ha grado D, come tre attributi del terreno d’appoggio del sito. L’inventario degli insediamenti non contiene edifici ordinari in quest’area."
+    "en": "San Nicolò’s roof covering is now inferred at grade C, using the survey and dated analogies. The c. 1100 footprint and mesh anchor sit at the same dry shore elevation at low, working and high water. The support patch is absent in this edition.",
+    "it": "Il manto di San Nicolò è ora dedotto con grado C, sulla base del rilievo e di confronti datati. Intorno al 1100 il perimetro e l’ancoraggio del modello si trovano alla stessa quota sulla riva emersa a livello basso, di riferimento e alto. In questa edizione l’area di appoggio è assente."
   },
   "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json",
-  "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
-  "reviewRounds": 1,
+  "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+  "reviewRounds": 2,
   "method": {
     "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
     "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
@@ -38,7 +38,7 @@
       "The generated settlement inventory assigns no ordinary buildings to the Lido and mainland edge."
     ]
   },
-  "failures": [
+  "originalFailures": [
     {
       "id": "medieval-lido-san-nicolo-church",
       "attributes": [
@@ -123,13 +123,90 @@
     "research/data/early-lagoon/geometry-c1100.json",
     "research/data/early-lagoon/sea-levels.json"
   ],
+  "failures": [],
+  "rechecks": [
+    {
+      "run": "c1100-recheck-02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "date": "2026-12-11",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "status": "passed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+        "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "San Nicolò uses the surviving arcade and excavated apses to place the basilica. The rendered roof has a grade D material entry, and the site’s supporting ground has three grade D attributes. The settlement inventory contains no ordinary buildings in this area.",
+          "it": "A San Nicolò l’arcata superstite e le absidi scavate permettono di collocare la basilica. Il materiale della copertura disegnata ha grado D, come tre attributi del terreno d’appoggio del sito. L’inventario degli insediamenti non contiene edifici ordinari in quest’area."
+        }
+      },
+      "method": {
+        "en": "Re-checked the failed or changed features on the fetched production head. Retained the original seeded sample. Checked source notes, output dimensions and site grades with scripts, and inspected the local production build.",
+        "it": "Ricontrollati gli elementi non conformi o modificati sul commit di produzione scaricato. Conservato il campione originale. Verificati con script le note delle fonti, le dimensioni generate e i gradi dei siti, e ispezionata la build di produzione in locale."
+      },
+      "checks": {
+        "roof": {
+          "status": "passed",
+          "id": "medieval-lido-san-nicolo-church",
+          "coverings": {
+            "c1100": {
+              "value": "roman-flanged-roof-tile",
+              "grade": "C"
+            },
+            "c1200": {
+              "value": "clay-roof-tile",
+              "grade": "C"
+            },
+            "c1346": {
+              "value": "clay-roof-tile",
+              "grade": "C"
+            }
+          },
+          "finding": "The survey’s beam seats support the raised nave roof. Reused Roman flanged tiles at c. 1100 follow the Altinum analogy. Curved tiles at c. 1200 and c. 1346 follow the documented 1197 kiln and the Torcello catalogue. Each bilingual note identifies the covering as inferred and the pitch and apse coverings as illustrative. The material review reads the same roof grade from the appearance record.",
+          "evidence": [
+            "src/early-san-nicolo.js",
+            "src/period-materials.js",
+            "src/early-reconstruction.js",
+            "research/notes/early/san-nicolo.md"
+          ]
+        },
+        "shore": {
+          "status": "passed",
+          "id": "medieval-lido-san-nicolo-church-ground",
+          "finding": "The support patch is absent at c. 1100 and present in c. 1200 and c. 1346. All 51 distinct vertices of the c. 1100 basilica footprint are inside cells classified as land in each water scenario. Their rendered relief matches the mesh anchor at 34 m (low), 29 m (working) and 24 m (high), using the 20× vertical exaggeration.",
+          "evidence": [
+            "src/early-san-nicolo.js",
+            "src/early-relief.js",
+            "research/data/early-lagoon/geometry-c1100.json"
+          ]
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159 through Playwright, local Vite production build",
+        "camera": "12.38166,45.42793,18.00,45.0,320.0",
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 2,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The nave, aisles and apses render on the bare shore at both water levels with the supporting patch absent."
+      },
+      "observations": []
+    }
+  ],
   "registryEntry": {
-    "status": "failed",
-    "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+    "status": "passed",
+    "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
     "date": "2026-12-11",
     "note": {
-      "en": "San Nicolò uses the surviving arcade and excavated apses to place the basilica. The rendered roof has a grade D material entry, and the site’s supporting ground has three grade D attributes. The settlement inventory contains no ordinary buildings in this area.",
-      "it": "A San Nicolò l’arcata superstite e le absidi scavate permettono di collocare la basilica. Il materiale della copertura disegnata ha grado D, come tre attributi del terreno d’appoggio del sito. L’inventario degli insediamenti non contiene edifici ordinari in quest’area."
+      "en": "San Nicolò’s roof covering is now inferred at grade C, using the survey and dated analogies. The c. 1100 footprint and mesh anchor sit at the same dry shore elevation at low, working and high water. The support patch is absent in this edition.",
+      "it": "Il manto di San Nicolò è ora dedotto con grado C, sulla base del rilievo e di confronti datati. Intorno al 1100 il perimetro e l’ancoraggio del modello si trovano alla stessa quota sulla riva emersa a livello basso, di riferimento e alto. In questa edizione l’area di appoggio è assente."
     },
     "record": "/reviews/district-audits/lido-mainland-edge-c1100-independent.json"
   }

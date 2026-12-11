@@ -4,15 +4,15 @@
   "key": "northern-lagoon/c1100",
   "stage": "independent",
   "status": "failed",
-  "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+  "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
   "date": "2026-12-11",
   "note": {
-    "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
-    "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+    "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
+    "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
   },
   "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json",
-  "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
-  "reviewRounds": 1,
+  "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+  "reviewRounds": 2,
   "method": {
     "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
     "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
@@ -53,7 +53,7 @@
       "Compared houses with the c. 1100 table and sheds with the drawn plank T7 shed analogue. Reeds at 50° and shingles at 40° match the packet in the sample. The grade D conjectural geometry and colour are identified in the reader."
     ]
   },
-  "failures": [
+  "originalFailures": [
     {
       "id": "torcello-cathedral-orseolo",
       "attributes": [
@@ -229,13 +229,160 @@
     "src/early-style.js",
     "research/notes/registers/northern-lagoon.md"
   ],
+  "failures": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The restored 3D mesh is raised to the terrain sampled at its anchor (12.419320° E, 45.498335° N). At the northeast footprint vertex (12.419623° E, 45.498363° N), the wall bottom stands at 17.80 m above the scene datum and the rendered relief is 15.10 m at working water. At high water the values are 12.80 m and 10.10 m. The 2.70 m gap in the vertically exaggerated scene leaves the corner unsupported. The cathedral mesh is excluded from the terrain terraces by the mesh-site filter.",
+      "evidence": [
+        "src/early-relief.js#onRelief",
+        "src/early-relief.js#terraces",
+        "src/early-roof-meshes.js#basilica",
+        "src/early-style.js#earlyMeshSites",
+        "research/data/early-lagoon/geometry-c1100.json"
+      ],
+      "correction": "Bring the wall base and terrain into contact along the northeast corner, then verify the working- and high-water close views."
+    }
+  ],
+  "rechecks": [
+    {
+      "run": "c1100-recheck-02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "date": "2026-12-11",
+      "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
+      "reviewedHead": "02dec0b5146e0f93422158d38c0b75323bc218b6",
+      "status": "failed",
+      "original": {
+        "status": "failed",
+        "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+        "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+        "date": "2026-12-11",
+        "note": {
+          "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
+          "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+        }
+      },
+      "method": {
+        "en": "Re-checked the failed or changed features on the fetched production head. Retained the original seeded sample. Checked source notes, output dimensions and site grades with scripts, and inspected the local production build.",
+        "it": "Ricontrollati gli elementi non conformi o modificati sul commit di produzione scaricato. Conservato il campione originale. Verificati con script le note delle fonti, le dimensioni generate e i gradi dei siti, e ispezionata la build di produzione in locale."
+      },
+      "checks": {
+        "houses": {
+          "status": "passed",
+          "samples": [
+            {
+              "id": "c1100-murano-house-073",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-murano-house-077",
+              "widthM": 4.5,
+              "lengthM": 8,
+              "eavesM": 2.6
+            },
+            {
+              "id": "c1100-murano-elite-004",
+              "widthM": 8,
+              "lengthM": 15,
+              "eavesM": 5.5,
+              "wall": "altinella-brick",
+              "storeys": 2
+            },
+            {
+              "id": "c1100-torcello-house-009",
+              "widthM": 5,
+              "lengthM": 10,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-060",
+              "widthM": 4.5,
+              "lengthM": 8,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-093",
+              "widthM": 5,
+              "lengthM": 8,
+              "eavesM": 2.8
+            },
+            {
+              "id": "c1100-torcello-house-094",
+              "widthM": 5,
+              "lengthM": 10,
+              "eavesM": 3
+            },
+            {
+              "id": "c1100-torcello-house-116",
+              "widthM": 4.5,
+              "lengthM": 9,
+              "eavesM": 2.8
+            }
+          ],
+          "finding": "All eight retained IDs and all other primary houses passed the edition-wide packet range check.",
+          "evidence": [
+            "research/data/early-settlement-c1100.geojson",
+            "research/data/early-1000-1100.json#houses.parameters.c1100",
+            "scripts/early-settlement.mjs"
+          ]
+        },
+        "cathedral": {
+          "status": "failed",
+          "finding": "The c. 1100 basilica registration restores walls, the central gable and lower aisle roofs. The surviving plan, Lorenzoni’s second phase and the heritage catalogue underpin the inferred form. All six attributes and all applicable material fields are A–C. The material override uses inferred reused Roman flanged tiles at C. Ground contact fails at the northeast corner.",
+          "evidence": [
+            "research/data/early-c1100-sites.json",
+            "research/data/period-appearance.json",
+            "src/early-roof-forms.js",
+            "src/early-roof-meshes.js",
+            "src/early-relief.js"
+          ]
+        },
+        "muranoChurch": {
+          "status": "passed",
+          "finding": "The Santa Maria di Murano volume keeps the c. 1000 form grades and material reasoning. Its 999 charter still supports date B. The site is outside Torcello and other detailed sites.",
+          "evidence": [
+            "test/detailed-site-grades.test.js",
+            "test/early-settlement-c1100.test.js",
+            "research/data/early-c1100-sites.json",
+            "research/data/period-appearance.json",
+            "research/notes/early/settlement-1100.md#churches-and-the-detailed-sites"
+          ]
+        }
+      },
+      "visual": {
+        "browser": "Headless Chromium 159 through Playwright, local Vite production build",
+        "camera": [
+          "12.41932,45.49833,18.00,45.0,220.0",
+          "12.41935,45.49833,18.00,60.0,230.0",
+          "12.41935,45.49833,18.00,60.0,260.0"
+        ],
+        "water": [
+          "working",
+          "high"
+        ],
+        "captures": 6,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "httpErrors": 0,
+        "externalRequests": 0,
+        "screenshots": "System temporary directory",
+        "findings": "The cathedral renders with a raised nave and two lean-to roofs at working and high water. The lower-angle views expose the underside at the northeast corner. The terrain and model elevations independently confirm the gap."
+      },
+      "observations": [
+        "The site note describes the curved tiles on the surviving cathedral, while the c. 1100 material record identifies the inferred covering as reused Roman flanged tile."
+      ]
+    }
+  ],
   "registryEntry": {
     "status": "failed",
-    "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+    "reviewer": "Independent re-check of the c. 1100 edition (GPT Sol)",
     "date": "2026-12-11",
     "note": {
-      "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
-      "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+      "en": "The ordinary houses now fit the packet and the Orseolo cathedral has walls and a roof at both water levels checked. Its northeast corner stands about 2.7 m above the rendered relief in both views, leaving the cathedral’s ground contact unresolved.",
+      "it": "Le case ordinarie rientrano ora negli intervalli del pacchetto e la cattedrale orseoliana ha muri e copertura a entrambi i livelli verificati. L’angolo nord-orientale si trova circa 2,7 m sopra il rilievo in entrambe le viste, quindi resta da correggere l’appoggio della cattedrale sul terreno."
     },
     "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
   }
