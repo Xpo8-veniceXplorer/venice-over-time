@@ -10,8 +10,8 @@
       "it": "Nel foglio superiore di Minneapolis la torre bassa sorge accanto al complesso dei Crociferi e la riva passa davanti. Anche a Cleveland (1523, 469) la lettura colloca la torre sul lato edificato. Laguna dis. 150 pone i confini irregolari dietro il rettifilo. Restano adattamento e confronto con la torre attuale."
     },
     "settle": {
-      "en": "Register the short local shore and the church or tower base on dated controls and test both against the 100 m mask, keeping the later quay line distinct.",
-      "it": "Georeferenziare la riva locale e la base di chiesa o torre su punti datati e verificarle rispetto alla fascia dei 100 m, distinguendo il rettifilo successivo."
+      "en": "A trace of the 1500 shore at the Crociferi from the woodcut or a dated plan, and a decision on whether the band leaves the church and its tower on land.",
+      "it": "Un tracciato della riva del 1500 ai Crociferi dalla xilografia o da una pianta datata, e una decisione se la fascia lasci a terra la chiesa e il campanile."
     },
     "notes": [
       "research/notes/city/bell-towers-1500.md",
@@ -31,8 +31,8 @@
       "it": "Levi n. 103 colloca la torre della Carità presso l’abside verso la calle e ne ricorda il crollo nel 1744. Le voci Santa Croce e San Domenico danno rispettivamente retro del coro e lato nord. Ughi aiuta a localizzare i complessi senza misurare le basi delle torri."
     },
     "settle": {
-      "en": "Seek measured convent or parish drawings that distinguish the shafts from church walls, especially a pre-1744 plan or archaeological survey at the Carità.",
-      "it": "Reperire disegni conventuali o parrocchiali quotati che distinguano le canne dai muri, in particolare pianta anteriore al 1744 o rilievo archeologico alla Carità."
+      "en": "A dated plan or survey that draws the tower footprints, such as a measured plan of the Carità before 1744.",
+      "it": "Una pianta o un rilievo datati che disegnino la sagoma dei campanili, come una pianta misurata della Carità anteriore al 1744."
     },
     "notes": [
       "research/notes/city/bell-towers-1500.md",
@@ -55,8 +55,8 @@
       "it": "Le 24 voci del registro riportano chiesa, pixel della prova di Cleveland e assenza di sagoma separata. L’esemplare Minneapolis conferma forme leggibili nei pressi di Sant’Alvise e San Pantalon. Levi nn. 3, 28 e 49 offre riscontri ottocenteschi per Sant’Alvise, San Cassiano e San Felice. Restano da verificare esistenza e sagome attuali per ciascuna torre."
     },
     "settle": {
-      "en": "For each of the 24 churches, confirm survival from a dated current survey or view and match one separate shaft polygon to the regional or mapped building-part data.",
-      "it": "Per ciascuna delle 24 chiese, verificare la sopravvivenza con rilievo o veduta attuale datata e abbinare una sagoma distinta alla cartografia regionale o alle parti d’edificio."
+      "en": "A separate outline for each standing tower, from the regional survey or a mapped building part, and a check of which towers stand.",
+      "it": "Una sagoma separata per ogni campanile in piedi, dal rilievo regionale o da una parte di edificio cartografata, e una verifica di quali campanili siano in piedi."
     },
     "notes": [
       "research/notes/city/bell-towers-1500.md",
@@ -74,8 +74,8 @@
       "it": "Levi, «S. Vitale», n. 176 p. 108, distingue il crollo medievale dalla torre superstite, che ritiene risalire almeno al Cinquecento. La cuspide opposta alla Carità (600, 775) è vicina alla scritta San Samuele anche nell’altro esemplare. Il limite non identifica la cuspide del 1500."
     },
     "settle": {
-      "en": "Find a dated pre- or early-sixteenth-century contract or labelled view that places San Vidal’s standing tower and resolves the rival San Samuele reading.",
-      "it": "Reperire contratto o veduta nominativa datata entro il primo Cinquecento che localizzi la torre superstite di San Vidal e sciolga l’alternativa San Samuele."
+      "en": "A dated view or plan that labels the towers of San Vidal and San Samuele, or a dated record of San Vidal’s present tower.",
+      "it": "Una veduta o una pianta datate che nominino i campanili di San Vidal e di San Samuele, o un documento datato del campanile attuale di San Vidal."
     },
     "notes": [
       "research/notes/city/bell-towers-1500.md",
@@ -94,8 +94,8 @@
       "it": "Levi n. 175, p. 107, identifica la metà inferiore superstite addossata a Palazzo Grimani e separata dalla chiesa da una calle. La torre fu ridotta all’altezza del palazzo e riutilizzata come abitazione. La sagoma moderna di 23 m copre quasi tutta la particella 827 senza isolare il confine descritto."
     },
     "settle": {
-      "en": "Compare the surviving masonry breaks and cadastral parcel 827 to a measured modern outline, then record a separate tower entry if the component can be isolated.",
-      "it": "Confrontare i giunti della muratura superstite e la particella 827 con un rilievo attuale, poi registrare il campanile distinto se il corpo è separabile."
+      "en": "A check of whether that outline is what survives of the tower, and if so a tower entry for it in bell-towers.json.",
+      "it": "Una verifica se quella sagoma sia ciò che resta del campanile e, in tal caso, una voce di campanile in bell-towers.json."
     },
     "notes": [
       "research/notes/city/bell-towers-1500.md",

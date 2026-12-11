@@ -4,13 +4,12 @@ This index follows the 112 original IDs at commit `e003913ecf394ee02853b3000e988
 
 | Outcome | Original IDs |
 | --- | ---: |
-| Settled | 7 |
-| Open, partial evidence | 93 |
+| Settled | 6 |
+| Open, partial evidence | 94 |
 | Open, evidence still missing | 12 |
 
 ## Settled
 
-- [`city-east-campanile-before-1902`](gaps-east-towers-and-san-giorgio.md#city-east-campanile-before-1902)
 - [`city-east-clock-tower-wings`](gaps-east-piazza-chronology.md#city-east-clock-tower-wings)
 - [`city-east-ex-saffa-housing`](gaps-east-western-cannaregio.md#city-east-ex-saffa-housing)
 - [`city-east-fenice-1996`](gaps-east-theatres-and-commercial-sites.md#city-east-fenice-1996)
@@ -53,6 +52,7 @@ This index follows the 112 original IDs at commit `e003913ecf394ee02853b3000e988
 - [`city-east-australian-pavilion`](gaps-east-castello-waterfront-and-giardini.md#city-east-australian-pavilion)
 - [`city-east-biennale-1913-footprints`](gaps-east-castello-waterfront-and-giardini.md#city-east-biennale-1913-footprints)
 - [`city-east-ca-d-oro-1500`](gaps-east-western-cannaregio.md#city-east-ca-d-oro-1500)
+- [`city-east-campanile-before-1902`](gaps-east-towers-and-san-giorgio.md#city-east-campanile-before-1902)
 - [`city-east-cannaregio-1500-houses`](gaps-east-western-cannaregio.md#city-east-cannaregio-1500-houses)
 - [`city-east-cannaregio-1913-walls`](gaps-east-cannaregio-shore-and-streets.md#city-east-cannaregio-1913-walls)
 - [`city-east-cannaregio-western-registration`](gaps-east-western-cannaregio.md#city-east-cannaregio-western-registration)
