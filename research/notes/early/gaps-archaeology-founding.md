@@ -54,9 +54,9 @@ Calvelli and Cresci Marrone, pp. 86–87, reproduce the Latin text from Cessi an
 
 The scan of Marin Sanudo, *Diarii*, vol. 17 (1886), col. 461, under January 1514, identifies the lead-roofed San Giacomo di Rialto as the church that survived the fire and records its traditional foundation “dil 421 a dì 25 Marzo, come in le nostre croniche si leze”. The quoted source of his date is the chronicles. The fifteenth- and sixteenth-century evidence concerns the survival of the story and the condition of the church in 1514. [Sanudo, cols. 461–462](https://archive.org/details/idiariidimarinos17sanu/page/n242/mode/1up) · [Rivoalto source register](../registers/rivoalto.md#421-and-c-540)
 
-**Handoff.** Remove the gap. The scanned column confirms the passage.
+**Handoff.** In column 461 Sanudo calls San Giacomo di Rialto the first church built in Venice and attributes its foundation date of 25 March 421 to the chronicles. His January 1514 account records the tradition and the church’s survival of the fire.
 
-**Consegna.** Chiudere la lacuna. La scansione della colonna conferma il passo.
+**Consegna.** Alla col. 461 Sanudo indica San Giacomo di Rialto come la prima chiesa edificata a Venezia e attribuisce alle cronache la data di fondazione del 25 marzo 421. Il resoconto del gennaio 1514 documenta la tradizione e la sopravvivenza della chiesa all’incendio.
 
 ### `early-421-vat-lat-5273-rights` · Open
 
@@ -74,9 +74,9 @@ The IIIF record attributes the images to the Biblioteca Apostolica Vaticana and 
 
 Prosper, *Epitoma chronicon* §1367, Mommsen, MGH AA 9, p. 482, gives the Pannonian route, Aetius's predicament and Leo's delegation. The nearby “Aquileia fracta est” at §1365 is bracketed and marked as a reading of witness V. Hydatius, *Continuatio* §§153–154, MGH AA 11, pp. 26–27, has the Huns depart Gaul for Italy and says several towns were breached (“aliquantis etiam civitatibus inruptis”). *Chronica Gallica a. 452* §141, MGH AA 9, p. 662, says Attila went to Italy and that its frightened inhabitants left it undefended. “Regrediens Attila Aquileiam frangit”, printed across the facing page, is §617 of the distinct *Chronica Gallica a. 511*. The Italian campaign passages of the three requested works give no name Altinum. Paul the Deacon's much later place list cannot turn their silence into evidence of destruction or survival at Altinum. [MGH AA 9, Prosper](https://www.dmgh.de/mgh_auct_ant_9/index.htm#page/482/mode/1up) · [MGH AA 11, Hydatius](https://www.dmgh.de/mgh_auct_ant_11/index.htm#page/26/mode/1up) · [MGH AA 9, Gallic chronicles](https://www.dmgh.de/mgh_auct_ant_9/index.htm#page/662/mode/1up)
 
-**Handoff.** Remove the gap. The requested campaign passages were checked in Mommsen's editions.
+**Handoff.** Prosper, Hydatius and the Gallic Chronicle of 452 do not name Altinum in their accounts of Attila’s Italian campaign. The fate of the settlement cannot be established from their silence.
 
-**Consegna.** Chiudere la lacuna. I passi richiesti sulla campagna sono stati verificati nelle edizioni di Mommsen.
+**Consegna.** Prospero, Idazio e la Cronaca gallica del 452 non nominano Altino nei passi sulla campagna italiana di Attila. Dal loro silenzio non si può stabilire la sorte dell’insediamento.
 
 ### `early-c540-variae-setting` · Open
 
