@@ -5,12 +5,13 @@ import { evidenceSources } from '../src/evidence-sources.js'
 import catalogue from '../research/data/period-city/events.json' with { type: 'json' }
 
 // Dated observations on the place cards that date the same change as an entry in the dated event list.
+// The 1933 Accademia observation dates the opening alone, while the event's primary record, Miozzi's report of
+// March 1932, dates the design, so that card keeps its own source and label.
 const pairs = [
   ['ponte-di-rialto', 1588, 'rialto-stone-bridge'],
   ['il-redentore', 1577, 'redentore-built'],
   ['il-redentore', 1592, 'redentore-built'],
   ['ponte-dell-accademia', 1854, 'accademia-iron-bridge'],
-  ['ponte-dell-accademia', 1933, 'accademia-timber-bridge'],
   ['ponte-degli-scalzi', 1858, 'scalzi-iron-bridge'],
   ['ponte-degli-scalzi', 1934, 'scalzi-stone-bridge'],
   ['santa-maria-della-salute', 1687, 'salute-built'],

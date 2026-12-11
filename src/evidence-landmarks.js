@@ -445,12 +445,6 @@ const catalogueEvents = {
     ["Gazzetta uffiziale di Venezia, May 1852, Notizie recentissime, Venezia 10 maggio",
       "https://archive.org/details/GUV1852-05/page/n47/mode/1up"],
   ] },
-  "accademia-timber-bridge": { basis: "primary", sources: [
-    ["Eugenio Miozzi, report of 24 March 1932, quoted by Revellini",
-      "https://air.iuav.it/handle/11578/275735"],
-    ["Rosaria Revellini, Ponte dell’Accademia, pp. 284–289",
-      "https://air.iuav.it/handle/11578/275735"],
-  ] },
   "scalzi-iron-bridge": { basis: "primary", sources: [
     ["Gazzetta uffiziale di Venezia, no. 97, 30 April 1858, p. 1, non-official part",
       "https://archive.org/details/GUV1858-04/page/n117/mode/1up"],
@@ -507,7 +501,6 @@ const placeObservationEvents = {
   "il-redentore-1577": "redentore-built",
   "il-redentore-1592": "redentore-built",
   "ponte-dell-accademia-1854": "accademia-iron-bridge",
-  "ponte-dell-accademia-1933": "accademia-timber-bridge",
   "ponte-degli-scalzi-1858": "scalzi-iron-bridge",
   "ponte-degli-scalzi-1934": "scalzi-stone-bridge",
   "santa-maria-della-salute-1687": "salute-built",
