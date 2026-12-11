@@ -302,6 +302,18 @@ export function tileSides({ z, x, y }) {
   return [([lng]) => lng - west, ([lng]) => east - lng, ([, lat]) => lat - south, ([, lat]) => north - lat]
 }
 
+/**
+ * The triangles of a polygon, outer ring first, as a flat list of [x, y] corners.
+ * @param {number[][][]} rings
+ */
+export function groundTriangles(rings) {
+  const shape = rings.map(ring => ring.map(([x, y]) => new Vector2(x, y)))
+  const triangles = ShapeUtils.triangulateShape(shape[0], shape.slice(1))
+  // Triangulation drops a ring's repeated closing point in place, so the corners are read after it.
+  const points = shape.flat()
+  return triangles.flat().map(vertex => [points[vertex].x, points[vertex].y])
+}
+
 // A vertex's colour carries its ground: these values stand in for paving and earth, any other is a solid colour.
 const pavingMark = -1
 const earthMark = -2
@@ -548,13 +560,9 @@ export function attachPeriodGround(map, eraId, origin, scale) {
             if (rings[0].length < 3) continue
             // A hole cut away with the rest of its tile drops out.
             rings.splice(1, rings.length, ...rings.slice(1).filter(ring => ring.length >= 3))
-            const points = rings.flat()
-            const shape = rings.map(ring => ring.map(([x, y]) => new Vector2(x, y)))
-            for (const triangle of ShapeUtils.triangulateShape(shape[0], shape.slice(1))) {
-              for (const vertex of triangle) {
-                positions.push(points[vertex][0], points[vertex][1], 0)
-                colours.push(...colour)
-              }
+            for (const [x, y] of groundTriangles(rings)) {
+              positions.push(x, y, 0)
+              colours.push(...colour)
             }
           }
         }

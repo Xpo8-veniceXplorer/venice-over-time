@@ -4,7 +4,7 @@ import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-sp
 import { cityStyle } from '../src/city-style.js'
 import { earlyStyle } from '../src/early-style.js'
 import { clipPolygon } from '../src/ground-relief.js'
-import { earlyGroundPlan, groundColour, groundPlan, groundTexels, herringbone, patternImage, tileSides, trachyteCourses } from '../src/period-ground.js'
+import { earlyGroundPlan, groundColour, groundPlan, groundTexels, groundTriangles, herringbone, patternImage, tileSides, trachyteCourses } from '../src/period-ground.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -180,4 +180,20 @@ test('an overlay keeps each tiled feature to its own tile, as the map clips its 
     [west, east, south, north].map(value => value.toFixed(10)))
   // A ring wholly in the buffer drops out.
   assert.equal(sides.reduce(clipPolygon, [[east + margin / 4, south], [east + margin / 2, south], [east + margin / 2, north]]).length, 0)
+})
+
+test('a clipped ring that repeats its closing corner still triangulates its own holes', () => {
+  // Clipping can close a ring on its first corner; triangulation drops that repeat.
+  const outer = [[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]
+  const hole = [[4, 4], [4, 6], [6, 6], [6, 4]]
+  const corners = groundTriangles([outer, hole])
+  let area = 0
+  for (let i = 0; i < corners.length; i += 3) {
+    const [[ax, ay], [bx, by], [cx, cy]] = corners.slice(i, i + 3)
+    area += Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
+  }
+  assert.equal(area, 100 - 4)
+  // Every corner is a corner of the polygon.
+  const known = new Set([...outer, ...hole].map(String))
+  for (const corner of corners) assert.ok(known.has(String(corner)), String(corner))
 })
