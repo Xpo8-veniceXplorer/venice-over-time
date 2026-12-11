@@ -6,7 +6,7 @@ import { Box3, Mesh } from 'three'
 import { featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { sanMartinoLean, sanMartinoTower, sanMartinoTowerId, sanMartinoId, santaCaterinaTowerId } from '../src/burano-torcello-sites.js'
-import { santaCaterinaTower } from '../src/burano-torcello-evidence.js'
+import { santaCaterinaTower, siteStates } from '../src/burano-torcello-evidence.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { islandSurfaceRevisions } from '../src/island-evidence.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
@@ -44,11 +44,19 @@ function vertices(site, overview = false) {
   return points
 }
 
-test('before 1997 the area draws only its dated landmarks and holds every ordinary building, as the register does', () => {
+/** The block group an island wall belongs to in an edition, or undefined for an outline. A part of about two houses is
+ * one unit, named by the part alone. */
+const groupOf = (/** @type {any} */ wall, /** @type {string} */ era) => (input.editions[era].blockGroups ?? []).find((/** @type {any} */ group) =>
+  String(wall.building_id).match(new RegExp(`^island-block-burano-torcello-${group.id}(-\\d+)?(-u\\d+(-\\d+)?)?$`)))
+/** @param {number[]} point @param {{coordinates: number[][][][]}} geometry */
+const within = (point, geometry) => geometry.coordinates.some(([shell, ...holes]) =>
+  insideRing(point, shell) && !holes.some(hole => insideRing(point, hole)))
+
+test('before 1997 the area draws its dated landmarks and block groups, and holds every ordinary outline, as the register does', () => {
   const failures = []
   for (const wall of walls) {
     for (let slot = wall.first; slot <= Math.min(wall.last, 5); slot++) {
-      if (!input.editions[eras[slot]].keep.includes(wall.building_id)) failures.push(`${wall.building_id}/${eras[slot]}`)
+      if (!input.editions[eras[slot]].keep.includes(wall.building_id) && !groupOf(wall, eras[slot])) failures.push(`${wall.building_id}/${eras[slot]}`)
     }
   }
   assert.deepEqual(failures, [])
@@ -56,6 +64,31 @@ test('before 1997 the area draws only its dated landmarks and holds every ordina
   const standing = id => walls.filter(wall => wall.building_id === id).map(wall => eras[wall.first])
   assert.ok(standing('island-ctrn-cde82aba-f223-4e7f-9ee2-2fdc1f3f5ff8').includes('1500'))
   assert.ok(standing('island-ctrn-1db151eb-2212-4ff3-9bb1-04bd96691831').includes('c1729'))
+})
+
+test('Burano’s built land is row units from c. 1729 to 1913, Mazzorbo’s canal row only in c. 1729, and nothing in 1500', () => {
+  const units = (/** @type {string} */ era, /** @type {string} */ id) => walls.filter(wall => wall.first <= eras.indexOf(era) &&
+    eras.indexOf(era) <= wall.last && groupOf(wall, era)?.id === id)
+  assert.deepEqual(walls.filter(wall => wall.first === 0 && String(wall.building_id).startsWith('island-block-')).map(wall => wall.building_id), [])
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913']) {
+    const burano = units(era, 'burano-blocks')
+    assert.ok(burano.length > 1000, `${era}: ${burano.length}`)
+    // Each unit stands on its group's land, with two to four storeys, a typological footprint and the group's height grade.
+    const group = input.editions[era].blockGroups.find((/** @type {any} */ item) => item.id === 'burano-blocks')
+    assert.deepEqual(burano.filter(wall => !within([wall.building_lon, wall.building_lat], group.geometry)).map(wall => wall.building_id), [], era)
+    assert.ok(burano.every(wall => wall.height >= 6.2 - 0.01 && wall.height <= 12.4 + 0.01 && wall.height_source === 'period-city-blocks'), era)
+    assert.ok(burano.every(wall => wall.footprint_grade === 'D' && wall.roof_grade === 'C' && wall.height_grade === group.grades.height), era)
+    assert.equal(units(era, 'mazzorbo-canal-row').length > 0, era === 'c1729', era)
+  }
+  // From 1846 the units are unchanged, so each is drawn once across the four editions.
+  assert.ok(units('1846', 'burano-blocks').every(wall => wall.first === 2 && wall.last === 5))
+  // The row of houses of the view of about 1779 is low and one row deep, on Mazzorbo's south bank of the canal.
+  const row = units('c1729', 'mazzorbo-canal-row')
+  assert.ok(row.length >= 20 && row.every(wall => wall.height <= 9.3 + 0.01 && wall.building_lon > 12.4060 && wall.building_lon < 12.4103))
+})
+
+test('the scene’s site states are the dated input’s landmark states', () => {
+  for (const era of eras) assert.deepEqual(siteStates(era), input.editions[era === 'today' ? '1997' : era].landmarks, era)
 })
 
 test('1997 draws the islands checked on the 1994–1998 orthophoto, with De Carlo’s housing and without the cleared Mazzorbo site', () => {
