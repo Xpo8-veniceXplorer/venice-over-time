@@ -25,13 +25,21 @@ function resolvePackage(name, from) {
   }
 }
 
-/** The licence files of a package, or the licence section of its README when it ships none. */
+// Packages that ship neither a licence file nor a README licence section, and the package from the same
+// repository whose licence file covers them: amplify-js publishes its Apache-2.0 LICENSE only in aws-amplify.
+const sharedLicence = { '@aws-amplify/auth': 'aws-amplify', '@aws-amplify/core': 'aws-amplify' }
+
+/** The licence files of a package, the licence section of its README when it ships none, or the licence file
+ * of the package in `sharedLicence` that covers it. */
 export function licenceText(directory) {
   const files = readdirSync(directory).filter(name => licenceFile.test(name)).sort()
   if (files.length) return files.map(name => readFileSync(join(directory, name), 'utf8').trim()).join('\n\n')
   const readme = readdirSync(directory).find(name => /^readme(\.|$)/i.test(name))
   const section = readme && readFileSync(join(directory, readme), 'utf8').match(/^(#+)\s*licen[cs]e\b.*\n([\s\S]*?)(?=^#{1,6}\s|(?![\s\S]))/im)
   if (section?.[2].trim()) return section[2].trim()
+  const manifest = join(directory, 'package.json')
+  const covering = existsSync(manifest) && sharedLicence[JSON.parse(readFileSync(manifest, 'utf8')).name]
+  if (covering) return licenceText(resolvePackage(covering, directory))
   throw new Error('No licence text in ' + directory)
 }
 

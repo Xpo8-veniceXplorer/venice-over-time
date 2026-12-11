@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 
-const palette = {
+export const palette = {
   stone: 0xddd0b7,
   wall: 0xa99e90,
   foundation: 0x645f59,

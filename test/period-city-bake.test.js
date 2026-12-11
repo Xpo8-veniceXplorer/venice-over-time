@@ -318,7 +318,8 @@ test('no ordinary wall keeps a placeholder height in 1500–Today outside the do
   // The pipeline heights replace every other placeholder in 1997 and Today.
   for (const era of ['1997', 'today']) assert.ok(overrides.pipelineHeights[era] > 5000, era)
   // The storey rule covers the stock outside the 1808 cadastre and on later ground in 1500–1913.
-  const typology = overview.filter(p => p.tier === 'wall' && p.height_source === 'period-city-typology')
+  // The island areas' dated input grades its own walls (test/burano-torcello.test.js), so only the city's are checked here.
+  const typology = overview.filter(p => p.tier === 'wall' && p.height_source === 'period-city-typology' && !p.island_area)
   assert.ok(typology.some(p => p.first === 0) && typology.some(p => p.last === 5))
   for (const wall of typology) {
     // In 1500 the San Giorgio outlines stand in for the earlier complex, and in c. 1729 the campanile for the tower that

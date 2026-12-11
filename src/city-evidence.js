@@ -10,13 +10,15 @@ import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
+import { buranoTorcelloEvidence } from './burano-torcello-evidence.js'
 import { areaReview } from './area-review.js'
-import { islandAreas, islandCoverage } from './island-evidence.js'
+import { islandAreas, islandCoverage, islandRevisions } from './island-evidence.js'
+import { minorIslandsEvidence } from './minor-islands-evidence.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
 import sanPoloMarket from '../research/data/san-polo-market-c1729.json' with { type: 'json' }
 import { sites, siteEvidence, positionSources, placeEvents, detailedSiteIds, campanile1886Photo, campanile1886Note, sanStaeRebuilt } from './evidence-landmarks.js'
-import { revisions, modeledVolumes } from './evidence-revisions.js'
+import { revisions as cityRevisions, modeledVolumes } from './evidence-revisions.js'
 import { campanile1913Dimensions, landmarkDepictions, landmarkResearch, salute1913DrumEvidence } from './landmark-references.js'
 import { giudecca1997FeatureIds, giudeccaEvidence } from './giudecca-evidence.js'
 import { dieciSaviChimney } from './dieci-savi-chimney.js'
@@ -26,6 +28,7 @@ import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
+import { sanMarcoModelEvidence } from './san-marco-evidence.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
@@ -38,6 +41,9 @@ import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 import { uniqueLinks } from './event-citations.js'
 
 export { evidenceAttributes, evidenceEditionIds, evidenceSources, detailedSiteIds }
+// The island areas' dated surfaces join the city's here rather than in evidence-revisions.js, which the startup
+// script loads: the island inputs then load only with the inspector (test/startup-bundle.test.js).
+const revisions = { ...cityRevisions, ...islandRevisions }
 
 const eufemiaPlan = 'giudecca-eufemia-tower-plan'
 const { title: towerPlanTitle, url: towerPlanUrl } = giudeccaEarlyFrontageSources[eufemiaPlan]
@@ -242,6 +248,8 @@ const arsenaleDial = {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const sanMarco = sanMarcoModelEvidence(eraId, id)
+  if (sanMarco) return sanMarco
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
@@ -257,10 +265,14 @@ export function featureEvidence(eraId, id) {
     record.attributes.date.sourceIds = zeccaCourt.conversion
     return record
   }
+  const minorIslands = minorIslandsEvidence(eraId, id)
+  if (minorIslands) return minorIslands
   const garden = cityGardenEvidence(eraId, id)
   if (garden) return garden
   const cemetery = cityCemeteryEvidence(eraId, id)
   if (cemetery) return cemetery
+  const island = buranoTorcelloEvidence(eraId, id)
+  if (island) return island
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
@@ -427,10 +439,13 @@ export function featureEvidence(eraId, id) {
     const sourceIds = uniqueLinks([...new Set([...revision.sourceIds, ...events.flatMap(({ sourceIds }) => sourceIds)])])
     const state = edition >= first && edition <= last ? 'present' : 'outside-edition'
     // Revisions are flat surfaces of water, ground, paving, decks or track, so by default they have no roof.
-    const grades = revision.grades ? evidenceAttributes.map(attribute => revision.grades[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
+    // An island surface keeps each edition's own grades (src/island-evidence.js).
+    const dated = revision.editions?.[eraId]
+    const own = dated?.grades ?? revision.grades
+    const grades = own ? evidenceAttributes.map(attribute => own[attribute]) : volume ? 'CCDDDC' : 'CCCNCC'
     const record = entry(id, area, state, label, grades, sourceIds, note, events)
     if (!volume && record.attributes.roof.grade === 'N') record.attributes.roof.note = openSurface
-    Object.assign(record.attributes, revision.attributes)
+    Object.assign(record.attributes, dated?.attributes ?? revision.attributes)
     return record
   }
   if (eraId === sanLorenzo1500.edition && id === sanLorenzo1500.id) {
@@ -783,7 +798,7 @@ export const coverageRows = Object.entries(productionAreas).flatMap(([areaId, { 
       const { review, status } = areaReview(areaId, eraId)
       return {
         area: name, label: islandAreas[/** @type {keyof typeof islandAreas} */ (areaId)].label, areaId, eraId, extent, owner: name,
-        review, status, geometry: island.note, featureIds: [], sourceIds: island.sourceIds, eventIds: [],
+        review, status, geometry: island.note, featureIds: island.featureIds ?? [], sourceIds: island.sourceIds, eventIds: [],
         candidateSourceIds: island.candidateSourceIds, grades: island.grades, gaps: [check],
         // A city row's optional audits and historical notes have no island counterpart yet.
         fixedPacketAudit: undefined, fixedAudit: undefined, historicalNote: undefined, additionalHistoricalNotes: undefined,
