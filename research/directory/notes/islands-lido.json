@@ -1,0 +1,49 @@
+[
+  {
+    "path": "research/notes/registers/islands-lido.md",
+    "title": {
+      "en": "Lido source register, 1500 to Today",
+      "it": "Registro delle fonti del Lido, dal 1500 a oggi"
+    },
+    "summary": {
+      "en": "Registers 36 new sources for the Lido from San Nicolò to the Alberoni, with Malamocco, for the editions from 1500 to Today. Among them are Denaix’s lagoon survey of 1809–1811 (five Lido sheets), Baedeker’s 1913 plan of the Lido, dated guidebook pages of 1863, 1886, 1889 and 1913, two dated maps of the Lido inlet, ISTAT’s 2011 building ages by census section and the Comune’s survey of the Lido’s architecture. Others are a thesis on the grand hotels, the MOSE project’s pages and reference pages on the forts and the Murazzi. While the Austrian island sheets are held, it gives builders an open baseline for each edition, with the grade of each attribute and the features to hold. It dates San Nicolò’s precinct before 1500 and both inlets’ jetties, and finds that only 44 of the 2,003 residential buildings standing in 2011 declare a date after 1990. It opens ten questions.",
+      "it": "Registra 36 nuove fonti per il Lido da San Nicolò agli Alberoni, con Malamocco, per le edizioni dal 1500 a oggi. Tra queste il rilievo lagunare di Denaix del 1809–1811 (cinque fogli del Lido), la pianta del Lido di Baedeker del 1913, pagine datate di guide del 1863, 1886, 1889 e 1913, due mappe datate della bocca di Lido, le epoche degli edifici ISTAT 2011 per sezione e il censimento comunale dell’architettura del Lido. Altre sono una tesi sui grandi alberghi, le pagine del progetto MOSE e pagine di consultazione sui forti e sui Murazzi. Finché i fogli austriaci delle isole sono sospesi, dà ai costruttori una base aperta per ogni edizione, con il grado di ciascun attributo e gli elementi da sospendere. Data il recinto di San Nicolò prima del 1500 e i moli di entrambe le bocche, e trova che solo 44 dei 2.003 edifici residenziali esistenti nel 2011 dichiarano una data posteriore al 1990. Apre dieci questioni."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "places": [
+      "early-malamocco"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/registers/islands-lido-cadastre.md",
+    "title": {
+      "en": "Lido: readings of the Austrian cadastre, group 10 (restricted)",
+      "it": "Lido: letture del catasto austriaco, gruppo 10 (riservato)"
+    },
+    "summary": {
+      "en": "Restricted reading notes on the ASVe Austrian cadastre group “10: Malamocco”: the key sheet, sheets 1–17 and a folder of six 1841 corrections, as catalogued. Held under human-only action 30 until the archive confirms that the clearance covers the island groups. Not public.",
+      "it": "Note di lettura riservate sul gruppo del catasto austriaco dell’ASVe «10: Malamocco»: il foglio d’unione, i fogli 1–17 e una cartella di sei rettifiche del 1841, come catalogati. Sospese con l’azione umana 30 finché l’archivio non conferma che il nulla osta copre i gruppi delle isole. Non pubbliche."
+    },
+    "editions": [
+      "1846",
+      "c1863",
+      "c1886",
+      "1913"
+    ],
+    "places": [
+      "early-malamocco"
+    ],
+    "licence": "restricted",
+    "public": false
+  }
+]
