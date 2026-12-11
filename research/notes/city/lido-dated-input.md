@@ -6,10 +6,10 @@ This note explains how [the Lido's dated input](../../data/islands/lido.json) wa
 
 | Edition | Ordinary buildings | Detailed site | Land and water | Grades (position, footprint, height, roof, appearance, date) |
 | --- | --- | --- | --- | --- |
-| 1500 | Malamocco's old core, on its modern outlines, storey rule capped at three storeys; the church at its own height, the older bell tower held | The Romanesque basilica with the eastern and western blocks | Both jetties and the north tip's later beach water; the Batteria Rocchetta's moat and the modern pools ground | C C D C D C |
+| 1500 | Malamocco's old core, on its modern outlines, storey rule capped at three storeys; the church at its own height, the older bell tower held | The Romanesque basilica with the eastern and western blocks | Both jetties water; the Batteria Rocchetta's moat and the modern pools ground | C C D C D C |
 | c. 1729 | As 1500, with Santa Maria Elisabetta's church and Malamocco's bell tower at their own heights | The church of 1627–1628, bell tower and monastery | As 1500 | C C D C D C |
-| 1846 | Malamocco's core and Santa Maria Elisabetta's church, with the 2008 LiDAR eaves; the bell tower at Levi's 19 m | As c. 1729 | San Nicolò jetty and the later beach water; Rocchetta moat and pools ground | C C C C D C |
-| c. 1863, c. 1886 | As 1846 | As c. 1729 | San Nicolò jetty and the later beach water; pools ground | C C C C D C |
+| 1846 | Malamocco's core and Santa Maria Elisabetta's church, with the 2008 LiDAR eaves; the bell tower at Levi's 19 m | As c. 1729 | San Nicolò jetty water; Rocchetta moat and pools ground | C C C C D C |
+| c. 1863, c. 1886 | As 1846 | As c. 1729 | San Nicolò jetty water; pools ground | C C C C D C |
 | 1913 | The buildings a dated source identifies: three hotels, Santa Maria Elisabetta's church and seven dated villas, with Malamocco's core outside the plan | As c. 1729 | The MOSE widening of the San Nicolò jetty water; pools ground | C C C C D C |
 | 1997 | Only the buildings whose own dated records span 1997 | As c. 1729 | The MOSE widening water; pools ground with the held stock | C C C C D C |
 
@@ -60,11 +60,10 @@ The bake starts from today's ground, so each surface below draws what differs fr
 | `san-nicolo-jetty-before-1878` | water | 1500 to c. 1886 | The registered outline east of 12.4005° E, where the jetty leaves the beach. The 1878 map shows no jetty; c. 1886 holds the arm, so it is not drawn. |
 | `san-nicolo-jetty-mose-widening` | water | 1913, 1997 | The same outline west of 12.4165° E less a 14 m band about the jetty's centreline, read on the 1994–1998 national orthophoto. The MOSE works widened the jetty from 14 May 2003. |
 | `alberoni-jetty-before-1839` | water | 1500, c. 1729 | The registered outline from the beach's south-east corner at 12.3297° E, south of 45.3378° N. D'Alpaos dates the jetty 1839–1845. |
-| `north-tip-beach-after-1878` | water | 1500 to c. 1886 | Today's ground more than 40 m seaward of the Lido's shore on the map of 1878 from the MOSE site, fitted on today's jetty, whose head and root its dashed outline marks (6.0 m a pixel, rotation 1.4°). The beach grew after the jetty; before 1878 the map's shore stands in for an undated one. The map's reuse is unverified, and the edge drawn is the fit's. |
 | `modern-swimming-pools` | ground | 1500 to 1997 | OpenStreetMap water of class swimming_pool on the Lido's ground, grown by 1 m. No source dates a pool before 1913, and in 1997 the pools belong to the held hotels and villas. |
 | `rocchetta-moat-before-1849` | ground | 1500 to 1846 | OpenStreetMap water polygon 146174757, the battery's moat, grown by 2 m. The battery was built in 1849–1850. |
 
-The Murazzi of 1744–1782 run along today's shore from Ca' Bianca to the Alberoni. Before them, in 1500 and c. 1729, the shore is not dated, so today's shore stands; the event list's alignment is provisional and is not drawn. The other MOSE works lie outside the Lido's ground. The Alberoni's beach, which grew after its jetty, has no open dated shoreline, so it is held.
+The Murazzi of 1744–1782 run along today's shore from Ca' Bianca to the Alberoni. Before them, in 1500 and c. 1729, the shore is not dated, so today's shore stands; the event list's alignment is provisional and is not drawn. The other MOSE works lie outside the Lido's ground. The beaches at the north tip and the Alberoni grew after the jetties, but no source with established reuse terms dates the earlier shore, so today's stands in every edition before the jetties as a placeholder (D), which the edition notes state. The map of 1878 on the MOSE site shows the north tip's shore inland of today's beach, but the site reserves all rights, so no geometry is derived from it (`lido-build-1878-shore-reuse`).
 
 ## San Nicolò al Lido
 

@@ -83,9 +83,10 @@ test('the San Nicolò jetty is water before the 1880s and loses its MOSE widenin
   const root = /** @type {[number, number][]} */ ([[12.4005, 45.4255], [12.4165, 45.4255], [12.4165, 45.4316], [12.4005, 45.4316], [12.4005, 45.4255]])
   assert.deepEqual(standing('1997').filter(wall => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, root))), [])
   assert.equal(surface('alberoni-jetty-before-1839').properties.kind, 'water')
-  // The beach that grew after the jetty is water until c. 1886, and the pools of the held 1997 stock are not water.
-  const beach = revisions.filter(({ properties }) => properties.id === 'lido-north-tip-beach-after-1878')
-  assert.deepEqual(beach.map(({ properties }) => eras[properties.first]).sort(), ['1500', '1846', 'c1729', 'c1863', 'c1886'].sort())
+  // No shore is derived from the 1878 map, whose reuse is unconfirmed: the early editions keep today's beach as a
+  // placeholder. The pools of the held 1997 stock are not water.
+  assert.ok(!revisions.some(({ properties }) => properties.id.startsWith('lido-north-tip-beach')))
+  for (const era of ['1500', 'c1729', '1846', 'c1863', 'c1886']) assert.match(lido.editions[era].note.en, /placeholder \(D\)/, era)
   const pools = revisions.filter(({ properties }) => properties.id === 'lido-modern-swimming-pools')
   assert.deepEqual(pools.map(({ properties }) => eras[properties.first]).sort(), eras.slice(0, 7).sort())
 })
