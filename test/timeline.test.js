@@ -45,7 +45,7 @@ test('one edition or none still has a position', () => {
 
 test('an inserted edition gets its own stop without moving the order', () => {
   const years = editions('en').map(era => era.year)
-  const inserted = [...years.slice(0, 4), 1000, 1100, ...years.slice(4, 7), 1600, ...years.slice(7)]
+  const inserted = [...years.slice(0, 5), 1100, ...years.slice(5, 8), 1600, ...years.slice(8)]
   for (const list of [years, inserted]) {
     const positions = timelinePositions(list)
     const minimum = 0.75 / (list.length - 1)
@@ -68,7 +68,7 @@ test('era bands group the editions by year and follow inserted editions', () => 
   const eras = editions('en')
   const named = bands => bands.map(({ id, first, last }) => [id, eras[first]?.id, eras[last]?.id])
   assert.deepEqual(named(eraBands(eras)), [
-    ['lagoon', '421', 'c840'], ['medieval', 'c1200', 'c1346'], ['republic', '1500', 'c1729'], ['modern', '1846', 'today'],
+    ['lagoon', '421', 'c840'], ['medieval', 'c1000', 'c1346'], ['republic', '1500', 'c1729'], ['modern', '1846', 'today'],
   ])
   const later = eraBands([{ year: 421 }, { year: 1000 }, { year: 1100 }, { year: 1600 }, { year: 1797 }])
   assert.deepEqual(later.map(({ id, first, last }) => [id, first, last]),

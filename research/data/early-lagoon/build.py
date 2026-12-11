@@ -10,9 +10,9 @@ from shapely.ops import polygonize, unary_union
 from shapely.geometry.polygon import orient
 
 from landforms import (
-    ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES, CHANNELS,
-    CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET, SAN_MARCO_BASIN_REACH,
-    SITES_BEFORE_900,
+    ARCHIPELAGO, BATHYMETRY, BATHYMETRY_ZONES, BOUNDS, BUILT_GROUND, CASTELLO_EAST_SECTOR, CHANNEL_OUTLINES,
+    CHANNEL_OUTLINES_C1000, CHANNELS, CUT_BY_CHANNELS, EDGES, EDITION_SITE_GEOMETRY, LAND_FORMS, LEVELS, MEDIEVAL_PACKET,
+    SAN_MARCO_BASIN_REACH, SITES_BEFORE_900, elevation_in,
 )
 from reference_1500 import REFERENCE_CHANNELS, REFERENCE_LANDFORMS, REFERENCE_REPLACEMENTS
 
@@ -28,6 +28,8 @@ EXTENT = set_precision(box(*BOUNDS), PRECISION)
 # Terrain zones drawn from the dated waterways of the site packet in both medieval editions (landforms.py).
 DATED_WATERWAYS = {"medieval-grand-canal", "giudecca-channel"}
 BEFORE_900 = {"421", "c540", "c700", "c840"}
+# The editions drawn on the natural Rivoalto archipelago: those before 900, and c. 1000, which adds its made ground.
+NATURAL = BEFORE_900 | {"c1000"}
 # Drawn islands that take the firm ground of the Rivoalto archipelago before 900.
 ARCHIPELAGO_ISLANDS = {"rivoalto-north", "rivoalto-south", "olivolo"}
 # About 30 m: the bathymetry's channels stop short of the archipelago and the later town, where the archipelago's
@@ -155,8 +157,8 @@ def with_bathymetry(zones):
 def partition(era, clipped):
     """Assign each cell of the noded boundaries to the highest-priority zone covering it."""
     # Node all boundaries together so adjacent polygons share identical edges.
-    # Before 900 the noding snap-rounds every crossing to the outlines' grid.
-    grid = PRECISION_BEFORE_900 if era in BEFORE_900 else None
+    # On the natural archipelago the noding snap-rounds every crossing to the outlines' grid.
+    grid = PRECISION_BEFORE_900 if era in NATURAL else None
     boundaries = union_all([zone[-1].boundary for zone in clipped], grid_size=grid)
     cells = list(polygonize(boundaries))
     if not unary_union(cells).equals(EXTENT):
@@ -201,18 +203,18 @@ def built_ground(era, clipped, assigned, working):
     return pieces
 
 
-def edition(era, index, levels):
+def edition(era, levels):
     low, working, high = levels
     zones = []
     reference = era == "1500"
-    # The editions before 900 draw rounded outlines. The later editions keep their drawn
-    # corners, because the medieval block groups are baked against them.
-    smooth = era in BEFORE_900
+    # The editions on the natural archipelago draw rounded outlines. The later editions keep their
+    # drawn corners, because the medieval block groups are baked against them.
+    smooth = era in NATURAL
     landforms = LAND_FORMS + REFERENCE_LANDFORMS if reference else LAND_FORMS
     for zone, en, it, refs, elevations, points in landforms:
         if reference and zone in REFERENCE_REPLACEMENTS:
             continue
-        height = elevations[min(index, len(elevations) - 1)] if isinstance(elevations, tuple) else elevations
+        height = elevation_in(elevations, era)
         if height is None:
             continue
         if isinstance(points, dict) and "type" in points:
@@ -242,8 +244,9 @@ def edition(era, index, levels):
         giudecca = next(zone[-1] for zone in zones if zone[0] == "giudecca-channel")
         reach = unary_union([Polygon(ring) for ring in SAN_MARCO_BASIN_REACH]).difference(town).difference(giudecca)
         zones = [(*zone[:-1], zone[-1].union(reach)) if zone[0] == "san-marco-basin" else zone for zone in zones]
+    outlines = CHANNEL_OUTLINES_C1000 if era == "c1000" else CHANNEL_OUTLINES
     zones.extend(
-        (zone, en, it, refs, -1.35, shape(CHANNEL_OUTLINES[zone]) if smooth and zone in CHANNEL_OUTLINES
+        (zone, en, it, refs, -1.35, shape(outlines[zone]) if smooth and zone in outlines
          else channel_polygon(points, width, smooth))
         for zone, en, it, refs, dates, width, points in CHANNELS + REFERENCE_CHANNELS
         if era in dates.split()
@@ -260,9 +263,9 @@ def edition(era, index, levels):
 
     assigned = partition(era, clipped)
     zone, en, it, refs, elevations = BUILT_GROUND
-    if elevations[index] is not None:
+    if elevation_in(elevations, era) is not None:
         # The dated edges of built ground win over the regional proxies, one cell per area.
-        built = [(f"{zone}-{area}", en, it, refs, elevations[index], piece)
+        built = [(f"{zone}-{area}", en, it, refs, elevation_in(elevations, era), piece)
                  for area, piece in built_ground(era, clipped, assigned, working).items()]
         terrain = clipped
         clipped = built + terrain
@@ -286,7 +289,7 @@ def edition(era, index, levels):
         uncertain = classifications[0] != classifications[-1]
         if uncertain:
             uncertainty_area += sum(piece.area for piece in pieces) * METRES_PER_LONGITUDE * METRES_PER_DEGREE
-        # Before 900 the channels split the flats into many parts, so each zone is one record.
+        # On the natural archipelago the channels split the flats into many parts, so each zone is one record.
         for part, piece in enumerate([MultiPolygon(pieces)] if smooth and pieces else pieces):
             features.append({
                 "id": f"{era}-{zone}-{part + 1}",
@@ -322,10 +325,7 @@ def waterway_banks(terrain, cannaregio=None):
 
 
 if __name__ == "__main__":
-    result = {
-        era: edition(era, index, levels)
-        for index, (era, levels) in enumerate(LEVELS.items())
-    }
+    result = {era: edition(era, levels) for era, levels in LEVELS.items()}
     OUTPUT.write_text(json.dumps({"bounds": BOUNDS, "editions": result}, separators=(",", ":")) + "\n")
     cannaregio = shape(MEDIEVAL_PACKET["c1200SiteGeometry"]["medieval-cannaregio-channel"])
     banks = {

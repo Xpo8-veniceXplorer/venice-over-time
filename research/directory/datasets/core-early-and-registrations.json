@@ -6,8 +6,8 @@
       "it": "Forme del paesaggio lagunare nelle prime edizioni"
     },
     "summary": {
-      "en": "Explains how the lagoon landscape of the six early editions, 421 to c. 1346, is built: authored proxy outlines and surface heights, three water levels per edition fitted to measured sea-level index points, and four classes from land to channel. It sets out the location controls and shoreline limits at Altinum, Torcello, Ammiana, Sparesera and the inlets, the medieval waterfront at the Molo, Rialto, Giudecca and San Nicolò, and how to regenerate the files.",
-      "it": "Spiega come è costruito il paesaggio lagunare delle sei prime edizioni, dal 421 al 1346 circa: sagome e quote di superficie elaborate come approssimazioni, tre livelli dell’acqua per edizione adattati a punti indice del livello del mare misurati, e quattro classi dalla terra al canale. Illustra i controlli di posizione e i limiti delle rive ad Altino, Torcello, Ammiana, Sparesera e alle bocche di porto, il fronte d’acqua medievale al Molo, a Rialto, alla Giudecca e a San Nicolò, e come rigenerare i file."
+      "en": "Explains how the lagoon landscape of the seven early editions, 421 to c. 1346, is built: authored proxy outlines and surface heights, three water levels per edition fitted to measured sea-level index points, and four classes from land to channel. It sets out the location controls and shoreline limits at Altinum, Torcello, Ammiana, Sparesera and the inlets, the medieval waterfront at the Molo, Rialto, Giudecca and San Nicolò, and how to regenerate the files.",
+      "it": "Spiega come è costruito il paesaggio lagunare delle sette prime edizioni, dal 421 al 1346 circa: sagome e quote di superficie elaborate come approssimazioni, tre livelli dell’acqua per edizione adattati a punti indice del livello del mare misurati, e quattro classi dalla terra al canale. Illustra i controlli di posizione e i limiti delle rive ad Altino, Torcello, Ammiana, Sparesera e alle bocche di porto, il fronte d’acqua medievale al Molo, a Rialto, alla Giudecca e a San Nicolò, e come rigenerare i file."
     },
     "editions": [
       "421",
@@ -37,8 +37,8 @@
       "it": "Generatore del terreno lagunare"
     },
     "summary": {
-      "en": "The Python script that partitions the authored landform proxies into non-overlapping polygons for each early edition and the 1500 comparison, classifies each cell at the low, working and high water levels, and adds built ground inside the dated medieval edges. It writes `geometry.json` and `waterway-banks.json`; the bake and tests also import it.",
-      "it": "Lo script Python che suddivide le approssimazioni delle forme del paesaggio in poligoni non sovrapposti per ogni prima edizione e per il confronto del 1500, classifica ogni cella ai livelli d’acqua basso, di lavoro e alto, e aggiunge il suolo edificato entro i margini medievali datati. Scrive `geometry.json` e `waterway-banks.json`; anche l’elaborazione e i test lo importano."
+      "en": "The Python script that partitions the authored landform proxies into non-overlapping polygons for each early edition and the 1500 comparison, classifies each cell at the low, working and high water levels, and adds built ground inside the dated medieval edges. c. 1000 is built like the editions before 900, on the archipelago with its made ground. It writes `geometry.json` and `waterway-banks.json`; the bake and tests also import it.",
+      "it": "Lo script Python che suddivide le approssimazioni delle forme del paesaggio in poligoni non sovrapposti per ogni prima edizione e per il confronto del 1500, classifica ogni cella ai livelli d’acqua basso, di lavoro e alto, e aggiunge il suolo edificato entro i margini medievali datati. Il 1000 circa è costruito come le edizioni prima del 900, sull’arcipelago con i suoi terreni di riporto. Scrive `geometry.json` e `waterway-banks.json`; anche l’elaborazione e i test lo importano."
     },
     "editions": [
       "421",
@@ -60,8 +60,8 @@
       "it": "Terreno lagunare delle prime edizioni"
     },
     "summary": {
-      "en": "The built lagoon landscape for 421 to c. 1346 and the 1500 comparison: for each edition its three water levels and between 55 and 139 polygons, each with its zone, label, sources, proxy surface height and class at each water level. In c. 1200 and c. 1346 it includes built-ground cells cut from the dated medieval edges, which derive in part from OpenStreetMap. The reader draws the early landscape from it.",
-      "it": "Il paesaggio lagunare elaborato dal 421 al 1346 circa e per il confronto del 1500: per ogni edizione i tre livelli dell’acqua e da 55 a 139 poligoni, ciascuno con zona, etichetta, fonti, quota approssimata della superficie e classe a ogni livello dell’acqua. Nel 1200 circa e nel 1346 circa comprende celle di suolo edificato ritagliate dai margini medievali datati, derivati in parte da OpenStreetMap. Il visualizzatore ne ricava il paesaggio delle prime edizioni."
+      "en": "The built lagoon landscape for 421 to c. 1346, including c. 1000, and the 1500 comparison: for each edition its three water levels and between 55 and 139 polygons, each with its zone, label, sources, proxy surface height and class at each water level. In c. 1200 and c. 1346 it includes built-ground cells cut from the dated medieval edges, which derive in part from OpenStreetMap. The reader draws the early landscape from it.",
+      "it": "Il paesaggio lagunare elaborato dal 421 al 1346 circa, compreso il 1000 circa, e per il confronto del 1500: per ogni edizione i tre livelli dell’acqua e da 55 a 139 poligoni, ciascuno con zona, etichetta, fonti, quota approssimata della superficie e classe a ogni livello dell’acqua. Nel 1200 circa e nel 1346 circa comprende celle di suolo edificato ritagliate dai margini medievali datati, derivati in parte da OpenStreetMap. Il visualizzatore ne ricava il paesaggio delle prime edizioni."
     },
     "editions": [
       "421",
@@ -83,8 +83,8 @@
       "it": "Input delle forme del paesaggio lagunare"
     },
     "summary": {
-      "en": "The Python module of authoring inputs for the lagoon terrain: the map bounds, each edition’s water levels read from `sea-levels.json`, and the schematic polygon vertices, priorities and proxy heights of landforms and channels, with the medieval site surfaces read from the early medieval record and, before 900, the ground patches that dated burials, works and churches put at San Marco, San Moisè, San Severo, San Gregorio and San Servolo, some with an outline for each edition.",
-      "it": "Il modulo Python con gli input del terreno lagunare: i limiti della mappa, i livelli dell’acqua di ogni edizione letti da `sea-levels.json`, e i vertici schematici dei poligoni, le priorità e le quote approssimate di forme del paesaggio e canali, con le superfici dei siti medievali lette dalla scheda medievale e, prima del 900, le aree emerse che sepolture, opere e chiese datate collocano a San Marco, San Moisè, San Severo, San Gregorio e San Servolo, alcune con un perimetro per ogni edizione."
+      "en": "The Python module of authoring inputs for the lagoon terrain: the map bounds, each edition’s water levels read from `sea-levels.json`, and the schematic polygon vertices, priorities and proxy heights of landforms and channels, with the medieval site surfaces read from the early medieval record and, before 900, the ground patches that dated burials, works and churches put at San Marco, San Moisè, San Severo, San Gregorio and San Servolo, some with an outline for each edition. Elevation tuples follow a fixed list of editions; c. 1000 takes c. 840’s values and adds its made ground, lakes, salt pans and San Giorgio from rivoalto-archipelago-c1000.json.",
+      "it": "Il modulo Python con gli input del terreno lagunare: i limiti della mappa, i livelli dell’acqua di ogni edizione letti da `sea-levels.json`, e i vertici schematici dei poligoni, le priorità e le quote approssimate di forme del paesaggio e canali, con le superfici dei siti medievali lette dalla scheda medievale e, prima del 900, le aree emerse che sepolture, opere e chiese datate collocano a San Marco, San Moisè, San Severo, San Gregorio e San Servolo, alcune con un perimetro per ogni edizione. Le tuple delle quote seguono un elenco fisso di edizioni; il 1000 circa prende i valori dell’840 circa e aggiunge terreni di riporto, laghi, saline e San Giorgio da rivoalto-archipelago-c1000.json."
     },
     "editions": [
       "421",
@@ -161,8 +161,8 @@
       "it": "Livelli dell’acqua delle prime edizioni"
     },
     "summary": {
-      "en": "The low, working and high water levels for each early edition, in metres relative to the 1897 Punta della Salute datum (ZMPS), from a weighted linear fit of 24 index points (about 0.43 mm a year), with each edition’s uncertainty and the sensitivity cases. The landform builder reads them.",
-      "it": "I livelli d’acqua basso, di lavoro e alto per ogni prima edizione, in metri rispetto allo zero di Punta della Salute del 1897 (ZMPS), da un adattamento lineare ponderato su 24 punti indice (circa 0,43 mm all’anno), con l’incertezza di ogni edizione e i casi di sensibilità. Il generatore delle forme del paesaggio li legge."
+      "en": "The low, working and high water levels for each early edition, c. 1000 included, in metres relative to the 1897 Punta della Salute datum (ZMPS), from a weighted linear fit of 24 index points (about 0.43 mm a year), with each edition’s uncertainty and the sensitivity cases. The landform builder reads them.",
+      "it": "I livelli d’acqua basso, di lavoro e alto per ogni prima edizione, compreso il 1000 circa, in metri rispetto allo zero di Punta della Salute del 1897 (ZMPS), da un adattamento lineare ponderato su 24 punti indice (circa 0,43 mm all’anno), con l’incertezza di ogni edizione e i casi di sensibilità. Il generatore delle forme del paesaggio li legge."
     },
     "editions": [
       "421",
@@ -183,8 +183,8 @@
       "it": "Fonti della laguna nelle prime edizioni"
     },
     "summary": {
-      "en": "49 source records for the early lagoon landscape, from sea-level and core studies to river and lagoon histories and site studies at Altinum, Ammiana, Torcello, San Marco, San Moisè, the early churches and the Giudecca, each with a link and a bilingual note on what the atlas takes from it. Other parts of the reader also cite them.",
-      "it": "49 schede di fonti per il paesaggio lagunare delle prime edizioni, dagli studi sul livello del mare e sui carotaggi alle storie dei fiumi e della laguna e agli studi dei siti di Altino, Ammiana, Torcello, San Marco, San Moisè, delle prime chiese e della Giudecca, ciascuna con collegamento e una nota bilingue su ciò che l’atlante ne ricava. Le citano anche altre parti del visualizzatore."
+      "en": "57 source records for the early lagoon landscape, from sea-level and core studies to river and lagoon histories and site studies at Altinum, Ammiana, Torcello, San Marco, San Moisè, the early churches and the Giudecca, each with a link and a bilingual note on what the atlas takes from it. Other parts of the reader also cite them.",
+      "it": "57 schede di fonti per il paesaggio lagunare delle prime edizioni, dagli studi sul livello del mare e sui carotaggi alle storie dei fiumi e della laguna e agli studi dei siti di Altino, Ammiana, Torcello, San Marco, San Moisè, delle prime chiese e della Giudecca, ciascuna con collegamento e una nota bilingue su ciò che l’atlante ne ricava. Le citano anche altre parti del visualizzatore."
     },
     "editions": [
       "421",
@@ -425,8 +425,8 @@
       "it": "Script dell’arcipelago di Rivoalto"
     },
     "summary": {
-      "en": "Draws the Rivoalto islands and channels before 900 on the pattern of Ammerman’s island map, as measured in the island-geography research note, without tracing it: firm ground on rises round the parishes and excavations the research places on natural ground, marsh round them and in the west and Castello, four attested lakes, creeks between the islands and a Grand Canal at the widths measured on the map. The areas follow the map’s soil and marsh in each band of longitude. Nothing follows the c. 1200 canals or edges; the c. 1200 town only sets where the 2002 channels are kept out. It writes rivoalto-archipelago.json.",
-      "it": "Disegna le isole e i canali di Rivoalto prima del 900 secondo il disegno della carta delle isole di Ammerman, misurata nella nota di ricerca sulla geografia insulare, senza ricalcarla: suolo stabile sui dossi intorno alle parrocchie e agli scavi che la ricerca colloca su terreno naturale, barene intorno a essi e a ovest e a Castello, quattro laghi attestati, canali tra le isole e un Canal Grande alle larghezze misurate sulla carta. Le superfici seguono il suolo e la barena della carta in ogni fascia di longitudine. Nulla segue i canali o i margini del 1200 circa; la città del 1200 circa indica solo dove restano esclusi i canali del 2002. Scrive rivoalto-archipelago.json."
+      "en": "Draws the Rivoalto islands and channels before 900 on the pattern of Ammerman’s island map, as measured in the island-geography research note, without tracing it: firm ground on rises round the parishes and excavations the research places on natural ground, marsh round them and in the west and Castello, four attested lakes, creeks between the islands and a Grand Canal at the widths measured on the map. The areas follow the map’s soil and marsh in each band of longitude. Nothing follows the c. 1200 canals or edges; the c. 1200 town only sets where the 2002 channels are kept out. It writes rivoalto-archipelago.json, and archipelago_c1000.py draws c. 1000 on the same islands.",
+      "it": "Disegna le isole e i canali di Rivoalto prima del 900 secondo il disegno della carta delle isole di Ammerman, misurata nella nota di ricerca sulla geografia insulare, senza ricalcarla: suolo stabile sui dossi intorno alle parrocchie e agli scavi che la ricerca colloca su terreno naturale, barene intorno a essi e a ovest e a Castello, quattro laghi attestati, canali tra le isole e un Canal Grande alle larghezze misurate sulla carta. Le superfici seguono il suolo e la barena della carta in ogni fascia di longitudine. Nulla segue i canali o i margini del 1200 circa; la città del 1200 circa indica solo dove restano esclusi i canali del 2002. Scrive rivoalto-archipelago.json, e archipelago_c1000.py disegna il 1000 circa sulle stesse isole."
     },
     "editions": [
       "421",
