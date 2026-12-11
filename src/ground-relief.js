@@ -255,6 +255,9 @@ const [brickColour, soffitColour] = ['#8f6d5b', '#6e5446'].map(colour => new Col
 // Its top follows a line a metre above the deck. The sizes are illustrative.
 const parapetHeight = 1
 const [parapetDepth, railDepth, postWidth, postSpacing] = [0.25, 0.08, 0.12, 1.5]
+// An iron bridge of the nineteenth century keeps the stone bridge's steps and arch, with its sides, arch and
+// rails in the iron of the landmark models. The form is illustrative (research/notes/city/bridges-1729-1997.md).
+const ironColour = new Color('#655a4a').toArray()
 
 /** The height of a bridge's crown above its landings, from its length in metres. */
 export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
@@ -328,12 +331,13 @@ function stoneSteps(length, rise) {
  * @param {number[]} positions
  * @param {number[]} colours
  * @param {'flat' | 'ramped' | 'arched'} [timber]
- * @param {{paths?: number[][][], shores?: number[][][], parapets?: string}} [options] `paths`: the map's footpaths
+ * @param {{paths?: number[][][], shores?: number[][][], parapets?: string, iron?: boolean}} [options] `paths`: the map's footpaths
  *   over bridges, and `shores`: the shore lines, with the water on their right, both as lines in metres.
  *   `parapets`: `walls` or `rails` along the sides of a rising deck, and none otherwise.
+ *   `iron`: a stepped deck with its sides, arch and parapets in iron.
  * @returns {number} The length spanned.
  */
-export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets } = {}) {
+export function bridgeDeck(parts, positions, colours, timber, { paths = [], shores = [], parapets, iron = false } = {}) {
   const rings = parts.map(ring => ring.length > 1 && ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1]
     ? ring.slice(0, -1) : ring).filter(ring => ring.length >= 3)
   const points = rings.flat()
@@ -477,7 +481,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     // The underside of the arch below the tread.
     for (const [a, b, c] of arch ? triangles : []) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], intrados(arch, along(piece[index])))
-      for (let vertex = 0; vertex < 3; vertex++) colours.push(...soffitColour)
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...(iron ? ironColour : soffitColour))
     }
     for (let i = 0; i < piece.length; i++) {
       const a = piece[i]
@@ -499,13 +503,13 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
    * stone string course, down to the street, or over the water down to the arch and its stone ring.
    */
   function side(a, b, z, arch) {
-    if (!arches.length) return quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+    if (!arches.length) return quad(a, b, z, Math.max(0, z - fasciaDepth), iron ? ironColour : fasciaColour)
     const [atA, atB] = [a, b].map(point => {
       const bottom = arch ? intrados(arch, along(point)) : 0
       const top = Math.max(bottom, z - course)
       return [bottom, arch ? Math.min(top, bottom + archRing) : bottom, top, z]
     })
-    for (const [band, colour] of [fasciaColour, brickColour, fasciaColour].entries()) {
+    for (const [band, colour] of (iron ? [ironColour, ironColour, ironColour] : [fasciaColour, brickColour, fasciaColour]).entries()) {
       wall(a, b, atA[band], atA[band + 1], atB[band], atB[band + 1], colour)
     }
   }
@@ -536,7 +540,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const span = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
     const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
-    const colour = smooth ? timberFasciaColour : fasciaColour
+    const colour = iron ? ironColour : smooth ? timberFasciaColour : fasciaColour
     if (parapets === 'rails') {
       wall(a, b, ta - railDepth, ta, tb - railDepth, tb, colour)
       // A post at every multiple of the spacing along the axis, so the parts of the deck share them.
@@ -590,20 +594,25 @@ function inside([x, y], ring) {
 
 /**
  * Build the present-day bridges as stepped decks, except the crossings drawn as landmarks. With `forms`,
- * build the 1500 bridges instead: stone ones stepped and the rest as smooth timber decks.
+ * build an edition's bridges instead: stone and iron ones stepped and the rest as smooth timber decks.
  * @param {import('maplibre-gl').Map} map
  * @param {import('three').Scene} scene
  * @param {import('maplibre-gl').MercatorCoordinate} origin
  * @param {number} scale
  * @param {number[][]} landmarks The anchors of the bridges modeled as landmarks.
- * @param {Map<unknown, import('./bridges-1500.js').BridgeForm>} [forms] The 1500 bridges by basemap feature id.
+ * @param {Map<unknown, import('./bridges-1500.js').BridgeForm | import('./bridges-period.js').PeriodBridgeForm>} [forms]
+ *   The edition's bridges by basemap feature id, or by bridge id for a period outline.
+ * @param {{layer?: string, outlines?: string}} [layers] The fill layer that draws the edition's basemap bridges
+ *   (the 1500 layer by default with `forms`), and the one that draws its period outlines from the `period-bridges` source.
  */
-export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
+export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms,
+  { layer = forms ? 'city-1500-bridges' : 'city-present-bridges', outlines } = {}) {
   const shadow = shadowMaterial()
   const [west, south, east, north] = cityBounds
   return attachTiles(map, scene, origin, scale, {
     // The bridges rebuild when the shores their arches spring from load.
-    casters: [{ layer: forms ? 'city-1500-bridges' : 'city-present-bridges', source: 'venice', sourceLayer: 'transportation' },
+    casters: [{ layer, source: 'venice', sourceLayer: 'transportation' },
+      ...(outlines ? [{ layer: outlines, source: 'period-bridges' }] : []),
       { layer: 'city-water-depth', source: 'shore', sourceLayer: 'shore' }],
     material: new MeshLambertMaterial({ vertexColors: true, side: DoubleSide }),
     colours: true,
@@ -619,7 +628,8 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
       const bridges = new Map()
       for (const { id, geometry, properties } of features) {
         if (properties.class !== 'bridge' || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
-        const key = id ?? Symbol('bridge')
+        // A period outline is keyed by its bridge's id.
+        const key = properties.bridge ?? id ?? Symbol('bridge')
         if (!bridges.has(key)) bridges.set(key, [])
         for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
           bridges.get(key).push(polygon[0])
@@ -660,9 +670,10 @@ export function attachBridgeDecks(map, scene, origin, scale, landmarks, forms) {
         const nearby = (/** @type {{local: number[][], bounds: number[]}[]} */ found) => found
           .filter(({ bounds: [w, s, e, n] }) => w <= maxX + 0.5 && e >= minX - 0.5 && s <= maxY + 0.5 && n >= minY - 0.5)
           .map(({ local }) => local)
-        // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are unclear.
-        bridgeDeck(local, positions, colours, form && form.material !== 'stone' ? form.profile : undefined,
-          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls' })
+        // Today's bridges have stone parapets. A 1500 bridge has the parapets the woodcut shows, or none where they are
+        // unclear, and a later one those its record gives.
+        bridgeDeck(local, positions, colours, form && form.material !== 'stone' && form.material !== 'iron' ? form.profile : undefined,
+          { paths: nearby(paths), shores: nearby(shores), parapets: form ? form.parapets : 'walls', iron: form?.material === 'iron' })
       }
     },
   })
