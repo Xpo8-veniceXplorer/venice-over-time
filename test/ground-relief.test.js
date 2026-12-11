@@ -3,7 +3,7 @@ import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { BackSide, Color, FrontSide, Mesh, Scene, Vector3 } from 'three'
 import {
-  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, bridgeTread, planarShadow, prismShadow, quayBands,
+  attachBridgeDecks, attachGroundShadows, attachQuayWalls, bridgeDeck, bridgeRise, planarShadow, prismShadow, quayBands,
   quayDepth, quayShadow, quayWall, shadowFade, shadowOnGround,
 } from '../src/ground-relief.js'
 import { keyLight, shadowStep } from '../src/key-light.js'
@@ -199,7 +199,7 @@ function treads(positions) {
 }
 const area = ([ax, ay, , bx, by, , cx, cy]) => Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2
 
-test('a bridge steps up from both quays to a crown over the middle of the span', () => {
+test('a bridge climbs even steps from both quays to a level landing at its crown', () => {
   // A 12 m by 3 m bridge running north-east, as an open ring.
   const [c, s] = [Math.cos(0.6), Math.sin(0.6)]
   const corner = (u, v) => [100 + u * c - v * s, 50 + u * s + v * c]
@@ -212,15 +212,23 @@ test('a bridge steps up from both quays to a crown over the middle of the span',
   // The treads tile the outline without gaps or overlaps.
   assert.ok(Math.abs(tops.reduce((sum, triangle) => sum + area(triangle), 0) - 36) < 1e-6)
   const heights = [...new Set(tops.map(triangle => Number(triangle[2].toFixed(9))))].sort((a, b) => a - b)
-  assert.equal(heights.length, Math.ceil(Math.round(12 / bridgeTread) / 2), 'symmetric treads share their heights')
-  assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 0.05, 'the crown')
-  assert.ok(heights[0] > 0 && heights[0] < 0.2, 'the first step off the quay')
-  // The tread at each end is low and the middle is the crown.
+  assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 1e-9, 'the crown')
+  // Every step rises the same, from the street to the first tread and on up to the landing.
+  const rises = [0, ...heights].slice(1).map((height, i) => height - [0, ...heights][i])
+  assert.ok(rises.every(rise => Math.abs(rise - rises[0]) < 1e-6 && rise <= 0.16), `rises ${rises}`)
   const along = triangle => ((triangle[0] + triangle[3] + triangle[6]) / 3 - 100) * c + ((triangle[1] + triangle[4] + triangle[7]) / 3 - 50) * s
-  const end = tops.filter(triangle => along(triangle) < 0.5)
-  const middle = tops.filter(triangle => Math.abs(along(triangle) - 6) < 0.3)
-  assert.ok(end.every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
-  assert.ok(middle.every(triangle => Math.abs(triangle[2] - heights.at(-1)) < 1e-6))
+  // The tread at each end is the first step and the middle is level at the crown.
+  assert.ok(tops.filter(triangle => along(triangle) < 0.1 || along(triangle) > 11.9).every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
+  assert.ok(tops.filter(triangle => Math.abs(along(triangle) - 6) < 1).every(triangle => Math.abs(triangle[2] - heights.at(-1)) < 1e-6))
+  // Each step's front edge and riser are pale stone, and its tread is darker.
+  const stone = new Color('#ebe5d9').toArray()
+  const isStone = i => colours.slice(i, i + 3).every((value, channel) => Math.abs(value - stone[channel]) < 1e-6)
+  const edges = new Set()
+  for (let i = 0; i < positions.length; i += 9) {
+    const flat = positions[i + 2] === positions[i + 5] && positions[i + 5] === positions[i + 8]
+    if (flat && isStone(i)) edges.add(positions[i + 2].toFixed(6))
+  }
+  assert.equal(edges.size, heights.length, 'a stone edge on every tread and on the landing')
   // Nothing dips below the street, where the map's flat ground would not hide it.
   for (let i = 2; i < positions.length; i += 3) assert.ok(positions[i] >= 0)
 })

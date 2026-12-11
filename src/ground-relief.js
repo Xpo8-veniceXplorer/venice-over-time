@@ -234,10 +234,15 @@ export function attachQuayWalls(map, scene, origin, scale) {
 }
 
 // The present-day bridges step up over the water from both quays. Their outlines come from the
-// map. The rise, tread depth and fascia are illustrative.
-export const bridgeTread = 0.45
+// map. The rise, steps, landing and fascia are illustrative: straight flights of even steps up to a level
+// landing at the crown, with trachyte treads and an Istrian stone edge and riser to each step.
+const bridgeTread = 0.45
 const fasciaDepth = 0.6
-const [deckColour, riserColour, fasciaColour] = ['#aaa398', '#d9d2c4', '#e4ded2'].map(colour => new Color(colour).toArray())
+// At most this rise to a step, and at least this depth to a tread, in metres.
+const [stepRise, stepDepth] = [0.15, 0.3]
+// The Istrian stone edge along the front of each tread.
+const nosing = 0.12
+const [deckColour, stepColour, fasciaColour] = ['#bab3a7', '#ebe5d9', '#e4ded2'].map(colour => new Color(colour).toArray())
 
 /** The height of a bridge's crown above its landings, from its length in metres. */
 export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.max(0.8, 0.15 * length))
@@ -273,8 +278,33 @@ function clipPolygon(polygon, distance) {
 }
 
 /**
- * A stepped deck over a bridge outline: flat treads that rise to a crown along the outline's
- * long axis, risers between them and a stone fascia below each edge, which opens the span over the water.
+ * The steps of a stone deck from 0 to `length` metres: a flight up from each end to a level landing at the
+ * crown, `rise` metres up. Each tread above a lower neighbour has a stone edge on that side.
+ * @param {number} length @param {number} rise
+ * @returns {{from: number, to: number, z: number, colour: number[]}[]}
+ */
+function stoneSteps(length, rise) {
+  const landing = Math.min(4, Math.max(1, 0.2 * length))
+  const flight = (length - landing) / 2
+  const risers = Math.max(2, Math.min(Math.round(rise / stepRise), Math.floor(flight / stepDepth) + 1))
+  const [depth, step] = [flight / (risers - 1), rise / risers]
+  const up = Array.from({ length: risers - 1 }, (_, i) => ({ from: i * depth, to: (i + 1) * depth, z: (i + 1) * step }))
+  const treads = [...up, { from: flight, to: length - flight, z: rise },
+    ...up.map(({ from, to, z }) => ({ from: length - to, to: length - from, z })).reverse()]
+  return treads.flatMap(({ from, to, z }, i) => {
+    const [lowBefore, lowAfter] = [(treads[i - 1]?.z ?? 0) < z, (treads[i + 1]?.z ?? 0) < z]
+    const [edgeFrom, edgeTo] = [lowBefore ? from + nosing : from, lowAfter ? to - nosing : to]
+    return [
+      ...(lowBefore ? [{ from, to: edgeFrom, z, colour: stepColour }] : []),
+      { from: edgeFrom, to: edgeTo, z, colour: deckColour },
+      ...(lowAfter ? [{ from: edgeTo, to, z, colour: stepColour }] : []),
+    ]
+  })
+}
+
+/**
+ * A stepped deck over a bridge outline: flights of stone steps that rise to a level landing at the crown
+ * along the footpath over it, and a stone fascia below each edge, which opens the span over the water.
  * The tiles cut a bridge into overlapping parts. The parts share one frame, so their treads meet.
  * A bridge too short to step lies flat. With a timber profile the deck rises smoothly, without risers.
  * @param {number[][][]} parts The outline's parts in metres, each closed or open.
@@ -325,38 +355,39 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [] } = {
   const stepped = length >= 3 && (length <= 60 || Boolean(timber))
   const smooth = stepped && Boolean(timber)
   const rise = stepped ? smooth ? timberRise(timber, length) : bridgeRise(length) : 0
-  const treads = stepped ? Math.max(4, Math.round(length / bridgeTread)) : 1
-  const height = (/** @type {number} */ tread) => stepped ? rise * Math.sin(Math.PI * (tread + 0.5) / treads) : flatDeck
-  // A smooth deck follows the same curve through every point along the axis.
+  // A smooth deck follows the same curve through every point along the axis, cut into even slices.
   const surface = (/** @type {number[]} */ point) => rise * Math.sin(Math.PI * Math.min(1, Math.max(0, (along(point) - start) / length)))
+  const planks = Math.max(4, Math.round(length / bridgeTread))
+  const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: timberDeckColour }))
+    : stepped ? stoneSteps(length, rise) : [{ from: 0, to: length, z: flatDeck, colour: deckColour }])
+    .map(slice => ({ ...slice, from: start + slice.from, to: start + slice.to }))
   const quad = (a, b, za, zb, colour) => {
     positions.push(a[0], a[1], za, b[0], b[1], za, b[0], b[1], zb, a[0], a[1], za, b[0], b[1], zb, a[0], a[1], zb)
     for (let vertex = 0; vertex < 6; vertex++) colours.push(...colour)
   }
-  for (let tread = 0; tread < treads; tread++) {
-    const from = start + length * tread / treads
-    const to = start + length * (tread + 1) / treads
-    for (const ring of rings) treadPiece(ring, tread, from, to)
-  }
+  slices.forEach((slice, i) => {
+    for (const ring of rings) treadPiece(ring, slice, slices[i + 1])
+  })
   return length
 
-  function treadPiece(ring, tread, from, to) {
+  function treadPiece(ring, { from, to, z, colour }, next) {
     const piece = clipPolygon(clipPolygon(ring, point => along(point) - from), point => to - along(point))
     if (piece.length < 3) return
     if (smooth) return plankPiece(ring, piece, from, to)
-    const z = height(tread)
     for (const [a, b, c] of ShapeUtils.triangulateShape(piece.map(([x, y]) => new Vector2(x, y)), [])) {
       for (const index of [a, b, c]) positions.push(piece[index][0], piece[index][1], z)
-      for (let vertex = 0; vertex < 3; vertex++) colours.push(...deckColour)
+      for (let vertex = 0; vertex < 3; vertex++) colours.push(...colour)
     }
+    if (!stepped) return
     for (let i = 0; i < piece.length; i++) {
       const a = piece[i]
       const b = piece[(i + 1) % piece.length]
-      const onCut = [from, to].some(cut => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6)
-      if (!onCut) {
-        if (stepped && !continues(ring, a, b)) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
-      // The riser up to the next tread stands on the shared cut.
-      } else if (tread + 1 < treads && Math.abs(along(a) - to) < 1e-6) quad(a, b, z, height(tread + 1), riserColour)
+      const on = (/** @type {number} */ cut) => Math.abs(along(a) - cut) < 1e-6 && Math.abs(along(b) - cut) < 1e-6
+      if (!on(from) && !on(to)) {
+        if (!continues(ring, a, b)) quad(a, b, z, Math.max(0, z - fasciaDepth), fasciaColour)
+      // The riser to the next tread stands on the shared cut, and the first and last rise from the street.
+      } else if (on(to) && (next?.z ?? 0) !== z) quad(a, b, z, next?.z ?? 0, stepColour)
+      else if (on(from) && from === start) quad(a, b, 0, z, stepColour)
     }
   }
 
