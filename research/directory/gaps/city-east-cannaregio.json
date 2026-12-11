@@ -264,16 +264,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The local history dates the fill of the Rio di San Leonardo to 1818, and the traced street follows the 1846 plan. The exact commissioning date and the street’s later widths need primary survey or works records.",
-      "it": "La storia locale data l’interramento del rio di San Leonardo al 1818, e la strada tracciata segue la pianta del 1846. La data esatta dell’incarico e le larghezze successive della strada richiedono rilievi o documenti dei lavori di prima mano."
+      "en": "Conoscere Venezia’s San Leonardo entry assigns the fill to 1818 and explicitly gives the old junction from the Guglie to the Rio dei Do Ponti near today’s Cristo and Farsetti streets. The 1846 revised plan depicts the ground route. The 1808 vector survey distinguishes the outer roughly 55 m of water from the inland street, so 1818 should not be applied uncritically to the entire route.",
+      "it": "Conoscere Venezia data il rio terà al 1818 e descrive il tracciato da Guglie a Do Ponti presso Cristo e Farsetti. La pianta corretta al 1846 dà il percorso a terra. Il catasto vettoriale 1808 distingue circa 55 m di acqua all’imbocco e strada a monte."
     },
     "settle": {
-      "en": "The works records or a dated survey of the Rio Terà San Leonardo.",
-      "it": "I documenti dei lavori o un rilievo datato del Rio Terà San Leonardo."
+      "en": "Check the municipal or Genio civile records for the outer reach and the eastern reach separately, and obtain a post-fill survey with widths.",
+      "it": "Verificare separatamente nei fondi comunali o del Genio civile i tratti esterno e interno e reperire un rilievo successivo con larghezze."
     },
     "notes": [
       "research/notes/districts/cannaregio.md",
-      "research/notes/city/city-sources.md"
+      "research/notes/city/city-sources.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -286,16 +287,17 @@
     ],
     "status": "contested",
     "text": {
-      "en": "Was the Rio Morto, today’s Rio Terà Farsetti, filled in 1851 or in 1915? The atlas follows 1915, and the c. 1886 and 1913 plans both colour the reach as water, but the date is still listed among the defaults that need checking.",
-      "it": "Il rio Morto, oggi Rio Terà Farsetti, fu interrato nel 1851 o nel 1915? L’atlante segue il 1915, e le piante del 1886 circa e del 1913 colorano entrambe il tratto come acqua, ma la data figura ancora tra i valori predefiniti da verificare."
+      "en": "The 1915 Gazzetta monthly OCR was searched for Farsetti, Rio Morto and Do Ponti. Farsetti hits included personal names and unrelated advertisements, and the Rio Morto hit in December was unrelated. The 1808 vector water polygon 21977 locates the relevant reach and the atlas’s c. 1886 and 1913 plan readings support water later than 1851. The press search did not yield the 1915 works order.",
+      "it": "La ricerca nell’OCR mensile della Gazzetta del 1915 per Farsetti, Rio Morto e Do Ponti ha dato omonimie e notizie estranee. La geometria 21977 del catasto 1808 localizza il tratto, e le letture delle piante del 1886 circa e del 1913 sostengono acqua oltre il 1851. Manca l’ordine dei lavori del 1915."
     },
     "settle": {
-      "en": "A dated works record of the fill.",
-      "it": "Un documento datato dei lavori di interramento."
+      "en": "Find the 1915 municipal tender, committee minutes or completion record for the Rio Morto reach, with limits distinct from neighbouring Do Ponti fills.",
+      "it": "Reperire appalto, verbale o fine lavori del 1915 per il rio Morto, con limiti distinti dagli interramenti vicini dei Do Ponti."
     },
     "notes": [
       "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -306,29 +308,30 @@
     "status": "source",
     "work": {
       "priority": 1,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "Combatti, sheet 4, depicts a building matching the apse and alignment of the larger component of 1808 parcel 3031. The smaller annex and use remain unresolved.",
-        "it": "Il foglio 4 dei Combatti raffigura un edificio con abside e orientamento corrispondenti al corpo maggiore della particella 3031 del 1808. Restano incerti l’annesso minore e l’uso."
+        "en": "The 1852 and 1853 monthly Gazzetta uffiziale text layers were searched for Santa Maria Nova or Nuova, San Canzian and demolition variants. The named Santa Maria Nova matches inspected include a house auction (January–February 1852) and the former collegiate church of Serravalle (July 1853), which are different sites. The 1846 reading still gives a lower bound, and the demolition year remains open.",
+        "it": "Negli OCR mensili della Gazzetta uffiziale del 1852 e 1853 sono state cercate Santa Maria Nova o Nuova, San Canzian e varianti di demolizione. Tra i risultati controllati figurano una vendita di casa (gennaio–febbraio 1852) e la collegiata di Serravalle (luglio 1853), altri siti. Resta aperto l’anno della demolizione veneziana."
       },
       "next": {
-        "en": "Search the municipal demolition permits and works accounts for Campo Santa Maria Nova in 1852–53. Distinguish the building from the earlier tower demolition.",
-        "it": "Cercare i permessi di demolizione e i conti municipali dei lavori del 1852–53 per campo Santa Maria Nova, distinguendo l’edificio dal campanile demolito in precedenza."
+        "en": "Seek a contract or Demanio disposal and demolition account for the Venetian church by San Canzian in 1852–53, or an original page report identifying that parish.",
+        "it": "Cercare un contratto o conto demaniale per la chiesa veneziana presso San Canzian nel 1852–53, o una notizia coeva che identifichi la parrocchia."
       }
     },
     "text": {
-      "en": "The 1846 Combatti survey supports the presence of the former church shell. Whether it was demolished in 1852 or 1853 remains open.",
-      "it": "Il rilievo dei Combatti sostiene la presenza dell’involucro dell’ex chiesa nel 1846. Resta da stabilire se fu demolito nel 1852 o nel 1853."
+      "en": "The 1852 and 1853 monthly Gazzetta uffiziale text layers were searched for Santa Maria Nova or Nuova, San Canzian and demolition variants. The named Santa Maria Nova matches inspected include a house auction (January–February 1852) and the former collegiate church of Serravalle (July 1853), which are different sites. The 1846 reading still gives a lower bound, and the demolition year remains open.",
+      "it": "Negli OCR mensili della Gazzetta uffiziale del 1852 e 1853 sono state cercate Santa Maria Nova o Nuova, San Canzian e varianti di demolizione. Tra i risultati controllati figurano una vendita di casa (gennaio–febbraio 1852) e la collegiata di Serravalle (luglio 1853), altri siti. Resta aperto l’anno della demolizione veneziana."
     },
     "settle": {
-      "en": "A dated demolition contract, works account or contemporary report of completion.",
-      "it": "Un contratto di demolizione datato, un conto dei lavori o una notizia coeva del loro completamento."
+      "en": "Seek a contract or Demanio disposal and demolition account for the Venetian church by San Canzian in 1852–53, or an original page report identifying that parish.",
+      "it": "Cercare un contratto o conto demaniale per la chiesa veneziana presso San Canzian nel 1852–53, o una notizia coeva che identifichi la parrocchia."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
       "research/notes/city/event-sources-audit.md",
       "research/notes/city/period-city-events.md",
-      "research/notes/city/santa-maria-nova-1846.md"
+      "research/notes/city/santa-maria-nova-1846.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -339,15 +342,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Two canal fills have an uncertain state at an edition: the Rio de la Maddalena, filled between 1398 and 1720, in 1500, and the Rio de San Paternian, filled between 1710 and 1776, in c. 1729.",
-      "it": "Due interramenti hanno uno stato incerto in un’edizione: il rio de la Maddalena, interrato tra il 1398 e il 1720, nel 1500, e il rio de San Paternian, interrato tra il 1710 e il 1776, nel 1729 circa."
+      "en": "At the Cleveland proof’s dense Maddalena reach, continuous built strokes and the shadow of the canal front make a narrow opening hard to distinguish. The San Paternian problem is a separate reach and a different edition. The BPL revision through 1846 gives the later built-state comparison only. The direct Ughi IIIF overview returned a partial image, so an independent ink reading for the c. 1729 state remains open.",
+      "it": "Nel tratto della Maddalena della xilografia di Cleveland i segni edilizi e l’ombra della riva confondono un eventuale sbocco stretto. San Paternian è un tratto e un’epoca distinti. La BPL mostra il confronto successivo; la panoramica IIIF Ughi è arrivata incompleta."
     },
     "settle": {
-      "en": "A reading of both canals on the woodcut and on Ughi’s plan.",
-      "it": "La lettura dei due rii sulla xilografia e sulla pianta di Ughi."
+      "en": "Inspect the high-resolution Ughi sheets at San Paternian and the Maddalena and compare actual bank or bridge strokes with a second de’ Barbari impression and dated fill clauses.",
+      "it": "Esaminare i fogli Ughi ad alta risoluzione a San Paternian e Maddalena, confrontando rive e attraversamenti con un’altra impressione de’ Barbari e atti datati."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -361,15 +365,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Santa Sofia’s bell tower lost its bell chamber and spire in a reduction that no source dates. The atlas therefore lets its present form stand in, with height D, in every edition before Levi’s account of 1890.",
-      "it": "Il campanile di Santa Sofia perse la cella campanaria e la cuspide in un ridimensionamento che nessuna fonte data. L’atlante usa quindi la forma attuale come sostituto, con altezza D, in ogni edizione precedente al resoconto di Levi del 1890."
+      "en": "Levi, no. 167, pp. 103–104, describes a turret a little above 18 m among the houses on the new Via Vittorio Emanuele and cites Fontana’s Storia della chiesa di S. Sofia, p. 8, for the masonry and age relative to the church. That is a dated description after reduction. The passages do not date removal of the bell chamber and spire.",
+      "it": "Levi, n. 167, pp. 103–104, descrive il torrione di poco più di 18 m tra le case della nuova via Vittorio Emanuele e rinvia a Fontana, p. 8, per muratura e antichità. La descrizione è successiva alla riduzione e non data la rimozione della cella e della cuspide."
     },
     "settle": {
-      "en": "A dated record or view of the tower before and after its reduction.",
-      "it": "Un documento o una veduta datata del campanile prima e dopo il ridimensionamento."
+      "en": "Read Fontana p. 8 and find a dated earlier elevation or parish or street-works account describing removal of the upper structure.",
+      "it": "Leggere Fontana p. 8 e reperire prospetto precedente datato o atto parrocchiale o stradale sulla rimozione della parte sommitale."
     },
     "notes": [
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -379,14 +384,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1911 photoplan supports roof-scale observations for the Cannaregio 1913 sample, but ground-level wall lines, heights, sections and finishes remain open.",
-      "it": "Il fotopiano del 1911 sostiene osservazioni alla scala dei tetti per il campione di Cannaregio del 1913, ma linee dei muri a terra, altezze, sezioni e finiture restano aperte."
+      "en": "Tardivo’s 1911 aerial mosaic shows the roof ranges and courtyards along Cannaregio in the upper-left urban sector, with overlapping frames around Santa Lucia. The image can test roof edges but the walls facing narrow calli are under the roofs or in shadow. The western sample does not gain ground-level wall sections from that view.",
+      "it": "Il fotopiano Tardivo del 1911 mostra tetti e corti nel settore alto a sinistra con sovrapposizione di riprese presso Santa Lucia. Le pareti delle calli sono sotto le gronde o in ombra, e il fotopiano non ne dà sezioni."
     },
     "settle": {
-      "en": "Dated ground-level photographs or surveys of the sampled buildings around 1913.",
-      "it": "Fotografie o rilievi datati a livello del suolo degli edifici campionati intorno al 1913."
+      "en": "Find dated street-level images or measured plans for the sampled building IDs, with doors, shared party-wall breaks and eaves tied to recognizable corners.",
+      "it": "Reperire foto a terra o rilievi datati per gli edifici campione, con porte, divisioni e gronde riferibili a spigoli riconoscibili."
     },
-    "notes": []
+    "notes": [
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
+    ]
   },
   {
     "id": "city-east-macello-san-giobbe",
@@ -396,15 +403,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Both accounts give 1843 for the completion of the San Giobbe slaughterhouse, but its 1841 start rests on Randolfi’s chain alone, and the Dizionario Biografico dates only the assembly of the land from 1832.",
-      "it": "Entrambi i resoconti danno il 1843 per il completamento del Macello di San Giobbe, ma l’inizio nel 1841 si basa solo sulla catena di Randolfi, e il Dizionario Biografico data soltanto l’acquisizione dei terreni a partire dal 1832."
+      "en": "Carraro’s biography of Giuseppe Salvadori describes assembling the ground from 1832 and finishing the complex in 1843. The site account gives 1841 for start of construction. The first date refers to preparing the property and is not independent corroboration of a start in 1841.",
+      "it": "La biografia di Salvadori di Carraro riferisce l’aggregazione dei terreni dal 1832 e la conclusione nel 1843. La storia del sito dà il 1841 per l’avvio della costruzione. Il 1832 riguarda l’acquisizione, non una conferma del cantiere del 1841."
     },
     "settle": {
-      "en": "A primary record or a second independent source for the start of works.",
-      "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
+      "en": "Check municipal contracts and Salvadori’s works accounts for the first dated construction payment or site handover.",
+      "it": "Verificare contratti municipali e conti di Salvadori per il primo pagamento edilizio o verbale di consegna datato."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -415,15 +423,16 @@
     ],
     "status": "contested",
     "text": {
-      "en": "The widening of the railway bridge to four tracks is dated 1975–1984 from two Wikipedia articles that are not independent and disagree with each other.",
-      "it": "L’allargamento a quattro binari del ponte ferroviario è datato 1975–1984 da due voci di Wikipedia che non sono indipendenti e si contraddicono."
+      "en": "The 1911 photograph gives an earlier state of the bridge approach, before the road bridge and the late-century changes. The Ferrovie.it chronology returned an interstitial on direct retrieval. The reported 1975, 1978 and 1984 dates may refer to different milestones and no dated railway works record was obtained.",
+      "it": "Il fotopiano 1911 dà uno stato anteriore al ponte stradale e agli interventi tardi. L’accesso diretto alla cronologia Ferrovie.it ha restituito una pagina intermedia. Le date 1975, 1978 e 1984 possono riferirsi a fasi diverse; manca l’atto ferroviario."
     },
     "settle": {
-      "en": "A primary record of the works.",
-      "it": "Un documento primario dei lavori."
+      "en": "Obtain RFI or FS engineering and service notices explicitly dating construction, commissioning of the extra pair and full four-track operation.",
+      "it": "Reperire atti tecnici e circolari RFI o FS per costruzione, consegna del nuovo binario doppio ed esercizio a quattro binari."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -434,16 +443,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The last 57 m or so of the Rio de la Crea, filled in 1834, was reopened between the decision of 1998 and its OpenStreetMap mapping of 21 July 2012. The two lists that date it are not independent, so only that bracket is established.",
-      "it": "L’ultimo tratto di circa 57 m del rio de la Crea, interrato nel 1834, fu riaperto tra la decisione del 1998 e la sua mappatura in OpenStreetMap del 21 luglio 2012. I due elenchi che lo datano non sono indipendenti, per cui è accertato solo questo intervallo."
+      "en": "The Rio Terà de la Crea site account says the Comune decided to reopen in 1998. That is the wording of a decision, not a construction or opening date. The separate Insula lead cited in the Cannaregio register uses 1997, and its PDF remains unverified. The OpenStreetMap history provides a latest mapping date in 2012.",
+      "it": "La scheda Rio Terà de la Crea dice che nel 1998 il Comune decise la riapertura. Non data lavori o apertura. La pista Insula citata nel registro indica 1997 ma il PDF resta da verificare. La cronologia OSM pone il termine cartografico nel 2012."
     },
     "settle": {
-      "en": "A works record that dates the reopening.",
-      "it": "Un documento dei lavori che dati la riapertura."
+      "en": "Locate the municipal determination and the acceptance or removal-of-fill record. Read the Insula Q02-03 figure and caption to establish what its year describes.",
+      "it": "Reperire delibera e collaudo o verbale di rimozione dell’interramento. Leggere figura e didascalia Insula Q02-03 per chiarire l’anno citato."
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -454,15 +464,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Strada Nova cut is dated from the notice of 1871, which does not cover the reach from Santa Sofia to Santa Fosca, and no dated source has been read for that reach.",
-      "it": "Il taglio della Strada Nova è datato dall’avviso del 1871, che non comprende il tratto da Santa Sofia a Santa Fosca, e per quel tratto non è stata letta alcuna fonte datata."
+      "en": "The 30 January 1871 city chronicle, “Strada Vittorio Emanuele”, reports an auction for buried conduits and levelling from Santi Apostoli to Santa Sofia. The 1 September notice announces public opening for the same reach. The newly read January item confirms the western limit of that contract and cannot date work onward to Santa Fosca.",
+      "it": "La cronaca veneziana del 30 gennaio 1871, «Strada Vittorio Emanuele», annuncia un appalto per condotti e livellamento da Santi Apostoli a Santa Sofia. L’avviso del 1° settembre apre lo stesso tratto. Il nuovo riscontro fissa il limite dell’appalto, non il tratto fino a Santa Fosca."
     },
     "settle": {
-      "en": "A dated record of the works between Santa Sofia and Santa Fosca.",
-      "it": "Un documento datato dei lavori tra Santa Sofia e Santa Fosca."
+      "en": "Find the municipal decision or separate paving and widening contract that names both Santa Sofia and Santa Fosca as its limits.",
+      "it": "Reperire delibera o appalto di pavimentazione e allargamento che indichi Santa Sofia e Santa Fosca come estremi."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -496,15 +507,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "The Patronato for women released from prison, begun on the Servi site on 30 June 1862, has no outline of its own, because OpenStreetMap maps it only as part of larger blocks.",
-      "it": "Il Patronato per le donne uscite dal carcere, avviato sul sito dei Servi il 30 giugno 1862, non ha una sagoma propria, perché OpenStreetMap lo mappa solo come parte di isolati più grandi."
+      "en": "The 1 July 1862 Gazzetta item describes the first stone on the previous Servi grounds the preceding evening. The 1865 ASVe record for map 1481 gives the four bounding rios and a room schedule, but its catalogue response exposes no scan. Together they identify the conversion and its site without separating its ranges.",
+      "it": "La Gazzetta del 1° luglio 1862 racconta la posa della prima pietra la sera precedente sul terreno dei Servi. La scheda 1481 del 1865 dà i quattro rii e una tabella dei vani, ma non offre immagine. Rimane da separare la sagoma dei corpi."
     },
     "settle": {
-      "en": "A dated plan that separates the Patronato’s buildings.",
-      "it": "Una pianta datata che distingua gli edifici del Patronato."
+      "en": "Inspect ASVe map 1481 and its accompanying room table and report, matching the ranges to 1808 parcels or authorized later survey material.",
+      "it": "Esaminare la mappa ASVe 1481, tabella e relazione, abbinando i corpi alle particelle 1808 o a rilievi posteriori autorizzati."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -515,16 +527,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The 1808 lots behind the Fondamente Nove quay of 1588–1607 were made after 1500, but no earlier shoreline fit bounds them. Until one exists, the 1500 scene keeps a 100 m band behind the quay as lagoon.",
-      "it": "I lotti del 1808 dietro la riva delle Fondamente Nove del 1588–1607 furono formati dopo il 1500, ma nessun adattamento di una riva più antica li delimita. Finché non ne esiste uno, la scena del 1500 mantiene come laguna una fascia di 100 m dietro la riva."
+      "en": "In SEA Laguna dis. 150 the red property edge kinks at the Crosechieri and Misericordia mouths with a straight alignment seaward. In dis. 162 cultivated plots and water at the Sacca are separately drawn. In the 1607 dis. 37 the new quay is labelled. The sequence distinguishes different edges but dis. 150 still has no exact date or quantitative fit to the pre-quay shore.",
+      "it": "In SEA Laguna dis. 150 il limite rosso piega alle foci dei Crosechieri e della Misericordia, dietro il rettifilo. Il dis. 162 distingue orti e acque della Sacca e il dis. 37 del 1607 nomina la nuova fondamenta. Mancano data precisa e adattamento del dis. 150."
     },
     "settle": {
-      "en": "A registered shoreline from a source earlier than the quay.",
-      "it": "Una linea di riva registrata da una fonte anteriore alla riva."
+      "en": "Date and register the pre-quay edge on stable canal mouths, validate at reserved points and get the archive’s terms for publishing the resulting shore.",
+      "it": "Datare e georeferenziare il bordo precedente con foci stabili, controllare su punti esclusi e ottenere le condizioni di pubblicazione."
     },
     "notes": [
       "research/notes/city/period-city-blocks.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   },
   {
@@ -535,16 +548,17 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The lot sales behind the Fondamente Nove date only the land, and Palazzo Donà, begun in 1610, is the one dated building there. The terminazione and lot-sale registers of 1590–1641 have not been consulted.",
-      "it": "Le vendite dei lotti dietro le Fondamente Nove datano solo il terreno, e Palazzo Donà, iniziato nel 1610, è l’unico edificio datato. I registri della terminazione e delle vendite dei lotti del 1590–1641 non sono stati consultati."
+      "en": "The 1714 Margutti drawing labels the intended sacristy and church and an existing timber store on the Fondamente Nove at the Gesuiti. Piccoli’s 1726 dis. 1/a gives measured lengths on the quay between the Mendicanti and Santa Giustina. The SEA fonds catalogue contains no digital child records for the specific registers in this check. These dated drawings describe later frontages, without resolving first grants or building dates.",
+      "it": "Margutti nel 1714 indica sagrestia e chiesa da fare e magazzino da legname ai Gesuiti. Piccoli nel 1726 quota la riva fra Mendicanti e Santa Giustina. Il catalogo del fondo non ha restituito schede digitali per i registri richiesti. Le due piante descrivono cortine posteriori."
     },
     "settle": {
-      "en": "ASVe, Savi ed esecutori alle acque, reg. 347, cc. 4v–5r and c. 23r, and reg. 323.",
-      "it": "ASVe, Savi ed esecutori alle acque, reg. 347, cc. 4v–5r e c. 23r, e reg. 323."
+      "en": "Read SEA reg. 347 cc. 4v–5r and 23r and reg. 323 for grants, boundaries and conditions, then identify subsequent building records by lot.",
+      "it": "Leggere il reg. SEA 347 cc. 4v–5r e 23r e il reg. 323 per concessioni, confini e condizioni, poi individuare gli atti edilizi per lotto."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-east-cannaregio-shore-and-streets.md"
     ]
   }
 ]
