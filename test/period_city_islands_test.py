@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from shapely import transform, union_all
-from shapely.geometry import Point, Polygon, box, mapping
+from shapely.geometry import Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
@@ -28,11 +28,90 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_supply_no_edition_yet(self):
+    def test_the_checked_in_inputs_are_valid(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertTrue(all(not data['editions'] for data in inputs.values()))
+        self.assertTrue(all(set(data['editions']) <= set(islands.INPUT_EDITIONS) for data in inputs.values()))
+
+    def test_burano_torcello_holds_ordinary_buildings_before_1997_and_dates_its_land(self):
+        # The register holds every ordinary building from 1500 to 1913: those editions keep named landmarks only.
+        entries = islands.load_inputs()['burano-torcello']['editions']
+        self.assertEqual(sorted(entries), sorted(islands.INPUT_EDITIONS))
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
+            self.assertNotIn('builtExtent', entries[era], era)
+            self.assertTrue(1 <= len(entries[era]['keep']) <= 4, era)
+            # The canal dug through Santa Caterina's island in 1927 is land until then; in 1500 a locator marks San
+            # Martino's undescribed church.
+            self.assertEqual([(item['id'], item['kind']) for item in entries[era]['surfaces']],
+                             [('mazzorbo-canal-before-1927', 'land')] + ([('san-martino-before-rebuilding', 'site-locator')] if era == '1500' else []))
+        self.assertNotIn('surfaces', entries['1997'])
+        # De Carlo's housing on Mazzorbo, built 1986–1995, stands in 1997 and in no earlier edition.
+        housing = islands.project(Point(12.4106, 45.4869)).buffer(40)
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'burano-torcello']
+        anchors = [(item['properties']['id'], islands.project(shape(item['geometry'])).representative_point()) for item in stock]
+        houses = [(identifier, anchor) for identifier, anchor in anchors if housing.covers(anchor)]
+        self.assertTrue(len(houses) > 10)
+        for identifier, anchor in houses:
+            self.assertEqual(islands.standing_slots(entries, identifier, anchor)[0], SLOT['1997'], identifier)
+
+    def test_paved_ground_and_site_locators_validate_and_every_island_surface_names_its_area(self):
+        burano = mapping(box(12.4160, 45.4845, 12.4165, 45.4850))
+        scope = islands.context('burano-torcello', islands.area_polygons(), set(), set())
+        graded = dict(position='C', footprint='C', height='N', roof='N', appearance='C', date='C')
+        paved = dict(area='burano-torcello', editions={'1846': entry(surfaces=[
+            dict(id='campo', kind='paved', geometry=burano, grades=graded, label=dict(en='Campo', it='Campo')),
+            dict(id='church', kind='site-locator', geometry=burano)])})
+        self.assertIs(islands.validate(paved, 'burano-torcello', scope), paved)
+        for bad, message in ((dict(graded, height='E'), 'grades must give'), ({'height': 'N'}, 'grades must give')):
+            data = dict(area='burano-torcello', editions={'1846': entry(surfaces=[dict(id='campo', kind='paved', geometry=burano, grades=bad)])})
+            with self.assertRaisesRegex(ValueError, message):
+                islands.validate(data, 'burano-torcello', scope)
+        drawn = []
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['burano-torcello'] = paved
+        islands.surfaces(lambda name, kind, first, last, geometry, **properties: drawn.append((name, kind, properties)), inputs)
+        self.assertEqual(drawn, [('burano-torcello-campo', 'paved', dict(exclude_buildings=False, area='burano-torcello')),
+                                 ('burano-torcello-church', 'site-locator', dict(exclude_buildings=False, area='burano-torcello'))])
+
+    def test_a_site_clearance_keeps_island_walls_off_the_model_in_every_edition(self):
+        burano = max(islands.area_polygons()['burano-torcello'], key=lambda polygon: polygon.area)
+        centre = burano.representative_point()
+        house = box(centre.x - 10, centre.y - 10, centre.x + 10, centre.y + 10)
+        tower = box(centre.x - 3, centre.y - 3, centre.x + 3, centre.y + 3)
+        props = dict(id='island-osm-way-1', area='burano-torcello', source='osm', height=6.2, method='storey-rule',
+                     kind='house', facade='casa', grades=dict(GRADES, appearance='C'))
+        feature = dict(type='Feature', properties=props, geometry=mapping(transform(house, islands.geographic, interleaved=False)))
+        site = {'tower': {'clearance': mapping(transform(tower, islands.geographic, interleaved=False))}}
+        inputs = {area: {'editions': {}} for area in islands.AREAS}
+        inputs['burano-torcello'] = {'sites': site, 'editions': {'1846': entry(keep=['island-osm-way-1'])}}
+        drawn = []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, *args, **kwargs):
+                return 'i0'
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'stock.geojson.gz'
+            with gzip.open(path, 'wt') as target:
+                json.dump(dict(type='FeatureCollection', features=[feature]), target)
+            with patch.object(islands, 'STOCK', path):
+                islands.stock(lambda first, last, footprint, *args, **kwargs: drawn.append((first, footprint)), Evidence(),
+                              {slot: Polygon() for slot in SLOTS}, inputs, {area: {} for area in islands.AREAS})
+        self.assertEqual(sorted(slot for slot, _ in drawn), [SLOT['1846'], SLOT['today']])
+        for _, part in drawn:
+            self.assertAlmostEqual(part.intersection(tower).area, 0, delta=1)
+            self.assertGreater(part.area, 300)
+        bad = dict(area='burano-torcello', sites={'tower': {'clearance': mapping(box(12.34, 45.44, 12.35, 45.45))}}, editions={})
+        with self.assertRaisesRegex(ValueError, 'clearance tower'):
+            islands.validate(bad, 'burano-torcello', islands.context('burano-torcello', islands.area_polygons(), set(), set()))
+        with self.assertRaisesRegex(ValueError, 'only a valid polygonal clearance'):
+            islands.validate(dict(bad, sites={'tower': {'clearance': site['tower']['clearance'], 'height': 53}}), 'burano-torcello',
+                             islands.context('burano-torcello', islands.area_polygons(), set(), set()))
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
