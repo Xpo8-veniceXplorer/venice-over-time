@@ -21,7 +21,7 @@ def query(body):
     return result["data"]
 
 
-def children(identifier, limit=100):
+def children(identifier, limit=200):
     return query(
         f'getNodeChildren(id:"{identifier}",limit:{limit},offset:0)'
         "{totalCount items{id label}}"
@@ -50,9 +50,23 @@ def sheet_rows(args):
     return rows
 
 
+ISLANDS = {
+    "8": "8: Burano",
+    "10": "10: Malamocco",
+    "11": "11: Murano",
+    "12": "12: S. Erasmo con Vignole",
+}
+
+
 def main():
-    districts = children(SERIES, limit=8)["items"]
-    assert [d["label"].split(":")[0] for d in districts] == list(map(str, range(8)))
+    groups = children(SERIES, limit=13)["items"]
+    assert [g["label"].split(":")[0] for g in groups] == list(map(str, range(13)))
+    districts = [
+        g
+        for g in groups
+        if int(g["label"].split(":")[0]) < 8 or ISLANDS.get(g["label"].split(":")[0]) == g["label"]
+    ]
+    assert len(districts) == 12
     requests = []
     for district in districts:
         result = children(district["id"])

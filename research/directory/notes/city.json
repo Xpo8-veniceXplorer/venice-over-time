@@ -2,12 +2,12 @@
   {
     "path": "research/notes/city/austrian-cadastre-sheets.csv",
     "title": {
-      "en": "Register of the Austrian cadastre city sheets",
-      "it": "Registro dei fogli cittadini del catasto austriaco"
+      "en": "Register of the Austrian cadastre sheets, city and lagoon islands",
+      "it": "Registro dei fogli del catasto austriaco, città e isole della laguna"
     },
     "summary": {
-      "en": "A register of 81 Archivio di Stato di Venezia records for the Austrian cadastre's city sheets of 1838–1846, one row per record, across eight catalogue groups from the sestiere model to Giudecca and the islands. Each row gives the catalogue group, the sheet label, the archive record link and, for 80 rows, the IIIF manifest link. The atlas uses it to cite sheets and to key its held-out residuals by sheet; it holds no imagery or coordinates.",
-      "it": "Registro di 81 schede dell'Archivio di Stato di Venezia relative ai fogli cittadini del catasto austriaco del 1838–1846, una riga per scheda, distribuite in otto gruppi del catalogo, dal modello dei sestieri alla Giudecca e isole. Ogni riga riporta il gruppo, l'etichetta del foglio, il collegamento alla scheda d'archivio e, per 80 righe, il manifesto IIIF. L'atlante lo usa per citare i fogli e per ordinare per foglio gli scarti dei punti di verifica; non contiene immagini né coordinate."
+      "en": "A register of 281 Archivio di Stato di Venezia records for the Austrian cadastre's sheets of 1838–1846, one row per record: 81 in the eight city catalogue groups, from the sestiere model to Giudecca and the islands, and 200 in the four lagoon island groups Burano, Malamocco, Murano and S. Erasmo con Vignole. Each row gives the catalogue group, the sheet label, the archive record link and, for 274 rows, the IIIF manifest link. The atlas uses it to cite sheets and to key its held-out residuals by sheet; it holds no imagery or coordinates.",
+      "it": "Registro di 281 schede dell'Archivio di Stato di Venezia relative ai fogli del catasto austriaco del 1838–1846, una riga per scheda: 81 negli otto gruppi cittadini del catalogo, dal modello dei sestieri alla Giudecca e isole, e 200 nei quattro gruppi delle isole della laguna, Burano, Malamocco, Murano e S. Erasmo con Vignole. Ogni riga riporta il gruppo, l'etichetta del foglio, il collegamento alla scheda d'archivio e, per 274 righe, il manifesto IIIF. L'atlante lo usa per citare i fogli e per ordinare per foglio gli scarti dei punti di verifica; non contiene immagini né coordinate."
     },
     "editions": [
       "1846"
