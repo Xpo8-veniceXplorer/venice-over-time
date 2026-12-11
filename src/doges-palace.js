@@ -1,8 +1,9 @@
 import palace from '../research/data/period-city/doges-palace.json' with { type: 'json' }
 import { periodMaterials } from './period-materials.js'
 
-// The three wings of the Doge's Palace draw as plain masses in a pale stone tone under lead roofs. The renderer cannot
-// draw their arcade, loggia or lozenge wall yet (research/data/period-city/doges-palace.json, san-marco-doges-palace-review.json).
+// The three wings of the Doge's Palace keep their tile roofs in lead. Their walls are drawn by the palace model
+// (src/landmark-doges-palace.js), which hides the tile walls (research/data/period-city/doges-palace.json,
+// san-marco-doges-palace-review.json).
 export const dogesPalaceWingIds = Object.entries(palace.pieces)
   .filter(([, piece]) => 'roof' in piece && piece.roof === 'lead').map(([id]) => id)
 const wings = new Set(dogesPalaceWingIds)

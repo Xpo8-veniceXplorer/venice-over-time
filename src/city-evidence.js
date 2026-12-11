@@ -28,6 +28,7 @@ import { fondacoTurchiEdition, fondacoTurchiEvidence, fondacoTurchiId } from './
 import { fondaco1913Evidence } from './fondaco-1913-evidence.js'
 import { ordinaryReviewRecord, ordinaryReviewSource } from './ordinary-review.js'
 import { clockTower1500Id, procuratie1500Id } from './san-marco-1500-landmarks.js'
+import { sanMarcoModelEvidence } from './san-marco-evidence.js'
 import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
@@ -247,6 +248,8 @@ const arsenaleDial = {
 export function featureEvidence(eraId, id) {
   const edition = evidenceEditionIds.indexOf(eraId)
   if (edition < 0) return undefined
+  const sanMarco = sanMarcoModelEvidence(eraId, id)
+  if (sanMarco) return sanMarco
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
