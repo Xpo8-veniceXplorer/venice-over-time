@@ -120,6 +120,8 @@ const landscapeAreas = {
   'san-giorgio-ground': ['san-marco'],
   'san-giorgio-marsh': ['san-marco'],
   'san-giorgio-mill-lake': ['san-marco'],
+  'san-marco-campanile-ground': ['san-marco'],
+  'priuli-manfrin-bank': ['cannaregio'],
   'rivoalto-north': ['cannaregio', 'santa-croce'],
   'rivoalto-south': ['san-marco', 'san-polo'],
   'san-francesco-bank': [north],

@@ -56,14 +56,21 @@ const earlyCityAnchors = {
     'basilica-di-san-marco': anchor('First church of San Marco', 'Prima chiesa di San Marco', 'structure'),
   },
   c1000: {
-    'ponte-di-rialto': anchor('Rialto forum', 'Foro di Rialto', 'locator', {
-      text: {
-        en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
-        it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
-      },
-      source: 'Wladimiro Dorigo · Medieval buildings',
-      url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
-    }),
+    'ponte-di-rialto': {
+      ...anchor('Rialto forum', 'Foro di Rialto', 'locator', {
+        text: {
+          en: 'John the Deacon names the Rialto forum by 942–959. From a deed of 1112, Dorigo places it between San Bartolomeo and Santi Apostoli, on the left bank near the later bridge. In 976 a slaughter market lay on the far bank. No bridge crossed the Grand Canal: the first dates from 1173 or about 1180. The forum’s extent and form remain unknown.',
+          it: 'Giovanni Diacono nomina il foro di Rialto entro il 942–959. Sulla base di un atto del 1112, Dorigo lo colloca tra San Bartolomeo e Santi Apostoli, sulla riva sinistra presso il futuro ponte. Nel 976 un mercato della carne si trovava sulla riva opposta. Nessun ponte attraversava il Canal Grande: il primo risale al 1173 o al 1180 circa. Estensione e forma del foro restano ignote.',
+        },
+        source: 'Wladimiro Dorigo · Medieval buildings',
+        url: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      }),
+      // The pin stands on the forum's open ground (rialto-forum in research/data/early-rivoalto.json), which Dorigo places,
+      // not at the later bridge in the Grand Canal, and opens the forum's record.
+      coordinate: [12.33718, 45.43902],
+      coordinateSource: 'https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/',
+      recordId: 'rialto-forum',
+    },
     'palazzo-ducale': anchor('Ducal castle', 'Castello ducale', 'structure', {
       text: {
         en: 'The ducal castle on the basin burned in the revolt of 976. Pietro I Orseolo had it repaired at his own cost, with San Marco. Its walls and towers faced the brolo, the later Piazzetta. Its plan and height remain uncertain.',
@@ -159,9 +166,9 @@ function buildPlaceLists(locale) {
       if (!entry) return medieval && (medievalCityPlaces.includes(place.id) ||
         (era.id === 'c1346' && gothicCityPlaces.includes(place.id))) ? [place] : []
 
-      const { name, type, observation } = entry
+      const { name, type, observation, ...placement } = entry
       return [{
-        ...place, name: name[locale], type, aliases: [],
+        ...place, ...placement, name: name[locale], type, aliases: [],
         district: medieval ? place.district : 'Rivoalto',
         observations: [{
           year: era.year, title: name, text: { en: era.depiction, it: era.depictionIt },

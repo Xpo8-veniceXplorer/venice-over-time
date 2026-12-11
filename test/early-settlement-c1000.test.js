@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { outputPath } from '../scripts/early-settlement.mjs'
+import { editions } from '../src/catalog.js'
+import { prepareEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockCard } from '../src/early-reader.js'
 import { placeSettlement, toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { churchReadings } from '../src/state.js'
@@ -118,7 +121,8 @@ test('no house of c. 1000 stands in a salt pan, lake or mill lake, a never-befor
   const discs = JSON.parse(read(file))[key].map(([id, centre, radius]) => ({ id, centre: toLocal(centre), radius }))
   assert.ok(discs.length >= 9)
   const manfrin = P.c1000.neverZones.find(({ id }) => id === 'priuli-manfrin').polygon.map(toLocal)
-  for (const feature of [...buildings, ...of('open-plot')]) {
+  // The bank's own gardens and pen stand there; every other plot keeps out.
+  for (const feature of [...buildings, ...of('open-plot').filter(({ properties }) => properties.setting !== 'priuli-manfrin')]) {
     for (const point of probes(feature)) {
       for (const { zone, polygons } of cells) assert.ok(!polygons.some(polygon => inPolygon(point, polygon)), `${feature.properties.id} in ${zone}`)
       for (const { id, centre, radius } of discs) assert.ok(Math.hypot(point[0] - centre[0], point[1] - centre[1]) > radius, `${feature.properties.id} in ${id}`)
@@ -160,10 +164,10 @@ test('boats moor at the landings, 15–40 boats are under way round Rialto and 5
   assert.ok(of('boat').filter(({ properties }) => properties.item === 'boat').length > 1000)
 })
 
-// The church research's names at c. 1000, and the site feature that draws each. The first San Marco has one feature
-// for each plan reading.
+// The church research's names at c. 1000, and the site feature that draws each. c. 1000 draws one plan of the first San
+// Marco, Dorigo's, whatever reading the link carries.
 const churchFeatures = {
-  'first San Marco with the palace chapel': reading => `ducal-first-${reading}`,
+  'first San Marco with the palace chapel': () => 'ducal-first-dorigo',
   'San Zaccaria': () => 'san-zaccaria-early-church',
   'San Servolo': () => 'san-servolo-early-church',
   'San Lorenzo': () => 'san-lorenzo-early-church',
@@ -230,6 +234,69 @@ test('c. 1000 draws the nineteen churches of the church research, fourteen secur
   // San Paternian’s 1808 site is marsh in the c. 1000 terrain, so it is a label without a volume.
   const paternian = earlySiteRecord('san-paternian-early-church', 'c1000').properties
   assert.deepEqual([paternian.kind, paternian.height], ['locator', 0])
+})
+
+test('the nineteen churches are seven c. 840 volumes carried on, ten new volumes, San Paternian’s label and San Marco’s plan', () => {
+  const features = new Map(earlySiteFeatures('c1000').features.map(({ properties }) => [properties.id, properties]))
+  const ids = Object.values(churchFeatures).map(idFor => idFor())
+  assert.equal(new Set(ids).size, 19)
+  const breakdown = { extended: [], new: [], locator: [], ducal: [] }
+  for (const id of ids) {
+    const { kind, site } = features.get(id)
+    const group = site === 'ducal-centre' ? 'ducal' : kind === 'locator' ? 'locator' : earlySiteRecord(id, 'c840') ? 'extended' : 'new'
+    breakdown[group].push(id)
+    if (group === 'extended' || group === 'new') assert.equal(kind, 'building', id)
+  }
+  assert.deepEqual(breakdown.extended.toSorted(), ['olivolo-early-cathedral', 'san-gregorio-early-church', 'san-lorenzo-early-church',
+    'san-moise-early-church', 'san-servolo-early-church', 'san-severo-early-church', 'san-zaccaria-early-church'])
+  assert.deepEqual(breakdown.new.toSorted(), ['san-bartolomeo-early-church', 'san-giorgio-maggiore-early-church', 'san-samuele-early-church',
+    'san-silvestro-early-church', 'san-teodoro-early-church', 'san-zan-degola-early-church', 'san-zulian-early-church',
+    'santa-maria-formosa-early-church', 'santa-maria-zobenigo-early-church', 'santi-apostoli-early-church'])
+  assert.deepEqual(breakdown.locator, ['san-paternian-early-church'])
+  assert.deepEqual(breakdown.ducal, ['ducal-first-dorigo'])
+  assert.equal(features.get('ducal-first-dorigo').kind, 'surface')
+  // Outside the Rialto nineteen, Murano’s Santa Maria is a new volume too.
+  const murano = features.get('murano-santa-maria-early-church')
+  assert.ok(!ids.includes(murano.id) && murano.kind === 'building' && !earlySiteRecord(murano.id, 'c840'))
+  assert.deepEqual([...features.values()].filter(({ kind }) => kind === 'building').map(({ id }) => id).toSorted(),
+    [...breakdown.extended, ...breakdown.new, murano.id].toSorted())
+})
+
+test('the Priuli Manfrin bank holds two gardens and a pen of its own and no house', () => {
+  const zone = P.c1000.neverZones.find(({ id }) => id === 'priuli-manfrin').polygon.map(toLocal)
+  const bank = terrain.editions.c1000.features.find(({ zone }) => zone === 'priuli-manfrin-bank')
+  assert.deepEqual(bank.classes, ['land', 'land', 'marsh'])
+  const plots = of('open-plot').filter(({ properties }) => properties.setting === 'priuli-manfrin')
+  assert.deepEqual(plots.map(({ properties }) => [properties.use, properties.item]).toSorted(),
+    [['garden', 'bank-garden'], ['garden', 'bank-garden'], ['pen', 'bank-pen']])
+  for (const plot of plots) {
+    const { id, marsh_at_high: marsh, conjectural } = plot.properties
+    assert.ok(conjectural && marsh, id)
+    for (const point of probes(plot)) {
+      assert.ok(inRing(point, zone), `${id} in the zone`)
+      assert.ok(local(bank.geometry).some(polygon => inPolygon(point, polygon)), `${id} on the bank`)
+    }
+  }
+  // No house, shed or landing, and no plot of a nucleus, stands in the zone.
+  for (const feature of [...buildings, ...of('landing'), ...of('open-plot').filter(({ properties }) => properties.setting !== 'priuli-manfrin')]) {
+    assert.ok(probes(feature).every(point => !inRing(point, zone)), feature.properties.id)
+  }
+  // Their record gives the excavation's place and dates, as inference, in both languages.
+  for (const item of ['bank-garden', 'bank-pen']) {
+    const record = output.waterYards[item]
+    assert.equal(record.grades.position, 'C', item)
+    assert.equal(record.grades.date, 'C', item)
+    assert.ok(record.sources.includes('rossi-2023'), item)
+    assert.match(record.note.en, /inferred/)
+    assert.match(record.note.it, /dedotti/)
+  }
+  assert.ok(output.profiles['priuli-manfrin'].label.en.includes('Priuli Manfrin'))
+  prepareEarlyBlocks(output)
+  const pen = plots.find(({ properties }) => properties.use === 'pen').properties.id
+  for (const [locale, words] of [['en', /Conjectural animal pen · The Cannaregio canal bank at Palazzo Priuli Manfrin[\s\S]*on a bank without houses[\s\S]*inferred/],
+    ['it', /Recinto per animali congetturale · La riva del canale di Cannaregio a Palazzo Priuli Manfrin[\s\S]*su una riva senza case[\s\S]*dedotti/]]) {
+    assert.match(earlyBlockCard(pen, editions(locale).find(({ id }) => id === 'c1000'), locale), words, locale)
+  }
 })
 
 test('the San Marco campanile is a 12 m square base of 888–912 with its own id and no height', () => {

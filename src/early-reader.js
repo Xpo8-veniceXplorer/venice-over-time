@@ -629,6 +629,7 @@ const settlementWords = {
       boat: 'Conjectural moored boat', 'boat-drawn-up': 'Conjectural boat drawn up on the marsh', 'boat-under-way': 'Conjectural boat under way',
       ship: 'Conjectural ship',
       fence: 'Conjectural reed fish fence', garden: 'Conjectural garden', vineyard: 'Conjectural walled vineyard', pen: 'Conjectural animal pen',
+      'bank-garden': 'Conjectural garden', 'bank-pen': 'Conjectural animal pen',
     },
     craft: { logboat: 'Logboat', 'plank-boat': 'Flat-bottomed plank boat', coaster: 'Small coaster', 'merchant-ship': 'Merchant ship' },
     describeItem: (f, n, name) => ({
@@ -641,6 +642,8 @@ const settlementWords = {
       garden: `${n(f.width)} × ${n(f.length)} m behind its house, inside a wattle fence ${n(f.height)} m high.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, inside a wall ${n(f.height)} m high.`,
       pen: `${n(f.width)} × ${n(f.length)} m behind its house, inside a fence of stakes ${n(f.height)} m high.`,
+      'bank-garden': `${n(f.width)} × ${n(f.length)} m on a bank without houses, inside a wattle fence ${n(f.height)} m high.`,
+      'bank-pen': `${n(f.width)} × ${n(f.length)} m on a bank without houses, inside a fence of stakes ${n(f.height)} m high.`,
     })[f.item],
     highItem: 'Hidden in the high-water scenario with its house, whose ground the terrain model shows as marsh then.',
     itemCount: (item, g, w) => {
@@ -700,7 +703,7 @@ const settlementWords = {
       boat: 'Barca ormeggiata congetturale', 'boat-drawn-up': 'Barca congetturale tirata in secco sulla barena',
       'boat-under-way': 'Barca in navigazione congetturale', ship: 'Nave congetturale',
       fence: 'Chiusura da pesca in canne congetturale', garden: 'Orto congetturale', vineyard: 'Vigna cinta da muro congetturale',
-      pen: 'Recinto per animali congetturale',
+      pen: 'Recinto per animali congetturale', 'bank-garden': 'Orto congetturale', 'bank-pen': 'Recinto per animali congetturale',
     },
     craft: { logboat: 'Piroga monossile', 'plank-boat': 'Barca a fondo piatto in tavole', coaster: 'Piccola nave da cabotaggio', 'merchant-ship': 'Nave mercantile' },
     describeItem: (f, n, name) => ({
@@ -713,6 +716,8 @@ const settlementWords = {
       garden: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un graticcio di vimini alto ${n(f.height)} m.`,
       vineyard: `${n(f.width)} × ${n(f.length)} m, entro un muro alto ${n(f.height)} m.`,
       pen: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un recinto di pali alto ${n(f.height)} m.`,
+      'bank-garden': `${n(f.width)} × ${n(f.length)} m su una riva senza case, entro un graticcio di vimini alto ${n(f.height)} m.`,
+      'bank-pen': `${n(f.width)} × ${n(f.length)} m su una riva senza case, entro un recinto di pali alto ${n(f.height)} m.`,
     })[f.item],
     highItem: 'Nascosto nello scenario di acqua alta insieme alla sua casa, il cui terreno il modello mostra allora come barena.',
     itemCount: (item, g, w) => {

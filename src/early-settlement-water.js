@@ -15,7 +15,7 @@ import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region
  *   slot: {point: number[], inward: number[], setback: number}}} PlacedBuilding */
 /** @typedef {{id: string, nucleus: string, house: string, rect: Rect}} PlacedLanding */
 /**
- * @typedef {{siteMarginM: number, groundCheckM?: number,
+ * @typedef {{siteMarginM: number, groundCheckM?: number, boatClearM?: number,
  *   boats: {householdsPerBoat: number, perLandingMax: number, offBankM: number, gapM: number, types: HullType[]},
  *   ships: {count: Record<string, number>, types: HullType[], offBankM: number[], gapM: number, sampleM: number, reachM: number},
  *   underWay: {count: number, nuclei: string[], offshoreM: number[], clearM: number, spacingM: number, sampleM: number, reachM: number}[],
@@ -176,6 +176,7 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
     return [beside(side), beside(-side), { centre: [bank[0] + out[0] * head, bank[1] + out[1] * head], u: along, halfLength: length, halfWidth: beam }]
   }
   const houseOf = new Map(buildings.map(building => [building.id, building]))
+  const room = rules.boatClearM ?? 0
   for (const nucleus of nuclei) {
     const row = rows.get(nucleus.id)
     row.boats.target = share(nucleus.households, rules.boats.householdsPerBoat)
@@ -187,7 +188,12 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
         const type = boatType(id + '|type')
         // The mooring leaves the gap; the check allows half of it, so a boat alongside its landing fits.
         // A landing that faces marsh has its boat drawn up on the marsh beside it, as a boat is at low water.
-        const fits = (rect, ground) => free(rect, rules.boats.gapM / 2) && ground.containsQuad(corners(rect)) && clear(rect)
+        // Where an edition asks for it, the hull also keeps `room` of water or marsh on either side and beyond its far end,
+        // so no boat lies across a narrow gap between two banks, where the relief rises under it. Its near end stays by the bank.
+        const fits = (rect, ground) => free(rect, rules.boats.gapM / 2) && clear(rect) && ground.containsQuad(corners({
+          ...rect, centre: [rect.centre[0] + rect.u[0] * room / 2, rect.centre[1] + rect.u[1] * room / 2],
+          halfLength: rect.halfLength + room / 2, halfWidth: rect.halfWidth + room,
+        }))
         const options = moorings(landing, type)
         let rect = options.find(rect => fits(rect, water))
         const drawnUp = !rect

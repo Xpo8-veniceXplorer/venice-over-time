@@ -1,18 +1,21 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import appearance from '../research/data/period-appearance.json' with { type: 'json' }
 import { editionIds } from '../scripts/research-directory.mjs'
 import { auditEarlyPolygons } from '../scripts/audit-early-polygons.mjs'
-import { earlyEvidence } from '../scripts/early-coverage.mjs'
-import { allPlaces, editions, nearestObservation, placesForEra } from '../src/catalog.js'
+import { earlyEvidence, earlyInventory } from '../scripts/early-coverage.mjs'
+import { allPlaces, editions, nearestObservation, placeForEra, places as cityPlaces, placesForEra } from '../src/catalog.js'
 import { earlyCoverageRows, earlyEditionIds, reliefEditions } from '../src/early-editions.js'
 import { earlyLandmarksForEra } from '../src/early-landmark-history.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlyEditionNotes, earlyLandscapeCard, earlyReview, earlyStory } from '../src/early-reader.js'
+import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 import { landmarkMaterialId } from '../src/engraving.js'
 import { escape as h } from '../src/markup.js'
 import { reviewStatus } from '../src/review-status.js'
-import { hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
+import { churchReadings, hiddenSettlement, lidoMainlandAreaEditions, readState, settlementEditions, stateURL } from '../src/state.js'
 import { timelinePositions } from '../src/timeline.js'
 
 const between = (list, name) => {
@@ -136,4 +139,87 @@ test('c. 1000 masonry takes the reused Roman brick of the lagoon editions', () =
   assert.equal(landmarkMaterialId('brick', 'c1000', 'unregistered'), 'reused-roman-brick')
   assert.equal(landmarkMaterialId('brick', 'c840', 'unregistered'), 'reused-roman-brick')
   assert.equal(landmarkMaterialId('brick', 'c1200', 'unregistered'), 'altinella-brick')
+})
+
+test('c. 1000 draws Dorigo’s plan of the first San Marco whatever reading the link carries', () => {
+  const drawn = earlySiteFeatures('c1000')
+  const plans = drawn.features.map(({ properties }) => properties.id).filter(id => id.startsWith('ducal-first-'))
+  assert.deepEqual(plans, ['ducal-first-dorigo', 'ducal-first-dorigo-atrium'])
+  const eras = editions('en')
+  for (const reading of churchReadings) {
+    assert.deepEqual(earlySiteFeatures('c1000', reading), drawn, reading)
+    // A link from c. 840, or one written by hand, carries its reading into c. 1000; the map draws the same sites.
+    const state = readState(`?era=c1000&view=3d&reading=${reading}`, eras, allPlaces)
+    assert.deepEqual(earlyStyle('c1000', { reading: state.reading }).sources['early-sites'], earlyStyle('c1000').sources['early-sites'], reading)
+    for (const id of plans) assert.deepEqual(earlySiteRecord(id, 'c1000', reading), earlySiteRecord(id, 'c1000'), `${reading} ${id}`)
+    if (reading !== 'dorigo') assert.equal(earlySiteRecord(`ducal-first-${reading}`, 'c1000', reading), undefined, reading)
+  }
+  // The inventory lists that one plan, with no reading to choose; c. 840 keeps its four.
+  const rows = earlyInventory().rows
+  const listed = era => rows.filter(row => row.eraId === era).flatMap(row => row.featureIds).filter(id => id.startsWith('ducal-first-')).toSorted()
+  assert.deepEqual(listed('c1000'), plans.toSorted())
+  assert.equal(listed('c840').length, 5)
+  for (const row of rows.filter(row => row.eraId === 'c1000')) {
+    assert.ok(!churchReadings.some(reading => Object.hasOwn(row.alternatives, reading)), row.areaId)
+  }
+  assert.match(earlySiteRecord('ducal-first-dorigo', 'c1000').properties.note.en, /c\. 1000 draws this plan alone/)
+})
+
+test('the c. 1000 Rialto forum pin stands on the forum’s ground and opens its record', () => {
+  const [ring] = earlySiteFeatures('c1000').features.find(({ properties }) => properties.id === 'rialto-forum').geometry.coordinates
+  const inside = ([x, y]) => ring.slice(1).reduce((hit, [x2, y2], i) => {
+    const [x1, y1] = ring[i]
+    return (y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1) ? !hit : hit
+  }, false)
+  const eras = editions('en')
+  const era = eras.find(({ id }) => id === 'c1000')
+  const state = readState('?era=c1000&view=3d&place=ponte-di-rialto', eras, allPlaces)
+  for (const locale of ['en', 'it']) {
+    const place = placeForEra('c1000', 'ponte-di-rialto', locale)
+    assert.ok(inside(place.coordinate), `${locale} ${place.coordinate}`)
+    assert.equal(place.recordId, 'rialto-forum')
+    assert.ok(earlyStory(era, place, nearestObservation(place, 1000), state, locale, '/').includes('data-review-feature="rialto-forum"'), locale)
+  }
+  // The other editions keep the bridge's coordinate.
+  const bridge = cityPlaces.find(({ id }) => id === 'ponte-di-rialto').coordinate
+  for (const id of ['c840', 'c1200', 'c1346']) assert.deepEqual(placeForEra(id, 'ponte-di-rialto').coordinate, bridge, id)
+})
+
+test('at c. 1000 only the directly attested parts of the ducal centre take date B', () => {
+  const grade = id => earlySiteRecord(id, 'c1000').properties.grades.date
+  // John the Deacon: the palace and San Marco burned in 976 and were restored; Otto III lodged in the eastern tower in 1001.
+  for (const id of ['ducal-castrum', 'ducal-castrum-hall', 'ducal-first-dorigo']) assert.equal(grade(id), 'B', id)
+  // He names one tower of the three drawn, and the atrium only before the fire.
+  for (const id of ['ducal-castrum-towers', 'ducal-first-dorigo-atrium']) assert.equal(grade(id), 'C', id)
+  assert.match(earlySiteRecord('ducal-castrum-towers', 'c1000').properties.note.en, /names only the eastern tower/)
+  assert.match(earlySiteRecord('ducal-castrum-towers', 'c1000').properties.note.it, /nomina solo la torre orientale/)
+  assert.match(earlySiteRecord('ducal-first-dorigo-atrium', 'c1000').properties.note.en, /still stood around 1000 is inferred \(date C\)/)
+  assert.match(earlySiteRecord('ducal-first-dorigo-atrium', 'c1000').properties.note.it, /intorno al 1000 è dedotto \(data C\)/)
+  // No ducal attribute of c. 1000 is D.
+  for (const { properties } of earlySiteFeatures('c1000').features.filter(({ properties }) => properties.site === 'ducal-centre')) {
+    assert.ok(!Object.values(properties.grades).includes('D'), properties.id)
+  }
+})
+
+test('the c. 1000 texts draw no vineyard and read the Sant’Agostin level as a construction surface', () => {
+  const settlement = JSON.parse(readFileSync(new URL('../research/data/early-settlement-c1000.geojson', import.meta.url), 'utf8'))
+  assert.equal(settlement.features.filter(({ properties }) => properties.use === 'vineyard').length, 0)
+  for (const locale of ['en', 'it']) {
+    const era = editions(locale).find(({ id }) => id === 'c1000')
+    assert.doesNotMatch(locale === 'en' ? era.depiction : era.depictionIt, locale === 'en' ? /vineyard/ : /vign/)
+  }
+  const { note } = earlyLandscape('c1000').features.find(({ properties }) => properties.zone === 'rivoalto-made-ground').properties
+  assert.match(note.en, /construction surface of about 1000 found at Sant’Agostin/)
+  assert.match(note.it, /piano di cantiere del 1000 circa rinvenuto a Sant’Agostin/)
+  assert.doesNotMatch(note.en, /floor/)
+})
+
+test('the Fusina and Sant’Ilario pins open observations of their own at c. 1000', () => {
+  for (const [id, title] of [['early-fusina', /uncertain locality/], ['early-sant-ilario', /documented abbey/]]) {
+    const observation = placeForEra('c1000', id).observations[0]
+    assert.equal(observation.year, 1000, id)
+    assert.match(observation.title.en, title)
+    assert.ok(observation.text.en && observation.text.it && observation.url.startsWith('https://'), id)
+    assert.ok(placeForEra('c840', id).observations[0].year < 1000, id)
+  }
 })

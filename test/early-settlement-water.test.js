@@ -134,7 +134,8 @@ test('gardens, the vineyard and pens stand on firm ground inside their nucleus, 
     const E = data.parameters[edition]
     const discs = (E.neverBefore1000 ? JSON.parse(read(E.neverBefore1000.file))[E.neverBefore1000.key] : [])
       .map(([id, centre, radius]) => ({ id, centre: toLocal(centre), radius }))
-    const plots = of(edition, ({ kind }) => kind === 'open-plot')
+    // The gardens and pen of a bank without houses have a test of their own (early-settlement-c1000.test.js).
+    const plots = of(edition, ({ kind, item }) => kind === 'open-plot' && !item.startsWith('bank-'))
     const others = of(edition, ({ kind }) => ['roof-unit', 'landing', 'open-plot'].includes(kind)).map(feature => ({ id: feature.properties.id, ring: ringOf(feature) }))
     for (const feature of plots) {
       const p = feature.properties

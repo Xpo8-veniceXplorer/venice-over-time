@@ -5006,10 +5006,11 @@
       },
       "groundCheck": {
         "spacingM": 1,
+        "boatClearM": 2,
         "grade": "D",
         "reason": {
-          "en": "The c. 1000 terrain leaves slivers of flat and marsh, under a metre wide, where its made ground meets the natural islands. Every house, shed and garden is also tested at points a metre apart across its footprint, so none stands on one, and a house is hidden at high water if any of those points is marsh then.",
-          "it": "Il terreno del 1000 circa lascia sottili strisce di velma e di barena, larghe meno di un metro, dove i terreni di riporto incontrano le isole naturali. Ogni casa, tettoia e orto è verificato anche in punti distanti un metro sulla sua impronta, così che nessuno vi sorga sopra, e una casa è nascosta con l’acqua alta se uno di quei punti è allora barena."
+          "en": "The c. 1000 terrain leaves slivers of flat and marsh, under a metre wide, where its made ground meets the natural islands. Every house, shed and garden is also tested at points a metre apart across its footprint, so none stands on one, and a house is hidden at high water if any of those points is marsh then. A boat also keeps 2 m of water or marsh on either side of its hull and beyond its far end, so none lies across a narrow gap between two banks, where the relief would rise under it.",
+          "it": "Il terreno del 1000 circa lascia sottili strisce di velma e di barena, larghe meno di un metro, dove i terreni di riporto incontrano le isole naturali. Ogni casa, tettoia e orto è verificato anche in punti distanti un metro sulla sua impronta, così che nessuno vi sorga sopra, e una casa è nascosta con l’acqua alta se uno di quei punti è allora barena. Una barca mantiene inoltre 2 m d’acqua o di barena ai lati dello scafo e oltre la sua estremità esterna, così che nessuna stia di traverso in uno stretto varco tra due rive, dove il rilievo le salirebbe sotto."
         }
       },
       "neverBefore1000": {
@@ -5238,8 +5239,8 @@
             "outline": "D"
           },
           "reason": {
-            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws tidal flat there, so neither houses nor pens are drawn.",
-            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una velma, perciò non sono disegnati né case né recinti."
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws a small bank there, which holds the gardens and pen of the bank yards and no house.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una piccola riva, che accoglie gli orti e il recinto dei lotti senza case e nessuna casa."
           },
           "sourceIds": [
             "pre1000-rialto-archaeology",
@@ -6333,6 +6334,74 @@
         "rossi-2023",
         "pre1000-followups",
         "pre1000-land-water"
+      ]
+    },
+    "bankYards": {
+      "c1000": [
+        {
+          "setting": "priuli-manfrin",
+          "terrainZone": "priuli-manfrin-bank",
+          "plots": [
+            {
+              "use": "pen",
+              "centre": [
+                12.32445,
+                45.4439
+              ],
+              "bearingDeg": 90,
+              "sizeM": [
+                6,
+                8
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324305,
+                45.444002
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                10,
+                12
+              ]
+            },
+            {
+              "use": "garden",
+              "centre": [
+                12.324595,
+                45.443798
+              ],
+              "bearingDeg": 135,
+              "sizeM": [
+                8,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "grade": {
+        "position": "C",
+        "date": "C"
+      },
+      "reason": {
+        "position": {
+          "en": "In the courtyard about 20 m west of the palace, where the excavation found the pen (C). The pen follows the east–west line of its fence, and the two gardens lie beside it along the bank, a layout that is illustrative.",
+          "it": "Nel cortile circa 20 m a ovest del palazzo, dove lo scavo ha trovato il recinto (C). Il recinto segue la linea est–ovest del suo steccato, e i due orti gli stanno accanto lungo la riva, in una disposizione indicativa."
+        },
+        "date": {
+          "en": "Radiocarbon dates the reed surface to 893–1155 and the stake pen to 892–1152 (A for the dates). That the plot held gardens and a pen at c. 1000 is the excavators’ reading, and the plots drawn are inferred (C).",
+          "it": "Il radiocarbonio data il piano di canne all’893–1155 e il recinto di pali all’892–1152 (A per le date). Che il lotto ospitasse orti e un recinto intorno al 1000 è la lettura degli scavatori, e i lotti disegnati sono dedotti (C)."
+        }
+      },
+      "note": {
+        "en": "Rossi et al. read the plot excavated at Palazzo Priuli Manfrin as emerged ground used for gardens or for penning stock by c. 1000, with no house. The atlas draws a pen where the stake fence was found and two gardens beside it on a small bank of the c. 1000 terrain, and no house. Their number, size and layout are inferred.",
+        "it": "Rossi et al. leggono il lotto scavato a Palazzo Priuli Manfrin come terreno emerso usato intorno al 1000 per orti o per il ricovero del bestiame, senza case. L’atlante vi disegna un recinto dove è stato trovato lo steccato e due orti accanto, su una piccola riva del terreno del 1000 circa, e nessuna casa. Numero, dimensioni e disposizione sono dedotti."
+      },
+      "sourceIds": [
+        "rossi-2023",
+        "pre1000-rialto-archaeology"
       ]
     },
     "yardPlacement": {

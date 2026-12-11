@@ -253,8 +253,8 @@
         },
         "url": "https://unitesi.unive.it/retrieve/3703baf4-f8b2-461d-9277-d98cebe97af6/989193-1218175.pdf",
         "note": {
-          "en": "Venturi summarizes the excavated cocciopesto floor of the first church and the later medieval rebuilding. The dated exterior finishes remain unresolved.",
-          "it": "Venturi riassume i dati di scavo sul pavimento in cocciopesto della prima chiesa e sulla successiva ricostruzione medievale. Restano ignote le finiture esterne alle date rappresentate."
+          "en": "Venturi summarizes the excavated cocciopesto floor of the first church, the mosaic floor raised over it under Bishop Deusdedit II (864–867) and the later medieval rebuilding. The dated exterior finishes remain unresolved.",
+          "it": "Venturi riassume i dati di scavo sul pavimento in cocciopesto della prima chiesa, sul pavimento a mosaico rialzato sopra di esso sotto il vescovo Deusdedit II (864–867) e sulla successiva ricostruzione medievale. Restano ignote le finiture esterne alle date rappresentate."
         }
       },
     "torcello-cathedral-iccd": {
@@ -1464,8 +1464,7 @@
         {
           "eraIds": [
             "c700",
-            "c840",
-            "c1000"
+            "c840"
           ],
           "surface": {
             "value": "cocciopesto",
@@ -1476,6 +1475,22 @@
             "note": {
               "en": "The tint represents excavated flooring within an indicative envelope. The early church’s plan, exterior and roof remain unresolved.",
               "it": "La tinta rappresenta il pavimento rinvenuto, entro un perimetro indicativo. Pianta, prospetti e copertura della prima chiesa restano ignoti."
+            }
+          }
+        },
+        {
+          "eraIds": [
+            "c1000"
+          ],
+          "surface": {
+            "value": "mosaic",
+            "grade": "C",
+            "sourceIds": [
+              "torcello-complex-phases"
+            ],
+            "note": {
+              "en": "The tint represents the mosaic floor laid about 0.30 m above the first church’s cocciopesto under Bishop Deusdedit II (864–867), the floor the church still had before the rebuilding begun in 1008, within an indicative envelope. The floor’s pattern and colours, and the church’s plan, exterior and roof, remain unresolved.",
+              "it": "La tinta rappresenta il pavimento a mosaico posato circa 0,30 m sopra il cocciopesto della prima chiesa sotto il vescovo Deusdedit II (864–867), il pavimento che la chiesa aveva ancora prima della ricostruzione avviata nel 1008, entro un perimetro indicativo. Restano ignoti il disegno e i colori del pavimento, come pure pianta, prospetti e copertura della chiesa."
             }
           }
         }

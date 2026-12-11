@@ -6,7 +6,7 @@ import { earlyEditionIds } from '../src/early-editions.js'
 import { earlyFeatureCard, earlyLandscapeCard, earlyStory } from '../src/early-reader.js'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord, santaCroceGround, santaCroceHousing, torcelloHouses } from '../src/early-sites.js'
-import { earlyStyle } from '../src/early-style.js'
+import { earlyStyle, saltPanZones } from '../src/early-style.js'
 import { cityStyle } from '../src/city-style.js'
 import { earlyTextureSprite } from '../src/early-textures.js'
 import { gradeColors } from '../src/grade-colors.js'
@@ -569,4 +569,32 @@ test('from c. 1200 the built city stands on the 1500 to Today ground; earlier se
   }
   const settlement = colour(earlyStyle('c840'), 'early-ground', 'early-landscape', 'c840-san-marco-settlement-ground-1')
   assert.notEqual(settlement, cityGround)
+})
+
+test('each salt-pan basin of c. 1000 has a dike round it at every water level, flat and in 3D', () => {
+  const drawn = (layer, properties) => featureFilter(layer.filter).filter({ zoom: 15 }, { type: 3, properties })
+  for (const water of ['low', 'working', 'high']) {
+    for (const flat of [false, true]) {
+      for (const grade of ['', 'position']) {
+        const style = earlyStyle('c1000', { water, flat, grade })
+        const at = id => style.layers.findIndex(layer => layer.id === id)
+        const dikes = style.layers[at('early-salt-pan-dikes')]
+        const label = `${water} ${flat ? 'flat' : '3D'} ${grade}`
+        assert.equal(dikes?.type, 'line', label)
+        assert.ok(at('early-salt-pan-dikes') > at('early-landscape') && at('early-salt-pan-dikes') > at('early-landscape-ink'), label)
+        const zones = style.sources['early-landscape'].data.features.filter(({ properties }) => drawn(dikes, properties))
+          .map(({ properties }) => properties.zone)
+        assert.deepEqual(zones.toSorted(), [...saltPanZones].toSorted(), label)
+      }
+    }
+  }
+  // Before c. 1000 no basin is drawn, so the dike draws nothing.
+  const c840 = earlyStyle('c840')
+  const dikes = c840.layers.find(layer => layer.id === 'early-salt-pan-dikes')
+  assert.ok(!c840.sources['early-landscape'].data.features.some(({ properties }) => drawn(dikes, properties)))
+  for (const zone of saltPanZones) {
+    const { note } = earlyLandscape('c1000').features.find(({ properties }) => properties.zone === zone).properties
+    assert.match(note.en, /approximate extent of the basins, drawn with a dike round it/, zone)
+    assert.match(note.it, /estensione approssimativa dei bacini, disegnata con un argine tutto intorno/, zone)
+  }
 })

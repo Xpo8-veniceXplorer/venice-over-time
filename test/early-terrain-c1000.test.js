@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { earlyLandscape, earlyLandscapeBounds, earlyLandscapeSources, earlySeaLevels } from '../src/early-landscape.js'
 import { reliefCells, reliefExaggeration, reliefHeight } from '../src/early-relief.js'
+import { earlySiteFeatures } from '../src/early-sites.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
 
@@ -274,6 +275,33 @@ test('c. 1000 partitions the map at every water level, with sources and grades f
     assert.equal(cells.get(id), Math.max(0, properties.surfaceM - earlySeaLevels.c1000.working) * reliefExaggeration, id)
   }
   assert.ok(reliefHeight('c1000', 'working', churches['Santa Maria Zobenigo']) > 0)
+})
+
+test('the San Marco campanile base of 888–912 stands on ground at every water level, and the square before San Marco is not Ziani’s', () => {
+  const base = earlySiteFeatures('c1000').features.find(({ properties }) => properties.id === 'ducal-campanile-base')
+  const corners = base.geometry.coordinates[0].slice(0, -1)
+  const middle = [0, 1].map(axis => corners.reduce((sum, point) => sum + point[axis], 0) / corners.length)
+  // The corners a twentieth of the way in, and the middle.
+  const points = [...corners.map(point => point.map((value, axis) => value + (middle[axis] - value) * 0.05)), middle]
+  for (const water of scenarios) {
+    const features = earlyLandscape('c1000', water).features
+    for (const point of points) {
+      const here = features.filter(({ geometry }) => includesPoint(geometry, point))
+      assert.deepEqual(here.map(({ properties }) => [properties.zone, properties.classification]), [['san-marco-campanile-ground', 'land']], `${water} ${point}`)
+    }
+  }
+  const ground = cell('c1000', 'san-marco-campanile-ground')
+  assert.ok(ground.properties.sourceIds.includes('procuratoria-campanile'))
+  assert.ok(hectares(ground.geometry) < 0.06, 'a small patch')
+  for (const era of [...before, 'c1200', 'c1346', '1500']) assert.equal(cell(era, 'san-marco-campanile-ground'), undefined, era)
+  assert.doesNotMatch(base.properties.note.en, /water’s edge/)
+  // The square in front of San Marco was small and ended by the campanile; Ziani filled the rio Batario and enlarged it.
+  const { note } = cell('c1000', 'san-marco-settlement-ground').properties
+  assert.match(note.en, /smaller square already ended just west of the campanile/)
+  assert.match(note.en, /Ziani more than doubled the square in 1172–1178/)
+  assert.match(note.it, /piazza più piccola finiva già appena a ovest del campanile/)
+  assert.doesNotMatch(note.en, /open Piazza stays water/)
+  assert.doesNotMatch(note.it, /Piazza aperta resta acqua/)
 })
 
 // The records of every other edition as they were before c. 1000 was added. A deliberate change to one of them

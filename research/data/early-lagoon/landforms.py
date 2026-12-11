@@ -82,6 +82,16 @@ EARLY_CHURCH_GROUND = [
     patch((12.33396, 45.43067), 0.2, 1.5, 81),
     patch((12.357473, 45.418516), 0.25, 1.5, 90),
 ]
+# Ground drawn at c. 1000 only.
+# - The San Marco campanile: the Procuratoria dates its foundations to 888–912, piles driven into the ground under two
+#   layers of oak planks and a stone base 12 m square. The tidal basin of c. 840 still covers the site, so a disc of
+#   0.045 ha round the centre of the base (ducal-campanile-base, early-rivoalto.json) holds it, about 3.5 m clear of
+#   each corner.
+CAMPANILE_GROUND = patch((12.33905, 45.43404), 0.045, 1, 0)
+# - Palazzo Priuli Manfrin on the Cannaregio canal: by c. 1000 the excavated plot was emerged ground used for gardens
+#   or for penning stock, with a reed surface of 893–1155 and a stake pen of 892–1152 (Rossi et al. 2023). A bank of
+#   0.25 ha round the courtyard about 20 m west of the palace, its long axis along the later canal. It holds no house.
+PRIULI_MANFRIN_BANK = patch((12.32445, 45.4439), 0.25, 1.5, 135)
 
 # The editions an elevation tuple gives values for, in its order. c. 1000 has no place in the tuples: it stands on
 # the pre-900 terrain and takes c. 840's value. A landform drawn only at c. 1000 gives a dict instead.
@@ -225,8 +235,9 @@ LAND_FORMS = [
     ("olivolo", "Olivolo low island", "Isola bassa di Olivolo", "central2017 central1999", (.19,.28,.75,.87,1.13,1.25), [
         (12.350,45.438),(12.353,45.433),(12.359,45.434),(12.364,45.437),(12.361,45.441),(12.355,45.442),
     ]),
-    # At c. 1000 the made ground of 864–1000 joins the natural islands (archipelago_c1000.py), at +0.45 m: the floor of
-    # c. 1000 at Sant'Agostin stood at −0.30 m ZMPS, 0.40 m above the c. 1000 water, and the note gives +0.3 to +0.6 m.
+    # At c. 1000 the made ground of 864–1000 joins the natural islands (archipelago_c1000.py), at +0.45 m: at
+    # Sant'Agostin the construction surface of about 1000, probably laid for the first church, stood at −0.30 m ZMPS,
+    # 0.40 m above the c. 1000 water, and the note gives +0.3 to +0.6 m.
     # It keeps off the firm ground, which stays as at c. 840.
     ("rivoalto-made-ground", "Made ground of the Rivoalto islands", "Terreni di riporto delle isole di Rivoalto",
      "island-map gelichi-2015 bortoletto-2000 bortoletto-2001 crouzet-pavan-1995", {"c1000": .45}, ARCHIPELAGO_C1000["made"]),
@@ -239,6 +250,10 @@ LAND_FORMS = [
      "hocquet-saline", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["rivoalto"]),
     ("murano-salt-pans", "Salt pans of Murano", "Saline di Murano",
      "hocquet-saline saame-venezia-17", {"c1000": -.8}, ARCHIPELAGO_C1000["saltPans"]["murano"]),
+    # A low bank just above the land threshold at working water, marsh at high water, as the plot stood just above the
+    # tides; the settlement draws gardens and a pen on it and no house.
+    ("priuli-manfrin-bank", "Bank at Palazzo Priuli Manfrin", "Riva di Palazzo Priuli Manfrin",
+     "rossi-2023", {"c1000": .35}, {"c1000": [PRIULI_MANFRIN_BANK]}),
     # Timber houses on clay make-up of the early 8th century in Area 5000 and Area 6000, about 180 m apart,
     # and a 7th-century quay of 200–300 m put people across the island's core at c. 700 (northern-lagoon.md),
     # so from c. 700 the low island is dry at working water. Its c. 700 height, +0.27 m before, now sits just
@@ -307,6 +322,10 @@ LAND_FORMS = [
         (12.3511,45.43202),(12.3524,45.4295),(12.3485,45.4276),(12.3449,45.4260),
         (12.3417,45.4263),(12.3403,45.4290),(12.3395,45.4307),(12.3367,45.4317),
     ]),
+    # At c. 1000 the campanile base stands on ground over the tidal basin at every water level, at +0.6 m like the
+    # early churches.
+    ("san-marco-campanile-ground", "Ground of the San Marco campanile", "Suolo del campanile di San Marco",
+     "procuratoria-campanile", {"c1000": .6}, {"c1000": [CAMPANILE_GROUND]}),
     # San Giorgio in the 982 grant: the church with its building and vineyard, marsh, and the lake of a ruined ducal
     # mill (archipelago_c1000.py). The church ground stands at +0.6 m like the early churches.
     ("san-giorgio-marsh", "Marsh of San Giorgio", "Barene di San Giorgio",

@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { URL, fileURLToPath, pathToFileURL } from 'node:url'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { corners, localPolygons, placeSettlement, toLngLat, toLocal } from '../src/early-settlement-placement.js'
+import { corners, localPolygons, placeSettlement, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
 import { hullOutline, placeWaterAndYards } from '../src/early-settlement-water.js'
 import { churchReadings } from '../src/state.js'
 
@@ -166,6 +166,10 @@ function waterYardRecords(edition, data, sources) {
     vineyard: record(W.vineyard.grade, plot(W.vineyard.reason, W.vineyard.reason.height), W.vineyard.reason.date, W.vineyard.sourceIds),
     pen: record(W.pens.grade, plot(W.pens.reason, W.pens.reason.height), W.pens.householdsPerPen.reason,
       [...W.pens.sourceIds, ...W.pens.householdsPerPen.sourceIds]),
+    // The gardens and pen of a bank without houses take its place and date, and the size, fence and ground of their kind.
+    ...(W.bankYards[edition] && Object.fromEntries([['garden', W.gardens], ['pen', W.pens]].map(([use, kind]) => ['bank-' + use,
+      record({ ...kind.grade, ...W.bankYards.grade }, { ...plot(kind.reason, kind.reason.height), ...W.bankYards.reason }, W.bankYards.note,
+        [...W.bankYards.sourceIds, ...kind.sourceIds])]))),
   }
 }
 
@@ -274,7 +278,7 @@ export function buildEditions() {
       landings: placement.landings,
       rules: {
         siteMarginM: P.placement.siteMarginM,
-        ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM }),
+        ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM, boatClearM: E.groundCheck.boatClearM }),
         boats: { householdsPerBoat: W.boats.householdsPerBoat.value, perLandingMax: W.boats.perLandingMax, offBankM: W.boats.mooring.offBankM,
           gapM: W.boats.mooring.gapM, types: W.boats.types },
         ships: { count: W.ships[edition]?.at ?? {}, types: W.ships.types, ...W.ships.placement },
@@ -344,6 +348,31 @@ export function buildEditions() {
           conjectural: true, ...(plot.marshAtHigh && { marsh_at_high: true }),
         },
       })
+    }
+    // Gardens and pens on a bank where no house stood, such as the Priuli Manfrin plot of c. 1000, where the packet places
+    // them: wholly on the land of their terrain cell at the working water, in a zone that keeps the houses out.
+    for (const { setting, terrainZone, plots } of W.bankYards[edition] ?? []) {
+      const zone = [...P.neverZones, ...(E.neverZones ?? [])].find(({ id }) => id === setting)
+      const cell = cells.find(({ zone }) => zone === terrainZone)
+      if (!zone || !cell) throw new Error(`${setting}: no house-free zone or no ${terrainZone} cell in ${edition}`)
+      const bank = region(localPolygons(cell.geometry))
+      const count = { garden: 0, pen: 0 }
+      for (const { use, centre, bearingDeg, sizeM: [width, length] } of plots) {
+        const turn = bearingDeg * Math.PI / 180
+        const rect = { centre: toLocal(centre), u: [Math.sin(turn), Math.cos(turn)], halfLength: length / 2, halfWidth: width / 2 }
+        if (cell.classes[1] !== 'land' || !bank.containsQuad(corners(rect)) || !solid(bank, rect, E.groundCheck?.spacingM)) {
+          throw new Error(`${setting}: the ${use} at ${centre} is not wholly on the land of ${terrainZone}`)
+        }
+        const fence = (use === 'pen' ? W.pens : W.gardens).fence
+        features.push({
+          type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(corners(rect))] },
+          properties: {
+            id: `${edition}-${setting}-${use}-${String(++count[use]).padStart(3, '0')}`, kind: 'open-plot', item: 'bank-' + use, use, setting,
+            width, length, wall: fence.material, height: fence.heightM, conjectural: true, ...(cell.classes[2] !== 'land' && { marsh_at_high: true }),
+          },
+        })
+      }
+      profiles[setting] = { label: zone.label, note: W.bankYards.note, sources: {} }
     }
     for (const boat of yards.boats) {
       features.push({
@@ -451,6 +480,11 @@ export function reportText(edition, { collection, report }) {
     const lacking = keys.filter(key => g[key] < g[key + '_target']).map(key => `${g[key + '_target'] - g[key]} ${key}`)
     lines.push(`    ${keys.filter(key => g[key + '_target']).map(key => `${key} ${g[key]}/${g[key + '_target']}`).join(', ') || 'no boats or yards'}` +
       (g.under_way ? `, under way ${g.under_way}` : '') + (lacking.length ? `  NOT PLACED ${lacking.join(', ')}` : ''))
+  }
+  const bank = collection.features.filter(({ properties }) => properties.item?.startsWith('bank-')).map(({ properties }) => properties)
+  for (const setting of new Set(bank.map(({ setting }) => setting))) {
+    const mine = use => bank.filter(plot => plot.setting === setting && plot.use === use).length
+    lines.push(`  ${setting.padEnd(22)} no houses, gardens ${mine('garden')}, pens ${mine('pen')}`)
   }
   const { households, buildings, landings, rivoaltoHouseholds } = collection.summary
   lines.push(`  total households ${households.placed}/${households.target}, buildings ${buildings.placed}/${buildings.target}, landings ${landings}`)

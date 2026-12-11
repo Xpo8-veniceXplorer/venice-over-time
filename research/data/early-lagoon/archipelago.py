@@ -53,8 +53,8 @@ FIRM = [
     # West of 12.325 E: Luprio's western tumbe and the Cannaregio bank at Santa Lucia. Ammerman: 9.4 ha.
     ("san-simeone-profeta", (12.32451, 45.4407), 7.0),
     ("santa-lucia", (12.32103, 45.44108), 7.0),
-    # The Grand Canal bend, 12.325–12.335 E: Sant'Agostin, whose c. 1000 floor stood about 0.5 m above the
-    # water, San Polo, Luprio at San Giacomo dall'Orio, the upper bend, and on the left bank San Marcuola with
+    # The Grand Canal bend, 12.325–12.335 E: Sant'Agostin, whose construction surface of about 1000 stood about 0.5 m
+    # above the water, San Polo, Luprio at San Giacomo dall'Orio, the upper bend, and on the left bank San Marcuola with
     # Ca' Vendramin, and San Benetto; and the natural bank behind the Ca' Foscari reclamation, which advanced
     # into the canal in 610–770. Ammerman: 27.0 ha.
     ("san-polo", (12.32968, 45.43716), 7.0),
