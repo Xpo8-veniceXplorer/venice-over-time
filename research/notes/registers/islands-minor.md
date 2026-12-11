@@ -267,19 +267,17 @@ The full list is in [minor-islands-events.json](../../data/islands/minor-islands
 
 ## Open questions
 
-Recorded in [the gap file](../../directory/gaps/islands-minor.json).
+Recorded in [the gap file](../../directory/gaps/islands-minor.json). On 11 December 2026 the [follow-up source checks](gaps-minor-islands-and-torcello.md) identified a public-domain lagoon chart from the 1840–1913 interval, Admiralty 1483, published in 1893 and corrected through August 1901. They also document the 2024 AGEA imagery at all 37 present island locators. The IGM licences, ASVe permissions and pending area assignments have separate entries.
 
 - `minor-islands-reg-octagon-dates`. The octagons' dates and names conflict.
 - `minor-islands-reg-battery-dates`. The 19th-century batteries are undated.
 - `minor-islands-reg-la-grazia-1849`. Gardens or a powder magazine after 1810; the hospital undated.
 - `minor-islands-reg-sacca-sessola-phases`. Hospital works from 1892 or plans from 1904.
 - `minor-islands-reg-sant-angelo-lightning`. Lightning in 1589 or on 29 August 1689; and the nunnery before 1474.
-- `minor-islands-reg-open-baseline-maps`. No map with established reuse terms shows footprints between 1809 and 1913.
 - `minor-islands-reg-napoleonic-sheets`. The 1808–1809 Napoleonic sheets of the islands are not located.
 - `minor-islands-reg-genio-civile-drawings`. The Genio Civile drawings of San Servolo are unread.
 - `minor-islands-reg-igm-sheets`. The IGM sheets are for sale only, and unread.
 - `minor-islands-reg-1997-frames`. The orthophoto layers' capture dates and frames over the islands.
-- `minor-islands-reg-today-shore`. No dated current survey of the shorelines or buildings has been read.
 - `minor-islands-reg-boccalama-position`. San Marco in Boccalama's position is known only approximately.
 - `minor-islands-reg-1500-views`. Nothing but the woodcut depicts the islands near 1500.
 - `minor-islands-reg-area-boundary`. The proposed owners and pending exceptions in the inventory.
