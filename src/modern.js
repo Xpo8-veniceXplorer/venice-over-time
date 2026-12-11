@@ -1,8 +1,9 @@
 import { releasePath } from './release-path.js'
-import { lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
+import { cityModelBounds, lagoonBounds, lagoonMinZoom } from './lagoon-coverage.js'
 
+// The base map's tiles reach the whole dated model, the city and the island areas, whose water and paving they draw.
 /** @type {[number,number,number,number]} */
-export const modernBounds = [12.275, 45.407, 12.395, 45.462]
+export const modernBounds = cityModelBounds
 
 // A quiet contemporary plate: warm paper land, sea-glass water, stone-coloured
 // buildings lifted by a soft offset shadow, and pale paving for calli and campi.

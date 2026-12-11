@@ -13,7 +13,7 @@ import { earlySiteFeatures, earlySiteRecord, torcelloHouses } from './early-site
 import { appearanceFieldsFor, appearanceFor } from './period-materials.js'
 import { arcadeReading, arcadeRecord, arcadeView, farsetti, loredan, timberHouse } from './grand-canal-arcades.js'
 import { donatoBlocksId, donatoEras, donatoId, donatoPavement } from './murano-donato.js'
-import { alternativeReading, churchReadings, inscriptionReading, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
+import { alternativeReading, churchReadings, inscriptionReading, settlementEditions, torcelloHouseReading, torcelloInscription as torcello } from './state.js'
 import ducal from '../research/data/early-ducal.json' with { type: 'json' }
 import north from '../research/data/early-north.json' with { type: 'json' }
 import pact from '../research/data/early-pact.json' with { type: 'json' }
@@ -157,9 +157,13 @@ function earlyControls(era, state, locale) {
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   const showReading = era.id === 'c840' && !state.terrainReference
   const record = showReading ? earlySiteRecord(`ducal-first-${state.reading}`, era.id, state.reading) : undefined
+  const settlement = settlementEditions.includes(era.id) && !state.terrainReference
   return `<div class="early-controls">
     <label>${h(waterLabel)}<select id="early-water" data-early-water>${Object.entries(t.waterOptions).map(([key, label]) =>
       option(key, `${label} · ${number.format(level[key])} m`, state.water)).join('')}</select></label>
+    ${settlement ? `<label>${h(t.settlement)}<select id="early-settlement" data-early-settlement aria-describedby="early-settlement-note">${
+      Object.entries(t.settlementOptions).map(([key, label]) => option(key, label, state.settlement ?? '')).join('')}</select></label>
+      <p id="early-settlement-note">${h(t.settlementNote)}</p>` : ''}
     ${showReading ? `<label>${h(t.reading)}<select id="early-reading" data-early-reading${record ? ' aria-describedby="early-reading-note"' : ''}>${churchReadings.map(reading =>
       option(reading, readingLabel(reading), state.reading)).join('')}</select></label>` : ''}
     ${showReading ? `<p>${h(t.readingDefault)} ${sourceLink({ ...ducal.sources['di-lenardo-2025'], title: 'Di Lenardo et al. (2025)' }, locale)}</p>` : ''}
@@ -511,6 +515,8 @@ const blockWords = {
 }
 const blockMaterials = {
   timber: { en: 'timber', it: 'legno' },
+  'wattle-and-daub': { en: 'reed matting and clay plaster on posts', it: 'incannucciato e intonaco d’argilla su pali' },
+  'reed-thatch': { en: 'reed thatch', it: 'canna palustre' },
   'altinella-brick': { en: 'altinella brick', it: 'mattoni altinelle' },
   'gothic-brick': { en: 'Gothic brick', it: 'mattoni gotici' },
   'clay-roof-tile': { en: 'clay tile', it: 'coppi' },
@@ -593,7 +599,206 @@ function canalCard(f, blocks, era, locale) {
       ...(event?.sources ?? [])], locale)}</section></div>`
 }
 
-/** The record of a house, open plot, block group, church, palace or canal reach in the c. 1200 and c. 1346 block groups. */
+const settlementWords = {
+  en: {
+    house: 'Conjectural house', elite: 'Conjectural two-level house', large: 'Conjectural large building',
+    shed: 'Conjectural shed or dependant’s hut', hut: 'Conjectural work hut', landing: 'Conjectural landing', group: 'Conjectural settlement',
+    describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'storey' : 'levels'}, ` +
+      `eaves at ${eaves} m, ${roof} roof at ${pitch}°, walls of ${wall}.`,
+    landingNote: 'A plank landing on posts in front of its house, for the household’s boats, afloat or drawn up beside it.',
+    high: 'Hidden in the high-water scenario, where the terrain model shows marsh under it.',
+    count: (g, n) => !g.households_target ? `${g.buildings} of ${g.buildings_target} work ${g.buildings_target === 1 ? 'hut' : 'huts'} drawn beside ` +
+      `the dated reclamation patch, on ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha).` :
+      `${g.households} of ${g.households_target} households drawn (working value ${g.households_target}, range ` +
+      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} of ${g.buildings_target} buildings` +
+      (g.huts ? `, ${g.huts} of them work huts` : '') + `, with ${g.landings} ${g.landings === 1 ? 'landing' : 'landings'}. ` +
+      `They hold ${n(g.extent_ha)} ha of firm ground (target ${n(g.extent_target_ha)} ha), ${n(g.density_per_ha)} households per ha, ` +
+      `with ${n(g.roofed_share_pct)}% of it roofed.`,
+    shortfall: 'The firm ground of the terrain model near the nucleus holds no more, so fewer are drawn. None stands in water or marsh.',
+    narrow: (g, n) => `The houses cover less than the ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha range, because the terrain model ` +
+      'holds no more firm ground near the nucleus; they stand closer together instead.',
+    unplaced: count => `${count} ${count === 1 ? 'shed found' : 'sheds found'} no room near ${count === 1 ? 'its house' : 'their houses'} and ${count === 1 ? 'is' : 'are'} not drawn.`,
+    inland: count => `${count} ${count === 1 ? 'building stands' : 'buildings stand'} in rows more than 30 m from a modelled bank, because the terrain draws too little bank near the nucleus.`,
+    marsh: count => `${count} ${count === 1 ? 'building faces' : 'buildings face'} a marsh edge rather than open water.`,
+    hidden: count => `${count} ${count === 1 ? 'building is' : 'buildings are'} hidden at high water.`,
+    groupLink: 'Settlement record', countHeading: 'Count and extent',
+    items: {
+      boat: 'Conjectural moored boat', 'boat-drawn-up': 'Conjectural boat drawn up on the marsh', 'boat-under-way': 'Conjectural boat under way',
+      ship: 'Conjectural ship',
+      fence: 'Conjectural reed fish fence', garden: 'Conjectural garden', vineyard: 'Conjectural walled vineyard', pen: 'Conjectural animal pen',
+    },
+    craft: { logboat: 'Logboat', 'plank-boat': 'Flat-bottomed plank boat', coaster: 'Small coaster', 'merchant-ship': 'Merchant ship' },
+    describeItem: (f, n, name) => ({
+      boat: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard, moored at the landing of a conjectural house.`,
+      'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard, drawn up on the marsh beside ` +
+        'the landing of a conjectural house.',
+      'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, with ${n(f.height)} m of freeboard and a mast of ${n(f.mast)} m with its yard across; no sail is set.`,
+      fence: `Reeds set upright and close in a straight run of ${n(f.length)} m, ${n(f.height)} m above the water.`,
+      garden: `${n(f.width)} × ${n(f.length)} m behind its house, inside a wattle fence ${n(f.height)} m high.`,
+      vineyard: `${n(f.width)} × ${n(f.length)} m, inside a wall ${n(f.height)} m high.`,
+      pen: `${n(f.width)} × ${n(f.length)} m behind its house, inside a fence of stakes ${n(f.height)} m high.`,
+    })[f.item],
+    highItem: 'Hidden in the high-water scenario with its house, whose ground the terrain model shows as marsh then.',
+    itemCount: (item, g, w) => {
+      const of = (count, target, one, many) => `${count} of ${target} ${target === 1 ? one : many} drawn`
+      return {
+        boat: `${of(g.boats, g.boats_target, 'boat', 'boats')} at the landings of this settlement.`,
+        'boat-under-way': `${of(w.underWay.placed, w.underWay.target, 'boat under way', 'boats under way')} in this edition ` +
+          `(range ${w.underWay.range[0]}–${w.underWay.range[1]}), ${g.under_way} of them nearest this settlement.`,
+        ship: `${of(w.ships.placed, w.ships.target, 'ship', 'ships')} in this edition (range ${w.shipsRange[0]}–${w.shipsRange[1]}), ` +
+          `${g.ships} at this settlement.`,
+        fence: `${of(g.fences, g.fences_target, 'reed fish fence', 'reed fish fences')} near this settlement.`,
+        garden: `${of(g.gardens, g.gardens_target, 'garden', 'gardens')} at this settlement.`,
+        vineyard: `${of(g.vineyards, g.vineyards_target, 'walled vineyard', 'walled vineyards')} at this settlement.`,
+        pen: `${of(g.pens, g.pens_target, 'animal pen', 'animal pens')} at this settlement.`,
+      }[item]
+    },
+    itemShortfall: {
+      boat: 'The rest find no landing with room for them: each takes at most two boats, on free water or marsh beside it in the terrain model.',
+      ship: 'The deep channels near the settlement hold no more clear of the banks, landings and boats.',
+      fence: 'The tidal flats near the settlement hold no more clear of the channels, landings and boats.',
+      garden: 'The firm ground of the settlement holds no more behind its houses.',
+      vineyard: 'The firm ground of the settlement holds no more behind its houses.',
+      pen: 'The firm ground of the settlement holds no more behind its houses.',
+    },
+    water: g => {
+      const parts = [[g.boats, 'boat at the landings', 'boats at the landings'], [g.ships, 'ship', 'ships'], [g.under_way, 'boat under way nearby', 'boats under way nearby'],
+        [g.fences, 'reed fish fence', 'reed fish fences'], [g.gardens, 'garden', 'gardens'], [g.vineyards, 'walled vineyard', 'walled vineyards'],
+        [g.pens, 'animal pen', 'animal pens']].filter(([count]) => count).map(([count, one, many]) => `${count} ${count === 1 ? one : many}`)
+      return parts.length ? `With them: ${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' and ' : ''}${parts.at(-1)}.` : ''
+    },
+  },
+  it: {
+    house: 'Casa congetturale', elite: 'Casa congetturale su due livelli', large: 'Grande edificio congetturale',
+    shed: 'Tettoia o capanna congetturale', hut: 'Capanna da lavoro congetturale', landing: 'Approdo congetturale', group: 'Abitato congetturale',
+    describe: (width, length, storeys, eaves, roof, pitch, wall) => `${width} × ${length} m, ${storeys} ${storeys === 1 ? 'piano' : 'livelli'}, ` +
+      `gronda a ${eaves} m, tetto in ${roof} a ${pitch}°, pareti di ${wall}.`,
+    landingNote: 'Un approdo di tavole su pali davanti alla sua casa, per le barche della famiglia, in acqua o tirate in secco accanto.',
+    high: 'Nascosto nello scenario di acqua alta, in cui il modello del terreno vi mostra una barena.',
+    count: (g, n) => !g.households_target ? `Disegnate ${g.buildings} capanne da lavoro su ${g.buildings_target} accanto all’area di ` +
+      `bonifica datata, su ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha).` :
+      `Disegnati ${g.households} nuclei familiari su ${g.households_target} (valore di lavoro ${g.households_target}, intervallo ` +
+      `${g.households_range[0]}–${g.households_range[1]}), in ${g.buildings} edifici su ${g.buildings_target}` +
+      (g.huts ? `, di cui ${g.huts} capanne da lavoro` : '') + `, con ${g.landings} ${g.landings === 1 ? 'approdo' : 'approdi'}. ` +
+      `Occupano ${n(g.extent_ha)} ha di terreno solido (obiettivo ${n(g.extent_target_ha)} ha), con ${n(g.density_per_ha)} nuclei per ha ` +
+      `e il ${n(g.roofed_share_pct)}% della superficie coperto.`,
+    shortfall: 'Il terreno solido del modello vicino al nucleo non ne accoglie di più, perciò ne sono disegnati meno. Nessuno sorge in acqua o in barena.',
+    narrow: (g, n) => `Le case occupano meno dell’intervallo di ${n(g.extent_range_ha[0])}–${n(g.extent_range_ha[1])} ha, perché il modello del terreno ` +
+      'non ha altro terreno solido vicino al nucleo; sorgono quindi più fitte.',
+    unplaced: count => count === 1 ? 'Una tettoia non ha trovato posto vicino alla sua casa e non è disegnata.'
+      : `${count} tettoie non hanno trovato posto vicino alle loro case e non sono disegnate.`,
+    inland: count => `${count} ${count === 1 ? 'edificio sorge' : 'edifici sorgono'} in file a più di 30 m da una riva del modello, perché il terreno vi disegna troppo poca riva.`,
+    marsh: count => `${count} ${count === 1 ? 'edificio è rivolto' : 'edifici sono rivolti'} verso un margine di barena anziché verso l’acqua aperta.`,
+    hidden: count => `${count} ${count === 1 ? 'edificio è nascosto' : 'edifici sono nascosti'} con l’acqua alta.`,
+    groupLink: 'Scheda dell’abitato', countHeading: 'Numero ed estensione',
+    items: {
+      boat: 'Barca ormeggiata congetturale', 'boat-drawn-up': 'Barca congetturale tirata in secco sulla barena',
+      'boat-under-way': 'Barca in navigazione congetturale', ship: 'Nave congetturale',
+      fence: 'Chiusura da pesca in canne congetturale', garden: 'Orto congetturale', vineyard: 'Vigna cinta da muro congetturale',
+      pen: 'Recinto per animali congetturale',
+    },
+    craft: { logboat: 'Piroga monossile', 'plank-boat': 'Barca a fondo piatto in tavole', coaster: 'Piccola nave da cabotaggio', 'merchant-ship': 'Nave mercantile' },
+    describeItem: (f, n, name) => ({
+      boat: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero, ormeggiata all’approdo di una casa congetturale.`,
+      'boat-drawn-up': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero, tirata in secco sulla barena ` +
+        'accanto all’approdo di una casa congetturale.',
+      'boat-under-way': `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero.`,
+      ship: `${name}, ${n(f.length)} × ${n(f.beam)} m, con ${n(f.height)} m di bordo libero e un albero di ${n(f.mast)} m con il pennone di traverso; nessuna vela è spiegata.`,
+      fence: `Canne infisse diritte e fitte in un tratto rettilineo di ${n(f.length)} m, alte ${n(f.height)} m sopra l’acqua.`,
+      garden: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un graticcio di vimini alto ${n(f.height)} m.`,
+      vineyard: `${n(f.width)} × ${n(f.length)} m, entro un muro alto ${n(f.height)} m.`,
+      pen: `${n(f.width)} × ${n(f.length)} m dietro la sua casa, entro un recinto di pali alto ${n(f.height)} m.`,
+    })[f.item],
+    highItem: 'Nascosto nello scenario di acqua alta insieme alla sua casa, il cui terreno il modello mostra allora come barena.',
+    itemCount: (item, g, w) => {
+      // Disegnata, disegnato, disegnate or disegnati, agreeing with the count drawn.
+      const of = (count, target, one, many, feminine) => `${count === 1 ? (feminine ? 'Disegnata' : 'Disegnato') : (feminine ? 'Disegnate' : 'Disegnati')} ` +
+        `${count} ${count === 1 ? one : many} su ${target}`
+      return {
+        boat: `${of(g.boats, g.boats_target, 'barca', 'barche', true)} agli approdi di questo abitato.`,
+        'boat-under-way': `${of(w.underWay.placed, w.underWay.target, 'barca in navigazione', 'barche in navigazione', true)} in questa edizione ` +
+          `(intervallo ${w.underWay.range[0]}–${w.underWay.range[1]}), di cui ${g.under_way} più vicine a questo abitato.`,
+        ship: `${of(w.ships.placed, w.ships.target, 'nave', 'navi', true)} in questa edizione (intervallo ${w.shipsRange[0]}–${w.shipsRange[1]}), ` +
+          `di cui ${g.ships} presso questo abitato.`,
+        fence: `${of(g.fences, g.fences_target, 'chiusura da pesca in canne', 'chiusure da pesca in canne', true)} vicino a questo abitato.`,
+        garden: `${of(g.gardens, g.gardens_target, 'orto', 'orti', false)} in questo abitato.`,
+        vineyard: `${of(g.vineyards, g.vineyards_target, 'vigna cinta da muro', 'vigne cinte da muro', true)} in questo abitato.`,
+        pen: `${of(g.pens, g.pens_target, 'recinto per animali', 'recinti per animali', false)} in questo abitato.`,
+      }[item]
+    },
+    itemShortfall: {
+      boat: 'Le altre non trovano posto agli approdi: ognuno ne accoglie al massimo due, su acqua libera o barena accanto, nel modello del terreno.',
+      ship: 'I canali profondi vicino all’abitato non ne accolgono altre lontano da rive, approdi e barche.',
+      fence: 'Le velme vicino all’abitato non ne accolgono altre lontano da canali, approdi e barche.',
+      garden: 'Il terreno solido dell’abitato non ne accoglie altri dietro le case.',
+      vineyard: 'Il terreno solido dell’abitato non ne accoglie altre dietro le case.',
+      pen: 'Il terreno solido dell’abitato non ne accoglie altri dietro le case.',
+    },
+    water: g => {
+      const parts = [[g.boats, 'barca agli approdi', 'barche agli approdi'], [g.ships, 'nave', 'navi'],
+        [g.under_way, 'barca in navigazione nei pressi', 'barche in navigazione nei pressi'],
+        [g.fences, 'chiusura da pesca in canne', 'chiusure da pesca in canne'], [g.gardens, 'orto', 'orti'],
+        [g.vineyards, 'vigna cinta da muro', 'vigne cinte da muro'], [g.pens, 'recinto per animali', 'recinti per animali']]
+        .filter(([count]) => count).map(([count, one, many]) => `${count} ${count === 1 ? one : many}`)
+      return parts.length ? `Con le case: ${parts.slice(0, -1).join(', ')}${parts.length > 1 ? ' e ' : ''}${parts.at(-1)}.` : ''
+    },
+  },
+}
+
+/** The count section of a conjectural boat, ship, fence, garden, vineyard or pen: its kind's count at the nucleus or in the edition. */
+function itemCount(f, g, blocks, t) {
+  const item = f.item
+  const short = { boat: g.boats < g.boats_target, ship: g.ships < g.ships_target, fence: g.fences < g.fences_target,
+    garden: g.gardens < g.gardens_target, vineyard: g.vineyards < g.vineyards_target, pen: g.pens < g.pens_target }[item]
+  return `<h4>${h(t.countHeading)}</h4><p>${h(t.itemCount(item, g, blocks.summary.waterAndYards))}</p>
+    ${short ? `<p>${h(t.itemShortfall[item])}</p>` : ''}`
+}
+
+/** The record of a conjectural house, shed, landing, boat, ship, fish fence, garden, vineyard, pen or settlement of c. 700 or
+ * c. 840, with its nucleus's count and grades. */
+function settlementCard(f, blocks, era, locale) {
+  const t = settlementWords[locale]
+  const rt = reviewWords(locale)
+  const isGroup = f.kind === 'block-group'
+  const g = isGroup ? f : blocks.groups.get(f.block_id)?.properties
+  const profile = blocks.profiles[f.setting]
+  const landing = f.kind === 'landing'
+  // Boats, fences, gardens and pens share their grades, reasoning and sources across the nuclei.
+  const item = f.item ? blocks.waterYards[f.item] : undefined
+  const grades = item?.grades ?? (landing ? profile.landingGrades : profile.grades)
+  const reasoning = item?.reasoning ?? (landing ? profile.landingReasoning : profile.reasoning)
+  const n = value => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)
+  const material = key => blockMaterials[key][locale]
+  // A boat at a landing that faces marsh lies drawn up on the marsh rather than moored.
+  const itemKind = f.drawn_up ? 'boat-drawn-up' : f.item
+  const title = isGroup ? t.group : item ? t.items[itemKind] : landing ? t.landing : t[f.building]
+  const sourceIds = item ? item.sources : [...new Set(Object.values(profile.sources).flat())]
+  const water = isGroup ? t.water(g) : ''
+  return `<div class="review-panel"><h2>${h(rt.record)}</h2><section>
+    <h3 tabindex="-1">${h(title)} · ${h(profile.label[locale])}</h3>
+    <p>${h(era.label)}</p>
+    ${f.kind === 'roof-unit' ? `<p>${h(t.describe(n(f.width), n(f.length), f.storeys, n(f.height), material(f.roof), f.pitch, material(f.wall)))}</p>` : ''}
+    ${item ? `<p>${h(t.describeItem({ ...f, item: itemKind }, n, t.craft[f.boat]))}</p>` : ''}
+    ${landing ? `<p>${h(t.landingNote)}</p>` : ''}
+    ${f.marsh_at_high && !isGroup ? `<p>${h(item && f.kind !== 'open-plot' ? t.highItem : t.high)}</p>` : ''}
+    <p>${h((item?.note ?? profile.note)[locale])}</p>
+    ${g && item ? itemCount(f, g, blocks, t) : g ? `<h4>${h(t.countHeading)}</h4><p>${h(t.count(g, n))}</p>
+      ${g.households < g.households_target || (!g.households_target && g.buildings < g.buildings_target) ? `<p>${h(t.shortfall)}</p>`
+        : g.buildings < g.buildings_target ? `<p>${h(t.unplaced(g.buildings_target - g.buildings))}</p>` : ''}
+      ${g.households_target && g.extent_range_ha && g.extent_ha < g.extent_range_ha[0] ? `<p>${h(t.narrow(g, n))}</p>` : ''}
+      ${g.inland ? `<p>${h(t.inland(g.inland))}</p>` : ''}${g.facing_marsh ? `<p>${h(t.marsh(g.facing_marsh))}</p>` : ''}
+      ${g.marsh_at_high ? `<p>${h(t.hidden(g.marsh_at_high))}</p>` : ''}${water ? `<p>${h(water)}</p>` : ''}` : ''}
+    <p class="record-id">${h(era.id)} / ${h(f.id)}</p>
+    ${!isGroup && g ? `<button type="button" class="notes" data-early-block="${h(g.id)}">${h(t.groupLink)}</button>` : ''}
+    <h4>${h(blockWords[locale].reasoning)}</h4>
+    <dl class="attribute-grades">${evidenceAttributes.map(attribute => `<div><dt>${h(attributeName(attribute, locale))}</dt><dd><b>${
+      h(grades[attribute] === 'N' ? rt.notApplicable : grades[attribute])}</b>${grades[attribute] === 'N' ? '' : ` · ${h(reasoning[attribute][locale])}`}</dd></div>`).join('')}</dl>
+    <h4>${h(rt.sources)}</h4>${sourceList(sourceIds.map(key => blocks.sources[key]).filter(Boolean), locale)}</section></div>`
+}
+
+/** The record of a house, open plot, block group, church, palace or canal reach in the c. 1200 and c. 1346 block groups,
+ * or of a conjectural house of c. 700 or c. 840. */
 export function earlyBlockCard(id, era, locale) {
   const t = blockWords[locale]
   const rt = reviewWords(locale)
@@ -601,6 +806,7 @@ export function earlyBlockCard(id, era, locale) {
   const record = blocks?.records.get(id)
   if (!record) return `<div class="review-panel"><h2>${h(rt.record)}</h2><p>${h(t.unavailable)}</p></div>`
   const f = record.properties
+  if (f.conjectural) return settlementCard(f, blocks, era, locale)
   if (f.kind === 'landmark-part') return landmarkCard(f, blocks, era, locale)
   if (f.kind === 'canal') return canalCard(f, blocks, era, locale)
   const isGroup = f.kind === 'block-group'

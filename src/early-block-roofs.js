@@ -1,11 +1,21 @@
 // Pitched roofs for the c. 1200 and c. 1346 block groups, merged into one mesh per material.
 // MapLibre extrudes the walls to the eaves. Each roof runs along the unit's ridge bearing,
 // and gable walls close the ends of the roof above the eaves. Churches, campanili and palaces
-// add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own.
+// add lean-to aisle roofs, half-cone apses and pyramidal caps in meshes of their own. The conjectural houses
+// of c. 700 and c. 840 take a gable at their own pitch with overhanging eaves, in the paler tone of their
+// materials and edged in ink. In the plain 3D view, which stands on the relief, they are drawn here whole, with their
+// ground shadows: each wall rises from the ground under it to one level eave plane, set by the ground under the house's
+// middle and raised where needed to clear the highest ground under the roof, and each landing is a deck laid on the ground. Their boats and ships lie on the water or the ground under them,
+// and their reed fish fences and the fences round their gardens and pens follow the ground along their whole run.
 import maplibregl from 'maplibre-gl'
-import { BufferGeometry, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, ShapeUtils, Vector2 } from 'three'
-import { loadEarlyBlocks } from './early-block-groups.js'
+import {
+  BufferGeometry, DoubleSide, Float32BufferAttribute, Group, LineBasicMaterial, LineSegments, Mesh, MeshStandardMaterial, ShapeUtils, Vector2,
+} from 'three'
+import { conjecturalTone, loadEarlyBlocks, notApplicableColour } from './early-block-groups.js'
+import { centroid, fenceTriangles, hullTriangles, rigTriangles } from './early-boats.js'
 import { gradeColors } from './grade-colors.js'
+import { shadowFade, shadowMaterial, shadowOpacity } from './ground-relief.js'
+import { shadowStep } from './key-light.js'
 import { periodMaterials } from './period-materials.js'
 
 // Pitches by covering. Thatch needs the steepest fall and tile the lowest. These are inferred
@@ -110,6 +120,126 @@ export function apexTriangles(rings, eaves, apex, rise) {
   return { roof, gables: [] }
 }
 
+/**
+ * A gabled roof over a rectangle, its ridge on the long axis, with the eaves carried out beyond the walls,
+ * and the outline of the roof as ink lines.
+ * @param {[number, number][][]} rings The rectangle's ring in east/north metres, closed or open.
+ * @param {number} eaves Wall height in metres.
+ * @param {number} pitch Roof pitch in degrees.
+ * @param {number} [overhang] How far the roof reaches past the walls, in metres.
+ * @returns {{roof: number[], gables: number[], lines: number[]}} Flat xyz triangle and segment lists.
+ */
+export function gableTriangles(rings, eaves, pitch, overhang = 0) {
+  const [a, b, c, d] = rings[0]
+  const length = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1])
+  // Walk the corners so the first side is a long one.
+  const [p0, p1, p2, p3] = length(a, b) >= length(b, c) ? [a, b, c, d] : [b, c, d, a]
+  const long = length(p0, p1), span = length(p1, p2)
+  const u = [(p1[0] - p0[0]) / long, (p1[1] - p0[1]) / long]
+  const v = [(p3[0] - p0[0]) / span, (p3[1] - p0[1]) / span]
+  const centre = [(p0[0] + p2[0]) / 2, (p0[1] + p2[1]) / 2]
+  const slope = Math.tan(pitch * Math.PI / 180)
+  const rise = span / 2 * slope
+  const at = (s, t, z) => [centre[0] + u[0] * s + v[0] * t, centre[1] + u[1] * s + v[1] * t, z]
+  const s = long / 2 + overhang, t = span / 2 + overhang, low = eaves - overhang * slope, high = eaves + rise
+  const ridge = [at(-s, 0, high), at(s, 0, high)]
+  const left = [at(-s, -t, low), at(s, -t, low)], right = [at(-s, t, low), at(s, t, low)]
+  const roof = [left[0], left[1], ridge[1], left[0], ridge[1], ridge[0], right[1], right[0], ridge[0], right[1], ridge[0], ridge[1]].flat()
+  const gables = [-1, 1].flatMap(end => [at(end * long / 2, -span / 2, eaves), at(end * long / 2, span / 2, eaves), at(end * long / 2, 0, high)]).flat()
+  const lines = [ridge[0], ridge[1], left[0], left[1], right[0], right[1], left[0], ridge[0], ridge[0], right[0], left[1], ridge[1], ridge[1], right[1]].flat()
+  return { roof, gables, lines }
+}
+
+/** The points of a line or ring with points added between them, none more than `step` metres from the next.
+ * @param {number[][]} points @param {number} step */
+function along(points, step) {
+  const out = [points[0]]
+  for (let i = 1; i < points.length; i++) {
+    const [ax, ay] = points[i - 1], [bx, by] = points[i]
+    const parts = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step))
+    for (let k = 1; k <= parts; k++) out.push([ax + (bx - ax) * k / parts, ay + (by - ay) * k / parts])
+  }
+  return out
+}
+
+/** Rows of points over a rectangle whose corners run a, b, c, d, at most `step` metres apart along each side.
+ * @param {number[][]} corners @param {number} step */
+function grid([a, b, , d], step) {
+  const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]]
+  const [m, n] = [u, v].map(side => Math.max(1, Math.ceil(Math.hypot(side[0], side[1]) / step)))
+  return Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) =>
+    [a[0] + u[0] * i / m + v[0] * j / n, a[1] + u[1] * i / m + v[1] * j / n]))
+}
+
+/** Triangles over rows of grid points, each point at its own height. @param {number[][][]} rows
+ * @param {(x: number, y: number) => number} height */
+function sheet(rows, height) {
+  const out = []
+  const at = ([x, y]) => [x, y, height(x, y)]
+  for (let i = 0; i < rows.length - 1; i++) {
+    for (let j = 0; j < rows[i].length - 1; j++) {
+      const [p, q, r, t] = [rows[i][j], rows[i + 1][j], rows[i + 1][j + 1], rows[i][j + 1]].map(at)
+      out.push(...p, ...q, ...r, ...p, ...r, ...t)
+    }
+  }
+  return out
+}
+
+/** Triangles halved across their longest side until no side is longer than `step` metres.
+ * @param {number[]} triangles Flat xyz triangles. @param {number} step */
+/** Line segments, as flat xyz pairs, cut into pieces no longer than `step` in plan. @param {number[]} lines @param {number} step */
+function splitLines(lines, step) {
+  /** @type {number[]} */
+  const out = []
+  for (let i = 0; i < lines.length; i += 6) {
+    const [ax, ay, az, bx, by, bz] = lines.slice(i, i + 6)
+    const pieces = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step))
+    for (let k = 0; k < pieces; k++) {
+      const [s, t] = [k / pieces, (k + 1) / pieces]
+      out.push(ax + (bx - ax) * s, ay + (by - ay) * s, az + (bz - az) * s, ax + (bx - ax) * t, ay + (by - ay) * t, az + (bz - az) * t)
+    }
+  }
+  return out
+}
+
+function split(triangles, step) {
+  /** @type {number[]} */
+  const out = []
+  const cut = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
+    const [ab, bc, ca] = [Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)]
+    const longest = Math.max(ab, bc, ca)
+    if (longest <= step) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
+    // Turn the triangle, keeping its winding, so that its longest side runs from a to b.
+    else if (longest === bc) cut(bx, by, bz, cx, cy, cz, ax, ay, az)
+    else if (longest === ca) cut(cx, cy, cz, ax, ay, az, bx, by, bz)
+    else {
+      const [mx, my, mz] = [(ax + bx) / 2, (ay + by) / 2, (az + bz) / 2]
+      cut(ax, ay, az, mx, my, mz, cx, cy, cz)
+      cut(mx, my, mz, bx, by, bz, cx, cy, cz)
+    }
+  }
+  for (let i = 0; i < triangles.length; i += 9) {
+    const t = triangles
+    cut(t[i], t[i + 1], t[i + 2], t[i + 3], t[i + 4], t[i + 5], t[i + 6], t[i + 7], t[i + 8])
+  }
+  return out
+}
+
+// How far apart the walls and landings sample the ground along their run, and how deep a wall's foot reaches under it,
+// so no sliver of sky shows where the drawn ground bends between two samples. A fence stands on the ground itself, so it
+// samples more closely.
+const groundStep = 1.5
+const footing = 0.5
+// A house on the bank of the exaggerated relief keeps at least this much wall above the highest ground under its roof.
+const eaveClearance = 0.3
+const fenceStep = 1
+// Hulls, their rim lines and the sides of landings, which run down the steepest part of the bank, sample it closer.
+const hullStep = 0.5
+// The ground shadows follow the ground on this spacing.
+const shadowCell = 3
+// The draped shadows lie this far above the ground, which MapLibre draws a little coarser than it is sampled here.
+const shadowRise = 0.15
+
 function mesh({ positions, owners }, ids, colour, roughness, name) {
   const geometry = new BufferGeometry()
   geometry.setAttribute('position', new Float32BufferAttribute(positions, 3))
@@ -122,13 +252,21 @@ function mesh({ positions, owners }, ids, colour, roughness, name) {
 }
 
 /**
- * Build the edition's roofs. Every house is drawn at every water level.
+ * Build the edition's roofs. From c. 1200 every house is drawn at every water level. A conjectural house whose
+ * ground the model shows as marsh at high water is left out at high water, with its landing, boats and plots.
+ * In the plain 3D view the conjectural houses and landings are drawn here whole, with their ground shadows; the evidence
+ * views extrude their walls in MapLibre (early-block-groups.js). On the relief each house's walls rise from the ground
+ * under them to one level eave plane, set by the ground under its middle and raised only to clear the ground under its roof, and each landing's deck lies on the ground.
+ * Every point of a boat or ship lies on the water or the ground under it, and the fences follow the ground along their
+ * run. A boat under way is left out where the water level leaves its place dry.
  * @param {import('./early-block-groups.js').EarlyBlocks} blocks
  * @param {maplibregl.MercatorCoordinate} origin Scene origin.
  * @param {number} scale Mercator units per metre at the origin.
  * @param {string} [grade] Evidence attribute shown, if any.
+ * @param {{water?: string, ground?: (lngLat: number[]) => number}} [options] `ground` gives the height of the relief at a
+ *   point, where the edition stands on it.
  */
-export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
+export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water = 'working', ground } = {}) {
   // One mesh per material, or per grade when an evidence attribute is shown.
   /** @typedef {{positions: number[], owners: number[]}} Batch */
   /** @type {Map<string, Batch>} */
@@ -136,11 +274,23 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
   /** @type {Map<string, Batch>} */
   const walls = new Map()
   /** @type {Map<string, Batch>} */
+  const unitWalls = new Map()
+  /** @type {Map<string, Batch>} */
   const landmarkRoofs = new Map()
   /** @type {Map<string, Batch>} */
   const landmarkWalls = new Map()
+  /** @type {Map<string, Batch>} */
+  const craft = new Map()
+  /** @type {Map<string, Batch>} */
+  const fences = new Map()
+  /** @type {number[]} */
+  const ink = []
+  /** @type {number[]} */
+  const shadows = []
   /** @type {string[]} */
   const ids = []
+  const whole = !grade
+  const foot = ground ? footing : 0
   const add = (map, key, positions, owner) => {
     if (!map.has(key)) map.set(key, { positions: [], owners: [] })
     const batch = map.get(key)
@@ -151,58 +301,202 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '') {
     const point = maplibregl.MercatorCoordinate.fromLngLat([lng, lat])
     return /** @type {[number, number]} */ ([(point.x - origin.x) / scale, (origin.y - point.y) / scale])
   }
+  const lift = (positions, height) => {
+    for (let z = 2; height && z < positions.length; z += 3) positions[z] += height
+    return positions
+  }
+  /** @type {Map<number, number>} */
+  const heights = new Map()
+  /** The ground under a point in local metres, read once a build for each millimetre. @param {number} x @param {number} y */
+  const groundAt = (x, y) => {
+    if (!ground) return 0
+    const key = Math.round(x * 1000) * 2 ** 26 + Math.round(y * 1000)
+    let height = heights.get(key)
+    if (height === undefined) {
+      const { lng, lat } = new maplibregl.MercatorCoordinate(origin.x + x * scale, origin.y - y * scale, 0).toLngLat()
+      height = ground([lng, lat])
+      heights.set(key, height)
+    }
+    return height
+  }
+  /** Lift each point by the ground under it. @param {number[]} positions @param {number} [above] */
+  const drape = (positions, above = 0) => {
+    for (let i = 0; i < positions.length; i += 3) positions[i + 2] += groundAt(positions[i], positions[i + 1]) + above
+    return positions
+  }
+  /** Upright strips along a line from `bottom` to `top`, each a function of the ground under a point. */
+  const upright = (points, bottom, top) => {
+    const feet = points.map(([x, y]) => bottom(groundAt(x, y)))
+    const strips = fenceTriangles(points, feet, points.map(([x, y], i) => top(groundAt(x, y)) - feet[i]))
+    // A strip of no height, such as the skirt where the ground stands above a house's floor, draws nothing.
+    const out = []
+    for (let i = 0; i < strips.length; i += 9) {
+      const [ax, ay, az, bx, by, bz, cx, cy, cz] = strips.slice(i, i + 9)
+      const [ux, uy, uz, vx, vy, vz] = [bx - ax, by - ay, bz - az, cx - ax, cy - ay, cz - az]
+      if (Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) > 1e-6) out.push(ax, ay, az, bx, by, bz, cx, cy, cz)
+    }
+    return out
+  }
+  /** The ground shadow of a prism `top` metres tall over a closed ring, laid on the ground. Only the sides turned from the
+   * sun cast beyond the footprint, which the walls hide. @param {number[][]} ring @param {number} top */
+  const cast = (ring, top) => {
+    const [sx, sy] = shadowStep.map(step => step * top)
+    const turn = Math.sign(ring.slice(1).reduce((sum, [x, y], i) => sum + ring[i][0] * y - x * ring[i][1], 0))
+    const out = []
+    for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = ring[i - 1], [bx, by] = ring[i]
+      if (turn * ((by - ay) * sx - (bx - ax) * sy) <= 0) continue
+      out.push(ax, ay, 0, bx, by, 0, bx + sx, by + sy, 0, ax, ay, 0, bx + sx, by + sy, 0, ax + sx, ay + sy, 0)
+    }
+    for (const value of drape(split(out, shadowCell), shadowRise)) shadows.push(value)
+  }
   for (const { geometry, properties } of blocks.parts) {
+    if (properties.conjectural && water === 'high' && properties.marsh_at_high) continue
+    if (properties.conjectural && ['boat', 'ship', 'fence', 'open-plot'].includes(properties.kind)) {
+      const graded = grade && String(properties[grade + '_grade'] ?? 'D')
+      const key = graded ? 'grade-' + graded : 'conjectural-' + properties.wall
+      if (properties.kind === 'fence' || properties.kind === 'open-plot') {
+        // A fish fence and the fence round a plot stand on the bed or the ground along their whole run.
+        const line = properties.kind === 'fence' ? /** @type {GeoJSON.LineString} */ (geometry).coordinates
+          : /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0]
+        const height = Number(properties.height)
+        add(fences, key, upright(along(line.map(local), fenceStep), base => base, base => base + height), ids.push(String(properties.id)) - 1)
+        continue
+      }
+      const outline = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].slice(0, -1).map(local)
+      const [cx, cy] = centroid(outline)
+      const owner = ids.push(String(properties.id)) - 1
+      const shape = hullTriangles(outline, Number(properties.height))
+      // The hull lies on the water or the ground under each of its points, so a boat drawn up on a bank lies along it.
+      // Its triangles and the ink of its rim are cut finer than the ground's spacing first, so no ground rises between two
+      // points and the rim line follows the draped rim. The mast stands on the hull's floor amidships.
+      const hull = drape(split(shape.hull, hullStep))
+      if (properties.kind === 'ship') hull.push(...lift(rigTriangles(outline, Number(properties.height), Number(properties.mast)), groundAt(cx, cy)))
+      add(craft, key, hull, owner)
+      if (!graded) ink.push(...drape(splitLines(shape.lines, hullStep)))
+      continue
+    }
+    if (properties.conjectural && properties.kind === 'landing' && whole) {
+      // A plank deck laid on the ground under it, from the bank out over the water, its sides down to the ground.
+      const owner = ids.push(String(properties.id)) - 1
+      const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
+      const height = Number(properties.height)
+      add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
+      add(unitWalls, 'conjectural-' + properties.wall, upright(along(ring, hullStep), base => base - foot, base => base + height), owner)
+      cast(ring, height)
+      continue
+    }
     const landmark = properties.kind === 'landmark-part'
     if (properties.kind !== 'roof-unit' && !landmark) continue
     const owner = ids.push(String(properties.id)) - 1
     const rings = /** @type {GeoJSON.Polygon} */ (geometry).coordinates.map(ring => ring.map(local))
     const eaves = Number(properties.height)
-    const { roof, gables } = properties.roof_form === 'cone'
-      ? apexTriangles(rings, eaves, local(/** @type {[number, number]} */ (properties.apex)), Number(properties.rise))
-      : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
-        properties.roof_form === 'shed' ? Number(properties.shed) : 0)
+    /** @type {{roof: number[], gables: number[], lines?: number[]}} */
+    const { roof, gables, lines = [] } = properties.conjectural
+      ? gableTriangles(rings, eaves, Number(properties.pitch), Number(properties.overhang ?? 0))
+      : properties.roof_form === 'cone'
+        ? apexTriangles(rings, eaves, local(/** @type {[number, number]} */ (properties.apex)), Number(properties.rise))
+        : roofTriangles(rings, eaves, Number(properties.ridge), landmark ? Number(properties.pitch) : roofPitch[properties.roof],
+          properties.roof_form === 'shed' ? Number(properties.shed) : 0)
+    // A conjectural house stands level at the ground under its middle, as MapLibre stands a volume, raised only as far
+    // as keeps its eaves and overhang clear of the highest ground along its walls and under its roof. A house that
+    // stood on the highest ground would show a wall several times its height on the downhill side of a ×20 bank.
+    const feet = properties.conjectural ? along(rings[0], groundStep) : []
+    let floor = 0
+    if (feet.length) {
+      const [cx, cy] = centroid(rings[0].slice(0, -1))
+      floor = Math.max(groundAt(cx, cy), 0)
+      for (const [x, y] of feet) floor = Math.max(floor, groundAt(x, y) + eaveClearance - eaves)
+      // The overhang falls below the eaves, so each point of the roof is checked at its own height.
+      for (let i = 0; i < roof.length; i += 3) floor = Math.max(floor, groundAt(roof[i], roof[i + 1]) - roof[i + 2])
+    }
     const graded = grade && String(properties[grade + '_grade'] ?? 'D')
-    add(landmark ? landmarkRoofs : roofs, graded ? 'grade-' + graded : properties.roof, roof, owner)
-    add(landmark ? landmarkWalls : walls, graded ? 'grade-' + graded : properties.wall, gables, owner)
+    const tone = properties.conjectural ? 'conjectural-' : ''
+    add(landmark ? landmarkRoofs : roofs, graded ? 'grade-' + graded : tone + properties.roof, lift(roof, floor), owner)
+    add(landmark ? landmarkWalls : walls, graded ? 'grade-' + graded : tone + properties.wall, lift(gables, floor), owner)
+    if (!graded) ink.push(...lift(lines, floor))
+    if (properties.conjectural && whole) {
+      // The walls rise from the floor, or from the ground where it stands higher, to the level eaves. Below the floor a
+      // timber skirt reaches down the bank to the ground: a drawing device for the ×20 relief, not a claim about
+      // foundations, so the house keeps its own height on the downhill side.
+      add(unitWalls, tone + properties.wall, upright(feet, base => Math.max(base - foot, floor), () => floor + eaves), owner)
+      add(unitWalls, tone + 'timber', upright(feet, base => base - foot, base => Math.max(base - foot, floor)), owner)
+      const corners = rings[0].slice(0, 4)
+      cast(rings[0], floor + eaves - corners.reduce((sum, [x, y]) => sum + groundAt(x, y), 0) / corners.length)
+    }
   }
   const group = new Group()
   group.name = 'early-block-roofs'
   const finish = key => key.startsWith('grade-')
-    ? { colour: gradeColors[key.slice(6)] ?? gradeColors.D, roughness: 0.9 }
-    : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
+    ? { colour: key === 'grade-N' ? notApplicableColour : gradeColors[key.slice(6)] ?? gradeColors.D, roughness: 0.9 }
+    : key.startsWith('conjectural-')
+      ? { colour: conjecturalTone(periodMaterials[key.slice(12)].baseColor), roughness: periodMaterials[key.slice(12)].roughness }
+      : { colour: periodMaterials[key].baseColor, roughness: periodMaterials[key].roughness }
   for (const [part, meshes] of /** @type {[string, Map<string, Batch>][]} */ ([['block-roof', roofs], ['block-gable', walls],
-    ['landmark-roof', landmarkRoofs], ['landmark-gable', landmarkWalls]])) {
+    ['block-wall', unitWalls], ['landmark-roof', landmarkRoofs], ['landmark-gable', landmarkWalls], ['block-craft', craft],
+    ['block-fence', fences]])) {
     for (const [key, batch] of [...meshes].sort(([a], [b]) => a.localeCompare(b))) {
       if (!batch.positions.length) continue
       const { colour, roughness } = finish(key)
       group.add(mesh(batch, ids, colour, roughness, `early-${part}-${key}`))
     }
   }
+  if (ink.length) {
+    // The ridge, eaves and verges of the conjectural roofs and the gunwales of the boats, drawn as a sketch model is.
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(ink, 3))
+    const lines = new LineSegments(geometry, new LineBasicMaterial({ color: '#4d3d2b', transparent: true, opacity: 0.5 }))
+    lines.name = 'early-block-conjectural-ink'
+    group.add(lines)
+  }
+  if (shadows.length) {
+    // The ground shadows of the houses and landings drawn here, as the map's own extrusions cast theirs (ground-relief.js).
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(shadows, 3))
+    const shadow = new Mesh(geometry, shadowMaterial())
+    shadow.name = 'early-block-shadow'
+    shadow.renderOrder = -10
+    shadow.raycast = () => {}
+    group.add(shadow)
+  }
   return group
 }
 
 /**
  * Attach the roofs to a period scene once the block groups load.
- * @param {{eraId: string, grade?: string, onBusy?: (busy: boolean) => void}} options
+ * @param {{eraId: string, grade?: string, water?: string, ground?: (lngLat: number[]) => number, onBusy?: (busy: boolean) => void}} options
  * @returns {(map: import('maplibre-gl').Map, scene: import('three').Scene, origin: maplibregl.MercatorCoordinate, scale: number) => () => void}
  */
-export function earlyBlockRoofs({ eraId, grade = '', onBusy }) {
+export function earlyBlockRoofs({ eraId, grade = '', water = 'working', ground, onBusy }) {
   return (map, scene, origin, scale) => {
     let disposed = false
     let group
+    /** @type {(() => void) | undefined} */
+    let fade
     onBusy?.(true)
     loadEarlyBlocks(eraId).then(blocks => {
       if (disposed || !blocks) return
-      group = earlyBlockRoofGroup(blocks, origin, scale, grade)
+      group = earlyBlockRoofGroup(blocks, origin, scale, grade, { water, ground })
+      const shadow = group.getObjectByName('early-block-shadow')
+      if (shadow instanceof Mesh) {
+        // The shadows fade in with the zoom, as the map's own do.
+        fade = () => {
+          shadow.material.opacity = shadowOpacity * shadowFade(map.getZoom())
+          shadow.visible = shadow.material.opacity > 0
+        }
+        fade()
+        map.on('zoom', fade)
+      }
       scene.add(group)
       map.triggerRepaint()
     }).catch(error => console.error(error)).finally(() => { if (!disposed) onBusy?.(false) })
     return () => {
       disposed = true
+      if (fade) map.off('zoom', fade)
       if (!group) return
       scene.remove(group)
       group.traverse(part => {
-        if (part instanceof Mesh) {
+        if (part instanceof Mesh || part instanceof LineSegments) {
           part.geometry.dispose()
           part.material.dispose()
         }

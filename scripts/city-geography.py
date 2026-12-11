@@ -10,19 +10,26 @@ from pathlib import Path
 from subprocess import check_call, check_output
 from sys import argv
 
-from shapely import STRtree, affinity, make_valid, transform
+from shapely import STRtree, affinity, make_valid, prepare, transform
 from shapely.geometry import LineString, MultiPolygon, Point, Polygon, box, mapping, shape
 from shapely.ops import split, unary_union
 
 from ctrn_survey import survey_records
 from giudecca_1997 import bake_base_water, dated_surfaces, trim_stock
 from ordinary_review import apply_ordinary_reviews, mark_superseded, named_reviews
-from period_city import bake
+from period_city import bake, islands
 from period_city.slots import SLOT, SLOTS, between, following, preceding
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'city'
+# The city rectangle that clips the OpenFreeMap stock. The island areas draw their own stock (scripts/island-stock.py).
 BOUNDS = (12.306, 45.421, 12.374, 45.4512)
+# The tiles cover the whole model, the city and the island areas (cityModelBounds in src/lagoon-coverage.js).
+MODEL_BOUNDS = tuple(json.loads((ROOT / 'src' / 'model-region.json').read_text())['bounds'])
+# The registered island polygons. An OpenFreeMap part that reaches them gives way to the island stock, which takes a
+# building that overlaps them (scripts/island-stock.py).
+ISLAND_GROUND = unary_union([polygon for polygons in islands.area_polygons().values() for polygon in polygons])
+prepare(ISLAND_GROUND)
 # Venice is small enough for this local metre approximation. It is used for offsets,
 # not to re-register the surveys or to calculate archival measurement accuracy.
 def metric(x, y):
@@ -158,6 +165,43 @@ surface('santelena-modern-reclamation', 'water', 0, 5, polygon([
 # the church, OSM way 138800732 (ODbL), so the islet is a schematic 70 m disc around the church centre, as in
 # research/data/period-city/medieval-edges.json. Its shoreline is unknown. The earlier trace lay 312 m to the WSW.
 surface('historic-santelena-islet', 'land', 0, 5, project(Point(12.3656505, 45.4271246)).buffer(70, quad_segs=8))
+# San Michele and San Cristoforo della Pace were two islands until the canal between them was filled in 1835–1839
+# (san-michele-lagoon-before-cemetery in src/evidence-revisions.js). No registered edition plan reaches them before
+# 1913 and the 1808 cadastre does not cover them. The San Michele islet is the monastery's precinct as it stands,
+# with the church, the two cloisters and the friars' garden, drawn round the walls it keeps so they stand whole and
+# carried past the shore. The woodcut and the island's history put the smaller San Cristoforo in front of San
+# Michele, to the south: its islet is a schematic 60 m disc. The rest of the modern island, 25 m beyond its shore,
+# is lagoon in 1500 and c. 1729, and the stock on that lagoon and on the San Cristoforo disc is masked.
+san_michele_precinct = project(Polygon([
+    (12.347684, 45.449178), (12.347663, 45.449182), (12.347627, 45.449087), (12.347688, 45.449074),
+    (12.347697, 45.448860), (12.347520, 45.448600), (12.347513, 45.448579), (12.347549, 45.448568),
+    (12.347476, 45.448443), (12.347469, 45.448445), (12.347426, 45.448315), (12.347321, 45.448226),
+    (12.347250, 45.448236), (12.347245, 45.448228), (12.347197, 45.448243), (12.347040, 45.448264),
+    (12.346640, 45.448400), (12.346365, 45.448462), (12.346371, 45.448483), (12.346311, 45.448497),
+    (12.346301, 45.448468), (12.346092, 45.448482), (12.346073, 45.448490), (12.346068, 45.448486),
+    (12.346024, 45.448509), (12.346001, 45.448488), (12.345820, 45.448500), (12.346680, 45.449420),
+    (12.347680, 45.449270),
+]))
+san_cristoforo_islet = project(Point(12.34625, 45.44775)).buffer(60, quad_segs=8)
+surface('san-michele-lagoon-before-cemetery', 'water', 0, 1, project(Polygon([
+    (12.343011, 45.446304), (12.342966, 45.446329), (12.343906, 45.447264), (12.344828, 45.447924),
+    (12.345003, 45.447983), (12.345506, 45.448395), (12.345600, 45.448484), (12.345580, 45.448497),
+    (12.346125, 45.448968), (12.346656, 45.449589), (12.347425, 45.449396), (12.347450, 45.449454),
+    (12.348251, 45.449294), (12.348197, 45.449160), (12.351364, 45.447269), (12.347737, 45.444250),
+    (12.346771, 45.444819), (12.346443, 45.444788), (12.346025, 45.444439), (12.344905, 45.445114),
+    (12.344939, 45.445143), (12.344761, 45.445248), (12.344693, 45.445240), (12.344320, 45.445464),
+    (12.344308, 45.445514), (12.344115, 45.445628), (12.344082, 45.445601), (12.342966, 45.446265),
+])).difference(san_michele_precinct).difference(san_cristoforo_islet), True)
+build_masks.append((0, 1, san_cristoforo_islet))
+# The 1500 edition keeps the church, its campanile and the fifteenth-century first cloister. It leaves out the Cappella
+# Emiliani at the island's tip, begun in 1528, and the ranges south of the first cloister: the city's leaflet dates the
+# monastery on that side to 1501–1575, with the second cloister of 1501–1520 (san-michele-lagoon-before-cemetery).
+SAN_MICHELE_AFTER_1500 = {
+    'osm-8150536582-54b7228d737b5d5e', 'osm-8150536652-d7357b9f75e0f0ff',  # Cappella Emiliani
+    'osm-1388412070-5c35bf531d87dd6e', 'osm-8150536480-d37aade982150070', 'osm-8150536480-2dfc58108e3464f0',
+    'osm-1388412070-c6ecb7d12b08444f', 'osm-1388004650-a040e49b9bc9869d', 'osm-1388004650-673db107a0a2c1d2',
+    'osm-1388004650-845c3439e3918ad1', 'osm-8156659820-213b481d5c404eee',
+}
 surface('santelena-parade-ground', 'reclaimed', 4, 5, polygon([
     (59.09, 30.48), (61.5, 30.66), (63.51, 30.56), (64.16, 29.59),
     (64.11, 27.97), (62.62, 26.6), (59.24, 27.21), (58.8, 27.55),
@@ -1163,6 +1207,9 @@ def extract_buildings(extract):
             digest = footprint_digest(footprint)
             identifier = record.get('id')
             building_id = f'osm-{identifier}-{digest}' if identifier is not None else f'atlas-{digest}'
+            # Island stock replaces the OpenFreeMap parts in the island areas, except a ferry platform that its table dates.
+            if ISLAND_GROUND.intersects(footprint) and building_id not in ferry_platform_first_editions:
+                continue
             # The Dogana-tip outline is a probable transient vessel, not a fixed structure.
             if building_id == waterfront['doganaProxy']:
                 continue
@@ -1825,6 +1872,9 @@ if __name__ == '__main__':
     pipelines = bake.Context(project, geographic)
     pipelines.landmark_models = landmark_models()
     event_water = bake.event_surfaces(pipelines, surface)
+    # The island areas' dated land and water, before the extraction so that their water masks the stock too.
+    island_inputs = islands.load_inputs()
+    island_record = islands.surfaces(surface, island_inputs)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
     # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.
     trimmed_traces = {name: trim_to_register(name, pipelines.register_land)
@@ -1923,6 +1973,7 @@ if __name__ == '__main__':
     pescheria_1997()
     # Frozen San Marco 1913 draw 29. The theatre replaced the garden in the 1950s.
     omit_stock({'osm-19269730-b85da4625c20c8c0'}, 5)
+    omit_stock(SAN_MICHELE_AFTER_1500, 0)
     for edition, scene in giudecca_scenes.items():
         omit_stock(scene['omitStock'], edition)
     # Giudecca stock that the final reviews found on open ground in an edition's registered plan.
@@ -2030,15 +2081,29 @@ if __name__ == '__main__':
     bake.restyle(buildings, giudecca_grades(evidence, giudecca_mask))
     bake.restyle(buildings, height_overrides(evidence))
     bake.restyle(buildings, stucky_1997(evidence))
+    # The island stock comes last, so no city pipeline reads or restyles it (research/notes/city/islands-bake.md).
+    # Its walls give way to any city wall that reaches the island ground in the same edition, such as the dated Murano
+    # Colonna ferry platform, so nothing is drawn twice.
+    city_walls = defaultdict(list)
+    for item in buildings:
+        props = item['properties']
+        if props['tier'] == 'wall':
+            footprint = make_valid(project(shape(item['geometry'])))
+            if ISLAND_GROUND.intersects(footprint):
+                for index in between(props['first'], props['last']):
+                    city_walls[index].append(footprint)
+    island_masks = {index: unary_union([geometry for first, last, geometry in build_masks if first <= index <= last] +
+                                       city_walls[index]) for index in SLOTS}
+    islands.stock(building, evidence, island_masks, island_inputs, island_record)
     # The parts that tag their own roof (research/data/period-city/tagged-roofs.json) reach its top in the overview ridges too.
     bake.ridges_to_rise(buildings)
     evidence.write(catalogue)
     mark_superseded(ROOT, bake.restyled_runs(plan), modern['omitted'])
     bake.write_overrides(classes, blocks, parcels, bespoke, modern, carried_back, event_water,
                          {edition: len(footprints) for edition, footprints in omitted_footprints.items()},
-                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted)
+                         sorted(held_variants), frozen, trimmed_traces, carryback.small_omitted, island_record)
     intermediate = ROOT / '.city-buildings.geojson'
-    persist(intermediate, buildings, bbox=BOUNDS)
+    persist(intermediate, buildings, bbox=MODEL_BOUNDS)
     try:
         check_call(['node', str(ROOT / 'scripts' / 'tile-city.mjs'), str(intermediate)])
     finally:

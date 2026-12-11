@@ -1,0 +1,263 @@
+{
+  "areas": {
+    "burano-torcello": {
+      "byGrade": {
+        "appearance": {
+          "C": 577,
+          "D": 202
+        },
+        "date": {
+          "C": 779
+        },
+        "footprint": {
+          "B": 779
+        },
+        "height": {
+          "C": 13,
+          "D": 766
+        },
+        "position": {
+          "C": 779
+        },
+        "roof": {
+          "C": 779
+        }
+      },
+      "byHeightMethod": {
+        "lagoon-type-median": 175,
+        "osm-height": 1,
+        "osm-levels": 12,
+        "storey-rule": 591
+      },
+      "bySource": {
+        "ctrn": 710,
+        "osm": 69
+      },
+      "drawnWalls": 779,
+      "lidarAgainstOsmHeight": {
+        "count": 0,
+        "medianDifferenceM": null
+      },
+      "lidarAgainstOsmStoreys": {
+        "belowFloor": 0,
+        "count": 0,
+        "medianAbsoluteDifferenceM": null,
+        "withinThreeMetres": 0
+      },
+      "osmOutlines": 503,
+      "surveyFootprints": 890
+    },
+    "lido": {
+      "byGrade": {
+        "appearance": {
+          "C": 3466,
+          "D": 836
+        },
+        "date": {
+          "C": 4302
+        },
+        "footprint": {
+          "B": 4302
+        },
+        "height": {
+          "C": 3774,
+          "D": 528
+        },
+        "position": {
+          "C": 4302
+        },
+        "roof": {
+          "C": 4302
+        }
+      },
+      "byHeightMethod": {
+        "island-type-median": 1323,
+        "lidar-2008": 2391,
+        "osm-height": 39,
+        "osm-levels": 21,
+        "storey-rule": 528
+      },
+      "bySource": {
+        "ctrn": 3822,
+        "osm": 480
+      },
+      "drawnWalls": 4302,
+      "lidarAgainstOsmHeight": {
+        "count": 8,
+        "medianDifferenceM": 5.96
+      },
+      "lidarAgainstOsmStoreys": {
+        "belowFloor": 14,
+        "count": 86,
+        "medianAbsoluteDifferenceM": 1.63,
+        "withinThreeMetres": 59
+      },
+      "osmOutlines": 3387,
+      "surveyFootprints": 6555
+    },
+    "minor-islands": {
+      "byGrade": {
+        "appearance": {
+          "C": 141,
+          "D": 35
+        },
+        "date": {
+          "C": 176
+        },
+        "footprint": {
+          "B": 176
+        },
+        "height": {
+          "C": 18,
+          "D": 158
+        },
+        "position": {
+          "C": 176
+        },
+        "roof": {
+          "C": 176
+        }
+      },
+      "byHeightMethod": {
+        "lagoon-type-median": 37,
+        "lidar-2008": 18,
+        "storey-rule": 121
+      },
+      "bySource": {
+        "ctrn": 149,
+        "osm": 27
+      },
+      "drawnWalls": 176,
+      "lidarAgainstOsmHeight": {
+        "count": 0,
+        "medianDifferenceM": null
+      },
+      "lidarAgainstOsmStoreys": {
+        "belowFloor": 0,
+        "count": 3,
+        "medianAbsoluteDifferenceM": 2.9,
+        "withinThreeMetres": 2
+      },
+      "osmOutlines": 159,
+      "surveyFootprints": 190
+    },
+    "murano": {
+      "byGrade": {
+        "appearance": {
+          "C": 1101,
+          "D": 144
+        },
+        "date": {
+          "C": 1245
+        },
+        "footprint": {
+          "B": 1245
+        },
+        "height": {
+          "C": 14,
+          "D": 1231
+        },
+        "position": {
+          "C": 1245
+        },
+        "roof": {
+          "C": 1245
+        }
+      },
+      "byHeightMethod": {
+        "lagoon-type-median": 379,
+        "osm-levels": 14,
+        "storey-rule": 852
+      },
+      "bySource": {
+        "ctrn": 1191,
+        "osm": 54
+      },
+      "drawnWalls": 1245,
+      "lidarAgainstOsmHeight": {
+        "count": 0,
+        "medianDifferenceM": null
+      },
+      "lidarAgainstOsmStoreys": {
+        "belowFloor": 0,
+        "count": 0,
+        "medianAbsoluteDifferenceM": null,
+        "withinThreeMetres": 0
+      },
+      "osmOutlines": 939,
+      "surveyFootprints": 1516
+    },
+    "sant-erasmo": {
+      "byGrade": {
+        "appearance": {
+          "C": 673,
+          "D": 310
+        },
+        "date": {
+          "C": 983
+        },
+        "footprint": {
+          "B": 983
+        },
+        "height": {
+          "C": 13,
+          "D": 970
+        },
+        "position": {
+          "C": 983
+        },
+        "roof": {
+          "C": 983
+        }
+      },
+      "byHeightMethod": {
+        "lagoon-type-median": 409,
+        "osm-levels": 13,
+        "storey-rule": 561
+      },
+      "bySource": {
+        "ctrn": 818,
+        "osm": 165
+      },
+      "drawnWalls": 983,
+      "lidarAgainstOsmHeight": {
+        "count": 0,
+        "medianDifferenceM": null
+      },
+      "lidarAgainstOsmStoreys": {
+        "belowFloor": 0,
+        "count": 0,
+        "medianAbsoluteDifferenceM": null,
+        "withinThreeMetres": 0
+      },
+      "osmOutlines": 838,
+      "surveyFootprints": 1136
+    }
+  },
+  "ctrnFetched": "2026-12-11",
+  "lidarCells": [
+    "C45321230",
+    "C45321232",
+    "C45341228",
+    "C45341230",
+    "C45341232",
+    "C45361230",
+    "C45361232",
+    "C45361234",
+    "C45381232",
+    "C45381234",
+    "C45381236",
+    "C45401234",
+    "C45401236",
+    "C45401238",
+    "C45421236",
+    "C45421238",
+    "C45421240",
+    "C45421242",
+    "C45441238",
+    "C45441240",
+    "C45441242"
+  ],
+  "note": "Written by scripts/island-stock.py. Survey footprints and OpenStreetMap outlines are counted inside each island area; drawn walls are the parts of at least 18 m\u00b2 left after taller neighbours.",
+  "osmSnapshot": "2026-12-11"
+}

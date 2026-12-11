@@ -1,0 +1,64 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The model places 398 households across Rivoalto. Houses occupy 3.24 ha at the ducal centre and 2.49 ha at San Lorenzo, and both cards explain that limited firm ground makes the settlements denser. The four schematic church volumes use a neutral tone because their wall materials are uncertain.",
+    "it": "Il modello colloca 398 nuclei familiari a Rivoalto. Le case occupano 3,24 ha presso la sede ducale e 2,49 ha a San Lorenzo. Le due schede spiegano che la scarsità di terreno solido rende gli abitati più fitti. I volumi schematici delle quattro chiese hanno una tinta neutra, perché il materiale delle pareti è incerto."
+  },
+  "record": "/reviews/district-audits/rivoalto-c840-independent-pre1000-fill.json",
+  "method": {
+    "en": "Independent re-check by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the scene data, the generated settlement files, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after each fix re-checked only the items that had failed.",
+    "it": "Riverifica indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto i dati della scena, i file generati degli insediamenti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo ogni correzione, ha riverificato solo le voci non superate."
+  },
+  "scope": "Re-check after the pre-1000 fill: the natural archipelago terrain fitted to measured areas, the ground where dated evidence proves occupation, the conjectural houses with their landings, boats, fences and yards, and the four c. 840 churches.",
+  "reviewedHead": "5f905433794341e1ebca2fc0b7bf5b33cb6b398f",
+  "reviewRounds": 2,
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c840-independent-recheck.json",
+    "status": "passed"
+  },
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F2",
+      "severity": "should",
+      "record": "src/early-reader.js landing note",
+      "claim": "Landing cards facing marsh described moored boats.",
+      "outcome": "resolved in 5f905433."
+    },
+    {
+      "id": "F5",
+      "severity": "blocker",
+      "record": "research/data/early-rivoalto.json new churches",
+      "claim": "The four new churches carry appearance D, which the detailed-site rule allows only for height and roof.",
+      "outcome": "decline accepted: the plan designates only Altinum, Torcello and the ducal centre as early detailed sites (docs/citywide-3d-delivery-plan.md, Three early detailed sites; test/detailed-site-grades.test.js), so these church records keep D for their schematic wall appearance, as San Zaccaria and San Lorenzo do."
+    },
+    {
+      "id": "F6",
+      "severity": "should",
+      "record": "c840-settlement-ducal-centre-houses, c840-settlement-san-lorenzo",
+      "claim": "The drawn extents of 3.24 ha and 2.49 ha fall below the 4–6 ha and 3–4.5 ha ranges.",
+      "outcome": "resolved in 5f905433: the cards state the shortfall and its cause."
+    }
+  ],
+  "checksRun": [
+    "Read-only buildEditions() reproduced the GeoJSON byte for byte.",
+    "earlyBlockCard() confirmed the extent explanation and landing text in both languages.",
+    "Independent clipping at 2508ded5 returned about 74.6 ha firm ground and 82.3 ha marsh, each band within 15% of its comparison value."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check of the natural archipelago and conjectural settlement (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The model places 398 households across Rivoalto. Houses occupy 3.24 ha at the ducal centre and 2.49 ha at San Lorenzo, and both cards explain that limited firm ground makes the settlements denser. The four schematic church volumes use a neutral tone because their wall materials are uncertain.",
+      "it": "Il modello colloca 398 nuclei familiari a Rivoalto. Le case occupano 3,24 ha presso la sede ducale e 2,49 ha a San Lorenzo. Le due schede spiegano che la scarsità di terreno solido rende gli abitati più fitti. I volumi schematici delle quattro chiese hanno una tinta neutra, perché il materiale delle pareti è incerto."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-independent-pre1000-fill.json"
+  }
+}

@@ -36,7 +36,8 @@ test('the 10 Rivoalto and Olivolo cells in each of 421 and c. 540 have the audit
 
 test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 and c. 840', () => {
   const { rows } = earlyInventory()
-  for (const [era, cells] of [['c700', 10], ['c840', 12]]) {
+  // c. 700 adds the San Geminiano and San Moisè ground, c. 840 the ground of the early churches.
+  for (const [era, cells] of [['c700', 11], ['c840', 13]]) {
     const row = rows.find(({ eraId, areaId }) => eraId === era && areaId === 'rivoalto')
     const terrain = earlyLandscape(era).features.filter(({ id }) => row.landscapeFeatureIds.includes(id))
     assert.equal(terrain.length, cells, era)
@@ -56,9 +57,9 @@ test('Rivoalto terrain, ground patches and water carry no roof grade in c. 700 a
 
 test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify the historical evidence', () => {
   const examples = {
-    en: [/4\.11 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
+    en: [/2\.79 km²/, /shoreline error is unknown/, /Paduans.*choosing three consuls/, /Lagoon-wide model sensitivity/,
       /Provisional mean sea level scenarios/, /Illustrative Rivoalto tidal channel/, /Not applicable/, /later regional comparison/],
-    it: [/4,11 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
+    it: [/2,79 km²/, /scarto della linea di riva è ignoto/, /padovani.*scelsero tre consoli/, /Sensibilità del modello per l’intera laguna/,
       /Scenari provvisori del livello medio del mare/, /Canale di marea schematico di Rivoalto/, /Non applicabile/, /confronto regionale successivo/],
   }
   const forti = 'https://iris.unive.it/bitstream/10278/5108607/2/Tesi_Forti_pdfA.pdf'
@@ -68,7 +69,7 @@ test('Rivoalto 421 visitor notes distinguish local model sensitivity and qualify
     const state = { water: 'working', reading: 'forlati', terrainReference: false }
     const markup = earlyEditionNotes(era, locale)
     for (const pattern of [localArea, shore, consuls, lagoon]) assert.match(markup, pattern)
-    assert.match(markup, /71[,.]74 km²/)
+    assert.match(markup, /70[,.]43 km²/)
     assert.match(markup, /Sanudo.*1514.*1152/)
     assert.doesNotMatch(markup, /wikipedia\.org\/wiki\/Chiesa_di_San_Giacomo_di_Rialto/)
     for (const id of ['ponte-di-rialto', 'piazza-san-marco']) {

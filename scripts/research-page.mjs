@@ -8,6 +8,7 @@ import { detailedSiteIds, evidenceEditionIds, featureEvidence } from '../src/cit
 import { earlyCoverageRows } from '../src/early-editions.js'
 import { reviewStatus } from '../src/review-status.js'
 import { lagoonBounds } from '../src/lagoon-coverage.js'
+import { islandAreas } from '../src/island-evidence.js'
 import { citations, readDirectory, repoRoot, researchFiles } from './research-directory.mjs'
 import { inspectorLinks } from './research-inspector-links.mjs'
 import { sampledEavesSummary } from './check-sampled-eaves.mjs'
@@ -127,6 +128,7 @@ export function buildIndex(root = repoRoot) {
   const reviews = JSON.parse(readFileSync(join(root, 'research/data/city-reviews.json'), 'utf8'))
   const [english, italian] = [editions('en'), editions('it')]
   const areaNames = new Map(earlyCoverageRows.map(row => [row.areaId, row.name]))
+  for (const [id, { label }] of Object.entries(islandAreas)) areaNames.set(id, label)
   const strip = entry => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== 'file'))
   const notes = directory.notes.map(strip).sort((a, b) => a.path.localeCompare(b.path))
   const datasets = directory.datasets.map(strip).sort((a, b) => a.path.localeCompare(b.path))
