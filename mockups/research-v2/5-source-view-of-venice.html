@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View of Venice · Source</title>
+<style>
+:root{font-family:'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;color:#1d2530;background:#fff;font-synthesis:none;
+--dark:#14314f;--navy:#0f3f63;--pale:#f3f4f6;--brick:#970610;--rose:#fdecec;--sand:#f7f7f8;--line:#e5e7eb;--muted:#65687b;
+--lagoon:#d7e9ea;--land:#fbfaf6;--parch:#efe3c8;--parch2:#e7dabf;--ink:#7a5a2f;
+--gA:#167d75;--gB:#5477ad;--gC:#c69338;--gD:#a74661;--gN:#9ca3af;
+--q-source:#a74661;--q-archive:#5477ad;--q-contested:#c69338;--q-rights:#65687b;
+--soft:0 1px 2px #0000000a,0 10px 30px -18px #14314f40}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1d2530;font-size:16px;line-height:1.5}
+a{color:var(--dark)}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid #126baf;outline-offset:2px}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.rule{display:inline-block;width:22px;height:3px;border-radius:3px;background:var(--brick);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Shared research-directory header ---------- */
+.rd-head{position:sticky;top:0;z-index:30;height:72px;display:flex;align-items:center;gap:24px;padding:0 32px;background:#fff;border-bottom:1px solid var(--line)}
+.rd-brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.rd-brand img{display:block;height:40px;width:auto}
+.rd-brand i{display:block;width:1px;height:32px;background:var(--line)}
+.rd-brand b{display:block;font-size:1rem;line-height:1.2;color:var(--dark)}
+.rd-brand small{display:block;margin-top:2px;font-size:.72rem;font-weight:500;color:var(--muted)}
+.rd-search{flex:1 1 auto;max-width:440px;margin:0 auto;display:flex;align-items:center;gap:8px;height:40px;padding:0 8px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--sand);color:var(--muted);font-size:.875rem;text-decoration:none}
+.rd-search:hover{border-color:#cfd3da;background:#fff}
+.rd-search .icon{width:16px;height:16px}
+.rd-search span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-search kbd{margin-left:auto;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 .68rem/1 'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--muted)}
+.rd-actions{display:flex;align-items:center;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--dark);font-size:.84rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#c9ced6;background:var(--sand)}
+.btn .icon{width:16px;height:16px}
+.btn--navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn--navy:hover{background:var(--dark);border-color:var(--dark)}
+.btn--brick{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn--brick:hover{background:#7d050d;border-color:#7d050d}
+.btn--lang{min-width:40px;padding:0 10px}
+.btn--soft{background:var(--pale);border-color:var(--pale)}
+.btn--soft:hover{background:#e9eaee;border-color:#e9eaee}
+.crumbs{max-width:1200px;margin:0 auto;padding:16px 32px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--dark);text-decoration:underline}
+.crumbs [aria-current]{color:var(--dark);font-weight:600}
+.crumbs .sep{color:#b8bcc6}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.sec{padding-top:80px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:28px;flex-wrap:wrap}
+.sh-t{display:flex;flex-direction:column;gap:10px;min-width:0;max-width:740px}
+.sh h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.45rem;line-height:1.2;letter-spacing:-.02em;color:var(--dark)}
+.sh .n{font-size:.78rem;font-weight:700;letter-spacing:0;color:var(--muted);padding:2px 9px;border-radius:999px;background:var(--pale)}
+.sh p{font-size:.95rem;line-height:1.6;color:var(--muted)}
+.more{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--brick);text-decoration:none}
+.more:hover{text-decoration:underline}
+.more .icon{width:15px;height:15px}
+
+/* ---------- Badges and chips (from the earlier set) ---------- */
+.rb{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-size:.7rem;font-weight:650;white-space:nowrap}
+.rb .icon{width:12px;height:12px;stroke-width:2.6}
+.rb--cleared{background:#e3f1ef;color:#11615b}.rb--unverified{background:#f8efdc;color:#80601d}.rb--restricted{background:#f6e6eb;color:#8b3550}.rb--licence{background:var(--pale);color:var(--dark)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:var(--pale);color:var(--dark);font-size:.72rem;font-weight:600;white-space:nowrap;text-decoration:none}
+.date-pill{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--rose);color:var(--brick);font-size:.68rem;font-weight:700;white-space:nowrap}
+.atag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--pale);color:var(--dark);font-size:.68rem;font-weight:600;white-space:nowrap;text-decoration:none}
+.gr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-size:.72rem;font-weight:700;font-style:normal;flex:none}
+.gr--a{background:var(--gA)}.gr--b{background:var(--gB)}.gr--c{background:var(--gC)}.gr--d{background:var(--gD)}.gr--n{background:var(--gN)}
+.gstrip{display:inline-flex;gap:2px}
+.gstrip .gr{width:18px;height:18px;font-size:.62rem;border-radius:4px}
+.grades-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.76rem;color:var(--muted);align-items:center}
+.grades-key>span{display:inline-flex;gap:6px;align-items:center}
+.grades-key .gr{width:18px;height:18px;font-size:.62rem;border-radius:4px}
+.qs{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;font-size:.68rem;font-weight:700;white-space:nowrap}
+.qs::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.qs--source{background:#f6e6eb;color:var(--q-source)}.qs--archive{background:#e8eef7;color:var(--q-archive)}.qs--contested{background:#f8efdc;color:#93691b}.qs--rights{background:var(--pale);color:var(--q-rights)}
+.qd{display:inline-block;width:8px;height:8px;border-radius:50%}
+.qd--source{background:var(--q-source)}.qd--archive{background:var(--q-archive)}.qd--contested{background:var(--q-contested)}.qd--rights{background:var(--q-rights)}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:18px}
+.plate{position:relative;border-radius:18px;overflow:hidden;background:var(--parch)}
+.plate svg{display:block;width:100%;height:auto}
+.plate figcaption{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 28px);padding:5px 10px;border-radius:8px;background:#f7efdcdd;color:#5e4728;font-size:.72rem;line-height:1.4}
+.pv-ink{fill:none;stroke:#7a5a2f;stroke-linecap:round;stroke-linejoin:round}
+.pv-lbl{font:italic 600 30px Georgia,'Times New Roman',serif;fill:#5e4728;letter-spacing:2px;paint-order:stroke;stroke:#efe3c8;stroke-width:8px;stroke-linejoin:round}
+.pin path{fill:var(--brick);stroke:#fff;stroke-width:6}
+.pin text{font:700 30px 'Roboto Variable',Roboto,Arial,sans-serif;fill:#fff;text-anchor:middle}
+.hero-body{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;padding-top:30px;flex-wrap:wrap}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:var(--brick)}
+.kicker .icon{width:16px;height:16px}
+.hero h1{margin:8px 0 6px;font-size:2.75rem;line-height:1.06;letter-spacing:-.03em;color:var(--dark)}
+.by{font-size:1.06rem;color:#3b4252}
+.by b{color:var(--dark);font-weight:600}
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.hero-acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Overview ---------- */
+.overview{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
+.prose p{font-size:1rem;line-height:1.7;color:#2a3240;max-width:66ch}
+.prose p+p{margin-top:14px}
+.prose b{color:var(--dark)}
+.cando{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:32px}
+.cando h3{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--dark);margin-bottom:10px}
+.cando h3 .icon{width:18px;height:18px;padding:3px;border-radius:50%}
+.cando .yes h3 .icon{background:#e3f1ef;color:#11615b}
+.cando .no h3 .icon{background:#f6e6eb;color:#8b3550}
+.cando li{position:relative;padding:7px 0 7px 16px;font-size:.88rem;line-height:1.5;color:#3b4252;border-top:1px solid var(--line)}
+.cando li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;border-radius:50%;background:#c4c8d0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.fig b{display:block;font-size:1.9rem;line-height:1;letter-spacing:-.03em;color:var(--dark);font-weight:700}
+.fig span{display:block;margin-top:8px;font-size:.84rem;line-height:1.45;color:#3b4252}
+.fig small{display:block;margin-top:4px;font-size:.74rem;line-height:1.45;color:var(--muted)}
+.fit{margin-top:40px}
+.fit h3{font-size:.92rem;color:var(--dark)}
+.fit>p{font-size:.82rem;color:var(--muted);margin-top:4px;max-width:70ch}
+.fitrows{display:grid;gap:12px;margin-top:16px;max-width:720px}
+.fitrow{display:grid;grid-template-columns:72px minmax(0,1fr) 220px;gap:14px;align-items:center;font-size:.82rem}
+.fitrow>b{color:var(--dark)}
+.track{position:relative;height:10px;border-radius:5px;background:var(--pale)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.track .p90{background:#cfdbe8}
+.track .med{background:var(--navy)}
+.fitrow small{color:var(--muted);font-size:.78rem}
+.fitrow small b{color:var(--dark)}
+.fitkey{display:flex;gap:16px;margin-top:12px;font-size:.74rem;color:var(--muted)}
+.fitkey i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:6px;vertical-align:0}
+
+/* Record (right column) */
+.record{position:sticky;top:96px;display:flex;flex-direction:column;gap:24px}
+.record h3{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.rec{display:grid;grid-template-columns:112px minmax(0,1fr);margin-top:6px}
+.rec dt,.rec dd{padding:10px 0;border-top:1px solid var(--line);font-size:.86rem;line-height:1.45}
+.rec dt{color:var(--muted);font-weight:500}
+.rec dd{color:#1d2530;overflow-wrap:anywhere}
+.rec dd a{font-weight:600;text-decoration:none}
+.rec dd a:hover{text-decoration:underline}
+.rec dd .icon{width:13px;height:13px;vertical-align:-2px;margin-left:3px}
+.rec dd small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.cite{padding:14px 16px;border-radius:12px;background:var(--sand);font-size:.84rem;line-height:1.55;color:#2a3240}
+.cite p{font-family:Georgia,'Times New Roman',serif}
+.cite .btn{margin-top:10px;min-height:32px;font-size:.78rem}
+.related li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.82rem;line-height:1.35}
+.related li span{min-width:0}
+.related li b{display:block;font-weight:600;color:var(--dark)}
+.related li small{display:block;color:var(--muted);font-size:.74rem}
+.related .ti{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--pale);color:var(--dark);flex:none}
+.related .ti .icon{width:15px;height:15px}
+.related .rb{margin-left:auto}
+
+/* ---------- Used for ---------- */
+.film-scroll{overflow-x:auto;padding:12px 2px 4px}
+.film{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;min-width:840px}
+.fchip{position:relative;display:flex;flex-direction:column;gap:6px;padding:5px 5px 10px;border:1px solid #f3d3d5;border-radius:10px;background:#fff;color:#1d2530;text-decoration:none}
+.fchip:hover{border-color:#e2a5aa}
+.fchip .ci{display:block;height:46px;border-radius:7px;overflow:hidden;background:var(--parch2)}
+.fchip .ci svg{display:block;width:100%;height:100%}
+.fchip b{font-size:.84rem;line-height:1.2;padding:0 3px}
+.fchip small{font-size:.66rem;line-height:1.3;color:var(--muted);padding:0 3px}
+.fchip .tick{position:absolute;top:9px;right:9px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--brick);box-shadow:0 0 0 1px #f3d3d5}
+.fchip .tick .icon{width:11px;height:11px;stroke-width:3}
+.fchip--made{background:var(--brick);border-color:var(--brick);color:#fff;box-shadow:0 6px 16px -6px #97061066}
+.fchip--made small{color:#ffd9dc}
+.fchip--made .tick{color:var(--brick);box-shadow:none}
+.flag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:var(--dark);color:#fff;font-size:.62rem;font-weight:700;white-space:nowrap}
+.eras{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;min-width:840px;margin-top:10px}
+.eras span{padding:6px 2px 0;border-top:2px solid var(--line);font-size:.72rem;color:var(--muted);text-align:center;white-space:nowrap}
+.eras b{color:var(--dark);font-weight:650;margin-right:4px}
+.used-cap{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:.8rem;color:var(--muted)}
+.used-cap span{display:inline-flex;align-items:center;gap:6px}
+.used-cap i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;margin-top:48px}
+.amap{border-radius:16px;overflow:hidden;background:var(--lagoon)}
+.amap svg{display:block;width:100%;height:auto}
+.amap .land{fill:var(--land);stroke:#c4d3d2;stroke-width:.9;stroke-linejoin:round}
+.amap .on{fill:#cbd7e3;stroke:#fff;stroke-width:1.4}
+.amap .gc{fill:none;stroke:var(--lagoon);stroke-width:5;stroke-linecap:round}
+.amap .lbl{font:700 12.5px 'Roboto Variable',Roboto,'Helvetica Neue',Arial,sans-serif;fill:var(--dark);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.alist h3{font-size:1rem;color:var(--dark)}
+.alist>p{font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.55}
+.apills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.apill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;background:var(--pale);font-size:.8rem;font-weight:600;color:var(--dark);text-decoration:none}
+.apill:hover{background:#e9eaee}
+.apill i{width:8px;height:8px;border-radius:2px;background:#14314f55}
+.apill--lagoon i{background:transparent;border:1.5px dashed #9ca3af}
+.apill--here{background:var(--rose);color:var(--brick)}
+
+/* ---------- Places it shows ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.pcard{display:flex;flex-direction:column;color:#1d2530;text-decoration:none;border-radius:14px}
+.pcard .pimg{position:relative;display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:var(--parch)}
+.pcard .pimg svg{display:block;width:100%;height:100%}
+.pcard .pnum{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brick);color:#fff;font-size:.78rem;font-weight:700;box-shadow:0 0 0 3px #efe3c8}
+.pcard .px{position:absolute;right:10px;bottom:10px;padding:2px 7px;border-radius:6px;background:#f7efdcdd;color:#5e4728;font-size:.66rem;font-weight:600}
+.pcard:hover .pimg{box-shadow:0 0 0 2px var(--brick)}
+.pcard:hover h3{color:var(--brick)}
+.pcard h3{margin-top:14px;font-size:1.02rem;color:var(--dark);display:flex;align-items:center;gap:6px}
+.pcard h3 .icon{width:15px;height:15px;color:var(--brick)}
+.pcard .pa{font-size:.78rem;color:var(--muted);margin-top:2px}
+.pcard p.read{font-size:.86rem;line-height:1.55;color:#3b4252;margin-top:8px}
+.pcard .pfoot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:.74rem;color:var(--muted)}
+.pcard--lead{grid-column:span 2;grid-row:span 2}
+.pcard--lead .pimg{aspect-ratio:16/10}
+.pcard--lead h3{margin-top:18px;font-size:1.35rem}
+.pcard--lead p.read{font-size:.92rem}
+.lead-go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.84rem;font-weight:700;color:var(--brick)}
+.lead-go .icon{width:15px;height:15px}
+.markers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+
+/* ---------- Map records ---------- */
+.recs{columns:2;column-gap:48px}
+.rg{break-inside:avoid;padding:22px 0;border-top:1px solid var(--line)}
+.rg header{display:flex;gap:14px;align-items:center}
+.rg .th{width:64px;height:44px;border-radius:8px;overflow:hidden;flex:none;background:var(--parch)}
+.rg .th svg{display:block;width:100%;height:100%}
+.rg h3{font-size:.98rem;color:var(--dark)}
+.rg h3 a{text-decoration:none}
+.rg h3 a:hover{text-decoration:underline;color:var(--brick)}
+.rg header p{font-size:.78rem;color:var(--muted);margin-top:2px}
+.rg header .gstrip{margin-left:auto}
+.rg ul{margin-top:12px;display:grid;gap:10px}
+.rg li{display:grid;grid-template-columns:84px 22px minmax(0,1fr);gap:10px;align-items:start;font-size:.86rem;line-height:1.5;color:#3b4252}
+.rg li>b{font-size:.78rem;color:var(--dark);font-weight:650;padding-top:2px}
+.rg li code{display:inline-block;margin-left:4px;padding:0 6px;border-radius:5px;background:var(--pale);font-size:.7rem;color:var(--muted)}
+.recs-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px;padding-top:20px;border-top:1px solid var(--line)}
+
+/* ---------- Notes and data ---------- */
+.ftabs{display:flex;padding:4px;background:var(--pale);border-radius:10px;gap:2px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.ftabs a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px;border-radius:7px;font-size:.82rem;font-weight:500;color:var(--dark);text-decoration:none}
+.ftabs a em{font-style:normal;font-size:.7rem;font-weight:700;color:var(--muted)}
+.ftabs a[aria-pressed=true]{background:#fff;color:var(--brick);font-weight:700;box-shadow:0 1px 3px #0000001f}
+.ftabs a[aria-pressed=true] em{color:var(--brick)}
+.feature{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:28px;padding:20px;border-radius:16px;background:var(--sand);text-decoration:none;color:#1d2530}
+.feature:hover h3{color:var(--brick)}
+.feature .th{aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:var(--parch)}
+.feature .th svg{display:block;width:100%;height:100%}
+.feature .k{font-size:.74rem;font-weight:700;color:var(--brick)}
+.feature h3{font-size:1.2rem;color:var(--dark);margin-top:4px}
+.feature p{font-size:.9rem;line-height:1.6;color:#3b4252;margin-top:6px;max-width:80ch}
+.feature .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.74rem;color:var(--muted)}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.frow{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:#1d2530}
+.frow:hover b{color:var(--brick)}
+.frow .ti{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--pale);color:var(--dark);flex:none}
+.frow .ti .icon{width:17px;height:17px}
+.frow>span+span{min-width:0;display:flex;flex-direction:column;gap:3px}
+.frow b{font-size:.92rem;line-height:1.35;color:var(--dark);font-weight:600}
+.frow code{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.frow .tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:2px}
+.frow .tags small{font-size:.72rem;color:var(--muted)}
+
+/* ---------- Open questions (3-chronicle cards, lighter) ---------- */
+.qfilters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.qf{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.8rem;font-weight:500;color:var(--dark);text-decoration:none}
+.qf b{font-weight:700}
+.qf:hover{border-color:#cfd3da}
+.qf[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.qf[aria-disabled=true]{color:#9ca3af}
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px 20px 18px;border-radius:14px;background:#fff;box-shadow:var(--soft);border:1px solid #eef0f3}
+.q::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--qc,#c4c8d0)}
+.q--source{--qc:var(--q-source)}.q--archive{--qc:var(--q-archive)}.q--contested{--qc:var(--q-contested)}.q--rights{--qc:var(--q-rights)}
+.q-head{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.prio{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--navy);color:#fff;font-size:.66rem;font-weight:700}
+.aetag{display:inline-block;padding:2px 7px;border-radius:6px;background:var(--rose);color:var(--brick);font-size:.66rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.aetag--more{background:var(--pale);color:var(--muted)}
+.ptag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:6px;background:var(--pale);font-size:.66rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.ptag .icon{width:12px;height:12px}
+.q-text{font-size:.9rem;line-height:1.55;color:#1d2530;font-weight:500}
+.q-settle{font-size:.82rem;line-height:1.55;color:#3b4252;padding:10px 12px;border-radius:10px;background:var(--sand)}
+.q-settle b{display:block;font-size:.7rem;color:var(--dark);margin-bottom:2px}
+.q-holder{display:flex;gap:6px;align-items:flex-start;font-size:.76rem;color:var(--muted);line-height:1.45}
+.q-holder .icon{width:14px;height:14px;margin-top:2px}
+.q-holder b{color:var(--dark);margin-right:3px}
+.q-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.citation{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--dark);text-decoration:none;font-size:.78rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.citation:hover{border-color:var(--brick)}
+.citation>.icon{width:26px;height:26px;padding:5px;border-radius:7px;background:var(--rose);color:var(--brick)}
+.citation .go{margin-left:auto;color:var(--brick);display:grid}
+.citation .go .icon{width:14px;height:14px}
+.qmore{display:flex;justify-content:center;margin-top:28px}
+
+/* ---------- Discussion (compact) and call to action ---------- */
+.talk{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.dhead h2{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:-.02em;color:var(--dark)}
+.dhead .n{font-size:.78rem;font-weight:700;letter-spacing:0;color:var(--muted);padding:2px 9px;border-radius:999px;background:var(--pale)}
+.thread{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;color:#1d2530}
+.thread:hover .tt{color:var(--brick)}
+.ttype{grid-row:1;align-self:start;margin-top:1px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.ttype .icon{width:12px;height:12px;stroke-width:2.4}
+.ttype--question{background:#e8eef7;color:#3c5d92}
+.ttype--correction{background:var(--rose);color:var(--brick)}
+.ttype--source{background:#e3f1ef;color:#11615b}
+.tt{font-size:.95rem;font-weight:600;line-height:1.4;color:var(--dark)}
+.tmeta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.78rem;color:var(--muted)}
+.tmeta .av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pale);color:var(--dark);font-size:.64rem;font-weight:700}
+.tmeta .who{display:inline-flex;align-items:center;gap:6px;color:#3b4252;font-weight:600}
+.team{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:var(--navy);color:#fff;font-size:.62rem;font-weight:700}
+.replies{display:inline-flex;align-items:center;gap:4px}
+.replies .icon{width:13px;height:13px}
+.tstat{grid-column:3;grid-row:1 / span 2;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.tstat .icon{width:12px;height:12px;stroke-width:2.8}
+.tstat--open{background:#fff;color:var(--dark);box-shadow:inset 0 0 0 1px var(--line)}
+.tstat--answered{background:#e1efed;color:#11615b}
+.dfoot{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.dfoot p{display:flex;align-items:center;gap:7px;font-size:.82rem;color:var(--muted)}
+.dfoot p .icon{width:16px;height:16px}
+.dfoot p a{font-weight:600}
+.cta{padding:28px;border-radius:18px;background:var(--rose)}
+.cta .k{font-size:.76rem;font-weight:700;color:var(--brick)}
+.cta h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.015em;color:var(--dark);margin-top:6px}
+.cta p{font-size:.88rem;line-height:1.6;color:#4a3236;margin-top:10px}
+.cta ul{margin-top:14px;display:grid;gap:6px}
+.cta li{display:flex;gap:8px;font-size:.84rem;color:#3b2a2d;line-height:1.45}
+.cta li .icon{width:16px;height:16px;color:var(--brick);margin-top:2px}
+.cta .btn{margin-top:20px}
+
+/* ---------- Footer ---------- */
+.foot{margin-top:96px;border-top:1px solid var(--line);background:var(--sand)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:28px;padding-bottom:36px;font-size:.8rem;color:var(--muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{color:var(--muted)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .overview{grid-template-columns:minmax(0,1fr)}
+  .record{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+  .record>.rec-wrap{grid-column:1 / -1}
+  .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .rd-head{gap:12px;padding:0 16px}
+  .rd-brand small{display:none}
+  .rd-search{flex:0 0 40px;width:40px;padding:0;justify-content:center;margin:0 0 0 auto;background:#fff}
+  .rd-search span,.rd-search kbd{display:none}
+  .btn--map span{display:none}
+  .btn--map{padding:0 10px}
+  .crumbs{padding:12px 16px 0}
+  .wrap{padding:0 16px}
+  .sec{padding-top:56px}
+  .hero h1{font-size:2rem}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard--lead{grid-row:auto}
+  .recs{columns:1}
+  .flist{grid-template-columns:minmax(0,1fr)}
+  .areas{grid-template-columns:minmax(0,1fr);gap:24px}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .rd-brand b{font-size:.92rem}
+  .rd-brand img{height:32px}
+  .rd-brand{gap:10px}
+  .rd-actions{gap:6px}
+  .btn--lang{display:none}
+  .plate{border-radius:12px}
+  .plate svg{height:240px;width:100%}
+  .plate figcaption{position:static;max-width:none;border-radius:0;background:#e7dabf}
+  .hero-acts{width:100%}
+  .hero-acts .btn{flex:1 1 auto}
+  .record{grid-template-columns:minmax(0,1fr)}
+  .cando{grid-template-columns:minmax(0,1fr);gap:20px}
+  .fitrow{grid-template-columns:56px minmax(0,1fr);row-gap:4px}
+  .fitrow small{grid-column:2}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .pcard--lead{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:14px}
+  .qgrid{grid-template-columns:minmax(0,1fr)}
+  .feature{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rg li{grid-template-columns:22px minmax(0,1fr)}
+  .rg li>b{grid-column:1 / -1}
+  .rg header .gstrip{display:none}
+  .thread{grid-template-columns:minmax(0,1fr) auto}
+  .thread .ttype{grid-column:1;justify-self:start}
+  .thread .tt{grid-column:1 / -1}
+  .tmeta{grid-column:1 / -1}
+  .tstat{grid-column:2;grid-row:1}
+  .cta{padding:22px}
+}
+@media (max-width:600px){
+  .film,.eras{min-width:1120px}
+}
+@media (max-width:480px){
+  .rd-brand i,.rd-brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 10v10"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+<symbol id="i-source" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4-5 4z"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-landmark" viewBox="0 0 24 24"><path d="M4 21V10l8-6 8 6v11M3 21h18M10 21v-5h4v5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8M12 17h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+
+<!-- Date filmstrip thumbnails (from 3-chronicle) -->
+<symbol id="t-lagoon" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".8" stroke-linecap="round" opacity=".7"><path d="M2 10q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0M2 33q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0M6 39q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0"/><ellipse cx="18" cy="21" rx="10" ry="3.5"/><ellipse cx="44" cy="18" rx="7" ry="2.6"/><ellipse cx="36" cy="27" rx="5" ry="1.8"/><path d="M12 21h2M16 20v2M21 21h2M42 18h3"/></g></symbol>
+<symbol id="t-settle" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".8" stroke-linecap="round" opacity=".72"><path d="M2 36q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0M2 8q4-2 8 0t8 0 8 0 8 0 8 0 8 0 8 0 8 0"/><ellipse cx="20" cy="24" rx="13" ry="5"/><ellipse cx="47" cy="20" rx="9" ry="4"/><path d="M14 24v-4h4v4M20 24v-6l2-2 2 2v6M26 24v-3h3v3M44 20v-3h3v3M49 20v-5l1.5-2 1.5 2v5"/></g></symbol>
+<symbol id="t-medieval" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".8" stroke-linecap="round" opacity=".72"><path d="M4 8c14 0 10 14 26 14s14 14 30 14M6 11c12 0 9 14 24 14s15 14 28 14"/><path d="M6 18h6v5H6zM14 15h5v6h-5zM8 27h7v5H8zM20 30h6v5h-6zM36 10h7v5h-7zM46 12h6v6h-6zM40 19h5v4h-5zM50 24h7v5h-7zM30 32h5v5h-5z"/><path d="M33 14V4l1.5-2L36 4v10"/></g></symbol>
+<symbol id="t-woodcut" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".75" stroke-linecap="round" opacity=".75"><path d="M0 14h64M0 36q5-1.5 10 0t10 0 10 0 10 0 10 0 10 0 10 0M4 41q5-1.5 10 0t10 0 10 0 10 0 10 0 10 0"/><path d="M4 30v-5h6v5M12 30v-7h5v7M19 30v-4h8v4M29 30V12l1.5-5 1.5 5v18M35 30v-6a4 4 0 0 1 8 0v6M45 30v-5h7v5M54 30v-7h6v7M2 30h60M6 20h8M18 18h9M45 19h12"/><path d="M14 34h6l-1.5 1.5h-3zM16 34v-4l3 3"/></g></symbol>
+<symbol id="t-plan" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".75" stroke-linecap="round" opacity=".72"><path d="M4 6c16 0 12 16 28 16s12 16 28 16M4 9c14 0 11 16 27 16s13 16 29 16"/><path d="M6 13h7v5H6zM15 12h6v5h-6zM8 21h6v6H8zM16 24h7v5h-7zM6 30h8v6H6zM38 6h8v5h-8zM48 6h8v6h-8zM42 13h6v5h-6zM50 15h8v5h-8zM24 32h6v6h-6zM34 33h6v5h-6z"/><path d="M58 4v4M57 5h2"/></g></symbol>
+<symbol id="t-cadastre" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".7" stroke-linecap="round" opacity=".72"><path d="M4 6c16 0 12 16 28 16s12 16 28 16M4 9c14 0 11 16 27 16s13 16 29 16"/><path d="M5 12h18v14H5zM5 19h18M14 12v14M9 12v7M38 5h20v12H38zM38 11h20M46 5v12M52 11v6M24 30h18v10H24zM33 30v10M24 35h9"/></g><g fill="#7a5a2f" opacity=".18"><rect x="5" y="12" width="9" height="7"/><rect x="46" y="11" width="6" height="6"/><rect x="33" y="35" width="9" height="5"/></g></symbol>
+<symbol id="t-plan2" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".75" stroke-linecap="round" opacity=".72"><path d="M4 6c16 0 12 16 28 16s12 16 28 16M4 9c14 0 11 16 27 16s13 16 29 16"/><path d="M6 13h7v5H6zM15 12h6v5h-6zM8 21h6v6H8zM38 6h8v5h-8zM48 6h8v6h-8zM42 13h6v5h-6zM24 32h6v6h-6z"/><path d="M0 16h4M0 18h4M1 15v4M3 15v4" stroke-width=".6"/></g></symbol>
+<symbol id="t-photo" viewBox="0 0 64 44"><rect width="64" height="44" fill="#ddd0b3"/><g fill="#6d5130" opacity=".22"><rect x="5" y="10" width="14" height="10" rx="1"/><rect x="22" y="6" width="10" height="9" rx="1"/><rect x="40" y="8" width="16" height="7" rx="1"/><rect x="8" y="26" width="12" height="11" rx="1"/><rect x="40" y="22" width="12" height="9" rx="1"/><rect x="24" y="32" width="10" height="8" rx="1"/></g><path d="M4 7c16 0 12 16 28 16s12 16 28 16" fill="none" stroke="#efe3c8" stroke-width="2.4"/></symbol>
+<symbol id="t-today" viewBox="0 0 64 44"><rect width="64" height="44" fill="#e7dabf"/><g fill="none" stroke="#7a5a2f" stroke-width=".75" stroke-linecap="round" opacity=".72"><path d="M4 6c16 0 12 16 28 16s12 16 28 16M4 9c14 0 11 16 27 16s13 16 29 16"/><path d="M0 14h10M0 16h10M6 20h8v6H6zM16 12h6v5h-6zM38 6h8v5h-8zM48 7h7v6h-7zM26 32h7v6h-7zM36 34h6v5h-6z"/><circle cx="54" cy="34" r="3"/><path d="M54 31v-2"/></g></symbol>
+
+<!-- Place illustrations, parchment line art (viewBox 120 × 80) -->
+<symbol id="p-rialto" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 50V36h10v14M106 50V32h12v18M4 36l3-4 3 4M108 32l4-5 4 5"/><path d="M2 50h18M100 50h18"/><path d="M12 50 42 34h8M70 34h8l30 16"/><path d="M50 34l7-13M70 34l-7-13"/><path d="M12 47 42 31M108 47 78 31" stroke-width=".7"/><path d="M42 34v16M48 34v16M72 34v16M78 34v16M28 42v8M92 42v8"/><path d="M55 25h4M61 25h4" stroke-width=".7"/></g><path d="M2 58q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 66q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M2 74q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-rialto-wide" viewBox="0 0 240 150"><rect width="240" height="150" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path fill="#efe3c8" d="M0 96V58h22v38ZM22 96V66h20v30ZM42 96V54h18v42Z"/><path d="M-2 58l12-8 12 8M22 66l10-6 10 6M42 54l9-7 9 7M6 70h4M14 70h4M6 82h4M14 82h4M27 76h4M35 76h4M47 66h4M47 78h4"/><path fill="#efe3c8" d="M180 96V56h20v40ZM200 96V64h22v32ZM222 96V52h20v44Z"/><path d="M178 56l12-8 12 8M200 64l11-6 11 6M220 52l11-8 11 8M185 68h4M193 68h4M185 80h4M206 74h4M214 74h4M227 64h4M235 64h4M227 78h4"/><path d="M0 96h66M174 96h66"/><path stroke-width=".9" d="M78 86v22M86 81v27M96 75v33M104 70v38M136 70v38M144 75v33M154 81v27M162 86v22"/><path stroke-width="1.7" d="M60 96 104 70M136 70 180 96M104 70l10-20M136 70l-10-20"/><path d="M62 89 104 64M178 89 136 64M104 70h-4M136 70h4"/><path stroke-width=".8" d="M70 90v-5M80 84v-6M90 78v-6M100 72v-6M140 72v-6M150 78v-6M160 84v-6M170 90v-5"/><path stroke-width=".7" opacity=".5" d="M0 112q8-3 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0M8 124q8-3 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0M0 136q8-3 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0M8 148q8-3 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0"/><path d="M92 130q26 8 52 0l4-5M120 132v-14l10 8"/></g></symbol>
+<symbol id="p-campanile" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 72h108"/><path d="M52 72V28h16v44M50 28h20M52 28V20h16v8M50 20h20M52 20l8-8 8 8"/><path d="M55 26v-4M60 26v-4M65 26v-4" stroke-width=".9"/><path d="M56 68V32M64 68V32" stroke-width=".6"/><path d="M10 72V54h30v18M10 54l15-8 15 8M80 72V58h30v14M80 58h30"/><path d="M16 72v-6a3 3 0 0 1 6 0v6M28 72v-6a3 3 0 0 1 6 0v6M86 72v-6a3 3 0 0 1 6 0v6M98 72v-6a3 3 0 0 1 6 0v6" stroke-width=".8"/></g></symbol>
+<symbol id="p-piazza" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 66h112"/><path d="M6 66V44h50v22M6 52h50M6 44v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4"/><path d="M10 66v-7a3 3 0 0 1 6 0v7M20 66v-7a3 3 0 0 1 6 0v7M30 66v-7a3 3 0 0 1 6 0v7M40 66v-7a3 3 0 0 1 6 0v7M10 50v-3M16 50v-3M22 50v-3M28 50v-3M34 50v-3M40 50v-3M46 50v-3" stroke-width=".8"/><path d="M64 66V30h18v36M62 30h22M64 24h18v6M68 24l5-7 5 7"/><circle cx="73" cy="40" r="5"/><path d="M68 66v-9a5 5 0 0 1 10 0v9"/><path d="M90 66V48h24v18M90 48l12-6 12 6"/></g><path d="M4 72h112M10 77h100" stroke="#7a5a2f" stroke-width=".6" opacity=".5"/></symbol>
+<symbol id="p-basilica" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 70h108M12 70V46h96v24"/><path d="M18 46a9 9 0 0 1 18 0M44 42a16 16 0 0 1 32 0M84 46a9 9 0 0 1 18 0M60 26v-8M58 20h4M27 37v-5M93 37v-5"/><path d="M18 70v-12a6 6 0 0 1 12 0v12M34 70v-14a8 8 0 0 1 16 0v14M54 70v-16a6 6 0 0 1 12 0v16M70 70v-14a8 8 0 0 1 16 0v14M90 70v-12a6 6 0 0 1 12 0v12"/><path d="M12 52h96" stroke-width=".7"/></g></symbol>
+<symbol id="p-ducale" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 68h112M8 68V20h104v48M8 50h104M8 38h104"/><path d="M8 20v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4v3h4"/><path d="M11 68v-9a4.5 4.5 0 0 1 9 0v9M24 68v-9a4.5 4.5 0 0 1 9 0v9M37 68v-9a4.5 4.5 0 0 1 9 0v9M50 68v-9a4.5 4.5 0 0 1 9 0v9M63 68v-9a4.5 4.5 0 0 1 9 0v9M76 68v-9a4.5 4.5 0 0 1 9 0v9M89 68v-9a4.5 4.5 0 0 1 9 0v9M102 68v-9a4.5 4.5 0 0 1 9 0v9" stroke-width=".9"/><path d="M12 50v-7l2-3 2 3v7M19 50v-7l2-3 2 3v7M26 50v-7l2-3 2 3v7M33 50v-7l2-3 2 3v7M40 50v-7l2-3 2 3v7M47 50v-7l2-3 2 3v7M54 50v-7l2-3 2 3v7M61 50v-7l2-3 2 3v7M68 50v-7l2-3 2 3v7M75 50v-7l2-3 2 3v7M82 50v-7l2-3 2 3v7M89 50v-7l2-3 2 3v7M96 50v-7l2-3 2 3v7M103 50v-7l2-3 2 3v7" stroke-width=".7"/><path d="M8 26l6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6 6-6 6 6M30 30v4M60 30v4M90 30v4" stroke-width=".5"/></g><path d="M2 74q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-giorgio" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 58c20-6 84-6 104 0"/><path d="M18 56V40h40v16M18 40l20-12 20 12M30 56v-6a4 4 0 0 1 8 0v6"/><path d="M70 56V20h10v36M68 20h14M70 20l5-16 5 16"/><path d="M84 56V44h22v12M84 44l11-6 11 6M90 50h2M98 50h2" stroke-width="1"/></g><path d="M2 64q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 72q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-arsenale" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50h30M86 50h30M4 50V40h30v10M86 50V40h30v10M4 40v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4M86 40v-3h4v3h4v-3h4v3h4v-3h4v3h4v-3h4"/><path d="M34 60V20h14v40M72 60V20h14v40M32 20h18M70 20h18M32 20v-4h4v4h5v-4h4v4h5v-4M70 20v-4h4v4h5v-4h4v4h5v-4"/><path d="M48 34h24M48 38h24"/><path d="M38 28h6M76 28h6M38 40h6M76 40h6" stroke-width=".8"/></g><path d="M48 46q6-2 12 0t12 0M48 52q6-2 12 0t12 0M2 66q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 74q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".5"/></symbol>
+<symbol id="p-trinita" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 62h108M10 62V44h88v18"/><path d="M26 44V32h40v12M26 32l20-10 20 10M40 32v-4M52 32v-4"/><path d="M84 44V18h10v26M82 18h14M84 18l5-9 5 9"/><path d="M16 50h70" stroke-width=".7"/></g><text x="38" y="58" font-family="Georgia,serif" font-style="italic" font-size="8" fill="#5e4728">trinita</text><path d="M2 70q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-stae" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 64h108"/><path d="M26 64V22h16v42M26 22v-4h4v4h4v-4h4v4h4v-4"/><path d="M30 30h8M30 38h8" stroke-width=".8"/><path d="M50 64V40h56v24M50 40l28-12 28 12M60 64v-8a4 4 0 0 1 8 0v8M86 64v-8a4 4 0 0 1 8 0v8"/></g><text x="48" y="24" font-family="Georgia,serif" font-style="italic" font-size="8" fill="#5e4728">S Stai</text><path d="M2 72q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-paglia" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 50h112M24 50c8-20 64-20 72 0"/><path d="M10 50l18-14h64l18 14M28 36v-4M40 33v-4M52 32v-4M64 32v-4M76 32v-4M88 34v-4M28 32h64"/><path d="M4 50V30h10v20M106 50V26h12v24"/></g><path d="M2 58q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 66q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-channel" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44h34M82 44h34M8 44V28h24v16M88 44V24h24v20M8 28l12-7 12 7M88 24l12-7 12 7"/></g><path d="M38 50q6-2 12 0t12 0 12 0 12 0M2 58q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 66q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M2 74q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+<symbol id="p-woodcut" viewBox="0 0 120 80"><rect width="120" height="80" fill="#efe3c8"/><g fill="none" stroke="#7a5a2f" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M0 16l10-6 10 4 12-8 10 6 12-5 12 7 12-6 12 6 10-4 10 5 10-4"/><path d="M6 46c10-12 30-16 54-16s44 4 54 16c-14 6-34 8-54 8S20 52 6 46z"/><path d="M40 46c6 0 10-8 20-8s12 6 18 6" stroke-width="1.6"/><path d="M50 40V28l2-5 2 5v12M66 40v-5a4 4 0 0 1 8 0v5M28 44v-5h6v5M86 44v-6h6v6"/></g><path d="M2 62q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0M8 70q6-2 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#7a5a2f" stroke-width=".7" opacity=".45"/></symbol>
+
+<!-- Panorama patterns, in proof-pixel units -->
+<pattern id="pv-roofs" width="96" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#7a5a2f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" opacity=".62"><path d="M4 38V24l11-8 11 8v14M8 30h4M18 30h4"/><path d="M32 38V26h28v12M32 26l6-7h16l6 7M40 32h3M50 32h3"/><path d="M66 38V22h24v16M66 22l12-6 12 6M84 16v-5"/></g></pattern>
+<pattern id="pv-water" width="160" height="34" patternUnits="userSpaceOnUse"><path d="M0 17q20-9 40 0t40 0 40 0 40 0" fill="none" stroke="#7a5a2f" stroke-width="2" opacity=".26"/></pattern>
+<pattern id="pv-fields" width="70" height="26" patternUnits="userSpaceOnUse"><path d="M6 20v-8M4 14l2-4 2 4M30 22h18M56 20v-6" fill="none" stroke="#7a5a2f" stroke-width="2" stroke-linecap="round" opacity=".35"/></pattern>
+</defs>
+</svg>
+
+<!-- ======================= Shared header ======================= -->
+<header class="rd-head">
+  <a class="rd-brand" href="2-directory.html" title="Research directory home"><img src="../../public/vx-logo.png" alt="VeniceXplorer"><i aria-hidden="true"></i><span><b>Research directory</b><small>Everything behind the map</small></span></a>
+  <a class="rd-search" href="2-directory.html" aria-label="Search places, sources, notes"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search places, sources, notes…</span><kbd>⌘K</kbd></a>
+  <nav class="rd-actions" aria-label="Site">
+    <a class="btn btn--map" href="1-map.html"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>Back to the map</span></a>
+    <a class="btn btn--lang" href="#" lang="it" title="Italiano">IT</a>
+    <a class="btn btn--navy" href="#">Sign in</a>
+  </nav>
+</header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="2-directory.html">Research directory</a><span class="sep">›</span><a href="2-directory.html">Sources</a><span class="sep">›</span><span aria-current="page">View of Venice</span></nav>
+
+<main>
+<!-- ======================= Hero ======================= -->
+<section class="hero" aria-labelledby="title">
+  <div class="wrap">
+    <figure class="plate">
+      <svg viewBox="0 0 3400 1637" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Line drawing after de’ Barbari’s bird’s-eye view of Venice, with numbered pins on the nine places the research reads on the print">
+        <rect width="3400" height="1637" fill="#efe3c8"/>
+        <!-- horizon: the Alpine peaks and the mainland edge -->
+        <path class="pv-ink" stroke-width="3" opacity=".55" d="M0 130 L100 170 L170 175 L250 170 L310 150 L380 160 L440 130 L540 160 L620 170 L720 130 L780 160 L880 130 L960 160 L1060 195 L1120 195 L1190 130 L1270 130 L1340 160 L1400 160 L1460 160 L1560 130 L1630 140 L1730 140 L1800 185 L1880 160 L1980 150 L2040 150 L2110 160 L2180 195 L2260 130 L2320 140 L2400 175 L2500 185 L2600 140 L2700 130 L2800 170 L2860 130 L2960 130 L3020 195 L3100 160 L3170 150 L3230 195 L3290 160 L3390 150"/>
+        <rect x="0" y="200" width="3400" height="42" fill="url(#pv-fields)"/>
+        <path class="pv-ink" stroke-width="3" opacity=".6" d="M0 205 H3400 M0 244 C600 238 1400 250 2000 242 S3000 236 3400 246"/>
+        <!-- lagoon -->
+        <rect x="0" y="246" width="3400" height="1391" fill="url(#pv-water)"/>
+        <!-- winds -->
+        <g class="pv-ink" stroke-width="3" opacity=".55"><circle cx="230" cy="330" r="42" fill="#efe3c8"/><path d="M216 320h4M240 320h4M218 345q12 8 24 0M275 325q50-4 100 6M275 340q48 4 96 18M272 312q44-14 92-10"/><circle cx="3170" cy="330" r="42" fill="#efe3c8"/><path d="M3156 320h4M3180 320h4M3158 345q12 8 24 0M3125 325q-50-4-100 6M3125 340q-48 4-96 18M3128 312q-44-14-92-10"/></g>
+        <text class="pv-lbl" x="3170" y="410" text-anchor="middle" font-size="26">Subsolanus</text>
+        <!-- northern islands -->
+        <g><ellipse cx="2330" cy="290" rx="240" ry="46" fill="#efe3c8"/><ellipse cx="2330" cy="290" rx="240" ry="46" fill="url(#pv-roofs)"/><ellipse class="pv-ink" cx="2330" cy="290" rx="240" ry="46" stroke-width="3.5"/><path fill="none" stroke-width="10" stroke="#efe3c8" d="M2120 296 C2250 280 2400 300 2540 288"/><path class="pv-ink" stroke-width="2.5" d="M2120 290 C2250 274 2400 294 2540 282M2120 302 C2250 286 2400 306 2540 294"/></g>
+        <g><ellipse cx="1720" cy="318" rx="76" ry="20" fill="#efe3c8"/><ellipse class="pv-ink" cx="1720" cy="318" rx="76" ry="20" stroke-width="3.5"/><path class="pv-ink" stroke-width="3" d="M1660 318v-14h40v14M1712 318v-30l6-14 6 14v30M1740 318v-12h26v12"/></g>
+        <!-- the city -->
+        <path fill="#efe3c8" d="M150 560 C160 420 420 345 800 335 C1200 325 1500 360 1800 405 C2200 455 2600 560 2900 700 C3150 820 3260 960 3120 1045 C2900 1095 2500 1065 2100 1045 C1800 1025 1600 1000 1400 995 L1010 985 C985 1010 980 1060 955 1092 C800 1112 500 1122 280 1092 C180 1000 140 760 150 560 Z"/>
+        <path fill="url(#pv-roofs)" d="M150 560 C160 420 420 345 800 335 C1200 325 1500 360 1800 405 C2200 455 2600 560 2900 700 C3150 820 3260 960 3120 1045 C2900 1095 2500 1065 2100 1045 C1800 1025 1600 1000 1400 995 L1010 985 C985 1010 980 1060 955 1092 C800 1112 500 1122 280 1092 C180 1000 140 760 150 560 Z"/>
+        <path class="pv-ink" stroke-width="5" d="M150 560 C160 420 420 345 800 335 C1200 325 1500 360 1800 405 C2200 455 2600 560 2900 700 C3150 820 3260 960 3120 1045 C2900 1095 2500 1065 2100 1045 C1800 1025 1600 1000 1400 995 L1010 985 C985 1010 980 1060 955 1092 C800 1112 500 1122 280 1092 C180 1000 140 760 150 560 Z"/>
+        <!-- Giudecca and San Giorgio -->
+        <path fill="#efe3c8" d="M60 1262 C300 1232 700 1240 1100 1265 C1150 1300 1120 1342 1050 1352 C700 1372 300 1382 80 1342 C30 1322 30 1282 60 1262Z"/>
+        <path fill="url(#pv-roofs)" d="M60 1262 C300 1232 700 1240 1100 1265 C1150 1300 1120 1342 1050 1352 C700 1372 300 1382 80 1342 C30 1322 30 1282 60 1262Z"/>
+        <path class="pv-ink" stroke-width="5" d="M60 1262 C300 1232 700 1240 1100 1265 C1150 1300 1120 1342 1050 1352 C700 1372 300 1382 80 1342 C30 1322 30 1282 60 1262Z"/>
+        <ellipse cx="1650" cy="1332" rx="160" ry="44" fill="#efe3c8"/><ellipse class="pv-ink" cx="1650" cy="1332" rx="160" ry="44" stroke-width="5"/>
+        <!-- canals: banks, then water -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke="#7a5a2f" stroke-width="44" opacity=".8" d="M1000 1090 C990 1050 975 1015 940 1002 C840 985 700 950 640 880 C590 820 620 765 720 745 C860 716 1060 722 1180 692 C1240 676 1262 645 1252 605 C1240 560 1190 532 1100 520 C1000 506 900 500 760 495 C600 490 420 497 140 535"/>
+          <path stroke="#efe3c8" stroke-width="36" d="M1000 1090 C990 1050 975 1015 940 1002 C840 985 700 950 640 880 C590 820 620 765 720 745 C860 716 1060 722 1180 692 C1240 676 1262 645 1252 605 C1240 560 1190 532 1100 520 C1000 506 900 500 760 495 C600 490 420 497 140 535"/>
+          <path stroke="url(#pv-water)" stroke-width="36" d="M1000 1090 C990 1050 975 1015 940 1002 C840 985 700 950 640 880 C590 820 620 765 720 745 C860 716 1060 722 1180 692 C1240 676 1262 645 1252 605 C1240 560 1190 532 1100 520 C1000 506 900 500 760 495 C600 490 420 497 140 535"/>
+          <g stroke="#7a5a2f" stroke-width="16" opacity=".75"><path d="M1700 420 C1720 600 1740 800 1750 985"/><path d="M2030 460 C2040 700 2050 880 2060 1040"/><path d="M520 375 C540 420 550 460 560 494"/><path d="M900 338 C892 400 886 450 882 498"/><path d="M420 1102 C415 1000 420 940 450 880"/><path d="M1500 376 C1470 480 1440 560 1410 660"/><path d="M80 1300 H1110"/></g>
+          <g stroke="#efe3c8" stroke-width="10"><path d="M1700 420 C1720 600 1740 800 1750 985"/><path d="M2030 460 C2040 700 2050 880 2060 1040"/><path d="M520 375 C540 420 550 460 560 494"/><path d="M900 338 C892 400 886 450 882 498"/><path d="M420 1102 C415 1000 420 940 450 880"/><path d="M1500 376 C1470 480 1440 560 1410 660"/><path d="M80 1300 H1110"/></g>
+        </g>
+        <!-- Arsenale enclosure with its basins -->
+        <path fill="#efe3c8" d="M2180 700 L2600 690 L2620 930 L2200 945Z"/>
+        <path fill="url(#pv-water)" d="M2220 730 L2570 722 L2584 900 L2236 912Z"/>
+        <path class="pv-ink" stroke-width="5" d="M2180 700 L2600 690 L2620 930 L2200 945Z"/>
+        <path class="pv-ink" stroke-width="3" stroke-dasharray="10 8" d="M2180 690 L2600 680"/>
+        <path class="pv-ink" stroke-width="3" d="M2240 740 V900 M2290 740 V900 M2480 735 V900 M2530 732 V898"/>
+        <g class="pv-ink" stroke-width="4"><path fill="#efe3c8" d="M2330 950V870h28v80zM2382 950V870h28v80z"/><path d="M2326 870h36M2378 870h36M2326 870v-8h8v8h10v-8h8v8M2378 870v-8h8v8h10v-8h8v8"/><path fill="#efe3c8" d="M2270 960v-40h40v40"/><path d="M2280 960v-20a10 10 0 0 1 20 0v20"/></g>
+        <text class="pv-lbl" x="2370" y="830" text-anchor="middle">ARSENAL</text>
+        <!-- Piazza, Piazzetta and the Clock Tower -->
+        <path fill="#efe3c8" d="M1150 882 L1312 872 L1318 935 L1342 935 L1350 990 L1395 992 L1390 905 L1328 905 L1320 962 L1160 970Z"/>
+        <path class="pv-ink" stroke-width="2" opacity=".5" d="M1170 900h130M1170 920h132M1172 940h132M1174 958h130"/>
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M1150 882 V850 H1280 V876"/><path d="M1158 882v-12a6 6 0 0 1 12 0v12M1176 882v-12a6 6 0 0 1 12 0v12M1194 882v-12a6 6 0 0 1 12 0v12M1212 881v-12a6 6 0 0 1 12 0v12M1230 880v-12a6 6 0 0 1 12 0v12M1248 879v-12a6 6 0 0 1 12 0v12M1150 850v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8"/><path fill="#efe3c8" d="M1284 876 V812 H1312 V872"/><path d="M1280 812h36M1290 812l8-14 8 14"/><circle cx="1298" cy="832" r="8"/></g>
+        <!-- Campanile under its timber cap -->
+        <g class="pv-ink" stroke-width="4"><path fill="#efe3c8" d="M1316 936 V700 H1352 V936Z"/><path fill="#efe3c8" d="M1312 700 V660 H1356 V700Z"/><path fill="#efe3c8" d="M1310 660 L1334 628 L1358 660Z"/><path d="M1323 692v-24M1334 692v-24M1345 692v-24" stroke-width="3"/><path d="M1324 926V712M1344 926V712" stroke-width="2"/></g>
+        <!-- Basilica domes -->
+        <g class="pv-ink" stroke-width="4"><path fill="#efe3c8" d="M1384 930 V874 H1520 V930Z"/><path fill="#efe3c8" d="M1412 846a14 14 0 0 1 28 0zM1462 846a14 14 0 0 1 28 0z"/><path fill="#efe3c8" d="M1380 876a16 16 0 0 1 32 0zM1426 864a24 24 0 0 1 48 0zM1488 876a16 16 0 0 1 32 0z"/><path d="M1450 840v-14M1396 860v-8M1504 860v-8M1426 832v-6M1476 832v-6"/></g>
+        <!-- Palazzo Ducale, basin front -->
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M1390 990 V906 H1566 V990Z"/><path d="M1390 958h176M1390 936h176M1390 906v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8"/><path stroke-width="2.6" d="M1396 985v-13a6 6 0 0 1 12 0v13 M1412 985v-13a6 6 0 0 1 12 0v13 M1428 985v-13a6 6 0 0 1 12 0v13 M1444 985v-13a6 6 0 0 1 12 0v13 M1460 985v-13a6 6 0 0 1 12 0v13 M1476 985v-13a6 6 0 0 1 12 0v13 M1492 985v-13a6 6 0 0 1 12 0v13 M1508 985v-13a6 6 0 0 1 12 0v13 M1524 985v-13a6 6 0 0 1 12 0v13 M1540 985v-13a6 6 0 0 1 12 0v13"/><path stroke-width="2" d="M1395 956v-10l4-6 4 6v10 M1405 956v-10l4-6 4 6v10 M1415 956v-10l4-6 4 6v10 M1425 956v-10l4-6 4 6v10 M1435 956v-10l4-6 4 6v10 M1445 956v-10l4-6 4 6v10 M1455 956v-10l4-6 4 6v10 M1465 956v-10l4-6 4 6v10 M1475 956v-10l4-6 4 6v10 M1485 956v-10l4-6 4 6v10 M1495 956v-10l4-6 4 6v10 M1505 956v-10l4-6 4 6v10 M1515 956v-10l4-6 4 6v10 M1525 956v-10l4-6 4 6v10 M1535 956v-10l4-6 4 6v10 M1545 956v-10l4-6 4 6v10 M1555 956v-10l4-6 4 6v10"/><path stroke-width="1.6" opacity=".7" d="M1392 912l12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12"/></g>
+        <text class="pv-lbl" x="1478" y="1030" text-anchor="middle" font-size="24">PALACIVS</text>
+        <!-- the Piazzetta columns -->
+        <g class="pv-ink" stroke-width="4"><path d="M1352 988v-56M1347 932h10M1378 990v-58M1373 932h10"/></g>
+        <!-- Rialto: timber ramps and raised central leaves -->
+        <g class="pv-ink" stroke-width="5"><path fill="#efe3c8" d="M1190 646 L1228 620 L1256 620 L1294 646 L1294 654 L1190 654Z"/><path d="M1228 620 L1236 594 M1256 620 L1248 594"/><path stroke-width="3" d="M1208 654v14M1228 654v14M1256 654v14M1276 654v14"/></g>
+        <!-- San Stae: crenellated tower without a roof, church behind -->
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M990 472 V428 H1060 V472Z"/><path d="M990 428 L1025 410 L1060 428"/><path fill="#efe3c8" d="M954 474 V400 H978 V474Z"/><path d="M954 400v-8h6v8h6v-8h6v8h6v-8"/></g>
+        <text class="pv-lbl" x="1072" y="440" font-size="24">S Stai</text>
+        <!-- Santissima Trinità precinct and the customs sheds -->
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M748 1078 V1010 H856 V1078Z"/><path fill="#efe3c8" d="M770 1040 V1018 H820 V1040Z"/><path d="M770 1018 L795 1006 L820 1018"/><path fill="#efe3c8" d="M834 1044 V994 H850 V1044Z"/><path d="M834 994 L842 980 L850 994"/><path fill="#efe3c8" d="M880 1070 V1030 H950 V1070Z"/><path d="M890 1030v40M910 1030v40M930 1030v40" stroke-width="2"/></g>
+        <text class="pv-lbl" x="742" y="1110" font-size="24">trinita</text>
+        <text class="pv-lbl" x="878" y="1018" font-size="20">DVANA DEM</text>
+        <!-- San Giorgio: church, tall pointed tower, monastery -->
+        <g class="pv-ink" stroke-width="4"><path fill="#efe3c8" d="M1540 1340 V1290 H1620 V1340Z"/><path d="M1540 1290 L1580 1266 L1620 1290"/><path fill="#efe3c8" d="M1636 1336 V1190 H1660 V1336Z"/><path fill="#efe3c8" d="M1632 1190 L1648 1130 L1664 1190Z"/><path fill="#efe3c8" d="M1676 1340 V1300 H1760 V1340Z"/><path d="M1676 1300 L1718 1282 L1760 1300"/></g>
+        <text class="pv-lbl" x="1700" y="1176" font-size="26">S. Georgii</text>
+        <!-- other bell towers across the city -->
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M700 640V560h20v80Z M2160 600V512h22v88Z M560 760V690h18v70Z M1920 820V740h20v80Z M2860 900V814h22v86Z M1040 420V350h18v70Z M1580 560V486h20v74Z M320 900V836h18v64Z"/><path fill="#efe3c8" d="M698 560l12-30 12 30Z M2158 512l13-34 13 34Z M558 690l11-26 11 26Z M1918 740l12-30 12 30Z M2858 814l13-32 13 32Z M1038 350l11-26 11 26Z M1578 486l12-28 12 28Z M318 836l11-24 11 24Z"/></g>
+        <!-- ships -->
+        <g class="pv-ink" stroke-width="3.5"><path fill="#efe3c8" d="M1187 1170 q53 22 106 0M1240 1170v-89M1204 1096L1283 1074L1247 1156Z"/><path fill="#efe3c8" d="M1903 1175 q57 23 114 0M1960 1175v-96M1921 1094L2007 1071L1968 1159Z"/><path fill="#efe3c8" d="M2572 1160 q48 20 97 0M2620 1160v-81M2587 1092L2660 1072L2627 1147Z"/><path fill="#efe3c8" d="M520 1205 q40 16 79 0M560 1205v-67M533 1149L592 1133L565 1194Z"/><path fill="#efe3c8" d="M2936 1270 q44 18 88 0M2980 1270v-74M2950 1208L3016 1190L2986 1258Z"/><path fill="#efe3c8" d="M2200 1320 q40 16 79 0M2240 1320v-67M2213 1264L2272 1248L2245 1309Z"/><path fill="#efe3c8" d="M767 1500 q53 22 106 0M820 1500v-89M784 1426L863 1404L827 1486Z"/><path fill="#efe3c8" d="M2443 1500 q57 23 114 0M2500 1500v-96M2461 1419L2547 1396L2508 1484Z"/></g>
+        <!-- pins at the proof pixels recorded in research/notes/city/woodcut-1500.md -->
+        <g class="pin" transform="translate(1242 628) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">1</text><title>1 · Ponte di Rialto · proof x 1242, y 628</title></g>
+        <g class="pin" transform="translate(1250 918) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">2</text><title>2 · Piazza San Marco · proof x 1250, y 918</title></g>
+        <g class="pin" transform="translate(1334 934) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">3</text><title>3 · Campanile di San Marco · proof x 1334, y 934</title></g>
+        <g class="pin" transform="translate(1448 899) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">4</text><title>4 · Basilica di San Marco · proof x 1448, y 899</title></g>
+        <g class="pin" transform="translate(1468 945) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">5</text><title>5 · Palazzo Ducale · proof x 1468, y 945</title></g>
+        <g class="pin" transform="translate(2313 957) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">6</text><title>6 · Arsenale · proof x 2313, y 957</title></g>
+        <g class="pin" transform="translate(1618 1318) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">7</text><title>7 · San Giorgio Maggiore · proof x 1618, y 1318</title></g>
+        <g class="pin" transform="translate(828 1017) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">8</text><title>8 · Santissima Trinità, the future Salute site · proof x 828, y 1017</title></g>
+        <g class="pin" transform="translate(967 470) scale(1.25)"><path d="M0 0C-9 -14 -26 -24 -26 -42A26 26 0 1 1 26 -42C26 -24 9 -14 0 0Z"/><text y="-31">9</text><title>9 · San Stae · proof x 967, y 470</title></g>
+      </svg>
+      <figcaption>A drawing after the print, not the print itself. Pins sit at the proof pixels the research records on the museum’s 3,400 × 1,637 proof.</figcaption>
+    </figure>
+
+    <div class="hero-body">
+      <div>
+        <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-source"/></svg>View · Source</p>
+        <h1 id="title">View of Venice</h1>
+        <p class="by"><b>Jacopo de’ Barbari</b> · 1500 · Cleveland Museum of Art</p>
+        <p class="hero-chips"><span class="rb rb--cleared"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cleared</span><span class="tag">CC0 image</span><span class="tag">Woodcut · six blocks on six sheets</span><span class="tag">Main source for 1500</span></p>
+      </div>
+      <div class="hero-acts">
+        <a class="btn btn--navy" href="https://www.clevelandart.org/art/1949.565">Open the original<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn" href="#record"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Copy citation</a>
+        <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copy link</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= What it shows ======================= -->
+<section class="sec" id="about" aria-labelledby="about-h">
+  <div class="wrap overview">
+    <div>
+      <div class="sh"><div class="sh-t"><h2 id="about-h"><span class="rule"></span>What it shows and how the research uses it</h2></div></div>
+      <div class="prose">
+        <p>The museum’s record of an impression of the 1500 woodcut’s original edition, with a CC0 image. It is the <b>main source for the 1500 edition</b> and is cited across the district notes.</p>
+        <p>The print looks over Venice from the lagoon. The museum describes the perspective as a composite of views made from several towers and tall buildings, so scale and direction change across the city. The atlas reads <b>adjacency, prominent buildings and historical open water</b> from it, and a bridge or bell tower is drawn in 1500 only where the print shows one.</p>
+        <p>The atlas print viewer is built from the museum’s uncropped master image, and every pin, bridge and tower reading is recorded in pixels of the museum’s proof, so anyone can find the same detail again.</p>
+      </div>
+      <div class="cando">
+        <div class="yes"><h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>What it can settle</h3>
+          <ul><li>That a building, bridge or open canal stood in 1500, and next to what</li><li>Silhouettes: towers, domes, ramps, crenellations</li><li>Names, from the inscriptions on the print</li></ul></div>
+        <div class="no"><h3><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>What it can’t</h3>
+          <ul><li>Measurements: the print has no scale, so heights are estimated</li><li>Colour: it is black and white, so it grades form, not colour</li><li>Roofs and ground edges hidden behind other buildings</li></ul></div>
+      </div>
+      <div class="figs" aria-label="The print in numbers">
+        <div class="fig"><b>582</b><span>names read on the print</span><small>137 canals, 101 bell towers, 100 churches and 65 Alpine peaks among them</small></div>
+        <div class="fig"><b>35</b><span>ordinary bridges drawn from it</span><small>208 more crossings held off the map, each with its reason</small></div>
+        <div class="fig"><b>92</b><span>bell towers read on it</span><small>32 drawn in 1500, 53 held</small></div>
+        <div class="fig"><b>9</b><span>places pinned on it</span><small>7 original pins and 2 readings for detailed sites</small></div>
+      </div>
+      <div class="fit">
+        <h3>How closely it fits today’s map</h3>
+        <p>Held-out checks: each control point is left out in turn, the rest fit the print to modern coordinates, and the miss is measured. The basin fits closely; the edges of the view do not.</p>
+        <div class="fitrows" role="table" aria-label="Held-out residuals by region">
+          <div class="fitrow" role="row"><b role="rowheader">Basin</b><span class="track" role="cell" title="Basin · median 26 m · largest 164 m · 5 checks"><i class="p90" style="width:10.5%"></i><i class="med" style="width:1.7%"></i></span><small role="cell">median <b>26 m</b> · largest 164 m</small></div>
+          <div class="fitrow" role="row"><b role="rowheader">East</b><span class="track" role="cell" title="East · median 233 m · largest 1,567 m · 4 checks"><i class="p90" style="width:100%"></i><i class="med" style="width:14.9%"></i></span><small role="cell">median <b>233 m</b> · largest 1,567 m</small></div>
+          <div class="fitrow" role="row"><b role="rowheader">West</b><span class="track" role="cell" title="West · median 466 m · largest 665 m · 5 checks"><i class="p90" style="width:42.4%"></i><i class="med" style="width:29.7%"></i></span><small role="cell">median <b>466 m</b> · largest 665 m</small></div>
+        </div>
+        <p class="fitkey"><span><i style="background:var(--navy)"></i>Median miss</span><span><i style="background:#cfdbe8"></i>Largest miss</span><span>Scale 0 to 1,567 m</span></p>
+      </div>
+    </div>
+
+    <aside class="record" id="record" aria-label="Record">
+      <div class="rec-wrap">
+        <h3>Record</h3>
+        <dl class="rec">
+          <dt>Creator</dt><dd>Jacopo de’ Barbari<small>Published by Anton Kolb</small></dd>
+          <dt>Date</dt><dd>1500<small>1500, first state</small></dd>
+          <dt>Holder</dt><dd>Cleveland Museum of Art<small>Purchase from the J. H. Wade Fund</small></dd>
+          <dt>Type</dt><dd>View<small>Composite bird’s-eye view</small></dd>
+          <dt>Reuse</dt><dd><span class="rb rb--cleared"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Cleared</span><small>Open Access, CC0 1.0</small></dd>
+          <dt>Link</dt><dd><a href="https://www.clevelandart.org/art/1949.565">clevelandart.org/art/1949.565<svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a></dd>
+          <dt>Accession no.</dt><dd><code>1949.565</code></dd>
+        </dl>
+      </div>
+      <div class="cite">
+        <h3 style="margin-bottom:8px">Cite this source</h3>
+        <p>Jacopo de’ Barbari, <i>View of Venice</i>, published by Anton Kolb, 1500. Woodcut from six blocks on six sheets of paper. The Cleveland Museum of Art, Purchase from the J. H. Wade Fund, 1949.565.</p>
+        <a class="btn" href="#"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy citation</a>
+      </div>
+      <div>
+        <h3>Other records of the same print</h3>
+        <ul class="related">
+          <li><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span><span><b>Master TIFF, 31,686 × 15,253</b><small>Builds the atlas print viewer</small></span><span class="rb rb--cleared">Cleared</span></li>
+          <li><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span><span><b>Proof, 3,400 × 1,637</b><small>Every pin is measured in its pixels</small></span><span class="rb rb--cleared">Cleared</span></li>
+          <li><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></span><span><b>Open Access record</b><small>CC0 status and credit line</small></span><span class="rb rb--cleared">Cleared</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= Used for ======================= -->
+<section class="sec" id="used" aria-labelledby="used-h">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><h2 id="used-h"><span class="rule"></span>Used for <span class="n">14 of 14 dates</span></h2><p>The map’s research cites this print at every date. In 1500 it is the date the print was made and the edition’s main source. For the other dates, the notes compare what stood before and after with it.</p></div></div>
+    <div class="film-scroll">
+      <div class="film">
+        <a class="fchip" href="#" title="421 · legendary"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-lagoon"/></svg></span><b>421</b><small>legendary</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-lagoon"/></svg></span><b>c. 540</b><small>Ports and tidal banks</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-settle"/></svg></span><b>c. 700</b><small>Reclaiming ground</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-settle"/></svg></span><b>c. 840</b><small>The ducal seat</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-medieval"/></svg></span><b>c. 1200</b><small>Romanesque city</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-medieval"/></svg></span><b>c. 1346</b><small>Gothic city</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip fchip--made" href="6-area-san-marco-1500.html" title="1500 · Bird’s-eye print · made this year"><span class="flag">Made</span><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-woodcut"/></svg></span><b>1500</b><small>Bird’s-eye print</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-plan"/></svg></span><b>c. 1729</b><small>Ughi</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-cadastre"/></svg></span><b>1846</b><small>Pianta della R. città</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-cadastre"/></svg></span><b>c. 1863</b><small>Ettling</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-plan2"/></svg></span><b>c. 1886</b><small>Wagner &amp; Debes</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-plan2"/></svg></span><b>1913</b><small>Baedeker</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-photo"/></svg></span><b>1997</b><small>Landsat 5</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+        <a class="fchip" href="#"><span class="ci"><svg viewBox="0 0 64 44" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#t-today"/></svg></span><b>Today</b><small>Modern map</small><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></a>
+      </div>
+      <div class="eras" aria-hidden="true"><span style="grid-column:span 4"><b>Lagoon</b>421–c. 840</span><span style="grid-column:span 2"><b>Medieval city</b></span><span style="grid-column:span 2"><b>Republic</b></span><span style="grid-column:span 6"><b>Modern</b>1846–Today</span></div>
+    </div>
+    <p class="used-cap"><span><i style="background:var(--brick)"></i>Made this year · main source</span><span><i style="background:var(--rose);box-shadow:inset 0 0 0 1px #f3d3d5"></i>Cited for this date</span></p>
+
+    <div class="areas">
+      <div class="amap">
+        <svg viewBox="320 130 690 440" role="img" aria-label="The seven city areas, all of which the print is used for">
+          <rect x="320" y="130" width="690" height="440" fill="#d7e9ea"/>
+          <path class="land on" d="M404.8,297.5L383.5,275.5L392.9,241.7L430.8,216.4L460.5,186.0L504.3,165.7L549.3,148.8L590.8,155.6L629.9,177.6L661.9,197.8L691.6,218.1L650.1,297.5L611.0,294.1L594.4,277.2L575.4,258.6L556.5,246.8L531.6,236.7L496.0,248.5L460.5,263.7L430.8,280.6Z"><title>Cannaregio</title></path>
+          <path class="land on" d="M691.6,218.1L729.5,240.1L765.0,257.0L800.6,272.2L839.7,282.3L875.2,295.8L900.1,321.1L919.1,354.9L934.5,385.3L961.7,405.6L985.4,422.5L990.2,449.5L961.7,468.1L919.1,474.9L881.2,464.7L845.6,441.1L807.7,420.8L769.8,407.3L729.5,397.2L693.9,392.1L675.0,393.8L679.7,338.0L650.1,297.5Z"><title>Castello</title></path>
+          <path class="land on" d="M650.1,297.5L679.7,338.0L675.0,393.8L658.4,402.2L641.8,409.0L634.7,422.5L596.7,431.0L561.2,429.3L531.6,419.1L516.2,397.2L529.2,376.9L555.3,365.1L584.9,351.6L608.6,338.0L620.4,316.1L611.0,294.1Z"><title>San Marco</title></path>
+          <path class="land on" d="M689.2,452.9L721.2,449.5L741.3,464.7L733.0,486.7L701.0,486.7L684.4,469.8Z"><title>San Marco · San Giorgio Maggiore</title></path>
+          <path class="land on" d="M404.8,297.5L430.8,280.6L460.5,263.7L496.0,248.5L531.6,236.7L556.5,246.8L575.4,258.6L543.4,292.4L504.3,317.8L472.3,338.0L419.0,341.4L345.5,343.1L371.6,317.8Z"><title>Santa Croce</title></path>
+          <path class="land on" d="M575.4,258.6L594.4,277.2L611.0,294.1L620.4,316.1L608.6,338.0L584.9,351.6L555.3,365.1L529.2,376.9L492.5,358.3L472.3,338.0L504.3,317.8L543.4,292.4Z"><title>San Polo</title></path>
+          <path class="land on" d="M529.2,376.9L516.2,397.2L531.6,419.1L561.2,429.3L596.7,431.0L634.7,422.5L629.9,439.4L608.6,451.2L573.1,461.4L537.5,466.4L502.0,464.7L466.4,458.0L430.8,451.2L397.7,442.8L369.2,425.9L347.9,398.9L338.4,368.4L345.5,343.1L419.0,341.4L472.3,338.0L492.5,358.3Z"><title>Dorsoduro</title></path>
+          <path class="land on" d="M359.7,490.1L430.8,479.9L502.0,478.3L573.1,483.3L644.1,493.5L682.1,507.0L675.0,528.9L608.6,540.8L537.5,549.2L466.4,549.2L395.3,537.4L355.0,513.7Z"><title>Giudecca</title></path>
+          <path class="gc" d="M404.8,297.5L430.8,280.6L460.5,263.7L496.0,248.5L531.6,236.7L556.5,246.8L575.4,258.6L594.4,277.2L611.0,294.1L620.4,316.1L608.6,338.0L584.9,351.6L555.3,365.1L529.2,376.9L516.2,397.2L531.6,419.1L561.2,429.3L596.7,431.0L634.7,422.5"/>
+          <text class="lbl" x="560" y="205">Cannaregio</text><text class="lbl" x="800" y="370">Castello</text><text class="lbl" x="606" y="390">San Marco</text><text class="lbl" x="552" y="318">San Polo</text><text class="lbl" x="430" y="300">Santa Croce</text><text class="lbl" x="470" y="425">Dorsoduro</text><text class="lbl" x="520" y="522">Giudecca</text>
+        </svg>
+      </div>
+      <div class="alist">
+        <h3>Areas it covers</h3>
+        <p>All seven city areas, and the three lagoon areas whose notes compare their islands with it.</p>
+        <div class="apills"><a class="apill" href="#"><i></i>Cannaregio</a><a class="apill" href="#"><i></i>Castello</a><a class="apill" href="#"><i></i>Dorsoduro</a><a class="apill" href="#"><i></i>Giudecca</a><a class="apill apill--here" href="6-area-san-marco-1500.html"><i style="background:var(--brick)"></i>San Marco · 1500</a><a class="apill" href="#"><i></i>San Polo</a><a class="apill" href="#"><i></i>Santa Croce</a></div>
+        <div class="apills" style="margin-top:8px"><a class="apill apill--lagoon" href="#"><i></i>Northern lagoon</a><a class="apill apill--lagoon" href="#"><i></i>Rivoalto and Olivolo</a><a class="apill apill--lagoon" href="#"><i></i>Lido and mainland edge</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= Places it shows ======================= -->
+<section class="sec" id="places" aria-labelledby="places-h">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><h2 id="places-h"><span class="rule"></span>Places it shows <span class="n">9 pinned</span></h2><p>The numbers match the pins on the drawing above. Each card gives the detail read on the print and, where the place has its own record, the 1500 grade of its six attributes: position, footprint, height, roof, appearance and date.</p></div>
+      <p class="grades-key"><span><i class="gr gr--a">A</i>measured</span><span><i class="gr gr--b">B</i>depicted</span><span><i class="gr gr--c">C</i>inferred</span><span><i class="gr gr--d">D</i>placeholder</span><span><i class="gr gr--n">N</i>not applicable</span></p></div>
+    <div class="pgrid">
+      <a class="pcard pcard--lead" href="3-rialto.html">
+        <span class="pimg"><svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-rialto-wide"/></svg><span class="pnum">1</span><span class="px">x 1242 · y 628</span></span>
+        <span>
+          <h3>Ponte di Rialto</h3>
+          <p class="pa">San Polo and San Marco · Timber ramps and lifting leaves</p>
+          <p class="read">Centre of the timber crossing with the raised central leaves over the Grand Canal. In the woodcut, sloping ramps lead to the central span of a timber bridge.</p>
+          <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof B · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span>1500 record</span>
+          <span class="lead-go">Open the place page<svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+        </span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-piazza"/></svg><span class="pnum">2</span><span class="px">x 1250 · y 918</span></span>
+        <h3>Piazza San Marco</h3><p class="pa">San Marco · Clock Tower, central body</p>
+        <p class="read">Open paved square west of the campanile. The print shows the new Clock Tower with a dial above the Merceria arch.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span>Clock Tower record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-campanile"/></svg><span class="pnum">3</span><span class="px">x 1334 · y 934</span></span>
+        <h3>Campanile di San Marco</h3><p class="pa">San Marco · Earlier tower with temporary timber cap</p>
+        <p class="read">Foot of the detached bell tower, read for its shaft, belfry and the cap it had in 1500.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof B · Appearance B · Date C"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i><i class="gr gr--c">C</i></span>1500 record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-basilica"/></svg><span class="pnum">4</span><span class="px">x 1448 · y 899</span></span>
+        <h3>Basilica di San Marco</h3><p class="pa">San Marco</p>
+        <p class="read">Dome group behind the ducal palace.</p>
+        <span class="pfoot">Pinned on the print · no separate 1500 record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-ducale"/></svg><span class="pnum">5</span><span class="px">x 1468 · y 945</span></span>
+        <h3>Palazzo Ducale</h3><p class="pa">San Marco · Basin front labelled PALACIVS</p>
+        <p class="read">Arcaded waterfront façade below the basilica domes: a pointed arcade, a traceried loggia above and an upper wall with Gothic windows.</p>
+        <span class="pfoot">Reviewed on its own record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-arsenale"/></svg><span class="pnum">6</span><span class="px">x 2313 · y 957</span></span>
+        <h3>Arsenale</h3><p class="pa">Castello · Porta Magna and the two water-gate towers</p>
+        <p class="read">Monumental land entrance alongside the twin water-gate towers below the inscription ARSENAL.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span>1500 record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-giorgio"/></svg><span class="pnum">7</span><span class="px">x 1618 · y 1318</span></span>
+        <h3>San Giorgio Maggiore</h3><p class="pa">San Marco · Modern proxy for the earlier complex</p>
+        <p class="read">Monastic complex around the tower inscribed S. Georgii, across the basin: steep roofs, a tall pointed bell tower and walled gardens.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint D · Height D · Roof D · Appearance D · Date C"><i class="gr gr--c">C</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--c">C</i></span>1500 record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-trinita"/></svg><span class="pnum">8</span><span class="px">x 828 · y 1017</span></span>
+        <h3>Santissima Trinità</h3><p class="pa">Dorsoduro · the future Salute site</p>
+        <p class="read">Lower-case inscription <i>trinita</i> on the Grand Canal front of a walled precinct, between the Rio della Salute and the customs sheds below DVANA DEM.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance C · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i></span>1500 record</span>
+      </a>
+      <a class="pcard" href="#">
+        <span class="pimg"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-stae"/></svg><span class="pnum">9</span><span class="px">x 967 · y 470</span></span>
+        <h3>San Stae</h3><p class="pa">Santa Croce · Earlier church with its nave parallel to the canal</p>
+        <p class="read">Inscription <i>S Stai</i> on either side of a crenellated tower without a roof, beside the salizada on the Santa Croce bank of the Grand Canal.</p>
+        <span class="pfoot"><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance C · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i></span>1500 record</span>
+      </a>
+    </div>
+    <p class="markers"><svg class="icon" aria-hidden="true" style="width:16px;height:16px;color:var(--brick)"><use href="#i-pin"/></svg>Also marked on the atlas print: <a class="atag" href="#">Frari</a><a class="atag" href="#">Santi Giovanni e Paolo</a><a class="atag" href="#">San Pietro di Castello</a></p>
+  </div>
+</section>
+
+<!-- ======================= Map records ======================= -->
+<section class="sec" id="records" aria-labelledby="records-h">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><h2 id="records-h"><span class="rule"></span>Map records citing this source <span class="n">47</span></h2><p>Each record is one feature at one date. The rows below are the attributes this print supports, with their grade and what the research read.</p></div></div>
+    <div class="recs">
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-rialto"/></svg></span><div><h3><a href="3-rialto.html">Ponte di Rialto</a></h3><p>Timber ramps and lifting leaves · San Polo · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof B · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span></header>
+        <ul>
+          <li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>In the woodcut, sloping ramps lead to the central span of a timber bridge over the Grand Canal.<code>x 1242, y 628</code></span></li>
+          <li><b>Appearance</b><span class="gr gr--b" title="B · depicted">B</span><span>The raised leaves and ramps follow de’ Barbari’s and Carpaccio’s views.</span></li>
+          <li><b>Height</b><span class="gr gr--c" title="C · inferred">C</span><span>No source measures the timber bridge. The 7 m deck and the ramps rising to 4.7 m are estimated from unscaled views.</span></li>
+        </ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-piazza"/></svg></span><div><h3><a href="#">Piazza San Marco</a></h3><p>Clock Tower, central body · San Marco · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span></header>
+        <ul>
+          <li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>Marin Sanudo records the unveiling on 1 February 1499. The woodcut shows the central tower with a dial above the Merceria arch.</span></li>
+          <li><b>Appearance</b><span class="gr gr--b" title="B · depicted">B</span><span>An open arch and a schematic astronomical dial face the Piazza. The dial colours are indicative.</span></li>
+        </ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-campanile"/></svg></span><div><h3><a href="#">Campanile di San Marco</a></h3><p>Earlier tower with temporary timber cap · San Marco · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof B · Appearance B · Date C"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i><i class="gr gr--c">C</i></span></header>
+        <ul>
+          <li><b>Roof</b><span class="gr gr--b" title="B · depicted">B</span><span>The first-state woodcut shows the tower under its interim timber cap, which the model draws. The cap’s profile and the belfry details are simplified.</span></li>
+          <li><b>Height</b><span class="gr gr--c" title="C · inferred">C</span><span>The tower reuses the mesh of its 1912 successor, so its height is unverified.</span></li>
+        </ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-arsenale"/></svg></span><div><h3><a href="#">Arsenale</a></h3><p>Porta Magna and the two water-gate towers · Castello · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance B · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i><i class="gr gr--b">B</i></span></header>
+        <ul>
+          <li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>The gateway ensemble is depicted, and the print identifies both entrances.<code>x 2313, y 957</code></span></li>
+          <li><b>Appearance</b><span class="gr gr--b" title="B · depicted">B</span><span>Tower rooflines, crenellations and monuments still need checking against drawings and works records.</span></li>
+        </ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-stae"/></svg></span><div><h3><a href="#">San Stae</a></h3><p>Earlier church with its nave parallel to the canal · Santa Croce · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance C · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i></span></header>
+        <ul><li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>The woodcut labels S. Stai beside a crenellated tower without a roof, with the church behind it, which dates both to 1500. Their dimensions are not measured.<code>x 967, y 470</code></span></li></ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-trinita"/></svg></span><div><h3><a href="#">Santa Maria della Salute</a></h3><p>Santissima Trinità precinct before the votive church · Dorsoduro · 1500</p></div><span class="gstrip" title="Position C · Footprint C · Height C · Roof C · Appearance C · Date B"><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--c">C</i><i class="gr gr--b">B</i></span></header>
+        <ul><li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>The woodcut labels the Santissima Trinità precinct on its Grand Canal front, which dates it to 1500. The eighteenth-century history dates the demolition of its church, monastery and scuola to 1631.<code>x 828, y 1017</code></span></li></ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-giorgio"/></svg></span><div><h3><a href="#">San Giorgio Maggiore</a></h3><p>Modern proxy for the earlier complex · San Marco · 1500</p></div><span class="gstrip" title="Position C · Footprint D · Height D · Roof D · Appearance D · Date C"><i class="gr gr--c">C</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--d">D</i><i class="gr gr--c">C</i></span></header>
+        <ul><li><b>Footprint</b><span class="gr gr--d" title="D · placeholder">D</span><span>The woodcut shows the earlier church, tower and monastery, but their footprints and heights are unresolved. Modern outlines stand in for them.</span></li></ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-paglia"/></svg></span><div><h3><a href="#">Ponte della Paglia</a></h3><p>Ordinary bridge · San Marco · 1500</p></div></header>
+        <ul>
+          <li><b>Material</b><span class="gr gr--b" title="B · depicted">B</span><span>A masonry arch with an eastern abutment of coursed stone and balustrades along its deck and ramps.<code>x 1520, y 978</code></span></li>
+          <li><b>Date</b><span class="gr gr--b" title="B · depicted">B</span><span>The woodcut draws a bridge at this crossing, at the proof pixel recorded.</span></li>
+        </ul>
+      </article>
+      <article class="rg">
+        <header><span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-channel"/></svg></span><div><h3><a href="#">Ponte dell’Accademia</a></h3><p>Open channel before the first bridge · Dorsoduro · 1500</p></div></header>
+        <ul>
+          <li><b>Height</b><span class="gr gr--n" title="N · not applicable">N</span><span>The structure is absent in this edition, and the open channel has no height or roof.</span></li>
+          <li><b>Roof</b><span class="gr gr--n" title="N · not applicable">N</span><span>The structure is absent in this edition, and the open channel has no height or roof.</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="recs-foot"><span class="list-meta" style="font-size:.84rem;color:var(--muted)">Showing 9 places of the records that cite this print</span><a class="btn btn--soft" href="#">Show all 47 map records</a></div>
+  </div>
+</section>
+
+<!-- ======================= Notes and data ======================= -->
+<section class="sec" id="cited" aria-labelledby="cited-h">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><h2 id="cited-h"><span class="rule"></span>Notes and data that cite it <span class="n">53</span></h2><p>Every file in the research that links to this print.</p></div>
+      <nav class="ftabs" aria-label="Filter by kind"><a href="#" aria-pressed="true">All <em>53</em></a><a href="#">Notes <em>17</em></a><a href="#">Data files <em>28</em></a><a href="#">Code <em>8</em></a></nav></div>
+    <a class="feature" href="7-note.html">
+      <span class="th"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#p-woodcut"/></svg></span>
+      <span>
+        <span class="k">The note about this print</span>
+        <h3>1500 · View of Venice</h3>
+        <p>How the print was released into the atlas from the museum’s master image, where each pin sits on the proof and how the modern locator estimates the view’s bearing (about 347°) and pitch (about 52°).</p>
+        <span class="meta"><code>research/notes/city/woodcut-1500.md</code><span class="date-pill">1500</span><span class="rb rb--licence">CC BY 4.0</span><span>5 sources</span></span>
+      </span>
+    </a>
+    <div class="flist">
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>Geographic checks on the 1500 woodcut</b><code>research/notes/city/woodcut-1500-alignment.md</code><span class="tags"><span class="date-pill">1500</span><small>Note · 9 sources</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>Ordinary bridges in 1500</b><code>research/notes/city/bridges-1500.md</code><span class="tags"><span class="date-pill">1500</span><small>Note · 7 areas</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>Landmark models</b><code>research/notes/city/city-landmarks.md</code><span class="tags"><span class="date-pill">c. 1200–Today</span><small>Note</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>What Venice looked like at each date</b><code>research/notes/city/period-appearance.md</code><span class="tags"><span class="date-pill">All 14 dates</span><small>Note · 91 sources</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>San Marco GIS candidates</b><code>research/notes/districts/san-marco.md</code><span class="tags"><span class="date-pill">1500–Today</span><span class="atag">San Marco</span><small>20 sources</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg></span><span><b>The lagoon before 1500</b><code>research/notes/early/early-lagoon.md</code><span class="tags"><span class="date-pill">421–c. 1346</span><small>Note · 4 areas</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></span><span><b>Clock Tower in 1500 and San Giorgio Maggiore in 1997</b><code>research/data/district-work/san-marco-1500-1997.json</code><span class="tags"><span class="date-pill">1500</span><span class="date-pill">1997</span><small>Data file · ODbL 1.0 · 16 sources</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></span><span><b>Lost buildings of Piazza San Marco</b><code>research/data/period-city/san-marco-lost-buildings.json</code><span class="tags"><span class="date-pill">1500</span><span class="date-pill">c. 1729</span><small>Data file · 19 sources</small></span></span></a>
+      <a class="frow" href="7-note.html"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></span><span><b>Early domestic façade groups, 1500 and c. 1729</b><code>research/data/early-domestic-facades.json</code><span class="tags"><span class="date-pill">1500</span><span class="date-pill">c. 1729</span><small>Data file · 6 areas</small></span></span></a>
+      <a class="frow" href="#"><span class="ti"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><span><b>Atlas print viewer</b><code>src/print.js</code><span class="tags"><small>Code · credits the print as CC0</small></span></span></a>
+    </div>
+    <div class="recs-foot"><span style="font-size:.84rem;color:var(--muted)">17 notes · 28 data files · 8 code files</span><a class="btn btn--soft" href="2-directory.html">Show all 53 in the directory</a></div>
+  </div>
+</section>
+
+<!-- ======================= Open questions ======================= -->
+<section class="sec" id="questions" aria-labelledby="questions-h">
+  <div class="wrap">
+    <div class="sh"><div class="sh-t"><h2 id="questions-h"><span class="rule"></span>Open questions that mention it <span class="n">35</span></h2><p>What the print leaves unsettled. Each question says what would settle it, so if you hold the answer, start here.</p></div></div>
+    <nav class="qfilters" aria-label="Filter by question type"><a class="qf" href="#" aria-pressed="true"><b>All</b> 35</a><a class="qf" href="#"><i class="qd qd--source"></i>Needs a source <b>28</b></a><a class="qf" href="#"><i class="qd qd--contested"></i>Contested reading <b>6</b></a><a class="qf" href="#"><i class="qd qd--archive"></i>Waiting on an archive <b>1</b></a><a class="qf" href="#" aria-disabled="true"><i class="qd qd--rights"></i>On hold for rights <b>0</b></a></nav>
+    <div class="qgrid">
+      <article class="q q--contested">
+        <div class="q-head"><span class="qs qs--contested">Contested reading</span><a class="aetag" href="6-area-san-marco-1500.html">San Marco · 1500</a></div>
+        <p class="q-text">The woodcut draws one arch on the Rio de San Luca beside San Paternian, where two present-day bridges stand 17 m apart, and an arch north of the Basilica that cannot be matched to one of the crossings behind San Marco.</p>
+        <p class="q-settle"><b>What would settle it</b>A reading of these crossings on the museum’s full-resolution TIFF, or a dated record of the bridges of San Paternian, la Cortesia, Barcaroli and Piscina before 1500.</p>
+        <div class="q-foot"><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Ordinary bridges in 1500</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+      <article class="q q--archive">
+        <div class="q-head"><span class="qs qs--archive">Waiting on an archive</span><a class="ptag" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Malamocco</a></div>
+        <p class="q-text">No dated depiction of the Lido around 1500 or 1729 was read. The woodcut proof in the repository ends at Sant’Elena.</p>
+        <p class="q-settle"><b>What would settle it</b>Sabbadino’s lagoon drawings, Gallo’s 1559 drawing and the Napoleonic maps of the island communes, read and dated.</p>
+        <div class="q-foot"><span class="q-holder"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span><b>Holder</b>Archivio di Stato di Venezia</span></span><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Lido source register, 1500 to Today</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+      <article class="q q--source">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><a class="aetag" href="6-area-san-marco-1500.html">San Marco · 1500</a><a class="ptag" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>San Giorgio Maggiore</a></div>
+        <p class="q-text">The woodcut shows the San Giorgio monastery before Palladio’s works, with steep roofs, a tall pointed bell tower and walled gardens, but foreground buildings obscure its ground edges.</p>
+        <p class="q-settle"><b>What would settle it</b>A dated plan of the complex before the works of the 1560s.</p>
+        <div class="q-foot"><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>San Marco GIS candidates</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+      <article class="q q--contested">
+        <div class="q-head"><span class="qs qs--contested">Contested reading</span><a class="aetag" href="6-area-san-marco-1500.html">San Marco · 1500</a></div>
+        <p class="q-text">The only spired tower on the Grand Canal’s east bank opposite the Carità has the inscription <i>s. samuel</i> just north of it, so the reading does not settle whether it is San Vidal’s or San Samuele’s.</p>
+        <p class="q-settle"><b>What would settle it</b>A dated view or plan that labels the towers of San Vidal and San Samuele, or a dated record of San Vidal’s present tower.</p>
+        <div class="q-foot"><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Bell towers on the 1500 woodcut</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+      <article class="q q--source">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><a class="aetag" href="#">Santa Croce · 1500</a></div>
+        <p class="q-text">The western regional fit of the 1500 woodcut has a P90 of 665 m, and the registration of Santa Croce’s ordinary rows is still open.</p>
+        <p class="q-settle"><b>What would settle it</b>Verified local anchors for the woodcut in Santa Croce.</p>
+        <div class="q-foot"><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Block groups for 1500 and c. 1729</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+      <article class="q q--source">
+        <div class="q-head"><span class="qs qs--source">Needs a source</span><a class="aetag" href="#">Cannaregio · 1500</a><a class="ptag" href="#"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Ponte delle Guglie</a></div>
+        <p class="q-text">The woodcut shows the timber Guglie crossing on four rows of piles, but the mechanism of its central deck and the bridge’s dimensions remain uncertain.</p>
+        <p class="q-settle"><b>What would settle it</b>A dated description or drawing of the timber bridge before the stone arch of 1580.</p>
+        <div class="q-foot"><a class="citation" href="7-note.html"><svg class="icon" aria-hidden="true"><use href="#i-note"/></svg><span>Landmark models</span><span class="go"><svg class="icon" aria-hidden="true"><use href="#i-arrow-r"/></svg></span></a></div>
+      </article>
+    </div>
+    <div class="qmore"><a class="btn btn--soft" href="2-directory.html">Show all 35 questions</a></div>
+  </div>
+</section>
+
+<!-- ======================= Discussion and call to action ======================= -->
+<section class="sec" id="discussion" aria-labelledby="discussion-h">
+  <div class="wrap talk">
+    <div>
+      <div class="dhead"><h2 id="discussion-h"><span class="rule"></span>Discussion <span class="n">2</span></h2><a class="btn btn--brick" href="3-rialto.html#discussion"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Start a discussion</a></div>
+      <a class="thread" href="3-rialto.html#discussion">
+        <span class="ttype ttype--correction"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Correction</span>
+        <span class="tt">The arch beside San Paternian may be the Ponte de la Cortesia, not San Paternian</span>
+        <span class="tmeta"><span class="who"><span class="av">MT</span>Marco T.</span><span>3 Dec 2026</span><span class="replies"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>2 replies</span></span>
+        <span class="tstat tstat--open">Open</span>
+      </a>
+      <a class="thread" href="3-rialto.html#discussion">
+        <span class="ttype ttype--question"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Question</span>
+        <span class="tt">Is the Cleveland impression the first edition, with the campanile under its timber cap?</span>
+        <span class="tmeta"><span class="who"><span class="av">GR</span>Giulia R.</span><span>28 Nov 2026</span><span class="replies"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>1 reply from the <span class="team">Research team</span></span></span>
+        <span class="tstat tstat--answered"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Answered</span>
+      </a>
+      <div class="dfoot"><p><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="#">Sign in with your email</a> to post. We send a one-time link.</span></p></div>
+    </div>
+    <aside class="cta" aria-labelledby="cta-h">
+      <p class="k">Read it differently?</p>
+      <h2 id="cta-h">Suggest a correction to this source</h2>
+      <p>Know a better impression, a date or a reading we have missed? Send it with your source. The research team checks every submission.</p>
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Point to the proof pixel or the detail you mean</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Each submission shows its status as it is checked</li>
+      </ul>
+      <a class="btn btn--brick" href="3-rialto.html#submit"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Suggest a correction</a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>VeniceXplorer · Venice Over Time · Research directory</span>
+    <nav aria-label="Footer"><a href="1-map.html">The map</a><a href="2-directory.html">Directory</a><a href="#">Rights</a><a href="mailto:contact@venicexplorer.com">contact@venicexplorer.com</a></nav>
+  </div>
+</footer>
+</body>
+</html>
