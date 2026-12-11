@@ -1,0 +1,35 @@
+[
+  {
+    "url": "https://openlibrary.org/books/OL1771801M",
+    "title": "La città degli ebrei, 1991 edition (OL1771801M)",
+    "holder": "Open Library",
+    "type": "archive",
+    "rights": "unverified",
+    "note": {
+      "en": "Bibliographic record for the Concina, Camerino and Calabi study. Catalogue only.",
+      "it": "Scheda bibliografica dello studio di Concina, Camerino e Calabi."
+    }
+  },
+  {
+    "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:4326&bbox=12.3137,45.4437,12.3216,45.4493&width=950&height=950&format=image/png&layers=OI.ORTOIMMAGINI.1994.32&styles=",
+    "title": "Western Cannaregio, MASE 1994-series orthophoto crop",
+    "holder": "MASE, Geoportale Nazionale",
+    "type": "photo",
+    "rights": "unverified",
+    "note": {
+      "en": "View-only comparison of the shoreline by the ex-Saffa site. No image redistributed.",
+      "it": "Confronto visivo del bordo lagunare presso l’ex Saffa. Immagine non ridistribuita."
+    }
+  },
+  {
+    "url": "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&version=1.1.1&request=GetMap&srs=EPSG:4326&bbox=12.3137,45.4437,12.3216,45.4493&width=950&height=950&format=image/png&layers=OI.ORTOIMMAGINI.2012.32&styles=",
+    "title": "Western Cannaregio, MASE 2012-series orthophoto crop",
+    "holder": "MASE, Geoportale Nazionale",
+    "type": "photo",
+    "rights": "unverified",
+    "note": {
+      "en": "View-only comparison of the later ex-Saffa roofs at matching extent.",
+      "it": "Confronto visivo dei tetti successivi dell’ex Saffa nella stessa inquadratura."
+    }
+  }
+]
