@@ -10281,13 +10281,13 @@
         45.430232
       ],
       "first": {
-        "year": 1890,
-        "bound": "in",
-        "source": "https://www.conoscerevenezia.it/?p=118890",
-        "grade": "C",
+        "year": 1996,
+        "bound": "by",
+        "source": "mase-orthophoto-1994-1998",
+        "grade": "B",
         "reading": {
-          "en": "The compiled list of Venetian iron bridges dates this iron bridge to 1890, by the firm of Angelo Del Moschin. It is a secondary compilation, so the date is graded C. Ughi's plan of c. 1729 draws no bridge here.",
-          "it": "L’elenco dei ponti in ferro di Venezia data questo ponte in ferro al 1890, opera della ditta Angelo Del Moschin. È una compilazione secondaria, per cui la data è di grado C. La pianta di Ughi del 1729 circa non vi disegna alcun ponte."
+          "en": "The August 1996 orthophoto shows the deck across the Rio dei Giardini on the present outline. The compiled list of Venetian iron bridges dates the iron bridge to 1890, by the firm of Angelo Del Moschin, and its form keeps that year. The 1913 surface puts the canal 25–30 m west of this crossing (gap bridges-castello-paludo-parade-ground-surface), so the bridge is held in 1913 and drawn from the 1996 frame until the surface is corrected; the date then returns to 1890.",
+          "it": "L’ortofoto dell’agosto 1996 mostra l’impalcato sul rio dei Giardini sulla sagoma attuale. L’elenco dei ponti in ferro di Venezia data il ponte in ferro al 1890, opera della ditta Angelo Del Moschin, e la sua forma conserva quell’anno. La superficie del 1913 colloca il rio 25–30 m a ovest di questo attraversamento (lacuna bridges-castello-paludo-parade-ground-surface), per cui il ponte resta sospeso nel 1913 ed è disegnato dalla ripresa del 1996 finché la superficie non sarà corretta; la data tornerà allora al 1890."
         }
       },
       "last": null,
@@ -10317,10 +10317,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "A",
           "reason": {
-            "en": "Carried back from the present-day outline at the crossing the dated record names.",
-            "it": "Riportata indietro dalla sagoma attuale all’attraversamento che il documento datato nomina."
+            "en": "The August 1996 orthophoto, the nearest dated aerial to 1997, shows the crossing where the present-day outline lies.",
+            "it": "L’ortofoto dell’agosto 1996, la ripresa datata più vicina al 1997, mostra l’attraversamento dove si trova la sagoma attuale."
           }
         },
         "footprint": {
@@ -10359,10 +10359,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
+            "en": "Dated by a plan, survey, orthophoto or inscription of known date that shows the crossing.",
+            "it": "Datato da una pianta, un rilievo, un’ortofoto o un’iscrizione di data nota che mostra l’attraversamento."
           }
         }
       }
@@ -11296,6 +11296,21 @@
         "en": "Ughi draws light bars across the reach of the Rio de Sant'Antonin east of the church, filled in 1802–05 as the Salizada Sant'Antonin and the Salizada del Pignater (event rio-de-sant-antonin-fill). The 1808 survey already maps the street, so it gives no outline over the water, and the event list carries no way geometry for this fill. The crossings stood in c. 1729 but are held without an outline.",
         "it": "Ughi disegna sottili tratti attraverso il tratto del rio de Sant’Antonin a est della chiesa, interrato nel 1802–05 come salizada Sant’Antonin e salizada del Pignater (evento rio-de-sant-antonin-fill). Il rilievo del 1808 vi mappa già la strada, per cui non dà sagoma sopra l’acqua, e l’elenco degli eventi non registra geometrie di vie per questo interramento. Gli attraversamenti esistevano nel 1729 circa ma restano sospesi senza sagoma."
       }
+    },
+    {
+      "id": "castello-ponte-del-paludo",
+      "name": "Ponte del Paludo o di Sacca Sant'Elena",
+      "editions": [
+        "1913"
+      ],
+      "reason": "ambiguous",
+      "note": {
+        "en": "The iron bridge of 1890 stood in 1913, but the 1913 dated surface santelena-parade-ground puts the Rio dei Giardini 25–30 m west of this crossing and paints ground under its present outline, so a deck drawn here would stand on paving. It is held in 1913 until the surface is corrected (gap bridges-castello-paludo-parade-ground-surface).",
+        "it": "Il ponte in ferro del 1890 esisteva nel 1913, ma la superficie datata santelena-parade-ground del 1913 colloca il rio dei Giardini 25–30 m a ovest di questo attraversamento e dipinge terreno sotto la sua sagoma attuale, per cui un impalcato disegnato qui poggerebbe sul selciato. Resta sospeso nel 1913 finché la superficie non sarà corretta (lacuna bridges-castello-paludo-parade-ground-surface)."
+      },
+      "candidates": [
+        5557994052
+      ]
     }
   ]
 }
