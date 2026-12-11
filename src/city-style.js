@@ -99,6 +99,8 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     'road', road,
     'canopy-projection', '#dbcaae',
     'deck', '#af8b63',
+    // An island area's dated paved ground (research/data/islands/<area>.json), in the edition's paving.
+    'paved', paving,
     land]
   /** @type {import('maplibre-gl').ExpressionSpecification} */
   const giudeccaC1863Colour = ['match', ['get', 'kind'], 'giudecca-c1863-group', '#9f8e7f', 'giudecca-c1863-water', water, land]
@@ -260,6 +262,13 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         id: 'city-ground-islands', type: 'fill', source: 'city-ground-islands',
         paint: { 'fill-color': land, 'fill-antialias': false },
       })] : []),
+      // Today's ground is modern, so the islands keep the paved campi and fondamente the map draws as pedestrian
+      // areas. Earlier editions pave an island only where its dated input gives paved ground.
+      ...(plain && id === 'today' ? [/** @type {import('maplibre-gl').FillLayerSpecification} */ ({
+        id: 'city-island-paving', type: 'fill', source: 'venice', 'source-layer': 'transportation',
+        filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']],
+        paint: { 'fill-color': paving, ...groundFill(paving), 'fill-antialias': false },
+      })] : []),
       {
         id: 'city-water',
         type: 'fill',
@@ -313,7 +322,7 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
         id: 'city-raised-ground',
         type: 'fill',
         source: 'revisions',
-        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck']]]],
+        filter: ['all', surfaces, ['in', ['get', 'kind'], ['literal', ['land', 'reclaimed', 'garden', 'rail', 'road', 'canopy-projection', 'deck', 'paved']]]],
         paint: {
           'fill-color': raisedColour,
           ...groundFill(raisedColour),

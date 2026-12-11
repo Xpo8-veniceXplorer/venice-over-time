@@ -119,6 +119,9 @@ test('the true-size ground lies under the water and over every dated layer that 
       if (JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('city-ground-')) assert.ok(overlaid.includes(layer.id), `${eraId} ${layer.id}`)
     }
     assert.ok(!overlaid.includes('city-overhangs'), eraId)
+    // The city's dated layers carry island paved ground and Today's island campi beyond the rectangle.
+    assert.ok(plan.overlays.every(({ cityOnly }) => !cityOnly), eraId)
+    assert.equal(overlaid.includes('city-island-paving'), eraId === 'today', eraId)
     assert.equal(overlaid.includes('city-piazza-paving'), eraId !== 'c1729', eraId)
     // Today's bridges fade out for their 3D decks, so its overlay lays only the piers' paving.
     for (const { layer, groundOnly } of plan.overlays) assert.equal(groundOnly === true, layer === 'city-present-bridges', `${eraId} ${layer}`)
@@ -146,8 +149,10 @@ test('the medieval city lays trodden earth over its open ground and open sites, 
     const ids = style.layers.map(layer => layer.id)
     const plan = earlyGroundPlan(style.layers)
     assert.deepEqual(plan.map(({ layer }) => layer), ['early-texture-ground', 'early-site-texture-ground'], eraId)
-    for (const { layer, before, fill, casters } of plan) {
+    for (const { layer, before, fill, casters, cityOnly } of plan) {
       assert.equal(fill, 'earth')
+      // The island settlements around the city keep their own ground.
+      assert.equal(cityOnly, true)
       assert.deepEqual(casters, [layer + '-far', layer])
       assert.equal(ids.indexOf(before), ids.indexOf(layer) + 1)
       // The waterways and footprints that return above the ground textures still draw over it.

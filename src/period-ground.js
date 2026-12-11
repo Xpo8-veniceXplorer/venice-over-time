@@ -332,10 +332,12 @@ export function groundColour(image) {
 }
 
 /**
- * @typedef {{layer: string, before?: string, fill?: 'paving' | 'earth', casters?: string[], groundOnly?: boolean}} GroundOverlay
+ * @typedef {{layer: string, before?: string, fill?: 'paving' | 'earth', casters?: string[], groundOnly?: boolean,
+ *   cityOnly?: boolean}} GroundOverlay
  * `fill` lays that ground over every feature; without it each takes its ground from the layer's pattern.
  * `casters` names the layers whose features it draws, by default the layer itself. With `groundOnly` the
- * features in a solid colour are left to the map, as where a layer fades its bridges out by zoom.
+ * features in a solid colour are left to the map, as where a layer fades its bridges out by zoom. `cityOnly` keeps
+ * the ground to the city rectangle.
  */
 
 /**
@@ -376,6 +378,8 @@ export function earlyGroundPlan(layers) {
   const ids = layers.map(layer => layer.id)
   return ['early-texture-ground', 'early-site-texture-ground'].filter(id => ids.includes(id)).map(id => ({
     layer: id, before: ids[ids.indexOf(id) + 1], fill: 'earth', casters: [id + '-far', id].filter(caster => ids.includes(caster)),
+    // The island settlements have their own ground; the city's stops at the city rectangle.
+    cityOnly: true,
   }))
 }
 
@@ -537,7 +541,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
   /** @type {((point: number[]) => number)[]} */
   const citySides = [([lng]) => lng - cityWest, ([lng]) => cityEast - lng, ([, lat]) => lat - citySouth, ([, lat]) => cityNorth - lat]
   const removers = []
-  for (const [index, { layer: target, before, fill, casters = [target], groundOnly }] of plan.overlays.entries()) {
+  for (const [index, { layer: target, before, fill, casters = [target], groundOnly, cityOnly }] of plan.overlays.entries()) {
     const scene = new Scene()
     const spec = map.getLayer(target)
     const pattern = map.getPaintProperty(target, 'fill-pattern')
@@ -549,8 +553,7 @@ export function attachPeriodGround(map, eraId, origin, scale) {
       active: () => true,
       build(features, toLocal, positions, colours) {
         const { tile } = /** @type {{tile?: {z: number, x: number, y: number}}} */ (/** @type {unknown} */ (features[0] ?? {}))
-        // The city's ground stops at the city rectangle; the island areas around it draw their own.
-        const sides = [...tile ? tileSides(tile) : [], ...citySides]
+        const sides = [...tile ? tileSides(tile) : [], ...cityOnly ? citySides : []]
         // Paint order: the fill's sort key, then the source's own order.
         const ordered = features.map((feature, i) => ({ feature, i, key: Number(patternImage(sortKey, feature.properties) ?? 0) }))
           .sort((a, b) => a.key - b.key || a.i - b.i)

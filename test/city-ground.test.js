@@ -153,3 +153,23 @@ test('the island ground left bare inside the city rectangle is the island areasâ
     for (const [lng, lat] of geometry.coordinates.flat()) assert.ok(lng >= west && lng <= east && lat >= south && lat <= north)
   }
 })
+
+test('Today keeps the islandsâ€™ modern paved campi; earlier editions pave an island only from its dated paved ground', () => {
+  for (const eraId of editions) {
+    const style = cityStyle(eraId)
+    const island = style.layers.find(layer => layer.id === 'city-island-paving')
+    assert.equal(Boolean(island), eraId === 'today', eraId)
+    if (island) {
+      assert.deepEqual(island.filter, ['all', ['==', ['geometry-type'], 'Polygon'], ['==', ['get', 'class'], 'path']])
+      // Over the bare island ground and under the water.
+      const ids = style.layers.map(layer => layer.id)
+      assert.ok(ids.indexOf('city-ground-islands') < ids.indexOf(island.id) && ids.indexOf(island.id) < ids.indexOf('city-water'))
+    }
+    // A dated island surface of kind `paved` takes the edition's paving, wherever it lies.
+    const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
+    const paved = { type: 3, properties: { kind: 'paved', area: 'burano-torcello', first: 0, last: 9 } }
+    assert.ok(featureFilter(raised.filter).filter({ zoom: 16 }, /** @type {any} */ (paved)), eraId)
+    const pattern = createPropertyExpression(raised.paint['fill-pattern'], latest.paint_fill['fill-pattern'])
+    assert.equal(pattern.value.evaluate({ zoom: 17 }, paved).name, cityGroundPattern(eraId), eraId)
+  }
+})
