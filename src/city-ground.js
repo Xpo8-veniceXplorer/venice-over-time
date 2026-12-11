@@ -1,22 +1,51 @@
-// The paving of the campi in each city edition, drawn as an illustrative pattern over the plain
-// paving fill. The campi were beaten earth until brick laid in herringbone within Istrian stone
-// frames is recorded from 1264, and the 1500 woodcut shows it in the principal campi. Trachyte
-// masegni replaced the brick from 1676, the main streets first, so c. 1729 keeps brick in the campi.
-// From 1846 the model paves them in trachyte. Material C; scale, colour and joints illustrative.
+// The paving of the open ground in each city edition: the campi, calli, fondamenta and courts. The
+// campi were beaten earth until brick laid in herringbone within Istrian stone frames is recorded
+// from 1264, and the 1500 woodcut shows it in the principal campi. Trachyte masegni replaced the
+// brick from 1676, the main streets first, so c. 1729 keeps brick in the campi. From 1846 the model
+// paves them in trachyte. The model lays the edition's material over all its open ground, and
+// newly reclaimed ground is bare earth. Material C; scale, colour and joints illustrative.
 // https://it.wikipedia.org/wiki/Masegno#Storia
 
 // From this zoom the period scene steps each present-day bridge up over the water,
 // in place of its flat fill.
 export const bridgeDeckZoom = 15
 
-/** @param {string} eraId @returns {'brick' | 'trachyte'} */
+/** The year of a city edition, as in its id; Today is the present. */
+const editionYear = (/** @type {string} */ eraId) => eraId === 'today' ? Infinity : Number(eraId.replace(/^c/, ''))
+
+/**
+ * Brick before the trachyte repaving reaches the campi after c. 1729, so a c. 1600 edition keeps brick.
+ * @param {string} eraId @returns {'brick' | 'trachyte'}
+ */
 export function cityGroundMaterial(eraId) {
-  return ['1500', 'c1729'].includes(eraId) ? 'brick' : 'trachyte'
+  return editionYear(eraId) < 1800 ? 'brick' : 'trachyte'
 }
 
-/** The pattern of an edition's campi, near or far. */
+/** The pattern of an edition's open ground, near or far. */
 export const cityGroundPattern = (/** @type {string} */ eraId, far = false) =>
   `city-ground-${cityGroundMaterial(eraId)}${far ? '-far' : ''}`
+
+// The far patterns draw below this zoom and the near ones from it.
+export const cityGroundNearZoom = 16.5
+
+/**
+ * A fill-pattern for a fill whose colour, or `match` of colours, includes open ground. Outputs named in
+ * `ground` take the edition's paving or bare earth; every other output keeps its colour as a solid
+ * pattern, so the layer's features still paint over each other in order.
+ * @param {string} eraId
+ * @param {unknown} colour A colour or a `match` expression of colours.
+ * @param {Record<string, 'paving' | 'earth'>} ground
+ * @returns {import('maplibre-gl').DataDrivenPropertyValueSpecification<import('maplibre-gl').ResolvedImageSpecification>}
+ */
+export function cityGroundFill(eraId, colour, ground) {
+  const image = (/** @type {string} */ value, /** @type {boolean} */ far) => ground[value] === 'earth'
+    ? `city-ground-earth${far ? '-far' : ''}` : ground[value] ? cityGroundPattern(eraId, far) : 'city-solid-' + value
+  const patterns = (/** @type {boolean} */ far) => Array.isArray(colour) && colour[0] === 'match'
+    // ['match', input, label, output, ..., fallback]: swap each output for its pattern.
+    ? colour.map((part, i) => i >= 3 && (i % 2 === 1 || i === colour.length - 1) ? image(part, far) : part)
+    : image(/** @type {string} */ (colour), far)
+  return /** @type {any} */ (['step', ['zoom'], patterns(true), cityGroundNearZoom, patterns(false)])
+}
 
 // Lit edges face the south-west key light; the pattern is aligned with the map, north up.
 const lit = 9
@@ -95,14 +124,47 @@ function brick(size, band, [r, g, b], frame, strength) {
   return data
 }
 
-const patterns = {
-  'city-ground-trachyte': () => ({ width: 64, height: 64, data: trachyte(64, 8, [14, 11, 16, 12, 10, 13, 15, 9, 16], [190, 186, 177], 1) }),
-  'city-ground-trachyte-far': () => ({ width: 32, height: 32, data: trachyte(32, 4, [7, 6, 8, 5, 6], [196, 191, 182], 0.45) }),
-  'city-ground-brick': () => ({ width: 64, height: 64, data: brick(64, 8, [170, 114, 94], 3, 1) }),
-  'city-ground-brick-far': () => ({ width: 32, height: 32, data: brick(32, 4, [176, 122, 102], 1, 0.4) }),
+/**
+ * Bare earth: a soft mottle that repeats with the tile, with grit and small stones.
+ * @param {number} size @param {number} cell Mottle cell in pixels; divides the size.
+ */
+function earth(size, cell, [r, g, b], strength) {
+  const data = new Uint8ClampedArray(size * size * 4)
+  const cells = size / cell
+  const corner = (/** @type {number} */ cx, /** @type {number} */ cy) => tone(cx % cells, cy % cells, 31)
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const [cx, cy] = [Math.floor(x / cell), Math.floor(y / cell)]
+      const [fx, fy] = [x / cell - cx, y / cell - cy].map(t => t * t * (3 - 2 * t))
+      const mottle = (corner(cx, cy) * (1 - fx) + corner(cx + 1, cy) * fx) * (1 - fy) +
+        (corner(cx, cy + 1) * (1 - fx) + corner(cx + 1, cy + 1) * fx) * fy
+      const grit = tone(x, y, 37)
+      let shift = mottle * 22 * strength + tone(x, y, 41) * 6 * strength
+      if (grit > 0.46) shift += 26 * strength
+      else if (grit < -0.47) shift -= 30 * strength
+      data.set([r + shift, g + shift * 0.95, b + shift * 0.85, 255], (y * size + x) * 4)
+    }
+  }
+  return data
 }
 
-/** The pattern image MapLibre asks for when the style first draws it. */
+const patterns = {
+  'city-ground-trachyte': () => ({ width: 64, height: 64, data: trachyte(64, 8, [14, 11, 16, 12, 10, 13, 15, 9, 16], [190, 186, 177], 1) }),
+  'city-ground-trachyte-far': () => ({ width: 32, height: 32, data: trachyte(32, 4, [7, 6, 8, 5, 6], [196, 191, 182], 0.7) }),
+  'city-ground-brick': () => ({ width: 64, height: 64, data: brick(64, 8, [170, 114, 94], 3, 1) }),
+  'city-ground-brick-far': () => ({ width: 32, height: 32, data: brick(32, 4, [176, 122, 102], 1, 0.7) }),
+  'city-ground-earth': () => ({ width: 64, height: 64, data: earth(64, 16, [184, 166, 136], 1) }),
+  'city-ground-earth-far': () => ({ width: 32, height: 32, data: earth(32, 8, [188, 170, 140], 0.7) }),
+}
+
+/** The pattern image MapLibre asks for when the style first draws it, or a solid colour as `city-solid-#rrggbb`. */
 export function cityGroundImage(id) {
+  const solid = /^city-solid-#([0-9a-f]{6})$/i.exec(id)
+  if (solid) {
+    const rgb = Number.parseInt(solid[1], 16)
+    const data = new Uint8ClampedArray(4 * 4 * 4)
+    for (let i = 0; i < data.length; i += 4) data.set([rgb >> 16, (rgb >> 8) & 255, rgb & 255, 255], i)
+    return { width: 4, height: 4, data }
+  }
   return Object.hasOwn(patterns, id) ? patterns[id]() : undefined
 }

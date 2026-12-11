@@ -55,7 +55,12 @@ test('app mounts period materials across the timeline and retains evidence, pick
     const map = app.maps.at(-1)
     const layer = map.getLayer('period-scene')
     // From c. 700 the scene carries the roofs of the conjectural houses.
-    assert.equal(map.layers.size, era === '421' ? 0 : 1, era)
+    const ids = [...map.layers.keys()]
+    assert.deepEqual(ids.filter(id => !id.startsWith('period-ground')), era === '421' ? [] : ['period-scene'], era)
+    // The city editions lay their true-size ground under the scene (src/period-ground.js); the lagoon editions keep their own.
+    const city = !map.style.sources['early-sites'] && era !== '421'
+    assert.equal(ids[0] === 'period-ground', city, era)
+    if (city) assert.equal(ids.at(-1), 'period-scene', era)
     if (previousDraw) {
       assert.equal(previousDraw.renderer.disposed, true, era)
       assert.equal(previousDraw.renderer.scene.children.length, 0, era)
@@ -181,7 +186,7 @@ test('app mounts period materials across the timeline and retains evidence, pick
   await app.open('/?era=1500&view=3d&cam=' + cases[6][1])
   await waitFor(() => app.maps.length === 2)
   assert.equal(app.prints[0].disposed, true)
-  assert.equal(app.maps[1].layers.size, 1)
+  assert.deepEqual([...app.maps[1].layers.keys()].filter(id => !id.startsWith('period-ground')), ['period-scene'])
   assert.equal(app.get('map-status').hidden, true)
 
   await app.open('/?era=c540&view=flat&cam=' + cases[1][1])
