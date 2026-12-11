@@ -712,12 +712,14 @@ export function mountMap(
     status()
   })
   // MapLibre places the first camera before it sizes the map and resizes without the camera hook, and a camera restored
-  // under the previous edition keeps that edition's fit, so each of these refits the camera to the pitch it asks for.
-  function holdFrame(pitch = primary.getPitch()) {
-    const now = { center: primary.getCenter(), zoom: primary.getZoom(), bearing: primary.getBearing(), pitch }
-    const fit = { ...now, ...fitFrame(now) }
-    if (fit.pitch !== primary.getPitch() || fit.zoom !== now.zoom || fit.center.lng !== now.center.lng || fit.center.lat !== now.center.lat)
-      primary.jumpTo({ pitch })
+  // under the previous edition takes that edition's fit, so each of these refits the camera it asks for.
+  /** @param {{center?: number[], zoom?: number, pitch?: number}} [wanted] */
+  function holdFrame({ center = primary.getCenter().toArray(), zoom = primary.getZoom(), pitch = primary.getPitch() } = {}) {
+    const next = { center: maplibregl.LngLat.convert(/** @type {[number, number]} */ (center)), zoom, bearing: primary.getBearing(), pitch }
+    const fit = { ...next, ...fitFrame(next) }
+    const now = primary.getCenter()
+    if (fit.pitch !== primary.getPitch() || fit.zoom !== primary.getZoom() || fit.center.lng !== now.lng || fit.center.lat !== now.lat)
+      primary.jumpTo({ center: next.center, zoom, pitch })
   }
   configureComparison()
   const observer = new ResizeObserver(() => {
@@ -729,7 +731,7 @@ export function mountMap(
   })
   observer.observe(host)
   if (fittingNorthern) fitNorthern()
-  holdFrame(state.camera.pitch)
+  holdFrame({ pitch: state.camera.pitch })
   positionPins()
   status()
   return {
@@ -791,7 +793,7 @@ export function mountMap(
       } else if (splitChanged) configureComparison()
       applySplit(next.split)
       if (frame !== next.frame) move(next.camera, next.frame)
-      holdFrame(next.camera.pitch)
+      holdFrame(next.camera)
       positionPins()
       status()
       if (wasLoadingScene) {
