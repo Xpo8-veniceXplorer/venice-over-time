@@ -13,7 +13,7 @@ import { drawsEarlyRoof } from './early-roof-forms.js'
 import { earlyRoofLandmarks } from './early-roof-meshes.js'
 import { sanNicoloAisles, sanNicoloApse, sanNicoloBearing, sanNicoloFront, sanNicoloId, sanNicoloLength } from './early-san-nicolo.js'
 import { earlySiteFeatures } from './early-sites.js'
-import { footprintGround, onRelief, reliefShown } from './early-relief.js'
+import { footprintGround, onRelief, reliefHeight, reliefShown } from './early-relief.js'
 import { createPeriodSceneLayer as renderLandmarks } from './engraving.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
@@ -188,8 +188,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
   const { features } = earlySiteFeatures(eraId, reading, arcades)
   const grades = grade ? new Map(features.map(({ properties }) =>
     [properties.id, properties[grade + '_grade']])) : undefined
-  // Before 900 the landmarks stand on the relief of the plain scene.
+  // Before 900 the landmarks stand on the relief of the plain scene, and MapLibre raises each extrusion by the ground
+  // under its footprint.
   const relief = reliefShown(eraId, { grade })
+  const extrusionGround = relief ? footprintGround(eraId, water) : undefined
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
     .map(landmark => relief ? onRelief(landmark, eraId, water) : landmark)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
@@ -219,15 +221,14 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
     const removeRoofs = drawsEarlyBlocks(eraId, settlement) ? earlyBlockRoofs({
-      eraId, grade, water, ground: relief ? footprintGround(eraId, water) : undefined, onBusy,
+      eraId, grade, water, ground: relief ? point => reliefHeight(eraId, water, point) : undefined, onBusy,
     })(map, scene, origin, scale) : undefined
-    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
-      relief ? footprintGround(eraId, water) : undefined)
+    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters, extrusionGround)
     return () => {
       removeShadows?.()
       removeRoofs?.()
     }
-  })
+  }, extrusionGround)
 }
 
 /** @type {import('./ground-relief.js').Caster[]} */

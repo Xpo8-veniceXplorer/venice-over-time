@@ -3,7 +3,8 @@
 // early-block-roofs.js merges them with the roofs, so each triangle still names its record. All sizes are in local
 // east/north metres, heights in metres above the water or the ground.
 
-const centroid = (/** @type {number[][]} */ points) => [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
+/** The mean of some points. */
+export const centroid = (/** @type {number[][]} */ points) => [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
 
 /**
  * An open hull: its sides from the waterline up to the gunwale, narrowing below, and a floor inside.
@@ -72,15 +73,16 @@ export function rigTriangles(outline, freeboard, mast, base = 0) {
 /**
  * Upright strips along a line, `height` tall: a reed fence, or the fence round a plot when the line is its closed ring.
  * @param {number[][]} points @param {number | number[]} base The ground under the fence, or the ground under each point.
- * @param {number} height
+ * @param {number | number[]} height The height of the fence, or its height at each point.
  */
 export function fenceTriangles(points, base, height) {
-  const ground = (/** @type {number} */ i) => Array.isArray(base) ? base[i] : base
+  const at = (/** @type {number | number[]} */ value, /** @type {number} */ i) => Array.isArray(value) ? value[i] : value
   const out = []
   for (let i = 0; i < points.length - 1; i++) {
     const [ax, ay] = points[i], [bx, by] = points[i + 1]
-    const [az, bz] = [ground(i), ground(i + 1)]
-    out.push(ax, ay, az, bx, by, bz, bx, by, bz + height, ax, ay, az, bx, by, bz + height, ax, ay, az + height)
+    const [az, bz] = [at(base, i), at(base, i + 1)]
+    const [aTop, bTop] = [az + at(height, i), bz + at(height, i + 1)]
+    out.push(ax, ay, az, bx, by, bz, bx, by, bTop, ax, ay, az, bx, by, bTop, ax, ay, aTop)
   }
   return out
 }

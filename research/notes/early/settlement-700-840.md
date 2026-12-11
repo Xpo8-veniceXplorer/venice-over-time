@@ -127,6 +127,8 @@ Houses stand only on ground that the edition’s terrain ([geometry.json](../../
 
 The never-before-1000 zones of [island geography](pre1000/island-geography.md#where-house-clusters-may-be-drawn) are drawn as polygons in the packet: north Cannaregio beyond the Misericordia, the Giudecca, west Dorsoduro, the San Gregorio marsh interior, the Luprio–Dorsoduro marsh, the Frari–San Tomà ponds and east Castello beyond Olivolo. Their presence is C and their outlines D.
 
+In the 3D view the ground stands on relief 20 times taller than the model's heights, so a bank under a 9 m house can rise several metres. There each house stands level at the ground under its middle, raised only as far as keeps its eaves clear of the bank, and a timber skirt reaches from its floor down to the ground on the downhill side. The skirt is a drawing device for the exaggerated relief, not a claim about foundations. The flat map and the evidence views draw the houses without it.
+
 Regenerate the houses after any change to the packet, the terrain or the site footprints, and commit the two outputs with the change:
 
 ```sh

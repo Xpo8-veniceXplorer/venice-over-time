@@ -191,9 +191,12 @@ export async function attachEarlyBlocks(map, { eraId }) {
   if (blocks && map.getSource('early-blocks') === source) source.setData(blocks.collection)
 }
 
+/** The neutral tone of an attribute that does not apply, such as the roof of a boat. */
+export const notApplicableColour = '#dedcd4'
+
 /** @param {string} grade @returns {import('maplibre-gl').ExpressionSpecification} */
 function gradeColour(grade) {
-  return ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'N', '#dedcd4', gradeColors.D]
+  return ['match', ['get', grade + '_grade'], 'A', gradeColors.A, 'B', gradeColors.B, 'C', gradeColors.C, 'N', notApplicableColour, gradeColors.D]
 }
 
 /**
@@ -236,14 +239,17 @@ export function earlyBlockLayers({ flat, grade, water, settlement = false, highW
   ]
 }
 
-/** The conjectural houses and landings: volumes in 3D; on the flat map their roofs with a dashed outline, the mark of conjecture.
- * Their gardens, vineyard and pens are tinted plots in both views. On the flat map the boats and ships show their hulls and the
- * fish fences a dashed line; in 3D early-block-roofs.js draws them.
+/** The conjectural houses and landings: on the flat map their roofs with a dashed outline, the mark of conjecture. The plain
+ * 3D view stands on the relief, and early-block-roofs.js draws them whole there, each wall down to the ground under it; the
+ * evidence views stand on flat ground and draw them as volumes. Their gardens, vineyard and pens are tinted plots in every
+ * view. On the flat map the boats and ships show their hulls and the fish fences a dashed line; in 3D early-block-roofs.js
+ * draws them.
  * @param {{flat: boolean, grade: string, highWater: boolean}} options @returns {import('maplibre-gl').LayerSpecification[]} */
 function settlementLayers({ flat, grade, highWater }) {
   /** @returns {import('maplibre-gl').ExpressionSpecification} */
-  const shown = (/** @type {string[]} */ kinds) => ['all', ['in', ['get', 'kind'], ['literal', kinds]],
-    ...(highWater ? /** @type {import('maplibre-gl').ExpressionSpecification[]} */ ([['!=', ['get', 'marsh_at_high'], true]]) : [])]
+  const shown = (/** @type {string[]} */ kinds, /** @type {import('maplibre-gl').ExpressionSpecification[]} */ ...more) =>
+    ['all', ['in', ['get', 'kind'], ['literal', kinds]], ...more,
+      ...(highWater ? /** @type {import('maplibre-gl').ExpressionSpecification[]} */ ([['!=', ['get', 'marsh_at_high'], true]]) : [])]
   /** @type {import('maplibre-gl').LayerSpecification} */
   const plots = {
     id: 'early-block-plots', type: 'fill', source: 'early-blocks', filter: shown(['open-plot']),
@@ -269,7 +275,8 @@ function settlementLayers({ flat, grade, highWater }) {
       },
     },
   ] : [plots, {
-    id: 'early-block-volume', type: 'fill-extrusion', source: 'early-blocks', filter: shown(['roof-unit', 'landing']),
+    id: 'early-block-volume', type: 'fill-extrusion', source: 'early-blocks',
+    filter: grade ? shown(['roof-unit', 'landing']) : shown(['roof-unit', 'landing'], ['!=', ['get', 'conjectural'], true]),
     paint: {
       'fill-extrusion-color': grade ? gradeColour(grade) : ['get', 'wall_colour'],
       'fill-extrusion-height': ['get', 'height'],

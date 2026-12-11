@@ -249,8 +249,8 @@ export function mountMap(
     if (showsToday() && !overlay.hidden && event.point.x > base.clientWidth * split / 100) return
     if (current.mode === 'early') {
       const layers = ['early-site-locator', 'early-site-roof-cap', 'early-site-upper-wall', 'early-site-volume', 'early-site-outline',
-        'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-canals', 'early-site', 'early-landscape-uncertainty',
-        'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
+        'early-block-volume', 'early-block-footprint', 'early-block-plots', 'early-block-conjectural-edge', 'early-block-canals', 'early-site',
+        'early-landscape-uncertainty', 'early-landscape-ink', 'early-landscape'].filter(id => primary.getLayer(id))
       if (!layers.length) return
       const features = primary.queryRenderedFeatures(event.point, { layers })
       const locator = features.find(feature => feature.layer.id === 'early-site-locator')

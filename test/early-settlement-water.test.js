@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import maplibregl from 'maplibre-gl'
 import { buildEditions, editions, outputPath, reportText } from '../scripts/early-settlement.mjs'
-import { prepareEarlyBlocks } from '../src/early-block-groups.js'
+import { earlyBlockLayers, prepareEarlyBlocks } from '../src/early-block-groups.js'
 import { earlyBlockRoofGroup } from '../src/early-block-roofs.js'
 import { fenceTriangles, hullTriangles, rigTriangles } from '../src/early-boats.js'
 import { earlyBlockCard } from '../src/early-reader.js'
@@ -334,5 +334,48 @@ test('a boat, ship, fish fence, garden, vineyard and pen each open a record with
       assert.match(card, locale === 'en' ? / drawn / : /Disegnat/, `${locale} ${item}`)
     }
     assert.match(earlyBlockCard('c840-settlement-olivolo', era, locale), locale === 'en' ? /garden/ : /orti/)
+  }
+})
+
+test('a boat drawn up on the marsh is described as drawn up, not moored, and a short count blames no free water or marsh', () => {
+  const era = timeline('en').find(({ id }) => id === 'c700')
+  prepareEarlyBlocks(outputs.c700)
+  const boat = of('c700', properties => properties.id === 'c700-san-geminiano-boat-001')[0].properties
+  assert.equal(boat.drawn_up, true)
+  const words = {
+    en: { title: /Conjectural boat drawn up on the marsh/, describe: /drawn up on the marsh beside the landing of a conjectural house\./,
+      count: /boats drawn at the landings of this settlement/, moored: /moored/i },
+    it: { title: /Barca congetturale tirata in secco sulla barena/, describe: /tirata in secco sulla barena accanto all’approdo di una casa congetturale\./,
+      count: /barche su \d+ agli approdi di questo abitato/, moored: /ormeggiat/ },
+  }
+  for (const [locale, { title, describe, count, moored }] of Object.entries(words)) {
+    const card = earlyBlockCard(boat.id, era, locale)
+    const paragraphs = [...card.matchAll(/<(?:h3|p)[^>]*>([^<]*)<\/(?:h3|p)>/g)].map(([, text]) => text)
+    // The title, the description and the count; the shared note quotes the sources on boats moored at the landings.
+    for (const [index, pattern] of [[0, title], [2, describe]]) {
+      assert.match(paragraphs[index], pattern, locale)
+      assert.doesNotMatch(paragraphs[index], moored, locale)
+    }
+    assert.match(card, count, locale)
+  }
+  // The Grand Canal bend draws 22 of its 30 boats: the rest would lie at landings with neither free water nor marsh beside them.
+  const c840 = timeline('en').find(({ id }) => id === 'c840')
+  prepareEarlyBlocks(outputs.c840)
+  const short = of('c840', properties => properties.kind === 'boat' && properties.block_id === 'c840-settlement-grand-canal-bend')[0].properties.id
+  assert.match(earlyBlockCard(short, c840, 'en'), /landings with neither free water nor marsh beside them/)
+  assert.match(earlyBlockCard(short, c840, 'it'), /approdi senza acqua libera né barena accanto/)
+})
+
+test('in the 3D roof view a boat, ship or fence, which has no roof, takes the neutral colour of the flat map', () => {
+  const blocks = prepareEarlyBlocks(outputs.c840)
+  const origin = maplibregl.MercatorCoordinate.fromLngLat([12.335, 45.435])
+  const scale = origin.meterInMercatorCoordinateUnits()
+  const group = earlyBlockRoofGroup(blocks, origin, scale, 'roof')
+  const footprint = earlyBlockLayers({ flat: true, grade: 'roof', water: '#000', settlement: true })
+    .find(layer => layer.id === 'early-block-footprint').paint['fill-color']
+  const neutral = footprint[footprint.indexOf('N') + 1]
+  for (const part of ['early-block-craft-grade-N', 'early-block-fence-grade-N']) {
+    const mesh = group.children.find(child => child.type === 'Mesh' && child.material.name === part)
+    assert.equal('#' + mesh.material.color.getHexString(), neutral, part)
   }
 })
