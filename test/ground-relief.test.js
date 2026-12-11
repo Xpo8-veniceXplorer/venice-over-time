@@ -215,7 +215,7 @@ test('a bridge climbs even steps from both quays to a level landing at its crown
   assert.ok(Math.abs(heights.at(-1) - bridgeRise(12)) < 1e-9, 'the crown')
   // Every step rises the same, from the street to the first tread and on up to the landing.
   const rises = [0, ...heights].slice(1).map((height, i) => height - [0, ...heights][i])
-  assert.ok(rises.every(rise => Math.abs(rise - rises[0]) < 1e-6 && rise <= 0.16), `rises ${rises}`)
+  assert.ok(rises.every(rise => Math.abs(rise - rises[0]) < 1e-6 && rise <= 0.15 + 1e-9), `rises ${rises}`)
   const along = triangle => ((triangle[0] + triangle[3] + triangle[6]) / 3 - 100) * c + ((triangle[1] + triangle[4] + triangle[7]) / 3 - 50) * s
   // The tread at each end is the first step and the middle is level at the crown.
   assert.ok(tops.filter(triangle => along(triangle) < 0.1 || along(triangle) > 11.9).every(triangle => Math.abs(triangle[2] - heights[0]) < 1e-6))
@@ -261,7 +261,8 @@ test('over the water a stone bridge stands on an arch that springs from the quay
   const underside = vertices.filter(isSoffit)
   assert.ok(underside.every(({ at }) => at[0] > 3 - 1e-6 && at[0] < 9 + 1e-6), 'no underside over the quays')
   // The opening rises above the street over the middle of the canal, and the arch keeps under every tread.
-  assert.ok(underside.filter(({ at }) => Math.abs(at[0] - 6) < 0.5).every(({ at }) => at[2] > 0))
+  const crown = underside.filter(({ at }) => Math.abs(at[0] - 6) < 0.5)
+  assert.ok(crown.length && crown.every(({ at }) => at[2] > 0))
   const tops = []
   for (let i = 0; i < positions.length; i += 9) {
     const triangle = positions.slice(i, i + 9)
@@ -271,6 +272,17 @@ test('over the water a stone bridge stands on an arch that springs from the quay
     const tread = Math.min(...tops.filter(triangle => covered(triangle, at)).map(triangle => triangle[2]))
     assert.ok(at[2] <= tread - 0.3 + 1e-6, `arch at ${at[0].toFixed(2)} m: ${at[2].toFixed(2)} under a tread at ${tread.toFixed(2)}`)
   }
+})
+
+test('a narrow canal under a long landing still opens an arch', () => {
+  // An 18 m deck whose 3.6 m landing spans the whole 2.8 m canal.
+  const positions = []
+  bridgeDeck([[[0, 0], [18, 0], [18, 3], [0, 3]]], positions, [], undefined, { shores: [[[7.6, -5], [7.6, 8]], [[10.4, 8], [10.4, -5]]] })
+  const middle = []
+  for (let i = 0; i < positions.length; i += 3) if (Math.abs(positions[i] - 9) < 0.3) middle.push(positions[i + 2])
+  // Some surface over the middle of the canal is the arch, above the street, between the springing and the landing.
+  assert.ok(middle.some(z => z > 0 && z < bridgeRise(18) - 0.3), `heights ${middle}`)
+  assert.ok(Math.min(...middle) > -0.5, 'no flat soffit at the springing')
 })
 
 test('parapets run a metre high along the sides of a bridge and leave its ends open', () => {
@@ -335,7 +347,31 @@ test('over the water a timber bridge stands on pairs of posts, and a stone one o
     }
   }
   assert.equal(footings('ramped', []).feet.length, 0, 'no posts without a shore')
+  // A 7 m reach takes three bents, so none stand more than 3 m apart.
+  const xs = footings('ramped', [[[2, -5], [2, 8]], [[9, 8], [9, -5]]]).feet.map(([x]) => x).sort((a, b) => a - b)
+  assert.equal(xs.filter((x, i) => !i || x - xs[i - 1] > 1).length, 3)
+  // The far shore lies 4 mm past the end of the deck.
+  assert.ok(footings('ramped', [[[3, -5], [3, 8]], [[12.004, 8], [12.004, -5]]]).feet.length, 'posts where the deck ends at the far shore')
   assert.equal(footings(undefined, canal).feet.length, 0, 'a stone bridge stands on its arch')
+})
+
+test('a short bridge keeps its steps low and lowers its crown instead', () => {
+  const positions = []
+  bridgeDeck([[[0, 0], [3, 0], [3, 2], [0, 2]]], positions, [])
+  const heights = [0, ...new Set(treads(positions).map(triangle => Number(triangle[2].toFixed(9))))].sort((a, b) => a - b)
+  assert.ok(heights.slice(1).every((height, i) => height - heights[i] <= 0.15 + 1e-9), `heights ${heights}`)
+})
+
+test('a parapet stands a metre above the deck at any heading', () => {
+  // Rounding at the far end of some headings once carried the first flight's slope along the whole parapet.
+  for (let k = 0; k < 40; k++) {
+    const [c, s] = [Math.cos(k * 0.0137), Math.sin(k * 0.0137)]
+    const corner = (u, v) => [137.3 + u * c - v * s, -52.9 + u * s + v * c]
+    const positions = []
+    bridgeDeck([[corner(0, 0), corner(12, 0), corner(12, 3), corner(0, 3)]], positions, [], undefined, { parapets: 'walls' })
+    const top = Math.max(...positions.filter((_, i) => i % 3 === 2))
+    assert.ok(top <= bridgeRise(12) + 1 + 1e-6, `heading ${k}: ${top}`)
+  }
 })
 
 test('a deck takes the shape of an irregular outline, closed or open', () => {

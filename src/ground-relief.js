@@ -248,6 +248,8 @@ const [deckColour, stepColour, fasciaColour] = ['#bab3a7', '#ebe5d9', '#e4ded2']
 // The arch's shape and the depths are illustrative.
 const springing = -quayBands[1].bottom
 const [course, archRing, crownDepth, deckDepth] = [0.2, 0.3, 0.45, 0.3]
+// The arch is drawn in this many straight pieces between its springings.
+const archSegments = 8
 const [brickColour, soffitColour] = ['#8f6d5b', '#6e5446'].map(colour => new Color(colour).toArray())
 // A parapet runs along each side of the flights and landing: a stone wall with a coping, or a rail on posts.
 // Its top follows a line a metre above the deck. The sizes are illustrative.
@@ -292,17 +294,18 @@ function clipPolygon(polygon, distance) {
 
 /**
  * The steps of a stone deck from 0 to `length` metres: a flight up from each end to a level landing at the
- * crown, `rise` metres up. Each tread above a lower neighbour has a stone edge on that side.
+ * crown, `rise` metres up. A flight too short for steps that low and deep rises less. Each tread above a
+ * lower neighbour has a stone edge on that side.
  * @param {number} length @param {number} rise
  * @returns {{from: number, to: number, z: number, colour: number[]}[]}
  */
 function stoneSteps(length, rise) {
   const landing = Math.min(4, Math.max(1, 0.2 * length))
   const flight = (length - landing) / 2
-  const risers = Math.max(2, Math.min(Math.round(rise / stepRise), Math.floor(flight / stepDepth) + 1))
-  const [depth, step] = [flight / (risers - 1), rise / risers]
+  const risers = Math.max(2, Math.min(Math.ceil(rise / stepRise - 1e-9), Math.floor(flight / stepDepth) + 1))
+  const [depth, step] = [flight / (risers - 1), Math.min(stepRise, rise / risers)]
   const up = Array.from({ length: risers - 1 }, (_, i) => ({ from: i * depth, to: (i + 1) * depth, z: (i + 1) * step }))
-  const treads = [...up, { from: flight, to: length - flight, z: rise },
+  const treads = [...up, { from: flight, to: length - flight, z: risers * step },
     ...up.map(({ from, to, z }) => ({ from: length - to, to: length - from, z })).reverse()]
   return treads.flatMap(({ from, to, z }, i) => {
     const [lowBefore, lowAfter] = [(treads[i - 1]?.z ?? 0) < z, (treads[i + 1]?.z ?? 0) < z]
@@ -384,7 +387,8 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
       const facing = axis[0] * dy - axis[1] * dx
       if (Math.abs(facing) < 1e-9) continue
       const [s, t] = [(qx * dy - qy * dx) / facing, (qx * axis[1] - qy * axis[0]) / facing]
-      if (t >= 0 && t <= 1 && s > start && s < start + length) crossings.push([s, facing])
+      // A shore just past an end of the deck still bounds the water under it.
+      if (t >= 0 && t <= 1 && s > start - 0.5 && s < start + length + 0.5) crossings.push([s, facing])
     }
   }
   /** @type {number[][]} */
@@ -393,24 +397,29 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   for (const [s, facing] of crossings.sort(([a], [b]) => a - b)) {
     if (facing > 0) bank = s
     else if (bank !== undefined) {
-      if (s - bank >= 1) water.push([bank, s])
+      const [from, to] = [Math.max(start, bank), Math.min(start + length, s)]
+      if (to - from >= 1) water.push([from, to])
       bank = undefined
     }
   }
+  const cuts = water.flatMap(([from, to]) => Array.from({ length: archSegments + 1 }, (_, k) => from + (to - from) * k / archSegments))
   const planks = Math.max(4, Math.round(length / bridgeTread))
   const slices = (smooth ? Array.from({ length: planks }, (_, i) => ({ from: length * i / planks, to: length * (i + 1) / planks, z: 0, colour: timberDeckColour }))
     : stepped ? stoneSteps(length, rise) : [{ from: 0, to: length, z: flatDeck, colour: deckColour }])
     .map(slice => ({ ...slice, from: start + slice.from, to: start + slice.to }))
-    // Each slice ends at a shore, so its sides stand either on the street or over the water.
+    // Each slice ends at a shore, so its sides stand either on the street or over the water. Over the water
+    // the slices are cut often enough to follow the arch, however long the treads above it.
     .flatMap(slice => {
-      const ends = [slice.from, ...water.flat().filter(cut => cut > slice.from + 1e-6 && cut < slice.to - 1e-6), slice.to]
+      const ends = [slice.from, ...cuts.filter(cut => cut > slice.from + 1e-6 && cut < slice.to - 1e-6), slice.to]
       return ends.slice(1).map((to, i) => ({ ...slice, from: ends[i], to }))
     })
   // A line through the feet of the risers runs under every tread. The arch keeps below it.
   const feet = [[start, 0], ...slices.flatMap((slice, i) => slices[i + 1] && slices[i + 1].z !== slice.z
     ? [[slice.to, Math.min(slice.z, slices[i + 1].z)]] : []), [start + length, 0]]
   const under = (/** @type {number} */ s) => {
-    const i = Math.max(1, feet.findIndex(([at]) => at >= s))
+    const i = feet.findIndex(([at]) => at >= s)
+    // Both ends stand on the street, also where rounding puts a point just past one.
+    if (i < 1) return 0
     const [[s0, z0], [s1, z1]] = [feet[i - 1], feet[i]]
     return z0 + (z1 - z0) * (s - s0) / (s1 - s0)
   }
@@ -433,7 +442,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     for (const ring of rings) treadPiece(ring, slice, slices[i + 1])
   })
   for (const [from, to] of smooth ? water : []) {
-    const bents = Math.max(1, Math.round((to - from) / bentSpacing))
+    const bents = Math.max(1, Math.ceil((to - from) / bentSpacing))
     for (let bent = 0; bent < bents; bent++) posts(from + (to - from) * (bent + 0.5) / bents)
   }
   return length
@@ -525,7 +534,7 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
    */
   function parapet(ring, a, b, za, zb) {
     const span = Math.hypot(b[0] - a[0], b[1] - a[1])
-    if (!stepped || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
+    if (!stepped || !span || !['walls', 'rails'].includes(parapets) || Math.abs(along(b) - along(a)) < span * Math.SQRT1_2) return
     const [ta, tb] = [a, b].map(point => (smooth ? surface(point) : under(along(point))) + parapetHeight)
     const colour = smooth ? timberFasciaColour : fasciaColour
     if (parapets === 'rails') {
