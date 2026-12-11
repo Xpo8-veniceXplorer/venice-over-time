@@ -1,7 +1,7 @@
 """The dated geometry of the Murano island area (research/notes/city/islands-murano.md).
 
-Writes the built extents, the removed outlines and the dated water of research/data/islands/murano.json, keeping the
-grades, sources, notes, storey rules and landmark states written there by hand.
+Writes the built extents, the removed outlines, the dated water and the detailed site's clearances of
+research/data/islands/murano.json, keeping the grades, sources, notes, storey rules and landmark states written there by hand.
 
 - 1846 to 1913: the built land of the undated 1:5000 Pianta di Murano (c. 1870–1890, Wikimedia Commons, CC0),
   fitted to the canals and standing churches with an affine transform. The plan's built land is its red-edged pink
@@ -84,6 +84,25 @@ REMOVE = {'1500': [*DONATO, DONATO_NORTH, LIGHTHOUSE], 'c1729': [*DONATO, DONATO
           '1846': [*DONATO, DONATO_NORTH, LIGHTHOUSE], 'c1863': [*DONATO, DONATO_NORTH, LIGHTHOUSE],
           'c1886': [*DONATO, LIGHTHOUSE], '1913': [*DONATO, LIGHTHOUSE], '1997': DONATO}
 
+# The plans of the two landmark models (src/murano-donato-editions.js) in each model's frame, metres east and north
+# before its bearing turns them clockwise about its anchor: every triangle of every state projected to the ground and
+# joined with the 2010 outline of the building it replaces, straightened and grown by 0.25 m. No island wall enters them.
+SITES = {
+    'murano-donato': ((12.357391, 45.4574686), 89.7, [[-12.86, 0.24], [-6.54, 0.5], [-5.64, 2.55], [-3.68, 4.4], [-1.22, 5.35], [1.17, 5.35], [3.99, 4.19], [6.28, 1.77], [6.83, 0.51], [18.12, 0.49], [18.16, -18.44], [16.96, -18.67], [16.9, -25.3], [12.86, -25.4], [12.74, -37.97], [12.02, -38.34], [-1.46, -38.35], [-12.82, -37.98], [-12.86, 0.24]]),
+    'murano-donato-campanile': ((12.3569369, 45.4572362), 19.14, [[5.16, -4.72], [-5.08, -4.88], [-5.08, 4.87], [5.07, 4.88], [5.16, -4.72]]),
+}
+# The dated water of the two Sacche, as the reader names it (src/island-evidence.js).
+SURFACE_TEXT = {
+    'sacca-san-mattia': (
+        {'en': 'Lagoon before Sacca San Mattia', 'it': 'Laguna prima della Sacca San Mattia'},
+        {'en': 'Water north of the San Mattia canal, which the plan of about 1880, fitted to the canals, puts within 30 m of Murano’s north shore. The frame of October 1955 first shows an embanked enclosure here, partly filled; when the filling began is not known. The medieval islet of San Mattia lay in this water and is not drawn until a historical fit places it.',
+         'it': 'Acqua a nord del canale di San Mattia, che la pianta del 1880 circa, adattata ai canali, pone entro 30 m dalla riva nord di Murano. Il fotogramma dell’ottobre 1955 mostra qui per la prima volta un recinto arginato, in parte colmato; non si sa quando iniziò la colmata. L’isoletta medievale di San Mattia si trovava in quest’acqua e non è disegnata finché un adattamento storico non la colloca.'}),
+    'sacca-serenella': (
+        {'en': 'Lagoon before Sacca Serenella', 'it': 'Laguna prima della Sacca Serenella'},
+        {'en': 'Water west of the Canale di Serenella: the made ground was begun between the World Wars, and the plan of about 1880 draws lagoon here. The polygon takes in the canals round the Sacca.',
+         'it': 'Acqua a ovest del canale di Serenella: la colmata fu iniziata tra le due guerre, e la pianta del 1880 circa disegna qui laguna. Il poligono comprende i canali attorno alla sacca.'}),
+}
+
 
 def fetch(url, path):
     if not path.exists():
@@ -164,6 +183,17 @@ def present_in_1994(features):
     return ink
 
 
+def site_clearance(anchor, bearing, ring):
+    """A model plan in longitude and latitude, by the scene's spherical Mercator scale at the anchor."""
+    turn, scale = math.radians(bearing), 6378137 * math.cos(math.radians(anchor[1]))
+    north = math.log(math.tan(math.pi / 4 + math.radians(anchor[1]) / 2))
+    points = []
+    for x, y in ring:
+        east, up = x * math.cos(turn) + y * math.sin(turn), -x * math.sin(turn) + y * math.cos(turn)
+        points.append((anchor[0] + math.degrees(east / scale), math.degrees(2 * math.atan(math.exp(north + up / scale)) - math.pi / 2)))
+    return {'type': 'MultiPolygon', 'coordinates': [[[[round(lon, 8), round(lat, 8)] for lon, lat in points]]]}
+
+
 def geojson(geometry):
     """A metric polygon as a GeoJSON MultiPolygon in longitude and latitude, rounded to six decimals."""
     polygons = [part for part in getattr(geometry, 'geoms', [geometry]) if part.geom_type == 'Polygon' and part.area > 0]
@@ -210,6 +240,9 @@ def main():
     ink = present_in_1994(stock)
     absent_1997 = sorted(identifier for identifier, share in ink.items() if share < CTR_INK)
     data = json.loads(OUTPUT.read_text())
+    data = {'area': data['area'], 'note': data['note'],
+            'sites': {identifier: {'clearance': site_clearance(*site)} for identifier, site in SITES.items()},
+            'editions': data['editions']}
     extents = {'1500': banks, 'c1729': banks, '1846': plan, 'c1863': plan, 'c1886': plan, '1913': plan}
     # The few outlines the raster draws whose representative point lies off the registered ground, such as a shed on
     # the lighthouse bank, are kept in 1997 by ID.
@@ -221,8 +254,9 @@ def main():
             entry['keep'] = [identifier for identifier in off_ground if identifier not in entry['remove']]
         if era in extents:
             entry['builtExtent'] = geojson(extents[era])
-            entry['surfaces'] = [{'id': 'sacca-san-mattia', 'kind': 'water', 'geometry': geojson(san_mattia)},
-                                 {'id': 'sacca-serenella', 'kind': 'water', 'geometry': geojson(serenella)}]
+            entry['surfaces'] = [{'id': identifier, 'kind': 'water', 'label': SURFACE_TEXT[identifier][0],
+                                  'note': SURFACE_TEXT[identifier][1], 'geometry': geojson(geometry)}
+                                 for identifier, geometry in (('sacca-san-mattia', san_mattia), ('sacca-serenella', serenella))]
         else:
             entry['builtExtent'] = geojson(inside)
     OUTPUT.write_text(dump(data))

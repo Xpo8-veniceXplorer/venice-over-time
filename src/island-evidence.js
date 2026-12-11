@@ -2,11 +2,9 @@
 // (research/notes/city/islands-bake.md). Today rests on the island stock of scripts/island-stock.py; every earlier
 // edition draws no island building until the area's dated input, research/data/islands/<area>.json, supplies it.
 import summary from '../research/data/period-city/island-stock-summary.json' with { type: 'json' }
-import murano from '../research/data/islands/murano.json' with { type: 'json' }
-import buranoTorcello from '../research/data/islands/burano-torcello.json' with { type: 'json' }
-import santErasmo from '../research/data/islands/sant-erasmo.json' with { type: 'json' }
-import lido from '../research/data/islands/lido.json' with { type: 'json' }
-import minorIslands from '../research/data/islands/minor-islands.json' with { type: 'json' }
+// The inputs without their geometry, which the bake writes for the reader (scripts/period_city/islands.py, reader_inputs):
+// the startup script carries the surface revisions, and the built extents would outgrow it.
+import readerInputs from '../research/data/islands/reader-inputs.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
 
@@ -37,7 +35,15 @@ const commonest = (/** @type {Record<string, number>} */ counts) =>
 const total = (counts, keys) => keys.reduce((sum, key) => sum + (counts[key] ?? 0), 0)
 
 /** @type {Record<keyof typeof islandAreas, {editions: Record<string, any>}>} */
-const inputs = { murano, 'burano-torcello': buranoTorcello, 'sant-erasmo': santErasmo, lido, 'minor-islands': minorIslands }
+const inputs = /** @type {Record<keyof typeof islandAreas, {editions: Record<string, any>}>} */ (Object.fromEntries(
+  Object.entries(/** @type {Record<string, {sources: Record<string, object>, surfaces: Record<string, object>, editions: Record<string, any>}>} */ (readerInputs))
+    .map(([areaId, { sources, surfaces, editions }]) => [areaId, {
+      editions: Object.fromEntries(Object.entries(editions).map(([eraId, entry]) => [eraId, {
+        ...entry,
+        sources: entry.sources.map((/** @type {string} */ id) => ({ id, ...sources[id] })),
+        surfaces: entry.surfaces?.map((/** @type {string} */ id) => ({ id, ...surfaces[id] })),
+      }])),
+    }])))
 
 /** An input entry's sources, registered under the area's prefix. @param {string} areaId @param {any} entry */
 const inputSources = (areaId, entry) => entry.sources.map((/** @type {{id: string, title: string, url: string}} */ { id, title, url }) =>

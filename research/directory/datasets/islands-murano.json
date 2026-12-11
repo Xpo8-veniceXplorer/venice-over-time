@@ -28,5 +28,30 @@
       "early-murano"
     ],
     "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/islands/reader-inputs.json",
+    "title": {
+      "en": "Island inputs for the reader",
+      "it": "Dati delle isole per il lettore"
+    },
+    "summary": {
+      "en": "The five island areas’ dated inputs without their geometry, written by the city bake (scripts/period_city/islands.py): each edition’s note and grades with the IDs of its sources and dated surfaces, and each area’s sources and surfaces once, with titles, links, kinds, labels and notes. The reader’s coverage rows and surface revisions read it, so the startup script carries no built extent.",
+      "it": "I dati datati delle cinque aree insulari senza la geometria, scritti dall’elaborazione della città (scripts/period_city/islands.py): per ogni edizione nota e gradi con gli identificativi delle fonti e delle superfici datate, e per ogni area fonti e superfici una sola volta, con titoli, collegamenti, tipi, etichette e note. Le righe di copertura e le revisioni delle superfici del lettore lo leggono, perciò lo script di avvio non contiene estensioni costruite."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "murano"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]

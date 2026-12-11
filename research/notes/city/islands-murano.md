@@ -34,7 +34,7 @@ The CTR raster of element 128093 (1994) is read through the regional WMS at 0.39
 
 ## Santi Maria e Donato
 
-The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) is unchanged. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card, and their plans clear the ordinary stock in every edition, Today included ([landmark clearances](../../data/period-city/landmark-cutouts.json)).
+The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) is unchanged. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
 
 | Measurement | Value | Source |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ The finish-date method asks for the time each unit took ([citywide plan](../../.
 uv run --python 3.13 --with 'shapely==2.2.0' --with numpy --with scipy --with pillow --with rasterio --with mapbox-vector-tile python scripts/island-murano.py
 ```
 
-The script caches the plan photograph and the four CTR tiles under `.cache/island-murano/`, rewrites the built extents, removed outlines and water of the dated input, and keeps its grades, notes, sources, storey rules and landmark states. Then bake as in [Rebuilding the dated geography](city-geography.md).
+The script caches the plan photograph and the four CTR tiles under `.cache/island-murano/`, rewrites the built extents, removed outlines, water and site clearances of the dated input, and keeps its grades, notes, sources, storey rules and landmark states. Then bake as in [Rebuilding the dated geography](city-geography.md). The bake also writes the inputs without their geometry to [`reader-inputs.json`](../../data/islands/reader-inputs.json), which the reader's coverage rows and surface revisions read: the startup script carries the surface revisions, and Murano's built extents alone would take it past its 1 MB budget.
 
 ## Open
 

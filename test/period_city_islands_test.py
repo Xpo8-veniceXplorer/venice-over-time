@@ -34,6 +34,8 @@ class DatedInput(unittest.TestCase):
         self.assertTrue(islands.restricted_sources())
         self.assertTrue(all(set(data['editions']) <= set(islands.INPUT_EDITIONS) for data in inputs.values()))
         self.assertEqual(sorted(inputs['murano']['editions']), sorted(islands.INPUT_EDITIONS))
+        # The reader's copy without geometry is the bake's own (src/island-evidence.js).
+        self.assertEqual((islands.INPUTS / 'reader-inputs.json').read_text(), islands.reader_inputs(inputs, path=None))
 
     def test_burano_torcello_holds_ordinary_buildings_before_1997_and_dates_its_land(self):
         # The register holds every ordinary building from 1500 to 1913: those editions keep named landmarks only.

@@ -90,6 +90,34 @@ test('Santi Maria e Donato and its bell tower stand in every edition from 1500 i
   for (const era of ['c840', 'c1200', 'c1346']) assert.ok(!landmarkDefinitions(era).some(({ id }) => id.startsWith('murano-donato')), era)
 })
 
+test('each site clearance in the Murano input holds every vertex of its model in every edition', () => {
+  for (const era of eras) {
+    for (const { id, coordinate, bearing, build } of landmarkDefinitions(era).filter(({ id }) => id.startsWith('murano-donato'))) {
+      const [ring] = input.sites[id].clearance.coordinates[0]
+      const turn = bearing * Math.PI / 180
+      const scale = 6378137 * Math.cos(coordinate[1] * Math.PI / 180)
+      const north = Math.log(Math.tan(Math.PI / 4 + coordinate[1] * Math.PI / 360))
+      const model = build(false)
+      model.updateMatrixWorld(true)
+      const vertex = new Vector3()
+      let checked = 0
+      model.traverse(object => {
+        const position = object.geometry?.getAttribute('position')
+        for (let i = 0; position && i < position.count; i++) {
+          vertex.fromBufferAttribute(position, i).applyMatrix4(object.matrixWorld)
+          const east = vertex.x * Math.cos(turn) + vertex.y * Math.sin(turn)
+          const up = -vertex.x * Math.sin(turn) + vertex.y * Math.cos(turn)
+          const point = /** @type {[number, number]} */ ([coordinate[0] + east / scale * 180 / Math.PI,
+            (2 * Math.atan(Math.exp(north + up / scale)) - Math.PI / 2) * 180 / Math.PI])
+          assert.ok(insideRing(point, ring), `${era} ${id} ${vertex.x} ${vertex.y}`)
+          checked++
+        }
+      })
+      assert.ok(checked > 1000, `${era} ${id}`)
+    }
+  }
+})
+
 test('the detailed site carries six grades with sources in every edition, A only at Forcellini’s survey and no D', () => {
   for (const era of eras) {
     for (const id of [muranoDonatoId, muranoCampanileId]) {

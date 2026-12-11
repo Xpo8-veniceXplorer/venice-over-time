@@ -1874,6 +1874,7 @@ if __name__ == '__main__':
     event_water = bake.event_surfaces(pipelines, surface)
     # The island areas' dated land and water, before the extraction so that their water masks the stock too.
     island_inputs = islands.load_inputs()
+    islands.reader_inputs(island_inputs)
     island_record = islands.surfaces(surface, island_inputs)
     # The registered c. 1729 and 1846 plans draw built ground and gardens where these two schematic lagoon
     # traces overlap land that the 1808 register maps (research/notes/city/period-city.md), so the register wins there.

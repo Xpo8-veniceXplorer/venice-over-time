@@ -223,6 +223,26 @@ def load_inputs(stock_ids=None):
                            context(area, areas, stock_ids[area], restricted)) for area in AREAS}
 
 
+def reader_inputs(inputs, path=INPUTS / 'reader-inputs.json'):
+    """Write the inputs without their geometry for the reader (src/island-evidence.js): each edition's note and grades, and
+    the IDs of its sources and surfaces, which each area lists once with their titles, links, kinds, labels and notes."""
+    slim = {}
+    for area in AREAS:
+        sources, surfaces, editions = {}, {}, {}
+        for era, entry in inputs[area]['editions'].items():
+            for source in entry['sources']:
+                sources[source['id']] = {key: source[key] for key in ('title', 'url')}
+            for item in entry.get('surfaces', []):
+                surfaces[item['id']] = {key: item[key] for key in ('kind', 'label', 'note') if key in item}
+            editions[era] = {'note': entry['note'], 'grades': entry['grades'], 'sources': [source['id'] for source in entry['sources']],
+                             **({'surfaces': [item['id'] for item in entry['surfaces']]} if entry.get('surfaces') else {})}
+        slim[area] = {'sources': sources, 'surfaces': surfaces, 'editions': editions}
+    text = json.dumps(slim, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
+    if path is not None:
+        path.write_text(text)
+    return text
+
+
 def clearances(inputs):
     """Each area's detailed-site clearances in the metric frame: the plans of the landmark models that draw those sites
     in every edition, Today included, which no island wall enters."""
