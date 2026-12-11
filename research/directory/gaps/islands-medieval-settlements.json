@@ -1,0 +1,42 @@
+[
+  {
+    "id": "islands-medieval-burano-mazzorbo-ground",
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The pievi lists of 1064, 1106 and 1187 place parish communities on Burano and Mazzorbo in both medieval editions, but the c. 1200 and c. 1346 terrain draws both islands as marsh or tidal flat, depending on the water level. Their settlement groups cannot stand on that ground, so the islands take label locators only. The terrain of these editions is fixed because the medieval block groups are baked against it.",
+      "it": "Gli elenchi delle pievi del 1064, del 1106 e del 1187 collocano comunità parrocchiali a Burano e a Mazzorbo in entrambe le edizioni medievali, ma il terreno del 1200 circa e del 1346 circa rappresenta le due isole come barena o velma, secondo il livello dell’acqua. I loro gruppi di case non possono sorgere su quel terreno, perciò le isole hanno soltanto indicatori. Il terreno di queste edizioni è fisso perché i gruppi di isolati medievali sono calcolati su di esso."
+    },
+    "settle": {
+      "en": "A dated outline of the medieval ground of Burano and Mazzorbo, from an excavation, a core series or a fitted plan, drawn as island ground in the c. 1200 and c. 1346 terrain with a re-check of the medieval block bake.",
+      "it": "Un contorno datato del suolo medievale di Burano e Mazzorbo, ricavato da uno scavo, da una serie di carotaggi o da una pianta adattata, disegnato come terreno insulare nel 1200 circa e nel 1346 circa con una nuova verifica del calcolo degli isolati medievali."
+    },
+    "notes": [
+      "research/notes/early/medieval.md",
+      "research/notes/early/early-1200-1346.md"
+    ]
+  },
+  {
+    "id": "islands-medieval-torcello-monasteries",
+    "areaEditions": [
+      "northern-lagoon/c1200",
+      "northern-lagoon/c1346"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Archive records attest the nunnery of San Giovanni Evangelista around 1000 and the monastery of Sant’Antonio from 1182 on Torcello, but no source read here places them. The Torcello settlement groups therefore follow only the canal to the cathedral square, and the monasteries have no locators.",
+      "it": "Le carte d’archivio attestano a Torcello il monastero femminile di San Giovanni Evangelista intorno al Mille e quello di Sant’Antonio dal 1182, ma nessuna fonte qui letta ne indica la posizione. I gruppi di case di Torcello seguono quindi soltanto il canale che porta al campo della cattedrale, e i monasteri non hanno indicatori."
+    },
+    "settle": {
+      "en": "A dated plan or deed that places either house, such as the parchments of fondi 3236 and 3238 at the Archivio di Stato di Venezia or the documents Corner prints in Ecclesiae Torcellanae.",
+      "it": "Una pianta o un atto datato che collochi l’uno o l’altro monastero, come le pergamene dei fondi 3236 e 3238 all’Archivio di Stato di Venezia o i documenti pubblicati da Corner in Ecclesiae Torcellanae."
+    },
+    "notes": [
+      "research/notes/early/medieval.md",
+      "research/notes/registers/northern-lagoon.md"
+    ]
+  }
+]

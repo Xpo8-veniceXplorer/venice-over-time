@@ -249,6 +249,51 @@
       "title": "ARPAV Edifici (CTRN), unit 2859209 (the surviving Isolotto slip) and units 2856599, 2856601, 2859184 and 2859185 (the water-gate towers), survey record of 16 May 2020",
       "url": "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
       "rights": "CC BY 3.0. Attribution: Edifici (CTRN), ARPA Veneto. Eaves heights above the ground. The map service generalizes footprints. The slip is identified from Menichelli’s figure 2."
+    },
+    "med-corner-murano": {
+      "title": "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), “Chiese e monasteri di Murano”, pp. 612–665",
+      "url": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "rights": "Public-domain printed study. Citation only."
+    },
+    "med-rando-pievi": {
+      "title": "Daniela Rando, Le strutture della Chiesa locale, Storia di Venezia (1992), the pievi of the Torcello diocese, notes 86–89",
+      "url": "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
+      "rights": "Citation only. Text retains its original rights."
+    },
+    "med-dandolo-torcello": {
+      "title": "Andrea Dandolo, Chronica per extensum descripta, ed. Pastorello, RIS² XII/1, p. 203 (Orso Orseolo’s works at Torcello from 1008)",
+      "url": "https://archive.org/details/rerumitalicarums121card/page/203/mode/1up",
+      "rights": "Public-domain printed edition. Citation only."
+    },
+    "med-torcello-san-giovanni": {
+      "title": "Archivio di Stato di Venezia, San Giovanni Evangelista di Torcello, Pergamene, b. 1, n. 1 (994–1024), catalogue record",
+      "url": "https://asve.arianna4.cloud/patrimonio/3adc65a8-7556-4e50-9bb5-051c87bba9e3",
+      "rights": "Archive catalogue record. Image reuse unverified. Citation only."
+    },
+    "med-torcello-sant-antonio": {
+      "title": "Archivio di Stato di Venezia, Sant’Antonio abate di Torcello, fondo 3238 (1182–1806), catalogue record",
+      "url": "https://asve.arianna4.cloud/patrimonio/bb40afaf-2e31-4afd-9ed8-aebea133a9bf",
+      "rights": "Archive catalogue record. Image reuse unverified. Citation only."
+    },
+    "med-torcello-scavata": {
+      "title": "Torcello scavata 2 (2014), Area 6000, fig. 1, §§ 2.3.4.2–3 and matrix on p. 102",
+      "url": "https://iris.unive.it/handle/10278/43962",
+      "rights": "University repository record. Citation only."
+    },
+    "med-mazzorbo": {
+      "title": "Mazzorbo · Italian Wikipedia (pieve from 1064; Santa Caterina 1283–1291; bell of 1318)",
+      "url": "https://it.wikipedia.org/wiki/Mazzorbo",
+      "rights": "CC BY-SA 4.0 text. Citation only."
+    },
+    "med-costanziaco": {
+      "title": "Costanziaco · Italian Wikipedia (the San Matteo nuns move to Mazzorbo, sanctioned in 1298)",
+      "url": "https://it.wikipedia.org/wiki/Costanziaco",
+      "rights": "CC BY-SA 4.0 text. Citation only."
+    },
+    "med-san-matteo-mazzorbo": {
+      "title": "Archivio di Stato di Venezia, San Matteo di Mazzorbo, fondo 3192 (1139–1810), catalogue record",
+      "url": "https://asve.arianna4.cloud/patrimonio/ae83595b-4bcf-4578-acab-1a4c1e36c88e",
+      "rights": "Archive catalogue record. Image reuse unverified. Citation only."
     }
   },
   "modernAnchors": {
@@ -321,7 +366,13 @@
       "medieval-murano-glass": {
         "Murano island locator, atlas place early-murano": [12.3536, 45.4575],
         "Santi Maria e Donato": [12.357178, 45.457497],
-        "Canale di San Donato": [12.355193, 45.45989]
+        "Canale di San Donato": [12.355193, 45.45989],
+        "Campo Santo Stefano, Murano": [12.35315, 45.4552],
+        "Fondamenta San Martino, Murano": [12.35819, 45.45786],
+        "Rio Terà San Salvador, Murano": [12.35511, 45.45816],
+        "Calle San Cipriano, Murano": [12.3493, 45.45363],
+        "Santa Maria degli Angeli, Murano": [12.348745, 45.45861],
+        "Fondamenta San Mattia, Murano": [12.35505, 45.45977]
       },
       "medieval-lido-mainland": {
         "San Nicolò al Lido": [12.380852, 45.427925],
@@ -331,6 +382,15 @@
       "medieval-san-polo": {
         "Campo San Polo, atlas place campo-san-polo": [12.32989, 45.43757],
         "San Silvestro": [12.333403, 45.437426]
+      },
+      "medieval-torcello": {
+        "Torcello, atlas place early-torcello": [12.4173, 45.4966],
+        "Area 6000 locality, about 180 m south-west of Area 5000, model reference": [12.41775, 45.49755]
+      },
+      "medieval-burano-mazzorbo": {
+        "Burano, Wikidata coordinate of the 840 pact label": [12.4175, 45.4856],
+        "Mazzorbo, Italian Wikipedia coordinate of the early settlement record": [12.40889, 45.48694],
+        "Chiesa di Santa Caterina in Mazzorbo": [12.405748, 45.484007]
       }
     }
   },
@@ -402,6 +462,18 @@
         "it": "I due volumi bassi indicano la zona in cui sorse il nuovo borgo. Posizione e data (C) si riferiscono al borgo nel suo insieme intorno al 1200. Numero, posizione, sagoma, altezza e sommità piana dei volumi sono schematici. Restano ignoti il tracciato delle vie medievali, i materiali e le finiture delle pareti, la forma e il manto dei tetti, gli elementi decorativi, nonché la posizione e la forma di porte e finestre."
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"}
+    },
+    "medieval-murano-parish-groups": {
+      "note": {
+        "en": "Corner records Santo Stefano built about the beginning of the eleventh century, San Martino standing by April 1137, San Salvatore built before October 1143 and the San Cipriano cloister built in 1109–1111. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these four churches and clear of today’s canals, suggest the parish communities around 1200. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street lines remain unknown.",
+        "it": "Corner riferisce che Santo Stefano fu costruita intorno all’inizio dell’XI secolo, che San Martino esisteva nell’aprile 1137, che San Salvatore fu costruita prima dell’ottobre 1143 e il chiostro di San Cipriano nel 1109–1111. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste quattro chiese e lontani dai canali attuali, suggeriscono le comunità parrocchiali intorno al 1200. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Il tracciato delle vie resta ignoto."
+      }
+    },
+    "medieval-torcello-groups": {
+      "note": {
+        "en": "Dandolo records that Bishop Orso Orseolo renewed the cathedral of Torcello with the bishop’s house from 1008. An archive charter of 994–1024 attests the nunnery of San Giovanni Evangelista, and the papers of the monastery of Sant’Antonio begin in 1182. Rando lists the pievi under the bishop of Torcello in 1064, 1106 and 1187. Six low, neutral volumes along both banks of the canal that leads to the cathedral square, set back from today’s canal and clear of the cathedral group, suggest the settlement around these institutions around 1200. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. In the high-water scenario the model shows this ground as marsh, so the volumes stand in it.",
+        "it": "Dandolo riferisce che il vescovo Orso Orseolo rinnovò dal 1008 la cattedrale di Torcello con l’episcopio. Una pergamena del 994–1024 attesta il monastero femminile di San Giovanni Evangelista, e le carte del monastero di Sant’Antonio iniziano nel 1182. Rando elenca le pievi soggette al vescovo di Torcello nel 1064, nel 1106 e nel 1187. Sei bassi volumi di tinta neutra sulle due rive del canale che porta al campo della cattedrale, arretrati rispetto al canale attuale e separati dal complesso della cattedrale, suggeriscono l’abitato intorno a queste istituzioni intorno al 1200. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Nello scenario di acqua alta il modello rappresenta questo terreno come barena, perciò i volumi vi sorgono all’interno."
+      }
     }
   },
   "c1346SiteEvidence": {
@@ -434,6 +506,26 @@
       },
       "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
       "sourceIds": ["med-malamocco", "med-malamocco-castagnetti", "med-malamocco-calaon", "med-malamocco-parish", "med-modern-map"]
+    },
+    "medieval-murano-parish-groups": {
+      "note": {
+        "en": "Corner records Santo Stefano built about the beginning of the eleventh century, San Martino standing by April 1137, San Salvatore built before October 1143 and the San Cipriano cloister built in 1109–1111. Rando reports four chapels under the pieve of Santa Maria di Murano until 1054, a fifth by 1068, and two pievani of Murano signing the settlement of 1151. Eight low, neutral volumes, two beside each of these four churches and clear of today’s canals, suggest the parish communities around 1346, beside the rows along the canal banks. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street and furnace locations remain unknown.",
+        "it": "Corner riferisce che Santo Stefano fu costruita intorno all’inizio dell’XI secolo, che San Martino esisteva nell’aprile 1137, che San Salvatore fu costruita prima dell’ottobre 1143 e il chiostro di San Cipriano nel 1109–1111. Rando segnala quattro cappelle soggette alla pieve di Santa Maria di Murano fino al 1054, una quinta entro il 1068 e due pievani di Murano tra i firmatari dell’accordo del 1151. Otto bassi volumi di tinta neutra, due presso ciascuna di queste quattro chiese e lontani dai canali attuali, suggeriscono le comunità parrocchiali intorno al 1346, accanto alle file lungo le rive del canale. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Restano ignote la posizione delle vie e delle fornaci."
+      }
+    },
+    "medieval-torcello-groups": {
+      "note": {
+        "en": "Dandolo records that Bishop Orso Orseolo renewed the cathedral of Torcello with the bishop’s house from 1008. An archive charter of 994–1024 attests the nunnery of San Giovanni Evangelista, and the papers of the monastery of Sant’Antonio begin in 1182 and run past 1346. Rando lists the pievi under the bishop of Torcello in 1064, 1106 and 1187. In Area 6000, about 180 m south-west of Area 5000, the excavators assign reused stone thresholds to a brick rebuild of the thirteenth to fifteenth centuries, which shows a house there in that span without fixing its date. Six low, neutral volumes along both banks of the canal that leads to the cathedral square, set back from today’s canal and clear of the cathedral group, suggest the settlement around 1346. Position and date (C) refer to the settlement as a whole. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D.",
+        "it": "Dandolo riferisce che il vescovo Orso Orseolo rinnovò dal 1008 la cattedrale di Torcello con l’episcopio. Una pergamena del 994–1024 attesta il monastero femminile di San Giovanni Evangelista, e le carte del monastero di Sant’Antonio iniziano nel 1182 e proseguono oltre il 1346. Rando elenca le pievi soggette al vescovo di Torcello nel 1064, nel 1106 e nel 1187. Nell’Area 6000, circa 180 m a sud-ovest dell’Area 5000, gli scavatori attribuiscono soglie in pietra di reimpiego a una ricostruzione in laterizi del XIII–XV secolo, che attesta una casa in quell’arco di tempo senza fissarne la data. Sei bassi volumi di tinta neutra sulle due rive del canale che porta al campo della cattedrale, arretrati rispetto al canale attuale e separati dal complesso della cattedrale, suggeriscono l’abitato intorno al 1346. Posizione e data (C) si riferiscono all’abitato nel suo insieme. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D."
+      },
+      "sourceIds": ["med-dandolo-torcello", "med-torcello-san-giovanni", "med-torcello-sant-antonio", "med-rando-pievi", "med-torcello-scavata", "med-modern-map"]
+    },
+    "medieval-mazzorbo-pieve": {
+      "note": {
+        "en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. Italian Wikipedia records that the nuns of San Matteo moved from Costanziaco to Mazzorbo, a move sanctioned in 1298, and their archive survives at the Archivio di Stato. This supports a parish community and a nunnery on the island around 1346 (C). Where the houses and the nunnery stood is not documented. The model of this edition draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.",
+        "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Wikipedia in italiano riferisce che le monache di San Matteo si trasferirono da Costanziaco a Mazzorbo, trasferimento sancito nel 1298, e il loro archivio è conservato all’Archivio di Stato. Ciò sostiene la presenza di una comunità parrocchiale e di un monastero femminile sull’isola intorno al 1346 (C). Non è documentata la posizione delle case e del monastero. Il modello di questa edizione rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."
+      },
+      "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-costanziaco", "med-san-matteo-mazzorbo", "med-modern-map"]
     }
   },
   "features": [
@@ -2555,6 +2647,261 @@
         "grades": {"position": "C", "footprint": "C", "height": "C", "roof": "C", "appearance": "C", "date": "C"},
         "sourceIds": ["med-malamocco", "med-modern-map"],
         "site": "medieval-lido-mainland"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.35358, 45.454996], [12.353606, 45.454834], [12.35372, 45.454844], [12.353694, 45.455006], [12.35358, 45.454996]]
+          ],
+          [
+            [[12.35405, 45.455489], [12.353845, 45.455483], [12.35385, 45.455411], [12.354055, 45.455417], [12.35405, 45.455489]]
+          ],
+          [
+            [[12.354705, 45.458328], [12.354596, 45.458471], [12.354495, 45.458432], [12.354604, 45.458289], [12.354705, 45.458328]]
+          ],
+          [
+            [[12.355493, 45.457688], [12.355326, 45.457771], [12.355267, 45.457712], [12.355434, 45.457629], [12.355493, 45.457688]]
+          ],
+          [
+            [[12.358441, 45.458051], [12.35867, 45.458068], [12.358659, 45.458149], [12.35843, 45.458132], [12.358441, 45.458051]]
+          ],
+          [
+            [[12.35872, 45.457489], [12.358515, 45.457483], [12.35852, 45.457411], [12.358725, 45.457417], [12.35872, 45.457489]]
+          ],
+          [
+            [[12.349676, 45.454009], [12.349533, 45.453881], [12.349624, 45.453831], [12.349767, 45.453959], [12.349676, 45.454009]]
+          ],
+          [
+            [[12.348931, 45.453415], [12.348968, 45.453272], [12.349069, 45.453285], [12.349032, 45.453428], [12.348931, 45.453415]]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-murano-parish-groups",
+        "eras": ["c1200", "c1346"],
+        "kind": "block",
+        "height": 4.5,
+        "label": {"en": "Parish groups by Murano’s dated churches", "it": "Gruppi di case presso le chiese datate di Murano"},
+        "note": {"en": "Corner dates four churches of Murano before 1150, and Rando counts the chapels of its pieve. Eight low, neutral volumes, two beside each church, suggest the parish communities. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D.", "it": "Corner data quattro chiese di Murano prima del 1150 e Rando conta le cappelle della sua pieve. Otto bassi volumi di tinta neutra, due presso ciascuna chiesa, suggeriscono le comunità parrocchiali. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-rando-pievi", "med-dorigo", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.353495, 45.456127], [12.353749, 45.456152], [12.353733, 45.456233], [12.353479, 45.456208], [12.353495, 45.456127]]
+          ],
+          [
+            [[12.354597, 45.456276], [12.354852, 45.456293], [12.354841, 45.456374], [12.354586, 45.456357], [12.354597, 45.456276]]
+          ],
+          [
+            [[12.354788, 45.455685], [12.35454, 45.45564], [12.354568, 45.455561], [12.354816, 45.455606], [12.354788, 45.455685]]
+          ],
+          [
+            [[12.355621, 45.45562], [12.355396, 45.455652], [12.355373, 45.455572], [12.355598, 45.45554], [12.355621, 45.45562]]
+          ],
+          [
+            [[12.35774, 45.456913], [12.357615, 45.456755], [12.357716, 45.456715], [12.357841, 45.456873], [12.35774, 45.456913]]
+          ],
+          [
+            [[12.351473, 45.455975], [12.351659, 45.455879], [12.351727, 45.455945], [12.351541, 45.456041], [12.351473, 45.455975]]
+          ],
+          [
+            [[12.350468, 45.457326], [12.350294, 45.457433], [12.350218, 45.457372], [12.350392, 45.457265], [12.350468, 45.457326]]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-murano-bank-groups",
+        "eras": ["c1346"],
+        "kind": "block",
+        "height": 4.5,
+        "label": {"en": "Rows of houses on Murano’s canal banks", "it": "File di case sulle rive del canale di Murano"},
+        "note": {"en": "Fra Paolino’s plan of Venice, in a codex dated to the 1320s, draws Murano at its edge as an island cut by one canal, with a row of houses along each bank and along the lagoon front, and one church. Seven low, neutral volumes stand along both banks of today’s Canal Grande di Murano, from the San Donato bend past the Rio dei Vetrai junction into the western arm, each set back a few metres from the bank in the modern extract. The plan cannot be registered, so position and date (C) refer to the rows as a whole around 1346. The plan does not show which shore the lagoon-front houses face, so none is drawn there. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D. Street and furnace locations on Murano remain unknown.", "it": "La pianta di Venezia di fra Paolino, in un codice datato agli anni Venti del Trecento, disegna ai margini Murano come un’isola tagliata da un solo canale, con una fila di case lungo ciascuna riva e lungo il fronte lagunare, e una chiesa. Sette bassi volumi di tinta neutra sorgono sulle due rive dell’attuale Canal Grande di Murano, dall’ansa di San Donato oltre lo sbocco del rio dei Vetrai fino al ramo occidentale, ciascuno arretrato di pochi metri dalla riva dell’estratto moderno. La pianta non si può georeferenziare, perciò posizione e data (C) si riferiscono alle file nel loro insieme intorno al 1346. La pianta non indica verso quale riva guardino le case del fronte lagunare, perciò lì non è disegnato alcun volume. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D. Restano ignote la posizione delle vie e delle fornaci di Murano."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-paolino", "med-paolino-marciana", "med-dorigo", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.35315, 45.4552]},
+      "properties": {
+        "id": "medieval-murano-santo-stefano",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Santo Stefano, Murano · church locator", "it": "Santo Stefano, Murano · indicatore della chiesa"},
+        "note": {"en": "Corner dates the church to about the beginning of the eleventh century. The point lies in today’s Campo Santo Stefano, which keeps the name. The church was gone by 1861 and its medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner data la chiesa intorno all’inizio dell’XI secolo. Il punto cade nell’attuale campo Santo Stefano, che ne conserva il nome. La chiesa non esisteva più nel 1861 e la sua pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.35819, 45.45786]},
+      "properties": {
+        "id": "medieval-murano-san-martino",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Martino, Murano · church locator", "it": "San Martino, Murano · indicatore della chiesa"},
+        "note": {"en": "Corner records that the church already stood when Pietro Marcello gave it away in April 1137. The point lies on today’s Fondamenta San Martino, which keeps the name. The church was later demolished and its medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che la chiesa esisteva già quando Pietro Marcello la cedette nell’aprile 1137. Il punto cade sull’attuale fondamenta San Martino, che ne conserva il nome. La chiesa fu poi demolita e la sua pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.35511, 45.45816]},
+      "properties": {
+        "id": "medieval-murano-san-salvatore",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Salvatore, Murano · church locator", "it": "San Salvatore, Murano · indicatore della chiesa"},
+        "note": {"en": "Corner records that Domenico Moro built the church before his great-grandson’s gift of October 1143. Rando reports a fifth chapel of the Murano pieve by 1068, which her note identifies as San Salvatore. The point lies on today’s Rio Terà San Salvador, which keeps the name. The medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che Domenico Moro costruì la chiesa prima della donazione del pronipote dell’ottobre 1143. Rando segnala una quinta cappella della pieve di Murano entro il 1068, che la sua nota identifica con San Salvatore. Il punto cade sull’attuale rio terà San Salvador, che ne conserva il nome. La pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-rando-pievi", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.3493, 45.45363]},
+      "properties": {
+        "id": "medieval-murano-san-cipriano",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Cipriano, Murano · abbey locator", "it": "San Cipriano, Murano · indicatore dell’abbazia"},
+        "note": {"en": "A ducal diploma of 1108 let the monks of San Cipriano leave Malamocco. Corner records that in February 1109 Pietro Gradenigo gave them empty land on Murano with a vineyard and a boat shelter, and that they moved into the new cloister after two years’ building. The point lies by today’s Calle San Cipriano, which keeps the name. The church was gone by 1861 and the medieval plan is unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Un diploma ducale del 1108 consentì ai monaci di San Cipriano di lasciare Malamocco. Corner riferisce che nel febbraio 1109 Pietro Gradenigo donò loro un terreno vuoto a Murano con una vigna e una cavana, e che dopo due anni di lavori si trasferirono nel nuovo chiostro. Il punto cade presso l’attuale calle San Cipriano, che ne conserva il nome. La chiesa non esisteva più nel 1861 e la pianta medievale è ignota. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.348745, 45.45861]},
+      "properties": {
+        "id": "medieval-murano-santa-maria-degli-angeli",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Santa Maria degli Angeli, Murano · nunnery locator", "it": "Santa Maria degli Angeli, Murano · indicatore del monastero"},
+        "note": {"en": "Corner records that in June 1187 Ginevra Gradenigo gave a large tract of raised marsh at the corner of Murano facing Venice for a church and nunnery. The point lies at today’s church, rebuilt from 1495. The medieval church and nunnery plans are unknown. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che nel giugno 1187 Ginevra Gradenigo donò un vasto tratto di palude elevata all’angolo di Murano rivolto a Venezia per una chiesa e un monastero femminile. Il punto cade sulla chiesa attuale, ricostruita dal 1495. Le piante medievali della chiesa e del monastero sono ignote. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.35505, 45.45977]},
+      "properties": {
+        "id": "medieval-murano-san-mattia",
+        "eras": ["c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "San Mattia · islet locator", "it": "San Mattia · indicatore dell’isoletta"},
+        "note": {"en": "Corner records that empty land was given in November 1220 for a church and hospital of San Mattia, that nuns lived there by February 1224, and that in 1243 the Camaldolese received “un’angusta chiesa con casa coperta di paglia”. The 1500 woodcut shows San Mattia as a walled islet north of Murano. That islet lies inside today’s Sacca San Mattia and has not been fitted, so the point stands on Fondamenta San Mattia, which keeps the name, and the edition draws no ground there. It is absent around 1200. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Corner riferisce che nel novembre 1220 fu donato un terreno vuoto per una chiesa e un ospedale di San Mattia, che nel febbraio 1224 vi abitavano monache e che nel 1243 i camaldolesi ricevettero «un’angusta chiesa con casa coperta di paglia». La veduta del 1500 mostra San Mattia come un’isoletta cinta da mura a nord di Murano. Quell’isoletta si trova entro l’attuale Sacca San Mattia e non è stata ancora adattata, perciò il punto sta sulla fondamenta San Mattia, che ne conserva il nome, e l’edizione non vi disegna alcun terreno. Intorno al 1200 è assente. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-corner-murano", "med-barbari", "med-modern-map"],
+        "site": "medieval-murano-glass"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [[12.417003, 45.496486], [12.417135, 45.496597], [12.417057, 45.496644], [12.416925, 45.496533], [12.417003, 45.496486]]
+          ],
+          [
+            [[12.417639, 45.496821], [12.417841, 45.4969], [12.417785, 45.496971], [12.417583, 45.496892], [12.417639, 45.496821]]
+          ],
+          [
+            [[12.417934, 45.497683], [12.417987, 45.497823], [12.417888, 45.497841], [12.417835, 45.497701], [12.417934, 45.497683]]
+          ],
+          [
+            [[12.417366, 45.496445], [12.417532, 45.49653], [12.417472, 45.496589], [12.417306, 45.496504], [12.417366, 45.496445]]
+          ],
+          [
+            [[12.417939, 45.49652], [12.418128, 45.496613], [12.418061, 45.49668], [12.417872, 45.496587], [12.417939, 45.49652]]
+          ],
+          [
+            [[12.418425, 45.497509], [12.418593, 45.497592], [12.418535, 45.497651], [12.418367, 45.497568], [12.418425, 45.497509]]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "medieval-torcello-groups",
+        "eras": ["c1200", "c1346"],
+        "kind": "block",
+        "height": 4,
+        "label": {"en": "Settlement groups on the Torcello canal", "it": "Gruppi di case sul canale di Torcello"},
+        "note": {"en": "Torcello was the see of its bishop, with documented monasteries. Six low, neutral volumes along the canal that leads to the cathedral square suggest the settlement around them. The number, placement, outlines, heights and flat tops of the volumes, their wall fabric and finishes, roof forms and coverings, doors and windows are placeholders (D): nothing more is known of these ordinary houses, the case in which the accuracy standard allows D.", "it": "Torcello era sede del vescovo, con monasteri documentati. Sei bassi volumi di tinta neutra lungo il canale che porta al campo della cattedrale suggeriscono l’abitato che li circondava. Numero, posizione, sagoma, altezza e sommità piana dei volumi, materiali e finiture delle pareti, forma e manto dei tetti, porte e finestre sono segnaposto (D): di queste case comuni non si sa altro, il caso in cui lo standard di accuratezza ammette il grado D."},
+        "grades": {"position": "C", "footprint": "D", "height": "D", "roof": "D", "appearance": "D", "date": "C"},
+        "sourceIds": ["med-dandolo-torcello", "med-torcello-san-giovanni", "med-torcello-sant-antonio", "med-rando-pievi", "med-modern-map"],
+        "site": "medieval-torcello"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.4175, 45.4856]},
+      "properties": {
+        "id": "medieval-burano-pievi",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Burano · two pievi", "it": "Burano · due pievi"},
+        "note": {"en": "Rando reports that the papal privilege of 1064 counts two pievi at Burano among the seven of the Torcello diocese, a list repeated in 1106 and 1187, and that one pievano of Burano signed the settlement of 1151. This supports a parish community on the island in both editions (C). Which churches they were and where the houses stood is not documented. The model of these editions draws Burano as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 conta a Burano due delle sette pievi della diocesi di Torcello, elenco ripetuto nel 1106 e nel 1187, e che un pievano di Burano sottoscrisse l’accordo del 1151. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non sono documentate né le chiese né la posizione delle case. Il modello di queste edizioni rappresenta Burano come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-rando-pievi", "med-modern-map"],
+        "site": "medieval-burano-mazzorbo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.40889, 45.48694]},
+      "properties": {
+        "id": "medieval-mazzorbo-pieve",
+        "eras": ["c1200", "c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Mazzorbo · pieve", "it": "Mazzorbo · pieve"},
+        "note": {"en": "Rando reports that the papal privilege of 1064 lists a pieve at Mazzorbo under the bishop of Torcello, a list repeated in 1106 and 1187. This supports a parish community on the island in both editions (C). Where its houses stood is not documented. The model of these editions draws Mazzorbo as marsh or tidal flat, depending on the water level, and its medieval ground has no dated outline yet, so the marker labels the island and draws no settlement groups. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Rando riferisce che il privilegio papale del 1064 elenca una pieve a Mazzorbo soggetta al vescovo di Torcello, elenco ripetuto nel 1106 e nel 1187. Ciò sostiene la presenza di una comunità parrocchiale sull’isola in entrambe le edizioni (C). Non è documentata la posizione delle case. Il modello di queste edizioni rappresenta Mazzorbo come barena o velma, secondo il livello dell’acqua, e il suo suolo medievale non ha ancora un contorno datato, perciò il segno indica l’isola senza disegnare gruppi di case. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-rando-pievi", "med-mazzorbo", "med-modern-map"],
+        "site": "medieval-burano-mazzorbo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [12.405748, 45.484007]},
+      "properties": {
+        "id": "medieval-mazzorbo-santa-caterina",
+        "eras": ["c1346"],
+        "kind": "locator",
+        "height": 0,
+        "label": {"en": "Santa Caterina, Mazzorbo · church locator", "it": "Santa Caterina, Mazzorbo · indicatore della chiesa"},
+        "note": {"en": "Italian Wikipedia dates the church to 1283–1291 and its bell, signed by Magister Lucas, to 1318. The point is today’s church in the modern extract. The church still stands, but the model of this edition draws no dry ground here and its fourteenth-century form has not been surveyed for the atlas. It is absent around 1200. The marker draws no building, so footprint, height, roof and appearance do not apply.", "it": "Wikipedia in italiano data la chiesa al 1283–1291 e la sua campana, firmata da Magister Lucas, al 1318. Il punto corrisponde alla chiesa attuale nell’estratto moderno. La chiesa è ancora in piedi, ma il modello di questa edizione non vi disegna terreno asciutto e la sua forma trecentesca non è stata rilevata per l’atlante. Intorno al 1200 è assente. Il segno non disegna alcun edificio, perciò pianta, altezza, copertura e aspetto non sono pertinenti."},
+        "grades": {"position": "C", "footprint": "N", "height": "N", "roof": "N", "appearance": "N", "date": "C"},
+        "sourceIds": ["med-mazzorbo", "med-modern-map"],
+        "site": "medieval-burano-mazzorbo"
       }
     }
   ]
