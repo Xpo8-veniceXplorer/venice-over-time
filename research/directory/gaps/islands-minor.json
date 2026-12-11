@@ -373,41 +373,6 @@
     }
   },
   {
-    "id": "minor-islands-reg-today-shore",
-    "areaEditions": [
-      "minor-islands/today"
-    ],
-    "status": "source",
-    "text": {
-      "en": "The Veneto AGEA 2024 mosaic depicts buildings and banks in four tested island windows. What dated survey or full-resolution imagery establishes current building positions and the shoreline across the other islands and the vegetated or tidal margins?",
-      "it": "Il mosaico AGEA Veneto 2024 raffigura edifici e rive nei quattro riquadri insulari verificati. Quale rilievo datato o immagine alla risoluzione nativa consente di accertare edifici e rive attuali nelle altre isole e ai margini vegetati o di marea?"
-    },
-    "settle": {
-      "en": "A dated current orthophoto or survey read for each island’s buildings, and a dated shoreline survey, such as the regional technical map’s shore layer with its date or a dated orthophoto.",
-      "it": "Un’ortofoto o un rilievo attuale datato letto per gli edifici di ogni isola, e un rilievo datato delle rive, come lo strato delle rive della carta tecnica regionale con la sua data o un’ortofoto datata."
-    },
-    "notes": [
-      "research/notes/registers/islands-minor.md",
-      "research/notes/registers/gaps-minor-islands-and-torcello.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "The Veneto AGEA 2024 imagery shows rectilinear built banks and roof ranges at San Servolo, a built north sector and perimeter banks at Sacca Sessola, two separated land masses and an octagon at Poveglia, and a small vegetated island with a continuous light perimeter at Fisolo. The national catalogue returns tile 128133 at San Servolo. The published campaign year and these samples do not date changes since flight or supply a measured shoreline for every island.",
-        "it": "Nelle ortofoto AGEA 2024 del Veneto si vedono rive costruite rettilinee e corpi coperti a San Servolo, un settore nord edificato e rive perimetrali a Sacca Sessola, due corpi di terra separati e l’ottagono a Poveglia, un isolotto vegetato con margine chiaro continuo a Fisolo. Il catalogo nazionale restituisce la tessera 128133 a San Servolo. L’anno della campagna e i campioni non datano i cambiamenti successivi al volo né forniscono rive misurate per tutte le isole."
-      },
-      "next": {
-        "en": "Use the AGEA original flight index for point dates. Compare the full island perimeters and buildings at native resolution with dated regional bank surveys, recording vegetation, tidal margins and later alterations separately.",
-        "it": "Consultare il quadro originale dei voli AGEA per datare le riprese puntuali. Confrontare edifici e perimetri completi alla risoluzione nativa con rilievi datati delle rive, distinguendo vegetazione, margini di marea e modifiche posteriori."
-      },
-      "sources": [
-        "https://idt2-geoserver.regione.veneto.it/geoserver/rv/wms?service=WMS&request=GetCapabilities",
-        "https://data.europa.eu/api/hub/search/datasets/agea-oi-ortoimmagini-m006",
-        "https://geoportale.agea.gov.it/image/rest/services/AgEA/Ortofoto_AgEA_2024/ImageServer/7318?f=pjson"
-      ]
-    }
-  },
-  {
     "id": "minor-islands-reg-boccalama-position",
     "areaEditions": [
       "minor-islands/1500"

@@ -53,5 +53,16 @@
       "en": "The imagery index returns this primary tile at San Servolo. The tile and campaign year do not give a day of flight.",
       "it": "L’indice delle immagini restituisce questa tessera primaria a San Servolo. Il nome della tessera e l’anno della campagna non precisano il giorno del volo."
     }
+  },
+  {
+    "url": "https://geoportale.agea.gov.it/image/rest/services/AgEA?f=pjson",
+    "title": "Public AgEA imagery service directory",
+    "holder": "Agenzia per le Erogazioni in Agricoltura",
+    "type": "dataset",
+    "rights": "unverified",
+    "note": {
+      "en": "On 11 December 2026 the published annual orthophoto services listed here were 2022, 2023 and 2024. The independent Veneto WMS was used to inspect island imagery from the 2024 campaign.",
+      "it": "L’11 dicembre 2026 i servizi ortofotografici annuali pubblicati nell’indice erano 2022, 2023 e 2024. Le immagini insulari della campagna 2024 sono state lette nel WMS del Veneto."
+    }
   }
 ]

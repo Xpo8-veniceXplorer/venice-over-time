@@ -267,7 +267,7 @@ The full list is in [minor-islands-events.json](../../data/islands/minor-islands
 
 ## Open questions
 
-Recorded in [the gap file](../../directory/gaps/islands-minor.json). On 11 December 2026 the [follow-up source checks](gaps-minor-islands-and-torcello.md) identified a public-domain lagoon chart from the 1840–1913 interval, Admiralty 1483, published in 1893 and corrected through August 1901. The IGM licences, ASVe permissions and pending area assignments have separate entries.
+Recorded in [the gap file](../../directory/gaps/islands-minor.json). On 11 December 2026 the [follow-up source checks](gaps-minor-islands-and-torcello.md) identified a public-domain lagoon chart from the 1840–1913 interval, Admiralty 1483, published in 1893 and corrected through August 1901. They also document the 2024 AGEA imagery at all 37 present island locators. The IGM licences, ASVe permissions and pending area assignments have separate entries.
 
 - `minor-islands-reg-octagon-dates`. The octagons' dates and names conflict.
 - `minor-islands-reg-battery-dates`. The 19th-century batteries are undated.
@@ -278,7 +278,6 @@ Recorded in [the gap file](../../directory/gaps/islands-minor.json). On 11 Decem
 - `minor-islands-reg-genio-civile-drawings`. The Genio Civile drawings of San Servolo are unread.
 - `minor-islands-reg-igm-sheets`. The IGM sheets are for sale only, and unread.
 - `minor-islands-reg-1997-frames`. The orthophoto layers' capture dates and frames over the islands.
-- `minor-islands-reg-today-shore`. No dated current survey of the shorelines or buildings has been read.
 - `minor-islands-reg-boccalama-position`. San Marco in Boccalama's position is known only approximately.
 - `minor-islands-reg-1500-views`. Nothing but the woodcut depicts the islands near 1500.
 - `minor-islands-reg-area-boundary`. The proposed owners and pending exceptions in the inventory.
