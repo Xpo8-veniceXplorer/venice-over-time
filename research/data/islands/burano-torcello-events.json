@@ -2,8 +2,8 @@
   "area": "burano-torcello",
   "checked": "2026-12-11",
   "note": {
-    "en": "Dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, from c. 1200 to Today. earliest and latest bound the event (ISO dates or years; null when not established). primary is the source that best supports it, and every source listed was read. grade is the grade of the event's date under the accuracy standard. placement is standing when location is a building that stands today, and label-only when it is an approximate or modern locator: place no geometry there before a historical fit. editions gives, for each edition, the sources for built extent and the best grade of each attribute. Nothing here is read from the restricted Austrian sheets. Register: research/notes/registers/islands-burano-torcello.md.",
-    "it": "Eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, dal 1200 circa a Today. earliest e latest delimitano l'evento (date ISO o anni; null se non accertato). primary è la fonte che meglio lo sostiene, e ogni fonte elencata è stata letta. grade è il grado della data dell'evento secondo lo standard di accuratezza. placement vale standing quando location è un edificio oggi esistente, e label-only quando è un riferimento approssimato o moderno: non va posta alcuna geometria prima di un adattamento storico. editions indica, per ogni edizione, le fonti dell'estensione edificata e il grado migliore di ogni attributo. Nulla qui è letto dai fogli austriaci riservati. Registro: research/notes/registers/islands-burano-torcello.md."
+    "en": "Dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, from c. 1200 to Today. earliest and latest bound the event (ISO dates or years; null when not established). primary is the source that best supports it, and every source listed was read. grade is the grade of the event's date under the accuracy standard. placement is standing when location is a building that stands today, and label-only when it is an approximate or modern locator: place no geometry there before a historical fit. editions gives, for each edition, the sources for built extent and the best grade of each attribute. Nothing here is read from the restricted Austrian sheets. Locations of standing buildings come from OpenStreetMap: this file is under ODbL 1.0, © OpenStreetMap contributors. Register: research/notes/registers/islands-burano-torcello.md.",
+    "it": "Eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, dal 1200 circa a Today. earliest e latest delimitano l'evento (date ISO o anni; null se non accertato). primary è la fonte che meglio lo sostiene, e ogni fonte elencata è stata letta. grade è il grado della data dell'evento secondo lo standard di accuratezza. placement vale standing quando location è un edificio oggi esistente, e label-only quando è un riferimento approssimato o moderno: non va posta alcuna geometria prima di un adattamento storico. editions indica, per ogni edizione, le fonti dell'estensione edificata e il grado migliore di ogni attributo. Nulla qui è letto dai fogli austriaci riservati. Le posizioni degli edifici superstiti vengono da OpenStreetMap: questo file è sotto ODbL 1.0, © OpenStreetMap contributors. Registro: research/notes/registers/islands-burano-torcello.md."
   },
   "events": [
     {
@@ -31,6 +31,31 @@
       }
     },
     {
+      "id": "bt-torcello-woodcut-tower-1500",
+      "label": {
+        "en": "Tower beside the TORCELLO inscription on the woodcut",
+        "it": "Torre accanto alla scritta TORCELLO nella xilografia"
+      },
+      "kind": "presence",
+      "earliest": "1500",
+      "latest": "1500",
+      "location": [
+        12.41966,
+        45.4981
+      ],
+      "placement": "label-only",
+      "primary": "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+      "sources": [
+        "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
+        "https://www.openstreetmap.org/way/176657543"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The woodcut draws a tower beside its TORCELLO inscription, VPC's unnamed Belltower 7 (see the dropped label 1225 in the woodcut label register). Presence and silhouette B. Its identity as the cathedral campanile is inferred (C), so the point is today's campanile and label-only.",
+        "it": "La xilografia disegna una torre accanto alla scritta TORCELLO, il Belltower 7 senza nome del VPC (si veda l'etichetta scartata 1225 nel registro delle etichette). Presenza e profilo B. La sua identificazione con il campanile della cattedrale è un'inferenza (C), quindi il punto è il campanile attuale ed è solo un'etichetta."
+      }
+    },
+    {
       "id": "bt-burano-san-martino-church",
       "label": {
         "en": "San Martino, Burano, rebuilt",
@@ -53,8 +78,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Rebuilt in the 16th century and reconsecrated in 1645 (Wikipedia); the 2023 Patriarchate report calls it a late-16th-century church. Sanudo called it the cathedral in 1512 (Wikipedia, Burano). Latin cross, three naves, transept, unfinished gabled front with a higher centre. The earlier church of 1500 is undescribed: carry the present footprint back at C.",
-        "it": "Ricostruita nel Cinquecento e riconsacrata nel 1645 (Wikipedia); la relazione del Patriarcato del 2023 la dice chiesa di fine Cinquecento. Nel 1512 Sanudo la chiama cattedrale (Wikipedia, Burano). Croce latina, tre navate, transetto, facciata a capanna incompiuta con parte centrale più alta. La chiesa precedente del 1500 non è descritta: riportare indietro la sagoma attuale con grado C."
+        "en": "Rebuilt in the 16th century and reconsecrated in 1645 (Wikipedia); the 2023 Patriarchate report calls the standing church late 16th-century. Sanudo called it the cathedral in 1512 (Wikipedia, Burano). Latin cross, three naves, transept, unfinished gabled front with a higher centre. The standing footprint applies from the rebuilding; the church of 1500 is undescribed, so in 1500 mark its presence as a label and leave its footprint unresolved.",
+        "it": "Ricostruita nel Cinquecento e riconsacrata nel 1645 (Wikipedia); la relazione del Patriarcato del 2023 dice la chiesa attuale di fine Cinquecento. Nel 1512 Sanudo la chiama cattedrale (Wikipedia, Burano). Croce latina, tre navate, transetto, facciata a capanna incompiuta con parte centrale più alta. La sagoma attuale vale dalla ricostruzione; la chiesa del 1500 non è descritta, quindi nel 1500 se ne segna la presenza come etichetta e la sagoma resta non risolta."
       }
     },
     {
@@ -76,12 +101,12 @@
       "sources": [
         "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
         "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
-        "https://associazionegeotecnica.it/articoli_rig/il-rafforzamento-statico-del-campanile-di-burano/"
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf"
       ],
       "grade": "C",
       "note": {
-        "en": "Wikipedia dates the tower 1703–1714 and attributes it to Andrea Tirali; the 2023 Patriarchate report says it was built in the 18th century; Marra (1970) calls it 16th-century. Brick, square, 6.20 m at the base and 53 m high according to the report and Wikipedia: rusticated base about 3 m high, shaft with pilasters, belfry with two round-arched openings on each side under Istrian stone pediments, brick spire. Height C until checked against the LiDAR surface, which can make it A in Today.",
-        "it": "Wikipedia data la torre al 1703–1714 e la attribuisce ad Andrea Tirali; la relazione del Patriarcato del 2023 la dice edificata nel Settecento; Marra (1970) la chiama cinquecentesca. In mattoni, a pianta quadrata, 6,20 m di lato alla base e 53 m di altezza secondo la relazione e Wikipedia: basamento bugnato alto circa 3 m, canna a lesene, cella con due aperture ad arco a tutto sesto per lato sotto timpani in pietra d'Istria, cuspide in mattoni. Altezza C finché non è verificata sulla superficie LiDAR, che può renderla A in Today."
+        "en": "Wikipedia dates the tower 1703–1714 and attributes it to Andrea Tirali; the 2023 Patriarchate report says it was built in the 18th century; Marra (1970) calls it 16th-century, about 53 m high on a footing of 7.50 × 7.50 m. Brick, square, 6.20 m at the base and 53 m high according to the report and Wikipedia: rusticated base about 3 m high, shaft with pilasters, belfry with two round-arched openings on each side under Istrian stone pediments, brick spire. Height C until checked against the LiDAR surface, which can make it A in Today.",
+        "it": "Wikipedia data la torre al 1703–1714 e la attribuisce ad Andrea Tirali; la relazione del Patriarcato del 2023 la dice edificata nel Settecento; Marra (1970) la chiama cinquecentesca, alta circa 53 m su una fondazione di 7,50 × 7,50 m. In mattoni, a pianta quadrata, 6,20 m di lato alla base e 53 m di altezza secondo la relazione e Wikipedia: basamento bugnato alto circa 3 m, canna a lesene, cella con due aperture ad arco a tutto sesto per lato sotto timpani in pietra d'Istria, cuspide in mattoni. Altezza C finché non è verificata sulla superficie LiDAR, che può renderla A in Today."
       }
     },
     {
@@ -102,14 +127,14 @@
       "primary": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
       "sources": [
         "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
         "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
-        "https://associazionegeotecnica.it/articoli_rig/il-rafforzamento-statico-del-campanile-di-burano/",
         "https://commons.wikimedia.org/wiki/File:Le_isole_della_laguna_veneta_(1904)_(14595969277).jpg"
       ],
       "grade": "C",
       "note": {
-        "en": "Settlement began during construction and grew slowly until after the Second World War, then quickly (Wikipedia). Commissions studied it from 1904 (Creazza, Gobbetto and Jogna, quoted in the 2023 report). The 2023 report gives an out-of-plumb of about 170 cm over 27 m of height, with the tower resting on church annexes on its east side. A photograph published in 1904 shows the lean: B for 1913. Earlier states are C.",
-        "it": "Il cedimento iniziò già durante la costruzione e crebbe lentamente fino al secondo dopoguerra, poi rapidamente (Wikipedia). Commissioni lo studiarono dal 1904 (Creazza, Gobbetto e Jogna, citati nella relazione del 2023). La relazione del 2023 indica un fuoripiombo di circa 170 cm su 27 m di altezza, con la torre appoggiata ad annessi della chiesa sul lato est. Una fotografia pubblicata nel 1904 mostra la pendenza: B per il 1913. Gli stati precedenti sono C."
+        "en": "Marra (1970) says settlement began during construction, giving the tower a kinked axis from attempts to straighten it, stayed without damage until the early 20th century and then worsened, with a marked lean towards the south. The survey card reproduced in the 2023 report (Lionello 2011, undated measurement) gives an out-of-plumb of 1.699 m to the south over 26.44 m (tangent 0.0643) and 0.027 m to the west over 26.22 m; the report's text rounds it to about 170 cm over 27 m. The tower rests on church annexes on its east side, which is a contact, not the lean's direction. The card lists a survey of the shift of the tower's centres in 1954 and a monitoring survey in June 2004, neither read. A photograph published in 1904 shows the lean (B for 1904). The card's measurement is undated (published 2011) and Marra records no movement after the 1964–1965 works, so its components serve 1997 and Today at C; earlier magnitudes are C.",
+        "it": "Marra (1970) dice che il cedimento iniziò durante la costruzione, dando alla torre un asse spezzato per i tentativi di raddrizzarla, rimase senza danni fino all'inizio del Novecento e poi si aggravò, con un notevole strapiombo verso sud. La scheda di rilievo riprodotta nella relazione del 2023 (Lionello 2011, misura non datata) indica uno strapiombo di 1,699 m a sud su 26,44 m (tangente 0,0643) e di 0,027 m a ovest su 26,22 m; il testo della relazione lo arrotonda a circa 170 cm su 27 m. La torre si appoggia ad annessi della chiesa sul lato est, che è un contatto, non la direzione della pendenza. La scheda elenca un rilievo dello spostamento dei centri del 1954 e un rilievo di monitoraggio del giugno 2004, non letti. Una fotografia pubblicata nel 1904 mostra la pendenza (B per il 1904). La misura della scheda non è datata (pubblicata nel 2011) e Marra non registra movimenti dopo i lavori del 1964–1965, quindi le sue componenti valgono per il 1997 e Today con grado C; le entità precedenti sono C."
       }
     },
     {
@@ -145,24 +170,51 @@
         "it": "Consolidamento del campanile di San Martino"
       },
       "kind": "restoration",
-      "earliest": "1964",
-      "latest": "1970",
+      "earliest": "1964-10-26",
+      "latest": "1965",
       "location": [
         12.41848,
         45.48402
       ],
       "placement": "standing",
       "osm": "https://www.openstreetmap.org/way/176657615",
-      "primary": "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
+      "primary": "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
       "sources": [
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
         "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
         "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
         "https://associazionegeotecnica.it/articoli_rig/il-rafforzamento-statico-del-campanile-di-burano/"
       ],
       "grade": "C",
       "note": {
-        "en": "For the Comune, Fondedile underpinned the tower with root piles and reinforced the masonry with grouted steel bars (Marra 1970). The 2023 report dates the work 1964–1966 and notes a 10 cm concrete lining inside from +2.80 to +10.40 m; Wikipedia says it ended in 1970. No reinforcement is visible and the form did not change.",
-        "it": "Per il Comune, la Fondedile sottofondò la torre con pali radice e consolidò la muratura con barre d'acciaio iniettate (Marra 1970). La relazione del 2023 data i lavori al 1964–1966 e segnala una foderatura interna in c.a. di 10 cm da +2,80 a +10,40 m; Wikipedia li dice conclusi nel 1970. Nessun rinforzo è visibile e la forma non cambiò."
+        "en": "Marra (1970): the works began on 26 October 1964 with soundings and test piles and were finished in spring 1965; root piles 25 m deep under the 7.50 × 7.50 m footing, a reinforced floor at ground level and grouted steel bars in the walls, with the tower monitored by plumb lines from October 1964 to April 1966. The 2023 report gives 1964–1966 for the works and a 10 cm concrete lining inside from +2.80 to +10.40 m; it also notes that the archive does not show which design was carried out. No reinforcement is visible and the form did not change.",
+        "it": "Marra (1970): i lavori iniziarono il 26 ottobre 1964 con sondaggi e pali di prova e furono ultimati nella primavera del 1965; pali radice profondi 25 m sotto la fondazione di 7,50 × 7,50 m, un solaio armato al piano terreno e barre d'acciaio cementate nelle murature, con la torre controllata da piombi dall'ottobre 1964 all'aprile 1966. La relazione del 2023 indica il 1964–1966 per i lavori e una foderatura interna in c.a. di 10 cm da +2,80 a +10,40 m; nota anche che in archivio non risulta quale progetto fu eseguito. Nessun rinforzo è visibile e la forma non cambiò."
+      }
+    },
+    {
+      "id": "bt-burano-campanile-acceptance",
+      "label": {
+        "en": "Acceptance test of the San Martino consolidation",
+        "it": "Collaudo del consolidamento di San Martino"
+      },
+      "kind": "inspection",
+      "earliest": "1970-10",
+      "latest": "1970-10",
+      "location": [
+        12.41848,
+        45.48402
+      ],
+      "placement": "standing",
+      "osm": "https://www.openstreetmap.org/way/176657615",
+      "primary": "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+      "sources": [
+        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Marra (1970): the works were tested and accepted in October 1970, with no movement or fatigue seen after their completion. Wikipedia's ending date of 1970 matches this test, not the works.",
+        "it": "Marra (1970): il collaudo dei lavori fu eseguito nell'ottobre 1970, senza movimenti né segni di fatica dopo la loro ultimazione. La data finale del 1970 in Wikipedia coincide con questo collaudo, non con i lavori."
       }
     },
     {
@@ -228,6 +280,54 @@
         12.41831,
         45.48423
       ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An oratory beside San Martino received Santa Barbara's relics from the suppressed San Giovanni Evangelista of Torcello in March 1811. Its form and footprint are not described; the point is the present chapel and is label-only.",
+        "it": "Un oratorio accanto a San Martino ricevette nel marzo 1811 le reliquie di santa Barbara dal soppresso San Giovanni Evangelista di Torcello. Forma e sagoma non sono descritte; il punto è la cappella attuale ed è solo un'etichetta."
+      }
+    },
+    {
+      "id": "bt-burano-santa-barbara-fire-1925",
+      "label": {
+        "en": "Santa Barbara's oratory destroyed by fire",
+        "it": "Incendio dell'oratorio di Santa Barbara"
+      },
+      "kind": "demolition",
+      "earliest": "1925",
+      "latest": "1925",
+      "location": [
+        12.41831,
+        45.48423
+      ],
+      "placement": "label-only",
+      "primary": "https://it.wikipedia.org/wiki/Burano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Burano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The oratory of 1811 was destroyed by fire in 1925.",
+        "it": "L'oratorio del 1811 fu distrutto da un incendio nel 1925."
+      }
+    },
+    {
+      "id": "bt-burano-santa-barbara-chapel",
+      "label": {
+        "en": "Chapel of Santa Barbara rebuilt",
+        "it": "Ricostruzione della cappella di Santa Barbara"
+      },
+      "kind": "construction",
+      "earliest": "1925",
+      "latest": null,
+      "location": [
+        12.41831,
+        45.48423
+      ],
       "placement": "standing",
       "osm": "https://www.openstreetmap.org/way/176657686",
       "primary": "https://it.wikipedia.org/wiki/Burano",
@@ -237,8 +337,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Built beside San Martino in March 1811 for the relics of Santa Barbara, brought from the suppressed San Giovanni Evangelista of Torcello. Destroyed by fire in 1925 and rebuilt as a one-altar chapel.",
-        "it": "Costruito accanto a San Martino nel marzo 1811 per le reliquie di santa Barbara, portate dal soppresso San Giovanni Evangelista di Torcello. Distrutto da un incendio nel 1925 e ricostruito come cappella a un solo altare."
+        "en": "After the fire a one-altar chapel was rebuilt for the relics, with a 17th-century altar front from San Giovanni Evangelista and oak panels from Santa Fosca. The completion date is not given. The present footprint applies to this chapel only.",
+        "it": "Dopo l'incendio fu ricostruita una cappella a un solo altare per le reliquie, con un paliotto seicentesco da San Giovanni Evangelista e dossali di quercia da Santa Fosca. La data di completamento non è indicata. La sagoma attuale vale solo per questa cappella."
       }
     },
     {
@@ -283,7 +383,7 @@
         12.41423,
         45.48786
       ],
-      "placement": "standing",
+      "placement": "label-only",
       "osm": "https://www.openstreetmap.org/way/586453951",
       "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
       "sources": [
@@ -294,8 +394,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "In 1837 Paoletti calls it a wooden bridge recently built, as there had been in the past (p. 128). The 1847 guide says the islands are joined by a wooden bridge, and Molmenti and Mantovani (1904) describe a long, narrow wooden bridge. Its first date is not established, and today's Ponte Longo is not dated in the sources read. The point is today's bridge; the earlier line is to be fitted.",
-        "it": "Nel 1837 Paoletti lo dice un ponte di legno costruito di recente, come era stato in antico (p. 128). La guida del 1847 dice le isole congiunte da un ponte di legno, e Molmenti e Mantovani (1904) descrivono un ponte di legno lungo e stretto. La prima data non è accertata e l'attuale Ponte Longo non è datato nelle fonti lette. Il punto è il ponte di oggi; il tracciato precedente va adattato."
+        "en": "In 1837 Paoletti calls it a wooden bridge recently built, as there had been in the past (p. 128). The 1847 guide says the islands are joined by a wooden bridge, and Molmenti and Mantovani (1904) describe a long, narrow wooden bridge. Its first date is not established, and today's Ponte Longo is not dated in the sources read. The point is today's bridge and is label-only; the 19th-century line is to be fitted.",
+        "it": "Nel 1837 Paoletti lo dice un ponte di legno costruito di recente, come era stato in antico (p. 128). La guida del 1847 dice le isole congiunte da un ponte di legno, e Molmenti e Mantovani (1904) descrivono un ponte di legno lungo e stretto. La prima data non è accertata e l'attuale Ponte Longo non è datato nelle fonti lette. Il punto è il ponte di oggi ed è solo un'etichetta; il tracciato ottocentesco va adattato."
       }
     },
     {
@@ -440,7 +540,7 @@
         12.41183,
         45.48879
       ],
-      "placement": "standing",
+      "placement": "label-only",
       "osm": "https://www.openstreetmap.org/way/176655155",
       "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
       "sources": [
@@ -450,8 +550,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "The last parish church of the eastern island, kept up by a confraternity from 1747, was demolished shortly before 1837, after Santa Caterina became the parish (Paoletti). Its bell tower survives near the island's north-east corner and is the standing point; the church's footprint is not established. Molmenti and Mantovani (1904) mention an old bell tower struck by lightning, probably this one.",
-        "it": "L'ultima parrocchiale dell'isola orientale, sostenuta da una confraternita dal 1747, fu demolita poco prima del 1837, dopo che Santa Caterina divenne parrocchia (Paoletti). Il campanile sopravvive presso l'angolo nord-orientale dell'isola ed è il punto superstite; la sagoma della chiesa non è accertata. Molmenti e Mantovani (1904) ricordano un vecchio campanile colpito dal fulmine, probabilmente questo."
+        "en": "The last parish church of the eastern island, kept up by a confraternity from 1747, was demolished shortly before 1837, after Santa Caterina became the parish (Paoletti). Its bell tower survives near the island's north-east corner; the point is that tower and is label-only for the church, whose footprint is not established. Molmenti and Mantovani (1904) mention an old bell tower struck by lightning, probably this one.",
+        "it": "L'ultima parrocchiale dell'isola orientale, sostenuta da una confraternita dal 1747, fu demolita poco prima del 1837, dopo che Santa Caterina divenne parrocchia (Paoletti). Il campanile sopravvive presso l'angolo nord-orientale dell'isola; il punto è quella torre ed è solo un'etichetta per la chiesa, la cui sagoma non è accertata. Molmenti e Mantovani (1904) ricordano un vecchio campanile colpito dal fulmine, probabilmente questo."
       }
     },
     {
@@ -494,7 +594,7 @@
         12.41174,
         45.49067
       ],
-      "placement": "standing",
+      "placement": "label-only",
       "osm": "https://www.openstreetmap.org/way/176655262",
       "primary": "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
       "sources": [
@@ -504,8 +604,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Sant'Eufemia, by tradition founded in 900, was closed in 1810 and turned to military use, with a fortification planned (Paoletti 1837). Wikipedia dates the fort, begun by the French, to 1807; it was abandoned until 1981 and is now a scout base. The point is the standing fort; that it occupies the convent's site is inferred and not to be drawn before a historical fit.",
-        "it": "Sant'Eufemia, per tradizione fondata nel 900, fu chiusa nel 1810 e destinata a usi militari, con il progetto di una fortificazione (Paoletti 1837). Wikipedia data il forte, iniziato dai francesi, al 1807; rimase abbandonato fino al 1981 ed è oggi una base scout. Il punto è il forte superstite; che occupi il sito del monastero è un'inferenza da non disegnare prima di un adattamento storico."
+        "en": "Sant'Eufemia, by tradition founded in 900, was closed in 1810 and turned to military use, with a fortification planned (Paoletti 1837). Wikipedia dates the fort, begun by the French, to 1807; it was abandoned until 1981 and is now a scout base. The point is today's fort building and is label-only: the fort's 19th-century form and the convent's site are not established.",
+        "it": "Sant'Eufemia, per tradizione fondata nel 900, fu chiusa nel 1810 e destinata a usi militari, con il progetto di una fortificazione (Paoletti 1837). Wikipedia data il forte, iniziato dai francesi, al 1807; rimase abbandonato fino al 1981 ed è oggi una base scout. Il punto è l'edificio attuale del forte ed è solo un'etichetta: la forma ottocentesca del forte e il sito del monastero non sono accertati."
       }
     },
     {
@@ -578,8 +678,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "Approved in 1984; the first houses were finished in summer 1985 (Wikipedia), and the census gives execution 1986–1995: a first lot of 36 dwellings along a central spine, then 15 more. Two and three storeys, never above 10 m, brick with coloured render and pitched roofs in coppi. The 1994 orthophoto shows the first lot, so it stands in 1997. The point is approximate; take outlines from the orthophoto and OpenStreetMap.",
-        "it": "Approvato nel 1984; le prime case furono ultimate nell'estate 1985 (Wikipedia), e il censimento indica l'esecuzione nel 1986–1995: un primo lotto di 36 alloggi lungo una spina centrale, poi altri 15. Due e tre piani, mai oltre 10 m, muratura in mattoni con intonaco colorato e tetti a falde in coppi. L'ortofoto del 1994 mostra il primo lotto, presente quindi nel 1997. Il punto è approssimato; le sagome vanno prese dall'ortofoto e da OpenStreetMap."
+        "en": "Approved in 1984; the first houses were finished in summer 1985 (Wikipedia), and the census gives execution 1986–1995: a first lot of 36 dwellings along a central spine, then 15 more. Two and three storeys, never above 10 m, brick with coloured render and pitched roofs in coppi. The 1994 orthophoto shows the first lot (A for 1994); its presence in 1997 is C. The point is approximate; take outlines from the orthophoto and OpenStreetMap.",
+        "it": "Approvato nel 1984; le prime case furono ultimate nell'estate 1985 (Wikipedia), e il censimento indica l'esecuzione nel 1986–1995: un primo lotto di 36 alloggi lungo una spina centrale, poi altri 15. Due e tre piani, mai oltre 10 m, muratura in mattoni con intonaco colorato e tetti a falde in coppi. L'ortofoto del 1994 mostra il primo lotto (A per il 1994); la sua presenza nel 1997 è C. Il punto è approssimato; le sagome vanno prese dall'ortofoto e da OpenStreetMap."
       }
     },
     {
@@ -600,22 +700,48 @@
       "sources": [
         "https://archive.org/details/torcelloanticaem00batt/page/n67/mode/2up",
         "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
-        "https://it.wikipedia.org/wiki/Burano"
+        "https://it.wikipedia.org/wiki/Burano",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
       ],
       "grade": "C",
       "note": {
-        "en": "The nunnery took in the nuns of Santa Caterina di Mazzorbo in 1806 (Paoletti); Santa Barbara's relics left it for Burano in March 1811 (Wikipedia). By 1871 only a grassed site remained, destroyed 'in recent years' (Battaglini, p. 58). Position not established: the point is the island, label-only.",
-        "it": "Il monastero accolse nel 1806 le monache di Santa Caterina di Mazzorbo (Paoletti); le reliquie di santa Barbara ne partirono per Burano nel marzo 1811 (Wikipedia). Nel 1871 ne restava solo il sito coperto d'erba, distrutto «in questi ultimi anni» (Battaglini, p. 58). Posizione non accertata: il punto è l'isola, solo etichetta."
+        "en": "The nunnery took in the nuns of Santa Caterina di Mazzorbo in 1806 (Paoletti); Santa Barbara's relics left it for Burano in March 1811 (Wikipedia). By 1871 only a grassed site remained, destroyed 'in recent years' (Battaglini, p. 58). The 1688 plan draws the “Mon.ro di S. Zuane” east of the Rio di San Zuane, beside the Rio Cavato da Dietro il Domo. Label-only until that plan is fitted.",
+        "it": "Il monastero accolse nel 1806 le monache di Santa Caterina di Mazzorbo (Paoletti); le reliquie di santa Barbara ne partirono per Burano nel marzo 1811 (Wikipedia). Nel 1871 ne restava solo il sito coperto d'erba, distrutto «in questi ultimi anni» (Battaglini, p. 58). La pianta del 1688 disegna il «Mon.ro di S. Zuane» a est del rio di San Zuane, presso il rio Cavato da Dietro il Domo. Solo etichetta finché la pianta non è adattata."
       }
     },
     {
       "id": "bt-torcello-borgognoni",
       "label": {
-        "en": "San Tommaso dei Borgognoni, Torcello, ruined",
-        "it": "San Tommaso dei Borgognoni di Torcello, rovina"
+        "en": "San Tommaso dei Borgognoni, Torcello, in ruins",
+        "it": "San Tommaso dei Borgognoni di Torcello in rovina"
       },
       "kind": "demolition",
-      "earliest": "1806",
+      "earliest": null,
+      "latest": "1825",
+      "location": [
+        12.41774,
+        45.49713
+      ],
+      "placement": "label-only",
+      "primary": "https://archive.org/details/torcelloanticaem00batt/page/n97/mode/1up",
+      "sources": [
+        "https://archive.org/details/torcelloanticaem00batt/page/n97/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1825 a carved slab was taken “from the ruins of the church of San Tommaso dei Borgognoni” to replace the cathedral's lost bishop's throne (Battaglini, p. 86), so the church was in ruins by 1825. A plan of Torcello dated 12 March 1688 (ASVe, Savi ed Esecutori alle Acque, on Commons) draws the Borgognoni complex with a garden at the corner of the Rio di Borgognoni and the Canal di Borgognoni. Label-only until the plan is fitted.",
+        "it": "Nel 1825 una formella scolpita fu tolta «dalle rovine della chiesa di S. Tommaso dei Borgognoni» per sostituire la cattedra vescovile perduta della cattedrale (Battaglini, p. 86), quindi la chiesa era in rovina entro il 1825. Una pianta di Torcello del 12 marzo 1688 (Archivio di Stato di Venezia, Savi ed Esecutori alle Acque, su Commons) disegna il complesso dei Borgognoni con un giardino all'angolo tra il rio di Borgognoni e il canal di Borgognoni. Solo etichetta finché la pianta non è adattata."
+      }
+    },
+    {
+      "id": "bt-torcello-borgognoni-foundations",
+      "label": {
+        "en": "Foundations of the Borgognoni, Torcello",
+        "it": "Fondamenta dei Borgognoni, Torcello"
+      },
+      "kind": "presence",
+      "earliest": "1871",
       "latest": "1871",
       "location": [
         12.41774,
@@ -628,8 +754,8 @@
       ],
       "grade": "C",
       "note": {
-        "en": "A carved slab was taken from the church's ruins in 1825, and by 1871 only the strong foundations of church and convent remained (Battaglini). Position not established: label-only.",
-        "it": "Nel 1825 una formella scolpita fu tolta dalle rovine della chiesa, e nel 1871 della chiesa e del convento restavano solo le robuste fondamenta (Battaglini). Posizione non accertata: solo etichetta."
+        "en": "In 1871 only the strong foundations of the Borgognoni church and convent remained (Battaglini, p. 58). Ground-level remains only; no standing building after 1825.",
+        "it": "Nel 1871 della chiesa e del convento dei Borgognoni restavano solo le robuste fondamenta (Battaglini, p. 58). Solo resti a livello del suolo; nessun edificio in elevato dopo il 1825."
       }
     },
     {
@@ -1040,7 +1166,8 @@
     "1500": {
       "sources": [
         "https://raw.githubusercontent.com/veniceprojectcenter/VPC_Cartography/319cba7b883454ee3f07c32db59cd1264f27d479/data/placements.csv",
-        "https://www.openstreetmap.org/way/176657474",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Martino_(Venezia,_Burano)",
+        "https://it.wikipedia.org/wiki/Chiesa_dei_Santi_Pietro_e_Caterina_(Venezia)",
         "https://www.openstreetmap.org/way/176654997"
       ],
       "grades": {
@@ -1048,11 +1175,11 @@
         "footprints": "C",
         "heights": "C",
         "roofs": "C",
-        "bellTowerPresence": "B"
+        "towerPresence": "B"
       },
       "note": {
-        "en": "The woodcut shows only the bell towers of Burano and Mazzorbo, on the horizon: presence and silhouette B. Built extent C: standing buildings older than 1500 carried back from Today, without the Cappuccine (1533) and the Mazzorbo hermit nuns (1630), and the churches and convents later demolished as labels.",
-        "it": "La xilografia mostra solo i campanili di Burano e Mazzorbo, all'orizzonte: presenza e profilo B. Estensione edificata C: gli edifici superstiti anteriori al 1500 riportati indietro da Today, senza le Cappuccine (1533) e le eremite di Mazzorbo (1630), e le chiese e i conventi poi demoliti come etichette."
+        "en": "The woodcut draws the bell towers of Burano and Mazzorbo and a tower beside the TORCELLO inscription, at the horizon: presence and silhouette B, identity and position C. Landmarks with dated evidence: Santa Caterina's outline from 1291, the Torcello cathedral group; San Martino's church of 1500 is a label with no footprint. Settlement extent C. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La xilografia disegna i campanili di Burano e Mazzorbo e una torre accanto alla scritta TORCELLO, all'orizzonte: presenza e profilo B, identità e posizione C. Monumenti con prova datata: la sagoma di Santa Caterina dal 1291, il gruppo della cattedrale di Torcello; la chiesa di San Martino del 1500 è un'etichetta senza sagoma. Estensione dell'abitato C. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
       }
     },
     "c1729": {
@@ -1060,7 +1187,8 @@
         "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Mazzorbo,_incisione_tratta_da_disegno_di_Francesco_Tironi.jpg",
         "https://commons.wikimedia.org/wiki/File:Sandi_Tironi_Torcello.jpg",
         "https://commons.wikimedia.org/wiki/File:Antonio_Sandi,_Isola_di_Santa_Maria_del_Rosario_o_del_Monte,_incisione_tratta_da_disegno_di_Francesco_Tironi_01.jpg",
-        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up"
+        "https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up",
+        "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
       ],
       "grades": {
         "builtExtent": "C",
@@ -1069,8 +1197,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "No survey. The Tironi–Sandi views of 1779 show the silhouettes of Mazzorbo, Torcello and Madonna del Monte: B for 1779, C for c. 1729. The churches and convents suppressed in 1806–1810 stand, as labels where unplaced.",
-        "it": "Nessun rilievo. Le vedute Tironi–Sandi del 1779 mostrano i profili di Mazzorbo, Torcello e Madonna del Monte: B per il 1779, C per il 1729 circa. Le chiese e i conventi soppressi nel 1806–1810 sono presenti, come etichette dove non collocati."
+        "en": "No survey. The Tironi–Sandi views of 1779 show the silhouettes of Mazzorbo, Torcello and Madonna del Monte: B for 1779, C for c. 1729. The 1688 plan of Torcello positions the Borgognoni and San Giovanni once fitted. Landmarks with dated evidence are drawn; the churches and convents suppressed in 1806–1810 are labels where unplaced. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "Nessun rilievo. Le vedute Tironi–Sandi del 1779 mostrano i profili di Mazzorbo, Torcello e Madonna del Monte: B per il 1779, C per il 1729 circa. La pianta di Torcello del 1688 colloca i Borgognoni e San Giovanni una volta adattata. Si disegnano i monumenti con prova datata; le chiese e i conventi soppressi nel 1806–1810 sono etichette dove non collocati. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
       }
     },
     "1846": {
@@ -1087,8 +1215,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "Open baseline until the Austrian sheets are cleared (human-only actions 1 and 30): standing buildings carried back from Today at C, minus the buildings dated after 1846, with the 1837 and 1847 guides and Ruskin for what had gone and for the Torcello roofs. The Austrian cadastre of comune censuario 8 (group 8, Burano) is the survey of this date; nothing read on it enters the bake while it is restricted.",
-        "it": "Base aperta finché i fogli austriaci non sono autorizzati (azioni umane 1 e 30): edifici superstiti riportati indietro da Today con grado C, tolti quelli datati dopo il 1846, con le guide del 1837 e del 1847 e Ruskin per ciò che era scomparso e per i tetti di Torcello. Il catasto austriaco del comune censuario 8 (gruppo 8, Burano) è il rilievo di questa data; nulla di quanto vi si legge entra nel bake finché resta riservato."
+        "en": "The open baseline while the Austrian sheets are restricted (human-only actions 1 and 30). Settlement extent C from the 1837 and 1847 accounts: Burano dense and crowded with buildings, Mazzorbo mostly orchards with scattered houses, Torcello a few damaged buildings, two churches and the palaces on the square. Individual outlines only for landmarks with dated evidence, with Ruskin for the Torcello roofs. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence. Once cleared, the sheets give outlines measured at the dates they record; carrying them to 1846 is C unless a dated parcel record fixes the 1846 state.",
+        "it": "La base aperta finché i fogli austriaci restano riservati (azioni umane 1 e 30). Estensione dell'abitato C dalle descrizioni del 1837 e del 1847: Burano densa e gremita di fabbriche, Mazzorbo soprattutto orti con case sparse, Torcello pochi edifici guasti, due chiese e i palazzi sulla piazza. Sagome singole solo per i monumenti con prova datata, con Ruskin per i tetti di Torcello. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta. Una volta autorizzati, i fogli danno sagome misurate alle date che registrano; riportarle al 1846 vale C salvo che un documento particellare datato fissi lo stato del 1846."
       }
     },
     "c1863": {
@@ -1104,8 +1232,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "1846 carried forward with the dated changes, such as the friars' return to San Francesco del Deserto in 1858. No survey or dated photograph of the islands of this date was found.",
-        "it": "Il 1846 riportato avanti con i cambiamenti datati, come il ritorno dei frati a San Francesco del Deserto nel 1858. Non si è trovato alcun rilievo né fotografia datata delle isole di questa data."
+        "en": "The 1846 baseline carried forward at C with the dated changes, such as the friars' return to San Francesco del Deserto in 1858. No survey or dated photograph of the islands of this date was found. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C con i cambiamenti datati, come il ritorno dei frati a San Francesco del Deserto nel 1858. Non si è trovato alcun rilievo né fotografia datata delle isole di questa data. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
       }
     },
     "c1886": {
@@ -1123,8 +1251,8 @@
         "roofs": "C"
       },
       "note": {
-        "en": "1846 carried forward with the dated changes: the cross on the Burano spire (1867), the lace school (1872), the Palazzo del Consiglio restored (1870–1872). Battaglini (1871) records what was gone at Torcello.",
-        "it": "Il 1846 riportato avanti con i cambiamenti datati: la croce sulla cuspide di Burano (1867), la scuola di merletti (1872), il palazzo del Consiglio restaurato (1870–1872). Battaglini (1871) registra ciò che a Torcello era scomparso."
+        "en": "The 1846 baseline carried forward at C with the dated changes: the cross on the Burano spire (1867), the lace school (1872), the Palazzo del Consiglio restored (1870–1872). Battaglini (1871) records what was gone at Torcello. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C con i cambiamenti datati: la croce sulla cuspide di Burano (1867), la scuola di merletti (1872), il palazzo del Consiglio restaurato (1870–1872). Battaglini (1871) registra ciò che a Torcello era scomparso. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
       }
     },
     "1913": {
@@ -1138,35 +1266,34 @@
         "builtExtent": "C",
         "footprints": "C",
         "heights": "C",
-        "roofs": "C",
-        "appearanceShown": "B"
+        "roofs": "C"
       },
       "note": {
-        "en": "Built extent C, carried forward. The 1904 photographs show Burano's canal fronts in two and three storeys under tiled pitched roofs, and the leaning tower: B for the fronts and tower they show. When Burano's open ground of the 19th century was built over is not established.",
-        "it": "Estensione edificata C, riportata avanti. Le fotografie del 1904 mostrano i fronti sui rii di Burano a due e tre piani sotto tetti a falde di coppi, e il campanile pendente: B per i fronti e la torre che mostrano. Non è accertato quando le aree libere ottocentesche di Burano furono edificate."
+        "en": "The 1846 baseline carried forward at C. The photographs published in 1904 grade Burano's canal fronts, roofs and the tower's lean at B for their own date; carried to 1913 they are C, since no source of 1913 confirms them. Ordinary buildings are held: none is drawn as an individual outline without open dated evidence.",
+        "it": "La base del 1846 riportata avanti con grado C. Le fotografie pubblicate nel 1904 valgono B per i fronti sui rii di Burano, i tetti e la pendenza del campanile alla loro data; riportate al 1913 valgono C, perché nessuna fonte del 1913 le conferma. Gli edifici ordinari sono sospesi: nessuno è disegnato come sagoma singola senza una prova datata aperta."
       }
     },
     "1997": {
       "sources": [
+        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.4080%2C45.4820%2C12.4230%2C45.4900&width=1000&height=750&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0",
         "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72417?f=pjson",
         "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72285?f=pjson",
         "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86430?f=pjson",
         "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0101011_ctr5000&bbox=45.4690,12.3760,45.5150,12.4650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=5000",
-        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.4080%2C45.4820%2C12.4230%2C45.4900&width=1000&height=750&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
-        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
-        "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map&service=WMS&request=GetCapabilities&version=1.3.0",
         "https://registry.opendata.aws/usgs-landsat/",
         "https://censimentoarchitetturecontemporanee.cultura.gov.it/scheda-opera?id=1259"
       ],
       "grades": {
-        "builtExtent": "A",
-        "footprints": "A",
+        "builtExtent": "C",
+        "footprints": "C",
         "heights": "C",
         "roofs": "C"
       },
       "note": {
-        "en": "Built extent A from the dated flights: keep, remove or restore each Today building against the frames of 29 April 1994 and 31 August 1999, which bracket the edition, and the national 1994 black-and-white orthophoto, which covers Burano and Mazzorbo. The CTR 1:5000 elements for Burano and Mazzorbo were updated in 1994: footprints A where traced or checked on them or on the orthophoto, otherwise C. Heights carried back from Today's LiDAR while the footprint is unchanged: C.",
-        "it": "Estensione edificata A dai voli datati: per ogni edificio di Today, conservare, togliere o ripristinare sui fotogrammi del 29 aprile 1994 e del 31 agosto 1999, che delimitano l'edizione, e sull'ortofoto nazionale in bianco e nero del 1994, che copre Burano e Mazzorbo. Gli elementi CTR 1:5000 di Burano e Mazzorbo furono aggiornati nel 1994: sagome A dove ricavate o verificate su di essi o sull'ortofoto, altrimenti C. Altezze riportate indietro dal LiDAR di Today finché la sagoma è invariata: C."
+        "en": "The national 1994 orthophoto measures the built extent of Burano and Mazzorbo at its own date (A for 1994); its flight date over the islands is unconfirmed, and it was not checked over Torcello or the small islands. Carried to 17 September 1997 that is persistence, C. The frames of 29 April 1994 and 31 August 1999 are catalogue records without images; the cited 1999 frame covers Burano and Torcello but not Sant'Ariano, La Cura or Santa Cristina, which other frames of the same flights list (1994venezia_05, 1999venetocent_36C). The 1994 CTR elements for Burano and Mazzorbo were not downloaded. Hold any footprint whose 1997 state these sources do not resolve. Heights carried back from LiDAR while the footprint is unchanged: C.",
+        "it": "L'ortofoto nazionale del 1994 misura l'estensione edificata di Burano e Mazzorbo alla sua data (A per il 1994); la data del volo sulle isole non è confermata, e non è stata verificata su Torcello né sulle isolette. Riportata al 17 settembre 1997 è persistenza, C. I fotogrammi del 29 aprile 1994 e del 31 agosto 1999 sono schede di catalogo senza immagini; il fotogramma del 1999 citato copre Burano e Torcello ma non Sant'Ariano, La Cura né Santa Cristina, che altri fotogrammi degli stessi voli includono (1994venezia_05, 1999venetocent_36C). Gli elementi CTR del 1994 per Burano e Mazzorbo non sono stati scaricati. Sospendere ogni sagoma il cui stato nel 1997 queste fonti non risolvono. Altezze riportate indietro dal LiDAR finché la sagoma è invariata: C."
       }
     },
     "today": {
@@ -1177,14 +1304,14 @@
         "https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/servizi-LiDAR/LIDAR_VENETO.map&service=wms&request=getCapabilities&version=1.3.0"
       ],
       "grades": {
-        "builtExtent": "A",
-        "footprints": "A",
-        "heights": "A",
-        "roofs": "B"
+        "builtExtent": "C",
+        "footprints": "C",
+        "heights": "C",
+        "roofs": "C"
       },
       "note": {
-        "en": "The regional building layer returns 1,195 outlines in the area's box, updated in 2010 or 2006, the measured open baseline for footprints (A). The OpenStreetMap snapshot in the repo is sparse on the islands, so OpenStreetMap outlines are A only where checked against the regional layer, otherwise C. Heights A from the LiDAR first-return surface minus the terrain model, never from the terrain model alone; LiDAR coverage of the northern islands is still to be checked (human-only action 28). Roof colour A from a colour orthophoto.",
-        "it": "Lo strato regionale degli edifici restituisce 1.195 sagome nel riquadro dell'area, aggiornate nel 2010 o nel 2006: è la base aperta misurata per le sagome (A). L'istantanea OpenStreetMap del repo è scarsa sulle isole, quindi le sagome OpenStreetMap sono A solo dove verificate sullo strato regionale, altrimenti C. Altezze A dalla superficie LiDAR al primo ritorno meno il modello del terreno, mai dal solo modello del terreno; la copertura LiDAR delle isole settentrionali va ancora verificata (azione umana 28). Colore dei tetti A da un'ortofoto a colori."
+        "en": "The regional building layer measures 1,195 outlines in the area's box, updated in 2010 or 2006: A at those dates. Present-day persistence is C until each outline is checked against a recent dated orthophoto; OpenStreetMap outlines are likewise C until checked. Heights are A only where a LiDAR first-return surface and terrain model both cover the feature; coverage of the northern islands is unverified (human-only action 28), so heights are held there. Roof colour A only from a dated colour orthophoto, at its date.",
+        "it": "Lo strato regionale degli edifici misura 1.195 sagome nel riquadro dell'area, aggiornate nel 2010 o nel 2006: A a quelle date. La persistenza a oggi vale C finché ogni sagoma non è verificata su un'ortofoto datata recente; anche le sagome OpenStreetMap valgono C finché non verificate. Le altezze sono A solo dove una superficie LiDAR al primo ritorno e un modello del terreno coprono entrambi l'elemento; la copertura delle isole settentrionali non è verificata (azione umana 28), quindi lì le altezze sono sospese. Colore dei tetti A solo da un'ortofoto a colori datata, alla sua data."
       }
     }
   }

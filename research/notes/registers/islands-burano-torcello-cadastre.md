@@ -16,7 +16,7 @@ Images were opened at reduced size through the archive's IIIF service on 11 Dece
 - A note of 17 April 1842 records a rectification in 1841.
 - The index grid places Torcello on sheet CII (102), Burano on CXVII (117), Mazzorbo across CXV–CXVI (115–116), San Francesco del Deserto on CXXVIII (128), and La Cura and Sant'Ariano on LXXXIX (89). A small island labelled S. Giacomo sits on CXXXV (135).
 
-So the 1:2000 sheets derive from the 1809 Napoleonic field survey, revised in 1830, rectified for land but not for buildings in 1832, and rectified again in 1841. The house outlines on them may record 1809 rather than 1846. Until the comparison below is made, use them for position and shape (A after a fit) and grade their date C.
+So the 1:2000 sheets derive from the 1809 Napoleonic field survey, revised in 1830, rectified for land but not for buildings in 1832, and rectified again in 1841. The house outlines on them may record 1809 rather than 1846. Use each outline for position and shape (A after a fit) at the date it records, and grade any carry-forward C.
 
 ## Sheet 138, Allegato A
 
@@ -38,4 +38,4 @@ The identifications of sheets 4, 7 and 8 are from reduced images and need checki
 
 - Burano: Allegato A on sheet 138 and its 1841 counterpart are the best footprint sources, at 1:1000. Burano was far from fully built: open plots covered much of the north-east, west and east, all built over by 1994.
 - Mazzorbo, Torcello and the small islands: the 1841 allegati at 1:2000 and the reduced map at 1:8000.
-- Date: compare sheet 138 with Rettifica sheet 1 parcel by parcel. Where they agree, the outline held from sheet 138's drawing to the 1841 rectification and serves 1846 at A. Where only the 1841 sheet shows a building, use the 1841 sheet.
+- Date: compare sheet 138 with Rettifica sheet 1 parcel by parcel. Where they agree, the outline is measured for the dates those sheets record, not for 1846; carrying it to 1846 is C. Where only the 1841 sheet shows a building, use the 1841 sheet, again C for 1846. An 1846 grade of A needs a dated parcel record of 1846, such as the cadastral registers kept from activation in 1846.
