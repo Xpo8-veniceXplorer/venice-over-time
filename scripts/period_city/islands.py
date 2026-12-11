@@ -9,9 +9,10 @@ landmark states, grades and sources.
 import gzip
 import json
 from pathlib import Path
+import re
 
-from shapely import make_valid, transform
-from shapely.geometry import shape
+from shapely import make_valid, transform, union_all
+from shapely.geometry import box, shape
 
 from .slots import ERA, SLOT, SLOTS
 
@@ -21,6 +22,8 @@ INPUTS = DATA / 'islands'
 STOCK = DATA / 'period-city' / 'island-stock.geojson.gz'
 AREAS = ('murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands')
 MIN_AREA = 18
+# The water around each island area that the model shows (scripts/lagoon-context.py), in metres.
+MARGIN = 330
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
@@ -51,6 +54,9 @@ def geographic(x, y):
     return x / 78100 + 12.33, y / 111100 + 45.43
 
 
+CITY = project(box(12.306, 45.421, 12.374, 45.4512))
+
+
 def area_polygons():
     """Each island area's polygons from research/data/production-areas.geojson, in the metric frame."""
     areas = {area: [] for area in AREAS}
@@ -71,51 +77,128 @@ def area_owner(geometry, rows, tree):
     return min(shares, key=lambda area: (-shares[area], area)) if shares else None
 
 
-def validate(data, area):
-    """Check an area's dated input against the schema of research/notes/city/islands-bake.md."""
+def restricted_sources():
+    """The links the research directory marks restricted, such as the island sheets of the Austrian cadastre, whose
+    readings stay unpublished until the archive's clearance covers them (AGENTS.md)."""
+    return {entry['url'] for path in sorted((ROOT / 'research/directory/sources').glob('*.json'))
+            for entry in json.loads(path.read_text()) if entry.get('rights') == 'restricted' or entry.get('public') is False}
+
+
+def polygonal(value):
+    """A valid, non-empty Polygon or MultiPolygon in the metric frame from a GeoJSON object, or None."""
+    if not isinstance(value, dict) or value.get('type') not in ('Polygon', 'MultiPolygon'):
+        return None
+    try:
+        geometry = project(shape(value))
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        return None
+    return geometry if geometry.is_valid and not geometry.is_empty and geometry.area > 0 else None
+
+
+def context(area, areas, stock_ids, restricted):
+    """What an area's dated input may touch: its own registered polygons widened by the model's water margin, the
+    ground it may not draw over (the city rectangle and the other island areas), its stock IDs and the restricted links."""
+    own = union_all(areas[area]).buffer(MARGIN)
+    others = union_all([CITY, *(polygon for other, items in areas.items() if other != area for polygon in items)])
+    return dict(own=own, others=others, stock=stock_ids, restricted=restricted)
+
+
+def validate(data, area, scope):
+    """Check an area's dated input against the schema of research/notes/city/islands-bake.md. `scope` comes from
+    context(). Nothing in the file reaches the bake's masks or the published files unless every check passes."""
     problems = []
-    if data.get('area') != area:
+    if not isinstance(data, dict) or data.get('area') != area:
         problems.append(f'area must be {area}')
+        data = {}
     editions = data.get('editions')
     if not isinstance(editions, dict):
         problems.append('editions must be an object')
         editions = {}
+
+    def text(value):
+        return isinstance(value, str) and value.strip() != ''
+
+    def owned(geometry, where, what):
+        if not scope['own'].covers(geometry):
+            problems.append(f'{where}: {what} leaves the area and the water around it')
+        if geometry.intersection(scope['others']).area > 0:
+            problems.append(f'{where}: {what} reaches the city or another island area')
+
     for era, entry in editions.items():
         where = f'{area}/{era}'
         if era not in INPUT_EDITIONS:
             problems.append(f'{where}: not an edition the input can supply')
             continue
+        if not isinstance(entry, dict):
+            problems.append(f'{where}: an edition must be an object')
+            continue
         if unknown := set(entry) - ENTRY_KEYS:
             problems.append(f'{where}: unknown keys {sorted(unknown)}')
-        draws = entry.get('builtExtent') is not None or entry.get('keep')
-        grades = entry.get('grades', {})
-        if draws and (set(grades) != set(ATTRIBUTES) or not set(grades.values()) <= GRADES):
-            problems.append(f'{where}: grades must give A–D for each of {", ".join(ATTRIBUTES)}')
-        if (draws or entry.get('surfaces')) and not entry.get('sources'):
-            problems.append(f'{where}: an entry that draws must cite its sources')
-        for source in entry.get('sources', []):
-            if not {'id', 'title', 'url'} <= set(source):
-                problems.append(f'{where}: each source needs id, title and url')
+        if entry.get('builtExtent') is not None:
+            extent = polygonal(entry['builtExtent'])
+            if extent is None:
+                problems.append(f'{where}: builtExtent must be a valid GeoJSON Polygon or MultiPolygon')
+            else:
+                owned(extent, where, 'builtExtent')
         for key in ('keep', 'remove'):
-            if not all(isinstance(item, str) for item in entry.get(key, [])):
-                problems.append(f'{where}: {key} must list building IDs')
-        rule = entry.get('height', {})
-        if rule and (rule.get('rule') not in HEIGHT_RULES or
-                     ('storeyCap' in rule and not (isinstance(rule['storeyCap'], int) and rule['storeyCap'] >= 1))):
+            ids = entry.get(key, [])
+            if not isinstance(ids, list) or not all(isinstance(item, str) for item in ids):
+                problems.append(f'{where}: {key} must be a list of building IDs')
+            elif unknown := sorted(set(ids) - scope['stock']):
+                problems.append(f'{where}: {key} names IDs outside the {area} stock: {", ".join(unknown[:5])}')
+        rule = entry.get('height', {'rule': 'storey-rule'})
+        cap = rule.get('storeyCap', 1) if isinstance(rule, dict) else None
+        if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
+                isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
-        for surface in entry.get('surfaces', []):
-            if surface.get('kind') not in SURFACE_KINDS or not surface.get('id') or not surface.get('geometry'):
-                problems.append(f'{where}: each surface needs an id, a geometry and a kind of {sorted(SURFACE_KINDS)}')
-        note = entry.get('note', {})
-        if draws and not (note.get('en') and note.get('it')):
-            problems.append(f'{where}: an entry that draws needs an English and Italian note')
+        surfaces = entry.get('surfaces', [])
+        if not isinstance(surfaces, list):
+            problems.append(f'{where}: surfaces must be a list')
+            surfaces = []
+        for surface in surfaces:
+            geometry = polygonal(surface.get('geometry')) if isinstance(surface, dict) else None
+            if geometry is None or surface.get('kind') not in SURFACE_KINDS or \
+                    not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', str(surface.get('id', ''))):
+                problems.append(f'{where}: each surface needs a slug id, a valid polygonal geometry and a kind of '
+                                f'{sorted(SURFACE_KINDS)}')
+            else:
+                owned(geometry, where, f'surface {surface["id"]}')
+        landmarks = entry.get('landmarks', {})
+        if not isinstance(landmarks, dict) or not all(text(key) and text(value) for key, value in landmarks.items()):
+            problems.append(f'{where}: landmarks must map landmark ids to states')
+        # Every entry is a dated claim, so it carries its grades, its sources and its note.
+        grades = entry.get('grades')
+        if not isinstance(grades, dict) or set(grades) != set(ATTRIBUTES) or not set(grades.values()) <= GRADES:
+            problems.append(f'{where}: grades must give A–D for each of {", ".join(ATTRIBUTES)}')
+        sources = entry.get('sources')
+        if not isinstance(sources, list) or not sources:
+            problems.append(f'{where}: an entry must cite its sources')
+            sources = []
+        for source in sources:
+            if not isinstance(source, dict) or not all(text(source.get(key)) for key in ('id', 'title', 'url')) or \
+                    not str(source.get('url')).startswith('https://'):
+                problems.append(f'{where}: each source needs an id, a title and an https link')
+            elif source.get('rights') == 'restricted' or source.get('public') is False or source['url'] in scope['restricted']:
+                problems.append(f'{where}: source {source["id"]} is restricted and cannot be published')
+        note = entry.get('note')
+        if not isinstance(note, dict) or not (text(note.get('en')) and text(note.get('it'))):
+            problems.append(f'{where}: an entry needs an English and an Italian note')
     if problems:
         raise ValueError(f'research/data/islands/{area}.json: ' + '; '.join(problems))
     return data
 
 
-def load_inputs():
-    return {area: validate(json.loads((INPUTS / f'{area}.json').read_text()), area) for area in AREAS}
+def load_inputs(stock_ids=None):
+    """The five areas' dated inputs, each checked against its own area, stock and the restricted links."""
+    areas = area_polygons()
+    if stock_ids is None:
+        with gzip.open(STOCK, 'rt') as source:
+            features = json.load(source)['features']
+        stock_ids = {area: {item['properties']['id'] for item in features if item['properties']['area'] == area}
+                     for area in AREAS}
+    restricted = restricted_sources()
+    return {area: validate(json.loads((INPUTS / f'{area}.json').read_text()), area,
+                           context(area, areas, stock_ids[area], restricted)) for area in AREAS}
 
 
 def stands(entry, identifier, anchor):

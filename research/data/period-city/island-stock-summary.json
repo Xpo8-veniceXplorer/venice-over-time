@@ -3,40 +3,37 @@
     "burano-torcello": {
       "byGrade": {
         "appearance": {
-          "C": 580,
-          "D": 203
+          "C": 577,
+          "D": 202
         },
         "date": {
-          "B": 368,
-          "C": 415
+          "C": 779
         },
         "footprint": {
-          "A": 125,
-          "B": 658
+          "B": 779
         },
         "height": {
           "C": 13,
-          "D": 770
+          "D": 766
         },
         "position": {
-          "A": 125,
-          "B": 658
+          "C": 779
         },
         "roof": {
-          "C": 783
+          "C": 779
         }
       },
       "byHeightMethod": {
-        "lagoon-type-median": 177,
+        "lagoon-type-median": 175,
         "osm-height": 1,
         "osm-levels": 12,
-        "storey-rule": 593
+        "storey-rule": 591
       },
       "bySource": {
-        "ctrn": 713,
-        "osm": 70
+        "ctrn": 710,
+        "osm": 69
       },
-      "drawnWalls": 783,
+      "drawnWalls": 779,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null
@@ -47,47 +44,44 @@
         "medianAbsoluteDifferenceM": null,
         "withinThreeMetres": 0
       },
-      "osmOutlines": 506,
-      "surveyFootprints": 897
+      "osmOutlines": 503,
+      "surveyFootprints": 890
     },
     "lido": {
       "byGrade": {
         "appearance": {
-          "C": 3470,
+          "C": 3466,
           "D": 836
         },
         "date": {
-          "B": 2944,
-          "C": 1362
+          "C": 4302
         },
         "footprint": {
-          "A": 1986,
-          "B": 2320
+          "B": 4302
         },
         "height": {
-          "C": 3778,
+          "C": 3774,
           "D": 528
         },
         "position": {
-          "A": 1986,
-          "B": 2320
+          "C": 4302
         },
         "roof": {
-          "C": 4306
+          "C": 4302
         }
       },
       "byHeightMethod": {
-        "island-type-median": 1325,
-        "lidar-2008": 2393,
+        "island-type-median": 1323,
+        "lidar-2008": 2391,
         "osm-height": 39,
         "osm-levels": 21,
         "storey-rule": 528
       },
       "bySource": {
-        "ctrn": 3824,
-        "osm": 482
+        "ctrn": 3822,
+        "osm": 480
       },
-      "drawnWalls": 4306,
+      "drawnWalls": 4302,
       "lidarAgainstOsmHeight": {
         "count": 8,
         "medianDifferenceM": 5.96
@@ -98,45 +92,42 @@
         "medianAbsoluteDifferenceM": 1.63,
         "withinThreeMetres": 59
       },
-      "osmOutlines": 3391,
-      "surveyFootprints": 6563
+      "osmOutlines": 3387,
+      "surveyFootprints": 6555
     },
     "minor-islands": {
       "byGrade": {
         "appearance": {
-          "C": 143,
+          "C": 141,
           "D": 35
         },
         "date": {
-          "B": 132,
-          "C": 46
+          "C": 176
         },
         "footprint": {
-          "A": 72,
-          "B": 106
+          "B": 176
         },
         "height": {
           "C": 18,
-          "D": 160
+          "D": 158
         },
         "position": {
-          "A": 72,
-          "B": 106
+          "C": 176
         },
         "roof": {
-          "C": 178
+          "C": 176
         }
       },
       "byHeightMethod": {
-        "lagoon-type-median": 39,
+        "lagoon-type-median": 37,
         "lidar-2008": 18,
         "storey-rule": 121
       },
       "bySource": {
         "ctrn": 149,
-        "osm": 29
+        "osm": 27
       },
-      "drawnWalls": 178,
+      "drawnWalls": 176,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null
@@ -147,45 +138,42 @@
         "medianAbsoluteDifferenceM": 2.9,
         "withinThreeMetres": 2
       },
-      "osmOutlines": 163,
-      "surveyFootprints": 192
+      "osmOutlines": 159,
+      "surveyFootprints": 190
     },
     "murano": {
       "byGrade": {
         "appearance": {
-          "C": 1105,
-          "D": 145
+          "C": 1101,
+          "D": 144
         },
         "date": {
-          "B": 623,
-          "C": 627
+          "C": 1245
         },
         "footprint": {
-          "A": 358,
-          "B": 892
+          "B": 1245
         },
         "height": {
           "C": 14,
-          "D": 1236
+          "D": 1231
         },
         "position": {
-          "A": 358,
-          "B": 892
+          "C": 1245
         },
         "roof": {
-          "C": 1250
+          "C": 1245
         }
       },
       "byHeightMethod": {
-        "lagoon-type-median": 383,
+        "lagoon-type-median": 379,
         "osm-levels": 14,
-        "storey-rule": 853
+        "storey-rule": 852
       },
       "bySource": {
-        "ctrn": 1194,
-        "osm": 56
+        "ctrn": 1191,
+        "osm": 54
       },
-      "drawnWalls": 1250,
+      "drawnWalls": 1245,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null
@@ -196,45 +184,42 @@
         "medianAbsoluteDifferenceM": null,
         "withinThreeMetres": 0
       },
-      "osmOutlines": 942,
-      "surveyFootprints": 1520
+      "osmOutlines": 939,
+      "surveyFootprints": 1516
     },
     "sant-erasmo": {
       "byGrade": {
         "appearance": {
-          "C": 675,
-          "D": 313
+          "C": 673,
+          "D": 310
         },
         "date": {
-          "B": 657,
-          "C": 331
+          "C": 983
         },
         "footprint": {
-          "A": 266,
-          "B": 722
+          "B": 983
         },
         "height": {
           "C": 13,
-          "D": 975
+          "D": 970
         },
         "position": {
-          "A": 266,
-          "B": 722
+          "C": 983
         },
         "roof": {
-          "C": 988
+          "C": 983
         }
       },
       "byHeightMethod": {
-        "lagoon-type-median": 410,
+        "lagoon-type-median": 409,
         "osm-levels": 13,
-        "storey-rule": 565
+        "storey-rule": 561
       },
       "bySource": {
-        "ctrn": 822,
-        "osm": 166
+        "ctrn": 818,
+        "osm": 165
       },
-      "drawnWalls": 988,
+      "drawnWalls": 983,
       "lidarAgainstOsmHeight": {
         "count": 0,
         "medianDifferenceM": null
@@ -245,8 +230,8 @@
         "medianAbsoluteDifferenceM": null,
         "withinThreeMetres": 0
       },
-      "osmOutlines": 841,
-      "surveyFootprints": 1142
+      "osmOutlines": 838,
+      "surveyFootprints": 1136
     }
   },
   "ctrnFetched": "2026-12-11",

@@ -9,11 +9,17 @@ never over land the model does not hold, such as the mainland, Pellestrina or th
 import json
 import math
 from pathlib import Path
+import sys
 
 from mapbox_vector_tile import decode
 from shapely import make_valid, orient_polygons, set_precision, transform
 from shapely.geometry import Polygon, box, mapping, shape
 from shapely.ops import unary_union
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# The water shown around each island, just wider than the haze, so the haze never covers island land. The dated input of
+# an island area may reach as far (scripts/period_city/islands.py).
+from period_city.islands import MARGIN  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MODERN = ROOT / 'public' / 'modern'
@@ -22,8 +28,6 @@ WORLD = 2 ** ZOOM
 LAGOON = box(12.24, 45.33, 12.52, 45.56)
 CITY = box(12.306, 45.421, 12.374, 45.4512)
 ISLANDS = ('murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands')
-# The water shown around each island, just wider than the haze, so the haze never covers island land.
-MARGIN = 330
 # Land enclosed by the widened water and smaller than this, in square metres, stays in the model.
 HOLE = 200_000
 # The haze just inside the model's edge.

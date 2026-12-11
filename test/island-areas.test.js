@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
+import { gunzipSync } from 'node:zlib'
 import maplibregl from 'maplibre-gl'
 import { coverageRows, productionAreas } from '../src/city-evidence.js'
 import { islandAreas } from '../src/island-evidence.js'
 import { cityBounds, cityModelBounds, insideBounds, insideModel } from '../src/lagoon-coverage.js'
+import { districtCamera, islandOrbit } from '../src/review-cameras.js'
 import { insideRing, tileFeatures } from './support/tile-walls.js'
 
 const read = (/** @type {string} */ path) => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
@@ -16,10 +18,30 @@ const islands = areas.filter((/** @type {any} */ { properties }) => islandIds.in
 const islandOf = point => islands.find((/** @type {any} */ { geometry }) =>
   insideRing(/** @type {[number, number]} */ (point), geometry.coordinates[0]) &&
   !geometry.coordinates.slice(1).some((/** @type {number[][]} */ hole) => insideRing(/** @type {[number, number]} */ (point), hole)))?.properties.areaId
-// Every wall of the z14 tiles, which hold each wall of the model at least once.
+// Every wall of the z14 tiles, which hold each wall of the model at least once, with its rings in degrees.
 const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
-  readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file => tileFeatures(14, Number(x), Number(file.slice(0, -4)))))
-  .map(({ properties }) => properties).filter(properties => properties.tier === 'wall')
+  readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file => {
+    const y = Number(file.slice(0, -4))
+    return tileFeatures(14, Number(x), y).map(feature => ({ feature, x: Number(x), y }))
+  }))
+  .filter(({ feature }) => feature.properties.tier === 'wall')
+  .map(({ feature, x, y }) => ({ ...feature.properties, rings: () => {
+    const { geometry } = feature.toGeoJSON(x, y, 14)
+    return geometry.type === 'Polygon' ? geometry.coordinates : geometry.coordinates.flat()
+  } }))
+const stock = JSON.parse(gunzipSync(readFileSync(new URL('../research/data/period-city/island-stock.geojson.gz', import.meta.url)))).features
+/** Metres between a point and a ring's edges, near Venice. @param {number[]} point @param {number[][]} ring */
+function ringDistance([px, py], ring) {
+  let best = Infinity
+  for (let i = 1; i < ring.length; i++) {
+    const [ax, ay] = ring[i - 1].map((value, k) => (value - [px, py][k]) * [78100, 111100][k])
+    const [bx, by] = ring[i].map((value, k) => (value - [px, py][k]) * [78100, 111100][k])
+    const length = (bx - ax) ** 2 + (by - ay) ** 2
+    const t = length ? Math.max(0, Math.min(1, -(ax * (bx - ax) + ay * (by - ay)) / length)) : 0
+    best = Math.min(best, Math.hypot(ax + t * (bx - ax), ay + t * (by - ay)))
+  }
+  return best
+}
 
 test('the five island areas join the production areas with names, extents and 40 area–editions', () => {
   assert.deepEqual(islandIds, ['murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands'])
@@ -66,6 +88,17 @@ test('island stock draws nothing before Today until the area’s dated input sup
 test('stock stands only in the city rectangle and the island areas, never on the mainland, Pellestrina or the Treporti shore', () => {
   const outside = walls.filter(wall => !insideBounds([wall.building_lon, wall.building_lat], cityBounds) && !wall.island_area)
   assert.deepEqual(outside.map(wall => wall.building_id), [])
+  // Each island wall has its footing on its own area's registered polygons, whatever its tag says: a vertex inside
+  // them or, for the tile's quantized edge, within a metre of them.
+  const off = walls.filter(wall => wall.island_area).filter(wall => {
+    const own = islands.filter((/** @type {any} */ { properties }) => properties.areaId === wall.island_area)
+    return !wall.rings().flat().some(point => own.some((/** @type {any} */ { geometry }) =>
+      insideRing(/** @type {[number, number]} */ (point), geometry.coordinates[0]) || ringDistance(point, geometry.coordinates[0]) < 1))
+  })
+  assert.deepEqual([...new Set(off.map(wall => wall.building_id))], [])
+  // Every piece of the island stock has its own ID, so a keep or remove list selects one wall.
+  const ids = stock.map((/** @type {any} */ item) => item.properties.id)
+  assert.equal(new Set(ids).size, ids.length)
   const metres = (/** @type {number[]} */ [a, b], /** @type {number[]} */ [c, d]) => Math.hypot((a - c) * 78100, (b - d) * 111100)
   const excluded = {
     'Tessera airport': [12.3520, 45.5050], 'Campalto village': [12.2960, 45.4740], 'Mestre, San Giuliano': [12.2750, 45.4720],
@@ -75,6 +108,17 @@ test('stock stands only in the city rectangle and the island areas, never on the
   for (const [name, point] of Object.entries(excluded)) {
     assert.ok(!walls.some(wall => metres(point, [wall.building_lon, wall.building_lat]) < 400), name)
     assert.ok(!insideModel(point), name)
+  }
+})
+
+test('every island review camera opens inside the model, and each orbit circles its landmark’s footprint', () => {
+  for (const id of islandIds) {
+    for (const approach of ['overview', 'boundary']) assert.ok(insideModel(districtCamera(id, approach).center), `${id} ${approach}`)
+    const [{ center }] = islandOrbit(id)
+    assert.ok(insideModel(center), id)
+    assert.ok(stock.some((/** @type {any} */ { properties, geometry }) => properties.area === id &&
+      (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+        .some((/** @type {number[][][]} */ [shell]) => insideRing(/** @type {[number, number]} */ (center), shell))), id)
   }
 })
 
