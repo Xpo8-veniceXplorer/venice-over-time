@@ -48,12 +48,13 @@ function belfry(g, width, sill, top, count, tone) {
 }
 
 /**
- * Mekhitar's bell tower as the photographs of 2013–2021 show it: a brick shaft, a pale stone belfry with three
- * round-headed openings a face, a square attic and a fluted metal onion with a lantern, a second bulb and a cross. The
- * shaft is square on the outline's 5.04 m side. Only the top is measured; the levels are proportioned from the
- * photographs. @param {boolean} overview
+ * Mekhitar's bell tower. Today it is drawn as the photographs of 2013–2021 show it: a brick shaft, a pale stone belfry
+ * with three round-headed openings a face, a square attic and a fluted metal onion with a lantern, a second bulb and a
+ * cross. Earlier editions keep only the silhouette the 1847 account supports, a square shaft, an attic and an onion cap,
+ * in neutral tones. The shaft is square on the outline's 5.04 m side. Only the top is measured; the levels are
+ * proportioned from the photographs. @param {boolean} overview @param {boolean} photographed
  */
-function tower(overview) {
+function tower(overview, photographed) {
   const g = new LandmarkGeometry(overview)
   const width = 5.04
   const sill = 20.1
@@ -62,6 +63,21 @@ function tower(overview) {
   const capBase = 26.9
   const onionTop = 31
   const bulbTop = 32.6
+  const profile = [[2.05, 0], [2.4, 0.2], [2.5, 0.42], [2.25, 0.66], [1.5, 0.84], [0.7, 0.95], [0.45, 1]]
+  const bulb = [[0.45, 0], [0.75, 0.3], [0.7, 0.6], [0.3, 0.85], [0.1, 1]]
+  const cap = (/** @type {string} */ tone) => {
+    const onion = new LatheGeometry(profile.map(([r, t]) => new Vector2(r, t * (onionTop - capBase))), overview ? 8 : 16)
+    g.add(onion.rotateX(Math.PI / 2).translate(0, 0, capBase), tone)
+    const lantern = new LatheGeometry(bulb.map(([r, t]) => new Vector2(r, t * (bulbTop - onionTop))), overview ? 6 : 12)
+    g.add(lantern.rotateX(Math.PI / 2).translate(0, 0, onionTop), tone)
+    g.box(0, 0, bulbTop, 0.14, 0.14, towerTop - bulbTop, tone)
+  }
+  if (!photographed) {
+    g.box(0, 0, 0, width, width, attic, 'undetermined')
+    g.box(0, 0, attic, width - 0.4, width - 0.4, capBase - attic, 'undetermined')
+    cap('undetermined')
+    return g.finish('San Lazzaro degli Armeni bell tower')
+  }
   g.box(0, 0, 0, width, width, sill, 'brick')
   if (!overview) for (const x of [-1, 1]) for (const y of [-1, 1]) g.box(x * (width / 2 - 0.25), y * (width / 2 - 0.25), 0, 0.5, 0.5, sill, 'trim')
   g.box(0, 0, sill - 0.5, width + 0.4, width + 0.4, 0.5, 'trim')
@@ -69,13 +85,7 @@ function tower(overview) {
   g.box(0, 0, belfryTop, width + 0.6, width + 0.6, 0.6, 'trim')
   g.box(0, 0, attic, width - 0.4, width - 0.4, capBase - attic - 0.3, 'brick')
   g.box(0, 0, capBase - 0.3, width - 0.1, width - 0.1, 0.3, 'trim')
-  const profile = [[2.05, 0], [2.4, 0.2], [2.5, 0.42], [2.25, 0.66], [1.5, 0.84], [0.7, 0.95], [0.45, 1]]
-  const onion = new LatheGeometry(profile.map(([r, t]) => new Vector2(r, t * (onionTop - capBase))), overview ? 8 : 16)
-  g.add(onion.rotateX(Math.PI / 2).translate(0, 0, capBase), 'lead')
-  const bulb = [[0.45, 0], [0.75, 0.3], [0.7, 0.6], [0.3, 0.85], [0.1, 1]]
-  const lantern = new LatheGeometry(bulb.map(([r, t]) => new Vector2(r, t * (bulbTop - onionTop))), overview ? 6 : 12)
-  g.add(lantern.rotateX(Math.PI / 2).translate(0, 0, onionTop), 'lead')
-  g.box(0, 0, bulbTop, 0.14, 0.14, towerTop - bulbTop, 'iron')
+  cap('lead')
   g.box(0, 0, towerTop - 1, 0.9, 0.14, 0.14, 'iron')
   return g.finish('San Lazzaro degli Armeni bell tower')
 }
@@ -88,35 +98,44 @@ const churchOutline = [[-19.99, -17.37], [-24.6, -17.18], [-25.01, -3.57], [-12.
   [2.52, -17.39], [-3, -17.26]]
 
 /**
- * The church as the 2021 photograph shows its west front: rendered walls, a pedimented gable and a pitched pantile roof,
- * from the outline's walls to the measured eaves and ridge. The front's relief and windows are left out.
+ * The church from the outline's walls to the measured eaves and ridge. Today it takes the rendered walls, pedimented
+ * gable and pantile roof of the 2021 photograph, without the front's relief and windows; earlier editions keep the
+ * walls and pitched roof in neutral tones. @param {boolean} photographed
  */
-function church() {
+function church(photographed) {
   const g = new LandmarkGeometry()
+  const [wall, roof] = photographed ? ['facade', 'roof'] : ['undetermined', 'undetermined']
   const shape = new Shape(churchOutline.map(([x, y]) => new Vector2(x, y)))
-  g.add(new ExtrudeGeometry(shape, { depth: churchEaves, bevelEnabled: false }), 'facade')
+  g.add(new ExtrudeGeometry(shape, { depth: churchEaves, bevelEnabled: false }), wall)
   // The nave roof runs along the axis over x −25.0 to 2.5 and y −17.3 to −3.5; its west end is the pediment.
   const ridge = churchRidge - churchEaves
-  g.profile([[-17.35, churchEaves], [-3.45, churchEaves], [-10.4, churchEaves + ridge]], 11.25, 27.6, 'roof', 'roof', Math.PI / 2)
-  g.box(-25.2, -10.4, churchEaves - 0.4, 0.5, 14.2, 0.4, 'facade')
+  g.profile([[-17.35, churchEaves], [-3.45, churchEaves], [-10.4, churchEaves + ridge]], 11.25, 27.6, roof, roof, Math.PI / 2)
+  if (photographed) g.box(-25.2, -10.4, churchEaves - 0.4, 0.5, 14.2, 0.4, wall)
   // Lower caps over the apse and the north range.
-  g.round(6.6, -10.1, churchEaves, 4, 0.4, ridge * 0.7, 'roof', 8, Math.PI / 8)
-  g.profile([[-3.55, churchEaves], [0.55, churchEaves], [-1.5, churchEaves + 1.1]], 8.5, 8.9, 'roof', 'roof', Math.PI / 2)
+  g.round(6.6, -10.1, churchEaves, 4, 0.4, ridge * 0.7, roof, 8, Math.PI / 8)
+  g.profile([[-3.55, churchEaves], [0.55, churchEaves], [-1.5, churchEaves + 1.1]], 8.5, 8.9, roof, roof, Math.PI / 2)
   return g.finish('San Lazzaro degli Armeni church')
 }
 
 /**
- * San Vitale's bell tower on Poveglia as the 2024 photograph shows it: a brick shaft, a pale belfry with one large
- * round-headed opening a face, a brick ring and a tall octagonal brick spire with a cross, the pyramid roof of
- * Visentini's plate. The shaft is square on the outline's 5.9 m mean side. @param {boolean} overview
+ * San Vitale's bell tower on Poveglia. Today it is drawn as the 2024 photograph shows it: a brick shaft, a pale belfry
+ * with one large round-headed opening a face, a brick ring and a tall octagonal brick spire with a cross. Earlier editions
+ * keep only the silhouette of Visentini's plate, a square shaft under a pyramid spire, in neutral tones. The shaft is
+ * square on the outline's 5.9 m mean side. @param {boolean} overview @param {boolean} photographed
  */
-function povegliaTower(overview) {
+function povegliaTower(overview, photographed) {
   const g = new LandmarkGeometry(overview)
   const width = 5.9
   const sill = 16
   const belfryTop = 22.5
   const ring = 25
   const spireTop = povegliaTop - 1.5
+  if (!photographed) {
+    g.box(0, 0, 0, width, width, belfryTop, 'undetermined')
+    g.round(0, 0, belfryTop, width / 2 - 0.3, width / 2 - 0.4, ring - belfryTop, 'undetermined', 8, Math.PI / 8)
+    g.round(0, 0, ring, width / 2 - 0.4, 0.15, povegliaTop - ring, 'undetermined', 8, Math.PI / 8)
+    return g.finish('Poveglia bell tower')
+  }
   g.box(0, 0, 0, width, width, sill, 'brick')
   g.box(0, 0, sill - 0.5, width + 0.4, width + 0.4, 0.5, 'trim')
   belfry(g, width, sill, belfryTop, 1, 'trim')
@@ -132,14 +151,19 @@ function povegliaTower(overview) {
 export function minorIslandsLandmarks(eraId) {
   /** @type {ReturnType<typeof import('./city-landmarks.js').landmarkDefinitions>} */
   const parts = []
+  // Dated photographs of 2013–2024 show today's materials and openings; no source shows them in an earlier edition.
+  const photographed = eraId === 'today'
   if (sanLazzaroTowerEditions.includes(eraId)) {
-    parts.push({ id: sanLazzaroTowerId, coordinate: sanLazzaroAnchor, bearing: sanLazzaroBearing, pickable: true, checkExtrusions: true, build: tower })
+    parts.push({ id: sanLazzaroTowerId, coordinate: sanLazzaroAnchor, bearing: sanLazzaroBearing, pickable: true, checkExtrusions: true,
+      build: overview => tower(overview, photographed) })
   }
   if (sanLazzaroChurchEditions.includes(eraId)) {
-    parts.push({ id: sanLazzaroChurchId, coordinate: sanLazzaroAnchor, bearing: churchBearing, pickable: true, checkExtrusions: true, build: church })
+    parts.push({ id: sanLazzaroChurchId, coordinate: sanLazzaroAnchor, bearing: churchBearing, pickable: true, checkExtrusions: true,
+      build: () => church(photographed) })
   }
   if (povegliaTowerEditions.includes(eraId)) {
-    parts.push({ id: povegliaTowerId, coordinate: povegliaAnchor, bearing: povegliaBearing, pickable: true, checkExtrusions: true, build: povegliaTower })
+    parts.push({ id: povegliaTowerId, coordinate: povegliaAnchor, bearing: povegliaBearing, pickable: true, checkExtrusions: true,
+      build: overview => povegliaTower(overview, photographed) })
   }
   return parts
 }

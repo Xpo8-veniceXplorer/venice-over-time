@@ -129,6 +129,7 @@ const carried = (/** @type {string} */ eraId) => eraId === 'today'
 /** The tower's evidence in an edition that draws it. @param {string} eraId */
 function towerEvidence(eraId) {
   const { en, it } = carried(eraId)
+  const today = eraId === 'today'
   return {
     label: towerLabel,
     note: bi('Mekhitar built the bell tower from scratch after he received the island in 1717; Visentini’s plate of 1735–1738 does not yet show it, and the 1847 description does, with its “hint of oriental taste” at the top. The model follows the tower that photographs of 2013–2021 show, on today’s mapped outline and to the top the 2008 surface model measures.',
@@ -143,12 +144,20 @@ function towerEvidence(eraId) {
       height: { grade: 'C', sourceIds: [lidar, ...towerPhotos, account],
         note: bi(`The top, ${towerTop.toFixed(1)} m above the ground, is the highest return of the February 2008 surface model over the outline, less the terrain model, ${en}; 2 m cells can miss the cross. Returns of 18–23 m over the belfry agree with the levels, which are proportioned from the photographs to that top and are not measured.`,
           `La sommità, a ${towerTop.toFixed(1).replace('.', ',')} m dal suolo, è il ritorno più alto del modello di superficie del febbraio 2008 sulla sagoma, meno il modello del terreno, ${it}; le celle di 2 m possono mancare la croce. I ritorni di 18–23 m sulla cella concordano con le quote, proporzionate dalle fotografie a quella sommità e non misurate.`) },
-      roof: { grade: 'C', sourceIds: [...towerPhotos, account],
-        note: bi(`The photographs of 2013–2021 show a fluted onion with a lantern, a smaller bulb and a cross, the “hint of oriental taste” of the 1847 account, ${en}. The profile is proportioned from the photographs; its flutes are not modelled.`,
-          `Le fotografie del 2013–2021 mostrano una cipolla scanalata con lanterna, un bulbo minore e la croce, l’“indizio del gusto orientale” del testo del 1847, ${it}. Il profilo è proporzionato dalle fotografie; le scanalature non sono modellate.`) },
-      appearance: { grade: 'C', sourceIds: towerPhotos,
-        note: bi(`The photographs show a brick shaft with pale stone strips, a pale stone belfry with three round-headed openings a face, a brick attic and a grey metal onion; the model keeps those materials and openings, ${en}, and leaves out the clock, the pilasters and the attic panels. Earlier finishes are unresolved.`,
-          `Le fotografie mostrano un fusto in mattoni con fasce di pietra chiara, una cella in pietra chiara con tre aperture a tutto sesto per lato, un attico in mattoni e una cipolla in metallo grigio; il modello mantiene questi materiali e aperture, ${it}, e tralascia l’orologio, le lesene e i pannelli dell’attico. Le finiture precedenti restano da accertare.`) },
+      roof: today
+        ? { grade: 'C', sourceIds: [...towerPhotos, account],
+          note: bi('The photographs of 2013–2021 show a fluted onion with a lantern, a smaller bulb and a cross, the “hint of oriental taste” of the 1847 account, carried forward to Today. The profile is proportioned from the photographs; its flutes are not modelled.',
+            'Le fotografie del 2013–2021 mostrano una cipolla scanalata con lanterna, un bulbo minore e la croce, l’“indizio del gusto orientale” del testo del 1847, riportate a oggi. Il profilo è proporzionato dalle fotografie; le scanalature non sono modellate.') }
+        : { grade: 'C', sourceIds: [account, ...towerPhotos],
+          note: bi(`The 1847 account gives the top a “hint of oriental taste”, which the onion cap of today’s photographs matches, so the model draws an onion cap and a lantern as the tower’s silhouette, ${en}. Its covering, flutes and cross in this edition are unresolved.`,
+            `Il testo del 1847 attribuisce alla cima un “indizio del gusto orientale”, cui corrisponde la cupola a cipolla delle fotografie attuali, perciò il modello disegna cupola e lanterna come profilo del campanile, ${it}. Manto, scanalature e croce in questa edizione restano da accertare.`) },
+      appearance: today
+        ? { grade: 'C', sourceIds: towerPhotos,
+          note: bi('The photographs show a brick shaft with pale stone strips, a pale stone belfry with three round-headed openings a face, a brick attic and a grey metal onion; the model keeps those materials and openings, carried forward to Today, and leaves out the clock, the pilasters and the attic panels.',
+            'Le fotografie mostrano un fusto in mattoni con fasce di pietra chiara, una cella in pietra chiara con tre aperture a tutto sesto per lato, un attico in mattoni e una cipolla in metallo grigio; il modello mantiene questi materiali e aperture, riportati a oggi, e tralascia l’orologio, le lesene e le specchiature dell’attico.') }
+        : { grade: 'C', sourceIds: [account, ...towerPhotos],
+          note: bi(`The model shows only the silhouette the 1847 account supports, a square shaft, an attic and an onion cap, in neutral tones. No dated source shows the tower’s materials, belfry openings or finishes ${en.replace('carried back to', 'in')}: the photographs show today’s, and they are not carried back.`,
+            `Il modello mostra solo il profilo sostenuto dal testo del 1847, un fusto quadrato, un attico e una cupola a cipolla, in tinte neutre. Nessuna fonte datata mostra materiali, aperture della cella o finiture del campanile ${it.replace('riportato al', 'nel')}: le fotografie mostrano quelli attuali e non sono riportate indietro.`) },
       date: { grade: 'C', sourceIds: [account, plate, phases],
         note: bi('Absent from Visentini’s plate of 1735–1738 and present in the 1847 account; Mekhitar died in 1749 and the monastery was finished in 1740.',
           'Assente nella tavola di Visentini del 1735–1738 e presente nel testo del 1847; Mechitar morì nel 1749 e il monastero fu terminato nel 1740.') },
@@ -160,6 +169,7 @@ function towerEvidence(eraId) {
 function churchEvidence(eraId) {
   const { en, it } = carried(eraId)
   const later = eraId !== '1913'
+  const today = eraId === 'today'
   return {
     label: churchLabel,
     note: later
@@ -176,12 +186,20 @@ function churchEvidence(eraId) {
       height: { grade: 'C', sourceIds: [lidar],
         note: bi(`The eaves, ${churchEaves.toFixed(1)} m, are the 2008 surface model’s proxy over the nave, and the ridge, ${churchRidge.toFixed(1)} m, its highest return there, ${en}.`,
           `La gronda, ${churchEaves.toFixed(1).replace('.', ',')} m, è l’indicatore del modello di superficie del 2008 sulla navata, e il colmo, ${churchRidge.toFixed(1).replace('.', ',')} m, il suo ritorno più alto, ${it}.`) },
-      roof: { grade: 'C', sourceIds: [churchPhoto, lidar],
-        note: bi(`The 2021 photograph shows a pitched pantile roof behind the pedimented front, ${en}; the low caps over the apse and the north range are schematic.`,
-          `La fotografia del 2021 mostra un tetto a falde in coppi dietro la facciata a frontone, ${it}; le coperture basse sull’abside e sul corpo nord sono schematiche.`) },
-      appearance: { grade: 'C', sourceIds: [churchPhoto],
-        note: bi(`The 2021 photograph shows rendered walls and a pedimented west front, ${en}; the model keeps the render and the gable and leaves out the relief and the windows. Earlier finishes are unresolved.`,
-          `La fotografia del 2021 mostra muri intonacati e una facciata ovest a frontone, ${it}; il modello mantiene l’intonaco e il frontone e tralascia il rilievo e le finestre. Le finiture precedenti restano da accertare.`) },
+      roof: today
+        ? { grade: 'C', sourceIds: [churchPhoto, lidar],
+          note: bi('The 2021 photograph shows a pitched pantile roof behind the pedimented front, carried forward to Today; the low caps over the apse and the north range are schematic.',
+            'La fotografia del 2021 mostra un tetto a falde in coppi dietro la facciata a frontone, riportata a oggi; le coperture basse sull’abside e sul corpo nord sono schematiche.') }
+        : { grade: 'C', sourceIds: [lidar],
+          note: bi(`A pitched roof along the nave, to the ridge the 2008 surface model measures, ${en}; the low caps over the apse and the north range are schematic. Its covering in this edition is unresolved.`,
+            `Un tetto a falde lungo la navata, fino al colmo misurato dal modello di superficie del 2008, ${it}; le coperture basse sull’abside e sul corpo nord sono schematiche. Il manto in questa edizione resta da accertare.`) },
+      appearance: today
+        ? { grade: 'C', sourceIds: [churchPhoto],
+          note: bi('The 2021 photograph shows rendered walls and a pedimented west front, carried forward to Today; the model keeps the render and the gable and leaves out the relief and the windows.',
+            'La fotografia del 2021 mostra muri intonacati e una facciata ovest a frontone, riportata a oggi; il modello mantiene l’intonaco e il frontone e tralascia il rilievo e le finestre.') }
+        : { grade: 'C', sourceIds: [churchOutline, lidar],
+          note: bi(`The model shows only the walls and pitched roof that the outline and the 2008 surface model give, in neutral tones. No dated source shows the church’s front, render or covering ${en.replace('carried back to', 'in')}: the 2021 photograph shows today’s, and it is not carried back.`,
+            `Il modello mostra solo i muri e il tetto a falde dati dalla sagoma e dal modello di superficie del 2008, in tinte neutre. Nessuna fonte datata mostra facciata, intonaco o manto della chiesa ${it.replace('riportato al', 'nel')}: la fotografia del 2021 mostra quelli attuali e non è riportata indietro.`) },
       date: { grade: 'C', sourceIds: [phases],
         note: bi('The apse was extended in 1899 (Harutyunyan and Samuelyan); the rest of the church is Mekhitar’s, finished by 1740.',
           'L’abside fu prolungata nel 1899 (Harutyunyan e Samuelyan); il resto della chiesa è di Mechitar, terminato entro il 1740.') },
@@ -192,6 +210,7 @@ function churchEvidence(eraId) {
 /** Poveglia's bell tower in an edition that draws it. @param {string} eraId */
 function povegliaEvidence(eraId) {
   const { en, it } = carried(eraId)
+  const today = eraId === 'today'
   const plateGrade = eraId === 'c1729' ? 'persists to c. 1729 from the plate of 1735–1738' : 'is carried forward from the plate of 1735–1738'
   const plateGradeIt = eraId === 'c1729' ? 'è riportata al 1729 circa dalla tavola del 1735–1738' : 'è riportata in avanti dalla tavola del 1735–1738'
   return {
@@ -207,12 +226,20 @@ function povegliaEvidence(eraId) {
       height: { grade: 'C', sourceIds: [lidar, ministry, povegliaPhoto],
         note: bi(`The top, ${povegliaTop.toFixed(1)} m above the ground, is the highest return of the February 2008 surface model over the outline, less the terrain model, ${en} because the tower survived the church. Returns of 26–32 m over the spire agree with the levels, which are proportioned from the 2024 photograph and are not measured.`,
           `La sommità, a ${povegliaTop.toFixed(1).replace('.', ',')} m dal suolo, è il ritorno più alto del modello di superficie del febbraio 2008 sulla sagoma, meno il modello del terreno, ${it} perché il campanile sopravvisse alla chiesa. I ritorni di 26–32 m sulla cuspide concordano con le quote, proporzionate dalla fotografia del 2024 e non misurate.`) },
-      roof: { grade: 'C', sourceIds: [povegliaPlate, povegliaPhoto],
-        note: bi(`The pyramid roof of the plate ${plateGrade}; the 2024 photograph shows it as a tall octagonal brick spire with a cross, which the model follows. Its pitch is proportioned, not measured.`,
-          `La cuspide piramidale della tavola ${plateGradeIt}; la fotografia del 2024 la mostra come un’alta cuspide ottagonale in mattoni con la croce, che il modello segue. La pendenza è proporzionata, non misurata.`) },
-      appearance: { grade: 'C', sourceIds: [povegliaPhoto, povegliaPlate],
-        note: bi(`The 2024 photograph shows a brick shaft, a pale belfry with one large round-headed opening a face and a brick spire; the model keeps those materials and openings, ${en}. The plate gives form, not colour, so earlier finishes are unresolved.`,
-          `La fotografia del 2024 mostra un fusto in mattoni, una cella chiara con una grande apertura a tutto sesto per lato e una cuspide in mattoni; il modello mantiene questi materiali e aperture, ${it}. La tavola dà la forma, non il colore, perciò le finiture precedenti restano da accertare.`) },
+      roof: today
+        ? { grade: 'C', sourceIds: [povegliaPhoto, povegliaPlate],
+          note: bi('The 2024 photograph shows a tall octagonal brick spire with a cross, which the model follows: the pyramid roof of Visentini’s plate. Its pitch is proportioned, not measured.',
+            'La fotografia del 2024 mostra un’alta cuspide ottagonale in mattoni con la croce, che il modello segue: la cuspide piramidale della tavola di Visentini. La pendenza è proporzionata, non misurata.') }
+        : { grade: 'C', sourceIds: [povegliaPlate],
+          note: bi(`The pyramid roof of the plate ${plateGrade}, drawn as a pyramid spire on a short ring to the measured top. Its pitch and covering are unresolved.`,
+            `La cuspide piramidale della tavola ${plateGradeIt}, disegnata come guglia piramidale su un breve anello fino alla sommità misurata. Pendenza e manto restano da accertare.`) },
+      appearance: today
+        ? { grade: 'C', sourceIds: [povegliaPhoto],
+          note: bi('The 2024 photograph shows a brick shaft, a pale belfry with one large round-headed opening a face and a brick spire; the model keeps those materials and openings, carried forward to Today.',
+            'La fotografia del 2024 mostra un fusto in mattoni, una cella chiara con una grande apertura a tutto sesto per lato e una cuspide in mattoni; il modello mantiene questi materiali e aperture, riportati a oggi.') }
+        : { grade: 'C', sourceIds: [povegliaPlate],
+          note: bi(`The model shows only the silhouette of Visentini’s plate, a square shaft under a pyramid spire, in neutral tones. The plate gives form, not colour, and no dated source shows the tower’s materials or belfry openings ${en.replace('carried back to', 'in')}: the 2024 photograph shows today’s, and it is not carried back.`,
+            `Il modello mostra solo il profilo della tavola di Visentini, un fusto quadrato sotto una guglia piramidale, in tinte neutre. La tavola dà la forma, non il colore, e nessuna fonte datata mostra materiali o aperture della cella del campanile ${it.replace('riportato al', 'nel')}: la fotografia del 2024 mostra quelli attuali e non è riportata indietro.`) },
       date: { grade: 'C', sourceIds: [ministry, povegliaPlate],
         note: bi('Standing in Visentini’s plate of 1735–1738, with a clock of 1745 in the Ministry’s record; its building date is not given.',
           'Presente nella tavola di Visentini del 1735–1738, con un orologio del 1745 secondo la scheda del Ministero; la data di costruzione non è indicata.') },

@@ -228,6 +228,27 @@ class MinorIslands(unittest.TestCase):
             if era == '1913':
                 self.assertTrue(land.buffer(0.5).covers(sites['san-lazzaro-church']), era)
         self.assertTrue(self.surface('1997', 'water').intersection(island).is_empty)
+        # The growth to 1912 lies toward the western corner, where the account places that year's works (round 2, S3).
+        growth = island.difference(self.surface('1913', 'water')).difference(island.difference(self.surface('1846', 'water')))
+        west = min(island.exterior.coords, key=lambda c: c[0])
+        centre = island.difference(self.surface('1846', 'water')).centroid
+        self.assertGreater(growth.area, 3000)
+        self.assertGreater((growth.centroid.x - centre.x) * (west[0] - centre.x) + (growth.centroid.y - centre.y) * (west[1] - centre.y), 0)
+
+    def test_san_servolo_and_san_clemente_keep_only_ground_the_sources_place_before_their_fills(self):
+        # San Servolo was doubled to the south in 1822–1824 and reached its present size in 1863–1867; San Clemente was
+        # "recently enlarged" in 1875. Before then each keeps only its convent's ground (round 2, S3).
+        servolo, clemente = self.islands['172262441'], self.islands['23074603']
+        land = {era: (servolo.difference(self.surface(era, 'water')), clemente.difference(self.surface(era, 'water'))) for era in self.input}
+        self.assertAlmostEqual(land['c1729'][0].area, land['1500'][0].area, delta=1)
+        self.assertAlmostEqual(land['1846'][0].area, 2 * land['1500'][0].area, delta=0.02 * land['1846'][0].area)
+        self.assertAlmostEqual(land['c1863'][0].area, land['1846'][0].area, delta=1)
+        self.assertLess(land['1846'][0].centroid.y, land['1500'][0].centroid.y)
+        for era in ('1500', 'c1729', '1846', 'c1863'):
+            self.assertLess(land[era][0].area, servolo.area / 2, era)
+            self.assertLess(land[era][1].area, clemente.area / 2, era)
+        for era in ('c1886', '1913', '1997'):
+            self.assertTrue(self.surface(era, 'water').intersection(servolo.union(clemente)).is_empty, era)
 
     def test_san_lazzaro_draws_only_its_detailed_site_until_1997(self):
         # The 1866 rotunda, the 1869–1875 museum and observatory and the 1912 boathouse have no dated outline, so

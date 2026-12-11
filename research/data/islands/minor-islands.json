@@ -244,19 +244,17 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.3616223, 45.4119806],
-                [12.3616486, 45.4119888],
-                [12.3616681, 45.4120013],
-                [12.3619063, 45.4122769],
-                [12.3619956, 45.4124439],
-                [12.3619889, 45.4124675],
-                [12.3616931, 45.4126634],
-                [12.3606688, 45.4127813],
-                [12.3604828, 45.4127101],
-                [12.3606765, 45.4121475],
-                [12.3608591, 45.411972],
-                [12.3609123, 45.4119669],
-                [12.3616223, 45.4119806]
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619946, 45.412444],
+                [12.361988, 45.4124672],
+                [12.3616927, 45.4126628],
+                [12.360669, 45.4127806],
+                [12.3604839, 45.4127098],
+                [12.3606774, 45.4121478],
+                [12.3608823, 45.4119508],
+                [12.3616221, 45.4119813],
+                [12.3616674, 45.4120017]
               ]
             ]
           },
@@ -265,8 +263,125 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-servolo-fills-1500",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3553901, 45.4195482],
+                [12.3552673, 45.420119],
+                [12.3562679, 45.4202378],
+                [12.3571098, 45.4203651],
+                [12.357237, 45.4198336],
+                [12.359467, 45.4172819],
+                [12.3574684, 45.4168452],
+                [12.3565233, 45.4186246],
+                [12.3558275, 45.4193853],
+                [12.3555512, 45.4195815],
+                [12.355525, 45.419582],
+                [12.3555178, 45.4195405],
+                [12.3553901, 45.4195482]
+              ],
+              [
+                [12.3572265, 45.4195948],
+                [12.3572297, 45.4196215],
+                [12.3570682, 45.420322],
+                [12.3562776, 45.4202024],
+                [12.3557704, 45.4201422],
+                [12.3553281, 45.4200774],
+                [12.3554002, 45.4197668],
+                [12.3558758, 45.4194326],
+                [12.3560617, 45.4193759],
+                [12.3572265, 45.4195948]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Servolo’s later fills",
+            "it": "Laguna sulle colmate successive di San Servolo"
+          },
+          "note": {
+            "en": "San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha by the fill of 1863–1867 (Fatuzzo and Panarotto, 2025; Città metropolitana di Venezia). No dated plan of its shore has been read, so before 1822 the island is drawn as the ground of the convent and church of 1734–1759, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Servolo fu raddoppiata verso sud nel 1822–1824, ampliata a nord-est nel 1849 e portata ai 4,82 ha attuali con la colmata del 1863–1867 (Fatuzzo e Panarotto, 2025; Città metropolitana di Venezia). Non è stata letta alcuna pianta datata della riva, perciò prima del 1822 l’isola è disegnata come il suolo del convento e della chiesa del 1734–1759, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-clemente-fills-1500",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3340686, 45.4097923],
+                [12.3338143, 45.410145],
+                [12.3336672, 45.4105761],
+                [12.3337127, 45.4110528],
+                [12.3338585, 45.4110447],
+                [12.3339146, 45.4110581],
+                [12.3339823, 45.4110982],
+                [12.3340104, 45.4111349],
+                [12.334011, 45.4111822],
+                [12.3339856, 45.4112279],
+                [12.333951, 45.4112601],
+                [12.3338483, 45.4113089],
+                [12.3339799, 45.4115235],
+                [12.3344886, 45.4119074],
+                [12.3348128, 45.4121004],
+                [12.3348864, 45.4121094],
+                [12.3348481, 45.4122065],
+                [12.3360352, 45.4124085],
+                [12.3360094, 45.4124792],
+                [12.3369268, 45.4124767],
+                [12.3373471, 45.4115332],
+                [12.3357721, 45.4090468],
+                [12.3344402, 45.4094543],
+                [12.3340686, 45.4097923]
+              ],
+              [
+                [12.3371325, 45.4118943],
+                [12.3369059, 45.4124031],
+                [12.3368881, 45.4124176],
+                [12.3368207, 45.412441],
+                [12.3360779, 45.4124366],
+                [12.3360977, 45.4123821],
+                [12.3356788, 45.4123108],
+                [12.3353409, 45.4121999],
+                [12.334987, 45.4119363],
+                [12.3354021, 45.4109778],
+                [12.3371008, 45.4113408],
+                [12.3371325, 45.4118943]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Clemente’s later enlargement",
+            "it": "Laguna sull’ampliamento successivo di San Clemente"
+          },
+          "note": {
+            "en": "A report of 1875 finds San Clemente “recently enlarged” around the new asylum. No dated plan or area of the earlier island has been read, so before then the island is drawn as the precinct of the church and the convent, whose site the asylum of 1858–1873 took, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "Un resoconto del 1875 trova San Clemente “recentemente ampliata” attorno al nuovo manicomio. Non è stata letta alcuna pianta o area datata dell’isola precedente, perciò fino ad allora l’isola è disegnata come il recinto della chiesa e del convento, il cui sito fu occupato dal manicomio del 1858–1873, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",
@@ -335,11 +450,26 @@
           "id": "minor-islands-harutyunyan-samuelyan-2022",
           "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
           "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-metropolitana-san-servolo",
+          "title": "Città metropolitana di Venezia · Isola di San Servolo",
+          "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+        },
+        {
+          "id": "minor-islands-visit-san-clemente-1875",
+          "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², as a placeholder around the monastery. Every other island keeps today’s shoreline as a placeholder; those of San Servolo and San Clemente before their dated fills are unresolved.",
-        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², come segnaposto attorno al monastero. Le altre isole conservano il contorno attuale come segnaposto; quelli di San Servolo e San Clemente prima delle colmate datate restano da accertare."
+        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², as a placeholder around the monastery, and San Servolo and San Clemente only on the ground of their convents, since no source dates the shores of their later fills. Every other island keeps today’s shoreline as a placeholder.",
+        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², come segnaposto attorno al monastero, e San Servolo e San Clemente solo sul suolo dei loro conventi, poiché nessuna fonte data le rive delle colmate successive. Le altre isole conservano il contorno attuale come segnaposto."
       }
     },
     "c1729": {
@@ -527,19 +657,17 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.3616223, 45.4119806],
-                [12.3616486, 45.4119888],
-                [12.3616681, 45.4120013],
-                [12.3619063, 45.4122769],
-                [12.3619956, 45.4124439],
-                [12.3619889, 45.4124675],
-                [12.3616931, 45.4126634],
-                [12.3606688, 45.4127813],
-                [12.3604828, 45.4127101],
-                [12.3606765, 45.4121475],
-                [12.3608591, 45.411972],
-                [12.3609123, 45.4119669],
-                [12.3616223, 45.4119806]
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619946, 45.412444],
+                [12.361988, 45.4124672],
+                [12.3616927, 45.4126628],
+                [12.360669, 45.4127806],
+                [12.3604839, 45.4127098],
+                [12.3606774, 45.4121478],
+                [12.3608823, 45.4119508],
+                [12.3616221, 45.4119813],
+                [12.3616674, 45.4120017]
               ]
             ]
           },
@@ -548,8 +676,125 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-servolo-fills-c1729",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3553901, 45.4195482],
+                [12.3552673, 45.420119],
+                [12.3562679, 45.4202378],
+                [12.3571098, 45.4203651],
+                [12.357237, 45.4198336],
+                [12.359467, 45.4172819],
+                [12.3574684, 45.4168452],
+                [12.3565233, 45.4186246],
+                [12.3558275, 45.4193853],
+                [12.3555512, 45.4195815],
+                [12.355525, 45.419582],
+                [12.3555178, 45.4195405],
+                [12.3553901, 45.4195482]
+              ],
+              [
+                [12.3572265, 45.4195948],
+                [12.3572297, 45.4196215],
+                [12.3570682, 45.420322],
+                [12.3562776, 45.4202024],
+                [12.3557704, 45.4201422],
+                [12.3553281, 45.4200774],
+                [12.3554002, 45.4197668],
+                [12.3558758, 45.4194326],
+                [12.3560617, 45.4193759],
+                [12.3572265, 45.4195948]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Servolo’s later fills",
+            "it": "Laguna sulle colmate successive di San Servolo"
+          },
+          "note": {
+            "en": "San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha by the fill of 1863–1867 (Fatuzzo and Panarotto, 2025; Città metropolitana di Venezia). No dated plan of its shore has been read, so before 1822 the island is drawn as the ground of the convent and church of 1734–1759, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Servolo fu raddoppiata verso sud nel 1822–1824, ampliata a nord-est nel 1849 e portata ai 4,82 ha attuali con la colmata del 1863–1867 (Fatuzzo e Panarotto, 2025; Città metropolitana di Venezia). Non è stata letta alcuna pianta datata della riva, perciò prima del 1822 l’isola è disegnata come il suolo del convento e della chiesa del 1734–1759, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-clemente-fills-c1729",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3340686, 45.4097923],
+                [12.3338143, 45.410145],
+                [12.3336672, 45.4105761],
+                [12.3337127, 45.4110528],
+                [12.3338585, 45.4110447],
+                [12.3339146, 45.4110581],
+                [12.3339823, 45.4110982],
+                [12.3340104, 45.4111349],
+                [12.334011, 45.4111822],
+                [12.3339856, 45.4112279],
+                [12.333951, 45.4112601],
+                [12.3338483, 45.4113089],
+                [12.3339799, 45.4115235],
+                [12.3344886, 45.4119074],
+                [12.3348128, 45.4121004],
+                [12.3348864, 45.4121094],
+                [12.3348481, 45.4122065],
+                [12.3360352, 45.4124085],
+                [12.3360094, 45.4124792],
+                [12.3369268, 45.4124767],
+                [12.3373471, 45.4115332],
+                [12.3357721, 45.4090468],
+                [12.3344402, 45.4094543],
+                [12.3340686, 45.4097923]
+              ],
+              [
+                [12.3371325, 45.4118943],
+                [12.3369059, 45.4124031],
+                [12.3368881, 45.4124176],
+                [12.3368207, 45.412441],
+                [12.3360779, 45.4124366],
+                [12.3360977, 45.4123821],
+                [12.3356788, 45.4123108],
+                [12.3353409, 45.4121999],
+                [12.334987, 45.4119363],
+                [12.3354021, 45.4109778],
+                [12.3371008, 45.4113408],
+                [12.3371325, 45.4118943]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Clemente’s later enlargement",
+            "it": "Laguna sull’ampliamento successivo di San Clemente"
+          },
+          "note": {
+            "en": "A report of 1875 finds San Clemente “recently enlarged” around the new asylum. No dated plan or area of the earlier island has been read, so before then the island is drawn as the precinct of the church and the convent, whose site the asylum of 1858–1873 took, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "Un resoconto del 1875 trova San Clemente “recentemente ampliata” attorno al nuovo manicomio. Non è stata letta alcuna pianta o area datata dell’isola precedente, perciò fino ad allora l’isola è disegnata come il recinto della chiesa e del convento, il cui sito fu occupato dal manicomio del 1858–1873, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",
@@ -623,11 +868,26 @@
           "id": "minor-islands-harutyunyan-samuelyan-2022",
           "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
           "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-metropolitana-san-servolo",
+          "title": "Città metropolitana di Venezia · Isola di San Servolo",
+          "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+        },
+        {
+          "id": "minor-islands-visit-san-clemente-1875",
+          "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area as a placeholder. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
-        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815 come segnaposto. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
+        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area as a placeholder, and San Servolo and San Clemente only on the ground of their convents. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
+        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815 come segnaposto, e San Servolo e San Clemente sono disegnate solo sul suolo dei loro conventi. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
       }
     },
     "1846": {
@@ -815,23 +1075,22 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.3609123, 45.4119669],
-                [12.3616223, 45.4119806],
-                [12.3616681, 45.4120013],
-                [12.3619063, 45.4122769],
-                [12.3619567, 45.4123711],
-                [12.362352, 45.4123711],
-                [12.3623792, 45.412422],
-                [12.3623286, 45.4125998],
-                [12.3618644, 45.4129073],
-                [12.3608699, 45.4130217],
-                [12.3600962, 45.4127271],
-                [12.3601986, 45.41243],
-                [12.3604517, 45.4123711],
-                [12.3605995, 45.4123711],
-                [12.3606765, 45.4121475],
-                [12.3608591, 45.411972],
-                [12.3609123, 45.4119669]
+                [12.3608823, 45.4119508],
+                [12.3616221, 45.4119813],
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619541, 45.4123683],
+                [12.3623465, 45.4123683],
+                [12.3623753, 45.4124222],
+                [12.3623251, 45.4125985],
+                [12.3618627, 45.4129048],
+                [12.3608645, 45.4130197],
+                [12.3600997, 45.4127284],
+                [12.3602028, 45.412429],
+                [12.3604638, 45.4123683],
+                [12.3606015, 45.4123683],
+                [12.3606774, 45.4121478],
+                [12.3608823, 45.4119508]
               ]
             ]
           },
@@ -840,8 +1099,130 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-servolo-fills-1846",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3553901, 45.4195482],
+                [12.3552673, 45.420119],
+                [12.3562679, 45.4202378],
+                [12.3571098, 45.4203651],
+                [12.357237, 45.4198336],
+                [12.359467, 45.4172819],
+                [12.3574684, 45.4168452],
+                [12.3565233, 45.4186246],
+                [12.3558275, 45.4193853],
+                [12.3555512, 45.4195815],
+                [12.355525, 45.419582],
+                [12.3555178, 45.4195405],
+                [12.3553901, 45.4195482]
+              ],
+              [
+                [12.3554813, 45.4196277],
+                [12.3555211, 45.4196345],
+                [12.3555461, 45.4196176],
+                [12.3555731, 45.4196171],
+                [12.3558677, 45.4194079],
+                [12.356574, 45.4186322],
+                [12.3579937, 45.418899],
+                [12.3571881, 45.4198207],
+                [12.3570682, 45.420322],
+                [12.3562776, 45.4202024],
+                [12.3557704, 45.4201422],
+                [12.3553281, 45.4200774],
+                [12.3554347, 45.4195816],
+                [12.3554729, 45.4195793],
+                [12.3554813, 45.4196277]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Servolo’s later fills",
+            "it": "Laguna sulle colmate successive di San Servolo"
+          },
+          "note": {
+            "en": "San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha by the fill of 1863–1867 (Fatuzzo and Panarotto, 2025; Città metropolitana di Venezia). No dated plan of its shore has been read, so from 1822 the island is drawn as the ground of the convent and church of 1734–1759, doubled to the south; the 1849 enlargement has no dated shape and is not drawn, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Servolo fu raddoppiata verso sud nel 1822–1824, ampliata a nord-est nel 1849 e portata ai 4,82 ha attuali con la colmata del 1863–1867 (Fatuzzo e Panarotto, 2025; Città metropolitana di Venezia). Non è stata letta alcuna pianta datata della riva, perciò dal 1822 l’isola è disegnata come il suolo del convento e della chiesa del 1734–1759, raddoppiato verso sud; l’ampliamento del 1849 non ha forma datata e non è disegnato, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-clemente-fills-1846",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3340686, 45.4097923],
+                [12.3338143, 45.410145],
+                [12.3336672, 45.4105761],
+                [12.3337127, 45.4110528],
+                [12.3338585, 45.4110447],
+                [12.3339146, 45.4110581],
+                [12.3339823, 45.4110982],
+                [12.3340104, 45.4111349],
+                [12.334011, 45.4111822],
+                [12.3339856, 45.4112279],
+                [12.333951, 45.4112601],
+                [12.3338483, 45.4113089],
+                [12.3339799, 45.4115235],
+                [12.3344886, 45.4119074],
+                [12.3348128, 45.4121004],
+                [12.3348864, 45.4121094],
+                [12.3348481, 45.4122065],
+                [12.3360352, 45.4124085],
+                [12.3360094, 45.4124792],
+                [12.3369268, 45.4124767],
+                [12.3373471, 45.4115332],
+                [12.3357721, 45.4090468],
+                [12.3344402, 45.4094543],
+                [12.3340686, 45.4097923]
+              ],
+              [
+                [12.3371325, 45.4118943],
+                [12.3369059, 45.4124031],
+                [12.3368881, 45.4124176],
+                [12.3368207, 45.412441],
+                [12.3360779, 45.4124366],
+                [12.3360977, 45.4123821],
+                [12.3356788, 45.4123108],
+                [12.3353409, 45.4121999],
+                [12.334987, 45.4119363],
+                [12.3354021, 45.4109778],
+                [12.3371008, 45.4113408],
+                [12.3371325, 45.4118943]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Clemente’s later enlargement",
+            "it": "Laguna sull’ampliamento successivo di San Clemente"
+          },
+          "note": {
+            "en": "A report of 1875 finds San Clemente “recently enlarged” around the new asylum. No dated plan or area of the earlier island has been read, so before then the island is drawn as the precinct of the church and the convent, whose site the asylum of 1858–1873 took, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "Un resoconto del 1875 trova San Clemente “recentemente ampliata” attorno al nuovo manicomio. Non è stata letta alcuna pianta o area datata dell’isola precedente, perciò fino ad allora l’isola è disegnata come il recinto della chiesa e del convento, il cui sito fu occupato dal manicomio del 1858–1873, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",
@@ -925,11 +1306,26 @@
           "id": "minor-islands-harutyunyan-samuelyan-2022",
           "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
           "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-fatuzzo-panarotto-2025",
+          "title": "S. Fatuzzo and F. Panarotto · the historical documentation of San Servolo (2025)",
+          "url": "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+        },
+        {
+          "id": "minor-islands-metropolitana-san-servolo",
+          "title": "Città metropolitana di Venezia · Isola di San Servolo",
+          "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+        },
+        {
+          "id": "minor-islands-visit-san-clemente-1875",
+          "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², as a placeholder. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², come segnaposto. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna."
+        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², as a placeholder; San Servolo, doubled to the south in 1822–1824, at twice the ground of its convent; San Clemente on the ground of its church and convent. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², come segnaposto; San Servolo, raddoppiata verso sud nel 1822–1824, il doppio del suolo del convento; San Clemente il suolo della chiesa e del convento. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna."
       }
     },
     "c1863": {
@@ -1117,23 +1513,22 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.3609123, 45.4119669],
-                [12.3616223, 45.4119806],
-                [12.3616681, 45.4120013],
-                [12.3619063, 45.4122769],
-                [12.3619567, 45.4123711],
-                [12.362352, 45.4123711],
-                [12.3623792, 45.412422],
-                [12.3623286, 45.4125998],
-                [12.3618644, 45.4129073],
-                [12.3608699, 45.4130217],
-                [12.3600962, 45.4127271],
-                [12.3601986, 45.41243],
-                [12.3604517, 45.4123711],
-                [12.3605995, 45.4123711],
-                [12.3606765, 45.4121475],
-                [12.3608591, 45.411972],
-                [12.3609123, 45.4119669]
+                [12.3608823, 45.4119508],
+                [12.3616221, 45.4119813],
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619541, 45.4123683],
+                [12.3623465, 45.4123683],
+                [12.3623753, 45.4124222],
+                [12.3623251, 45.4125985],
+                [12.3618627, 45.4129048],
+                [12.3608645, 45.4130197],
+                [12.3600997, 45.4127284],
+                [12.3602028, 45.412429],
+                [12.3604638, 45.4123683],
+                [12.3606015, 45.4123683],
+                [12.3606774, 45.4121478],
+                [12.3608823, 45.4119508]
               ]
             ]
           },
@@ -1142,8 +1537,130 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-servolo-fills-c1863",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3553901, 45.4195482],
+                [12.3552673, 45.420119],
+                [12.3562679, 45.4202378],
+                [12.3571098, 45.4203651],
+                [12.357237, 45.4198336],
+                [12.359467, 45.4172819],
+                [12.3574684, 45.4168452],
+                [12.3565233, 45.4186246],
+                [12.3558275, 45.4193853],
+                [12.3555512, 45.4195815],
+                [12.355525, 45.419582],
+                [12.3555178, 45.4195405],
+                [12.3553901, 45.4195482]
+              ],
+              [
+                [12.3554813, 45.4196277],
+                [12.3555211, 45.4196345],
+                [12.3555461, 45.4196176],
+                [12.3555731, 45.4196171],
+                [12.3558677, 45.4194079],
+                [12.356574, 45.4186322],
+                [12.3579937, 45.418899],
+                [12.3571881, 45.4198207],
+                [12.3570682, 45.420322],
+                [12.3562776, 45.4202024],
+                [12.3557704, 45.4201422],
+                [12.3553281, 45.4200774],
+                [12.3554347, 45.4195816],
+                [12.3554729, 45.4195793],
+                [12.3554813, 45.4196277]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Servolo’s later fills",
+            "it": "Laguna sulle colmate successive di San Servolo"
+          },
+          "note": {
+            "en": "San Servolo was doubled to the south in 1822–1824, enlarged to the north-east in 1849 and brought to its present 4.82 ha by the fill of 1863–1867 (Fatuzzo and Panarotto, 2025; Città metropolitana di Venezia). No dated plan of its shore has been read, so from 1822 the island is drawn as the ground of the convent and church of 1734–1759, doubled to the south; the 1849 enlargement has no dated shape and is not drawn, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Servolo fu raddoppiata verso sud nel 1822–1824, ampliata a nord-est nel 1849 e portata ai 4,82 ha attuali con la colmata del 1863–1867 (Fatuzzo e Panarotto, 2025; Città metropolitana di Venezia). Non è stata letta alcuna pianta datata della riva, perciò dal 1822 l’isola è disegnata come il suolo del convento e della chiesa del 1734–1759, raddoppiato verso sud; l’ampliamento del 1849 non ha forma datata e non è disegnato, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        },
+        {
+          "id": "san-clemente-fills-c1863",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3340686, 45.4097923],
+                [12.3338143, 45.410145],
+                [12.3336672, 45.4105761],
+                [12.3337127, 45.4110528],
+                [12.3338585, 45.4110447],
+                [12.3339146, 45.4110581],
+                [12.3339823, 45.4110982],
+                [12.3340104, 45.4111349],
+                [12.334011, 45.4111822],
+                [12.3339856, 45.4112279],
+                [12.333951, 45.4112601],
+                [12.3338483, 45.4113089],
+                [12.3339799, 45.4115235],
+                [12.3344886, 45.4119074],
+                [12.3348128, 45.4121004],
+                [12.3348864, 45.4121094],
+                [12.3348481, 45.4122065],
+                [12.3360352, 45.4124085],
+                [12.3360094, 45.4124792],
+                [12.3369268, 45.4124767],
+                [12.3373471, 45.4115332],
+                [12.3357721, 45.4090468],
+                [12.3344402, 45.4094543],
+                [12.3340686, 45.4097923]
+              ],
+              [
+                [12.3371325, 45.4118943],
+                [12.3369059, 45.4124031],
+                [12.3368881, 45.4124176],
+                [12.3368207, 45.412441],
+                [12.3360779, 45.4124366],
+                [12.3360977, 45.4123821],
+                [12.3356788, 45.4123108],
+                [12.3353409, 45.4121999],
+                [12.334987, 45.4119363],
+                [12.3354021, 45.4109778],
+                [12.3371008, 45.4113408],
+                [12.3371325, 45.4118943]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Clemente’s later enlargement",
+            "it": "Laguna sull’ampliamento successivo di San Clemente"
+          },
+          "note": {
+            "en": "A report of 1875 finds San Clemente “recently enlarged” around the new asylum. No dated plan or area of the earlier island has been read, so before then the island is drawn as the precinct of the church and the convent, whose site the asylum of 1858–1873 took, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "Un resoconto del 1875 trova San Clemente “recentemente ampliata” attorno al nuovo manicomio. Non è stata letta alcuna pianta o area datata dell’isola precedente, perciò fino ad allora l’isola è disegnata come il recinto della chiesa e del convento, il cui sito fu occupato dal manicomio del 1858–1873, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",
@@ -1227,11 +1744,21 @@
           "id": "minor-islands-harutyunyan-samuelyan-2022",
           "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
           "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+        },
+        {
+          "id": "minor-islands-metropolitana-san-servolo",
+          "title": "Città metropolitana di Venezia · Isola di San Servolo",
+          "url": "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+        },
+        {
+          "id": "minor-islands-visit-san-clemente-1875",
+          "title": "“A visit to St. Clement’s Asylum, Venice” (1875)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held, so the island keeps its 1846 ground, and San Clemente keeps the ground of its church and convent until the enlargement reported in 1875. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese, perciò l’isola conserva il suolo del 1846, e San Clemente conserva il suolo della chiesa e del convento fino all’ampliamento riferito nel 1875. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
       }
     },
     "c1886": {
@@ -1377,23 +1904,22 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.3609123, 45.4119669],
-                [12.3616223, 45.4119806],
-                [12.3616681, 45.4120013],
-                [12.3619063, 45.4122769],
-                [12.3619567, 45.4123711],
-                [12.362352, 45.4123711],
-                [12.3623792, 45.412422],
-                [12.3623286, 45.4125998],
-                [12.3618644, 45.4129073],
-                [12.3608699, 45.4130217],
-                [12.3600962, 45.4127271],
-                [12.3601986, 45.41243],
-                [12.3604517, 45.4123711],
-                [12.3605995, 45.4123711],
-                [12.3606765, 45.4121475],
-                [12.3608591, 45.411972],
-                [12.3609123, 45.4119669]
+                [12.3608823, 45.4119508],
+                [12.3616221, 45.4119813],
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619541, 45.4123683],
+                [12.3623465, 45.4123683],
+                [12.3623753, 45.4124222],
+                [12.3623251, 45.4125985],
+                [12.3618627, 45.4129048],
+                [12.3608645, 45.4130197],
+                [12.3600997, 45.4127284],
+                [12.3602028, 45.412429],
+                [12.3604638, 45.4123683],
+                [12.3606015, 45.4123683],
+                [12.3606774, 45.4121478],
+                [12.3608823, 45.4119508]
               ]
             ]
           },
@@ -1402,8 +1928,8 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",
@@ -1475,8 +2001,8 @@
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
-        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. San Servolo, at its final size after 1867, and the enlarged San Clemente stand at today’s outlines as placeholders. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. San Servolo, alla misura finale dopo il 1867, e San Clemente ampliata hanno il contorno attuale come segnaposto. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
       }
     },
     "1913": {
@@ -1622,27 +2148,37 @@
                 [12.3598602, 45.4124707]
               ],
               [
-                [12.360794, 45.4118951],
-                [12.360906, 45.4118844],
-                [12.3616486, 45.4118988],
-                [12.3617133, 45.411919],
-                [12.3617594, 45.4119483],
-                [12.362012, 45.4122408],
-                [12.3620377, 45.4122888],
-                [12.362433, 45.4122888],
-                [12.3625005, 45.4124151],
-                [12.3624617, 45.4125516],
-                [12.3618102, 45.4129969],
-                [12.3610381, 45.4130858],
-                [12.3599898, 45.4126866],
-                [12.3600676, 45.4124604],
+                [12.3612415, 45.4131632],
+                [12.3598338, 45.4126272],
+                [12.3598158, 45.4126275],
+                [12.3598564, 45.4125095],
                 [12.3604657, 45.4123679],
                 [12.3604459, 45.4123347],
                 [12.3604651, 45.4123285],
-                [12.3604388, 45.4122888],
-                [12.3605074, 45.4122888],
-                [12.3605682, 45.4121124],
-                [12.360794, 45.4118951]
+                [12.360428, 45.4122726],
+                [12.3604082, 45.412279],
+                [12.3603828, 45.4122451],
+                [12.3602503, 45.4122771],
+                [12.3600548, 45.4122587],
+                [12.3600348, 45.4122688],
+                [12.3600141, 45.4122653],
+                [12.360005, 45.4122483],
+                [12.3603529, 45.4121648],
+                [12.3603908, 45.4120548],
+                [12.360732, 45.4117265],
+                [12.3612023, 45.4117459],
+                [12.3612084, 45.4119642],
+                [12.3616221, 45.4119813],
+                [12.3616481, 45.4119894],
+                [12.3616674, 45.4120017],
+                [12.3619054, 45.4122772],
+                [12.3619541, 45.4123683],
+                [12.3623465, 45.4123683],
+                [12.3623753, 45.4124222],
+                [12.3623251, 45.4125985],
+                [12.3618627, 45.4129048],
+                [12.3612363, 45.4129769],
+                [12.3612415, 45.4131632]
               ]
             ]
           },
@@ -1651,8 +2187,8 @@
             "it": "Laguna sulle colmate successive di San Lazzaro"
           },
           "note": {
-            "en": "San Lazzaro measured 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
-            "it": "San Lazzaro misurava 16,970 m² nel 1912, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+            "en": "San Lazzaro measured 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north and the growth to 1912 toward the western corner, where the account places that year’s works, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 16,970 m² nel 1912, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord e la crescita fino al 1912 verso l’angolo occidentale, dove il resoconto colloca i lavori di quell’anno, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
           },
           "grades": {
             "position": "D",

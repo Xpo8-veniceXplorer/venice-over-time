@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
-import { Box3, Raycaster, Vector3 } from 'three'
+import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { coverageFor, evidenceAttributes, featureEvidence } from '../src/city-evidence.js'
 import { landmarkDefinitions } from '../src/city-landmarks.js'
 import { povegliaTop, povegliaTowerEditions, sanLazzaroStates, towerTop } from '../src/minor-islands-evidence.js'
@@ -34,6 +34,22 @@ test('San Lazzaro’s tower stands from 1846, its church from 1913, and Poveglia
       assert.ok(evidenceAttributes.every(attribute => attributes[attribute].sourceIds.length), `${era} ${id}`)
     }
   }
+})
+
+test('before Today the models keep their dated silhouettes in neutral tones, and only Today takes the photographed materials', () => {
+  const tones = (/** @type {string} */ era, /** @type {string} */ id) => {
+    const found = new Set()
+    landmarkDefinitions(era).find(model => model.id === id)?.build(false).traverse(part => {
+      if (part instanceof Mesh) found.add(part.material.name.replace('landmark-', ''))
+    })
+    return [...found].sort()
+  }
+  for (const era of ['c1729', '1846', 'c1863', 'c1886', '1913', '1997']) {
+    for (const id of drawn(era)) assert.deepEqual(tones(era, id), ['undetermined'], `${era} ${id}`)
+  }
+  assert.deepEqual(tones('today', sanLazzaroTowerId), ['brick', 'ink', 'iron', 'lead', 'trim'])
+  assert.deepEqual(tones('today', sanLazzaroChurchId), ['facade', 'roof'])
+  assert.deepEqual(tones('today', povegliaTowerId), ['brick', 'ink', 'iron', 'trim'])
 })
 
 test('both bell towers rise to the top the 2008 surface model measures', () => {
@@ -88,7 +104,7 @@ test('before Today the minor islands draw only the outlines their dated input ke
     'island-ctrn-bc197f82-4460-45c7-9147-999d38756887'].includes(building_id)))
 })
 
-test('Sacca Sessola, the Tresse fill and San Lazzaro’s later fills are lagoon in the surface revisions until they were made', () => {
+test('Sacca Sessola, the Tresse fill and the later fills of San Lazzaro, San Servolo and San Clemente are lagoon in the surface revisions until they were made', () => {
   const revisions = read('public/city/revisions.geojson').features.map((/** @type {any} */ { properties }) => properties)
     .filter((/** @type {any} */ { id }) => id.startsWith('minor-islands-'))
   const at = (/** @type {string} */ prefix) => revisions.filter((/** @type {any} */ { id }) => id.startsWith(prefix))
@@ -96,4 +112,7 @@ test('Sacca Sessola, the Tresse fill and San Lazzaro’s later fills are lagoon 
   assert.deepEqual(at('minor-islands-sacca-sessola'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'reclaimed c1863–c1863'])
   assert.deepEqual(at('minor-islands-tresse-nuova'), ['water 1500–1500', 'water c1729–c1729', 'water 1846–1846', 'water c1863–c1863', 'water c1886–c1886', 'water 1913–1913'])
   assert.deepEqual(at('minor-islands-san-lazzaro-fills'), eras.slice(0, 6).map(era => `water ${era}–${era}`))
+  for (const island of ['san-servolo', 'san-clemente']) {
+    assert.deepEqual(at(`minor-islands-${island}-fills`), eras.slice(0, 4).map(era => `water ${era}–${era}`), island)
+  }
 })
