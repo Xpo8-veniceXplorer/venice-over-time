@@ -1,0 +1,29 @@
+[
+  {
+    "path": "research/data/islands/minor-islands-events.json",
+    "title": {
+      "en": "Minor islands: dated events and best source by edition",
+      "it": "Isole minori: eventi datati e migliore fonte per edizione"
+    },
+    "summary": {
+      "en": "38 dated events for the minor islands of the lagoon, from the nuns of San Secondo (1034) to the closing of San Clemente’s hospital (1992), each with its sources, a date grade and a label-only locator at the centre of today’s OpenStreetMap island outline. For each edition from c. 1200 to Today it names, island by island, the best open source and the grade it supports for extent, footprint, height, roof and appearance, and lists the islands that are absent or held. It holds no reading of the Austrian cadastre sheets, which stay restricted under human-only action 30.",
+      "it": "38 eventi datati per le isole minori della laguna, dalle monache di San Secondo (1034) alla chiusura dell’ospedale di San Clemente (1992), ciascuno con le fonti, un grado per la data e un localizzatore solo indicativo al centro del contorno OpenStreetMap attuale dell’isola. Per ogni edizione dal 1200 circa a oggi indica, isola per isola, la migliore fonte aperta e il grado che consente per estensione, impronta, altezza, tetto e aspetto, ed elenca le isole assenti o sospese. Non contiene letture dei fogli del catasto austriaco, che restano riservati in base all’azione umana 30."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "minor-islands"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

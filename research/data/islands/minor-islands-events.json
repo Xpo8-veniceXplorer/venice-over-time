@@ -1,0 +1,3599 @@
+{
+ "licence": "CC BY 4.0. Contains no reading of the Austrian cadastre sheets: those stay restricted under human-only action 30 and are recorded only in the withheld register note.",
+ "purpose": {
+  "en": "Dated events and, for each edition and island of the minor-islands area, the best open source and the grade it supports for each attribute. See research/notes/registers/islands-minor.md.",
+  "it": "Eventi datati e, per ogni edizione e isola dell'area minor-islands, la migliore fonte aperta e il grado che consente per ciascun attributo. Vedi research/notes/registers/islands-minor.md."
+ },
+ "checked": "2026-12-11",
+ "grades": "A measured, B depicted, C inferred, D placeholder, N not applicable (docs/citywide-3d-delivery-plan.md, Accuracy standard). An event's grade is the grade of its date. In editions, extent, footprint, height, roof and appearance are graded separately.",
+ "locators": "Every location is the centre of today's OpenStreetMap island outline, a label-only locator. Placing a building, or an island at an earlier shoreline, needs a historical fit first.",
+ "events": [
+  {
+   "id": "san-servolo-1109-nuns",
+   "island": "san-servolo",
+   "label": {
+    "en": "Nuns of Santi Basso e Leone settle on San Servolo",
+    "it": "Le monache dei Santi Basso e Leone si stabiliscono a San Servolo"
+   },
+   "kind": "foundation",
+   "earliest": "1109-02",
+   "latest": "1109-02",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/495/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (1758, p. 488) and Venezia e le sue lagune (1847, p. 495): Benedictine monks from 819; the nuns of Malamocco from 1109; the convent rebuilt then. A church with a small convent in c. 1200 and c. 1346. No form or position.",
+    "it": "Corner (1758, p. 488) e Venezia e le sue lagune (1847, p. 495): monaci benedettini dall'819; le monache di Malamocco dal 1109, quando il convento fu rifatto. Una chiesa con un piccolo convento nel 1200 e 1346 circa. Nessuna forma né posizione."
+   }
+  },
+  {
+   "id": "san-secondo-1034-nunnery",
+   "island": "san-secondo",
+   "label": {
+    "en": "Church and nunnery built by the Baffo family",
+    "it": "Chiesa e monastero costruiti dalla famiglia Baffo"
+   },
+   "kind": "foundation",
+   "earliest": "1034",
+   "latest": "1034",
+   "location": [
+    12.30764,
+    45.4512
+   ],
+   "locator": "label-only",
+   "osm": "way/23074644",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 274) and the 1847 description (p. 489): a small nunnery of 1034. Dominicans followed the nuns; the church was rebuilt in 1608 (1847, p. 490).",
+    "it": "Corner (p. 274) e la descrizione del 1847 (p. 489): un piccolo monastero del 1034. Ai monache seguirono i domenicani; la chiesa fu riedificata nel 1608 (1847, p. 490)."
+   }
+  },
+  {
+   "id": "san-clemente-1141-hospice",
+   "island": "san-clemente",
+   "label": {
+    "en": "Pilgrims' hospice founded by Pietro Gattilesso",
+    "it": "Ospizio per i pellegrini fondato da Pietro Gattilesso"
+   },
+   "kind": "foundation",
+   "earliest": "1141",
+   "latest": "1141",
+   "location": [
+    12.33551,
+    45.41077
+   ],
+   "locator": "label-only",
+   "osm": "way/23074603",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 485), after Dandolo, gives 1141; the 1847 text (p. 488), whose text layer reads 1151 (not checked on the image), says only a window of the hospital survived in the island's wall.",
+    "it": "Corner (p. 485), da Dandolo, indica il 1141; il testo del 1847 (p. 488), il cui livello di testo legge 1151 (non verificato sull'immagine), dice che dell'ospedale restava solo una finestra nel muro dell'isola."
+   }
+  },
+  {
+   "id": "san-lazzaro-1182-hospital",
+   "island": "san-lazzaro-degli-armeni",
+   "label": {
+    "en": "Leone Paolini's hospital and church of San Leone",
+    "it": "Ospedale e chiesa di San Leone di Leone Paolini"
+   },
+   "kind": "foundation",
+   "earliest": "1182",
+   "latest": "1182",
+   "location": [
+    12.36143,
+    45.41223
+   ],
+   "locator": "label-only",
+   "osm": "way/23074594",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 497) and the 1847 text (p. 496): the island was given to Leone Paolini in 1182 for a hospital and a church of San Leone.",
+    "it": "Corner (p. 497) e il testo del 1847 (p. 496): l'isola fu donata a Leone Paolini nel 1182 per un ospedale e una chiesa di San Leone."
+   }
+  },
+  {
+   "id": "san-giorgio-in-alga-1228-church",
+   "island": "san-giorgio-in-alga",
+   "label": {
+    "en": "Church of San Giorgio consecrated",
+    "it": "Consacrazione della chiesa di San Giorgio"
+   },
+   "kind": "building",
+   "earliest": "1228-04",
+   "latest": "1228-04",
+   "location": [
+    12.29216,
+    45.42478
+   ],
+   "locator": "label-only",
+   "osm": "way/23074658",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n573/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 500) gives 27 April 1228, the 1847 text (p. 490) April 1228. Built by the Gattara family.",
+    "it": "Corner (p. 500) indica il 27 aprile 1228, il testo del 1847 (p. 490) l'aprile 1228. Costruita dalla famiglia Gattara."
+   }
+  },
+  {
+   "id": "la-grazia-1264-grant",
+   "island": "la-grazia",
+   "label": {
+    "en": "Risen marsh granted for a pilgrims' hospice",
+    "it": "Palude emersa concessa per un ospizio di pellegrini"
+   },
+   "kind": "foundation",
+   "earliest": "1264-10-12",
+   "latest": "1327",
+   "location": [
+    12.33956,
+    45.41901
+   ],
+   "locator": "label-only",
+   "osm": "way/47207246",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n625/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 544): granted on 12 October 1264; he finds no record that anything was built. A Ferrarese layman lived there with his family until 1327. The 1847 text (p. 491) says a hospice was built, without a date.",
+    "it": "Corner (p. 544): concessa il 12 ottobre 1264; non trova notizia di costruzioni. Un laico ferrarese vi abitò con la famiglia fino al 1327. Il testo del 1847 (p. 491) dice che vi fu edificato un ospizio, senza data."
+   }
+  },
+  {
+   "id": "poveglia-1380-evacuation",
+   "island": "poveglia",
+   "label": {
+    "en": "Settlement evacuated in the War of Chioggia",
+    "it": "Abitato evacuato durante la guerra di Chioggia"
+   },
+   "kind": "abandonment",
+   "earliest": "1379",
+   "latest": "1380",
+   "location": [
+    12.33102,
+    45.38196
+   ],
+   "locator": "label-only",
+   "osm": "relation/3375307",
+   "primary": false,
+   "sources": [
+    "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/",
+    "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The Ministry record and the 1847 text (p. 487): dismantled by public order and the inhabitants moved to Venice.",
+    "it": "La scheda del Ministero e il testo del 1847 (p. 487): smantellata per ordine pubblico e gli abitanti trasferiti a Venezia."
+   }
+  },
+  {
+   "id": "santo-spirito-1409-cistercians",
+   "island": "santo-spirito",
+   "label": {
+    "en": "Santo Spirito given to the Cistercians of Brondolo",
+    "it": "Santo Spirito concesso ai cistercensi di Brondolo"
+   },
+   "kind": "use-change",
+   "earliest": "1409-03-24",
+   "latest": "1409-06-09",
+   "location": [
+    12.3341,
+    45.40022
+   ],
+   "locator": "label-only",
+   "osm": "way/23074615",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 493): the Senate's decree of 24 March 1409, confirmed on 9 June. The 1847 text (p. 488) agrees and adds the Hermits from 1424. Italian Wikipedia gives 1380 for the Cistercians.",
+    "it": "Corner (p. 493): decreto del Senato del 24 marzo 1409, confermato il 9 giugno. Il testo del 1847 (p. 488) concorda e aggiunge gli eremitani dal 1424. Wikipedia in italiano indica il 1380 per i cistercensi."
+   }
+  },
+  {
+   "id": "lazzaretto-vecchio-1423-lazaret",
+   "island": "lazzaretto-vecchio",
+   "label": {
+    "en": "Santa Maria di Nazareth becomes the plague hospital",
+    "it": "Santa Maria di Nazareth diventa ospedale per gli appestati"
+   },
+   "kind": "use-change",
+   "earliest": "1423",
+   "latest": "1423",
+   "location": [
+    12.35946,
+    45.40622
+   ],
+   "locator": "label-only",
+   "osm": "way/8418972",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up",
+    "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 493) and Queiroz de Oliveira (2025). The Augustinian convent's buildings were reused.",
+    "it": "Corner (p. 493) e Queiroz de Oliveira (2025). Furono riutilizzati gli edifici del convento agostiniano."
+   }
+  },
+  {
+   "id": "lazzaretto-vecchio-priorado",
+   "island": "lazzaretto-vecchio",
+   "label": {
+    "en": "Prior's house built",
+    "it": "Costruzione della casa del priore"
+   },
+   "kind": "building",
+   "earliest": "1423",
+   "latest": "1478",
+   "location": [
+    12.35946,
+    45.40622
+   ],
+   "locator": "label-only",
+   "osm": "way/8418972",
+   "primary": false,
+   "sources": [
+    "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "A two-storey range about 39 × 12 m at the south-west end, after the island's first enlargement (thesis, read in part).",
+    "it": "Un corpo a due piani di circa 39 × 12 m all'estremità sud-ovest, dopo il primo ampliamento dell'isola (tesi, letta in parte)."
+   }
+  },
+  {
+   "id": "sant-angelo-1474-1555",
+   "island": "sant-angelo-della-polvere",
+   "label": {
+    "en": "Nunnery suppressed; Carmelites; island taken for public use",
+    "it": "Soppressione del monastero; carmelitani; isola destinata a uso pubblico"
+   },
+   "kind": "use-change",
+   "earliest": "1474",
+   "latest": "1555",
+   "location": [
+    12.2832,
+    45.40865
+   ],
+   "locator": "label-only",
+   "osm": "way/23124038",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n539/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 466): Benedictine nuns suppressed in 1474, Carmelites from 1518 to about 1555, when the public authority took the island.",
+    "it": "Corner (p. 466): monache benedettine soppresse nel 1474, carmelitani dal 1518 al 1555 circa, quando l'autorità pubblica prese l'isola."
+   }
+  },
+  {
+   "id": "lazzaretto-vecchio-1565-tezon",
+   "island": "lazzaretto-vecchio",
+   "label": {
+    "en": "Tezon Vecchio built",
+    "it": "Costruzione del Tezon Vecchio"
+   },
+   "kind": "building",
+   "earliest": "1565",
+   "latest": "1565",
+   "location": [
+    12.35946,
+    45.40622
+   ],
+   "locator": "label-only",
+   "osm": "way/8418972",
+   "primary": false,
+   "sources": [
+    "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "About 115 × 14 m, with a double-pitched tile roof. Still standing. More tezoni along the north, east and south sides after 1630–1631.",
+    "it": "Circa 115 × 14 m, con tetto a due falde in coppi. Ancora esistente. Altri tezoni lungo i lati nord, est e sud dopo il 1630–1631."
+   }
+  },
+  {
+   "id": "sant-angelo-1589-lightning",
+   "island": "sant-angelo-della-polvere",
+   "label": {
+    "en": "Lightning destroys the powder works",
+    "it": "Un fulmine distrugge la polveriera"
+   },
+   "kind": "demolition",
+   "earliest": "1589",
+   "latest": "1589",
+   "location": [
+    12.2832,
+    45.40865
+   ],
+   "locator": "label-only",
+   "osm": "way/23124038",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1847 text (p. 491, checked on the page image): powder for arquebuses was made there; lightning in 1589 destroyed everything, and the island was almost deserted from the 18th century. The often repeated 1689 was not found in a source read.",
+    "it": "Il testo del 1847 (p. 491, verificato sull'immagine della pagina): vi si faceva polvere d'archibugio; un fulmine nel 1589 distrusse ogni cosa, e l'isola fu quasi deserta dal Settecento. Il 1689 spesso ripetuto non è stato trovato in una fonte letta."
+   }
+  },
+  {
+   "id": "san-clemente-1646-hermitage",
+   "island": "san-clemente",
+   "label": {
+    "en": "Camaldolese hermitage completed; church later given a marble front",
+    "it": "Completamento dell'eremo camaldolese; facciata in marmo della chiesa"
+   },
+   "kind": "building",
+   "earliest": "1646-09-08",
+   "latest": "1750-05-15",
+   "location": [
+    12.33551,
+    45.41077
+   ],
+   "locator": "label-only",
+   "osm": "way/23074603",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
+    "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Corner (p. 488): the house finished and the Virgin's image brought in on 8 September 1646; the church enlarged, given a marble front for Bernardo Morosini and consecrated on 15 May 1750. The 1847 text (p. 489) dates the church to the mid-17th century and describes the three-order front and a separate chapel copying the Santa Casa of Loreto.",
+    "it": "Corner (p. 488): casa completata e immagine della Vergine portata l'8 settembre 1646; chiesa ampliata, con facciata in marmo per Bernardo Morosini, consacrata il 15 maggio 1750. Il testo del 1847 (p. 489) data la chiesa alla metà del Seicento e descrive la facciata in tre ordini e una cappella isolata che riproduce la Santa Casa di Loreto."
+   }
+  },
+  {
+   "id": "san-giorgio-in-alga-1716-fire",
+   "island": "san-giorgio-in-alga",
+   "label": {
+    "en": "Fire destroys the church and part of the monastery",
+    "it": "Un incendio distrugge la chiesa e parte del monastero"
+   },
+   "kind": "demolition",
+   "earliest": "1716-07",
+   "latest": "1717",
+   "location": [
+    12.29216,
+    45.42478
+   ],
+   "locator": "label-only",
+   "osm": "way/23074658",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1847 text (p. 491, checked on the page image): Discalced Carmelites from 1690; the fire of July 1716 (others say 1717). Corner names the Carmelites there in 1758.",
+    "it": "Il testo del 1847 (p. 491, verificato sull'immagine della pagina): carmelitani scalzi dal 1690; l'incendio del luglio 1716 (altri scrivono 1717). Corner vi nomina i carmelitani nel 1758."
+   }
+  },
+  {
+   "id": "san-lazzaro-1717-mekhitar",
+   "island": "san-lazzaro-degli-armeni",
+   "label": {
+    "en": "Island ceded to Mekhitar; monastery and bell tower built",
+    "it": "Isola ceduta a Mechitar; costruzione del monastero e del campanile"
+   },
+   "kind": "building",
+   "earliest": "1717-09-08",
+   "latest": "1740",
+   "location": [
+    12.36143,
+    45.41223
+   ],
+   "locator": "label-only",
+   "osm": "way/23074594",
+   "primary": false,
+   "sources": [
+    "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
+    "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+    "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The regional record quotes the cession of 8 September 1717: a ruined church and a crumbling house. Harutyunyan and Samuelyan date the monastery's completion to 1740. The 1847 text (p. 497) says Mekhitar rebuilt church and convent and built the bell tower from scratch, its top 'of oriental taste'.",
+    "it": "La scheda regionale cita la cessione dell'8 settembre 1717: una chiesetta diruta e un caseggiato cadente. Harutyunyan e Samuelyan datano il completamento del monastero al 1740. Il testo del 1847 (p. 497) dice che Mechitar rifece chiesa e convento ed eresse di pianta il campanile, con la cima 'di gusto orientale'."
+   }
+  },
+  {
+   "id": "san-servolo-1734-hospital",
+   "island": "san-servolo",
+   "label": {
+    "en": "Hospital and church rebuilt",
+    "it": "Ricostruzione dell'ospedale e della chiesa"
+   },
+   "kind": "building",
+   "earliest": "1733",
+   "latest": "1766",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up",
+    "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1847 text (p. 496, checked on the page image): convent by Giovanni Scalfarotto and church by Temanza, begun in 1734, finished in 1759, church consecrated two years later. Fatuzzo and Panarotto give 1733–1766.",
+    "it": "Il testo del 1847 (p. 496, verificato sull'immagine della pagina): convento di Giovanni Scalfarotto e chiesa del Temanza, iniziati nel 1734, terminati nel 1759, chiesa consacrata due anni dopo. Fatuzzo e Panarotto indicano 1733–1766."
+   }
+  },
+  {
+   "id": "poveglia-1782-sanita",
+   "island": "poveglia",
+   "label": {
+    "en": "Health station of the Magistrato alla Sanità",
+    "it": "Stazione del Magistrato alla Sanità"
+   },
+   "kind": "use-change",
+   "earliest": "1782",
+   "latest": "1782",
+   "location": [
+    12.33102,
+    45.38196
+   ],
+   "locator": "label-only",
+   "osm": "relation/3375307",
+   "primary": false,
+   "sources": [
+    "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "From 1782 a control station and, when needed, a lazaret; maritime quarantine through the 19th century. The tower clock dates from 1745.",
+    "it": "Dal 1782 stazione di controllo e, all'occorrenza, lazzaretto; quarantena marittima per tutto l'Ottocento. L'orologio della torre risale al 1745."
+   }
+  },
+  {
+   "id": "santo-spirito-1806-powder",
+   "island": "santo-spirito",
+   "label": {
+    "en": "Convent suppressed; buildings made into powder stores",
+    "it": "Convento soppresso; edifici trasformati in depositi di polvere"
+   },
+   "kind": "use-change",
+   "earliest": "1806",
+   "latest": "1806",
+   "location": [
+    12.3341,
+    45.40022
+   ],
+   "locator": "label-only",
+   "osm": "way/23074615",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1847 text (p. 488): the island was given to the navy's soldiers in 1806 and the buildings converted to powder stores, 'al qual uso servono tuttavia'. When the Sansovino church came down is not stated.",
+    "it": "Il testo del 1847 (p. 488): nel 1806 l'isola fu data ai soldati della marina e gli edifici convertiti in conserva di polveri, 'al qual uso servono tuttavia'. Non dice quando fu abbattuta la chiesa del Sansovino."
+   }
+  },
+  {
+   "id": "san-secondo-powder",
+   "island": "san-secondo",
+   "label": {
+    "en": "Island turned into a powder store; old buildings gone",
+    "it": "Isola trasformata in polveriera; scomparsi gli antichi edifici"
+   },
+   "kind": "demolition",
+   "earliest": "1806",
+   "latest": "1847",
+   "location": [
+    12.30764,
+    45.4512
+   ],
+   "locator": "label-only",
+   "osm": "way/23074644",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1847 text (p. 490): after the suppressions the island became a powder store, 'ed ora vi si cercherebbero inutilmente gli antichi edifizii'.",
+    "it": "Il testo del 1847 (p. 490): dopo le soppressioni l'isola divenne conserva di polveri, 'ed ora vi si cercherebbero inutilmente gli antichi edifizii'."
+   }
+  },
+  {
+   "id": "san-lazzaro-1815-fill",
+   "island": "san-lazzaro-degli-armeni",
+   "label": {
+    "en": "Island enlarged to the north; printing wing",
+    "it": "Ampliamento dell'isola a nord; ala della tipografia"
+   },
+   "kind": "reclamation",
+   "earliest": "1815",
+   "latest": "1825",
+   "location": [
+    12.36143,
+    45.41223
+   ],
+   "locator": "label-only",
+   "osm": "way/23074594",
+   "primary": false,
+   "sources": [
+    "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "From 7,900 to 13,700 m² in 1815; the printing wing in 1823–1825; the boundary wall of the fill begun in 1836.",
+    "it": "Da 7.900 a 13.700 m² nel 1815; l'ala della tipografia nel 1823–1825; il muro di cinta della colmata iniziato nel 1836."
+   }
+  },
+  {
+   "id": "san-servolo-1822-fill",
+   "island": "san-servolo",
+   "label": {
+    "en": "Island doubled to the south",
+    "it": "Isola raddoppiata verso sud"
+   },
+   "kind": "reclamation",
+   "earliest": "1822",
+   "latest": "1824",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Gardens and orchards on the new land; few changes to the buildings before 1849.",
+    "it": "Giardini e orti sul nuovo terreno; pochi cambiamenti agli edifici prima del 1849."
+   }
+  },
+  {
+   "id": "la-grazia-gardens-or-powder",
+   "island": "la-grazia",
+   "label": {
+    "en": "Convent suppressed: gardens, or a powder magazine that exploded in 1849",
+    "it": "Convento soppresso: orti, o polveriera esplosa nel 1849"
+   },
+   "kind": "demolition",
+   "earliest": "1810",
+   "latest": "1849",
+   "location": [
+    12.33956,
+    45.41901
+   ],
+   "locator": "label-only",
+   "osm": "way/47207246",
+   "primary": false,
+   "sources": [
+    "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up",
+    "https://it.wikipedia.org/wiki/Santa_Maria_della_Grazia_(isola)"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Contested. The 1847 text (p. 492) says that after the suppression 'l'isola fu ridotta ad ortali'. Italian Wikipedia says the convent became a powder magazine that blew up in 1849, destroying church and convent. Hold the church's survival between 1810 and 1849.",
+    "it": "Contestato. Il testo del 1847 (p. 492) dice che dopo la soppressione 'l'isola fu ridotta ad ortali'. Wikipedia in italiano dice che il convento divenne polveriera ed esplose nel 1849, distruggendo chiesa e convento. Sospendere la sopravvivenza della chiesa tra il 1810 e il 1849."
+   }
+  },
+  {
+   "id": "san-servolo-1849-1867-fills",
+   "island": "san-servolo",
+   "label": {
+    "en": "North-east fill, colonnaded entrance, infirmary wing and last fill",
+    "it": "Colmata a nord-est, ingresso colonnato, ala dell'infermeria e ultima colmata"
+   },
+   "kind": "reclamation",
+   "earliest": "1849",
+   "latest": "1867",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Fill of 1849; entrance of 1858 (ASVe, Genio Civile, b. 740); infirmary wing 1864–1867 (b. 737); the fill of 1863–1867 gave the island its present size.",
+    "it": "Colmata del 1849; ingresso del 1858 (ASVe, Genio Civile, b. 740); ala dell'infermeria 1864–1867 (b. 737); la colmata del 1863–1867 diede all'isola le dimensioni attuali."
+   }
+  },
+  {
+   "id": "san-clemente-1858-1873-asylum",
+   "island": "san-clemente",
+   "label": {
+    "en": "Convent demolished except the church; women's asylum built",
+    "it": "Convento demolito tranne la chiesa; costruzione del manicomio femminile"
+   },
+   "kind": "building",
+   "earliest": "1858",
+   "latest": "1873-07-01",
+   "location": [
+    12.33551,
+    45.41077
+   ],
+   "locator": "label-only",
+   "osm": "way/23074603",
+   "primary": false,
+   "sources": [
+    "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Carte da legare: planned 1855–1857, built 1858 to early 1873, opened 1 July 1873. The 1875 report: a quadrilateral building with eleven long corridors, on an island 'recently enlarged'.",
+    "it": "Carte da legare: progettato nel 1855–1857, costruito dal 1858 ai primi mesi del 1873, inaugurato il 1º luglio 1873. Il resoconto del 1875: un edificio quadrilatero con undici lunghi corridoi, su un'isola 'recentemente ampliata'."
+   }
+  },
+  {
+   "id": "sacca-sessola-1860-1870-made",
+   "island": "sacca-sessola",
+   "label": {
+    "en": "Island made from the spoil of the Santa Marta port",
+    "it": "Isola formata con i materiali di scavo del porto di Santa Marta"
+   },
+   "kind": "formation",
+   "earliest": "1860",
+   "latest": "1870",
+   "location": [
+    12.32049,
+    45.40558
+   ],
+   "locator": "label-only",
+   "osm": "way/23074620",
+   "primary": false,
+   "sources": [
+    "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+    "https://it.wikipedia.org/wiki/Sacca_Sessola",
+    "https://web.archive.org/web/20010726120128/http://www.comune.venezia.it:80/isole/mostra/sessola.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Absent before 1860. Not on Visentini's 1777 map. About 16 ha. Bought by the Comune in 1875.",
+    "it": "Assente prima del 1860. Non compare nella carta di Visentini del 1777. Circa 16 ha. Acquistata dal Comune nel 1875."
+   }
+  },
+  {
+   "id": "sacca-sessola-petroleum-depot",
+   "island": "sacca-sessola",
+   "label": {
+    "en": "General petroleum depot",
+    "it": "Deposito generale dei petroli"
+   },
+   "kind": "use-change",
+   "earliest": "1875",
+   "latest": "1892",
+   "location": [
+    12.32049,
+    45.40558
+   ],
+   "locator": "label-only",
+   "osm": "way/23074620",
+   "primary": false,
+   "sources": [
+    "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Known only from the announcement of Vanzan Marchini's lecture; hospital plans from 1904.",
+    "it": "Noto solo dall'annuncio della lezione di Vanzan Marchini; progetti ospedalieri dal 1904."
+   }
+  },
+  {
+   "id": "san-servolo-1903-demolitions",
+   "island": "san-servolo",
+   "label": {
+    "en": "Wings between the church and the hospital demolished",
+    "it": "Demolizione delle ali tra la chiesa e l'ospedale"
+   },
+   "kind": "demolition",
+   "earliest": "1903",
+   "latest": "1905",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The 1864–1867 infirmary wing came down in 1903; new pavilions in the green areas were completed by 1936.",
+    "it": "L'ala dell'infermeria del 1864–1867 fu abbattuta nel 1903; i nuovi padiglioni nelle aree verdi furono completati entro il 1936."
+   }
+  },
+  {
+   "id": "san-lazzaro-1912-boathouse",
+   "island": "san-lazzaro-degli-armeni",
+   "label": {
+    "en": "Boathouse moved; island 16,970 m²",
+    "it": "Spostamento della cavana; isola di 16.970 m²"
+   },
+   "kind": "reclamation",
+   "earliest": "1912",
+   "latest": "1912",
+   "location": [
+    12.36143,
+    45.41223
+   ],
+   "locator": "label-only",
+   "osm": "way/23074594",
+   "primary": false,
+   "sources": [
+    "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "After the library rotunda (1866), the museum and observatory (1869–1875) and the extended apse (1899).",
+    "it": "Dopo la rotonda della biblioteca (1866), il museo e l'osservatorio (1869–1875) e l'abside prolungata (1899)."
+   }
+  },
+  {
+   "id": "san-clemente-1917-1919-evacuated",
+   "island": "san-clemente",
+   "label": {
+    "en": "Asylum evacuated by the naval command",
+    "it": "Manicomio sgomberato per ordine del comando marittimo"
+   },
+   "kind": "use-change",
+   "earliest": "1917-11",
+   "latest": "1919-10",
+   "location": [
+    12.33551,
+    45.41077
+   ],
+   "locator": "label-only",
+   "osm": "way/23074603",
+   "primary": false,
+   "sources": [
+    "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Carte da legare: closed from November 1917 to October 1919. Buildings unchanged as far as is known.",
+    "it": "Carte da legare: chiuso dal novembre 1917 all'ottobre 1919. Edifici invariati per quanto è noto."
+   }
+  },
+  {
+   "id": "sacca-sessola-1936-hospital",
+   "island": "sacca-sessola",
+   "label": {
+    "en": "Achille De Giovanni lung hospital opens",
+    "it": "Apertura dell'ospedale pneumologico Achille De Giovanni"
+   },
+   "kind": "building",
+   "earliest": "1936",
+   "latest": "1936",
+   "location": [
+    12.32049,
+    45.40558
+   ],
+   "locator": "label-only",
+   "osm": "way/23074620",
+   "primary": false,
+   "sources": [
+    "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Closed in 1979; conceded in 1995 to a marine science centre (Comune, c. 2001); later a hotel.",
+    "it": "Chiuso nel 1979; dato in concessione nel 1995 a un centro di scienze marine (Comune, 2001 circa); poi albergo."
+   }
+  },
+  {
+   "id": "san-lazzaro-1947-fills",
+   "island": "san-lazzaro-degli-armeni",
+   "label": {
+    "en": "Fills to the south-west and south-east",
+    "it": "Colmate a sud-ovest e sud-est"
+   },
+   "kind": "reclamation",
+   "earliest": "1947",
+   "latest": "1949",
+   "location": [
+    12.36143,
+    45.41223
+   ],
+   "locator": "label-only",
+   "osm": "way/23074594",
+   "primary": false,
+   "sources": [
+    "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "The island reaches about three hectares. A cylindrical manuscript tower follows in 1967; the fire of 1975 destroys the 1866 rotunda.",
+    "it": "L'isola raggiunge circa tre ettari. Nel 1967 segue una torre cilindrica per i manoscritti; l'incendio del 1975 distrugge la rotonda del 1866."
+   }
+  },
+  {
+   "id": "san-secondo-1961-abandoned",
+   "island": "san-secondo",
+   "label": {
+    "en": "Abandoned; one ruined building",
+    "it": "Abbandonata; un solo edificio in rovina"
+   },
+   "kind": "abandonment",
+   "earliest": "1961",
+   "latest": "1961",
+   "location": [
+    12.30764,
+    45.4512
+   ],
+   "locator": "label-only",
+   "osm": "way/23074644",
+   "primary": false,
+   "sources": [
+    "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+    "https://web.archive.org/web/20010503200714/http://www.comune.venezia.it:80/isole/mostra/secondo.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Comune inventory, c. 2001: 1.31 ha, one building, semi-destroyed; photographs of 1978 and 1998.",
+    "it": "Inventario del Comune, 2001 circa: 1,31 ha, un edificio, semidistrutto; fotografie del 1978 e del 1998."
+   }
+  },
+  {
+   "id": "santo-spirito-1965-abandoned",
+   "island": "santo-spirito",
+   "label": {
+    "en": "Abandoned powder magazine; five buildings",
+    "it": "Polveriera abbandonata; cinque edifici"
+   },
+   "kind": "abandonment",
+   "earliest": "1965",
+   "latest": "1965",
+   "location": [
+    12.3341,
+    45.40022
+   ],
+   "locator": "label-only",
+   "osm": "way/23074615",
+   "primary": false,
+   "sources": [
+    "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+    "https://web.archive.org/web/20010430153733/http://www.comune.venezia.it:80/isole/mostra/spirito.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Comune inventory, c. 2001: 2.53 ha, five buildings in advanced decay or half destroyed.",
+    "it": "Inventario del Comune, 2001 circa: 2,53 ha, cinque edifici in avanzato deperimento o semidistrutti."
+   }
+  },
+  {
+   "id": "lazzaretto-vecchio-military",
+   "island": "lazzaretto-vecchio",
+   "label": {
+    "en": "Military garrison; then a dog shelter",
+    "it": "Presidio militare; poi canile"
+   },
+   "kind": "use-change",
+   "earliest": "1852",
+   "latest": "1998",
+   "location": [
+    12.35946,
+    45.40622
+   ],
+   "locator": "label-only",
+   "osm": "way/8418972",
+   "primary": false,
+   "sources": [
+    "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf",
+    "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Garrison 1852–1967, dog shelter 1978–1998; designated for the lagoon museum in 1998; restored 2004–2008 (thesis). The Comune gives 8,400 m² of buildings.",
+    "it": "Presidio 1852–1967, canile 1978–1998; destinato al museo della laguna nel 1998; restauri 2004–2008 (tesi). Il Comune indica 8.400 m² di edifici."
+   }
+  },
+  {
+   "id": "poveglia-1968-abandoned",
+   "island": "poveglia",
+   "label": {
+    "en": "Geriatric convalescent home closed; island to the State",
+    "it": "Chiusura del convalescenziario geriatrico; isola al Demanio"
+   },
+   "kind": "abandonment",
+   "earliest": "1968",
+   "latest": "1968",
+   "location": [
+    12.33102,
+    45.38196
+   ],
+   "locator": "label-only",
+   "osm": "relation/3375307",
+   "primary": false,
+   "sources": [
+    "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/",
+    "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+    "https://web.archive.org/web/20010501135111/http://www.comune.venezia.it:80/isole/mostra/poveglia.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Comune inventory: 7.25 ha, eleven buildings. San Vitale's bell tower survives, kept as a lighthouse.",
+    "it": "Inventario del Comune: 7,25 ha, undici edifici. Sopravvive il campanile di San Vitale, conservato come faro."
+   }
+  },
+  {
+   "id": "san-servolo-1978-closed",
+   "island": "san-servolo",
+   "label": {
+    "en": "Asylum closed",
+    "it": "Chiusura del manicomio"
+   },
+   "kind": "abandonment",
+   "earliest": "1978-08-13",
+   "latest": "1978-08-13",
+   "location": [
+    12.35736,
+    45.41861
+   ],
+   "locator": "label-only",
+   "osm": "way/172262441",
+   "primary": false,
+   "sources": [
+    "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-servolo-di-venezia/la-storia",
+    "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Later restored for the Venice International University and other bodies; 4.82 ha today.",
+    "it": "Poi restaurata per la Venice International University e altri enti; oggi 4,82 ha."
+   }
+  },
+  {
+   "id": "san-clemente-1992-closed",
+   "island": "san-clemente",
+   "label": {
+    "en": "Psychiatric hospital closed",
+    "it": "Chiusura dell'ospedale psichiatrico"
+   },
+   "kind": "abandonment",
+   "earliest": "1992-04-22",
+   "latest": "1992-04-22",
+   "location": [
+    12.33551,
+    45.41077
+   ],
+   "locator": "label-only",
+   "osm": "way/23074603",
+   "primary": false,
+   "sources": [
+    "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
+    "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+   ],
+   "grade": "C",
+   "note": {
+    "en": "Abandoned in c. 2001 except a cat refuge; now a hotel (Spazi della Follia).",
+    "it": "Abbandonata intorno al 2001 tranne un rifugio per gatti; oggi albergo (Spazi della Follia)."
+   }
+  }
+ ],
+ "editions": {
+  "c1200": {
+   "islands": {
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "A small church and a leper hospital from 1182, sized as a hospital of the type; Paolino's map shows the island in c. 1346. San Lazzaro is a proposed detailed site, so no attribute is D: heights and roofs are C from the building type and the island's recorded use.",
+      "it": "Una piccola chiesa e un lebbrosario dal 1182, dimensionati sul tipo ospedaliero; la mappa di Paolino mostra l'isola intorno al 1346. San Lazzaro è un sito di dettaglio proposto, quindi nessun attributo è D: altezze e tetti sono C dal tipo edilizio e dall'uso documentato dell'isola."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    }
+   },
+   "absent": [
+    {
+     "island": "la-grazia",
+     "reason": {
+      "en": "The marsh rose in the mid-13th century (Corner, p. 544).",
+      "it": "La barena emerse alla metà del XIII secolo (Corner, p. 544)."
+     }
+    }
+   ],
+   "held": [
+    {
+     "island": "san-giorgio-in-alga",
+     "reason": {
+      "en": "No dated record before the consecration of 1228.",
+      "it": "Nessun documento datato prima della consacrazione del 1228."
+     }
+    },
+    {
+     "island": "lazzaretto-vecchio",
+     "reason": {
+      "en": "No dated record of Santa Maria di Nazareth before 1249 (1847, p. 498).",
+      "it": "Nessun documento datato di Santa Maria di Nazareth prima del 1249 (1847, p. 498)."
+     }
+    },
+    {
+     "island": "sant-angelo-della-polvere",
+     "reason": {
+      "en": "The nunnery is recorded only by its suppression in 1474.",
+      "it": "Il monastero è documentato solo dalla soppressione del 1474."
+     }
+    }
+   ]
+  },
+  "c1346": {
+   "islands": {
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "A small church and a leper hospital from 1182, sized as a hospital of the type; Paolino's map shows the island in c. 1346. San Lazzaro is a proposed detailed site, so no attribute is D: heights and roofs are C from the building type and the island's recorded use.",
+      "it": "Una piccola chiesa e un lebbrosario dal 1182, dimensionati sul tipo ospedaliero; la mappa di Paolino mostra l'isola intorno al 1346. San Lazzaro è un sito di dettaglio proposto, quindi nessun attributo è D: altezze e tetti sono C dal tipo edilizio e dall'uso documentato dell'isola."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n573/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence and use from dated documents; form unknown.",
+      "it": "Presenza e uso da documenti datati; forma ignota."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Santa Maria di Nazareth with its hermits; Paolino's map shows the island in c. 1346. Form unknown.",
+      "it": "Santa Maria di Nazareth con i suoi eremiti; la mappa di Paolino mostra l'isola intorno al 1346. Forma ignota."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n625/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "A marsh granted in 1264 for a hospice; Corner finds no building. At most one house.",
+      "it": "Una barena concessa nel 1264 per un ospizio; Corner non trova edifici. Al più una casa."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n539/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Benedictine nunnery recorded before its suppression in 1474.",
+      "it": "Monastero di benedettine documentato prima della soppressione del 1474."
+     }
+    }
+   },
+   "absent": [],
+   "held": []
+  },
+  "1500": {
+   "islands": {
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n558/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n566/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n573/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://beniabbandonati.cultura.gov.it/beni/isola-di-poveglia-e-ottagono/"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n625/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n539/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Presence from dated foundations; nothing depicts the island within 30 years of 1500.",
+      "it": "Presenza dalle fondazioni datate; nessuna raffigurazione entro 30 anni dal 1500."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n341/mode/1up"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "The woodcut shows the church, bell tower and convent (woodcut label register); footprint carried back at C.",
+      "it": "La xilografia mostra chiesa, campanile e convento (registro delle etichette della xilografia); impronta riportata indietro a grado C."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://thesis.unipd.it/retrieve/89ec7bce-dcd3-420d-92af-5231ed24697a/QueirozDeOliveira_Emanuelle.pdf"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Prior's house of 1423–1478 (two storeys, 39 × 12 m) and the reused convent; no depiction.",
+      "it": "Casa del priore del 1423–1478 (due piani, 39 × 12 m) e il convento riutilizzato; nessuna raffigurazione."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up",
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Leper hospital until about 1479, then a refuge for beggars (1847, p. 496). San Lazzaro is a proposed detailed site, so no attribute is D: heights and roofs are C from the building type and the island's recorded use.",
+      "it": "Lebbrosario fino al 1479 circa, poi ricovero di mendicanti (1847, p. 496). San Lazzaro è un sito di dettaglio proposto, quindi nessun attributo è D: altezze e tetti sono C dal tipo edilizio e dall'uso documentato dell'isola."
+     }
+    }
+   },
+   "absent": [
+    {
+     "island": "sacca-sessola",
+     "reason": {
+      "en": "Made in 1860–1870.",
+      "it": "Formata nel 1860–1870."
+     }
+    }
+   ],
+   "held": [
+    {
+     "island": "ottagono-di-poveglia",
+     "reason": {
+      "en": "The 1847 text dates the octagons to Sanmicheli's time (he died in 1559), the Comune's pages to the War of Chioggia (1379–1380). Held until settled.",
+      "it": "Il testo del 1847 data gli ottagoni all'epoca del Sanmicheli (morto nel 1559), le pagine comunali alla guerra di Chioggia (1379–1380). Sospesi finché la questione non è risolta."
+     }
+    },
+    {
+     "island": "ottagono-alberoni",
+     "reason": {
+      "en": "The 1847 text dates the octagons to Sanmicheli's time (he died in 1559), the Comune's pages to the War of Chioggia (1379–1380). Held until settled.",
+      "it": "Il testo del 1847 data gli ottagoni all'epoca del Sanmicheli (morto nel 1559), le pagine comunali alla guerra di Chioggia (1379–1380). Sospesi finché la questione non è risolta."
+     }
+    },
+    {
+     "island": "ottagono-san-pietro",
+     "reason": {
+      "en": "The 1847 text dates the octagons to Sanmicheli's time (he died in 1559), the Comune's pages to the War of Chioggia (1379–1380). Held until settled.",
+      "it": "Il testo del 1847 data gli ottagoni all'epoca del Sanmicheli (morto nel 1559), le pagine comunali alla guerra di Chioggia (1379–1380). Sospesi finché la questione non è risolta."
+     }
+    },
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "The 1847 text dates the octagons to Sanmicheli's time (he died in 1559), the Comune's pages to the War of Chioggia (1379–1380). Held until settled.",
+      "it": "Il testo del 1847 data gli ottagoni all'epoca del Sanmicheli (morto nel 1559), le pagine comunali alla guerra di Chioggia (1379–1380). Sospesi finché la questione non è risolta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "The 1847 text dates the octagons to Sanmicheli's time (he died in 1559), the Comune's pages to the War of Chioggia (1379–1380). Held until settled.",
+      "it": "Il testo del 1847 data gli ottagoni all'epoca del Sanmicheli (morto nel 1559), le pagine comunali alla guerra di Chioggia (1379–1380). Sospesi finché la questione non è risolta."
+     }
+    }
+   ]
+  },
+  "c1729": {
+   "islands": {
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.7"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.12",
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. After the fire of July 1716 (1847, p. 491); the plate shows the rebuilt church.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Dopo l'incendio del luglio 1716 (1847, p. 491); la tavola mostra la chiesa ricostruita."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.13"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.15",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. Mekhitar's monastery (1717–1740) was under way: the plate shows a church with a bell gable and no tall tower. San Lazzaro is a proposed detailed site, and every attribute here is B or C.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. Il monastero di Mechitar (1717–1740) era in costruzione: la tavola mostra una chiesa con campanile a vela e nessuna torre alta. San Lazzaro è un sito di dettaglio proposto, e qui ogni attributo è B o C."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.16"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.20"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.22"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.23",
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed. The plate may show the buildings before the rebuilding of 1734–1759.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati. La tavola può mostrare gli edifici prima della ricostruzione del 1734–1759."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.24"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "B",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Visentini's plate (1735–1738) shows what stood, heights, roofs and appearance at B; footprints are C, carried back from later surveys with the dated changes removed.",
+      "it": "La tavola di Visentini (1735–1738) mostra a grado B cosa c'era, altezze, tetti e aspetto; le impronte sono C, riportate indietro da rilievi successivi togliendo i cambiamenti datati."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://doi.org/10.16903/ethz-grs-2014.0373.2",
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+     ],
+     "extent": "B",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "On Visentini's 1777 map; almost deserted after the lightning of 1589 (1847, p. 491).",
+      "it": "Nella carta di Visentini del 1777; quasi deserta dopo il fulmine del 1589 (1847, p. 491)."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1847 text names the octagons of Poveglia, Campana, Alberoni, San Pietro and Caroman, 'built in Sanmicheli's time'. Visentini's 1777 map marks a 'Bastion' south of Poveglia.",
+      "it": "Il testo del 1847 nomina gli ottagoni di Poveglia, Campana, Alberoni, San Pietro e Caroman, 'costruiti a' tempi del Sammicheli'. La carta di Visentini del 1777 segna un 'Bastion' a sud di Poveglia."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1847 text names the octagons of Poveglia, Campana, Alberoni, San Pietro and Caroman, 'built in Sanmicheli's time'. Visentini's 1777 map marks a 'Bastion' south of Poveglia.",
+      "it": "Il testo del 1847 nomina gli ottagoni di Poveglia, Campana, Alberoni, San Pietro e Caroman, 'costruiti a' tempi del Sammicheli'. La carta di Visentini del 1777 segna un 'Bastion' a sud di Poveglia."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1847 text names the octagons of Poveglia, Campana, Alberoni, San Pietro and Caroman, 'built in Sanmicheli's time'. Visentini's 1777 map marks a 'Bastion' south of Poveglia.",
+      "it": "Il testo del 1847 nomina gli ottagoni di Poveglia, Campana, Alberoni, San Pietro e Caroman, 'costruiti a' tempi del Sammicheli'. La carta di Visentini del 1777 segna un 'Bastion' a sud di Poveglia."
+     }
+    }
+   },
+   "absent": [
+    {
+     "island": "sacca-sessola",
+     "reason": {
+      "en": "Made in 1860–1870.",
+      "it": "Formata nel 1860–1870."
+     }
+    }
+   ],
+   "held": [
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "Not named in the 1847 list of octagons; its identity with 'Campana' or another name is unsettled.",
+      "it": "Non nominato nell'elenco degli ottagoni del 1847; la sua identità con 'Campana' o con altro nome è incerta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "Called an octagon of Sanmicheli's time in 1847 and a 19th-century battery by the Comune in c. 2001; which island and which form is unsettled.",
+      "it": "Detto ottagono dell'epoca del Sanmicheli nel 1847 e batteria ottocentesca dal Comune nel 2001 circa; quale isola e quale forma è incerto."
+     }
+    },
+    {
+     "island": "ex-poveglia",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "fisolo",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "trezze",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "campalto",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "tessera",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    }
+   ]
+  },
+  "1846": {
+   "islands": {
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache",
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+      "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file. San Lazzaro is a proposed detailed site: its 1815 fill, 1823–1825 printing wing and bell tower with an oriental top (1847, p. 497) are dated, and the regional record gives two and three levels and hipped pantile roofs.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file. San Lazzaro è un sito di dettaglio proposto: la colmata del 1815, l'ala della tipografia del 1823–1825 e il campanile con la cima di gusto orientale (1847, p. 497) sono datati, e la scheda regionale indica due e tre livelli e tetti a padiglione in coppi."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/498/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "Named in 1847 as walled octagonal batteries. Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Nominati nel 1847 come batterie murate ottagonali. Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "Named in 1847 as walled octagonal batteries. Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Nominati nel 1847 come batterie murate ottagonali. Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up",
+      "https://asve.arianna4.cloud/patrimonio/109dd85d-64d3-4ff4-a352-01309cdf4a03",
+      "https://asve.arianna4.cloud/patrimonio/9e70bbc0-d1cb-4c9f-9dc1-dc1fc32bc9ac/006-serie-mappe-austriache"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "Named in 1847 as walled octagonal batteries. Open baseline while the Austrian island sheets are held under human-only action 30: the 1847 description for what stood and its use, the c. 1729 form carried forward with the dated changes, at C. The Austrian sheets, in group 7 or group 10 of the series, would give footprints at A once action 30 is filed; nothing read on them enters this file.",
+      "it": "Nominati nel 1847 come batterie murate ottagonali. Base aperta mentre i fogli austriaci delle isole sono sospesi dall'azione umana 30: la descrizione del 1847 per cosa c'era e il suo uso, la forma del 1729 circa riportata avanti con i cambiamenti datati, a grado C. I fogli austriaci, nel gruppo 7 o nel gruppo 10 della serie, darebbero impronte a grado A una volta archiviata l'azione 30; nulla di quanto vi si legge entra in questo file."
+     }
+    }
+   },
+   "absent": [
+    {
+     "island": "sacca-sessola",
+     "reason": {
+      "en": "Made in 1860–1870.",
+      "it": "Formata nel 1860–1870."
+     }
+    }
+   ],
+   "held": [
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "Not named in the 1847 list of octagons; its identity with 'Campana' or another name is unsettled.",
+      "it": "Non nominato nell'elenco degli ottagoni del 1847; la sua identità con 'Campana' o con altro nome è incerta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "Called an octagon of Sanmicheli's time in 1847 and a 19th-century battery by the Comune in c. 2001; which island and which form is unsettled.",
+      "it": "Detto ottagono dell'epoca del Sanmicheli nel 1847 e batteria ottocentesca dal Comune nel 2001 circa; quale isola e quale forma è incerto."
+     }
+    },
+    {
+     "island": "ex-poveglia",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "fisolo",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "trezze",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "campalto",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "tessera",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    }
+   ]
+  },
+  "c1863": {
+   "islands": {
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "Asylum under construction (1858–1873): the church kept, the convent cleared. Footprint C.",
+      "it": "Manicomio in costruzione (1858–1873): chiesa conservata, convento sgomberato. Impronta C."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up",
+      "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/498/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "sacca-sessola": {
+     "status": "forming",
+     "sources": [
+      "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+      "https://it.wikipedia.org/wiki/Sacca_Sessola"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "N",
+     "roof": "N",
+     "appearance": "N",
+     "basis": {
+      "en": "Fill being made in 1860–1870, no buildings recorded. Present or partial depending on the fill's progress.",
+      "it": "Colmata in formazione nel 1860–1870, nessun edificio documentato. Presente o parziale secondo l'avanzamento della colmata."
+     }
+    }
+   },
+   "absent": [],
+   "held": [
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "Not named in the 1847 list of octagons; its identity with 'Campana' or another name is unsettled.",
+      "it": "Non nominato nell'elenco degli ottagoni del 1847; la sua identità con 'Campana' o con altro nome è incerta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "Called an octagon of Sanmicheli's time in 1847 and a 19th-century battery by the Comune in c. 2001; which island and which form is unsettled.",
+      "it": "Detto ottagono dell'epoca del Sanmicheli nel 1847 e batteria ottocentesca dal Comune nel 2001 circa; quale isola e quale forma è incerto."
+     }
+    },
+    {
+     "island": "ex-poveglia",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "fisolo",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "trezze",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "campalto",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "tessera",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    }
+   ]
+  },
+  "c1886": {
+   "islands": {
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910422/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/",
+      "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "B",
+     "basis": {
+      "en": "The quadrilateral asylum of eleven corridors around the kept church (1875 report): form B, footprint C until the IGM sheet is read.",
+      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata (resoconto del 1875): forma B, impronta C finché non si legge la tavoletta IGM."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/",
+      "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/",
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/498/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "sacca-sessola": {
+     "status": "present",
+     "sources": [
+      "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/",
+      "https://igmi.esercito.difesa.it/prodotto/910422/"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Petroleum depot 1875–1892; its buildings are unknown.",
+      "it": "Deposito dei petroli 1875–1892; edifici ignoti."
+     }
+    }
+   },
+   "absent": [],
+   "held": [
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "Not named in the 1847 list of octagons; its identity with 'Campana' or another name is unsettled.",
+      "it": "Non nominato nell'elenco degli ottagoni del 1847; la sua identità con 'Campana' o con altro nome è incerta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "Called an octagon of Sanmicheli's time in 1847 and a 19th-century battery by the Comune in c. 2001; which island and which form is unsettled.",
+      "it": "Detto ottagono dell'epoca del Sanmicheli nel 1847 e batteria ottocentesca dal Comune nel 2001 circa; quale isola e quale forma è incerto."
+     }
+    },
+    {
+     "island": "ex-poveglia",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "fisolo",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "trezze",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "campalto",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "tessera",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    }
+   ]
+  },
+  "1913": {
+   "islands": {
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/487/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910422/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/488/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5112067/",
+      "https://cartedalegare.cultura.gov.it/guida-agli-archivi/veneto/ospedale-psichiatrico-provinciale-san-clemente-di-venezia/la-storia",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "B",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "B",
+     "basis": {
+      "en": "The quadrilateral asylum of eleven corridors around the kept church (1875 report): form B, footprint C until the IGM sheet is read.",
+      "it": "Il manicomio quadrilatero a undici corridoi attorno alla chiesa conservata (resoconto del 1875): forma B, impronta C finché non si legge la tavoletta IGM."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/490/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/492/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/496/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/",
+      "https://www.research.unipd.it/retrieve/5ced9ac4-d0ec-4a4f-b541-5a7f9c59140c/1061_1080_Fatuzzo_Panarotto.pdf"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Servolo's 1858 entrance, 1863–1867 fill and 1864–1867 wing are dated, with drawings at ASVe (Genio Civile, bb. 737 and 740) still unread.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. L'ingresso del 1858, la colmata del 1863–1867 e l'ala del 1864–1867 di San Servolo sono datati, con disegni all'ASVe (Genio Civile, bb. 737 e 740) ancora da leggere."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/",
+      "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked. San Lazzaro is a proposed detailed site, so no attribute is D: every attribute is C with the dated changes recorded.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola. San Lazzaro è un sito di dettaglio proposto: ogni attributo è C con i cambiamenti datati registrati."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag22corr/page/498/mode/1up",
+      "https://igmi.esercito.difesa.it/prodotto/910434/"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "C",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C. The IGM 1:25,000 sheets of 1887 and of 1908–1910 would give outlines and large buildings at A once obtained; which sheet each island falls on is unchecked.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C. Le tavolette IGM 1:25.000 del 1887 e del 1908–1910 darebbero contorni e grandi edifici a grado A una volta acquisite; non è verificato su quale tavoletta cada ogni isola."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://archive.org/details/veneziaelesuelag21corr/page/46/mode/1up"
+     ],
+     "extent": "C",
+     "footprint": "C",
+     "height": "C",
+     "roof": "C",
+     "appearance": "D",
+     "basis": {
+      "en": "The 1846 state carried forward with the dated changes in the event list, at C.",
+      "it": "Lo stato del 1846 riportato avanti con i cambiamenti datati dell'elenco degli eventi, a grado C."
+     }
+    },
+    "sacca-sessola": {
+     "status": "present",
+     "sources": [
+      "https://ateneoveneto.org/it/corso-di-storia-della-sanita-2025-iii-lezione/"
+     ],
+     "extent": "C",
+     "footprint": "D",
+     "height": "D",
+     "roof": "D",
+     "appearance": "D",
+     "basis": {
+      "en": "Hospital planned from 1904; what stood in 1913 is unknown.",
+      "it": "Ospedale progettato dal 1904; non si sa cosa ci fosse nel 1913."
+     }
+    }
+   },
+   "absent": [],
+   "held": [
+    {
+     "island": "ottagono-abbandonato",
+     "reason": {
+      "en": "Not named in the 1847 list of octagons; its identity with 'Campana' or another name is unsettled.",
+      "it": "Non nominato nell'elenco degli ottagoni del 1847; la sua identità con 'Campana' o con altro nome è incerta."
+     }
+    },
+    {
+     "island": "campana",
+     "reason": {
+      "en": "Called an octagon of Sanmicheli's time in 1847 and a 19th-century battery by the Comune in c. 2001; which island and which form is unsettled.",
+      "it": "Detto ottagono dell'epoca del Sanmicheli nel 1847 e batteria ottocentesca dal Comune nel 2001 circa; quale isola e quale forma è incerto."
+     }
+    },
+    {
+     "island": "ex-poveglia",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "fisolo",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "trezze",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "campalto",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    },
+    {
+     "island": "tessera",
+     "reason": {
+      "en": "A 19th-century battery according to the Comune (c. 2001), undated. Hold until a dated source places it.",
+      "it": "Batteria ottocentesca secondo il Comune (2001 circa), non datata. Sospendere finché una fonte datata non la colloca."
+     }
+    }
+   ]
+  },
+  "1997": {
+   "islands": {
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "sacca-sessola": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010726120128/http://www.comune.venezia.it:80/isole/mostra/sessola.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010708165048/http://www.comune.venezia.it:80/isole/mostra/grazia.asp?ipo=&C=&Nuovo=1"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010430153733/http://www.comune.venezia.it:80/isole/mostra/spirito.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010501135111/http://www.comune.venezia.it:80/isole/mostra/poveglia.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010503200714/http://www.comune.venezia.it:80/isole/mostra/secondo.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp",
+      "https://web.archive.org/web/20010429211250/http://www.comune.venezia.it:80/isole/mostra/polvere.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "ottagono-abbandonato": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "campana": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "ex-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "fisolo": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "trezze": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "campalto": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    },
+    "tessera": {
+     "status": "present",
+     "sources": [
+      "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+      "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+      "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+      "https://web.archive.org/web/20010724192704/http://www.comune.venezia.it:80/isole/isolehome.asp"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Start from Today's outlines and keep, remove or restore each building against the dated flights of 1994 and 2000 (footprint A where a flight shows it). Heights carry back from Today's measured heights while the footprint is unchanged. The Comune's pages (c. 2001) and the 1998 photographs grade ruins and use at B.",
+      "it": "Partire dai contorni di oggi e mantenere, togliere o ripristinare ogni edificio rispetto ai voli datati del 1994 e del 2000 (impronta A dove un volo la mostra). Le altezze si riportano indietro dalle altezze misurate di oggi finché l'impronta non cambia. Le pagine del Comune (2001 circa) e le fotografie del 1998 danno rovine e usi a grado B."
+     }
+    }
+   },
+   "absent": [],
+   "held": []
+  },
+  "today": {
+   "islands": {
+    "san-servolo": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "https://patrimonio.cittametropolitana.ve.it/immobile/isola-di-san-servolo"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/172262441 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/172262441 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "san-lazzaro-degli-armeni": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074594 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074594 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "san-clemente": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074603 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074603 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "sacca-sessola": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074620 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074620 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "la-grazia": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/47207246 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/47207246 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "santo-spirito": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+      "https://flore.unifi.it/handle/2158/1436100"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074615 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074615 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "poveglia": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline relation/3375307 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap relation/3375307 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "lazzaretto-vecchio": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/8418972 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/8418972 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "san-secondo": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074644 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074644 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "san-giorgio-in-alga": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23074658 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23074658 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "sant-angelo-della-polvere": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23124038 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23124038 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "ottagono-di-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/95196479 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/95196479 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "ottagono-abbandonato": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/146055198 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/146055198 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "ottagono-alberoni": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/160484107 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/160484107 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "ottagono-san-pietro": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/157328491 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/157328491 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "campana": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/93486706 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/93486706 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "ex-poveglia": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077212 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077212 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "fisolo": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077219 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077219 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "trezze": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/157271376 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/157271376 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "campalto": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23077271 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23077271 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    },
+    "tessera": {
+     "status": "present",
+     "sources": [
+      "https://gaia.arpa.veneto.it/layers/geonode:v_edifici"
+     ],
+     "extent": "A",
+     "footprint": "A",
+     "height": "A",
+     "roof": "B",
+     "appearance": "B",
+     "basis": {
+      "en": "Footprints and eaves heights from the CTRN layer, a dated measured survey; the OpenStreetMap outline way/23033444 locates the island only. A LiDAR height is used only from a surface model, never the bare-earth DTM, and its coverage south of 45.40° N is unchecked. Roofs B from orthophotos.",
+      "it": "Impronte e altezze di gronda dal livello CTRN, rilievo misurato e datato; il contorno OpenStreetMap way/23033444 serve solo a localizzare l'isola. Un'altezza LiDAR si usa solo da un modello di superficie, mai dal DTM del terreno nudo, e la sua copertura a sud di 45,40° N non è verificata. Tetti B dalle ortofoto."
+     }
+    }
+   },
+   "absent": [],
+   "held": []
+  }
+ }
+}
