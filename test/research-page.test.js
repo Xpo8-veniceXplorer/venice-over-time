@@ -251,7 +251,7 @@ test('an evidence trail follows one attribute of a place at one date to its sour
     datasets: [{ path: 'research/data/c.json' }],
     sources: [
       { url: 'https://drawing.org', title: 'Drawing', citedBy: ['n0', 'd0', 'csrc/x.js'], uses: [use('bridge', ['1846'], [finding('footprint', 'C'), finding('height', 'C')])] },
-      { url: 'https://copy.org', title: 'Copy', citedBy: ['n0'], uses: [use('bridge', ['1846'], [finding('footprint', 'C'), finding('height', 'C')])] },
+      { url: 'https://copy.org', title: 'Copy', citedBy: ['n0'], uses: [use('bridge', ['1846'], [finding('footprint', 'C')])] },
       { url: 'https://survey.org', title: 'Survey', citedBy: ['n1'], uses: [use('bridge', ['1846', '1913'], [finding('roof', 'C')])] },
       { url: 'https://later.org', title: 'Later', citedBy: ['n1'], uses: [use('bridge', ['1913'], [finding('footprint', 'B')])] },
       { url: 'https://other.org', title: 'Other', citedBy: ['n0'], uses: [use('tower', ['1846'], [finding('footprint', 'A')])] },
@@ -267,7 +267,7 @@ test('an evidence trail follows one attribute of a place at one date to its sour
   assert.deepEqual(trail.records.map(({ sources, finding }) => [sources.map(source => source.title), finding?.grade ?? null]), [[['Drawing', 'Copy'], 'C'], [['Survey'], null]])
   assert.deepEqual(trail.files.map(({ entry, picked }) => [entry.path, picked]), [['research/notes/a.md', true], ['research/data/c.json', true], ['research/notes/b.md', false]])
   assert.deepEqual(trail.gaps.map(gap => gap.id), ['bridge-1846', 'bridge-any'])
-  assert.deepEqual(placeTrail(index, 'bridge', '1846', 'date').records.map(({ finding }) => finding ?? null), [null, null])
+  assert.deepEqual(placeTrail(index, 'bridge', '1846', 'date').records.map(({ sources, finding }) => [sources.length, finding ?? null]), [[3, null]])
 })
 
 test('a typed edition year searches at that date unless the reader asks for the words alone', async () => {

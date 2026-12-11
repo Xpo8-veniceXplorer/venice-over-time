@@ -61,8 +61,8 @@ function footer() {
     <p>${h(t.licenceLine)} · <a href="${h(github('LICENSE-RESEARCH.md'))}">${h(t.licenceTerms)}</a></p></footer>`
 }
 
-function dateFilter(route) {
-  const chip = era => `<a class="date-chip" href="${h(routeHref({ ...filters(route), era: route.era === era.id ? '' : era.id }))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
+function dateFilter(route, dateHref) {
+  const chip = era => `<a class="date-chip" href="${h(dateHref(era.id))}" aria-pressed="${route.era === era.id}">${h(local(era.label))}</a>`
   const group = (label, list) => `<div class="dates__group"><span class="dates__label">${h(label)}</span><div class="dates__row">${list.map(chip).join('')}</div></div>`
   return `<div class="dates" role="group" aria-label="${h(t.dates)}">${group(t.lagoon, index.editions.filter(era => early.includes(era.id)))}${group(t.city, index.editions.filter(era => !early.includes(era.id)))}</div>`
 }
@@ -189,16 +189,16 @@ function browse(typed) {
     const results = filterSources(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
     const selected = route.page === 'source' ? sourceIndex(route.id) : -1
-    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', route)}
+    body = `${pills(t.typeLabel, route.type, Object.keys(t.types).filter(type => index.sources.some(source => source.type === type)).map(type => [type, t.types[type]]), 'type', typed)}
       <div class="split${route.page === 'source' ? ' split--open' : ''}"><div class="split__list"><p class="list-meta">${h(t.results(results.length))}</p>
-      ${shown.map(({ source, i }) => sourceRow(source, route, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(route, shown.length, results.length)}</div>
+      ${shown.map(({ source, i }) => sourceRow(source, typed, i === selected)).join('') || `<p class="empty">${h(t.none)}</p>`}${more(typed, shown.length, results.length)}</div>
       <div class="split__panel">${selected >= 0 ? sourcePanel(selected) : route.page === 'source' ? `<div class="panel panel--hint"><p>${h(t.uncatalogued)}</p><p class="url">${httpUrl(route.id) ? `<a class="link-out" href="${h(httpUrl(route.id))}">${h(route.id)}</a>` : h(route.id)}</p></div>`
         : `<div class="panel panel--hint"><p>${h(t.pickSource)}</p></div>`}</div></div>`
   } else if (tab === 'notes') {
     const results = filterFiles(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', route)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}`
+    body = `${pills(t.typeLabel, route.type, [['note', t.notesOnly], ['dataset', t.datasetsOnly]], 'type', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="list">${shown.map(fileRow).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}`
   } else if (tab === 'places') {
     const results = filterPlaces(index, route)
     body = `<p class="list-meta">${h(t.results(results.length))}</p><div class="cards">${results.map(place => `<a class="card" href="${h(routeHref({ place: place.id }))}">
@@ -206,8 +206,8 @@ function browse(typed) {
   } else if (tab === 'questions') {
     const results = filterGaps(index, route)
     const shown = results.slice(0, (route.show || 1) * pageSize)
-    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', route)}<p class="list-meta">${h(t.results(results.length))}</p>
-      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(route, shown.length, results.length)}
+    body = `${pills(t.statusLabel, route.status, Object.entries(t.gapStatus), 'status', typed)}<p class="list-meta">${h(t.results(results.length))}</p>
+      <div class="gaps">${shown.map(gapCard).join('') || `<p class="empty">${h(t.none)}</p>`}</div>${more(typed, shown.length, results.length)}
       <aside class="callout"><h2>${h(t.helpTitle)}</h2><p>${h(t.helpText)}</p></aside>`
   } else {
     const accepted = index.areaEditions.filter(item => item.status === 'passed').length
@@ -215,14 +215,17 @@ function browse(typed) {
     body = `<p class="lede"><strong>${h(t.accepted(accepted, index.areaEditions.length))}</strong> · <a href="${h(datasetHref('research/data/city-reviews.json'))}">${h(t.reviewAsOf(latest))}</a></p><p>${h(t.matrixNote)}</p>${matrix(early, t.lagoonRows)}${matrix(index.editions.map(era => era.id).filter(id => !early.includes(id)), t.cityRows)}
       <p class="legend">${['passed', 'corrections', 'pending'].map(status => `<span><i class="cell--${status}"></i>${h(t.review[status])}</span>`).join('')}</p>`
   }
-  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', route)
+  const districts = pills(t.areaLabel, route.district, index.areas.map(item => [item.id, local(item.name)]), 'district', typed)
   const reading = typed.q ? readQuery(index, typed.q) : null
   const eraName = id => { const era = index.editions.find(item => item.id === id); return [local(era?.label), local(era?.title)].filter(Boolean).join(' · ') }
-  // A date read from the typed words is removed by searching the words alone; a chosen date by clearing it.
-  const dropDate = typed.era ? routeHref({ ...filters(typed), era: '' }) : routeHref({ ...filters(typed), exact: '1' })
+  // Links keep the words as typed. Clearing the date in use, whether read from those words or chosen, searches the
+  // words alone; choosing another date drops a typed year that was read as the date.
+  const dateHref = id => routeHref(route.era === id
+    ? { ...filters(typed), era: '', exact: route !== typed || reading?.era ? '1' : '' }
+    : { ...filters(typed), era: id, q: route.q, exact: '' })
   const readAs = reading && (reading.era || reading.places.length || route.era) ? `<div class="read-as"><span class="read-as__label">${h(t.readAs)}</span>
     ${reading.words ? `<span class="read-as__chip">${h(t.words)} <b>${h(reading.words)}</b></span>` : ''}
-    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dropDate)}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
+    ${route.era ? `<a class="read-as__chip read-as__chip--on" href="${h(dateHref(route.era))}" aria-label="${h(t.removeDate)}">${h(eraName(route.era))} <span aria-hidden="true">×</span></a>` : ''}
     ${typed.exact && reading.era ? `<a class="read-as__chip read-as__chip--add" href="${h(routeHref({ ...filters(typed), exact: '' }))}">+ ${h(eraName(reading.era))} <small>${h(t.asDate)}</small></a>` : ''}
     ${reading.places.slice(0, 3).map(place => `<a class="read-as__chip" href="${h(routeHref({ place: place.id }))}">${h(place.name)} <small>${h(t.placeTag)}</small></a>`).join('')}</div>` : ''
   const pinned = reading?.places.length && tab !== 'places' ? `<section class="pinned"><h2 class="h4">${h(t.pinned)}</h2><div class="cards">${reading.places.slice(0, 3).map(place => `<a class="card card--place" href="${h(routeHref({ place: place.id }))}">
@@ -233,8 +236,8 @@ function browse(typed) {
     <form class="search" role="search" data-search><svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input class="search__input" type="search" name="q" value="${h(typed.q)}" placeholder="${h(t.search)}" aria-label="${h(t.search)}" autocomplete="off"></form>
     <p class="search__hint">${h(t.searchHint)}</p>${readAs}
-    ${tab === 'places' ? '' : dateFilter(route)}${tab === 'places' ? '' : districts}
-    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(route), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
+    ${tab === 'places' ? '' : dateFilter(route, dateHref)}${tab === 'places' ? '' : districts}
+    <nav class="tabs" aria-label="${h(t.sections)}">${tabs.map(name => `<a class="tab" href="${h(routeHref({ ...filters(typed), tab: name === 'sources' ? '' : name, type: '', status: '' }))}" aria-current="${name === tab ? 'page' : 'false'}">${h(t.tabs[name])}<span class="tab__count">${h(tabCount(name))}</span></a>`).join('')}</nav>
     ${pinned}${body}</main>`
 }
 
@@ -556,7 +559,7 @@ mount.addEventListener('input', event => {
   const input = event.target
   if (!(input instanceof HTMLInputElement) || input.name !== 'q') return
   clearTimeout(typing)
-  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value }), { replace: true, scroll: false }), 180)
+  typing = setTimeout(() => navigate(routeHref({ ...filters(parseRoute(location.search)), q: input.value, exact: '' }), { replace: true, scroll: false }), 180)
 })
 mount.addEventListener('submit', event => {
   event.preventDefault()

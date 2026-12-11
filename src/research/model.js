@@ -233,9 +233,10 @@ export function placeTrail(index, placeId, era, attribute) {
   for (const source of index.sources)
     for (const use of source.uses ?? []) {
       if (use.place !== placeId || !use.editions.includes(era)) continue
-      // A map record cited by several sources appears under each of them, but it is one record.
-      const key = use.feature + ' ' + JSON.stringify(use.findings)
-      const record = byRecord.get(key) ?? { use, finding: use.findings.find(item => item.attribute === attribute), sources: [] }
+      // A finding cited by several sources appears under each of them, but it is one finding of one map record.
+      const finding = use.findings.find(item => item.attribute === attribute)
+      const key = use.feature + ' ' + JSON.stringify(finding ?? null)
+      const record = byRecord.get(key) ?? { use, finding, sources: [] }
       record.sources.push(source)
       byRecord.set(key, record)
     }
