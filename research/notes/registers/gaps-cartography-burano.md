@@ -152,12 +152,12 @@ L’inviluppo CIRCE settentrionale esteso fino a 12,462 E comprende Santa Cristi
 
 **Advanced · Approfondita**
 
-Paoletti’s 1837 OCR explicitly says “recentemente costrutto, siccome lo era in antico,” distinguishing his bridge from an earlier crossing. Venezia e le sue lagune in 1847 and Baedeker 1913 p. 415 continue to describe a wooden crossing. These witnesses attest material and operation at their dates without establishing continuity of the same structure or the first construction year.
+On p. 128 of his 1837 guide Paoletti writes “recentemente costrutto, siccome lo era in antico,” distinguishing his bridge from an earlier crossing. Venezia e le sue lagune in 1847 and Baedeker 1913 p. 415 continue to describe a wooden crossing. These witnesses attest material and operation at their dates without establishing continuity of the same structure or the first construction year.
 
-L’OCR di Paoletti del 1837 dice espressamente «recentemente costrutto, siccome lo era in antico», distinguendo il ponte osservato da un passaggio precedente. Venezia e le sue lagune nel 1847 e Baedeker 1913 p. 415 descrivono ancora un attraversamento ligneo. Le fonti attestano materiale e funzione alla loro data senza stabilire la permanenza della stessa struttura o il primo anno di costruzione.
+A p. 128 della guida del 1837 Paoletti scrive «recentemente costrutto, siccome lo era in antico», distinguendo il ponte osservato da un passaggio precedente. Venezia e le sue lagune nel 1847 e Baedeker 1913 p. 415 descrivono ancora un attraversamento ligneo. Le fonti attestano materiale e funzione alla loro data senza stabilire la permanenza della stessa struttura o il primo anno di costruzione.
 
 **Next evidence** · Read the newly indexed Burano Napoleonic sheets for presence or absence of the crossing at the relevant banks. Check municipal bridge contracts before 1837 and track any replacement record for the present Ponte Longo.
 
 **Prossima prova** · Leggere i fogli napoleonici appena individuati per presenza o assenza dell’attraversamento fra le rive pertinenti. Cercare i contratti municipali di costruzione prima del 1837 e i verbali di sostituzione dell’attuale Ponte Longo.
 
-[Paoletti](https://archive.org/details/ilfioredivenezia01paol/page/n152/mode/2up) · [Venezia e le sue lagune pp. 507–509](https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up) · [Baedeker p. 415](https://archive.org/details/northernitalyi00karl/page/415/mode/1up)
+[Paoletti, p. 128](https://archive.org/details/ilfioredivenezia01paol/page/n153/mode/1up) · [Venezia e le sue lagune pp. 507–509](https://archive.org/details/veneziaelesuelag22corr/page/n538/mode/2up) · [Baedeker p. 415](https://archive.org/details/northernitalyi00karl/page/415/mode/1up)
