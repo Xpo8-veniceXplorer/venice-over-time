@@ -3,15 +3,20 @@
 uv run --python 3.13 --with 'shapely==2.2.0' python -B -m unittest discover -s test -p 'period_city_islands_test.py'
 """
 
+import gzip
+import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from shapely.geometry import Point, box, mapping
+from shapely import transform, union_all
+from shapely.geometry import Point, Polygon, box, mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
-from period_city.slots import SLOT  # noqa: E402
+from period_city.slots import SLOT, SLOTS  # noqa: E402
 
 GRADES = dict(position='C', footprint='C', height='C', roof='C', appearance='D', date='C')
 SOURCE = [dict(id='dated-plan', title='A dated plan', url='https://example.org/plan')]
@@ -92,6 +97,69 @@ class DatedInput(unittest.TestCase):
         ]:
             with self.assertRaisesRegex(ValueError, message):
                 islands.validate(data, 'murano', self.scope())
+
+    def test_a_fragment_that_a_water_mask_detaches_from_its_island_is_not_drawn(self):
+        # A house across Burano's mapped shore, whose land half lies under an accepted water surface: what the mask
+        # leaves stands off the island and must not be drawn (review round 2, S2).
+        burano = max(islands.area_polygons()['burano-torcello'], key=lambda polygon: polygon.area)
+        shore = burano.exterior.interpolate(0)
+        house = box(shore.x - 15, shore.y - 15, shore.x + 15, shore.y + 15)
+        water = house.intersection(burano).buffer(1)
+        props = dict(id='island-osm-way-1', area='burano-torcello', source='osm', height=6.2, method='storey-rule',
+                     kind='house', facade='casa', grades=dict(GRADES, appearance='C'))
+        feature = dict(type='Feature', properties=props,
+                       geometry=mapping(transform(house, islands.geographic, interleaved=False)))
+        drawn = []
+
+        class Evidence:
+            def cite(self, *args):
+                pass
+
+            def key(self, *args, **kwargs):
+                return 'i0'
+
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / 'stock.geojson.gz'
+            with gzip.open(path, 'wt') as target:
+                json.dump(dict(type='FeatureCollection', features=[feature]), target)
+            masks = {slot: Polygon() for slot in SLOTS}
+            masks[SLOT['today']] = water
+            record = {area: {} for area in islands.AREAS}
+            with patch.object(islands, 'STOCK', path):
+                islands.stock(lambda first, last, footprint, *args, **kwargs: drawn.append(footprint), Evidence(), masks,
+                              {area: {'editions': {}} for area in islands.AREAS}, record)
+        self.assertTrue(house.difference(water).area >= islands.MIN_AREA)
+        self.assertEqual([part.wkt for part in drawn if not part.intersects(burano)], [])
+
+    def test_an_extent_and_a_surface_on_west_certosa_or_the_vignole_tip_are_accepted(self):
+        # Certosa and the west tip of the Vignole lie partly inside the city rectangle, which the island input may not
+        # reach. Their own registered ground stays open to the Sant'Erasmo builder (review round 2, S3).
+        areas = islands.area_polygons()
+        ground = union_all(areas['sant-erasmo'])
+        for name, west in (('Certosa', box(12.3678, 45.4313, 12.3735, 45.4375)), ('Vignole', box(12.3730, 45.4368, 12.3739, 45.4438))):
+            inside = ground.intersection(islands.project(west)).buffer(-1)
+            self.assertTrue(inside.area > 100 and inside.intersects(islands.CITY), name)
+            shape_ = mapping(transform(inside, islands.geographic, interleaved=False))
+            data = dict(area='sant-erasmo', editions={'1846': entry(builtExtent=shape_,
+                                                                    surfaces=[dict(id='garden', kind='garden', geometry=shape_)])})
+            scope = islands.context('sant-erasmo', areas, set(), set())
+            self.assertIs(islands.validate(data, 'sant-erasmo', scope), data, name)
+        rialto = mapping(box(12.334, 45.437, 12.337, 45.439))
+        with self.assertRaisesRegex(ValueError, 'reaches the city'):
+            islands.validate(dict(area='sant-erasmo', editions={'1846': entry(surfaces=[dict(id='rialto', kind='water', geometry=rialto)])}),
+                             'sant-erasmo', islands.context('sant-erasmo', areas, set(), set()))
+
+    def test_a_restricted_source_with_a_fragment_or_a_trailing_slash_is_still_rejected(self):
+        # The research directory's own registry marks the island sheets of the Austrian cadastre restricted
+        # (review round 2, S8).
+        sheet = 'https://asve.arianna4.cloud/patrimonio/007ec096-6b9d-43bc-a4a5-301a3a30fa2a'
+        restricted = islands.restricted_sources()
+        self.assertIn(sheet, restricted)
+        scope = islands.context('murano', islands.area_polygons(), {'island-ctrn-a'}, restricted)
+        for url in (sheet + '#top', sheet + '/', sheet + '/#top'):
+            data = dict(area='murano', editions={'1846': entry(keep=['island-ctrn-a'], sources=[dict(id='sheet', title='Sheet', url=url)])})
+            with self.assertRaisesRegex(ValueError, 'restricted', msg=url):
+                islands.validate(data, 'murano', scope)
 
 
 if __name__ == '__main__':

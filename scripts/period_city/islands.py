@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-from shapely import make_valid, transform, union_all
+from shapely import STRtree, make_valid, transform, union_all
 from shapely.geometry import box, shape
 
 from .slots import ERA, SLOT, SLOTS
@@ -77,10 +77,15 @@ def area_owner(geometry, rows, tree):
     return min(shares, key=lambda area: (-shares[area], area)) if shares else None
 
 
+def link(url):
+    """A link without its fragment or trailing slash, so `…/record#top` and `…/record/` match `…/record`."""
+    return str(url).split('#', 1)[0].rstrip('/')
+
+
 def restricted_sources():
     """The links the research directory marks restricted, such as the island sheets of the Austrian cadastre, whose
     readings stay unpublished until the archive's clearance covers them (AGENTS.md)."""
-    return {entry['url'] for path in sorted((ROOT / 'research/directory/sources').glob('*.json'))
+    return {link(entry['url']) for path in sorted((ROOT / 'research/directory/sources').glob('*.json'))
             for entry in json.loads(path.read_text()) if entry.get('rights') == 'restricted' or entry.get('public') is False}
 
 
@@ -97,9 +102,11 @@ def polygonal(value):
 
 def context(area, areas, stock_ids, restricted):
     """What an area's dated input may touch: its own registered polygons widened by the model's water margin, the
-    ground it may not draw over (the city rectangle and the other island areas), its stock IDs and the restricted links."""
-    own = union_all(areas[area]).buffer(MARGIN)
-    others = union_all([CITY, *(polygon for other, items in areas.items() if other != area for polygon in items)])
+    ground it may not draw over (the city rectangle and the other island areas), its stock IDs and the restricted links.
+    The area's own ground stays open where the city rectangle covers it, as at Certosa and the west tip of the Vignole."""
+    ground = union_all(areas[area])
+    own = ground.buffer(MARGIN)
+    others = union_all([CITY, *(polygon for other, items in areas.items() if other != area for polygon in items)]).difference(ground)
     return dict(own=own, others=others, stock=stock_ids, restricted=restricted)
 
 
@@ -178,7 +185,8 @@ def validate(data, area, scope):
             if not isinstance(source, dict) or not all(text(source.get(key)) for key in ('id', 'title', 'url')) or \
                     not str(source.get('url')).startswith('https://'):
                 problems.append(f'{where}: each source needs an id, a title and an https link')
-            elif source.get('rights') == 'restricted' or source.get('public') is False or source['url'] in scope['restricted']:
+            elif source.get('rights') == 'restricted' or source.get('public') is False or \
+                    link(source['url']) in {link(url) for url in scope['restricted']}:
                 problems.append(f'{where}: source {source["id"]} is restricted and cannot be published')
         note = entry.get('note')
         if not isinstance(note, dict) or not (text(note.get('en')) and text(note.get('it'))):
@@ -324,8 +332,10 @@ def stock(building, evidence, masks, inputs, record):
     """Draw the island stock in Today and in each edition whose dated input places it. Returns the bake record."""
     with gzip.open(STOCK, 'rt') as source:
         features = json.load(source)['features']
+    rows = [(area, polygon) for area, items in area_polygons().items() for polygon in items]
+    tree = STRtree([polygon for _, polygon in rows])
     for area in AREAS:
-        record[area].update(todayWalls=0, datedWalls={})
+        record[area].update(todayWalls=0, datedWalls={}, detachedFragments=0)
     for item in features:
         props = item['properties']
         area = props['area']
@@ -352,8 +362,15 @@ def stock(building, evidence, masks, inputs, record):
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')
                 record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1
             for polygon in getattr(part, 'geoms', [part]):
-                if polygon.geom_type == 'Polygon' and polygon.area >= MIN_AREA:
-                    building(edition, edition, polygon.simplify(0.4), height, sum(map(ord, props['id'])) % 6,
-                             props['id'], anchor, evidence_id=key, facade_type=props['facade'], island_area=area,
-                             **changes, **{f'{attribute}_grade': grades[attribute] for attribute in ATTRIBUTES})
+                if polygon.geom_type != 'Polygon' or polygon.area < MIN_AREA:
+                    continue
+                drawn = polygon.simplify(0.4)
+                # A mask can leave a fragment standing off the island, such as the water side of a house that a dated
+                # surface floods. Each drawn fragment keeps a footing on its own area's registered polygons.
+                if area_owner(drawn, rows, tree) != area:
+                    record[area]['detachedFragments'] += 1
+                    continue
+                building(edition, edition, drawn, height, sum(map(ord, props['id'])) % 6,
+                         props['id'], anchor, evidence_id=key, facade_type=props['facade'], island_area=area,
+                         **changes, **{f'{attribute}_grade': grades[attribute] for attribute in ATTRIBUTES})
     return record
