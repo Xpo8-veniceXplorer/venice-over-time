@@ -69,7 +69,7 @@ For 1913 the autochromes were counted the same way, with lengths estimated from 
 | Gondola | 1997, Today | 10.83 × 1.42, freeboard 0.32 | Tramontin's present gondola | A, C, B, A |
 | Sandolo | all | 7.60 × 1.47, freeboard 0.3 | Penzo's sandolo of 1961 | 1913: C, C, B, B · 1997 and Today: C, C, C, C |
 | Topo | 1913 | 10 × 2.6, no mast | Penzo's 6–14 m and the topa's proportions | C, C, B, C |
-| Motor topo | 1997, Today | 10.5 × 2.7 | Penzo's range | C, C, C, C (1997) or B (Today) |
+| Motor topo | 1997, Today | 10.5 × 2.7 | Penzo's range | C, C, C, C |
 | Peata | 1913 | 15.5 × 3.6 | Penzo's 1:10 and 1:15 models of a 370-quintal peata | C, C, B, C |
 | Bragozzo | 1913 | 13 × 4, lug masts 11 and 8 m | Penzo's 9–16 m | C, C, C, C |
 | Trabaccolo | 1913 | 20 × 6.5, lug masts 16 and 13 m | Penzo: about 20 m, beam a third | C, C, C, C |
@@ -81,9 +81,9 @@ For 1913 the autochromes were counted the same way, with lengths estimated from 
 | Vaporetto | 1997 | 23.0 × 4.22 | ACTV 80, Serie 80, 1974 | A, C, C, A |
 | Vaporetto | Today | 23.57 × 4.23 | ACTV 45, 2010 | A, C, C, A |
 | ACTV motoscafo | 1997, Today | 22.83 × 3.40, low cabin | ACTV 200, 1978 | A, C, C, C |
-| Motonave | 1997 | 36 × 7.5, two decks | Measured on the 1998 orthophoto | A, C, B, A |
+| Motonave | 1997 | 36 × 7.5, two decks | Measured on the 1998 orthophoto | A, C, C, A |
 | Ro-ro passenger ferry | 1997 | 165 × 26 | Measured on the 1998 orthophoto | A, C, C, A |
-| Naval vessel | 1997 | 56 × 10, one pole mast | Measured on the 1998 orthophoto | A, C, B, A |
+| Naval vessel | 1997 | 56 × 10, one pole mast | Measured on the 1998 orthophoto | A, C, C, A |
 
 The steam vaporetto's size is the weakest figure. The sources read give no dimension for the 1905 boat, only that the Serie 80 of 23.0 × 4.22 m is "much later and larger". The [1846–1886 records](boats-1846-1886.md) draw the 1881 boat at 19.7 × 3.8 m from another source, and 19 × 3.8 m stays close to it. The sea-going steamer stands for several lines whose ships were not identified. The water taxi and the motorboat are drawn as single types, though both come in many sizes.
 
@@ -95,7 +95,7 @@ Colours: for 1913 the gondolas, sandoli, topi and peate take their colours from 
 
 | Edition | Rio per 100 m | Canal per 100 m | Open per 100 m | Under way: rio, canal, open | Grade |
 | --- | --- | --- | --- | --- | --- |
-| 1913 | 1.5–3.6–6 | 2–4–7 | 0.5–2–5 | 20–40–80, 40–80–140, 30–60–120 | C |
+| 1913 | 1.5–3.6–6 | 2–4–7 | 0.5–2–5 | 60–150–250, 40–80–140, 30–60–120 | C |
 | 1997 | 1–3.2–6 | 3–5–9 | 0.5–1.5–5 | 20–45–90, 60–100–180, 60–120–240 | C |
 | Today | 1–3.2–6 | 4–6–10.5 | 0.4–1.5–6 | 20–45–90, 120–200–260, 60–100–200 | C |
 
@@ -113,7 +113,7 @@ Coordinates were read on the orthophotos by converting pixel positions inside ea
 | --- | --- | --- | --- | --- | --- |
 | `1913-arsenale-quarto` | cruiser | 12.3561665, 45.4368928 | 103 | C | Built and fitted out at the Arsenal until early 1913. Placed off the north quay of the main basin's eastern arm, clear of the landing there; her berth is not recorded. |
 | `1913-salute-anchorage` | steamer | 12.3395, 45.4308 | 100 | C | Baedeker: steamers anchor opposite the Punta della Salute; Arras shows a large ship there. Mid-channel about 200 m east of the Punta. |
-| `1913-marittima-steamer` | steamer | 12.312474, 45.436877 | 31 | C | The 1913 plan's Marittima basin. Along the eastern quay, 60 m north-east of where the 1998 ferry lay. |
+| `1913-marittima-steamer` | steamer | 12.312474, 45.436877 | 31 | C | The 1913 plan's Marittima basin. Along the eastern quay, about 80 m east-north-east of where the 1998 ferry lay. |
 | `1913-vallaresso-vaporetto` | steam vaporetto | 12.337465, 45.432097 | 104 | C | Baedeker's San Marco landing at the Calle Vallaresso. Alongside the stage that is there in 2024. |
 | `1913-paglia-lido-boat` | steam vaporetto | 12.341683, 45.433211 | 75 | C | Baedeker: the Lido boats leave from the Ponte della Paglia. Off the first landing east of the bridge. |
 | `<edition>-molo-gondola-1…8` | gondola (1913: two with felze) | 12.339825–12.340026 E, 45.432921–45.432976 N | 158 | 1913 B · 1997 B · Today B | Arras (1913) and both orthophotos show a row of gondolas moored bow-out along the Molo, within about 12 m of the quay. The atlas draws landing stages in that band, so the row lies 17 m from the quay line, 2.4 m apart, about 10 m further out than the real boats. |
@@ -132,7 +132,7 @@ Bearings give the bow, clockwise from north. Where an orthophoto does not show w
 - **Cruise ships, 1997.** Neither bracketing frame shows one at the Marittima's main basin, where both show the ferry. A white vessel of about 63 m at the San Basilio quay on 9 July 1998 and a long narrow hull of about 116 m off the Zattere are left out because their types were not identified.
 - **Serie 90 vaporetti in 1997.** They were built in 1999–2000.
 - **Naval vessels, Today.** The 2024 orthophoto shows only small boats in the Arsenale's basins.
-- **Motor launches and taxis in 1913.** Baedeker (1913, p. 345) lists a few motor boats for hire at Venezia Marina, but no dated view or size of one was found; licensed taxis date from the 1920s.
+- **Motor launches and taxis in 1913.** Baedeker (1913, p. 345) lists motor boats for hire at Veneta Marina, but no dated view or size of one was found; licensed taxis date from the 1920s.
 - **Steamers along the Riva in 1913.** Baedeker has the sea-going steamers anchor in the channel and the lagoon boats leave from landing stages.
 - **Other warships in 1913.** No dated view of the Arsenale's basins was found, and foreigners were not admitted.
 - **Vaporetti at every 1997 and Today landing stage.** Only boats seen at a stage on the orthophoto are placed; the others appear under way.

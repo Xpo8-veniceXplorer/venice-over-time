@@ -255,8 +255,8 @@
         "date": {
           "grade": "B",
           "reason": {
-            "en": "Dated photographs of 1912 and 1913 show the type, and Cherini’s table measures gondolas of this length from the late 19th century to today.",
-            "it": "Fotografie datate del 1912 e del 1913 mostrano il tipo, e la tavola di Cherini misura gondole di questa lunghezza dalla fine dell’Ottocento a oggi."
+            "en": "Dated photographs of 1912 and 1913 show the type, and Cherini’s table measures gondolas of this length from the second half of the 19th century to today.",
+            "it": "Fotografie datate del 1912 e del 1913 mostrano il tipo, e la tavola di Cherini misura gondole di questa lunghezza dalla seconda metà dell’Ottocento a oggi."
           },
           "sourceIds": [
             "kahn-a4012",
@@ -759,8 +759,8 @@
         "footprint": {
           "grade": "C",
           "reason": {
-            "en": "No dimension of the 1913 boats was read. The restorers of the surviving no. 20, built in Venice in 1905 for the municipal company, call the Serie 80 of 23.0 × 4.22 m a much later and larger model; it is drawn at 19 × 3.8 m.",
-            "it": "Non è stata letta alcuna misura dei battelli del 1913. I restauratori del superstite n. 20, costruito a Venezia nel 1905 per l’azienda municipale, chiamano la Serie 80 di 23,0 × 4,22 m un modello molto più tardo e più grande; è disegnato di 19 × 3,8 m."
+            "en": "No dimension of the 1913 boats was read. INO, which converted the surviving no. 20, built in Venice in 1905 for the municipal company, calls the Serie 80 of 23.0 × 4.22 m a much later and larger model; it is drawn at 19 × 3.8 m.",
+            "it": "Non si è letta alcuna misura dei battelli del 1913. INO, che ha trasformato il superstite n. 20, costruito a Venezia nel 1905 per la compagnia municipale, definisce la Serie 80 di 23,0 × 4,22 m un modello molto più tardo e più grande; è disegnato a 19 × 3,8 m."
           },
           "sourceIds": [
             "ino-vaporetto-20",
@@ -770,8 +770,8 @@
         "height": {
           "grade": "C",
           "reason": {
-            "en": "A cabin about 2 m high aft and a funnel amidships are drawn from the restorers’ account of wooden superstructures, a canvas roof and a steam engine; no height was measured.",
-            "it": "Una cabina alta circa 2 m a poppa e un fumaiolo a mezza nave sono disegnati dal resoconto dei restauratori su sovrastrutture di legno, tetto di tela e macchina a vapore; nessuna altezza è stata misurata."
+            "en": "A cabin about 2 m high aft and a funnel amidships are drawn from INO’s description of the boat’s first state, with wooden superstructures, a canvas roof and a steam engine; no height was measured.",
+            "it": "Una cabina alta circa 2 m a poppa e un fumaiolo a centro nave sono disegnati dalla descrizione di INO del primo stato del battello, con sovrastrutture di legno, tetto di tela e macchina a vapore; nessuna altezza è stata misurata."
           },
           "sourceIds": [
             "ino-vaporetto-20"
@@ -1408,8 +1408,8 @@
   "exclusions": [
     {
       "reason": {
-        "en": "No motor launches or water taxis are drawn. Baedeker (1913, p. 345) lists a few motor boats of the Società Veneziana Automobili Nautiche for hire at Venezia Marina, but no dated view or size of one was found; licensed taxi boats date from the 1920s.",
-        "it": "Non sono disegnati motoscafi né taxi acquei. Il Baedeker (1913, p. 345) elenca alcuni motoscafi della Società Veneziana Automobili Nautiche a noleggio a Venezia Marina, ma non si è trovata alcuna veduta datata né misura di uno di essi; i taxi autorizzati risalgono agli anni Venti."
+        "en": "No motor launches or water taxis are drawn. Baedeker (1913, p. 345) lists motor boats of the Società Veneziana Automobili Nautiche for hire at Veneta Marina, but no dated view or size of one was found; licensed taxi boats date from the 1920s.",
+        "it": "Non sono disegnati motoscafi né taxi acquei. Il Baedeker (1913, p. 345) elenca motoscafi della Società Veneziana Automobili Nautiche a noleggio a Veneta Marina, ma non si è trovata alcuna veduta datata né misura di uno di essi; i taxi autorizzati risalgono agli anni Venti."
       }
     },
     {

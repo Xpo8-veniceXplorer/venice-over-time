@@ -61,7 +61,7 @@ export function boatCard(eraId, properties, locale) {
   if (!boat) return ''
   const { lengthM, beamM } = boat.form
   const size = locale === 'it'
-    ? `Lunga circa ${lengthM.toLocaleString('it')} m e larga ${beamM.toLocaleString('it')} m.`
+    ? `Lunghezza circa ${lengthM.toLocaleString('it')} m, larghezza ${beamM.toLocaleString('it')} m.`
     : `About ${lengthM} m long and ${beamM} m in the beam.`
   const where = boat.rule === 'berth' ? bi('Placed one by one.', 'Collocazione individuale.')
     : boat.rule === 'moored' ? bi(`Moored along the bank of ${waters[boat.water].en}, at the edition’s density for this water.`,

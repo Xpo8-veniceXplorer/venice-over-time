@@ -83,7 +83,7 @@ Fifteen vessels are placed one by one. All positions are grade C: Ughi's ships a
 | `c1729-nave-san-giorgio` | ship | 12.342237, 45.430676 | 13441, 10472 | Ughi, north-west of San Giorgio |
 | `c1729-tartana-bacino` | tartana | 12.348053, 45.430213 | 15755, 10460 | Ughi's two-masted lateen vessel |
 | `c1729-nave-castello` | ship | 12.351819, 45.428846 | 17320, 11050 | Ughi, off the Castello shore below *Squeri da Nave* |
-| `c1729-galea-ca-di-dio` | galley | 12.347800, 45.433000 | — | Canaletto (KHM): a galley moored a little off the eastern Riva, bow west. Ughi draws a galley about 330 m further out, at 12.349658, 45.430222 (pixel 16385, 10380); the moored position follows the painting |
+| `c1729-galea-ca-di-dio` | galley | 12.347800, 45.433000 | — | Canaletto (KHM): a galley moored a little off the eastern Riva, stern to the Riva, bow out into the basin. Ughi draws a galley about 330 m further out, at 12.349658, 45.430222 (pixel 16385, 10380); the moored position follows the painting |
 | `c1729-tartana-giudecca-1` to `-6` | tartana | 12.324835, 45.428900; 12.328244, 45.428141; 12.332105, 45.427480; 12.325751, 45.427365; 12.329824, 45.426518; 12.333642, 45.426200 | 6715, 12280; 8102, 12546; 9660, 12736; 7171, 13097; 8824, 13382; 10344, 13382 | Ughi's six single-masted vessels in the Giudecca canal |
 | `c1729-nave-giudecca-west` | ship | 12.318333, 45.429373 | 4131, 12318 | Ughi, three-master by his label *Punta di S. Biasio* |
 | `c1729-tartana-dogana` | tartana | 12.336000, 45.430300 | — | Carlevarijs (1703): a laden coaster alongside the Dogana on the Giudecca-canal side. Placed about 12 m off the bank, heading 62° along it |
