@@ -45,22 +45,31 @@ export function insideModel(point) {
 }
 
 const mercatorY = (/** @type {number} */ lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2
+const latitude = (/** @type {number} */ y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI
+const clamp = (/** @type {number} */ value, /** @type {number} */ low, /** @type {number} */ high) => Math.min(high, Math.max(low, value))
 
 /**
- * The steepest pitch, up to `maxPitch` in steps of half a degree, at which all four corners of a `width` × `height`
- * pixel view land on level ground inside `bounds`. MapLibre's maxBounds keeps only the level, unrotated view inside
- * its bounds, so a tilted view sees past them. `fov` is the vertical field of view, MapLibre's default unless changed.
- * @param {{center: number[], zoom: number, bearing: number, width: number, height: number, fov?: number}} view
- * @param {number[]} bounds @param {number} [maxPitch]
+ * The camera nearest `view` whose `width` × `height` pixel view lands on level ground inside `bounds`. MapLibre's
+ * maxBounds holds only the level, unrotated view inside its bounds, so a turned or tilted view sees past them. The
+ * level view at the bearing zooms in or moves until it fits, then the pitch drops in half-degree steps until all four
+ * corners land inside. MapLibre's default field of view puts the camera 1.5 view heights from the centre.
+ * @param {{center: number[], zoom: number, bearing: number, pitch: number, width: number, height: number}} view
+ * @param {number[]} bounds
  */
-export function framePitchLimit({ center: [lng, lat], zoom, bearing, width, height, fov = 36.87 }, [west, south, east, north], maxPitch = 60) {
-  const worldSize = 512 * 2 ** zoom
-  const [x, y] = [(lng + 180) / 360, mercatorY(lat)]
+export function frameCamera({ center: [lng, lat], zoom, bearing, pitch, width, height }, [west, south, east, north]) {
   const [left, right, top, bottom] = [(west + 180) / 360, (east + 180) / 360, mercatorY(north), mercatorY(south)]
-  const distance = height / 2 / Math.tan(fov * Math.PI / 360)
   const turn = bearing * Math.PI / 180
-  const inside = (/** @type {number} */ pitch) => {
-    const tilt = pitch * Math.PI / 180
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)]
+  const reachX = (width * Math.abs(cos) + height * Math.abs(sin)) / 2
+  const reachY = (width * Math.abs(sin) + height * Math.abs(cos)) / 2
+  zoom = Math.max(zoom, Math.log2(Math.max(2 * reachX / (right - left), 2 * reachY / (bottom - top)) / 512))
+  const worldSize = 512 * 2 ** zoom
+  const [startX, startY] = [(lng + 180) / 360, mercatorY(lat)]
+  const x = clamp(startX, left + reachX / worldSize, right - reachX / worldSize)
+  const y = clamp(startY, top + reachY / worldSize, bottom - reachY / worldSize)
+  const distance = 1.5 * height
+  const inside = (/** @type {number} */ degrees) => {
+    const tilt = degrees * Math.PI / 180
     return [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([side, up]) => {
       // The ray through the corner meets the ground `ahead` of the centre along the bearing and `across` it to the right.
       const drop = distance * Math.cos(tilt) - up * height / 2 * Math.sin(tilt)
@@ -69,13 +78,13 @@ export function framePitchLimit({ center: [lng, lat], zoom, bearing, width, heig
       const ahead = scale * (up * height / 2 * Math.cos(tilt) + distance * Math.sin(tilt)) - distance * Math.sin(tilt)
       const across = scale * side * width / 2
       // Mercator y grows southward; the bearing turns the view clockwise from north.
-      const px = x + (across * Math.cos(turn) + ahead * Math.sin(turn)) / worldSize
-      const py = y + (across * Math.sin(turn) - ahead * Math.cos(turn)) / worldSize
+      const px = x + (across * cos + ahead * sin) / worldSize
+      const py = y + (across * sin - ahead * cos) / worldSize
       return px >= left && px <= right && py >= top && py <= bottom
     })
   }
-  for (let pitch = maxPitch; pitch > 0; pitch -= 0.5) if (inside(pitch)) return pitch
-  return 0
+  while (pitch > 0 && !inside(pitch)) pitch = Math.max(0, pitch - 0.5)
+  return { center: [x === startX ? lng : x * 360 - 180, y === startY ? lat : latitude(y)], zoom, pitch }
 }
 
 /** @returns {import('maplibre-gl').GeoJSONSourceSpecification} */

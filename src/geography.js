@@ -5,7 +5,7 @@ import { measureOrbit } from './orbit-benchmark.js'
 import { siteAtPoint } from './relief-pick.js'
 import { insideFootprint, settlementEditions } from './state.js'
 import { modernStyle } from './modern.js'
-import { framePitchLimit, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
+import { frameCamera, insideBounds, insideModel, lagoonBounds, lagoonMinZoom, lagoonReferenceStyle } from './lagoon-coverage.js'
 import { addDistrictTraces } from './district-tracings.js'
 import { evidenceAttributes, evidenceEditionIds } from './city-evidence.js'
 import { sceneLocation } from './scene-location.js'
@@ -173,18 +173,20 @@ export function mountMap(
     pitchWithRotate: true,
     locale: locale === 'it' ? { 'Map.Title': 'Mappa di Venezia' } : {},
   }
-  // The early scene stops at the lagoon frame, and maxBounds holds only the level view inside it, so a tilted
-  // view would see where the landscape ends. The tilt drops until the whole view stays inside the frame. The
-  // northern frame shows the ground beyond the atlas on purpose.
-  /** @param {{center: maplibregl.LngLat, zoom: number, bearing: number}} next */
-  const pitchLimit = ({ center, zoom, bearing }) => current.mode === 'early' && !frame
-    ? framePitchLimit({ center: [center.lng, center.lat], zoom, bearing, width: base.clientWidth, height: base.clientHeight }, lagoonBounds)
-    : 60
+  // The early scene stops at the lagoon frame, and maxBounds holds only the level, unrotated view inside it, so a
+  // turned or tilted view would see where the landscape ends. The camera keeps the whole view inside the frame.
+  // The northern frame shows the ground beyond the atlas on purpose. An unsized map, like MapLibre, is left alone.
+  /** @param {{center: maplibregl.LngLat, zoom: number, bearing: number, pitch: number}} next */
+  const fitFrame = ({ center, zoom, bearing, pitch }) => {
+    if (current.mode !== 'early' || frame || !base.clientWidth || !base.clientHeight) return {}
+    const fit = frameCamera({ center: center.toArray(), zoom, bearing, pitch, width: base.clientWidth, height: base.clientHeight }, lagoonBounds)
+    return { ...fit, center: maplibregl.LngLat.convert(/** @type {[number, number]} */ (fit.center)) }
+  }
   const primary = new maplibregl.Map({
     ...options,
     ...cameraLimits,
     transformConstrain: frame ? constrainNorthernFrame : null,
-    transformCameraUpdate: next => ({ pitch: Math.min(next.pitch, pitchLimit(next)) }),
+    transformCameraUpdate: fitFrame,
     container: base,
     style: style(),
     canvasContextAttributes: { antialias: city },
@@ -709,15 +711,25 @@ export function mountMap(
     onCamera(camera(), true, fittingNorthern)
     status()
   })
+  // MapLibre places the first camera before it sizes the map and resizes without the camera hook, and a camera restored
+  // under the previous edition keeps that edition's fit, so each of these refits the camera to the pitch it asks for.
+  function holdFrame(pitch = primary.getPitch()) {
+    const now = { center: primary.getCenter(), zoom: primary.getZoom(), bearing: primary.getBearing(), pitch }
+    const fit = { ...now, ...fitFrame(now) }
+    if (fit.pitch !== primary.getPitch() || fit.zoom !== now.zoom || fit.center.lng !== now.center.lng || fit.center.lat !== now.center.lat)
+      primary.jumpTo({ pitch })
+  }
   configureComparison()
   const observer = new ResizeObserver(() => {
     primary.resize()
     comparison?.resize()
     if (fittingNorthern) fitNorthern()
+    holdFrame()
     positionPins()
   })
   observer.observe(host)
   if (fittingNorthern) fitNorthern()
+  holdFrame(state.camera.pitch)
   positionPins()
   status()
   return {
@@ -779,9 +791,7 @@ export function mountMap(
       } else if (splitChanged) configureComparison()
       applySplit(next.split)
       if (frame !== next.frame) move(next.camera, next.frame)
-      // A later edition may hold a steeper tilt than an early one allows.
-      const limit = pitchLimit({ center: primary.getCenter(), zoom: primary.getZoom(), bearing: primary.getBearing() })
-      if (primary.getPitch() > limit) primary.jumpTo({ pitch: limit })
+      holdFrame(next.camera.pitch)
       positionPins()
       status()
       if (wasLoadingScene) {
