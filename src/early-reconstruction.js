@@ -20,6 +20,7 @@ import { LandmarkGeometry } from './landmark-geometry.js'
 import { attachGroundShadows } from './ground-relief.js'
 import { donatoId } from './murano-donato.js'
 import { appearanceFor } from './period-materials.js'
+import { attachPeriodGround } from './period-ground.js'
 
 const altinumHall = 'altinum-episcopal-church'
 const foundationWidth = 4
@@ -230,7 +231,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
       extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
     // The boats of c. 1200 and c. 1346 float on the flat working water; c. 700 and c. 840 draw theirs with the roofs.
     const removeBoats = hasBoats(eraId) && !relief ? attachBoats(map, scene, eraId, origin, scale, { grade, waterZ: 0 }) : undefined
+    // The medieval city's trodden ground at its true size (src/period-ground.js).
+    const removeGround = grade ? undefined : attachPeriodGround(map, eraId, origin, scale)
     return () => {
+      removeGround?.()
       removeBoats?.()
       removeShadows?.()
       removeRoofs?.()

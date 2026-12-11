@@ -4,14 +4,14 @@
     "areaEditions": ["rivoalto/c700", "rivoalto/c840", "northern-lagoon/c700", "northern-lagoon/c840"],
     "status": "source",
     "text": {
-      "en": "No lagoon excavation has found a roof, a full wall height or a stair, so eaves height, roof pitch and the thatch-against-shingle share before c. 1000 rest on analogies (Hedeby, Alpine and English thatch, deeds that name straw and shingles).",
-      "it": "Nessuno scavo in laguna ha restituito una copertura, un'altezza completa di parete o una scala: l'altezza di gronda, la pendenza delle falde e la proporzione tra paglia e scandole prima del 1000 circa si basano su analogie (Haithabu, coperture in paglia alpine e inglesi, atti che citano paglia e scandole)."
+      "en": "Lagoon excavations document surfaces and supports. The surviving gable at Hedeby offers an external comparison. Lagoon wall heights, roof pitches and the relative shares of thatched and shingled roofs before c. 1000 remain undetermined.",
+      "it": "Gli scavi lagunari documentano superfici e sostegni. Il timpano conservato a Hedeby offre un confronto esterno. Restano indeterminate in laguna l’altezza delle pareti, la pendenza dei tetti e la quota relativa di coperture in paglia e in scandole prima del 1000 circa."
     },
     "settle": {
       "en": "A waterlogged collapsed wall or gable, or charred roof material with shingle or reed, recorded in a lagoon excavation; or publication of any such find in the Torcello or Grand Canal archives.",
       "it": "Una parete o un timpano crollati e conservati in ambiente umido, oppure resti combusti di copertura con scandole o canne, documentati in uno scavo lagunare; o la pubblicazione di un ritrovamento simile negli archivi degli scavi di Torcello o del Canal Grande."
     },
-    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+    "notes": ["research/notes/early/pre1000/houses-and-building.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
   },
   {
     "id": "pre1000-houses-and-building-deeds-before-1100",
@@ -25,7 +25,7 @@
       "en": "Read the deeds in the Codice diplomatico veneziano at the Archivio di Stato di Venezia (nr. 15, 83, 109, 171, 172, 269) and Dorigo's Venezia romanica (2003) catalogue.",
       "it": "Leggere gli atti del Codice diplomatico veneziano presso l'Archivio di Stato di Venezia (nn. 15, 83, 109, 171, 172, 269) e il catalogo di Dorigo in Venezia romanica (2003)."
     },
-    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+    "notes": ["research/notes/early/pre1000/houses-and-building.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
   },
   {
     "id": "pre1000-houses-and-building-house-plans",
@@ -39,7 +39,7 @@
       "en": "Read Torcello scavata 1 and 2 with their plans, and the Comacchio area 5000 report in Gelichi, Negrelli and Grandi 2021; measure house widths, lengths and spacing from the plans.",
       "it": "Consultare Torcello scavata 1 e 2 con le relative piante e la relazione dell'area 5000 di Comacchio in Gelichi, Negrelli e Grandi 2021; misurare larghezza, lunghezza e distanza tra le case sulle piante."
     },
-    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+    "notes": ["research/notes/early/pre1000/houses-and-building.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
   },
   {
     "id": "pre1000-houses-and-building-two-storey-share",
@@ -53,6 +53,6 @@
       "en": "Post sizes, stair sockets and collapsed floor planks from more excavated houses of the 10th-11th century at Torcello, Jesolo or Rialto, together with the deed texts.",
       "it": "Dimensioni dei pali, alloggiamenti di scale e tavolati crollati da altre case scavate dei secoli X-XI a Torcello, Jesolo o Rialto, insieme ai testi degli atti."
     },
-    "notes": ["research/notes/early/pre1000/houses-and-building.md"]
+    "notes": ["research/notes/early/pre1000/houses-and-building.md", "research/notes/early/gaps-archaeology-ground-and-buildings.md"]
   }
 ]
