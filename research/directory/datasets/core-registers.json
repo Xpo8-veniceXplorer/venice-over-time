@@ -48,8 +48,8 @@
       "it": "Registro delle revisioni per area ed edizione"
     },
     "summary": {
-      "en": "The register of reviews for all 86 area–editions, keyed like `giudecca/1846`. Each entry records the status, reviewer, date and a bilingual note for each review stage held: independent for every area–edition, and research, artist, editor and archaeology where they apply. An area–edition counts as accepted once its independent stage reads passed.",
-      "it": "Il registro delle revisioni delle 86 combinazioni di area ed edizione, con chiavi come `giudecca/1846`. Per ogni fase di revisione svolta la scheda riporta esito, revisore, data e una nota bilingue: la revisione indipendente per ogni area ed edizione e, dove previste, quelle di ricerca, grafica, redazione e archeologia. Un’area in un’edizione è accettata quando la fase indipendente risulta superata."
+      "en": "The register of reviews for every area–edition, keyed like `giudecca/1846`. An empty entry is a pending area–edition that has no review yet, such as the island areas added for the 3D islands. Each entry records the status, reviewer, date and a bilingual note for each review stage held: independent for every area–edition, and research, artist, editor and archaeology where they apply. An area–edition counts as accepted once its independent stage reads passed.",
+      "it": "Il registro delle revisioni di ogni combinazione di area ed edizione, con chiavi come `giudecca/1846`. Una scheda vuota indica un’area in un’edizione ancora in attesa di revisione, come le aree delle isole aggiunte per le isole in 3D. Per ogni fase di revisione svolta la scheda riporta esito, revisore, data e una nota bilingue: la revisione indipendente per ogni area ed edizione e, dove previste, quelle di ricerca, grafica, redazione e archeologia. Un’area in un’edizione è accettata quando la fase indipendente risulta superata."
     },
     "editions": [
       "421",
