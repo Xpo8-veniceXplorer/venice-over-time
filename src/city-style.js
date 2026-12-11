@@ -1,7 +1,7 @@
 import { omittedWaterIds } from './giudecca-water.js'
 import { dogesPalacePaint } from './doges-palace.js'
 import { addCityPaving } from './city-paving.js'
-import { addCityGardens } from './city-gardens.js'
+import { addCityGardens, cityGardenLayerId } from './city-gardens.js'
 import { addCityCemetery } from './city-cemetery.js'
 import { bridgeDeckZoom, cityGroundFill, cityGroundNearZoom, cityGroundPattern } from './city-ground.js'
 import { bridge1500Filter, bridge1500Stone } from './bridges-1500.js'
@@ -495,6 +495,15 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
   if (!cadastre && !tracings) addCityPaving(style, id, grade)
   if (!cadastre && !tracings) addCityGardens(style, id, grade, garden)
   if (!cadastre && !tracings) addCityCemetery(style, id, grade, cemetery)
+  if (plain) {
+    // The translucent gardens and plans lie over bare ground, as before the paving, not over the paving.
+    for (const translucent of ['city-present-gardens', cityGardenLayerId, 'city-giudecca-1846-ground']) {
+      const index = style.layers.findIndex(layer => layer.id === translucent)
+      const layer = style.layers[index]
+      if (layer?.type !== 'fill') continue
+      style.layers.splice(index, 0, { ...layer, id: translucent + '-underfill', paint: { 'fill-color': land, 'fill-antialias': false } })
+    }
+  }
   if (id === '1500' && !cadastre && !tracings) {
     style.layers.push({
       id: 'city-redentore-locator',
@@ -639,8 +648,11 @@ export function cityStyle(era, { cadastre = false, grade = '', tracings = false 
     // Timber decks, canopies and the present or 1500 bridges stand over it, and the
     // lagoon context still masks everything outside the city model.
     const raised = style.layers.find(layer => layer.id === 'city-raised-ground')
+    // The decks and canopies are solid, so they keep the plain fill without the ground's pattern.
+    const overhangPaint = Object.fromEntries(Object.entries(raised?.type === 'fill' ? raised.paint ?? {} : {})
+      .filter(([key]) => key !== 'fill-pattern'))
     const overhangs = raised?.type === 'fill' ? [{
-      ...raised, id: 'city-overhangs',
+      ...raised, id: 'city-overhangs', paint: overhangPaint,
       filter: /** @type {import('maplibre-gl').FilterSpecification} */ (['all', surfaces,
         ['in', ['get', 'kind'], ['literal', ['deck', 'canopy-projection']]]]),
     }] : []

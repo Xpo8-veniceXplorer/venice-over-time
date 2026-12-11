@@ -3,7 +3,7 @@ import {
   RepeatWrapping, Scene, ShaderMaterial, ShapeUtils, Vector2, WebGLRenderer,
 } from 'three'
 import { cityGroundMaterial } from './city-ground.js'
-import { attachTiles, localFrame } from './ground-relief.js'
+import { attachTiles, clipPolygon, localFrame } from './ground-relief.js'
 import { cityModelBounds } from './lagoon-coverage.js'
 
 // The open ground of a city edition at its true size, in the 3D scene: brick on edge in herringbone
@@ -289,6 +289,19 @@ export function patternImage(pattern, properties, zoom = 18) {
   return value
 }
 
+/**
+ * The sides of a map tile, as distances inside it from a longitude and latitude. A tiled feature carries
+ * a buffer beyond its tile, simplified on its own, so each overlay keeps to its tile as the map's fills do.
+ * @param {{z: number, x: number, y: number}} tile
+ * @returns {((point: number[]) => number)[]}
+ */
+export function tileSides({ z, x, y }) {
+  const n = 2 ** z
+  const latitude = (/** @type {number} */ row) => Math.atan(Math.sinh(Math.PI * (1 - 2 * row / n))) * 180 / Math.PI
+  const [west, east, north, south] = [x / n * 360 - 180, (x + 1) / n * 360 - 180, latitude(y), latitude(y + 1)]
+  return [([lng]) => lng - west, ([lng]) => east - lng, ([, lat]) => lat - south, ([, lat]) => north - lat]
+}
+
 // A vertex's colour carries its ground: these values stand in for paving and earth, any other is a solid colour.
 const pavingMark = -1
 const earthMark = -2
@@ -384,12 +397,13 @@ const fragmentShader = /* glsl */ `
     vec3 broad = texture2D(macro, vGround / macroSize).rgb;
     vec3 near = texture2D(macro, vGround / (macroSize * 0.29) + vec2(0.37, 0.71)).rgb;
     vec3 ground = vColour.r < -1.5 ? mix(dirt, turned, smoothstep(0.3, 0.7, near.b)) : stone;
+    // The ground a pixel covers, taken outside any branch so its derivatives are defined.
+    vec2 footprint = max(fwidth(vGround), vec2(1e-4));
     if (stripSpacing > 0.0 && vColour.r > -1.5) {
-      // The Istrian stone strips, filtered by the ground a pixel covers so they neither shimmer nor vanish.
-      vec2 footprint = max(fwidth(vGround), vec2(1e-4));
+      // The Istrian stone strips, filtered by that footprint so they neither shimmer nor vanish.
       vec2 offset = abs(fract(vGround / stripSpacing + 0.5) - 0.5) * stripSpacing;
       vec2 edge = vec2(0.5 * stripWidth);
-      vec2 cover = smoothstep(edge + footprint, edge - footprint, offset) * min(vec2(1.0), stripWidth / footprint);
+      vec2 cover = (1.0 - smoothstep(edge - footprint, edge + footprint, offset)) * min(vec2(1.0), stripWidth / footprint);
       float strip = max(cover.x, cover.y);
       ground = mix(ground, vec3(0.84, 0.81, 0.76) * (0.96 + 0.08 * near.r), clamp(strip, 0.0, 1.0));
     }
@@ -519,6 +533,8 @@ export function attachPeriodGround(map, eraId, origin, scale) {
       colours: true,
       active: () => true,
       build(features, toLocal, positions, colours) {
+        const { tile } = /** @type {{tile?: {z: number, x: number, y: number}}} */ (/** @type {unknown} */ (features[0] ?? {}))
+        const sides = tile ? tileSides(tile) : []
         // Paint order: the fill's sort key, then the source's own order.
         const ordered = features.map((feature, i) => ({ feature, i, key: Number(patternImage(sortKey, feature.properties) ?? 0) }))
           .sort((a, b) => a.key - b.key || a.i - b.i)
@@ -527,9 +543,11 @@ export function attachPeriodGround(map, eraId, origin, scale) {
           const colour = fill ? [fill === 'earth' ? earthMark : pavingMark, 0, 0] : groundColour(String(patternImage(pattern, properties)))
           if (groundOnly && colour[0] >= 0) continue
           for (const polygon of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
-            const rings = polygon.map(ring => ring.slice(0, ring.length > 1 &&
-              ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? -1 : undefined).map(toLocal))
+            const rings = polygon.map(ring => sides.reduce(clipPolygon, ring.slice(0, ring.length > 1 &&
+              ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? -1 : undefined)).map(toLocal))
             if (rings[0].length < 3) continue
+            // A hole cut away with the rest of its tile drops out.
+            rings.splice(1, rings.length, ...rings.slice(1).filter(ring => ring.length >= 3))
             const points = rings.flat()
             const shape = rings.map(ring => ring.map(([x, y]) => new Vector2(x, y)))
             for (const triangle of ShapeUtils.triangulateShape(shape[0], shape.slice(1))) {

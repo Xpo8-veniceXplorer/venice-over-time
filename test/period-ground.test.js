@@ -3,7 +3,8 @@ import test from 'node:test'
 import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityStyle } from '../src/city-style.js'
 import { earlyStyle } from '../src/early-style.js'
-import { earlyGroundPlan, groundColour, groundPlan, groundTexels, herringbone, patternImage, trachyteCourses } from '../src/period-ground.js'
+import { clipPolygon } from '../src/ground-relief.js'
+import { earlyGroundPlan, groundColour, groundPlan, groundTexels, herringbone, patternImage, tileSides, trachyteCourses } from '../src/period-ground.js'
 
 globalThis.location ??= /** @type {any} */ (new URL('https://atlas.test/'))
 const editions = ['1500', 'c1729', '1846', 'c1863', 'c1886', '1913', '1997', 'today']
@@ -100,8 +101,6 @@ test('features keep their ground: paving and earth as textures, anything else it
 })
 
 test('the true-size ground lies under the water and over every dated layer that paves its features', () => {
-  // The open-ground colours of the normal render (test/city-ground.test.js).
-  const groundColours = ['#c4baa9', '#d3ccbf', '#d1c7b7', '#d8c89a']
   for (const eraId of editions) {
     const style = cityStyle(eraId)
     const ids = style.layers.map(layer => layer.id)
@@ -112,13 +111,12 @@ test('the true-size ground lies under the water and over every dated layer that 
       // Each draws right above its layer, under anything drawn after it.
       assert.equal(ids.indexOf(before), ids.indexOf(layer === 'city-piazza-paving' && ids.includes(layer + '-pattern') ? layer + '-pattern' : layer) + 1, `${eraId} ${layer}`)
     }
+    // Every fill that paves part of its features (each fill painting open ground does: test/city-ground.test.js).
     for (const layer of style.layers) {
-      if (layer.type !== 'fill' || !layer.paint?.['fill-color'] || ids.indexOf(layer.id) > ids.indexOf('city-buildings')) continue
-      // The context lies outside the city.
-      if (layer.id.startsWith('lagoon-context')) continue
-      const paints = JSON.stringify(layer.paint['fill-color'])
-      if (groundColours.some(colour => paints.includes(colour))) assert.ok(overlaid.includes(layer.id), `${eraId} ${layer.id}`)
+      if (layer.type !== 'fill' || ['city-ground', 'city-ground-far'].includes(layer.id)) continue
+      if (JSON.stringify(layer.paint?.['fill-pattern'] ?? '').includes('city-ground-')) assert.ok(overlaid.includes(layer.id), `${eraId} ${layer.id}`)
     }
+    assert.ok(!overlaid.includes('city-overhangs'), eraId)
     assert.equal(overlaid.includes('city-piazza-paving'), eraId !== 'c1729', eraId)
     // Today's bridges fade out for their 3D decks, so its overlay lays only the piers' paving.
     for (const { layer, groundOnly } of plan.overlays) assert.equal(groundOnly === true, layer === 'city-present-bridges', `${eraId} ${layer}`)
@@ -159,4 +157,27 @@ test('the medieval city lays trodden earth over its open ground and open sites, 
   }
   // The earlier settlements keep their own settled ground.
   for (const eraId of ['421', 'c540', 'c700', 'c840']) assert.deepEqual(earlyGroundPlan(withTextures(() => earlyStyle(eraId)).layers), [], eraId)
+})
+
+test('an overlay keeps each tiled feature to its own tile, as the map clips its fills', () => {
+  // The Arsenale divider of 1500 reaches into the neighbouring tile's buffer over the basin.
+  const tile = { z: 16, x: 35015, y: 23459 }
+  const sides = tileSides(tile)
+  const n = 2 ** tile.z
+  const west = tile.x / n * 360 - 180
+  const east = (tile.x + 1) / n * 360 - 180
+  const latitude = row => Math.atan(Math.sinh(Math.PI * (1 - 2 * row / n))) * 180 / Math.PI
+  const [north, south] = [latitude(tile.y), latitude(tile.y + 1)]
+  const margin = (east - west) * 0.05
+  const buffered = [[west - margin, south - margin], [east + margin, south - margin], [east + margin, north + margin], [west - margin, north + margin]]
+  const clipped = sides.reduce(clipPolygon, buffered)
+  for (const [lng, lat] of clipped) {
+    assert.ok(lng >= west - 1e-12 && lng <= east + 1e-12 && lat >= south - 1e-12 && lat <= north + 1e-12, `${lng} ${lat}`)
+  }
+  const xs = clipped.map(([lng]) => lng)
+  const ys = clipped.map(([, lat]) => lat)
+  assert.deepEqual([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)].map(value => value.toFixed(10)),
+    [west, east, south, north].map(value => value.toFixed(10)))
+  // A ring wholly in the buffer drops out.
+  assert.equal(sides.reduce(clipPolygon, [[east + margin / 4, south], [east + margin / 2, south], [east + margin / 2, north]]).length, 0)
 })

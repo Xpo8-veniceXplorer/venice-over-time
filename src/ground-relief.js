@@ -256,7 +256,7 @@ export function timberRise(/** @type {'flat' | 'ramped' | 'arched'} */ profile, 
  * Keep the part of a polygon where `distance` is at least zero.
  * @param {number[][]} polygon @param {(point: number[]) => number} distance
  */
-function clipPolygon(polygon, distance) {
+export function clipPolygon(polygon, distance) {
   const out = []
   for (let i = 0; i < polygon.length; i++) {
     const a = polygon[i]

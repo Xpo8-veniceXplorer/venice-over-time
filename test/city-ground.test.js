@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createPropertyExpression, latest } from '@maplibre/maplibre-gl-style-spec'
+import { createPropertyExpression, featureFilter, latest } from '@maplibre/maplibre-gl-style-spec'
 import { cityGroundImage, cityGroundMaterial, cityGroundPattern } from '../src/city-ground.js'
 import { cityStyle } from '../src/city-style.js'
 import { cityModelBounds } from '../src/lagoon-coverage.js'
@@ -85,11 +85,22 @@ test('no fill in any edition paints open ground in a flat colour', () => {
     for (const layer of style.layers) {
       // The context mask lies outside the city model.
       if (layer.type !== 'fill' || layer.id.startsWith('lagoon-context')) continue
+      // Bare ground under a translucent garden or plan, which then covers it.
+      if (layer.id.endsWith('-underfill')) {
+        const over = style.layers[ids.indexOf(layer.id) + 1]
+        assert.equal(over.id + '-underfill', layer.id, eraId)
+        assert.ok(over.paint['fill-opacity'] < 1, `${eraId} ${over.id}`)
+        assert.deepEqual(over.filter, layer.filter, `${eraId} ${over.id}`)
+        continue
+      }
       if (ids.indexOf(layer.id) > ids.indexOf('city-buildings')) continue
       const colour = layer.paint?.['fill-color']
       const colourExpression = createPropertyExpression(colour ?? '#000', latest.paint_fill['fill-color'])
       assert.equal(colourExpression.result, 'success', layer.id)
+      const drawn = featureFilter(layer.filter)
       for (const feature of sampleFeatures(colour)) {
+        // Only kinds the layer draws.
+        if (!drawn.filter({ zoom: 16 }, /** @type {any} */ (feature))) continue
         const { r, g, b } = colourExpression.value.evaluate({ zoom: 16 }, feature)
         const hex = '#' + [r, g, b].map(channel => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')
         if (!groundColours.includes(hex)) continue
