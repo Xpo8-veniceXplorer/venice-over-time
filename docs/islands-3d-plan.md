@@ -163,5 +163,5 @@ These allowances are rough. They are scaled from the [citywide table](citywide-3
 - **No survey from c. 1600 or c. 1729.** Both editions rest on block groups carried back at grade C. They will be the weakest island editions until a dated plan or view turns up.
 - **The woodcut at the horizon.** The woodcut's error at Murano is unmeasured, and Burano and Torcello are barely drawn. Fit Murano with its own held-out points. Farther out, build only the skyline the woodcut shows.
 - **Payload.** The growth in tiles and roofs is unmeasured. Measure it after wave 0c, before any modeling.
-- **c. 1600 is not an edition yet.** `editionIds` in [`scripts/research-directory.mjs`](../scripts/research-directory.mjs) has no c. 1600 id. Island work for c. 1600 waits on it.
+- **c. 1600 is an edition.** It stands between 1500 and c. 1729. Its five island areas are built back from c. 1729 by the city’s rule. Only Palazzo Giustinian at Murano and Burano’s bell tower take their 1500 state. [How the bake builds c. 1600](../research/notes/city/period-city-1600.md#how-the-bake-builds-it)
 - **Release definition.** The owner decides whether the islands join the citywide release or follow as a second release. This plan assumes a second release, so the city's release does not wait on the island archives.
