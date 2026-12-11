@@ -5,14 +5,14 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "A local history attributes the first Sacca Fisola reclamation to deposits shown on plans of 1839 and 1840, but those plans have not been identified or inspected. The 1846 and c. 1863 plans show no separate patch, so the limits of the deposits, and whether they were dry land, remain open.",
-      "it": "Una storia locale attribuisce il primo imbonimento di Sacca Fisola a depositi visibili su piante del 1839 e del 1840, che però non sono state identificate né esaminate. Le piante del 1846 e del 1863 circa non mostrano un’area separata: restano aperti i limiti dei depositi e se si trattasse di terra asciutta."
+      "en": "The account identifies two printed city plans of 1839 and 1840 without bibliographic details. The later BPL plates do not depict a detached island at that scale. The earlier deposits remain unidentified.",
+      "it": "Il resoconto indica due piante a stampa della città del 1839 e 1840 senza dati bibliografici. Nelle piante BPL più tarde non compare un’isola separata a quella scala. I depositi precedenti restano da identificare."
     },
     "settle": {
-      "en": "Identification and inspection of the 1839 and 1840 plans cited by Vianello.",
-      "it": "L’identificazione e l’esame delle piante del 1839 e del 1840 citate da Vianello."
+      "en": "Identify and inspect the two printed plans of 1839 and 1840 cited by Vianello.",
+      "it": "Identificare ed esaminare le due piante a stampa del 1839 e 1840 citate da Vianello."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-sacca-san-biagio-reclaimed",
@@ -20,14 +20,14 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "The reclamation of Sacca San Biagio is known only from the Ettling and Wagner & Debes plans, and Ettling’s survey date is unknown, so the works are dated only between the two depictions.",
-      "it": "L’imbonimento della sacca San Biagio è noto solo dalle piante di Ettling e di Wagner & Debes, e la data del rilievo di Ettling è ignota: i lavori sono quindi datati solo tra le due raffigurazioni."
+      "en": "The southern Sacca San Biagio first appears in the checked guidebook plates as a separate hatched patch. The date and stage of its reclamation remain open.",
+      "it": "La Sacca San Biagio meridionale compare per la prima volta nelle piante di guida esaminate come area tratteggiata separata. Data e fase dell’imbonimento restano aperte."
     },
     "settle": {
-      "en": "A dated works record or plan of the reclamation.",
-      "it": "Un documento o una pianta datati dei lavori di imbonimento."
+      "en": "A dated reclamation works record or plan identifying the southern Sacca San Biagio parcel.",
+      "it": "Un atto o una pianta dei lavori di imbonimento che identifichi l’area meridionale della Sacca San Biagio."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-sacca-san-biagio-1913",
@@ -35,14 +35,14 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "The 1913 Baedeker plan draws Sacca San Biagio in three pieces, and a local history reports a waste station and the Pastorino works on one islet from 1909. The dates of the cuts, the works parcel and the surveyed shape of the three pieces are unknown, and the division may be only a difference of depiction.",
-      "it": "La pianta Baedeker del 1913 disegna la sacca San Biagio in tre parti, e una storia locale segnala dal 1909 una stazione dei rifiuti e lo stabilimento Pastorino su uno degli isolotti. Non si conoscono le date dei tagli, il lotto dello stabilimento né la forma rilevata delle tre parti, e la divisione potrebbe essere solo un modo di rappresentarle."
+      "en": "The 1913 plate draws three forms where the earlier guide draws one. The Pastorino account names an islet but leaves its identity and the dates of the intervening cuts open.",
+      "it": "La pianta del 1913 disegna tre forme dove la guida precedente ne mostra una. Il resoconto su Pastorino cita un isolotto senza identificarlo e lascia aperte le date dei tagli intermedi."
     },
     "settle": {
-      "en": "A dated works plan or photograph of the islets.",
-      "it": "Una pianta dei lavori o una fotografia datate degli isolotti."
+      "en": "A dated works plan or photograph identifying the Pastorino island and the positions of the other islets.",
+      "it": "Una pianta di cantiere o una fotografia datata che individui l’isolotto Pastorino e la posizione degli altri."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-sacca-fisola-completed",
@@ -50,14 +50,14 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "Sacca Fisola’s completion as one island rests on Conoscere Venezia and the 1913 Baedeker plan, which give only a range, not the date of the works.",
-      "it": "Il completamento di Sacca Fisola come isola unica si fonda su Conoscere Venezia e sulla pianta Baedeker del 1913, che danno solo un intervallo e non la data dei lavori."
+      "en": "Both guidebook maps outline the main northern Fisola mass. The account places full reclamation after 1880 without dating the final works.",
+      "it": "Entrambe le piante delle guide mostrano il corpo principale della Fisola a nord. Il resoconto pone la bonifica completa dopo il 1880 senza datare le opere finali."
     },
     "settle": {
-      "en": "A dated works record or plan of the final reclamation.",
-      "it": "Un documento o una pianta datati dell’ultimo imbonimento."
+      "en": "A dated plan or acceptance record of the completed northern Sacca Fisola reclamation.",
+      "it": "Una pianta datata o un verbale di collaudo della bonifica conclusiva della Sacca Fisola settentrionale."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-sacca-fisola-housing-plans",
@@ -65,14 +65,14 @@
     "places": ["sacca-fisola"],
     "status": "source",
     "text": {
-      "en": "A local history dates the public housing on Sacca Fisola to 1960–74, and the August 1996 aerial bounds only the latest year. Primary IACP or municipal lot plans would date and place the individual buildings.",
-      "it": "Una storia locale data le case popolari di Sacca Fisola al 1960–74, e la foto aerea dell’agosto 1996 fissa solo il termine finale. Le planimetrie originali dei lotti dell’IACP o del Comune permetterebbero di datare e collocare i singoli edifici."
+      "en": "The local account distinguishes IACP and Comune housing totals. The 1984 ex-Fregnan papers concern later infill and do not date the original numbered lots.",
+      "it": "Il resoconto locale distingue i totali IACP e comunali. Le carte del 1984 dell’ex Fregnan riguardano interventi successivi e non datano i lotti originari numerati."
     },
     "settle": {
-      "en": "The IACP or municipal lot plans, with their dates.",
-      "it": "Le planimetrie datate dei lotti dell’IACP o del Comune."
+      "en": "Dated first-generation IACP or municipal parcel plans and their building completion schedules.",
+      "it": "Piante datate dei lotti IACP o comunali della prima fase, con elenchi di ultimazione dei fabbricati."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/city-sources.md", "research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-ex-fregnan-first-lot-archive",
@@ -256,14 +256,14 @@
     "areaEditions": ["giudecca/1846", "giudecca/c1863", "giudecca/c1886", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "The plan fits for the Giudecca extrapolate west to the sacche, which have no independent control points of the period, so the measured offsets give no bound there and the 3 m cadastral target remains open. On the 1846 plan the 30 m tolerance keeps modern outlines inside garden blocks narrower than about 60 m, and more controls would narrow it.",
-      "it": "Gli adattamenti delle piante per la Giudecca si estendono a ovest fino alle sacche, dove mancano punti di controllo indipendenti dell’epoca: lì gli scarti misurati non danno alcun limite e l’obiettivo catastale di 3 m resta aperto. Sulla pianta del 1846 la tolleranza di 30 m conserva le sagome moderne dentro isolati a giardino larghi meno di circa 60 m, e più punti di controllo la ridurrebbero."
+      "en": "The San Biagio mouth is visible on the period sheets as an adjacent control candidate. A point on the sacche themselves still lacks period survey coordinates, particularly for 1846.",
+      "it": "La bocca di San Biagio è leggibile nelle piante coeve come possibile controllo vicino. Mancano ancora punti rilevati all’epoca sulle sacche stesse, soprattutto per il 1846."
     },
     "settle": {
-      "en": "More period control points, above all at the sacche and on the 1846 plan.",
-      "it": "Più punti di controllo d’epoca, soprattutto sulle sacche e sulla pianta del 1846."
+      "en": "Independent contemporary control points on the sacche and a tighter set of holdouts on the 1846 plan.",
+      "it": "Punti di controllo coevi e indipendenti sulle sacche e verifiche locali più strette per la pianta del 1846."
     },
-    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city.md"]
+    "notes": ["research/notes/districts/giudecca.md", "research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-ughi-eastern-frontage",
@@ -299,14 +299,14 @@
     "areaEditions": ["giudecca/c1863", "giudecca/1913"],
     "status": "source",
     "text": {
-      "en": "Some Giudecca outlines lie off the plan sheets. Off Ettling’s sheet in c. 1863, an outline that a bracketing plan reads as kept stays unchecked, and off Baedeker’s in 1913, so does one that the c. 1886 plan reads as kept.",
-      "it": "Alcune sagome della Giudecca cadono fuori dai fogli delle piante. Fuori dal foglio di Ettling, nel 1863 circa, una sagoma che una pianta precedente o successiva legge come conservata resta non verificata, e lo stesso vale nel 1913, fuori dal foglio di Baedeker, per una sagoma che la pianta del 1886 circa legge come conservata."
+      "en": "The full frames distinguish visible western outlines from margins outside the engraving. The retained outlines beyond the c. 1863 and 1913 frames are still unchecked.",
+      "it": "I fotogrammi completi distinguono i contorni visibili a ovest dai margini esterni all’incisione. Restano da verificare le sagome conservate oltre le cornici del 1863 circa e del 1913."
     },
     "settle": {
-      "en": "A dated source that covers the island’s edges in each edition.",
-      "it": "Una fonte datata che copra i margini dell’isola in ciascuna edizione."
+      "en": "A dated source covering the particular off-sheet Giudecca reaches near each atlas edition.",
+      "it": "Una fonte datata che copra i settori della Giudecca fuori foglio in prossimità di ciascuna edizione."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-giudecca-sacche.md"]
   },
   {
     "id": "city-west-giudecca-1912-autochromes",
