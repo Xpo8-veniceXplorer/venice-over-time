@@ -1,0 +1,27 @@
+[
+  {
+    "path": "research/data/islands/lido-events.json",
+    "title": {
+      "en": "Lido: dated events and edition sources, 1500 to Today",
+      "it": "Lido: eventi datati e fonti per edizione, dal 1500 a oggi"
+    },
+    "summary": {
+      "en": "40 dated events on the Lido, from San Nicolò’s Romanesque church to the post-war building of the centre, each with a position, an OpenStreetMap feature where one stands, its sources and the grade of its date. It gives the best built-extent sources and grades for each edition from 1500 to Today, and ISTAT’s 2011 residential buildings by period of construction in four bands along the island. Its positions derive from OpenStreetMap, so it is under ODbL 1.0: © OpenStreetMap contributors.",
+      "it": "40 eventi datati sul Lido, dalla chiesa romanica di San Nicolò all’edificazione del centro nel dopoguerra, ciascuno con una posizione, l’elemento OpenStreetMap se esiste, le fonti e il grado della data. Indica per ogni edizione dal 1500 a oggi le fonti e i gradi migliori per l’estensione costruita, e gli edifici residenziali ISTAT 2011 per epoca di costruzione in quattro fasce lungo l’isola. Le sue posizioni derivano da OpenStreetMap, quindi è sotto ODbL 1.0: © OpenStreetMap contributors."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "places": [
+      "early-malamocco"
+    ],
+    "licence": "ODbL-1.0"
+  }
+]

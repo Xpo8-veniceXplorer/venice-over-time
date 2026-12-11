@@ -1,0 +1,1395 @@
+{
+  "area": "lido",
+  "title": {
+    "en": "Lido: dated events and edition sources, 1500 to Today",
+    "it": "Lido: eventi datati e fonti per edizione, dal 1500 a oggi"
+  },
+  "register": "research/notes/registers/islands-lido.md",
+  "checked": "2026-12-11",
+  "licence": "ODbL-1.0",
+  "credit": "© OpenStreetMap contributors",
+  "schema": {
+    "en": "Each event has an id, a bilingual label, a kind, the earliest and latest year of the change, a [lon, lat] position (locationApproximate when reasoned from a plan), the OpenStreetMap feature if one stands, the primary source, every source cited and the grade of its date. Positions, the Murazzi alignment and the osm ids come from the OpenStreetMap snapshot in public/modern/14, so the file is under ODbL 1.0: © OpenStreetMap contributors.",
+    "it": "Ogni evento ha un id, un’etichetta bilingue, un tipo, il primo e l’ultimo anno del cambiamento, una posizione [lon, lat] (locationApproximate quando è ragionata da una pianta), l’elemento OpenStreetMap se esiste ancora, la fonte principale, tutte le fonti citate e il grado della sua data. Le posizioni, il tracciato dei Murazzi e gli id osm vengono dall’estratto OpenStreetMap in public/modern/14, quindi il file è sotto ODbL 1.0: © OpenStreetMap contributors."
+  },
+  "events": [
+    {
+      "id": "san-nicolo-romanesque-church",
+      "label": {
+        "en": "San Nicolò al Lido, Romanesque church",
+        "it": "San Nicolò al Lido, chiesa romanica"
+      },
+      "kind": "church",
+      "earliest": 1053,
+      "latest": 1063,
+      "location": [
+        12.38153,
+        45.42792
+      ],
+      "primary": "https://doi.org/10.3280/oa-1430-c910",
+      "sources": [
+        "https://doi.org/10.3280/oa-1430-c910",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Benedictine foundation of 1053–1063, as the repo’s San Nicolò note records. Bernardello and Merlo find its medieval form unchanged in plan until the church of 1627–1628, which has its own footprint to the west. Parts of its south arcade survive in the monastery’s north wing. The position is the model origin of the c. 1200 and c. 1346 scene, which carries forward to 1500. San Nicolò is a detailed site, so none of its attributes may be D.",
+        "it": "La fondazione benedettina del 1053–1063, come registra la nota del repo su San Nicolò. Bernardello e Merlo ne trovano la pianta medievale immutata fino alla chiesa del 1627–1628, che ha una sua impronta a ovest. Parti della sua arcata sud sopravvivono nell’ala nord del monastero. La posizione è l’origine del modello della scena del 1200 e del 1346 circa, che si riporta al 1500. San Nicolò è un sito dettagliato, quindi nessun suo attributo può avere grado D."
+      }
+    },
+    {
+      "id": "malamocco-village",
+      "label": {
+        "en": "Malamocco village on the Lido",
+        "it": "Il paese di Malamocco sul Lido"
+      },
+      "kind": "settlement",
+      "earliest": 1100,
+      "latest": 1200,
+      "location": [
+        12.33841,
+        45.37197
+      ],
+      "osm": "node/3102683137",
+      "primary": "https://archive.org/details/northernitalyi00karl/page/412/mode/1up",
+      "sources": [
+        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up",
+        "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+        "https://phaidra.unipd.it/detail/o:329335"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The village replaced the old Metamauco, which Baedeker 1913 says the sea engulfed early in the twelfth century. Denaix draws it block by block in 1809–1811. Baedeker gives 3,000 inhabitants, a dilapidated Podestà’s palace and market gardens in 1913.",
+        "it": "Il paese sostituì l’antica Metamauco che, secondo Baedeker 1913, il mare inghiottì all’inizio del XII secolo. Denaix lo disegna isolato per isolato nel 1809–1811. Baedeker dà nel 1913 3.000 abitanti, un palazzo del Podestà in rovina e orti."
+      }
+    },
+    {
+      "id": "castel-vecchio",
+      "label": {
+        "en": "Castel Vecchio at the port of San Nicolò",
+        "it": "Castel Vecchio al porto di San Nicolò"
+      },
+      "kind": "fort",
+      "earliest": 1379,
+      "latest": 1404,
+      "location": [
+        12.3845,
+        45.429
+      ],
+      "locationApproximate": true,
+      "primary": "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bernardello and Merlo (p. 68) date the first true fortification of the Lido to after the War of Chioggia (1379): a square crenellated body with a central keep and crenellated corner towers. The Castel Novo was built in front of it in 1404–1410, which gives the latest year. Its position is not established, so its geometry is held. Position approximate, a locator at the later fort.",
+        "it": "Bernardello e Merlo (p. 68) datano la prima vera fortificazione del Lido a dopo la guerra di Chioggia (1379): un corpo quadrangolare merlato con un mastio al centro e torrioni merlati agli angoli. Il Castel Novo fu costruito davanti a esso nel 1404–1410, il che dà l’anno più tardo. La sua posizione non è accertata, quindi la sua geometria è sospesa. Posizione approssimata, un riferimento sul forte successivo."
+      }
+    },
+    {
+      "id": "jewish-cemetery",
+      "label": {
+        "en": "Jewish cemetery at San Nicolò",
+        "it": "Cimitero ebraico di San Nicolò"
+      },
+      "kind": "cemetery",
+      "earliest": 1386,
+      "latest": 1389,
+      "location": [
+        12.37841,
+        45.42468
+      ],
+      "osm": "way/132709536",
+      "primary": "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+        "https://phaidra.unipd.it/detail/o:329331",
+        "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Italian Wikipedia has the ground assigned in 1389, without a note. The commonly cited 1386 was not checked against a document. Bernardello and Merlo (p. 69) read Gallo’s drawing of 1559 as showing the “Luoco degli Ebrei”, a rectangular plot with a large house and tombstones. Denaix labels the “Cimitero degli Ebrei” in 1809–1811, and Murray describes its moss-grown, half-buried tombs in 1863. The opening of the newer Israelite cemetery to the south was not dated.",
+        "it": "Wikipedia in italiano fa assegnare il terreno nel 1389, senza nota. Il 1386 spesso citato non è stato verificato su un documento. Bernardello e Merlo (p. 69) leggono nel disegno di Gallo del 1559 il «Luoco degli Ebrei», un recinto rettangolare con una grande casa e lapidi. Denaix indica il «Cimitero degli Ebrei» nel 1809–1811 e Murray ne descrive nel 1863 le tombe coperte di muschio e semisepolte. L’apertura del nuovo cimitero israelitico a sud non è stata datata."
+      }
+    },
+    {
+      "id": "malamocco-church",
+      "label": {
+        "en": "Santa Maria Assunta, Malamocco",
+        "it": "Santa Maria Assunta, Malamocco"
+      },
+      "kind": "church",
+      "earliest": 1400,
+      "latest": 1499,
+      "location": [
+        12.33831,
+        45.37245
+      ],
+      "osm": "way/146081882",
+      "primary": "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://phaidra.unipd.it/detail/o:329335"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Italian Wikipedia says the church was built in the fifteenth century, without a note. OpenStreetMap tags it twelfth century. The dates conflict. Denaix draws the village around it in 1809–1811.",
+        "it": "Wikipedia in italiano dice la chiesa costruita nel XV secolo, senza nota. OpenStreetMap la data al XII secolo. Le date sono in conflitto. Denaix disegna il paese intorno a essa nel 1809–1811."
+      }
+    },
+    {
+      "id": "san-nicolo-west-dormitory",
+      "label": {
+        "en": "San Nicolò: western block extended as the dormitory",
+        "it": "San Nicolò: corpo occidentale ampliato a dormitorio"
+      },
+      "kind": "monastery",
+      "earliest": 1451,
+      "latest": 1496,
+      "location": [
+        12.3813,
+        45.4277
+      ],
+      "locationApproximate": true,
+      "primary": "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bernardello and Merlo (pp. 72–73) date the extension of the western block, with the dormitory and its first two-light windows on the south front, after the monastery joined the Congregation of Santa Giustina in 1451 and before the works of 1496. Its footprint is C from the surviving west wing. Position approximate, at the west wing.",
+        "it": "Bernardello e Merlo (pp. 72–73) datano l’ampliamento del corpo occidentale, con il dormitorio e le prime bifore sul fronte sud, dopo l’ingresso del monastero nella Congregazione di Santa Giustina nel 1451 e prima dei lavori del 1496. La sua impronta è C dall’ala ovest superstite. Posizione approssimata, sull’ala ovest."
+      }
+    },
+    {
+      "id": "san-nicolo-refectory",
+      "label": {
+        "en": "San Nicolò: refectory and kitchens begun",
+        "it": "San Nicolò: avvio del refettorio e delle cucine"
+      },
+      "kind": "monastery",
+      "earliest": 1496,
+      "latest": 1496,
+      "location": [
+        12.3818,
+        45.4276
+      ],
+      "locationApproximate": true,
+      "primary": "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A contract of 19 August 1496 began a refectory extending the eastern block south, and new kitchens (Bernardello and Merlo, p. 74, citing ASVe, San Nicolò di Lido, b. 4). When they were finished is not known, so they are held in 1500. Position approximate, at the east wing.",
+        "it": "Un contratto del 19 agosto 1496 avviò un refettorio che prolunga verso sud il corpo orientale, e nuove cucine (Bernardello e Merlo, p. 74, che citano ASVe, San Nicolò di Lido, b. 4). Non si sa quando furono finiti, quindi sono sospesi nel 1500. Posizione approssimata, sull’ala est."
+      }
+    },
+    {
+      "id": "santa-maria-elisabetta-church",
+      "label": {
+        "en": "Santa Maria Elisabetta",
+        "it": "Santa Maria Elisabetta"
+      },
+      "kind": "church",
+      "earliest": 1500,
+      "latest": 1627,
+      "location": [
+        12.36893,
+        45.41722
+      ],
+      "osm": "way/505603833",
+      "primary": "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://phaidra.unipd.it/detail/o:329332"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Italian Wikipedia says the church was founded in the sixteenth century and enlarged in 1627, and elsewhere calls it new in the seventeenth century, without notes. Denaix labels it in 1809–1811. Leave it out of 1500 unless a source dates it earlier.",
+        "it": "Wikipedia in italiano dice la chiesa fondata nel XVI secolo e ampliata nel 1627, e altrove la dice nuova nel Seicento, senza note. Denaix la indica nel 1809–1811. Lasciarla fuori dal 1500 salvo che una fonte la dati prima."
+      }
+    },
+    {
+      "id": "san-nicolo-cloister",
+      "label": {
+        "en": "San Nicolò: main cloister",
+        "it": "San Nicolò: chiostro principale"
+      },
+      "kind": "monastery",
+      "earliest": 1530,
+      "latest": 1530,
+      "location": [
+        12.3816,
+        45.4274
+      ],
+      "locationApproximate": true,
+      "primary": "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bernardello and Merlo (p. 75) date the building of the cloister, with most of its ground-floor columns, vaults and windows, to a contract of 1530. Absent in 1500, present in c. 1729. Position approximate.",
+        "it": "Bernardello e Merlo (p. 75) datano la costruzione del chiostro, con gran parte delle colonne, delle volte e delle finestre del piano terra, a un contratto del 1530. Assente nel 1500, presente nel 1729 circa. Posizione approssimata."
+      }
+    },
+    {
+      "id": "quartier-grande",
+      "label": {
+        "en": "San Nicolò: the quartier Grande barracks",
+        "it": "San Nicolò: la caserma del quartier Grande"
+      },
+      "kind": "barracks",
+      "earliest": 1591,
+      "latest": 1596,
+      "location": [
+        12.383,
+        45.4285
+      ],
+      "locationApproximate": true,
+      "primary": "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+      "sources": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bernardello and Merlo (p. 68, citing the Provveditori alle Fortezze through Paludet) date the barracks for some 2,000 soldiers, the “quartier Grande” or “palazzo de soldati”, to 1591–1596. Present in c. 1729. Its geometry is held until an open dated plan is found. Position approximate.",
+        "it": "Bernardello e Merlo (p. 68, che citano i Provveditori alle Fortezze tramite Paludet) datano al 1591–1596 la caserma per circa 2.000 soldati, il «quartier Grande» o «palazzo de soldati». Presente nel 1729 circa. La sua geometria è sospesa finché non si trova una pianta datata aperta. Posizione approssimata."
+      }
+    },
+    {
+      "id": "san-nicolo-church-1627",
+      "label": {
+        "en": "San Nicolò al Lido, the present church",
+        "it": "San Nicolò al Lido, la chiesa attuale"
+      },
+      "kind": "church",
+      "earliest": 1627,
+      "latest": 1628,
+      "location": [
+        12.38085,
+        45.42793
+      ],
+      "osm": "way/140950703",
+      "primary": "https://doi.org/10.3280/oa-1430-c910",
+      "sources": [
+        "https://doi.org/10.3280/oa-1430-c910",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+        "https://phaidra.unipd.it/detail/o:329331"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The seventeenth-century church, dated in the San Nicolò studies. Denaix draws it in 1809–1811 inside the fort’s enclosure, with its campanile.",
+        "it": "La chiesa del Seicento, datata negli studi su San Nicolò. Denaix la disegna nel 1809–1811 dentro il recinto del forte, con il campanile."
+      }
+    },
+    {
+      "id": "forte-alberoni",
+      "label": {
+        "en": "Forte Alberoni",
+        "it": "Forte Alberoni"
+      },
+      "kind": "fort",
+      "earliest": 1646,
+      "latest": 1726,
+      "location": [
+        12.3195,
+        45.344
+      ],
+      "locationApproximate": true,
+      "primary": "https://www.fortificazioni.net/forti/Alberoni.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://phaidra.unipd.it/detail/o:329334",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A commission of 1646 judged the forts of the Alberoni and San Pietro feasible. In 1726 Marshal Schulenburg proposed keeping only a redoubt and levelling the rest, so the fort stood by 1726 and stands in c. 1729. Italian Wikipedia dates it to 1700. Denaix shows its form in 1809–1811, at B for that date. Its earlier form is held. Position approximate, the golf course’s centre.",
+        "it": "Una commissione del 1646 giudicò fattibili i forti degli Alberoni e di San Pietro. Nel 1726 il maresciallo Schulenburg propose di tenerne solo un ridotto e spianare il resto, quindi il forte esisteva nel 1726 ed esiste nel 1729 circa. Wikipedia in italiano lo data al 1700. Denaix ne mostra la forma nel 1809–1811, con grado B per quella data. La forma precedente è sospesa. Posizione approssimata, il centro del campo da golf."
+      }
+    },
+    {
+      "id": "murazzi-lido",
+      "label": {
+        "en": "The Murazzi, Lido section",
+        "it": "I Murazzi, tratto del Lido"
+      },
+      "kind": "sea-wall",
+      "earliest": 1744,
+      "latest": 1782,
+      "location": [
+        12.3454,
+        45.375
+      ],
+      "locationApproximate": true,
+      "primary": "https://it.wikipedia.org/wiki/Murazzi_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Murazzi_(Venezia)",
+        "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+        "https://phaidra.unipd.it/detail/o:329335",
+        "https://phaidra.unipd.it/detail/o:329336"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An Istrian-stone sea wall about 5 km long from Ca’ Bianca to near the Alberoni, part of the works of 1744–1782 under Zendrini. D’Alpaos places a trial wall at the Capitello near the Malamocco inlet in 1738 and gives completion as 1785. The dates of the Lido section itself were not found. The alignment is provisional: the landward edge of today’s shore, sampled every 0.0015° of latitude from the OpenStreetMap snapshot and tested against its water polygons. It must be checked against Denaix’s sea embankment (sheets 33–34) and dated imagery.",
+        "it": "Una diga in pietra d’Istria lunga circa 5 km da Ca’ Bianca fin presso gli Alberoni, parte dei lavori del 1744–1782 sotto Zendrini. D’Alpaos colloca un murazzo sperimentale al Capitello presso la bocca di Malamocco nel 1738 e dà il completamento nel 1785. Le date del solo tratto del Lido non sono state trovate. Il tracciato è provvisorio: il margine verso terra della riva attuale, campionato ogni 0,0015° di latitudine dall’estratto OpenStreetMap e verificato sui suoi poligoni d’acqua. Va verificato sull’argine a mare di Denaix (fogli 33–34) e su immagini datate."
+      },
+      "alignment": [
+        [
+          12.3572,
+          45.392
+        ],
+        [
+          12.3559,
+          45.3905
+        ],
+        [
+          12.3549,
+          45.389
+        ],
+        [
+          12.3538,
+          45.3875
+        ],
+        [
+          12.3528,
+          45.386
+        ],
+        [
+          12.352,
+          45.3845
+        ],
+        [
+          12.3509,
+          45.383
+        ],
+        [
+          12.3499,
+          45.3815
+        ],
+        [
+          12.3491,
+          45.38
+        ],
+        [
+          12.3476,
+          45.3785
+        ],
+        [
+          12.3467,
+          45.377
+        ],
+        [
+          12.3458,
+          45.3755
+        ],
+        [
+          12.3448,
+          45.374
+        ],
+        [
+          12.3439,
+          45.3725
+        ],
+        [
+          12.3431,
+          45.371
+        ],
+        [
+          12.3419,
+          45.3695
+        ],
+        [
+          12.3408,
+          45.368
+        ],
+        [
+          12.3396,
+          45.3665
+        ],
+        [
+          12.3385,
+          45.365
+        ],
+        [
+          12.3373,
+          45.3635
+        ],
+        [
+          12.3361,
+          45.362
+        ],
+        [
+          12.3349,
+          45.3605
+        ],
+        [
+          12.3343,
+          45.359
+        ],
+        [
+          12.334,
+          45.3575
+        ]
+      ]
+    },
+    {
+      "id": "forte-san-nicolo-1811",
+      "label": {
+        "en": "Forte di San Nicolò in the form Denaix draws",
+        "it": "Il Forte di San Nicolò nella forma disegnata da Denaix"
+      },
+      "kind": "fort",
+      "earliest": null,
+      "latest": 1811,
+      "location": [
+        12.38449,
+        45.42904
+      ],
+      "osm": "relation/11786501",
+      "primary": "https://phaidra.unipd.it/detail/o:329331",
+      "sources": [
+        "https://phaidra.unipd.it/detail/o:329331",
+        "https://archive.org/details/italyhandbookfo35firgoog/page/283/mode/1up",
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Denaix’s sheet 29 draws, in 1809–1811, a large enclosure with tree-lined avenues, a barracks, a powder magazine, cisterns, a customs house, a timber store, guard posts and a stone jetty round the monastery. That depiction grades its form B for 1809–1811. When this form was built is not established: OpenStreetMap’s 1806 has no source. Earlier states are dated separately (the Castel Vecchio, a front requested in 1543, the barracks of 1591–1596) and their forms are held. Baedeker 1886 still names the fort as the defence of the north end.",
+        "it": "Il foglio 29 di Denaix disegna, nel 1809–1811, un grande recinto con viali alberati, una caserma, una polveriera, cisterne, una casa di finanza, un magazzino in legno, corpi di guardia e un molo in pietra intorno al monastero. Questa raffigurazione dà grado B alla sua forma per il 1809–1811. Non è accertato quando questa forma fu costruita: il 1806 di OpenStreetMap non ha fonte. Gli stati precedenti sono datati a parte (il Castel Vecchio, un fronte richiesto nel 1543, la caserma del 1591–1596) e le loro forme sono sospese. Baedeker 1886 nomina ancora il forte come difesa dell’estremità nord."
+      }
+    },
+    {
+      "id": "forte-quattro-fontane",
+      "label": {
+        "en": "Forte (batteria) Quattro Fontane",
+        "it": "Forte (batteria) Quattro Fontane"
+      },
+      "kind": "fort",
+      "earliest": null,
+      "latest": 1838,
+      "location": [
+        12.36752,
+        45.40664
+      ],
+      "locationApproximate": true,
+      "primary": "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A beach battery of several storeys with a water moat, “built before 1838”, shown on an Austrian plan. No source places its start, so the earliest year is left empty. Italian Wikipedia gives 1838. Baedeker 1913 calls it dismantled. It was demolished in 1934–1936 and its casemate kept under the Casinò. The position is the Casinò’s.",
+        "it": "Una batteria da spiaggia di più piani con fossato d’acqua, «costruita prima del 1838», riprodotta da una pianta austriaca. Nessuna fonte ne colloca l’inizio, quindi l’anno più antico resta vuoto. Wikipedia in italiano dà il 1838. Baedeker 1913 la dice smantellata. Fu demolita nel 1934–1936 e la sua casamatta conservata sotto il Casinò. La posizione è quella del Casinò."
+      }
+    },
+    {
+      "id": "malamocco-north-jetty",
+      "label": {
+        "en": "North jetty of the Malamocco inlet, at the Alberoni",
+        "it": "Molo nord della bocca di Malamocco, agli Alberoni"
+      },
+      "kind": "jetty",
+      "earliest": 1839,
+      "latest": 1845,
+      "location": [
+        12.329,
+        45.3425
+      ],
+      "locationApproximate": true,
+      "primary": "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+      "sources": [
+        "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "D’Alpaos shows the project map of 1839 and gives the jetty as finished in 1845. The south jetty, on the Pellestrina side outside this area, was finished in 1872, after the Prony commission’s project of 1806. Position approximate, at the jetty’s root.",
+        "it": "D’Alpaos riproduce la mappa di progetto del 1839 e dà il molo finito nel 1845. Il molo sud, dal lato di Pellestrina e fuori da quest’area, fu finito nel 1872, dopo il progetto della commissione Prony del 1806. Posizione approssimata, alla radice del molo."
+      }
+    },
+    {
+      "id": "forte-malamocco",
+      "label": {
+        "en": "Forte Malamocco",
+        "it": "Forte Malamocco"
+      },
+      "kind": "fort",
+      "earliest": null,
+      "latest": 1847,
+      "location": [
+        12.34198,
+        45.37165
+      ],
+      "osm": "node/2345312294",
+      "primary": "https://www.fortificazioni.net/forti/Malamocco.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/Malamocco.htm",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://phaidra.unipd.it/detail/o:329335"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Built by the Austrians “before 1847”, with a water moat and a loopholed wall facing the sea. No source places its start, so the earliest year is left empty. Its adaptation for a sanatorium began around 1924, and its entrance survives. Italian Wikipedia instead has it built in 1847 and demolished in 1924. Denaix shows an earlier “Fortino di Malamocco” on the shore north of the village in 1809–1811, whose date is not known.",
+        "it": "Costruito dagli austriaci «prima del 1847», con un fossato d’acqua e una cortina con feritoie verso il mare. Nessuna fonte ne colloca l’inizio, quindi l’anno più antico resta vuoto. Verso il 1924 iniziò il suo adattamento a sanatorio, e l’ingresso esiste ancora. Wikipedia in italiano invece lo dice costruito nel 1847 e demolito nel 1924. Denaix mostra nel 1809–1811 un più antico «Fortino di Malamocco» sulla riva a nord del paese, di data ignota."
+      }
+    },
+    {
+      "id": "batteria-rocchetta",
+      "label": {
+        "en": "Batteria Rocchetta, Alberoni",
+        "it": "Batteria Rocchetta, Alberoni"
+      },
+      "kind": "fort",
+      "earliest": 1849,
+      "latest": 1850,
+      "location": [
+        12.31309,
+        45.34036
+      ],
+      "osm": "way/286787461",
+      "primary": "https://www.fortificazioni.net/batterie/Rocchetta.htm",
+      "sources": [
+        "https://www.fortificazioni.net/batterie/Rocchetta.htm"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Studied in 1845–1847 and built by the Austrians in 1849–1850 south of the old Forte Alberoni: an open battery with a straight face and a moat 10–14 m wide.",
+        "it": "Studiata nel 1845–1847 e costruita dagli austriaci nel 1849–1850 a sud del vecchio Forte Alberoni: una batteria aperta a faccia diritta con un fossato largo 10–14 m."
+      }
+    },
+    {
+      "id": "bathing-establishment-1857",
+      "label": {
+        "en": "Fisola’s wooden bathing establishment",
+        "it": "Lo stabilimento balneare in legno di Fisola"
+      },
+      "kind": "bathing",
+      "earliest": 1857,
+      "latest": 1857,
+      "location": [
+        12.377,
+        45.415
+      ],
+      "locationApproximate": true,
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wooden cabins on piles over the beach, built by Giovanni Busetto, known as Fisola, from a design of 1852. The Gazzetta di Venezia described it on 18 July 1857. It closed in 1859 for the war. Murray attests bathing on the Lido in 1863, not the structure. No source places it on a plan, so its geometry is held. The position is a locator at the sea end of the Gran Viale, approximate.",
+        "it": "Camerini in legno su palafitte sopra la spiaggia, costruiti da Giovanni Busetto detto Fisola su un progetto del 1852. La Gazzetta di Venezia lo descrisse il 18 luglio 1857. Chiuse nel 1859 per la guerra. Murray attesta i bagni al Lido nel 1863, non la struttura. Nessuna fonte lo colloca su una pianta, quindi la sua geometria è sospesa. La posizione è un riferimento in fondo al Gran Viale verso il mare, approssimata."
+      }
+    },
+    {
+      "id": "bathing-establishment-1867",
+      "label": {
+        "en": "Bathing establishment rebuilt and enlarged",
+        "it": "Stabilimento balneare ricostruito e ampliato"
+      },
+      "kind": "bathing",
+      "earliest": 1867,
+      "latest": 1868,
+      "location": [
+        12.377,
+        45.415
+      ],
+      "locationApproximate": true,
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://archive.org/details/italyhandbookfo35firgoog/page/234/mode/1up",
+        "https://archive.org/details/p1italyhandbookf00karl/page/233/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Rebuilt from 1867 with 108 cabins, described by a poster of 25 June 1868. The Società Civile Bagni Lido took it over in 1872, and by 1883 it had 600 cabins. Baedeker 1886 describes the baths with a café-restaurant and an open-air theatre. Chalets are first attested in Baedeker 1889, among the guides consulted. Its footprint before the 1913 plan is held, because the Stabilimento was enlarged in 1908. The position is a locator, approximate.",
+        "it": "Ricostruito dal 1867 con 108 camerini, descritto da un manifesto del 25 giugno 1868. La Società Civile Bagni Lido lo rilevò nel 1872 e nel 1883 contava 600 camerini. Baedeker 1886 descrive i bagni con un caffè-ristorante e un teatro all’aperto. Gli chalet sono attestati per la prima volta in Baedeker 1889, tra le guide consultate. La sua impronta prima della pianta del 1913 è sospesa, perché lo Stabilimento fu ampliato nel 1908. La posizione è un riferimento, approssimato."
+      }
+    },
+    {
+      "id": "ospizio-marino-quattro-fontane",
+      "label": {
+        "en": "Ospizio Marino Veneto at Quattro Fontane",
+        "it": "Ospizio Marino Veneto alle Quattro Fontane"
+      },
+      "kind": "hospital",
+      "earliest": 1868,
+      "latest": 1869,
+      "location": [
+        12.3705,
+        45.4095
+      ],
+      "locationApproximate": true,
+      "primary": "https://timermagazine.press/2018/04/27/mare-e-salute-al-lido-di-venezia-fortuna-e-tramonto-delle-terapie-naturali/",
+      "sources": [
+        "https://timermagazine.press/2018/04/27/mare-e-salute-al-lido-di-venezia-fortuna-e-tramonto-delle-terapie-naturali/",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Opened for scrofulous children at Quattro Fontane in 1868 (Vanzan Marchini) or 1869 (Nicoletto). Neither Baedeker of 1886 nor of 1889 mentions it. Baedeker 1913 draws it as the Colonia Bagni Marini between the public gardens and the shore. Presence in c. 1886 is C from the founding histories. Its c. 1886 footprint is held. The position is a locator, approximate, from the 1913 plan.",
+        "it": "Aperto per i bambini scrofolosi alle Quattro Fontane nel 1868 (Vanzan Marchini) o nel 1869 (Nicoletto). Né Baedeker 1886 né Baedeker 1889 lo nominano. Baedeker 1913 lo disegna come Colonia Bagni Marini tra i giardini pubblici e la riva. La presenza nel 1886 circa è C dalle storie della fondazione. La sua impronta nel 1886 circa è sospesa. La posizione è un riferimento, approssimato, dalla pianta del 1913."
+      }
+    },
+    {
+      "id": "santa-maria-elisabetta-landing",
+      "label": {
+        "en": "Steamer landing at Santa Maria Elisabetta",
+        "it": "Approdo dei vaporetti a Santa Maria Elisabetta"
+      },
+      "kind": "landing",
+      "earliest": 1872,
+      "latest": 1886,
+      "location": [
+        12.3697,
+        45.418
+      ],
+      "locationApproximate": true,
+      "primary": "https://archive.org/details/italyhandbookfo35firgoog/page/234/mode/1up",
+      "sources": [
+        "https://archive.org/details/italyhandbookfo35firgoog/page/234/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Italian Wikipedia dates the steamer link to 1872, without a note. Baedeker 1886 describes the landing with a café and a tram to the baths, and Baedeker 1913 draws the landings beside the church. The landing’s 1913 geometry is to be drawn from the 1913 plan; its c. 1886 geometry is held. The position is a modern locator on the riva, approximate. Today’s ferry berths are modern pontoons in the water.",
+        "it": "Wikipedia in italiano data al 1872 il collegamento con i vaporetti, senza nota. Baedeker 1886 descrive l’approdo con un caffè e un tram per i bagni, e Baedeker 1913 disegna gli approdi accanto alla chiesa. La geometria dell’approdo nel 1913 va disegnata dalla pianta del 1913; quella del 1886 circa è sospesa. La posizione è un riferimento moderno sulla riva, approssimato. Gli imbarcaderi attuali sono pontoni moderni in acqua."
+      }
+    },
+    {
+      "id": "lido-inlet-south-jetty",
+      "label": {
+        "en": "San Nicolò jetty of the Lido inlet",
+        "it": "Molo di San Nicolò della bocca di Lido"
+      },
+      "kind": "jetty",
+      "earliest": 1878,
+      "latest": 1901,
+      "location": [
+        12.3925,
+        45.4255
+      ],
+      "locationApproximate": true,
+      "primary": "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg",
+      "sources": [
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg",
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg",
+        "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+        "https://archive.org/details/northernitalyi00karl/page/416/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The map labelled “1878 – Marcon” on the MOSE site shows the inlet without jetties. The one labelled “1897–1901 – Magistrato” shows the San Nicolò jetty running out from the north end of the Lido, beside the north jetty from Punta Sabbioni, outside this area. D’Alpaos gives the jetties as finished in 1892, and Baedeker 1913 dates one mole to 1894, without saying which. The start of this arm is not known, so its c. 1886 extent is held. Position approximate, at the jetty’s root.",
+        "it": "La mappa con l’etichetta «1878 – Marcon» sul sito del MOSE mostra la bocca senza moli. Quella con l’etichetta «1897–1901 – Magistrato» mostra il molo di San Nicolò in uscita dall’estremità nord del Lido, accanto al molo nord da Punta Sabbioni, fuori da quest’area. D’Alpaos dà i moli finiti nel 1892 e Baedeker 1913 data un molo al 1894, senza dire quale. L’inizio di questo braccio non è noto, quindi la sua estensione nel 1886 circa è sospesa. Posizione approssimata, alla radice del molo."
+      }
+    },
+    {
+      "id": "des-bains-built",
+      "label": {
+        "en": "Grand Hotel des Bains built",
+        "it": "Costruzione del Grand Hotel des Bains"
+      },
+      "kind": "hotel",
+      "earliest": 1899,
+      "latest": 1900,
+      "location": [
+        12.37457,
+        45.4136
+      ],
+      "osm": "way/141979787",
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://web.archive.org/web/20251215150511/http://www2.comune.venezia.it/lidoliberty/scheda/087.htm",
+        "https://archive.org/details/northernitalyi00karl/page/341/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Built in 1899–1900 by Emilio Pellesina and Francesco and Raffaello Marsich and opened on 5 July 1900. The Comune’s survey gives Francesco Marsich and 1900. Baedeker 1913 lists 500 beds and a park and draws it as hotel b.",
+        "it": "Costruito nel 1899–1900 da Emilio Pellesina e da Francesco e Raffaello Marsich e inaugurato il 5 luglio 1900. Il censimento comunale indica Francesco Marsich e il 1900. Baedeker 1913 elenca 500 letti e un parco e lo disegna come albergo b."
+      }
+    },
+    {
+      "id": "villa-quarter-1900-1913",
+      "label": {
+        "en": "First villa quarter",
+        "it": "Primo quartiere di ville"
+      },
+      "kind": "residential-growth",
+      "earliest": 1900,
+      "latest": 1913,
+      "location": [
+        12.372,
+        45.415
+      ],
+      "locationApproximate": true,
+      "primary": "https://web.archive.org/web/20251118080134/http://www2.comune.venezia.it/lidoliberty/elenco.htm",
+      "sources": [
+        "https://web.archive.org/web/20251118080134/http://www2.comune.venezia.it/lidoliberty/elenco.htm",
+        "https://web.archive.org/web/20251215150511/http://www2.comune.venezia.it/lidoliberty/scheda/087.htm",
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Of the 60 records of the Comune’s survey read, 11 give years from 1900 to 1913, in the streets between the Gran Viale and the Riviera San Nicolò and along the Lungomare. Baedeker’s 1913 plan draws scattered built plots there. A villa is kept in 1913 only with a year or a plan that supports it. The ISTAT pre-1919 count is a check. Position approximate, the quarter’s centre.",
+        "it": "Delle 60 schede del censimento comunale lette, 11 danno anni dal 1900 al 1913, nelle strade tra il Gran Viale e la Riviera San Nicolò e lungo il Lungomare. La pianta di Baedeker del 1913 vi disegna lotti costruiti sparsi. Una villa resta nel 1913 solo con un anno o una pianta che la sostenga. Il conteggio ISTAT anteriore al 1919 serve da controllo. Posizione approssimata, il centro del quartiere."
+      }
+    },
+    {
+      "id": "des-bains-enlarged",
+      "label": {
+        "en": "Grand Hotel des Bains enlarged",
+        "it": "Ampliamento del Grand Hotel des Bains"
+      },
+      "kind": "hotel",
+      "earliest": 1905,
+      "latest": 1906,
+      "location": [
+        12.37457,
+        45.4136
+      ],
+      "osm": "way/141979787",
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A detached villa was joined to the original central block in 1905–1906.",
+        "it": "Nel 1905–1906 un villino esterno fu unito al corpo centrale originario."
+      }
+    },
+    {
+      "id": "hungaria",
+      "label": {
+        "en": "Grand Hotel Ausonia & Hungaria",
+        "it": "Grand Hotel Ausonia & Hungaria"
+      },
+      "kind": "hotel",
+      "earliest": 1905,
+      "latest": 1907,
+      "location": [
+        12.37163,
+        45.4157
+      ],
+      "osm": "node/2527603241",
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://archive.org/details/northernitalyi00karl/page/341/mode/1up",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Designed in 1905 by Nicolò Piamonte and opened in 1907. The Gazzettino of 19 March 1906 describes 130 rooms on five floors, and the Comune objected to its height of about 20 m. Its majolica front dates from 1913–1916 (Wikipedia) or 1914–1916 (Nicoletto). Baedeker 1913 lists it with 170 beds.",
+        "it": "Progettato nel 1905 da Nicolò Piamonte e inaugurato nel 1907. Il Gazzettino del 19 marzo 1906 descrive 130 ambienti su cinque piani, e il Comune si oppose alla sua altezza di circa 20 m. La facciata in maiolica è del 1913–1916 (Wikipedia) o del 1914–1916 (Nicoletto). Baedeker 1913 lo elenca con 170 letti."
+      }
+    },
+    {
+      "id": "excelsior",
+      "label": {
+        "en": "Excelsior Palace",
+        "it": "Excelsior Palace"
+      },
+      "kind": "hotel",
+      "earliest": 1907,
+      "latest": 1908,
+      "location": [
+        12.36629,
+        45.40384
+      ],
+      "osm": "way/60996087",
+      "primary": "https://archive.org/details/northernitalyi00karl/page/341/mode/1up",
+      "sources": [
+        "https://archive.org/details/northernitalyi00karl/page/341/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Baedeker 1913: “erected in 1907–8 in the Moorish-Venetian style by Giov. Sardi”, with a view-tower and 500 beds, and drawn as hotel a, with its own bathing establishment separate from the Stabilimento dei Bagni. Nicoletto has it planned from the winter of 1905 and opened on 21 July 1908, from the Gazzetta di Venezia of that day.",
+        "it": "Baedeker 1913: «costruito nel 1907–8 in stile moresco-veneziano da Giov. Sardi», con una torre panoramica e 500 letti, e disegnato come albergo a, con un proprio stabilimento balneare distinto dallo Stabilimento dei Bagni. Per Nicoletto fu progettato dall’inverno 1905 e inaugurato il 21 luglio 1908, secondo la Gazzetta di Venezia di quel giorno."
+      }
+    },
+    {
+      "id": "stabilimento-enlarged-1908",
+      "label": {
+        "en": "Stabilimento dei Bagni enlarged",
+        "it": "Stabilimento dei Bagni ampliato"
+      },
+      "kind": "bathing",
+      "earliest": 1908,
+      "latest": 1908,
+      "location": [
+        12.377,
+        45.415
+      ],
+      "locationApproximate": true,
+      "primary": "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+      "sources": [
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Baedeker 1913 says the Stabilimento dei Bagni on the Gran Viale a Mare was “enlarged in 1908”, and its plan draws it with the post office beside it. It is separate from the Excelsior’s baths. Position approximate.",
+        "it": "Baedeker 1913 dice lo Stabilimento dei Bagni sul Gran Viale a Mare «ampliato nel 1908», e la sua pianta lo disegna con la posta accanto. È distinto dai bagni dell’Excelsior. Posizione approssimata."
+      }
+    },
+    {
+      "id": "airfield",
+      "label": {
+        "en": "Airfield at San Nicolò",
+        "it": "Campo d’aviazione di San Nicolò"
+      },
+      "kind": "airfield",
+      "earliest": 1915,
+      "latest": 1915,
+      "location": [
+        12.38875,
+        45.42907
+      ],
+      "osm": "way/58998838",
+      "primary": "https://www.veniceairportlido.com/storia",
+      "sources": [
+        "https://www.veniceairportlido.com/storia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Military origins in 1915; the first Italian scheduled civil flight left from it in 1926. A search summary placed it on the fort’s parade ground, but the airport’s page does not say so.",
+        "it": "Origini militari nel 1915; nel 1926 vi partì il primo volo civile di linea italiano. Una sintesi di ricerca lo poneva sulla piazza d’armi del forte, ma la pagina dell’aeroporto non lo dice."
+      }
+    },
+    {
+      "id": "villa-quarter-1919-1945",
+      "label": {
+        "en": "Second villa quarter",
+        "it": "Secondo quartiere di ville"
+      },
+      "kind": "residential-growth",
+      "earliest": 1919,
+      "latest": 1945,
+      "location": [
+        12.37,
+        45.412
+      ],
+      "locationApproximate": true,
+      "primary": "https://web.archive.org/web/20251118080134/http://www2.comune.venezia.it/lidoliberty/elenco.htm",
+      "sources": [
+        "https://web.archive.org/web/20251118080134/http://www2.comune.venezia.it/lidoliberty/elenco.htm",
+        "https://web.archive.org/web/20251210075015/http://www2.comune.venezia.it/lidoliberty/scheda/019.htm",
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+        "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "16 of the 60 survey records read give years from 1919 to 1931, and six more cite only the Italian cadastre of 1926–1945. In 2011, 421 residential buildings on the Lido declared 1919–1945, 300 of them in the north band. Position approximate.",
+        "it": "16 delle 60 schede del censimento lette danno anni dal 1919 al 1931, e altre sei citano solo il catasto italiano del 1926–1945. Nel 2011, 421 edifici residenziali del Lido dichiaravano il 1919–1945, 300 dei quali nella fascia nord. Posizione approssimata."
+      }
+    },
+    {
+      "id": "ospedale-al-mare",
+      "label": {
+        "en": "Ospizio Marino moved to the Favorita, then Ospedale al Mare",
+        "it": "L’Ospizio Marino trasferito alla Favorita, poi Ospedale al Mare"
+      },
+      "kind": "hospital",
+      "earliest": 1921,
+      "latest": 1933,
+      "location": [
+        12.38,
+        45.419
+      ],
+      "locationApproximate": true,
+      "primary": "https://timermagazine.press/2018/04/27/mare-e-salute-al-lido-di-venezia-fortuna-e-tramonto-delle-terapie-naturali/",
+      "sources": [
+        "https://timermagazine.press/2018/04/27/mare-e-salute-al-lido-di-venezia-fortuna-e-tramonto-delle-terapie-naturali/",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Ospizio moved in 1921 to a large plot by the sea at the Favorita and became the Ospedale al Mare in 1933. Italian Wikipedia gives a 55,000 m² complex inaugurated in 1933 and closed in 2006. The pavilions’ dates were not found. Position approximate.",
+        "it": "L’Ospizio si trasferì nel 1921 in un’ampia area sul mare alla Favorita e divenne Ospedale al Mare nel 1933. Wikipedia in italiano dà un complesso di 55.000 m² inaugurato nel 1933 e chiuso nel 2006. Le date dei padiglioni non sono state trovate. Posizione approssimata."
+      }
+    },
+    {
+      "id": "des-bains-rebuilt",
+      "label": {
+        "en": "Grand Hotel des Bains rebuilt after the 1916 damage",
+        "it": "Ricostruzione del Grand Hotel des Bains dopo i danni del 1916"
+      },
+      "kind": "hotel",
+      "earliest": 1924,
+      "latest": 1926,
+      "location": [
+        12.37457,
+        45.4136
+      ],
+      "osm": "way/141979787",
+      "primary": "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+      "sources": [
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 1916 the central roof collapsed and the south wing was destroyed. Giovanni Sicher gave the hotel its present form in 1924–1926, with the clock and the tunnel to the beach in 1926. The thesis describes a central block of six storeys and wings of five, without dating that description.",
+        "it": "Nel 1916 crollò il tetto centrale e fu distrutta l’ala sud. Giovanni Sicher diede all’albergo la forma attuale nel 1924–1926, con l’orologio e il tunnel verso la spiaggia nel 1926. La tesi descrive un corpo centrale di sei piani e ali di cinque, senza datare la descrizione."
+      }
+    },
+    {
+      "id": "airport-terminal",
+      "label": {
+        "en": "Airport terminal by Mario Emmer",
+        "it": "Aerostazione di Mario Emmer"
+      },
+      "kind": "airfield",
+      "earliest": 1926,
+      "latest": 1935,
+      "location": [
+        12.3822,
+        45.42618
+      ],
+      "osm": "way/140950525",
+      "primary": "https://www.veniceairportlido.com/storia",
+      "sources": [
+        "https://www.veniceairportlido.com/storia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Works from 1926, by the airport’s account; inaugurated on 4 February 1935, or in March 1935 by other sources.",
+        "it": "Lavori dal 1926, secondo l’aeroporto; inaugurata il 4 febbraio 1935, o nel marzo 1935 secondo altre fonti."
+      }
+    },
+    {
+      "id": "golf-alberoni",
+      "label": {
+        "en": "Golf course on the Alberoni fort",
+        "it": "Campo da golf sul forte degli Alberoni"
+      },
+      "kind": "leisure",
+      "earliest": 1928,
+      "latest": 1951,
+      "location": [
+        12.31943,
+        45.34407
+      ],
+      "osm": "way/38754320",
+      "primary": "https://www.fortificazioni.net/forti/Alberoni.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Italian Wikipedia: founded in 1928 with 18 holes, on part of the Alberoni fort (note 4). fortificazioni.net: the fort was in concession to CIGA from 1928 and partly a golf club from 1951. The dates conflict.",
+        "it": "Wikipedia in italiano: nato nel 1928 con 18 buche, su una parte del forte degli Alberoni (nota 4). fortificazioni.net: il forte fu in concessione alla CIGA dal 1928 e in parte campo da golf dal 1951. Le date sono in conflitto."
+      }
+    },
+    {
+      "id": "casino",
+      "label": {
+        "en": "Palazzo del Casinò on the Quattro Fontane battery",
+        "it": "Palazzo del Casinò sulla batteria delle Quattro Fontane"
+      },
+      "kind": "public-building",
+      "earliest": 1934,
+      "latest": 1938,
+      "location": [
+        12.36752,
+        45.40664
+      ],
+      "osm": "way/141987773",
+      "primary": "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+      "sources": [
+        "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The battery was demolished in 1934–1936 and Eugenio Miozzi’s Casinò, finished in 1938, kept its casemate as the foundation of the seaward wing. Italian Wikipedia gives 1936 for the demolition and says the Casinò was the summer seat until the late 1990s.",
+        "it": "La batteria fu demolita nel 1934–1936 e il Casinò di Eugenio Miozzi, finito nel 1938, ne conservò la casamatta come fondazione dell’ala verso il mare. Wikipedia in italiano dà il 1936 per la demolizione e dice che il Casinò fu sede estiva fino alla fine degli anni Novanta."
+      }
+    },
+    {
+      "id": "palazzo-del-cinema",
+      "label": {
+        "en": "Palazzo del Cinema",
+        "it": "Palazzo del Cinema"
+      },
+      "kind": "public-building",
+      "earliest": 1937,
+      "latest": 1937,
+      "location": [
+        12.36708,
+        45.40589
+      ],
+      "osm": "node/4952628121",
+      "primary": "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500266691",
+      "sources": [
+        "https://catalogo.beniculturali.it/detail/ArchitecturalOrLandscapeHeritage/0500266691",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Catalogo generale record dates it 1937 and gives the design to Luigi Quagliata. Later additions were not dated.",
+        "it": "La scheda del Catalogo generale lo data al 1937 e attribuisce il progetto a Luigi Quagliata. Le aggiunte successive non sono state datate."
+      }
+    },
+    {
+      "id": "growth-1946-1970",
+      "label": {
+        "en": "The centre and the Alberoni built up",
+        "it": "Edificazione del centro e degli Alberoni"
+      },
+      "kind": "residential-growth",
+      "earliest": 1946,
+      "latest": 1970,
+      "location": [
+        12.3585,
+        45.3965
+      ],
+      "locationApproximate": true,
+      "primary": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+      "sources": [
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+        "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 2011, 839 residential buildings on the Lido declared 1946–1970. They make up 330 of the 536 in the centre band, from Quattro Fontane to Ca’ Bianca, and 70 of the 129 at the Alberoni. The counts are a check on the stock, not dates for single buildings. Position approximate, in the centre band.",
+        "it": "Nel 2011, 839 edifici residenziali del Lido dichiaravano il 1946–1970. Sono 330 dei 536 della fascia centrale, dalle Quattro Fontane a Ca’ Bianca, e 70 dei 129 degli Alberoni. I conteggi sono un controllo sul patrimonio, non date per i singoli edifici. Posizione approssimata, nella fascia centrale."
+      }
+    },
+    {
+      "id": "growth-1971-1990",
+      "label": {
+        "en": "Late infill, mainly at Malamocco",
+        "it": "Completamenti tardi, soprattutto a Malamocco"
+      },
+      "kind": "residential-growth",
+      "earliest": 1971,
+      "latest": 1990,
+      "location": [
+        12.34,
+        45.372
+      ],
+      "locationApproximate": true,
+      "primary": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+      "sources": [
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+        "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In 2011, 310 residential buildings on the Lido declared 1971–1990, 120 of them at Malamocco. Only 44 declared a date after 1990. Position approximate, Malamocco.",
+        "it": "Nel 2011, 310 edifici residenziali del Lido dichiaravano il 1971–1990, 120 dei quali a Malamocco. Solo 44 dichiaravano una data posteriore al 1990. Posizione approssimata, Malamocco."
+      }
+    },
+    {
+      "id": "mose-inlet-works",
+      "label": {
+        "en": "MOSE works at the Lido and Malamocco inlets",
+        "it": "Opere del MOSE alle bocche di Lido e di Malamocco"
+      },
+      "kind": "jetty",
+      "earliest": 2003,
+      "latest": 2026,
+      "location": [
+        12.3925,
+        45.4255
+      ],
+      "locationApproximate": true,
+      "primary": "https://mosevenezia.eu/cronologia/",
+      "sources": [
+        "https://mosevenezia.eu/cronologia/",
+        "https://mosevenezia.eu/bocca-di-lido/",
+        "https://mosevenezia.eu/bocca-di-malamocco/"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The works began officially on 14 May 2003. At the Lido inlet the existing San Nicolò jetty was widened, and a 9 ha island, a refuge harbour and a curved outer breakwater of about 1 km were added. At the Malamocco inlet the additions are a lock on the Pellestrina side, a curved outer breakwater of 1,280 m and a temporary construction peninsula. The pages give no completion dates. The permanent works stand Today. The construction peninsula was temporary, so its Today geometry is held until dated imagery shows its current extent. 1997 keeps the jetties of the 1994 and 1999 frames. Position approximate, at the San Nicolò jetty’s root.",
+        "it": "I lavori iniziarono ufficialmente il 14 maggio 2003. Alla bocca di Lido fu ampliato il molo esistente di San Nicolò e furono aggiunti un’isola di 9 ettari, un porto rifugio e una scogliera curvilinea esterna di circa 1 km. Alla bocca di Malamocco sono stati aggiunti una conca sul lato di Pellestrina, una scogliera curvilinea esterna di 1.280 m e una penisola provvisoria di cantiere. Le pagine non danno date di completamento. Le opere permanenti esistono oggi. La penisola di cantiere era provvisoria, quindi la sua geometria attuale è sospesa finché immagini datate non ne mostrano l’estensione attuale. Il 1997 conserva i moli dei fotogrammi del 1994 e del 1999. Posizione approssimata, alla radice del molo di San Nicolò."
+      }
+    }
+  ],
+  "editions": {
+    "1500": {
+      "builtExtent": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+        "https://doi.org/10.3280/oa-1430-c910",
+        "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grades": {
+        "footprint": "C for San Nicolò’s church and its eastern and western blocks, Malamocco and the cemetery ground; held elsewhere",
+        "height": "C at San Nicolò, a detailed site that allows no D; D only for ordinary village houses",
+        "roof": "C at San Nicolò, where the c. 1346 model’s D covering must be raised or held",
+        "ground": "held at San Nicolò: the c. 1346 model’s ground patch (D footprint, height and appearance) is not carried forward"
+      },
+      "note": {
+        "en": "San Nicolò is a detailed site: the Romanesque church from the c. 1346 model, with the eastern block and the western dormitory block. The refectory begun in 1496, the cloister, the Council of Ten’s house, the walls and the campanile are held. The Castel Vecchio is present but its geometry is held. The c. 1346 model’s ground patch is not carried forward, and the 1500 ground needs its own evidence. Malamocco village and church and the Jewish cemetery’s ground stand among fields. No dated depiction was read.",
+        "it": "San Nicolò è un sito dettagliato: la chiesa romanica dal modello del 1346 circa, con il corpo orientale e il corpo occidentale del dormitorio. Il refettorio avviato nel 1496, il chiostro, la casa del Consiglio dei dieci, le mura e il campanile sono sospesi. Il Castel Vecchio è presente ma la sua geometria è sospesa. L’area di terreno del modello del 1346 circa non si riporta avanti, e il terreno del 1500 richiede prove proprie. Il paese e la chiesa di Malamocco e il terreno del cimitero ebraico stanno tra i campi. Non è stata letta alcuna raffigurazione datata."
+      }
+    },
+    "c1729": {
+      "builtExtent": [
+        "https://ateneoveneto.org/wp-content/uploads/2023/06/Ateneo_Veneto_3_CCVIII_20_2_Bernardello-Merlo.pdf",
+        "https://doi.org/10.3280/oa-1430-c910",
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://www.treccani.it/enciclopedia/malamocco_%28Enciclopedia-Italiana%29/",
+        "https://it.wikipedia.org/wiki/Lido_di_Venezia"
+      ],
+      "grades": {
+        "footprint": "C block groups only where dated evidence supports persistence to c. 1729: San Nicolò’s 1627–1628 church and the monastery wings dated before 1729, Malamocco’s village core and church, Santa Maria Elisabetta and the Jewish cemetery’s ground; held elsewhere",
+        "height": "C; D for ordinary houses where nothing more is known"
+      },
+      "note": {
+        "en": "Denaix establishes presence only in 1809–1811, so it does not carry the 1846 stock back. Draw C block groups where dated evidence supports persistence to c. 1729, each with its reason, and hold the rest: the scattered farmhouses, the barracks of 1591–1596 and the Forte Alberoni, which stood by 1726 but whose form is undrawn before Denaix. No Austrian sheet is used.",
+        "it": "Denaix attesta la presenza solo nel 1809–1811, quindi non riporta indietro il patrimonio del 1846. Disegnare gruppi di isolati con grado C dove prove datate sostengono la persistenza fino al 1729 circa, ciascuno con la sua ragione, e sospendere il resto: le case rurali sparse, la caserma del 1591–1596 e il Forte Alberoni, che esisteva nel 1726 ma la cui forma non è disegnata prima di Denaix. Non si usa alcun foglio austriaco."
+      }
+    },
+    "1846": {
+      "builtExtent": [
+        "https://phaidra.unipd.it/detail/o:329331",
+        "https://phaidra.unipd.it/detail/o:329332",
+        "https://phaidra.unipd.it/detail/o:329334",
+        "https://phaidra.unipd.it/detail/o:329335",
+        "https://phaidra.unipd.it/detail/o:329336",
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+        "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+        "https://it.wikipedia.org/wiki/Murazzi_(Venezia)",
+        "https://asve.arianna4.cloud/patrimonio/88d09d05-eae1-47ef-aba6-147406d2fe79"
+      ],
+      "grades": {
+        "footprint": "C from modern outlines in the old cores, checked for presence against Denaix; A from the Austrian sheets only once the island clearance is confirmed",
+        "height": "C"
+      },
+      "note": {
+        "en": "An open baseline: the old cores of San Nicolò, Malamocco, Santa Maria Elisabetta and the Alberoni, and the dated works (the Murazzi, San Nicolò’s fort and church, the Forte Alberoni, Forte Quattro Fontane, the Alberoni north jetty). Everything else is held. The Austrian group 10 replaces this baseline once the archive confirms the clearance covers the island groups.",
+        "it": "Una base aperta: i nuclei antichi di San Nicolò, Malamocco, Santa Maria Elisabetta e degli Alberoni, e le opere datate (i Murazzi, il forte e la chiesa di San Nicolò, il Forte Alberoni, il Forte Quattro Fontane, il molo nord degli Alberoni). Tutto il resto è sospeso. Il gruppo austriaco 10 sostituisce questa base quando l’archivio conferma che il nulla osta copre i gruppi delle isole."
+      }
+    },
+    "c1863": {
+      "builtExtent": [
+        "https://archive.org/details/handbookfortrav24firgoog/page/397/mode/1up",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://www.fortificazioni.net/forti/Malamocco.htm",
+        "https://www.fortificazioni.net/batterie/Rocchetta.htm",
+        "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+        "https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf",
+        "http://dati.san.beniculturali.it/SAN/complarc_SIAS_san.cat.complArch.70436",
+        "https://www.iuav.it/it/laboratorio-geomatica-circe-cataloghi-on-line/catasti-storici%20-di-Venezia"
+      ],
+      "grades": {
+        "footprint": "C",
+        "height": "C"
+      },
+      "note": {
+        "en": "The 1846 baseline plus the Forte Malamocco and the Batteria Rocchetta. No resort town. Bathing is attested, but the establishment’s geometry is held.",
+        "it": "La base del 1846 più il Forte Malamocco e la Batteria Rocchetta. Nessuna città balneare. I bagni sono attestati, ma la geometria dello stabilimento è sospesa."
+      }
+    },
+    "c1886": {
+      "builtExtent": [
+        "https://archive.org/details/italyhandbookfo35firgoog/page/234/mode/1up",
+        "https://archive.org/details/italyhandbookfo35firgoog/page/283/mode/1up",
+        "https://archive.org/details/p1italyhandbookf00karl/page/233/mode/1up",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://timermagazine.press/2018/04/27/mare-e-salute-al-lido-di-venezia-fortuna-e-tramonto-delle-terapie-naturali/",
+        "https://www.fortificazioni.net/forti/Malamocco.htm",
+        "https://www.fortificazioni.net/batterie/Rocchetta.htm",
+        "https://www.fortificazioni.net/forti/QuattroFontane.htm",
+        "https://www.fortificazioni.net/forti/Alberoni.htm",
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1878.jpg",
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+      ],
+      "grades": {
+        "footprint": "C for the old cores and dated works; held for the resort’s first core, which has presence and approximate locators only; held for the Lido inlet’s jetties",
+        "height": "C"
+      },
+      "note": {
+        "en": "The c. 1863 baseline plus the resort’s first core, which Baedeker 1886 dates: the landing café, the tram, the baths with their café-restaurant and the open-air theatre. They are presence and approximate locators only; their footprints are held, because the 1913 plan postdates the Stabilimento’s enlargement of 1908. Chalets are first attested in 1889, among the guides consulted. The Ospizio Marino is C for presence, with its footprint held. The Lido inlet’s jetties are held.",
+        "it": "La base del 1863 circa più il primo nucleo balneare, che Baedeker 1886 data: il caffè all’approdo, il tram, i bagni con il caffè-ristorante e il teatro all’aperto. Sono solo presenza e riferimenti approssimati; le loro impronte sono sospese, perché la pianta del 1913 è posteriore all’ampliamento dello Stabilimento del 1908. Gli chalet sono attestati per la prima volta nel 1889, tra le guide consultate. L’Ospizio Marino è C per presenza, con l’impronta sospesa. I moli della bocca di Lido sono sospesi."
+      }
+    },
+    "1913": {
+      "builtExtent": [
+        "https://archive.org/details/northernitalyi00karl/page/411/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/341/mode/1up",
+        "https://archive.org/details/northernitalyi00karl/page/412/mode/1up",
+        "https://web.archive.org/web/20251118080134/http://www2.comune.venezia.it/lidoliberty/elenco.htm",
+        "https://unitesi.unive.it/retrieve/090ec1b7-2df9-47e9-9670-9026fbc697ed/tesi%20di%20laurea%20Sofia%20Nicoletto%20874388.pdf",
+        "https://mosevenezia.eu/wp-content/uploads/2024/11/MOSE_bocca-lido-storia-1897.jpg"
+      ],
+      "grades": {
+        "footprint": "B where Baedeker’s plan draws a block matching a modern outline; C for other outlines kept by a dated year; C for demolished buildings traced from the plan",
+        "height": "C"
+      },
+      "note": {
+        "en": "Modern outlines kept where Baedeker’s plan or a dated year places the building by 1913. Buildings the plan draws that match no modern outline are traced from it. The Stabilimento dei Bagni and the Excelsior’s baths are two buildings. Both inlet jetties stand. The ISTAT pre-1919 count is a check.",
+        "it": "Contorni moderni conservati dove la pianta di Baedeker o un anno datato colloca l’edificio entro il 1913. Gli edifici che la pianta disegna e che non corrispondono a un contorno moderno si ricalcano da essa. Lo Stabilimento dei Bagni e i bagni dell’Excelsior sono due edifici. Entrambi i moli della bocca esistono. Il conteggio ISTAT anteriore al 1919 serve da controllo."
+      }
+    },
+    "1997": {
+      "builtExtent": [
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1",
+        "https://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0",
+        "http://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_00.map",
+        "https://idt2.regione.veneto.it/portfolio/aereofototeca/",
+        "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1",
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip"
+      ],
+      "grades": {
+        "footprint": "A only where frames with verified local capture dates either side of 17 September 1997 (such as 3 May 1994 and 31 August 1999) both show the outline, with reciprocal overlap of at least 80% and no edge displaced more than 3 m after a local fit; C where the building is in both but the outline differs; held where only one frame shows it",
+        "height": "C, carried back from a later measurement only to a building whose 1997 footprint matches the measured one by the same test; a rebuilt or demolished building needs its own dated or reasoned height evidence, or its height is held"
+      },
+      "note": {
+        "en": "Build from dated frames, not from Today minus a count. Keep buildings in both bracketing frames, remove those in neither, hold those in only one, and restore from the frames those since demolished, residential or not. The national black-and-white orthophoto series was flown over several years and its Lido date was not confirmed, so it is a check, not a dated bracket. The jetties are those of the frames, without the MOSE additions. The census is a check only.",
+        "it": "Costruire da fotogrammi datati, non da oggi meno un conteggio. Conservare gli edifici presenti in entrambi i fotogrammi che racchiudono la data, togliere quelli assenti da entrambi, sospendere quelli presenti in uno solo e ripristinare dai fotogrammi quelli poi demoliti, residenziali o no. La serie nazionale di ortofoto in bianco e nero fu volata in più anni e la sua data sul Lido non è confermata, quindi serve da controllo, non da limite datato. I moli sono quelli dei fotogrammi, senza le aggiunte del MOSE. Il censimento serve solo da controllo."
+      }
+    },
+    "today": {
+      "builtExtent": [
+        "https://gaia.arpa.veneto.it/layers/geonode:v_edifici",
+        "https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto:edifici_veneto",
+        "https://data.europa.eu/data/datasets/m_amte-299fn3-5483b4fa-b57f-4004-9738-2c2ccbb3935c?locale=en",
+        "https://data.europa.eu/data/datasets/m_amte-299fn3-61d956e7-18a2-4eff-fc53-d88b6afdb04f?locale=en",
+        "https://mosevenezia.eu/bocca-di-lido/",
+        "https://mosevenezia.eu/bocca-di-malamocco/",
+        "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+        "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip"
+      ],
+      "grades": {
+        "footprint": "A only where an orthophoto with a recorded capture date no earlier than November 2024 shows the matching outline, with reciprocal overlap of at least 80% and no edge displaced more than 3 m after a local fit; C where the outline is matched only on an older image",
+        "height": "C from the CTRN eaves, as in the city; A for the 2008 state only where the PST surface model minus the terrain model covers the building"
+      },
+      "note": {
+        "en": "CTRN and OpenStreetMap outlines once the extracts reach the Lido, with the permanent MOSE structures and the widened San Nicolò jetty. The temporary construction peninsula at Malamocco is held until dated imagery shows its current extent. The LiDAR coverage of the Lido is unchecked.",
+        "it": "Contorni CTRN e OpenStreetMap una volta estesi gli estratti al Lido, con le strutture permanenti del MOSE e il molo di San Nicolò ampliato. La penisola provvisoria di cantiere a Malamocco è sospesa finché immagini datate non ne mostrano l’estensione attuale. La copertura LiDAR del Lido non è verificata."
+      }
+    }
+  },
+  "residentialAges2011": {
+    "source": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+    "boundaries": "https://www.istat.it/storage/cartografia/basi_territoriali/WGS_84_UTM/2011/R05_11_WGS84.zip",
+    "method": {
+      "en": "Residential buildings standing on 9 October 2011, by declared period of construction, summed over the census sections of localities 2704210015 (Lido, which reaches Malamocco) and 2704220021 (Alberoni). Each section is placed by the centre of its bounding box, and the bands are cut by latitude. The bands are this register’s grouping, not ISTAT’s. Demolished and non-residential buildings are not counted.",
+      "it": "Edifici residenziali esistenti al 9 ottobre 2011, per epoca di costruzione dichiarata, sommati sulle sezioni di censimento delle località 2704210015 (Lido, che arriva a Malamocco) e 2704220021 (Alberoni). Ogni sezione è collocata al centro del suo riquadro, e le fasce sono tagliate per latitudine. Le fasce sono un raggruppamento di questo registro, non dell’ISTAT. Gli edifici demoliti e quelli non residenziali non sono contati."
+    },
+    "periods": [
+      "before-1919",
+      "1919-1945",
+      "1946-1960",
+      "1961-1970",
+      "1971-1980",
+      "1981-1990",
+      "1991-2000",
+      "after-2000"
+    ],
+    "bands": [
+      {
+        "id": "north",
+        "latitude": [
+          45.405,
+          45.432
+        ],
+        "sections": 99,
+        "residents": 7654,
+        "buildings": 1007,
+        "byPeriod": [
+          238,
+          300,
+          254,
+          110,
+          71,
+          17,
+          13,
+          4
+        ]
+      },
+      {
+        "id": "centre",
+        "latitude": [
+          45.385,
+          45.405
+        ],
+        "sections": 67,
+        "residents": 5593,
+        "buildings": 536,
+        "byPeriod": [
+          29,
+          88,
+          140,
+          190,
+          55,
+          31,
+          1,
+          2
+        ]
+      },
+      {
+        "id": "malamocco",
+        "latitude": [
+          45.364,
+          45.385
+        ],
+        "sections": 27,
+        "residents": 2482,
+        "buildings": 331,
+        "byPeriod": [
+          120,
+          8,
+          47,
+          28,
+          43,
+          77,
+          1,
+          7
+        ]
+      },
+      {
+        "id": "alberoni",
+        "latitude": [
+          45.33,
+          45.364
+        ],
+        "sections": 14,
+        "residents": 765,
+        "buildings": 129,
+        "byPeriod": [
+          2,
+          25,
+          47,
+          23,
+          10,
+          6,
+          2,
+          14
+        ]
+      }
+    ],
+    "storeys": {
+      "one": 75,
+      "two": 566,
+      "three": 595,
+      "fourOrMore": 767
+    }
+  }
+}
