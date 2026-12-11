@@ -1,0 +1,342 @@
+{
+  "area": "san-marco",
+  "edition": "1913",
+  "key": "san-marco/1913",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 final recheck · San Marco",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Palazzo Dolfin Manin’s canal front (epfl1808-6640) now rises from its 3.1 m portico opening to 18.09 m, the eaves of the palace behind it and of CTRN 2846311 and 2846312, which cover 59% and 38% of the strip; it is graded C, shares a 21.5 m edge with the palace without overlap, and its roof rose from 9.44–10.44 m to 18.25–19.19 m. The 1880–81 photograph shows the front rising in one plane from the portico to the cornice; the opening stays about 2.4 m below the 5.5 m the survey gives, as the card says in both languages, which is within one storey and acceptable. The row’s other 38 text changes drop “each” after a single storey in 35 English notes and open three photograph-height cards with the photograph’s reading.",
+    "it": "Il fronte sul canale di palazzo Dolfin Manin (epfl1808-6640) sale ora dall’apertura di 3,1 m del portico a 18,09 m, la gronda del palazzo retrostante e dei record CTRN 2846311 e 2846312, che coprono il 59% e il 38% della striscia; ha grado C, condivide con il palazzo un lato di 21,5 m senza sovrapposizioni, e il suo tetto è salito da 9,44–10,44 m a 18,25–19,19 m. La fotografia del 1880–81 mostra il fronte salire in un solo piano dal portico al cornicione; l’apertura resta circa 2,4 m sotto i 5,5 m del rilievo, come dice la scheda in entrambe le lingue, entro un piano e quindi accettabile. Le altre 38 modifiche di testo della riga tolgono «each» dopo un solo piano in 35 note inglesi e aprono tre schede di altezze da fotografia con la lettura della fotografia."
+  },
+  "record": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-11-i11-final.json",
+  "reviewedHead": "af746b94e664ff41e7878fff0e8cb9c651c5b750",
+  "rechecks": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-11-i11.json",
+  "scope": "The I11 re-check failure of this row (the canal front of Palazzo Dolfin Manin) and every feature the I11 final follow-up changed in it (bake-i11-corrections.json, final.perRow: 39 text changes, of which one is also a height, source and, in c. 1886, grade change); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of the I11 final follow-up by a Claude agent (claude-opus-5-5) that built none of the I9, I10 or I11 bakes or their follow-ups and wrote none of the row’s earlier review records, on branch recheck-i11-final from af746b94. Read AGENTS.md, the row’s I11 re-check record, the final part of bake-i11-corrections.json (entries, perRow, holds, acceptedRowsTouched), the I11 section of research/notes/city/period-city.md, the diff of 773d4f6a (height-overrides.json, carried-back-height-checks.json, church-rebuilds.json, bell-towers.json, scripts/city-geography.py, scripts/period_city, src/review-reader.js) and test/i11-rebake.test.js. Decoded the z16 building tiles and roofscape chunk 0_0 at this commit and at the base commit 2cc83c0a, compared every feature of the changed tile, and measured outlines, shared edges, overlaps, slivers, roof-mesh heights and the CTRN records in research/data/ctrn-venice.json.gz in UTM 33N with Shapely. Read the Hallwyl photograph LSH 103014 on Wikimedia Commons at 3,840 px, and Levi (1890) in the archive.org OCR of icampanilidivene00levi, matching scan leaves to printed pages. Rendered each changed card with featureCard in English and Italian from the base commit’s src and research and from this commit’s, and compared them line by line; rendered every wall card of the city (108,782 feature–editions, 217,564 cards) with the base commit’s reader and this commit’s, both on this commit’s data, to list every link the link-once rule drops. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, 1280 × 800) to the cameras below, opening each card by a map click at / and /it/. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Una riverifica del seguito finale dell’I11 svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle elaborazioni I9, I10 e I11 né i loro seguiti, né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i11-final da af746b94. Letti AGENTS.md, la scheda di riverifica I11 della riga, la parte final di bake-i11-corrections.json (entries, perRow, holds, acceptedRowsTouched), la sezione I11 di research/notes/city/period-city.md, le modifiche di 773d4f6a (height-overrides.json, carried-back-height-checks.json, church-rebuilds.json, bell-towers.json, scripts/city-geography.py, scripts/period_city, src/review-reader.js) e test/i11-rebake.test.js. Decodificate le tessere z16 degli edifici e il blocco 0_0 dei tetti a questo commit e al commit di base 2cc83c0a, confrontati tutti gli elementi della tessera cambiata e misurati in UTM 33N con Shapely sagome, lati in comune, sovrapposizioni, fessure, altezze della mesh dei tetti e i record CTRN di research/data/ctrn-venice.json.gz. Letti la fotografia Hallwyl LSH 103014 su Wikimedia Commons a 3.840 px e Levi (1890) nell’OCR di archive.org di icampanilidivene00levi, facendo corrispondere le pagine della scansione a quelle a stampa. Generata con featureCard, in inglese e in italiano, ogni scheda cambiata dai src e research del commit di base e da quelli di questo commit, confrontandole riga per riga; generate tutte le schede dei muri della città (108.782 elementi–edizioni, 217.564 schede) con il lettore del commit di base e con quello di questo commit, entrambi sui dati di questo commit, per elencare ogni collegamento che la regola del collegamento unico toglie. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, 1280 × 800) alle inquadrature indicate, aprendo ogni scheda con un clic sulla mappa in / e in /it/. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "i11Final": {
+      "failureRechecked": {
+        "previousFailure": [
+          "epfl1808-6640",
+          "epfl1808-6639"
+        ],
+        "previousRecord": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-11-i11.json",
+        "cause": "The canal front over the portico, a separate 1808 parcel, was drawn from 3.1 to 9.3 m in front of the palace raised to 18.09 m.",
+        "fix": "bake-i11-corrections.json final.entries, cause photo-heights: a row for epfl1808-6640 in height-overrides.json at 18.09 m over its 3.1 m opening, and a fix row in carried-back-height-checks.json."
+      },
+      "canalFront": {
+        "id": "epfl1808-6640",
+        "building": "The canal front of Palazzo Dolfin Manin over its portico, Riva del Carbon",
+        "before": {
+          "baseM": 3.1,
+          "heightM": 9.3,
+          "grades": "CCCCCC",
+          "evidence": "p81",
+          "heightMethod": null
+        },
+        "after": {
+          "baseM": 3.1,
+          "heightM": 18.09,
+          "grades": "CCCCCC",
+          "evidence": "p260",
+          "heightSource": "epfl-1808-parcels",
+          "heightMethod": "dated-photograph"
+        },
+        "heightGrade": "C",
+        "gradesCard": "CCCCCC",
+        "gradesTile": "CCCCCC",
+        "overrideRow": {
+          "heightM": 18.09,
+          "editions": {
+            "1846": "C",
+            "c1863": "C",
+            "c1886": "B",
+            "1913": "C"
+          },
+          "sources": [
+            "hallwyl-rialto-1880",
+            "arpav-ctrn-edifici"
+          ],
+          "survey": [
+            "2846311",
+            "2846312"
+          ]
+        },
+        "heightCheckRow": "research/data/carried-back-height-checks.json: epfl1808-6640, c1886, fix applied with grades by edition (B in c. 1886, C in 1846, c. 1863 and 1913).",
+        "outline": {
+          "areaM2": 70.4,
+          "lengthM": 21.22,
+          "depthM": 3.74,
+          "changedFromBase": false
+        },
+        "tiers": {
+          "wall": {
+            "baseM": 3.1,
+            "topM": 18.09
+          },
+          "roof": {
+            "baseM": 18.09,
+            "topM": 19.04
+          }
+        },
+        "roofscapeMesh": {
+          "chunk": "0_0",
+          "triangles": 4,
+          "baseCommitM": "9.44–10.44",
+          "nowM": "18.25–19.19"
+        },
+        "palace": {
+          "id": "epfl1808-6639",
+          "heightM": 18.09,
+          "grades": "BACCCC",
+          "roofscapeMeshM": "18.25–22.62",
+          "changedFromBase": false
+        },
+        "ctrn": {
+          "2846311": {
+            "piede": 1.1,
+            "gronda": 19.19,
+            "altezza": 18.09,
+            "shareOfFront": 0.586
+          },
+          "2846312": {
+            "piede": 6.6,
+            "gronda": 19.19,
+            "altezza": 12.59,
+            "shareOfFront": 0.38,
+            "undersideAboveFootOf2846311M": 5.5
+          },
+          "2844665": {
+            "piede": 1.28,
+            "gronda": 20.31,
+            "altezza": 19.03,
+            "shareOfFront": 0.0
+          }
+        },
+        "photograph": {
+          "source": "hallwyl-rialto-1880",
+          "commonsDate": "1880–1881",
+          "readAtPx": 3840,
+          "seen": "Beyond the mooring posts, Sansovino’s front stands in one plane: a ground-floor arcade on columns, two upper orders with balustrades, the main cornice and the roof, with Palazzo Bembo’s Gothic front beside it reaching about the same cornice. By proportion the portico arches take about 5.4 m of the roughly 18 m from the fondamenta to the cornice.",
+          "matchesDrawnHeight": true,
+          "matchesDrawnOpening": false
+        },
+        "neighbours": {
+          "epfl1808-6639": {
+            "sharedEdgeM": 21.5,
+            "overlapM2": 0
+          },
+          "epfl1808-6642": {
+            "heightM": 9.3,
+            "distanceM": 1.49,
+            "overlapM2": 0
+          }
+        },
+        "slivers": "Within 1.5 m of the outline, 0.12 m² of open ground narrower than 0.8 m, in 2 pieces of at most 0.06 m², in each edition, at tile rounding.",
+        "tileDiff": "Of the 10,523 features of tile 16/35013/23461 at the base commit, only the wall and roof of epfl1808-6640 differ; they are now three edition runs (1846–c. 1863, c. 1886, 1913) because c. 1886 carries grade B. No other z16 tile changed.",
+        "cardHeading": {
+          "en": "Building from the 1808 cadastre",
+          "it": "Edificio dal catasto del 1808"
+        },
+        "cardNote": {
+          "opensWith": {
+            "en": "The eaves are drawn at 18.09 m, in place of the parcel pipeline’s estimate, over the 3.1 m opening of the portico.",
+            "it": "La gronda è disegnata a 18,09 m, in luogo della stima della pipeline particellare, sopra l’apertura di 3,1 m del portico."
+          },
+          "hold": {
+            "en": "The opening keeps the parcel pipeline’s 3.1 m, so the portico is drawn lower than the survey shows.",
+            "it": "L’apertura mantiene i 3,1 m della pipeline particellare, perciò il portico è disegnato più basso di quanto mostri il rilievo."
+          },
+          "heightListSources": [
+            "CTRN · Edifici",
+            "Hallwylska museet, LSH 103014, 1880–1881"
+          ],
+          "replacedHeightSentenceLeft": false,
+          "repeatedLinks": 0
+        },
+        "portico": {
+          "drawnOpeningM": 3.1,
+          "surveyOpeningM": 5.5,
+          "photographOpeningM": 5.4,
+          "differenceM": 2.4,
+          "acceptable": true,
+          "why": "The coordinator holds it (bake-i11-corrections.json final.holds, “Portico height of the canal front”); the card states it in both languages; it lies within one ordinary storey (3.5 m) of both the survey and the photograph; and it leaves the eaves, the single plane of the front and its reading from the canal as the photograph shows them."
+        },
+        "browser": {
+          "camera": "/?era=1913&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,130.0",
+          "clicks": {
+            "640,400": "1913 / epfl1808-6640",
+            "609,285": "1913 / epfl1808-6639"
+          },
+          "locales": [
+            "/",
+            "/it/"
+          ],
+          "gradesShown": "CCCCCC"
+        },
+        "checks": {
+          "height": "pass",
+          "grades": "pass",
+          "base": "pass, held",
+          "roof": "pass",
+          "overlapsAndGaps": "pass",
+          "card": "pass"
+        },
+        "result": "pass"
+      },
+      "photographHeightCards": {
+        "ids": [
+          "epfl1808-6639",
+          "epfl1808-6640",
+          "epfl1808-4374",
+          "epfl1808-6505"
+        ],
+        "opensWithReading": true,
+        "replacedSentenceLeft": 0,
+        "what": "Each card in this edition, in English and Italian: the note opens with the override’s reading, no parcel-pipeline height sentence (“Height inferred from …”, “Altezza desunta …”) remains, and the rest of the 1808 record’s note follows. Against the base commit only that sentence moved.",
+        "result": "pass"
+      },
+      "textChanges": {
+        "features": 39,
+        "englishEachDropped": 35,
+        "italianUnchanged": 35,
+        "photographReadingFirst": 3,
+        "canalFront": 1,
+        "other": 0,
+        "samples": {
+          "en": "Height inferred from the footprint area: 1 storey at 3.1 m.",
+          "it": "Altezza desunta dalla superficie in pianta: 1 piano di 3,1 m."
+        },
+        "what": "Every feature of final.perRow for this row, rendered in both languages from the base commit (src and research) and from this commit: 35 English cards differ only by “ at 3.1 m each.” becoming “ at 3.1 m.” after a single storey, their Italian cards are unchanged, and the rest are the four photograph-height cards.",
+        "result": "pass"
+      },
+      "linkOnce": {
+        "wallCards": 217564,
+        "featureEditions": 108782,
+        "cardsChanged": 10,
+        "listsWithALinkTwice": 0,
+        "dropped": [
+          {
+            "title": "CTRN · Edifici",
+            "kept": "ARPAV · CTRN Edifici, 2829703–2829705",
+            "cards": [
+              "today/cannaregio-today-2829703",
+              "today/cannaregio-today-2829704",
+              "today/cannaregio-today-2829705"
+            ],
+            "locales": [
+              "en",
+              "it"
+            ]
+          },
+          {
+            "title": "CTRN · Edifici",
+            "kept": "ARPA Veneto / Regione Veneto · CTRN Edifici, IDs 2826137 / 2826139",
+            "cards": [
+              "today/giudecca-junghans-a2-a3-ctrn-2826137-today",
+              "today/giudecca-junghans-a2-a3-ctrn-2826139-today"
+            ],
+            "locales": [
+              "en",
+              "it"
+            ]
+          }
+        ],
+        "what": "Every wall card of the z16 tiles in every edition it draws, in both languages, rendered with the base commit’s src/review-reader.js and this commit’s on the same data: only these 10 cards differ, each dropping the generic layer title where the specific record with the same link is already listed. No card in this row changed."
+      }
+    },
+    "tests": {
+      "lint": "npm run lint: exit 0",
+      "typecheck": "npm run typecheck: exit 0",
+      "test": "npm test: 1032 tests, 1032 pass, 0 fail",
+      "i11Rebake": "node --test test/i11-rebake.test.js: 14 tests, 14 pass, including “the canal front of Palazzo Dolfin Manin rises over its portico to the palace’s cornice”, “a wall whose height a dated photograph gives opens with that reading, not the rule it replaces” and “every wall card cites each author its notes name, and lists each link once in a list”"
+    }
+  },
+  "failures": [],
+  "observations": [
+    {
+      "feature": "epfl1808-6640",
+      "edition": "1913",
+      "blocking": false,
+      "en": "The portico opening is drawn at 3.1 m, where CTRN 2846312’s foot gives about 5.5 m and the photograph about 5.4 m. It is the coordinator’s hold, stated on the card; when the height override can set a wall’s base, raising the opening to about 5.5 m would match both.",
+      "it": "L’apertura del portico è disegnata a 3,1 m, dove il piede del CTRN 2846312 dà circa 5,5 m e la fotografia circa 5,4 m. È la sospensione decisa dal coordinatore, dichiarata nella scheda; quando la correzione d’altezza potrà fissare la base di un muro, alzare l’apertura a circa 5,5 m concorderebbe con entrambi."
+    },
+    {
+      "feature": "epfl1808-6640",
+      "edition": "1913",
+      "blocking": false,
+      "en": "The canal front is drawn as a plain wall: a wall over an opening takes no type façade (typeFacadeEligible in src/facade-types.js needs a base of 0), so from the Grand Canal the palace shows a blank front about 15 m high where the photograph shows Sansovino’s arcade and two orders, while its side on the rio carries the palazzo type façade. Its note keeps the 1808 record’s “Façade type inferred from area, shape, eaves and frontage”, though no type façade is drawn on it. Appearance stays C; a recorded appearance for this front would settle it.",
+      "it": "Il fronte sul canale è disegnato come un muro liscio: un muro sopra un’apertura non riceve una facciata tipo (typeFacadeEligible in src/facade-types.js richiede una base pari a 0), perciò dal Canal Grande il palazzo mostra un fronte cieco alto circa 15 m dove la fotografia mostra il portico e i due ordini del Sansovino, mentre il lato sul rio ha la facciata tipo del palazzo. La nota mantiene la frase del record del 1808 «Tipo di facciata desunto da superficie, forma, gronda e fronte», benché non vi sia disegnata alcuna facciata tipo. L’aspetto resta C; un aspetto registrato per questo fronte risolverebbe la questione."
+    },
+    {
+      "feature": "events.json secondarySources[].title",
+      "blocking": false,
+      "en": "Carried from the I11 re-check: event source titles are written once in events.json and show in English on Italian cards. The final part of bake-i11-corrections.json holds it for the schema change that italian-check-2026-12.json records.",
+      "it": "Ripresa dalla riverifica I11: i titoli delle fonti degli eventi sono scritti una volta in events.json e compaiono in inglese nelle schede italiane. La parte final di bake-i11-corrections.json la tiene in sospeso per la modifica di schema che registra italian-check-2026-12.json."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1913&place=ponte-di-rialto&view=3d&cam=12.33545,45.43704,18.00,60.0,130.0",
+      "/?era=1913&place=ponte-di-rialto&view=3d&cam=12.33530,45.43716,18.00,60.0,100.0"
+    ],
+    "locales": [
+      "/",
+      "/it/"
+    ],
+    "seen": "At the Riva del Carbon camera the canal front and the palace read as one block to the same eaves and roof; the rio side of the palace carries its type façade.",
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i11-corrections.json",
+    "public/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-11-i11.json",
+    "research/notes/city/period-city.md",
+    "research/data/period-city/height-overrides.json",
+    "research/data/carried-back-height-checks.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/ctrn-venice.json.gz",
+    "src/review-reader.js",
+    "src/facade-types.js",
+    "scripts/city-geography.py",
+    "test/i11-rebake.test.js",
+    "https://commons.wikimedia.org/wiki/File:Fotografi_av_Canal_Grande_och_Rialtobron_i_Venedig_-_Hallwylska_museet_-_103014.tif"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "8481da3bcc701476b7bf1716ac169725d8eb54fd",
+    "public/roofscape": "381956662aee1a1c9ae5ac837bf6f16616d8af2f",
+    "research/data/period-city/tile-evidence.json": "26d0de7cbb00724acc7e2b8d496a75ed31893f78",
+    "research/data/period-city/height-overrides.json": "2e6926e57f11f4b713eb952ae945c67b109dad97",
+    "research/data/carried-back-height-checks.json": "17ce4b1eea1d9eabba47a4e04c9af93b8296e67b",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "research/data/period-city/parcels-1846.geojson.gz": "102f3ec1e62d693c331adf91ee5eaad488ac7497",
+    "research/data/period-city/church-rebuilds.json": "02ee6f276779d306402dfd214e60b7f73b5a58cf",
+    "research/data/period-city/bell-towers.json": "639982177e5bd7af0f42756bcb0a5d7beaa28f7c",
+    "public/reviews/district-audits/bake-i11-corrections.json": "dbec67241f7a464852e947229b111f38d4ee90b3",
+    "src/review-reader.js": "11b0d04cd4a34cb554decaf548052fe230ff3931",
+    "scripts/city-geography.py": "3fdbf3325e7e38faacbcc148662aa678581d3511",
+    "scripts/period_city/bake.py": "1a84fbdcb5f26ebfbbc640af7498fbbeb7ac7bf7",
+    "scripts/period_city/parcels_1846.py": "ca1bd3ffc348e99bb7e84abb686af0b356a574ee",
+    "test/i11-rebake.test.js": "19c57fcea322869b225236e57e0faa31b69b6bee",
+    "research/notes/city/period-city.md": "43fc50e4dc919012b9195cba0764e87093b30604"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I11 final recheck · San Marco",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Palazzo Dolfin Manin’s canal front (epfl1808-6640) now rises from its 3.1 m portico opening to 18.09 m, the eaves of the palace behind it and of CTRN 2846311 and 2846312, which cover 59% and 38% of the strip; it is graded C, shares a 21.5 m edge with the palace without overlap, and its roof rose from 9.44–10.44 m to 18.25–19.19 m. The 1880–81 photograph shows the front rising in one plane from the portico to the cornice; the opening stays about 2.4 m below the 5.5 m the survey gives, as the card says in both languages, which is within one storey and acceptable. The row’s other 38 text changes drop “each” after a single storey in 35 English notes and open three photograph-height cards with the photograph’s reading.",
+      "it": "Il fronte sul canale di palazzo Dolfin Manin (epfl1808-6640) sale ora dall’apertura di 3,1 m del portico a 18,09 m, la gronda del palazzo retrostante e dei record CTRN 2846311 e 2846312, che coprono il 59% e il 38% della striscia; ha grado C, condivide con il palazzo un lato di 21,5 m senza sovrapposizioni, e il suo tetto è salito da 9,44–10,44 m a 18,25–19,19 m. La fotografia del 1880–81 mostra il fronte salire in un solo piano dal portico al cornicione; l’apertura resta circa 2,4 m sotto i 5,5 m del rilievo, come dice la scheda in entrambe le lingue, entro un piano e quindi accettabile. Le altre 38 modifiche di testo della riga tolgono «each» dopo un solo piano in 35 note inglesi e aprono tre schede di altezze da fotografia con la lettura della fotografia."
+    },
+    "record": "/reviews/district-audits/san-marco-1913-independent-recheck-2026-12-11-i11-final.json"
+  }
+}
