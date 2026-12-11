@@ -1,0 +1,408 @@
+{
+  "area": "minor-islands",
+  "edition": "c1600",
+  "key": "minor-islands/c1600",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent island review (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The known later fills at Sacca Sessola and Isola Nuova delle Tresse are water. Poveglia’s tower is carried into c. 1600 without adequate dating, San Lazzaro’s text imports Mekhitar’s later rebuilding, and four present military island outlines are still drawn.",
+    "it": "Le colmate più tarde di Sacca Sessola e Isola Nuova delle Tresse sono acqua. Il campanile di Poveglia è riportato al 1600 circa senza una datazione sufficiente, il testo di San Lazzaro riprende la ricostruzione più tarda di Mechitar e quattro contorni odierni di isole militari sono ancora disegnati."
+  },
+  "record": "/reviews/district-audits/minor-islands-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "bakedHead": "e02b04165fa30c1283176275340e2aabe771d9a4",
+  "method": {
+    "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione. Sono stati decodificati i muri z16 alla posizione 0,5, eliminati i duplicati per building_id e selezionati i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan, o l’intera popolazione se inferiore. Superfici datate, decisioni sugli eventi e posizione, pianta, altezza, tetto, aspetto e data di ogni monumento sono stati verificati rispetto alle fonti e alla geometria. Sono stati confrontati inglese e italiano nelle schede di area, degli elementi e degli eventi. Le viste fisse d’insieme, di confine e le tre orbite, con le viste ravvicinate indicate, sono state verificate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "minor-islands/c1600/7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "minor-islands-sacca-sessola-c1729",
+      "minor-islands-tresse-nuova-c1729",
+      "minor-islands-san-lazzaro-fills-c1729",
+      "minor-islands-san-servolo-fills-c1729",
+      "minor-islands-san-clemente-fills-c1729",
+      "poveglia-campanile",
+      "sant-angelo-lightning",
+      "san-clemente-1646-hermitage",
+      "san-giorgio-in-alga-1716-fire",
+      "san-lazzaro-1717-mekhitar"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 44,
+    "failed": 6,
+    "failureRate": 0.1364,
+    "threshold": 0.02,
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "landmarkModels": [
+      {
+        "id": "poveglia-campanile",
+        "note": {
+          "en": "OSM’s position and approximate 5.9 m square, the 2008 LiDAR height of 35.5 m, the 2024 comparison photograph and the 1735–1738 plate explain the inferred shape, height and neutral finish. They do not establish the tower’s presence around 1600.",
+          "it": "Posizione OSM e quadrato approssimativo di 5,9 m, quota LiDAR 2008 di 35,5 m, fotografia di confronto del 2024 e lastra del 1735–1738 spiegano forma, altezza e finitura neutra dedotte. Non attestano il campanile intorno al 1600."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "poveglia-osm-tower",
+            "poveglia-ministry"
+          ],
+          "footprint": [
+            "poveglia-osm-tower",
+            "poveglia-tower-photo-2024"
+          ],
+          "height": [
+            "mase-lidar-2008",
+            "poveglia-ministry",
+            "poveglia-tower-photo-2024"
+          ],
+          "roof": [
+            "poveglia-visentini"
+          ],
+          "appearance": [
+            "poveglia-visentini"
+          ],
+          "date": [
+            "poveglia-ministry",
+            "poveglia-visentini"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "minor-islands-sacca-sessola-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "minor-islands-tresse-nuova-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "minor-islands-san-lazzaro-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "minor-islands-san-servolo-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "minor-islands-san-clemente-fills-c1729",
+        "kind": "water",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "sant-angelo-lightning",
+        "note": {
+          "en": "Both 1589 and 1689 survive in the record. The 1847 account and the Comune-derived date conflict. The geometry is held under either reading.",
+          "it": "Il registro conserva 1589 e 1689. Il resoconto del 1847 e la data derivata dal Comune divergono. La geometria resta in sospeso in entrambe le letture."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up",
+          "https://it.wikipedia.org/wiki/Sant%27Angelo_della_Polvere"
+        ]
+      },
+      {
+        "id": "san-clemente-1646-hermitage",
+        "note": {
+          "en": "Corner records the house finished and the image transferred on 8 September 1646, and the later church works. The hermitage remains undrawn.",
+          "it": "Corner registra casa compiuta e traslazione dell’immagine l’8 settembre 1646, oltre ai lavori successivi della chiesa. L’eremo resta non disegnato."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/notiziestoriched00corn/page/n561/mode/1up",
+          "https://archive.org/details/veneziaelesuelag22corr/page/489/mode/1up"
+        ]
+      },
+      {
+        "id": "san-giorgio-in-alga-1716-fire",
+        "note": {
+          "en": "Corner gives 11 July 1716 and rebuilding afterwards. The 1847 source records an alternative 1717. No rebuilt geometry was introduced.",
+          "it": "Corner indica l’11 luglio 1716 e la successiva ricostruzione. La fonte del 1847 registra il 1717 come alternativa. Non compare geometria ricostruita."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://archive.org/details/notiziestoriched00corn/page/n578/mode/1up",
+          "https://archive.org/details/veneziaelesuelag22corr/page/491/mode/1up"
+        ]
+      },
+      {
+        "id": "san-lazzaro-1717-mekhitar",
+        "note": {
+          "en": "Geometry held as decided. The regional entry quotes the 1717 cession and Harutyunyan–Samuelyan date completion to 1740; the area note still applies that later phase to c. 1600.",
+          "it": "Geometria in sospeso come deciso. La scheda regionale cita la cessione del 1717 e Harutyunyan–Samuelyan datano il compimento al 1740; la nota di area attribuisce ancora quella fase al 1600 circa."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001379%22%29&verbo=queryplain&view=%40completa",
+          "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view",
+          "https://archive.org/details/veneziaelesuelag22corr/page/497/mode/1up"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "poveglia-campanile",
+      "attribute": "date",
+      "finding": {
+        "en": "The card’s earliest depiction is Visentini, 1735–1738. The Ministry confirms that the old pieve’s tower escaped Napoleonic demolition and mentions a clock of 1745. Neither provides a building date or reason to carry this specific tower over 130 years back to 1600. The 1500 register holds it. Add evidence supporting the inference or hold the model in c. 1600.",
+        "it": "La più antica raffigurazione citata è Visentini, 1735–1738. Il Ministero conferma che il campanile dell’antica pieve scampò alle demolizioni napoleoniche e ricorda un orologio del 1745. Nessuna fonte data la costruzione o giustifica il riporto di questa torre di oltre 130 anni al 1600. Il registro del 1500 la tiene in sospeso. Integrare le prove o rinviare il modello nel 1600 circa."
+      },
+      "evidence": [
+        "poveglia-visentini, plate XVI",
+        "poveglia-ministry",
+        "research/notes/registers/islands-minor.md",
+        "src/minor-islands-evidence.js"
+      ]
+    },
+    {
+      "id": "san-lazzaro-1717-mekhitar",
+      "attribute": "date",
+      "finding": {
+        "en": "The c. 1600 area note in both languages places San Lazzaro “in Mekhitar’s rebuilding of 1717–1740”. Both structures are correctly held in the scene. Describe the earlier island and the ground placeholder without applying the later phase to 1600.",
+        "it": "La nota d’area del 1600 circa, in entrambe le lingue, colloca San Lazzaro «nella ricostruzione di Mechitar del 1717–1740». I due edifici sono correttamente sospesi nella scena. Descrivere l’isola precedente e il suolo provvisorio senza attribuire al 1600 la fase più tarda."
+      },
+      "evidence": [
+        "research/data/islands/minor-islands.json, editions.c1729.note",
+        "src/island-evidence.js, builtBack",
+        "regional heritage catalogue CRV-A_0001379",
+        "Harutyunyan and Samuelyan (2022)"
+      ]
+    },
+    {
+      "id": "osm-way-23077212",
+      "attribute": "date",
+      "finding": {
+        "en": "The modern base draws Ex Poveglia as solid land without period evidence for its present outline. The register holds its earlier geometry, and the 1870s Genio civile records are evidence for the battery at their date. The Comune inventory attributes the works islands to the nineteenth century. Use a dated surface or hold the modern outline.",
+        "it": "La base moderna disegna come terra Ex Poveglia senza prove di periodo a sostegno del contorno attuale. Il registro lascia in sospeso la geometria precedente e gli atti del Genio civile degli anni 1870 attestano la batteria alla propria data. L’inventario comunale attribuisce le isole militari all’Ottocento. Usare una superficie datata o sospendere il contorno moderno."
+      },
+      "evidence": [
+        "OSM way 23077212",
+        "research/data/islands/minor-islands-events.json, editions and inventory",
+        "research/notes/registers/gaps-minor-islands-and-torcello.md, battery dates",
+        "battery-ex-poveglia.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23077271",
+      "attribute": "date",
+      "finding": {
+        "en": "The modern base draws Campalto as solid land without period evidence for its present outline. The register holds its earlier geometry, and the 1870s Genio civile records are evidence for the battery at their date. The Comune inventory attributes the works islands to the nineteenth century. Use a dated surface or hold the modern outline.",
+        "it": "La base moderna disegna come terra Campalto senza prove di periodo a sostegno del contorno attuale. Il registro lascia in sospeso la geometria precedente e gli atti del Genio civile degli anni 1870 attestano la batteria alla propria data. L’inventario comunale attribuisce le isole militari all’Ottocento. Usare una superficie datata o sospendere il contorno moderno."
+      },
+      "evidence": [
+        "OSM way 23077271",
+        "research/data/islands/minor-islands-events.json, editions and inventory",
+        "research/notes/registers/gaps-minor-islands-and-torcello.md, battery dates",
+        "battery-campalto.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-23033444",
+      "attribute": "date",
+      "finding": {
+        "en": "The modern base draws Tessera as solid land without period evidence for its present outline. The register holds its earlier geometry, and the 1870s Genio civile records are evidence for the battery at their date. The Comune inventory attributes the works islands to the nineteenth century. Use a dated surface or hold the modern outline.",
+        "it": "La base moderna disegna come terra Tessera senza prove di periodo a sostegno del contorno attuale. Il registro lascia in sospeso la geometria precedente e gli atti del Genio civile degli anni 1870 attestano la batteria alla propria data. L’inventario comunale attribuisce le isole militari all’Ottocento. Usare una superficie datata o sospendere il contorno moderno."
+      },
+      "evidence": [
+        "OSM way 23033444",
+        "research/data/islands/minor-islands-events.json, editions and inventory",
+        "research/notes/registers/gaps-minor-islands-and-torcello.md, battery dates",
+        "battery-tessera.jpg"
+      ]
+    },
+    {
+      "id": "osm-way-157271376",
+      "attribute": "date",
+      "finding": {
+        "en": "The modern base draws the Trezze battery as solid land without period evidence for its present outline. The register holds its earlier geometry, and the 1870s Genio civile records are evidence for the battery at their date. The Comune inventory attributes the works islands to the nineteenth century. Use a dated surface or hold the modern outline.",
+        "it": "La base moderna disegna come terra la batteria delle Trezze senza prove di periodo a sostegno del contorno attuale. Il registro lascia in sospeso la geometria precedente e gli atti del Genio civile degli anni 1870 attestano la batteria alla propria data. L’inventario comunale attribuisce le isole militari all’Ottocento. Usare una superficie datata o sospendere il contorno moderno."
+      },
+      "evidence": [
+        "OSM way 157271376",
+        "research/data/islands/minor-islands-events.json, editions and inventory",
+        "research/notes/registers/gaps-minor-islands-and-torcello.md, battery dates",
+        "battery-trezze.jpg"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "Sacca Sessola and Isola Nuova delle Tresse mask the later fill in the active revisions. San Lazzaro, San Servolo and San Clemente use explicitly uncertain smaller perimeters. In particular the 1734–1759 precinct at San Servolo serves only as a proxy for the earlier island’s extent.",
+      "it": "Sacca Sessola e Isola Nuova delle Tresse mascherano le colmate più tarde nelle revisioni attive. San Lazzaro, San Servolo e San Clemente usano perimetri ridotti dichiaratamente incerti. In particolare il recinto del 1734–1759 a San Servolo serve solo da riferimento per l’estensione precedente."
+    },
+    {
+      "en": "The lightning alternative is consistent in English and Italian. The San Lazzaro anachronism comes from appending the c. 1729 copy in both languages.",
+      "it": "La data alternativa del fulmine coincide in inglese e italiano. L’anacronismo di San Lazzaro deriva dall’aggiunta della nota del 1729 circa in entrambe le lingue."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 158.0.8127.108",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0.5,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.3375,
+            45.415
+          ],
+          "zoom": 13.4,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "minor-islands-c1600-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.352,
+            45.4235
+          ],
+          "zoom": 15.3,
+          "bearing": 165,
+          "pitch": 60
+        },
+        "file": "minor-islands-c1600-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 150
+        },
+        "file": "minor-islands-c1600-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 270
+        },
+        "file": "minor-islands-c1600-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.36185,
+            45.41253
+          ],
+          "zoom": 17.4,
+          "pitch": 58,
+          "bearing": 30
+        },
+        "file": "minor-islands-c1600-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "poveglia.jpg",
+      "battery-ex-poveglia.jpg",
+      "battery-campalto.jpg",
+      "battery-tessera.jpg",
+      "battery-trezze.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "San Lazzaro is bare at the three fixed orbits. The additional Poveglia view shows its tower at grade. Four close views confirm that Ex Poveglia, Campalto, Tessera and the Trezze battery render as present-day land without period surface revisions.",
+      "it": "San Lazzaro è priva di edifici nelle tre orbite fisse. La vista aggiuntiva di Poveglia mostra il campanile a quota suolo. Quattro viste ravvicinate confermano che Ex Poveglia, Campalto, Tessera e la batteria delle Trezze sono terra sul contorno attuale, senza revisioni di periodo."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-minor.json",
+      "research/notes/registers/islands-minor.md",
+      "research/notes/registers/gaps-minor-islands-and-torcello.md"
+    ],
+    "check": {
+      "en": "Re-read the Ministry’s Poveglia record. Checked the ETH plates, Corner, the 1847 account, the regional catalogue, Harutyunyan–Samuelyan, the Comune inventory and ASVe Genio civile inventory 602 against the event and surface entries. The Genio civile dates usage by the 1870s, while earlier existence and the exact forms of the battery islands remain open in the register.",
+      "it": "Riletta la scheda ministeriale di Poveglia. Verificate lastra ETH, Corner, resoconto del 1847, catalogo regionale, Harutyunyan–Samuelyan, inventario comunale e inventario ASVe Genio civile 602 rispetto a eventi e superfici. Il Genio civile documenta l’uso entro gli anni 1870; esistenza anteriore e forme esatte delle isole-batteria restano aperte nel registro."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent island review (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The known later fills at Sacca Sessola and Isola Nuova delle Tresse are water. Poveglia’s tower is carried into c. 1600 without adequate dating, San Lazzaro’s text imports Mekhitar’s later rebuilding, and four present military island outlines are still drawn.",
+      "it": "Le colmate più tarde di Sacca Sessola e Isola Nuova delle Tresse sono acqua. Il campanile di Poveglia è riportato al 1600 circa senza una datazione sufficiente, il testo di San Lazzaro riprende la ricostruzione più tarda di Mechitar e quattro contorni odierni di isole militari sono ancora disegnati."
+    },
+    "record": "/reviews/district-audits/minor-islands-c1600-independent.json"
+  }
+}

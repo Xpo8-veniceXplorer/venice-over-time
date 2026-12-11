@@ -1,0 +1,407 @@
+{
+  "area": "sant-erasmo",
+  "edition": "c1600",
+  "key": "sant-erasmo/c1600",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent island review (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The fort and Tezon Grande are grounded and their model grades are C. The Certosa carries the present marina breakwater without a date, and the reader and a build rationale need chronology corrections.",
+    "it": "Il forte e il Tezon Grande poggiano a terra e i loro modelli hanno grado C. Alla Certosa compare il frangiflutti odierno senza una data, e la scheda e una motivazione della build richiedono correzioni cronologiche."
+  },
+  "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json",
+  "reviewedHead": "7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+  "bakedHead": "e02b04165fa30c1283176275340e2aabe771d9a4",
+  "method": {
+    "en": "One independent pass on the pinned, re-baked head. Decoded z16 walls at slot 0.5, deduplicated by building_id, and took the first 12 ordinary IDs in the SHA-256 order of auditPlan, or the entire population if smaller. Checked dated surfaces, event decisions and each landmark’s placement, plan, height, roof, appearance and date against its citations and geometry. Compared English and Italian in the area, feature and event evidence. Inspected the fixed overview, boundary and three landmark orbits and the listed close checks in a local production build in headless Chromium.",
+    "it": "Un solo passaggio indipendente sulla revisione fissata, dopo la rigenerazione. Sono stati decodificati i muri z16 alla posizione 0,5, eliminati i duplicati per building_id e selezionati i primi 12 ID ordinari nell’ordine SHA-256 di auditPlan, o l’intera popolazione se inferiore. Superfici datate, decisioni sugli eventi e posizione, pianta, altezza, tetto, aspetto e data di ogni monumento sono stati verificati rispetto alle fonti e alla geometria. Sono stati confrontati inglese e italiano nelle schede di area, degli elementi e degli eventi. Le viste fisse d’insieme, di confine e le tre orbite, con le viste ravvicinate indicate, sono state verificate nella build di produzione locale con Chromium headless."
+  },
+  "sample": {
+    "run": "sant-erasmo/c1600/7eb2636d8b32868adbc471d2c1f1999437d4ce30",
+    "population": 0,
+    "ordinary": [],
+    "inventoryComplete": true,
+    "mandatory": [
+      "sant-erasmo-certosa-ground",
+      "sant-erasmo-certosa-marina-flats",
+      "sant-erasmo-seaward-shore",
+      "sant-erasmo-certosa-monastery",
+      "sant-erasmo-lazzaretto-nuovo",
+      "sant-erasmo-old-parish-church",
+      "forte-sant-andrea",
+      "tezon-grande",
+      "se-certosa-powder-house",
+      "se-sant-andrea-lunette",
+      "se-old-church"
+    ]
+  },
+  "audit": {
+    "attributesChecked": 51,
+    "failed": 3,
+    "failureRate": 0.0588,
+    "threshold": 0.02,
+    "ordinaryAttributesChecked": 0,
+    "ordinaryAttributeFailures": 0,
+    "landmarkModels": [
+      {
+        "id": "forte-sant-andrea",
+        "note": {
+          "en": "The 1543–1571 works date the fort at C. The later Visentini plate and the 1910 photograph support the selected wall and gate front and estimated levels at C, with CTRN/OSM as plan proxies. The plain top, cupola and guessed materials follow the evidence notes; the gorge lunette has no model.",
+          "it": "I lavori del 1543–1571 datano il forte a C. La lastra più tarda di Visentini e la fotografia del 1910 sostengono il muro, il fronte della porta e le quote stimate a C, con CTRN/OSM come riferimenti planimetrici. Sommità piana, cupolino e materiali dedotti seguono le schede; la lunetta di gola non è modellata."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-visentini-andrea",
+            "se-osm-fort",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-visentini-andrea",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-visentini-andrea",
+            "se-molmenti-47"
+          ],
+          "roof": [
+            "se-visentini-andrea"
+          ],
+          "appearance": [
+            "se-visentini-andrea",
+            "se-molmenti-47"
+          ],
+          "date": [
+            "se-visentini-andrea",
+            "se-wiki-forte",
+            "se-molmenti-49"
+          ]
+        }
+      },
+      {
+        "id": "tezon-grande",
+        "note": {
+          "en": "The 1593 and 1595 inscriptions support presence at C as reported. The 105 × 22 m carried survey plan, low hall and gable use the mapped outline and Visentini’s long ranges. The 7 m eaves and plain finish are explicitly inferred.",
+          "it": "Le iscrizioni del 1593 e 1595 sostengono la presenza a C come riferito. La pianta riportata di 105 × 22 m, l’aula bassa e il tetto a falde si basano sulla sagoma e sui lunghi corpi di Visentini. Gronde di 7 m e finitura semplice sono dichiaratamente dedotte."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "C",
+          "roof": "C",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": {
+          "position": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "footprint": [
+            "se-osm-tezon",
+            "veneto-edifici-2010",
+            "osm-islands-2026-12-11"
+          ],
+          "height": [
+            "se-visentini-lazzaretto",
+            "se-wiki-lazzaretto"
+          ],
+          "roof": [
+            "se-visentini-lazzaretto"
+          ],
+          "appearance": [
+            "se-wiki-lazzaretto",
+            "se-visentini-lazzaretto"
+          ],
+          "date": [
+            "se-wiki-lazzaretto"
+          ]
+        }
+      }
+    ],
+    "namedStockWalls": [],
+    "datedSurfaces": [
+      {
+        "id": "sant-erasmo-certosa-ground",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        }
+      },
+      {
+        "id": "sant-erasmo-certosa-marina-flats",
+        "kind": "land",
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        }
+      },
+      {
+        "id": "sant-erasmo-seaward-shore",
+        "kind": "land",
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "D"
+        }
+      },
+      {
+        "id": "sant-erasmo-certosa-monastery",
+        "kind": "site-locator",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        }
+      },
+      {
+        "id": "sant-erasmo-lazzaretto-nuovo",
+        "kind": "site-locator",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        }
+      },
+      {
+        "id": "sant-erasmo-old-parish-church",
+        "kind": "site-locator",
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        }
+      }
+    ],
+    "eventDecisions": [
+      {
+        "id": "se-certosa-powder-house",
+        "note": {
+          "en": "The building is held. The reported second half of the sixteenth century and 1632 differ, and there is no secure dated footprint.",
+          "it": "L’edificio resta in sospeso. Le date riportate, seconda metà del Cinquecento e 1632, divergono e manca un sedime datato sicuro."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "https://it.wikipedia.org/wiki/La_Certosa",
+          "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+        ]
+      },
+      {
+        "id": "se-sant-andrea-lunette",
+        "note": {
+          "en": "The gorge-front work attributed to 1646–1650 is undrawn in the fort model. Bunkerarcheo is the sole checked register citation for that range and its reading is marked unverified.",
+          "it": "L’opera sul fronte di gola attribuita al 1646–1650 non compare nel modello. Bunkerarcheo è l’unico riferimento del registro per quell’intervallo e la lettura resta non verificata."
+        },
+        "treatment": "undrawn",
+        "sources": [
+          "http://www.bunkerarcheo.it/report_scheda.asp?Id_ComRep=46"
+        ]
+      },
+      {
+        "id": "se-old-church",
+        "note": {
+          "en": "The northwest locator is supported. The treatment’s chronology is wrong: 1120 dates reconstruction and the two sources put demolition in or near 1813.",
+          "it": "Il localizzatore a nord-ovest è sostenuto dalle fonti. La cronologia della motivazione è errata: il 1120 è la ricostruzione, e le due fonti collocano la demolizione nel 1813 circa."
+        },
+        "treatment": "after",
+        "sources": [
+          "https://beniculturali.regione.veneto.it/xway-front/application/crv/engine/crv.jsp?query=%28%5Bser_gen%5D%3D%22CRV-A_0001718%22%29&verbo=queryplain&view=%40completa",
+          "https://it.wikipedia.org/wiki/Sant'Erasmo_(Venezia)"
+        ]
+      }
+    ]
+  },
+  "failures": [
+    {
+      "id": "sant-erasmo-certosa-marina-flats",
+      "attribute": "date",
+      "finding": {
+        "en": "The boundary view shows the curved present-day breakwater preserved by the active c. 1600 land revision. The revision cites only modern OSM for the breakwater, and the register dates the marina conversion to 1997–2004 without dating this exact arm. Hold the engineered outline unless a source dates it to the period.",
+        "it": "La vista di confine mostra il frangiflutti curvo odierno, mantenuto dalla revisione di terra attiva nel 1600 circa. Il frangiflutti è sostenuto solo da OSM moderno; il registro data la trasformazione in darsena al 1997–2004 senza datare quest’opera precisa. Sospendere il contorno artificiale finché non sia datato al periodo."
+      },
+      "evidence": [
+        "research/data/islands/sant-erasmo.json, certosa-marina-flats",
+        "research/data/islands/sant-erasmo-events.json, se-certosa-marina",
+        "OSM way 793222645",
+        "sant-erasmo-c1600-boundary.jpg"
+      ]
+    },
+    {
+      "id": "sant-erasmo-lazzaretto-nuovo",
+      "attribute": "date",
+      "finding": {
+        "en": "The locator says the Tezon Grande is modelled from c. 1729, but it is visible in c. 1600 and the model card records evidence for presence by 1593. Update the locator in both languages.",
+        "it": "Il localizzatore dice che il Tezon Grande è modellato dal 1729 circa, ma l’edificio è visibile nel 1600 circa e la sua scheda attesta la presenza entro il 1593. Aggiornare il localizzatore in entrambe le lingue."
+      },
+      "evidence": [
+        "research/data/islands/sant-erasmo.json, lazzaretto-nuovo",
+        "src/sant-erasmo-works-evidence.js",
+        "tezon-grande.jpg"
+      ]
+    },
+    {
+      "id": "se-old-church",
+      "attribute": "date",
+      "finding": {
+        "en": "The decision calls 1120–1813 an interval for the church’s loss. The event record and heritage entry use 1120 for reconstruction and put demolition in the early nineteenth century, given as 1813 by Crovato via Wikipedia. The locator itself is consistent with the sources.",
+        "it": "La decisione presenta il 1120–1813 come intervallo della scomparsa. Evento e scheda regionale attribuiscono al 1120 la ricostruzione e collocano la demolizione ai primi dell’Ottocento, nel 1813 secondo Crovato tramite Wikipedia. Il localizzatore stesso concorda con le fonti."
+      },
+      "evidence": [
+        "research/data/period-city/c1600-build.json, se-old-church",
+        "research/data/islands/sant-erasmo-events.json, se-old-church",
+        "CRV-A_0001718"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "en": "No ordinary walls are active. The present seaward shore is disclosed as a placeholder and the restricted or reuse-pending sheets supply no geometry. The 1578 Certosa drawing and 1728 cavana drawing support monastery presence without fixing its plan.",
+      "it": "Non sono attivi muri ordinari. La riva odierna lato mare è dichiarata provvisoria, e dalle carte riservate o in attesa di riuso non proviene geometria. Il disegno della Certosa del 1578 e quello della cavana del 1728 attestano il monastero senza fissarne la pianta."
+    },
+    {
+      "en": "Both languages describe the same fort and holds. The locator’s c. 1729 date and the old church’s mistaken demolition interval appear in both languages.",
+      "it": "Le due lingue descrivono lo stesso forte e gli stessi rinvii. La data del 1729 circa nel localizzatore e l’errato intervallo di demolizione della vecchia chiesa compaiono in entrambe le lingue."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium 158.0.8127.108",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "editionSlot": 0.5,
+    "fixedCameras": [
+      {
+        "approach": "overview",
+        "camera": {
+          "center": [
+            12.404,
+            45.453
+          ],
+          "zoom": 13.9,
+          "bearing": 0,
+          "pitch": 35
+        },
+        "file": "sant-erasmo-c1600-overview.jpg"
+      },
+      {
+        "approach": "boundary",
+        "camera": {
+          "center": [
+            12.368,
+            45.4305
+          ],
+          "zoom": 15.6,
+          "bearing": 50,
+          "pitch": 60
+        },
+        "file": "sant-erasmo-c1600-boundary.jpg"
+      },
+      {
+        "approach": "landmark orbit 1",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 40
+        },
+        "file": "sant-erasmo-c1600-orbit-1.jpg"
+      },
+      {
+        "approach": "landmark orbit 2",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 160
+        },
+        "file": "sant-erasmo-c1600-orbit-2.jpg"
+      },
+      {
+        "approach": "landmark orbit 3",
+        "camera": {
+          "center": [
+            12.41038,
+            45.45904
+          ],
+          "zoom": 17.2,
+          "pitch": 58,
+          "bearing": 280
+        },
+        "file": "sant-erasmo-c1600-orbit-3.jpg"
+      }
+    ],
+    "additionalViews": [
+      "sant-andrea.jpg",
+      "tezon-grande.jpg",
+      "certosa.jpg"
+    ],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "httpErrors": [],
+    "note": {
+      "en": "The fort wall and gate meet the water at the shoreline and the Tezon Grande meets the ground. The Certosa curve remains visible as land from the crossing.",
+      "it": "Muro e porta del forte incontrano l’acqua alla riva e il Tezon Grande poggia a terra. Il frangiflutti curvo della Certosa resta visibile come terra dalla vista di attraversamento."
+    }
+  },
+  "sources": {
+    "registers": [
+      "research/directory/sources/islands-sant-erasmo.json",
+      "research/directory/sources/islands-sant-erasmo-build.json",
+      "research/notes/registers/islands-sant-erasmo.md",
+      "research/notes/registers/gaps-sant-erasmo-archive-checks.md"
+    ],
+    "check": {
+      "en": "Checked ETH’s Visentini record, Molmenti and Mantovani, Denaix sheet 29, the 1578 and 1728 archive register entries, the regional church entry and the reported Tezon inscriptions for what they can establish. The Lazzaretti Veneziani site returned HTTP 403 on a direct recheck; its entry and the inscription report were checked in the register.",
+      "it": "Verificati per i rispettivi limiti la scheda ETH di Visentini, Molmenti e Mantovani, il foglio 29 di Denaix, le voci d’archivio del 1578 e 1728, la scheda regionale della chiesa e le iscrizioni riferite del Tezon. Il sito Lazzaretti Veneziani ha risposto HTTP 403 al riscontro diretto; voce e notizia delle iscrizioni sono state verificate nel registro."
+    }
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent island review (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The fort and Tezon Grande are grounded and their model grades are C. The Certosa carries the present marina breakwater without a date, and the reader and a build rationale need chronology corrections.",
+      "it": "Il forte e il Tezon Grande poggiano a terra e i loro modelli hanno grado C. Alla Certosa compare il frangiflutti odierno senza una data, e la scheda e una motivazione della build richiedono correzioni cronologiche."
+    },
+    "record": "/reviews/district-audits/sant-erasmo-c1600-independent.json"
+  }
+}
