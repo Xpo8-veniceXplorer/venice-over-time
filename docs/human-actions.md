@@ -48,17 +48,17 @@ Close each English draft with *Kind regards, [Name], Venice Over Time, [Project 
 
 Row 1. Send this enquiry on its own, with the [sheet register](../research/notes/city/austrian-cadastre-sheets.csv) attached. When the archive replies, apply on the route it names. For the fee-exempt route, email the [fee-exempt form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_esenzione.pdf). For a concession, send the [concession form](https://archiviodistatovenezia.it//wp-content/uploads/2026/11/richiesta_utilizzo_in_concessione.pdf) with a €16 revenue stamp by post to San Polo 3002, 30125 Venezia, or by email with an electronic stamp.
 
-> **Subject:** Austrian cadastre, Venice city sheets and corrections: terms of use for a digital historical atlas
+> **Subject:** Austrian cadastre, Venice city and island sheets and corrections: terms of use for a digital historical atlas
 >
-> We are preparing Venice Over Time, a bilingual digital atlas of Venice from 421 to the present, published as [non-commercial, open-access / commercial] work at [Project URL]. For the 1846 edition we compare the Napoleonic parcels with the Austrian city sheets of 1838–1846 and their corrections, including the 1841 Giudecca corrections. The attached register lists the 81 catalogue records we consulted, in all eight city groups, and their 80 IIIF manifests.
+> We are preparing Venice Over Time, a bilingual digital atlas of Venice from 421 to the present, published as [non-commercial, open-access / commercial] work at [Project URL]. For the 1846 edition we compare the Napoleonic parcels with the Austrian city sheets of 1838–1846 and their corrections, including the 1841 Giudecca corrections. The attached register lists the 81 catalogue records we consulted, in all eight city groups, and the 200 records of the island groups Burano, Malamocco, Murano and S. Erasmo con Vignole, with their 274 IIIF manifests.
 >
 > The atlas currently links to your IIIF images and reproduces none of them. It publishes coordinates of control points and vertices read on some sheets, with the measured offsets. Its building outlines come from the licensed EPFL dataset of the 1808 cadastre.
 >
 > Please tell us your conditions for each of these uses separately: (1) publishing crops or reduced images of the sheets; (2) publishing control-point coordinates read on the sheets; (3) publishing vector outlines derived from the sheets or clipped to them. Please also tell us the credit line, any fee, the time needed to issue the clearance, which of your two forms applies, and the survey and correction dates known for individual sheets. This is a request for information and a quote.
 
-> **Oggetto:** Catasto austriaco, mappe della città di Venezia e rettifiche. Condizioni d'uso per un atlante storico digitale
+> **Oggetto:** Catasto austriaco, mappe della città di Venezia e delle isole e rettifiche. Condizioni d'uso per un atlante storico digitale
 >
-> Stiamo preparando Venice Over Time, un atlante digitale bilingue di Venezia dal 421 a oggi, pubblicato come opera [non commerciale ad accesso aperto / commerciale] all'indirizzo [Project URL]. Per l'edizione del 1846 confrontiamo le particelle napoleoniche con le mappe austriache della città (1838–1846) e con le rettifiche, comprese quelle del 1841 per la Giudecca. Il registro allegato elenca le 81 schede consultate, in tutti gli otto gruppi della città, e i relativi 80 manifesti IIIF.
+> Stiamo preparando Venice Over Time, un atlante digitale bilingue di Venezia dal 421 a oggi, pubblicato come opera [non commerciale ad accesso aperto / commerciale] all'indirizzo [Project URL]. Per l'edizione del 1846 confrontiamo le particelle napoleoniche con le mappe austriache della città (1838–1846) e con le rettifiche, comprese quelle del 1841 per la Giudecca. Il registro allegato elenca le 81 schede consultate, in tutti gli otto gruppi della città, e le 200 schede dei gruppi delle isole Burano, Malamocco, Murano e S. Erasmo con Vignole, con i relativi 274 manifesti IIIF.
 >
 > Al momento l'atlante rimanda alle vostre immagini IIIF senza riprodurne alcuna. Pubblica le coordinate di punti di controllo e di vertici lette su alcuni fogli, con gli scarti misurati. Le sagome degli edifici provengono dal dataset EPFL del catasto del 1808, distribuito con licenza.
 >
