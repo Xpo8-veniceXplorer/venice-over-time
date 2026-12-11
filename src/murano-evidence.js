@@ -1,0 +1,126 @@
+// The evidence records of Santi Maria e Donato and its bell tower from 1500 to Today, which src/murano-donato-editions.js
+// draws, kept apart from the meshes so the reader loads none (research/notes/city/islands-murano.md).
+import { addReference, bilingual as bi } from './evidence-sources.js'
+
+export const muranoDonatoId = 'murano-donato'
+export const muranoCampanileId = 'murano-donato-campanile'
+/** The state of the site in each edition, as research/data/islands/murano.json records it; Today keeps the restored form. */
+export const muranoDonatoStates = /** @type {const} */ ({
+  1500: 'medieval', c1729: 'pre-restoration', 1846: 'pre-restoration', c1863: 'pre-restoration',
+  c1886: 'restored', 1913: 'restored', 1997: 'restored', today: 'restored',
+})
+
+const rights = bi('Public domain', 'Pubblico dominio')
+const rahtgens = addReference('rahtgens-san-donato-1903', 'Rahtgens · S. Donato zu Murano (1903)', 'Internet Archive',
+  'https://archive.org/details/sdonatozumurano00rahtgoog', {
+    record: '1903 · pp. 12–22, 92–95; figs. 3, 3a, 4, 4a, 8, 8a, 99', publication: bi('1903', '1903'), acquisition: 'inspected', rights,
+    limits: bi('Figures 3a to 8a copy Forcellini’s survey of 1862; the others are Rahtgens’ own of about 1900–1903, at 1:250. The scan omits the tower’s elevation and section (figs. 96–97).',
+      'Le figure da 3a a 8a copiano il rilievo di Forcellini del 1862; le altre sono di Rahtgens, del 1900–1903 circa, in scala 1:250. La scansione omette il prospetto e la sezione del campanile (figg. 96–97).'),
+  })
+const outline = addReference('edifici-veneto-murano', 'Regione del Veneto · Edifici del Veneto over Murano (2010 update)', 'Regione del Veneto',
+  'https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4505,12.3430,45.4635,12.3650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=2000', {
+    record: 'CTRN 1:5000 footprints', publication: bi('2010', '2010'), acquisition: 'inspected', rights: bi('IODL 2.0', 'IODL 2.0'),
+    limits: bi('The surveyed outlines of the church (904 m²) and of the bell tower (8.5 × 8.1 m). The OpenStreetMap outline of the church measures about 1,088 m².',
+      'Le sagome rilevate della chiesa (904 m²) e del campanile (8,5 × 8,1 m). La sagoma OpenStreetMap della chiesa misura circa 1.088 m².'),
+  })
+const woodcut = addReference('de-barbari-murano', 'de’ Barbari · View of Venice (1497–1500), Murano section', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg', {
+    record: 'Correr impression, photograph by Sailko', publication: bi('1500', '1500'), acquisition: 'inspected', rights: bi('CC BY-SA 4.0 (photograph)', 'CC BY-SA 4.0 (fotografia)'),
+    limits: bi('Shows the church and its bell tower with a tall spire, at the horizon of the view. Not fitted with held-out points.',
+      'Mostra la chiesa e il campanile con un’alta cuspide, all’orizzonte della veduta. Non adattata con punti di controllo.'),
+  })
+const naya = addReference('naya-donato-apse', 'Carlo Naya · Murano, Abside S. Donato (n. 216, 1880s)', 'Wikimedia Commons',
+  'https://commons.wikimedia.org/wiki/File:Naya,_Carlo_(1816-1882)_-_n._216_-_Murano_-_Abside_S._Donato_-_1880s.jpg', {
+    publication: bi('1880s', 'anni 1880'), acquisition: 'inspected', rights,
+    limits: bi('Shows the apse after the restoration; black and white, so it grades form and material, not colour.',
+      'Mostra l’abside dopo il restauro; in bianco e nero, quindi documenta forma e materiale, non il colore.'),
+  })
+const ruskin = addReference('ruskin-donato-apse', 'Ruskin · The Stones of Venice, II (1853), ch. III, pl. I', 'Lancaster University Ruskin Library',
+  'https://www.lancaster.ac.uk/fass/ruskin/eSoV/texts/vol10/vol10p47.html', {
+    record: '1853 · §§13–33', publication: bi('1853', '1853'), acquisition: 'inspected', rights,
+    limits: bi('Measures the seven faces of the apse plinth and describes the brick and marble; gives no overall heights.',
+      'Misura i sette lati del basamento dell’abside e descrive laterizio e marmo; non dà altezze complessive.'),
+  })
+const locator = addReference('osm-donato-outline', 'OpenStreetMap · Santi Maria e Donato', 'OpenStreetMap',
+  'https://www.openstreetmap.org/way/142023249', {
+    record: 'way 142023249', acquisition: 'inspected', rights: bi('ODbL 1.0', 'ODbL 1.0'),
+    limits: bi('Registers the axis and the apse of the c. 1346 model, which these editions share.',
+      'Colloca l’asse e l’abside del modello del 1346 circa, che queste edizioni condividono.'),
+  })
+
+const sentences = {
+  footprint: bi('The plan is the church’s 2010 survey outline, 24.1 m across, with its transept and west front where Forcellini’s plan of 1862 puts them, within about a metre; the apse is Ruskin’s measured plinth.',
+    'La pianta è la sagoma rilevata nel 2010, larga 24,1 m, con transetto e facciata ovest dove li pone la pianta di Forcellini del 1862, entro circa un metro; l’abside è il basamento misurato da Ruskin.'),
+  height: bi('Aisle eaves at 7.1 m, the clerestory at 14.3 m and the gable at 17.1 m are read at 1:250 on Rahtgens’ west elevation and on Forcellini’s of 1862, which agree; the restoration rebuilt the nave on its old lines and kept the roof construction.',
+    'Le gronde delle navate laterali a 7,1 m, il cleristorio a 14,3 m e il colmo a 17,1 m sono letti in scala 1:250 sul prospetto ovest di Rahtgens e su quello di Forcellini del 1862, che concordano; il restauro ricostruì la navata sulle linee antiche e conservò la struttura del tetto.'),
+}
+
+/** @param {string} eraId */
+function churchRecord(eraId) {
+  const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
+  const survey1862 = eraId === 'c1863'
+  const restored = state === 'restored'
+  const annexes = state === 'pre-restoration'
+    ? bi(` The sacristy and baptistery range along the south side, of the sixteenth or seventeenth century, stands as Forcellini measured it${eraId === 'c1729' ? '' : ', with the Cappella Filomena of 1838 beside the south aisle'}.`,
+      ` Il corpo della sacrestia e del battistero lungo il lato sud, del Cinque o Seicento, è come lo misurò Forcellini${eraId === 'c1729' ? '' : ', con la cappella Filomena del 1838 accanto alla navata sud'}.`)
+    : restored ? bi(' The restoration of 1858–1873 cleared the south side; the sacristy and baptistery chapel it built on the north side are drawn as ordinary buildings.',
+      ' Il restauro del 1858–1873 liberò il lato sud; la sacrestia e la cappella battesimale costruite sul lato nord sono disegnate come edifici ordinari.')
+      : bi(' The old baptistery west of the church, pulled down in 1719, has no recorded form and is not drawn; the south annexes came later.',
+        ' L’antico battistero a ovest della chiesa, demolito nel 1719, non ha forma documentata e non è disegnato; gli annessi a sud vennero dopo.')
+  const form = bi(restored ? 'Santi Maria e Donato · restored form' : state === 'medieval' ? 'Santi Maria e Donato' : 'Santi Maria e Donato · before the restoration',
+    restored ? 'Santi Maria e Donato · forma restaurata' : state === 'medieval' ? 'Santi Maria e Donato' : 'Santi Maria e Donato · prima del restauro')
+  const note = bi(
+    `${survey1862 ? 'The church as Forcellini surveyed it in 1862, closed and shored since 1858.' : restored ? 'The church as Rahtgens surveyed it about 1900–1903, carried to this edition: the restoration was finished in 1873.' : 'The church carried back from Forcellini’s survey of 1862.'}${annexes.en}`,
+    `${survey1862 ? 'La chiesa come la rilevò Forcellini nel 1862, chiusa e puntellata dal 1858.' : restored ? 'La chiesa come la rilevò Rahtgens verso il 1900–1903, riportata a questa edizione: il restauro finì nel 1873.' : 'La chiesa riportata indietro dal rilievo di Forcellini del 1862.'}${annexes.it}`)
+  const persist = bi(survey1862 ? ' Measured at this edition’s date.' : ' Carried from the nearest survey by persistence.', survey1862 ? ' Misurato alla data di questa edizione.' : ' Riportato dal rilievo più vicino per persistenza.')
+  const join = (/** @type {{en: string, it: string}} */ a, /** @type {{en: string, it: string}} */ b) => bi(a.en + b.en, a.it + b.it)
+  const attributes = {
+    position: { grade: 'C', sourceIds: [outline, locator], note: bi('Placed on the standing church’s surveyed outline and on the c. 1346 model’s axis.', 'Collocata sulla sagoma rilevata della chiesa esistente e sull’asse del modello del 1346 circa.') },
+    footprint: { grade: 'C', sourceIds: [outline, rahtgens, ruskin], note: sentences.footprint },
+    height: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(sentences.height, persist) },
+    roof: { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: join(bi('Gabled nave, choir and transept and lean-to aisles, as the west elevations and sections show. The covering is not named in any source read and is drawn as tile, from type.', 'Navata, coro e transetto a capanna e navate laterali a spiovente, come mostrano prospetti e sezioni. Il manto non è nominato da alcuna fonte letta ed è reso in coppi, per tipo.'), persist) },
+    appearance: restored && eraId === 'c1886'
+      ? { grade: 'B', sourceIds: [naya, ruskin], note: bi('Naya’s photograph of the 1880s shows the restored apse in brick and marble; colours are inferred (C).', 'La fotografia di Naya degli anni 1880 mostra l’abside restaurata in laterizio e marmo; i colori sono dedotti (C).') }
+      : { grade: 'C', sourceIds: [ruskin, rahtgens], note: bi('Brick walls with marble trim, as Ruskin and Rahtgens describe; colours and window detail are inferred.', 'Muri in laterizio con finiture in marmo, come li descrivono Ruskin e Rahtgens; colori e dettagli delle finestre sono dedotti.') },
+    date: state === 'medieval'
+      ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the church.', 'La xilografia del 1500 circa mostra la chiesa.') }
+      : { grade: survey1862 ? 'A' : 'C', sourceIds: [rahtgens], note: bi(survey1862 ? 'Forcellini’s survey fixes the state in 1862; the works were let only in February 1866.' : 'The annexes and the restoration are dated from the parish archive and the restoration files that Rahtgens read.', survey1862 ? 'Il rilievo di Forcellini fissa lo stato nel 1862; i lavori furono appaltati solo nel febbraio 1866.' : 'Gli annessi e il restauro sono datati dall’archivio parrocchiale e dagli atti del restauro letti da Rahtgens.') },
+  }
+  return { form, note, attributes }
+}
+
+/** @param {string} eraId */
+function campanileRecord(eraId) {
+  const state = muranoDonatoStates[/** @type {keyof typeof muranoDonatoStates} */ (eraId)]
+  const medieval = state === 'medieval'
+  const form = bi('Campanile of Santi Maria e Donato', 'Campanile dei Santi Maria e Donato')
+  const note = bi(medieval
+    ? 'The bell tower with the tall spire the woodcut shows on its belfry, before the cube of the sixteenth century.'
+    : 'The bell tower as Rahtgens measured it about 1903, about 45 m high: three storeys of blind arches, the belfry, the cube above it and a plain pyramid roof, renewed in 1837 and untouched by the restoration of 1858–1873.',
+  medieval
+    ? 'Il campanile con l’alta cuspide che la xilografia mostra sulla cella, prima del dado cinquecentesco.'
+    : 'Il campanile come lo misurò Rahtgens verso il 1903, alto circa 45 m: tre ordini di archi ciechi, la cella, il dado sopra di essa e un semplice tetto a piramide, rifatto nel 1837 e lasciato intatto dal restauro del 1858–1873.')
+  const attributes = {
+    position: { grade: 'C', sourceIds: [outline, rahtgens], note: bi('On the surveyed outline, 8.5 m from the church’s south-west corner and turned against its axis, as Rahtgens describes.', 'Sulla sagoma rilevata, a 8,5 m dall’angolo sud-ovest della chiesa e ruotato rispetto al suo asse, come descrive Rahtgens.') },
+    footprint: { grade: 'C', sourceIds: [outline, rahtgens], note: bi('The 2010 survey outline, 8.5 × 8.1 m, which matches the 8.07 m belfry plan of fig. 99.', 'La sagoma rilevata nel 2010, 8,5 × 8,1 m, che corrisponde alla pianta della cella di 8,07 m della fig. 99.') },
+    height: { grade: 'C', sourceIds: [rahtgens], note: medieval
+      ? bi('The shaft and belfry are carried back from the 1903 survey; the spire’s height is inferred from the woodcut’s proportions.', 'Fusto e cella sono riportati indietro dal rilievo del 1903; l’altezza della cuspide è dedotta dalle proporzioni della xilografia.')
+      : bi('The 45 m total is Rahtgens’ measurement of about 1903, carried to this edition by persistence; the storey, belfry and cube levels are scaled from the type.', 'L’altezza totale di 45 m è la misura di Rahtgens del 1903 circa, riportata a questa edizione per persistenza; le quote di piani, cella e dado sono scalate dal tipo.') },
+    roof: medieval
+      ? { grade: 'B', sourceIds: [woodcut, rahtgens], note: bi('The woodcut shows a tall spire on the belfry (Rahtgens, p. 94).', 'La xilografia mostra un’alta cuspide sulla cella (Rahtgens, p. 94).') }
+      : { grade: 'C', sourceIds: [rahtgens], note: bi('A plain pyramid roof over the cube, of the 1837 repair; before 1837 the same form is inferred from the type.', 'Un semplice tetto a piramide sul dado, della riparazione del 1837; prima del 1837 la stessa forma è dedotta dal tipo.') },
+    appearance: { grade: 'C', sourceIds: [rahtgens], note: bi('Brick with marble steps, cornices and belfry columns, as Rahtgens describes; colours are inferred.', 'Laterizio con gradini, cornici e colonnine della cella in marmo, come descrive Rahtgens; i colori sono dedotti.') },
+    date: medieval
+      ? { grade: 'B', sourceIds: [woodcut], note: bi('The woodcut of about 1500 shows the tower; its first record is a repair of 1536.', 'La xilografia del 1500 circa mostra la torre; il primo documento è una riparazione del 1536.') }
+      : { grade: 'C', sourceIds: [rahtgens], note: bi('Repairs of 1536, the clock of 1673, the stairs of 1719 and the roof of 1837, from the parish archive as Rahtgens reports it.', 'Riparazioni del 1536, l’orologio del 1673, le scale del 1719 e il tetto del 1837, dall’archivio parrocchiale come riferisce Rahtgens.') },
+  }
+  return { form, note, attributes }
+}
+
+/** The evidence record of the church or the tower in an edition from 1500 to Today. */
+export function muranoDonatoEvidence(/** @type {string} */ eraId, /** @type {string} */ id) {
+  if (!Object.hasOwn(muranoDonatoStates, eraId) || ![muranoDonatoId, muranoCampanileId].includes(id)) return undefined
+  const { form, note, attributes } = id === muranoDonatoId ? churchRecord(eraId) : campanileRecord(eraId)
+  const sourceIds = [...new Set(Object.values(attributes).flatMap(attribute => attribute.sourceIds))]
+  return { id, area: 'murano', state: 'present', events: [], form, note, attributes, sourceIds }
+}

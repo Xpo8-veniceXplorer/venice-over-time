@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from shapely import transform, union_all
-from shapely.geometry import Point, Polygon, box, mapping
+from shapely.geometry import Point, Polygon, box, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from period_city import islands  # noqa: E402
@@ -28,11 +28,11 @@ def entry(**changes):
 
 
 class DatedInput(unittest.TestCase):
-    def test_the_checked_in_inputs_are_valid_and_supply_no_edition_yet(self):
+    def test_the_checked_in_inputs_are_valid(self):
         inputs = islands.load_inputs()
         self.assertEqual(sorted(inputs), sorted(islands.AREAS))
         self.assertTrue(islands.restricted_sources())
-        self.assertTrue(all(not data['editions'] for data in inputs.values()))
+        self.assertEqual(sorted(inputs['murano']['editions']), sorted(islands.INPUT_EDITIONS))
 
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
@@ -160,6 +160,57 @@ class DatedInput(unittest.TestCase):
             data = dict(area='murano', editions={'1846': entry(keep=['island-ctrn-a'], sources=[dict(id='sheet', title='Sheet', url=url)])})
             with self.assertRaisesRegex(ValueError, 'restricted', msg=url):
                 islands.validate(data, 'murano', scope)
+
+
+class Murano(unittest.TestCase):
+    """The Murano input (research/notes/city/islands-murano.md) against its register and event list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.entries = islands.load_inputs()['murano']['editions']
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'murano']
+        cls.anchors = {item['properties']['id']: islands.project(shape(item['geometry'])).representative_point() for item in stock}
+
+    def standing(self, era):
+        return {identifier for identifier, anchor in self.anchors.items()
+                if SLOT[era] in islands.standing_slots(self.entries, identifier, anchor)}
+
+    def test_ordinary_stock_stands_in_1846_only_inside_its_dated_extent(self):
+        extent = islands.project(shape(self.entries['1846']['builtExtent']))
+        standing = self.standing('1846')
+        self.assertGreater(len(standing), 300)
+        self.assertLess(len(standing), len(self.anchors) * 0.8)
+        self.assertEqual(sorted(i for i in standing if not extent.covers(self.anchors[i])), [])
+        # The bank frontage of 1500 and c. 1729 lies within the plan's built land.
+        self.assertTrue(self.standing('1500') and self.standing('1500') < standing)
+
+    def test_no_building_the_events_date_after_an_edition_stands_in_it(self):
+        lighthouse = 'island-ctrn-3419252e-66e1-4c17-8485-ef7af05410d8'  # stone tower of 1934–1936
+        north_annex = 'island-ctrn-d993b7d3-b36b-4544-a02e-33a29f6fb9ec'  # sacristy built in the restoration of 1866–1873
+        donato = {'island-ctrn-ef6d8d25-56d5-484d-a67e-e9b436a64686', 'island-ctrn-3567e97f-0279-465a-bab6-c0f4db536e13'}
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
+            self.assertNotIn(lighthouse, self.standing(era), era)
+        for era in ('1500', 'c1729', '1846', 'c1863'):
+            self.assertNotIn(north_annex, self.standing(era), era)
+        self.assertIn(north_annex, self.standing('c1886'))
+        # The landmark model draws the church and its tower in every edition.
+        for era in islands.INPUT_EDITIONS:
+            self.assertFalse(donato & self.standing(era), era)
+
+    def test_the_sacche_are_water_before_their_fills_and_nothing_stands_on_them(self):
+        san_mattia = islands.project(Point(12.3510, 45.4630))
+        serenella = islands.project(Point(12.3457, 45.4561))
+        for era in ('1500', 'c1729', '1846', 'c1863', 'c1886', '1913'):
+            water = union_all([islands.project(shape(item['geometry'])) for item in self.entries[era]['surfaces'] if item['kind'] == 'water'])
+            self.assertTrue(water.covers(san_mattia) and water.covers(serenella), era)
+            self.assertEqual(sorted(i for i in self.standing(era) if water.covers(self.anchors[i])), [], era)
+        self.assertFalse(self.entries['1997'].get('surfaces'))
+        # In 1997 both Sacche are built on, and the outlines the 1994 CTR raster does not draw are taken out.
+        standing = self.standing('1997')
+        self.assertTrue(any(islands.project(box(12.3445, 45.4550, 12.3480, 45.4580)).covers(self.anchors[i]) for i in standing))
+        self.assertGreater(len(self.entries['1997']['remove']), 100)
+        self.assertEqual(len(standing), len(self.anchors) - len(self.entries['1997']['remove']))
 
 
 if __name__ == '__main__':

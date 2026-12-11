@@ -30,6 +30,7 @@ import { santaLuciaFrontageEvidence } from './santa-lucia-frontage-evidence.js'
 import { alaNapoleonicaId, alaNapoleonicaSourceId, alaNapoleonicaSourceUrl } from './ala-napoleonica-1913.js'
 import { railwayOpeningEvidence } from './railway-1846-evidence.js'
 import { frari1913Edition, frari1913Evidence, frari1913Id } from './frari-1913-evidence.js'
+import { muranoDonatoEvidence } from './murano-evidence.js'
 import { sanGiorgioCrossingEvidence, sanGiorgioCrossingId } from './san-giorgio-1913-evidence.js'
 import { zeccaCourt } from './zecca-c1886.js'
 import { alaNapoleonica1886Evidence } from './ala-napoleonica-c1886.js'
@@ -245,6 +246,8 @@ export function featureEvidence(eraId, id) {
   if (eraId === frari1913Edition && id === frari1913Id) {
     return { id, area: 'san-polo', state: 'present', events: [], ...frari1913Evidence }
   }
+  const donato = muranoDonatoEvidence(eraId, id)
+  if (donato) return donato
   if (eraId === '1913' && id === sanGiorgioCrossingId) {
     return { id, area: 'san-marco', state: 'present', events: [], ...sanGiorgioCrossingEvidence }
   }

@@ -2,7 +2,7 @@ import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, Vector2
 import { LandmarkGeometry } from './landmark-geometry.js'
 import { donatoAnchor, donatoBearing, donatoBrickColour, donatoId, donatoPlinth, naveLength, naveWidth } from './murano-donato.js'
 
-const finishes = {
+export const donatoFinishes = {
   'donato-brick': donatoBrickColour,
   'donato-nave': donatoBrickColour,
   'donato-red-brick': '#904e3c',
@@ -85,7 +85,12 @@ function buildDonato(overview, nave) {
   model.gable(0, centre, 11.1, 11, naveLength, 3, roof)
   model.profile([[-11.5, 6.6], [-5.5, 6.6], [-5.5, 8.25]], centre, naveLength, roof)
   model.profile([[5.5, 6.6], [11.5, 6.6], [5.5, 8.25]], centre, naveLength, roof)
+  donatoApse(model)
+  return model.finish('Santi Maria e Donato', donatoFinishes)
+}
 
+/** The apse Ruskin measured, on its plinth at the canal end. The later editions draw it too (murano-donato-editions.js). */
+export function donatoApse(model) {
   const inset = (ratio, setback) => donatoPlinth.map(([x, y]) => [x * ratio, y * ratio - setback])
   apseSolid(model, donatoPlinth, 0, 0.27)
   apseSolid(model, inset(0.96, 0.48), 0, galleryFloor)
@@ -99,8 +104,6 @@ function buildDonato(overview, nave) {
   cover.setAttribute('uv', new Float32BufferAttribute(new Float32Array(triangles.length / 3 * 2), 2))
   cover.computeVertexNormals()
   model.add(cover, roof)
-
-  return model.finish('Santi Maria e Donato', finishes)
 }
 
 /** @param {ReturnType<typeof import('./early-sites.js').earlySiteFeatures>['features']} features */

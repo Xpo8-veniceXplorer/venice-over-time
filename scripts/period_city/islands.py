@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-from shapely import STRtree, make_valid, transform, union_all
+from shapely import STRtree, make_valid, prepare, transform, union_all
 from shapely.geometry import box, shape
 
 from .slots import ERA, SLOT, SLOTS
@@ -209,6 +209,19 @@ def load_inputs(stock_ids=None):
                            context(area, areas, stock_ids[area], restricted)) for area in AREAS}
 
 
+_EXTENTS = {}
+
+
+def projected(extent):
+    """A built extent in the metric frame, prepared once per input object, which is held so its id is not reused."""
+    held, geometry = _EXTENTS.get(id(extent), (None, None))
+    if held is not extent:
+        geometry = make_valid(project(shape(extent)))
+        prepare(geometry)
+        _EXTENTS[id(extent)] = (extent, geometry)
+    return geometry
+
+
 def stands(entry, identifier, anchor):
     """Whether an island outline stands in an edition entry: kept by ID, or inside the built extent, unless removed."""
     if entry is None or identifier in entry.get('remove', []):
@@ -216,7 +229,7 @@ def stands(entry, identifier, anchor):
     if identifier in entry.get('keep', []):
         return True
     extent = entry.get('builtExtent')
-    return extent is not None and make_valid(project(shape(extent))).covers(anchor)
+    return extent is not None and projected(extent).covers(anchor)
 
 
 def standing_slots(entries, identifier, anchor):
