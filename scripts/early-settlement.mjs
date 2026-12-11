@@ -1,19 +1,20 @@
-// Conjectural houses of c. 700 and c. 840, from the working values in research/data/early-settlement.json,
+// Conjectural houses of c. 700, c. 840 and c. 1000, from the working values in research/data/early-settlement.json,
 // the terrain in research/data/early-lagoon/geometry.json and the site footprints of src/early-sites.js.
-// Writes research/data/early-settlement-c700.geojson and research/data/early-settlement-c840.geojson and
-// prints the placed count against the target for each nucleus, with the boats, fish fences, gardens and pens
-// placed round the houses. Re-run after any of those inputs changes:
+// Writes research/data/early-settlement-<edition>.geojson for each edition and prints the placed count against
+// the target for each nucleus, with the boats, fish fences, gardens and pens placed round the houses. Re-run after
+// any of those inputs changes:
 //
 //   node scripts/early-settlement.mjs
 //
-// See research/notes/early/settlement-700-840.md. src/early-settlement-placement.js places the houses and
-// src/early-settlement-water.js the boats, fences, gardens and pens.
+// See research/notes/early/settlement-700-840.md and research/notes/early/settlement-1000.md.
+// src/early-settlement-placement.js places the houses and src/early-settlement-water.js the boats, fences, gardens
+// and pens.
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { argv, stdout } from 'node:process'
 import { URL, fileURLToPath, pathToFileURL } from 'node:url'
 import { earlySiteFeatures } from '../src/early-sites.js'
-import { corners, localPolygons, placeSettlement, toLngLat, toLocal } from '../src/early-settlement-placement.js'
+import { corners, localPolygons, placeSettlement, region, solid, toLngLat, toLocal } from '../src/early-settlement-placement.js'
 import { hullOutline, placeWaterAndYards } from '../src/early-settlement-water.js'
 import { churchReadings } from '../src/state.js'
 
@@ -21,10 +22,12 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const read = path => readFileSync(root + path, 'utf8')
 const settlementPath = 'research/data/early-settlement.json'
 const terrainPath = 'research/data/early-lagoon/geometry.json'
-export const editions = ['c700', 'c840']
+export const editions = ['c700', 'c840', 'c1000']
 export const outputPath = (/** @type {string} */ edition) => `research/data/early-settlement-${edition}.geojson`
 const repoPage = 'https://github.com/AuvreyDurelle/vx-interactive-old-map/blob/main/'
 const water = ['channel', 'mudflat']
+// The c. 1000 made ground (research/data/early-lagoon/archipelago_c1000.py).
+const madeGround = new Set(['rivoalto-made-ground'])
 
 const bi = (en, it) => ({ en, it })
 const join = (...parts) => bi(parts.map(part => part.en).filter(Boolean).join(' '), parts.map(part => part.it).filter(Boolean).join(' '))
@@ -58,12 +61,23 @@ function siteFootprints(edition, data) {
   return footprints
 }
 
-/** The edition's nuclei with houses, in the order of the packet. */
+/** The edition's nuclei with houses, in the order of the packet. An edition may place a nucleus from anchors of its own. */
 function drawnNuclei(edition, data) {
   return data.nuclei.filter(nucleus => nucleus.editions[edition]?.massing === 'default-on').map(nucleus => {
     const entry = nucleus.editions[edition]
-    return { nucleus, entry, anchors: nucleus.anchors }
+    return { nucleus, entry, anchors: entry.anchors ?? nucleus.anchors }
   })
+}
+
+/** How many of a nucleus's households have a two-level house: its own count, or the edition's share of them. */
+const eliteCount = (entry, E) => entry.elite ?? (E.elite?.sharePct ? Math.round((entry.households?.value ?? 0) * E.elite.sharePct.value / 100) : 0)
+
+/** A polygon of 48 sides round a disc, which it wholly covers, in WGS84. @param {number[]} centre @param {number} radius metres */
+function disc(centre, radius) {
+  const [x, y] = toLocal(centre)
+  const reach = radius / Math.cos(Math.PI / 48)
+  const ring = Array.from({ length: 48 }, (_, i) => toLngLat([x + reach * Math.cos(i * Math.PI / 24), y + reach * Math.sin(i * Math.PI / 24)]))
+  return [...ring, ring[0]]
 }
 
 function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
@@ -75,7 +89,8 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     return names.length > 1 ? names.slice(0, -1).join(', ') + ` ${and} ` + names.at(-1) : names[0]
   }
   const households = entry.households
-  const elite = entry.elite ? E.elite : undefined
+  const elite = eliteCount(entry, E) ? E.elite : undefined
+  const rows = entry.rows ? E.plannedRows : undefined
   const large = entry.large ? E.largeBuilding : undefined
   // A date of A or B belongs to the settlement or its works, not to the conjectural buildings drawn there.
   const dated = entry.dateGrade ?? nucleus.grades.date
@@ -84,13 +99,13 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     `${entry.huts} work ${entry.huts === 1 ? 'hut' : 'huts'} beside the dated reclamation patch.`,
     `${entry.huts} ${entry.huts === 1 ? 'capanna' : 'capanne'} da lavoro accanto all’area di bonifica datata.`) : bi('', '')
   const reasoning = {
-    position: bi(
+    position: join(bi(
       `The nucleus is located by ${list('en', 'and')} (C). Each building takes a slot nearest those points along a bank of the edition’s firm ground, facing water or marsh, or in a row further inland where the banks run out, so its place within the nucleus is illustrative.`,
-      `Il nucleo è localizzato da ${list('it', 'e')} (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa.`),
+      `Il nucleo è localizzato da ${list('it', 'e')} (C). Ogni edificio occupa il posto più vicino a quei punti lungo una riva del terreno solido dell’edizione, rivolta all’acqua o alla barena, o in una fila più interna dove le rive finiscono, perciò la sua posizione nel nucleo è indicativa.`), rows?.reason ?? bi('', '')),
     footprint: join(P.houseFootprintM.reason, P.secondaryBuilding.reason, large?.reason ?? bi('', ''), bi(
       'Grade D under the rule for conjectural massing before 1500.', 'Grado D secondo la regola per i volumi congetturali anteriori al 1500.')),
     height: join(P.storeys.reason, elite?.reason ?? bi('', '')),
-    roof: P.roof.reason,
+    roof: join(P.roof.reason, E.shingleSharePct?.reason ?? bi('', '')),
     appearance: P.walls.reason,
     date: join(nucleus.firstSecureDate.text, entry.text, inferred ? bi(
       `The settlement or its works are dated (${dated}); the individual buildings drawn are inferred, so their date is C.`,
@@ -109,10 +124,10 @@ function profileFor(edition, { nucleus, entry, anchors }, data, sources) {
     landingGrades: { ...grades, footprint: P.landing.grade.size, height: P.landing.grade.size, roof: 'N', appearance: P.walls.grade.material },
     landingReasoning: { ...reasoning, footprint: P.landing.reason, height: P.landing.reason, appearance: P.walls.reason },
     sources: {
-      position: known([...nucleusSources, ...P.rows.sourceIds, ...P.firmGround.sourceIds]),
+      position: known([...nucleusSources, ...P.rows.sourceIds, ...P.firmGround.sourceIds, ...(rows?.sourceIds ?? [])]),
       footprint: known([...P.houseFootprintM.sourceIds, ...P.secondaryBuilding.sourceIds, ...(large?.sourceIds ?? [])]),
       height: known([...P.storeys.sourceIds, ...(elite?.sourceIds ?? [])]),
-      roof: known(P.roof.sourceIds),
+      roof: known([...P.roof.sourceIds, ...(E.shingleSharePct?.sourceIds ?? [])]),
       appearance: known(P.walls.sourceIds),
       date: known(nucleusSources),
       count: known([...(households?.sourceIds ?? []), ...E.buildingsPerHousehold.sourceIds, ...E.nucleusExtentHa.sourceIds, 'settlement-note']),
@@ -141,7 +156,7 @@ function waterYardRecords(edition, data, sources) {
   return {
     boat: record(W.boats.grade, boat(W.boats.mooring.reason), W.boats.householdsPerBoat.reason,
       [...boatIds, ...W.boats.mooring.sourceIds, ...W.boats.householdsPerBoat.sourceIds]),
-    'boat-under-way': record(W.boats.grade, boat(W.underWay.placement.reason), W.underWay[edition]?.reason ?? none,
+    'boat-under-way': record(W.boats.grade, boat(W.underWay.placement.reason), join(...underWayGroups(W, edition).map(({ reason }) => reason)),
       [...boatIds, ...W.underWay.sourceIds]),
     ship: record(W.ships.grade, { ...W.ships.reason, footprint: W.ships.reason.size }, W.ships[edition]?.reason ?? none, W.ships.sourceIds),
     fence: record(W.fishFences.grade, plot(W.fishFences.reason, W.fishFences.reason.height), W.fishFences.householdsPerFence.reason,
@@ -151,13 +166,20 @@ function waterYardRecords(edition, data, sources) {
     vineyard: record(W.vineyard.grade, plot(W.vineyard.reason, W.vineyard.reason.height), W.vineyard.reason.date, W.vineyard.sourceIds),
     pen: record(W.pens.grade, plot(W.pens.reason, W.pens.reason.height), W.pens.householdsPerPen.reason,
       [...W.pens.sourceIds, ...W.pens.householdsPerPen.sourceIds]),
+    // The gardens and pen of a bank without houses take its place and date, and the size, fence and ground of their kind.
+    ...(W.bankYards[edition] && Object.fromEntries([['garden', W.gardens], ['pen', W.pens]].map(([use, kind]) => ['bank-' + use,
+      record({ ...kind.grade, ...W.bankYards.grade }, { ...plot(kind.reason, kind.reason.height), ...W.bankYards.reason }, W.bankYards.note,
+        [...W.bankYards.sourceIds, ...kind.sourceIds])]))),
   }
 }
 
 const sha256 = text => createHash('sha256').update(text).digest('hex')
 
+/** The groups of boats under way in an edition: one, or one for each place the land-and-water theme counts them. */
+const underWayGroups = (W, edition) => [W.underWay[edition] ?? []].flat()
+
 /**
- * Build both editions from the current inputs.
+ * Build every edition from the current inputs.
  * @returns {Record<string, {collection: any, report: any[]}>}
  */
 export function buildEditions() {
@@ -175,6 +197,9 @@ export function buildEditions() {
   const result = {}
   for (const edition of editions) {
     const E = P[edition]
+    // An edition with a method note of its own cites it as the settlement note.
+    const method = E.method ?? data.method
+    const editionSources = E.method ? { ...sources, 'settlement-note': { title: E.title.en, url: repoPage + E.method } } : sources
     const nuclei = drawnNuclei(edition, data)
     const cells = terrain.editions[edition].features
     const anchorsLocal = nuclei.flatMap(({ anchors }) => anchors.map(({ coordinate }) => toLocal(coordinate)))
@@ -186,14 +211,21 @@ export function buildEditions() {
     }
     const polygonsOf = test => cells.filter(test).flatMap(({ geometry }) => localPolygons(geometry)).filter(near)
     const land = polygonsOf(({ classes }) => classes[1] === 'land')
-    const highLand = polygonsOf(({ classes }) => classes[2] === 'land')
+    // Made ground was raised and kept by its builders, so, like the built ground of c. 1200, its houses stand at every
+    // water level, though the model classes it as marsh at the high level.
+    const highLand = polygonsOf(({ classes, zone }) => classes[2] === 'land' || (classes[1] === 'land' && madeGround.has(zone)))
     const waterPolygons = polygonsOf(({ classes }) => water.includes(classes[1]))
     const excludedZones = new Set(nuclei.flatMap(({ nucleus }) => nucleus.excludeTerrainZones ?? []))
     const footprints = siteFootprints(edition, data)
+    // The discs where the lagoon model puts no house before 1000, read from the file that drew its made ground round them.
+    const discsText = E.neverBefore1000 && read(E.neverBefore1000.file)
+    const discs = discsText ? JSON.parse(discsText)[E.neverBefore1000.key] : []
     const exclusions = [
       // A site's court is part of the site, so only the outer ring counts: no shed or garden in the castrum's court.
       ...[...footprints].flatMap(([id, geometry]) => localPolygons(geometry).map(([outer]) => ({ id, polygon: [outer] }))),
       ...P.neverZones.map(({ id, polygon }) => ({ id, polygon: [polygon.map(toLocal)] })),
+      ...(E.neverZones ?? []).map(({ id, polygon }) => ({ id, polygon: [polygon.map(toLocal)] })),
+      ...discs.map(([id, centre, radius]) => ({ id, polygon: [disc(centre, radius).map(toLocal)] })),
       ...cells.filter(({ zone }) => excludedZones.has(zone)).flatMap(({ id, geometry }) => localPolygons(geometry).map(polygon => ({ id, polygon }))),
     ]
     const types = {
@@ -203,6 +235,7 @@ export function buildEditions() {
       ...(E.elite && { elite: { type: 'elite', width: E.elite.footprintM[0], length: E.elite.footprintM[1], eaves: E.elite.drawnEavesM, storeys: E.elite.storeys, wall: P.walls.house } }),
       ...(E.largeBuilding && { large: { type: 'large', width: E.largeBuilding.footprintM[0], length: E.largeBuilding.footprintM[1], eaves: E.largeBuilding.eavesM, storeys: 1, wall: P.walls.house } }),
     }
+    const plannedRows = E.plannedRows && { frontageM: E.plannedRows.frontageM.value, setbacksM: E.plannedRows.setbacksM, periodM: E.plannedRows.periodM }
     const placement = placeSettlement({
       edition,
       land,
@@ -211,22 +244,24 @@ export function buildEditions() {
       exclusions,
       nuclei: nuclei.map(({ nucleus, entry, anchors }) => ({
         id: nucleus.id, anchors: anchors.map(({ coordinate }) => toLocal(coordinate)),
-        households: entry.households?.value ?? 0, huts: entry.huts ?? 0, elite: entry.elite ?? 0, large: entry.large ?? 0,
-        extentHa: entry.extentHa.value, extentMaxHa: entry.extentHa.range[1], radiusM: nucleus.radiusM,
+        households: entry.households?.value ?? 0, huts: entry.huts ?? 0, elite: eliteCount(entry, E), large: entry.large ?? 0,
+        extentHa: entry.extentHa.value, extentMaxHa: entry.extentHa.range[1], radiusM: entry.radiusM ?? nucleus.radiusM,
         densityMaxPerHa: entry.densityMaxPerHa ?? E.densityPerHa.range[1],
+        ...(entry.rows && { rows: plannedRows }),
       })),
       rules: {
         frontageM: E.frontageM.value, setbacksM: P.rows.setbacksM, rowPenaltyM: P.placement.rowPenaltyM, gapM: P.placement.gapM,
         siteMarginM: P.placement.siteMarginM, sampleM: P.placement.sampleM, maxReachM: P.placement.maxReachM, maxDepthM: P.placement.maxDepthM,
+        ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM }),
         buildingsPerHousehold: E.buildingsPerHousehold.value,
         landing: { widthM: P.landing.widthM.value, reachM: P.landing.reachM },
         types, houseWidthsM: P.houseFootprintM.drawnWidths, houseLengthsM: P.houseFootprintM.drawnLengths,
-        eavesM: P.storeys.drawnEavesM, shingleShare: P.roof.shingleSharePct.value / 100,
+        eavesM: P.storeys.drawnEavesM, shingleShare: (E.shingleSharePct ?? P.roof.shingleSharePct).value / 100,
         pitch: { thatch: P.roof.pitchDeg.thatch, shingle: P.roof.pitchDeg.shingle },
       },
     })
     const excludeShips = new Set(W.ships.excludeZones)
-    const underWay = W.underWay[edition]
+    const underWay = underWayGroups(W, edition)
     const yards = placeWaterAndYards({
       edition, land, highLand, water: waterPolygons,
       shipWater: polygonsOf(({ classes, zone }) => classes[1] === 'channel' && !excludeShips.has(zone)),
@@ -243,11 +278,12 @@ export function buildEditions() {
       landings: placement.landings,
       rules: {
         siteMarginM: P.placement.siteMarginM,
+        ...(E.groundCheck && { groundCheckM: E.groundCheck.spacingM, boatClearM: E.groundCheck.boatClearM }),
         boats: { householdsPerBoat: W.boats.householdsPerBoat.value, perLandingMax: W.boats.perLandingMax, offBankM: W.boats.mooring.offBankM,
           gapM: W.boats.mooring.gapM, types: W.boats.types },
         ships: { count: W.ships[edition]?.at ?? {}, types: W.ships.types, ...W.ships.placement },
-        underWay: { count: underWay?.value ?? 0, nuclei: underWay?.nuclei ?? nuclei.filter(({ nucleus }) => nucleus.area === underWay?.area)
-          .map(({ nucleus }) => nucleus.id), ...W.underWay.placement },
+        underWay: underWay.map(({ value, nuclei: listed, area }) => ({ count: value, nuclei: listed ?? nuclei.filter(({ nucleus }) => nucleus.area === area)
+          .map(({ nucleus }) => nucleus.id), ...W.underWay.placement })),
         fences: { householdsPerFence: W.fishFences.householdsPerFence.value, lengthsM: W.fishFences.lengthsM, offshoreM: W.fishFences.offshoreM,
           ...W.fishFences.placement },
         gardens: { perHousehold: W.gardens.perHousehold.value, widthsM: W.gardens.widthsM, lengthsM: W.gardens.lengthsM },
@@ -259,7 +295,7 @@ export function buildEditions() {
     const ring = quad => [...quad, quad[0]].map(toLngLat)
     const bearing = ([ux, uy]) => Math.round(((Math.atan2(ux, uy) * 180 / Math.PI) % 180 + 180) % 180 * 10) / 10
     const group = id => `${edition}-settlement-${id}`
-    const profiles = Object.fromEntries(nuclei.map(entry => [entry.nucleus.id, profileFor(edition, entry, data, sources)]))
+    const profiles = Object.fromEntries(nuclei.map(entry => [entry.nucleus.id, profileFor(edition, entry, data, editionSources)]))
     const features = []
     for (const { nucleus, entry, anchors } of nuclei) {
       const row = placement.report.find(({ id }) => id === nucleus.id)
@@ -271,7 +307,7 @@ export function buildEditions() {
           huts: entry.huts ?? 0, buildings: row.buildings.placed, buildings_target: row.buildings.target, landings: row.landings,
           extent_ha: row.extentHa, extent_target_ha: entry.extentHa.value, extent_range_ha: entry.extentHa.range,
           density_per_ha: row.densityPerHa, roofed_share_pct: row.roofedSharePct, reach_m: row.reachM,
-          facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh,
+          facing_marsh: row.facingMarsh, inland: row.inland, marsh_at_high: row.marshAtHigh, ...(entry.rows && { planned_rows: true }),
           ...waterCounts(yards.report.find(({ id }) => id === nucleus.id)),
         },
       })
@@ -313,6 +349,35 @@ export function buildEditions() {
         },
       })
     }
+    // Gardens and pens on a bank where no house stood, such as the Priuli Manfrin plot of c. 1000, where the packet places
+    // them: wholly on the land of their terrain cell at the working water, in a zone that keeps the houses out.
+    // The house-free banks' gardens and pens, counted into the edition's totals.
+    const bankPlots = { gardens: 0, pens: 0 }
+    for (const { setting, terrainZone, plots } of W.bankYards[edition] ?? []) {
+      const zone = [...P.neverZones, ...(E.neverZones ?? [])].find(({ id }) => id === setting)
+      const cell = cells.find(({ zone }) => zone === terrainZone)
+      if (!zone || !cell) throw new Error(`${setting}: no house-free zone or no ${terrainZone} cell in ${edition}`)
+      const bank = region(localPolygons(cell.geometry))
+      const count = { garden: 0, pen: 0 }
+      for (const { use, centre, bearingDeg, sizeM: [width, length] } of plots) {
+        const turn = bearingDeg * Math.PI / 180
+        const rect = { centre: toLocal(centre), u: [Math.sin(turn), Math.cos(turn)], halfLength: length / 2, halfWidth: width / 2 }
+        if (cell.classes[1] !== 'land' || !bank.containsQuad(corners(rect)) || !solid(bank, rect, E.groundCheck?.spacingM)) {
+          throw new Error(`${setting}: the ${use} at ${centre} is not wholly on the land of ${terrainZone}`)
+        }
+        const fence = (use === 'pen' ? W.pens : W.gardens).fence
+        features.push({
+          type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(corners(rect))] },
+          properties: {
+            id: `${edition}-${setting}-${use}-${String(++count[use]).padStart(3, '0')}`, kind: 'open-plot', item: 'bank-' + use, use, setting,
+            width, length, wall: fence.material, height: fence.heightM, conjectural: true, ...(cell.classes[2] !== 'land' && { marsh_at_high: true }),
+          },
+        })
+      }
+      bankPlots.gardens += count.garden
+      bankPlots.pens += count.pen
+      profiles[setting] = { label: zone.label, note: W.bankYards.note, sources: {} }
+    }
     for (const boat of yards.boats) {
       features.push({
         type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring(hullOutline(boat.rect))] },
@@ -334,7 +399,7 @@ export function buildEditions() {
         },
       })
     }
-    const waterYards = waterYardRecords(edition, data, sources)
+    const waterYards = waterYardRecords(edition, data, editionSources)
     const used = new Set([...Object.values(profiles), ...Object.values(waterYards)].flatMap(profile => Object.values(profile.sources).flat()))
     const total = key => placement.report.reduce((sum, row) => sum + row[key].placed, 0)
     const target = key => placement.report.reduce((sum, row) => sum + row[key].target, 0)
@@ -344,11 +409,12 @@ export function buildEditions() {
       collection: {
         type: 'FeatureCollection',
         edition,
-        method: data.method,
+        method,
         generator: 'scripts/early-settlement.mjs',
         inputs: {
           [settlementPath]: sha256(settlementText),
           [terrainPath]: sha256(terrainText),
+          ...(discsText && { [E.neverBefore1000.file]: sha256(discsText) }),
           earlySites: sha256(JSON.stringify([...footprints])),
         },
         summary: {
@@ -362,17 +428,18 @@ export function buildEditions() {
           },
           waterAndYards: {
             ...Object.fromEntries(['boats', 'ships', 'fences', 'gardens', 'vineyards', 'pens'].map(key => [key, {
-              placed: yards.report.reduce((sum, row) => sum + row[key].placed, 0),
-              target: yards.report.reduce((sum, row) => sum + row[key].target, 0),
+              placed: yards.report.reduce((sum, row) => sum + row[key].placed, 0) + (bankPlots[key] ?? 0),
+              target: yards.report.reduce((sum, row) => sum + row[key].target, 0) + (bankPlots[key] ?? 0),
             }])),
             shipsRange: W.ships[edition]?.range ?? [0, 0],
-            underWay: { ...yards.underWay, range: underWay?.range ?? [0, 0] },
-            saltPans: 0,
+            underWay: { ...yards.underWay, range: [0, 1].map(end => underWay.reduce((sum, { range }) => sum + range[end], 0)) },
+            // The salt-pan complexes the edition's terrain draws: none before c. 1000.
+            saltPans: cells.filter(({ zone }) => zone.endsWith('-salt-pans')).flatMap(({ geometry }) => localPolygons(geometry)).length,
           },
         },
         profiles,
         waterYards,
-        sources: Object.fromEntries(Object.keys(sources).sort().filter(id => used.has(id)).map(id => [id, sources[id]])),
+        sources: Object.fromEntries(Object.keys(editionSources).sort().filter(id => used.has(id)).map(id => [id, editionSources[id]])),
         documented: {},
         features,
       },
@@ -417,6 +484,11 @@ export function reportText(edition, { collection, report }) {
     const lacking = keys.filter(key => g[key] < g[key + '_target']).map(key => `${g[key + '_target'] - g[key]} ${key}`)
     lines.push(`    ${keys.filter(key => g[key + '_target']).map(key => `${key} ${g[key]}/${g[key + '_target']}`).join(', ') || 'no boats or yards'}` +
       (g.under_way ? `, under way ${g.under_way}` : '') + (lacking.length ? `  NOT PLACED ${lacking.join(', ')}` : ''))
+  }
+  const bank = collection.features.filter(({ properties }) => properties.item?.startsWith('bank-')).map(({ properties }) => properties)
+  for (const setting of new Set(bank.map(({ setting }) => setting))) {
+    const mine = use => bank.filter(plot => plot.setting === setting && plot.use === use).length
+    lines.push(`  ${setting.padEnd(22)} no houses, gardens ${mine('garden')}, pens ${mine('pen')}`)
   }
   const { households, buildings, landings, rivoaltoHouseholds } = collection.summary
   lines.push(`  total households ${households.placed}/${households.target}, buildings ${buildings.placed}/${buildings.target}, landings ${landings}`)

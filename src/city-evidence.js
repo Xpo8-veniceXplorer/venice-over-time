@@ -11,6 +11,8 @@ import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } fr
 import { cityGardenEvidence } from './city-gardens.js'
 import { cityCemeteryEvidence } from './city-cemetery.js'
 import { buranoTorcelloEvidence } from './burano-torcello-evidence.js'
+import { santAndreaFortEvidence } from './sant-andrea-fort-evidence.js'
+import { santErasmoWorkEvidence } from './sant-erasmo-works-evidence.js'
 import { areaReview } from './area-review.js'
 import { islandAreas, islandCoverage, islandRevisions } from './island-evidence.js'
 import { minorIslandsEvidence } from './minor-islands-evidence.js'
@@ -279,6 +281,10 @@ export function featureEvidence(eraId, id) {
   if (cemetery) return cemetery
   const island = buranoTorcelloEvidence(eraId, id)
   if (island) return island
+  const fort = santAndreaFortEvidence(eraId, id)
+  if (fort) return fort
+  const work = santErasmoWorkEvidence(eraId, id)
+  if (work) return work
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined

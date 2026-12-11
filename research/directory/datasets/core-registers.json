@@ -247,11 +247,12 @@
       "it": "Scheda del centro ducale, dall’840 circa al 1346 circa"
     },
     "summary": {
-      "en": "18 dated features for the ducal centre at San Marco: the castrum and its towers and hall, four alternative published readings of the first church, the basilica and its later works, the bell tower, and Ziani’s Piazzetta, basin front and towers. Each feature has a footprint, height, per-attribute grades, a bilingual note and links to 15 cited sources.",
-      "it": "18 elementi datati per il centro ducale di San Marco: il castrum con torri e sala, quattro letture alternative pubblicate della prima chiesa, la basilica e i lavori successivi, il campanile, la Piazzetta di Ziani con il fronte sul bacino e le torri. Ogni elemento ha sagoma, altezza, gradi per attributo, una nota bilingue e i rimandi a 15 fonti citate."
+      "en": "18 dated features for the ducal centre at San Marco: the castrum and its towers and hall, four alternative published readings of the first church, the basilica and its later works, the bell tower, and Ziani’s Piazzetta, basin front and towers. Each feature has a footprint, height, per-attribute grades, a bilingual note and links to 17 cited sources. At c. 1000 the castrum and the first church are drawn as footprints without height, with their own notes, dates and sources.",
+      "it": "18 elementi datati per il centro ducale di San Marco: il castrum con torri e sala, quattro letture alternative pubblicate della prima chiesa, la basilica e i lavori successivi, il campanile, la Piazzetta di Ziani con il fronte sul bacino e le torri. Ogni elemento ha sagoma, altezza, gradi per attributo, una nota bilingue e i rimandi a 17 fonti citate. Intorno al 1000 il castrum e la prima chiesa sono disegnati come impronte senza altezza, con note, date e fonti proprie."
     },
     "editions": [
       "c840",
+      "c1000",
       "c1200",
       "c1346"
     ],
@@ -310,14 +311,15 @@
       "it": "Scheda dei siti della laguna nord, dal 421 al 1346 circa"
     },
     "summary": {
-      "en": "32 dated features at Altinum, Torcello, San Lorenzo di Ammiana, Lio Piccolo and San Francesco del Deserto, from Altinum’s walls, forum and theatres to Torcello’s port, cathedral phases and bell tower. Each carries grades, a bilingual note and links to 64 cited sources. Some Torcello outlines are adapted from OpenStreetMap and distributed here under the ODbL.",
-      "it": "32 elementi datati ad Altino, Torcello, San Lorenzo di Ammiana, Lio Piccolo e San Francesco del Deserto, dalle mura, dal foro e dai teatri di Altino al porto, alle fasi della cattedrale e al campanile di Torcello. Ognuno ha gradi, una nota bilingue e rimandi a 64 fonti citate. Alcune sagome di Torcello sono adattate da OpenStreetMap e sono distribuite qui con licenza ODbL."
+      "en": "33 dated features at Altinum, Torcello, Murano, San Lorenzo di Ammiana, Lio Piccolo and San Francesco del Deserto, from Altinum’s walls, forum and theatres to Torcello’s port, cathedral phases and bell tower, and the generic church of Santa Maria di Murano at c. 1000. Each carries grades, a bilingual note and links to 67 cited sources. At c. 1000 Torcello’s first cathedral floor is a footprint without height. Some Torcello outlines are adapted from OpenStreetMap and distributed here under the ODbL.",
+      "it": "33 elementi datati ad Altino, Torcello, Murano, San Lorenzo di Ammiana, Lio Piccolo e San Francesco del Deserto, dalle mura, dal foro e dai teatri di Altino al porto, alle fasi della cattedrale e al campanile di Torcello, e la chiesa tipo di Santa Maria di Murano intorno al 1000. Ognuno ha gradi, una nota bilingue e rimandi a 67 fonti citate. Intorno al 1000 il pavimento della prima cattedrale di Torcello è un’impronta senza altezza. Alcune sagome di Torcello sono adattate da OpenStreetMap e sono distribuite qui con licenza ODbL."
     },
     "editions": [
       "421",
       "c540",
       "c700",
       "c840",
+      "c1000",
       "c1200",
       "c1346"
     ],
@@ -327,6 +329,7 @@
     "places": [
       "early-altinum",
       "early-torcello",
+      "early-murano",
       "early-ammiana",
       "early-lio-piccolo",
       "early-san-francesco-del-deserto"
@@ -364,16 +367,17 @@
   {
     "path": "research/data/early-rivoalto.json",
     "title": {
-      "en": "Rivoalto and Olivolo site record, c. 700 and c. 840",
-      "it": "Scheda dei siti di Rivoalto e Olivolo, 700 circa e 840 circa"
+      "en": "Rivoalto and Olivolo site record, c. 700 to c. 1000",
+      "it": "Scheda dei siti di Rivoalto e Olivolo, dal 700 al 1000 circa"
     },
     "summary": {
-      "en": "19 schematic features for c. 700 and c. 840: the canal filled beneath the later San Marco, excavated reclamations at Ca’ Foscari, the Malibran, the former San Moisè cinema and San Lorenzo, the Vendramin Calergi house site, the early churches and castle at Olivolo and San Zaccaria, and the generic early churches of San Moisè, San Severo, San Gregorio and San Servolo. Each has grades, a bilingual note and links to 27 cited sources.",
-      "it": "19 elementi schematici per il 700 circa e l’840 circa: il canale interrato sotto la futura San Marco, le bonifiche scavate a Ca’ Foscari, al Malibran, all’ex cinema di San Moisè e a San Lorenzo, il sito della casa di Vendramin Calergi, le prime chiese e il castello di Olivolo e San Zaccaria, e le chiese altomedievali tipo di San Moisè, San Severo, San Gregorio e San Servolo. Ognuno ha gradi, una nota bilingue e rimandi a 27 fonti citate."
+      "en": "19 schematic features for c. 700 and c. 840: the canal filled beneath the later San Marco, excavated reclamations at Ca’ Foscari, the Malibran, the former San Moisè cinema and San Lorenzo, the Vendramin Calergi house site, the early churches and castle at Olivolo and San Zaccaria, and the generic early churches of San Moisè, San Severo, San Gregorio and San Servolo. For c. 1000 it adds ten generic churches, San Paternian’s locator, the forum of 942–959 and the base of the San Marco campanile, with the c. 1000 notes and dates of the churches of c. 840. 32 features in all, each with grades, a bilingual note and links to 35 cited sources.",
+      "it": "19 elementi schematici per il 700 circa e l’840 circa: il canale interrato sotto la futura San Marco, le bonifiche scavate a Ca’ Foscari, al Malibran, all’ex cinema di San Moisè e a San Lorenzo, il sito della casa di Vendramin Calergi, le prime chiese e il castello di Olivolo e San Zaccaria, e le chiese altomedievali tipo di San Moisè, San Severo, San Gregorio e San Servolo. Per il 1000 circa aggiunge dieci chiese tipo, il localizzatore di San Paternian, il foro del 942–959 e il basamento del campanile di San Marco, con le note e le date del 1000 circa per le chiese dell’840. In tutto 32 elementi, ognuno con gradi, una nota bilingue e rimandi a 35 fonti citate."
     },
     "editions": [
       "c700",
-      "c840"
+      "c840",
+      "c1000"
     ],
     "areas": [
       "rivoalto"

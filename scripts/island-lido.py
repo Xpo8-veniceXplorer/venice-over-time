@@ -276,7 +276,8 @@ def main():
     named = {key: [] for key in PLAN_NAMED}
     cabins, buildings = [], []
     for blob in plan_blobs():
-        if blob.intersection(identified).area > 0.3 * blob.area or not lido.covers(blob.centroid):
+        # A printed block within the plan's error of an identified outline is that building, which stands on its own.
+        if blob.intersection(identified.buffer(12)).area > 0.3 * blob.area or not lido.covers(blob.centroid):
             continue
         owner = next((key for key, bounds in PLAN_NAMED.items() if project(box(*bounds)).covers(blob.centroid)), None)
         if owner:

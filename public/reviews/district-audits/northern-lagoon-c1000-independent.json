@@ -1,0 +1,46 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1000",
+  "key": "northern-lagoon/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Dikes mark the approximate outlines of three salt-pan complexes at Murano, each about 10 hectares. At Torcello, a tint represents the mosaic floor laid in 864–867, before the cathedral rebuilding begun in 1008. The pattern and colours of the mosaic remain unknown.",
+    "it": "Gli argini indicano il perimetro approssimativo di tre complessi di saline a Murano, di circa 10 ettari ciascuno. A Torcello, una tinta rappresenta il pavimento a mosaico posato tra l’864 e l’867, prima della ricostruzione della cattedrale avviata nel 1008. Il disegno e i colori del mosaico restano ignoti."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1000-independent.json",
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the terrain, the generated settlement, the site records, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after the fixes re-checked only the items that had failed.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto il terreno, l’insediamento generato, le schede dei siti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo le correzioni, ha riverificato solo le voci non superate."
+  },
+  "scope": "First review of the c. 1000 edition: the terrain with made ground, salt pans and a narrower Grand Canal, the conjectural settlement, the churches, the ducal centre, the forum and the reader text.",
+  "reviewedHead": "bbf37c59a8e2c193ed5bf4abac53fdce3a2fb430",
+  "reviewRounds": 2,
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "should",
+      "record": "murano-salt-pans",
+      "claim": "The basins had no visible enclosure and the card called them enclosed.",
+      "outcome": "resolved in bbf37c59: dike outlines at low, working and high water in every view; the cards call the extents approximate."
+    }
+  ],
+  "checksRun": [
+    "node --test style and appearance checks passed for the dike layer and the Torcello mosaic.",
+    "A Python check confirmed three closed Murano basin outlines of about 10.5 ha each.",
+    "At 47a2b1fc the polygon audit found 25 northern cells, 11 sensitive across 73.093 km²; Torcello 160, Murano 105 and Ammiana 12 households; no houses at Burano or Mazzorbo."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Dikes mark the approximate outlines of three salt-pan complexes at Murano, each about 10 hectares. At Torcello, a tint represents the mosaic floor laid in 864–867, before the cathedral rebuilding begun in 1008. The pattern and colours of the mosaic remain unknown.",
+      "it": "Gli argini indicano il perimetro approssimativo di tre complessi di saline a Murano, di circa 10 ettari ciascuno. A Torcello, una tinta rappresenta il pavimento a mosaico posato tra l’864 e l’867, prima della ricostruzione della cattedrale avviata nel 1008. Il disegno e i colori del mosaico restano ignoti."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1000-independent.json"
+  }
+}

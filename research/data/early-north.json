@@ -446,6 +446,21 @@
         "en": "University press release cited for warehouses active from AD 500 to 600 and built of reused Roman brick, which supports a sixth-century start rather than the late fifth century.",
         "it": "Comunicato universitario citato per i magazzini attivi tra il 500 e il 600 d.C. e costruiti con laterizi romani di reimpiego, a sostegno di un impianto nel VI secolo e non alla fine del V."
       }
+    },
+    "john-deacon-1008": {
+      "title": "John the Deacon, Istoria Veneticorum, ed. Monticolo (1890), p. 171: the Torcello church renewed in 1008",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/171/mode/1up",
+      "rights": "Internet Archive scan of the 1890 edition. Historical facts cited."
+    },
+    "itwiki-murano-duomo": {
+      "title": "Italian Wikipedia · Duomo di Murano, coordinates",
+      "url": "https://it.wikipedia.org/wiki/Duomo_di_Murano",
+      "rights": "Coordinates read through the Wikipedia API. No text is reused."
+    },
+    "dorigo-equilo-churches": {
+      "title": "Wladimiro Dorigo · L’arredo plastico altomedioevale delle chiese di Equilo (Jesolo) (1995), pp. 271–283",
+      "url": "https://hrcak.srce.hr/file/164313",
+      "rights": "Citation only."
     }
   },
   "features": [
@@ -2123,7 +2138,8 @@
         "id": "torcello-cathedral-first",
         "eras": [
           "c700",
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "block",
         "height": 0,
@@ -2837,6 +2853,70 @@
         ],
         "site": "san-francesco-del-deserto"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3570647, 45.4574315],
+            [12.3572953, 45.4574315],
+            [12.3572953, 45.4575485],
+            [12.3570647, 45.4575485],
+            [12.3570647, 45.4574315]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "murano-santa-maria-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Murano · Santa Maria, early church",
+          "it": "Murano · Santa Maria, prima chiesa"
+        },
+        "note": {
+          "en": "In February 999 a charter names the future plebanus of “basilice sancte Marie plebis Amurianensis”, which Monticolo quotes in his notes to John the Deacon (date B). The volume stands at the present church of Santi Maria e Donato, laid east–west by conjecture (position C). The floor of 1141 and the present apse are later. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Nel febbraio 999 una carta nomina il futuro pievano della «basilice sancte Marie plebis Amurianensis», che Monticolo cita nelle note a Giovanni Diacono (data B). Il volume sorge sulla chiesa attuale dei Santi Maria e Donato, orientato da est a ovest per congettura (posizione C). Il pavimento del 1141 e l’abside attuale sono più tardi. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-deacon-1008",
+          "itwiki-murano-duomo",
+          "dorigo-equilo-churches"
+        ],
+        "site": "murano-santa-maria"
+      }
     }
-  ]
+  ],
+  "c1000SiteEvidence": {
+    "torcello-cathedral-first": {
+      "kind": "surface",
+      "height": 0,
+      "note": {
+        "en": "The episcopal church of the 7th to 9th centuries, with the mosaic floor raised under Bishop Deusdedit II (864–867), still stands at c. 1000: in 1008, John the Deacon records, Bishop Orso Orseolo began to renew the church, worn out by age (date B). The coloured area is the 31 × 17 m envelope of c. 840 inside the later cathedral (C). No source gives its height, and after 900 the detailed site takes no grade D, so it is drawn as a floor on the ground without height or roof.",
+        "it": "La chiesa episcopale del VII–IX secolo, con il pavimento a mosaico rialzato sotto il vescovo Deusdedit II (864–867), esiste ancora intorno al 1000: nel 1008, racconta Giovanni Diacono, il vescovo Orso Orseolo cominciò a rinnovare la chiesa, consumata dal tempo (data B). L’area colorata è l’ingombro di 31 × 17 m dell’840 circa entro la cattedrale successiva (C). Nessuna fonte ne dà l’altezza, e dopo il 900 il sito di dettaglio non ammette il grado D, perciò è disegnata come pavimento sul terreno senza altezza né copertura."
+      },
+      "grades": {
+        "height": "N",
+        "roof": "N",
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-deacon-1008",
+        "torcello-cathedral-phases",
+        "torcello-scavata-church-sequence",
+        "osm-torcello"
+      ]
+    }
+  }
 }

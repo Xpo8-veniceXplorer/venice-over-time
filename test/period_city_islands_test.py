@@ -127,6 +127,45 @@ class DatedInput(unittest.TestCase):
             islands.validate(dict(bad, sites={'tower': {'clearance': site['tower']['clearance'], 'height': 53}}), 'burano-torcello',
                              islands.context('burano-torcello', islands.area_polygons(), set(), set()))
 
+    def sant_erasmo(self):
+        """The sant-erasmo input's editions and its stock outlines in the metric frame."""
+        with gzip.open(islands.STOCK, 'rt') as source:
+            stock = [item for item in json.load(source)['features'] if item['properties']['area'] == 'sant-erasmo']
+        return islands.load_inputs()['sant-erasmo'], {item['properties']['id']: islands.project(shape(item['geometry'])) for item in stock}
+
+    def test_the_certosa_has_dated_ground_and_no_modern_outline_before_today(self):
+        # Before PR #392 the bake drew six modern outlines on the west of the Certosa from 1500 to 1913. The monastery's
+        # footprint is held and no present outline on the island has a dated match (research/notes/registers/islands-sant-erasmo.md).
+        data, outlines = self.sant_erasmo()
+        certosa = islands.project(shape(next(item['geometry'] for item in json.loads((islands.DATA / 'production-areas.geojson').read_text())['features']
+                                             if item['properties']['name'] == 'La Certosa')))
+        on_certosa = [identifier for identifier, outline in outlines.items() if certosa.covers(outline.representative_point())]
+        self.assertGreater(len(on_certosa), 40)
+        for identifier in on_certosa:
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outlines[identifier].representative_point()),
+                             [SLOT['today']], identifier)
+        for era in islands.INPUT_EDITIONS:
+            ground = [islands.project(shape(item['geometry'])) for item in data['editions'][era]['surfaces'] if item['id'] == 'certosa-ground']
+            self.assertTrue(len(ground) == 1 and ground[0].buffer(1).covers(certosa), era)
+
+    def test_sant_erasmo_draws_no_ordinary_building_and_its_sites_clear_their_stock(self):
+        # The register ties no farm, house or work to a present outline before Today, so every outline is held. The named
+        # structures and the fort are their own models from the editions their sources support.
+        data, outlines = self.sant_erasmo()
+        for identifier, outline in outlines.items():
+            self.assertEqual(islands.standing_slots(data['editions'], identifier, outline.representative_point()), [SLOT['today']], identifier)
+        first = {'forte-sant-andrea': 'c1729', 'tezon-grande': 'c1729', 'torre-massimiliana': '1846', 'ridotto-nuovo-casemate': '1846',
+                 'sant-erasmo-church': '1997'}
+        for site, era in first.items():
+            self.assertEqual([edition for edition in islands.INPUT_EDITIONS if site in data['editions'][edition].get('landmarks', {})],
+                             [edition for edition in islands.INPUT_EDITIONS if SLOT[edition] >= SLOT[era]], site)
+        # Each site's clearance holds the stock outlines its model draws, so the stock does not draw them Today.
+        clearance = islands.clearances(islands.load_inputs())['sant-erasmo']
+        for identifier in ('island-ctrn-94a8cbf2-32d2-43c5-a889-c42cafc18ab7', 'island-osm-way-959080482', 'island-osm-way-959080483',
+                           'island-ctrn-4fa337be-6b09-45ec-bd2a-4b8cf35e188e', 'island-ctrn-5d9e6dae-1e62-4336-9172-52abe701fa56',
+                           'island-ctrn-89dff16c-d55e-4c9f-8619-0c1ec026daa6', 'island-ctrn-4e774c80-d8fa-4ddb-9735-b9941c10346d'):
+            self.assertLess(outlines[identifier].difference(clearance).area, islands.MIN_AREA, identifier)
+
     def test_without_input_an_outline_stands_only_in_today(self):
         self.assertEqual(islands.standing_slots({}, 'island-ctrn-a', Point(0, 0)), [SLOT['today']])
 

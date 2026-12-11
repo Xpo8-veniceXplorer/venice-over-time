@@ -1,0 +1,81 @@
+{
+  "area": "rivoalto",
+  "edition": "c1000",
+  "key": "rivoalto/c1000",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The 12 m campanile base stands on dry ground at all three modelled water levels. The tidal basin still covers most of the site of the early square in the model. Six of Rivoalto’s 22 terrain cells change class between low and high water, covering about 2.2 km².",
+    "it": "Il basamento del campanile, di 12 m di lato, poggia su terreno emerso in tutti e tre gli scenari del modello. Il bacino di marea occupa ancora gran parte dell’area dell’antica piazza nel modello. Sei delle 22 unità di terreno di Rivoalto cambiano classe tra lo scenario di acqua bassa e quello di acqua alta, per circa 2,2 km²."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1000-independent.json",
+  "method": {
+    "en": "Independent review by GPT Sol (gpt-6.2-sol, high reasoning effort), a different model family from the author, in the branch’s own checkout. It read the terrain, the generated settlement, the site records, the English and Italian reader text and the research notes, spot-checked the cited sources, ran the checks listed below, and after the fixes re-checked only the items that had failed.",
+    "it": "Revisione indipendente di GPT Sol (gpt-6.2-sol, ragionamento elevato), di una famiglia di modelli diversa da quella dell’autore, nella copia del ramo. Ha letto il terreno, l’insediamento generato, le schede dei siti, i testi in inglese e in italiano e le note di ricerca, ha controllato a campione le fonti citate, ha eseguito le verifiche elencate qui sotto e, dopo le correzioni, ha riverificato solo le voci non superate."
+  },
+  "scope": "First review of the c. 1000 edition: the terrain with made ground, salt pans and a narrower Grand Canal, the conjectural settlement, the churches, the ducal centre, the forum and the reader text.",
+  "reviewedHead": "bbf37c59a8e2c193ed5bf4abac53fdce3a2fb430",
+  "reviewRounds": 2,
+  "verdict": "passed",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "should",
+      "record": "priuli-manfrin",
+      "claim": "The excavated plot fell in modelled tidal flat, so no garden or pen could be drawn.",
+      "outcome": "resolved in bbf37c59: a 0.25 ha house-free bank with two gardens and a pen, described as inference."
+    },
+    {
+      "id": "F2",
+      "severity": "should",
+      "record": "ducal-campanile-base; src/early-landscape.js square card",
+      "claim": "The base lay in the tidal basin, and the card kept the whole Piazza under water until the late 12th century.",
+      "outcome": "resolved in bbf37c59: a 0.045 ha patch puts the base on land at every level, and the card separates the smaller square from Ziani’s enlargement."
+    },
+    {
+      "id": "F3",
+      "severity": "should",
+      "record": "ducal-castrum-towers, ducal-first-dorigo-atrium",
+      "claim": "Inferred components inherited date B.",
+      "outcome": "resolved in bbf37c59: date C with reasons; no ducal attribute is D."
+    },
+    {
+      "id": "F4",
+      "severity": "should",
+      "record": "rivoalto-salt-pans",
+      "claim": "The basin had no enclosure and the card overstated it.",
+      "outcome": "resolved in bbf37c59: a dike line at every water level, described as an approximate extent."
+    },
+    {
+      "id": "F5",
+      "severity": "should",
+      "record": "edition text; made-ground card",
+      "claim": "Vineyards named but not drawn; the Sant’Agostin level called an excavated floor.",
+      "outcome": "resolved in bbf37c59."
+    },
+    {
+      "id": "nit",
+      "severity": "nit",
+      "record": "research/directory/gaps",
+      "claim": "Record the undrawn extent of the early square as a gap.",
+      "outcome": "fixed before merging without a further round."
+    }
+  ],
+  "checksRun": [
+    "node --test on bbf37c59 passed 79 of 79 focused tests, including the bank, campanile, grades, forum pin, San Marco plan and rights-row checks.",
+    "A Python check of the committed geometry measured the two ground patches at 0.251 ha and 0.045 ha.",
+    "At 47a2b1fc: npm test 1,118/1,118; the polygon audit found 20 Rivoalto cells, five sensitive across 2.203 km²; 1,805 households, 450 in the civitas; canal widths 58–122 m; no D at the detailed sites."
+  ],
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent review of the c. 1000 edition (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The 12 m campanile base stands on dry ground at all three modelled water levels. The tidal basin still covers most of the site of the early square in the model. Six of Rivoalto’s 22 terrain cells change class between low and high water, covering about 2.2 km².",
+      "it": "Il basamento del campanile, di 12 m di lato, poggia su terreno emerso in tutti e tre gli scenari del modello. Il bacino di marea occupa ancora gran parte dell’area dell’antica piazza nel modello. Sei delle 22 unità di terreno di Rivoalto cambiano classe tra lo scenario di acqua bassa e quello di acqua alta, per circa 2,2 km²."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1000-independent.json"
+  }
+}
