@@ -6,12 +6,14 @@ Outcomes by ID for 87 questions checked against maps, photographs, archive recor
 
 Esiti per identificativo di 87 quesiti verificati su carte, fotografie, schede archivistiche ed edizioni l’11 dicembre 2026.
 
-Three of the 87 original questions meet their settlement criteria. Among the 84 still open, new evidence narrowed 49. The checks on the other 35 left them at the same stage.
+Five of the 87 original questions meet their settlement criteria. Among the 82 still open, new evidence narrowed 49. The checks on the other 33 left them at the same stage.
 
-Tre degli 87 quesiti originari soddisfano il criterio di soluzione. Dei restanti 84, nuovi riscontri hanno circoscritto 49 quesiti. Per gli altri 35 le verifiche hanno lasciato invariato lo stato della ricerca.
+Cinque degli 87 quesiti originari soddisfano il criterio di soluzione. Dei restanti 82, nuovi riscontri hanno circoscritto 49 quesiti. Per gli altri 33 le verifiche hanno lasciato invariato lo stato della ricerca.
 
 ## Closed in the directory · Chiusi nell’elenco
 
+- [`islands-burano-torcello-campanile-date`](gaps-cartography-burano.md#islands-burano-torcello-campanile-date)
+- [`islands-burano-torcello-catalogue-records`](gaps-cartography-burano.md#islands-burano-torcello-catalogue-records)
 - [`islands-burano-torcello-napoleonic-map`](gaps-cartography-burano.md#islands-burano-torcello-napoleonic-map)
 - [`san-cristoforo-della-pace-site`](gaps-cartography-print-and-cemetery.md#san-cristoforo-della-pace-site)
 - [`vpc-cartography-rio-terra-san-polo`](gaps-cartography-print-and-cemetery.md#vpc-cartography-rio-terra-san-polo)
@@ -96,8 +98,6 @@ La ricerca sul catasto napoleonico ha individuato sette schede per Burano. Resta
 - [`city-east-typology-plates`](gaps-cartography-city-surveys.md#city-east-typology-plates)
 - [`islands-austrian-sheet-clearance`](gaps-cartography-lido.md#islands-austrian-sheet-clearance)
 - [`islands-burano-torcello-c1729-survey`](gaps-cartography-burano.md#islands-burano-torcello-c1729-survey)
-- [`islands-burano-torcello-campanile-date`](gaps-cartography-burano.md#islands-burano-torcello-campanile-date)
-- [`islands-burano-torcello-catalogue-records`](gaps-cartography-burano.md#islands-burano-torcello-catalogue-records)
 - [`islands-lido-crv-photographs`](gaps-cartography-lido.md#islands-lido-crv-photographs)
 - [`islands-lido-jetty-dates`](gaps-cartography-lido.md#islands-lido-jetty-dates)
 - [`islands-murano-catalogo-records`](gaps-cartography-murano.md#islands-murano-catalogo-records)

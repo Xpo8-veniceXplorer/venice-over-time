@@ -70,41 +70,6 @@
     }
   },
   {
-    "id": "islands-burano-torcello-campanile-date",
-    "places": [
-      "early-torcello"
-    ],
-    "status": "contested",
-    "text": {
-      "en": "San Martino's bell tower is dated 1703–1714 and attributed to Andrea Tirali by Wikipedia, called 18th-century by the 2023 Patriarchate report and 16th-century by Marra (1970). The heritage record, which gives 1703–1714 in a search summary, could not be read.",
-      "it": "Il campanile di San Martino è datato 1703–1714 e attribuito ad Andrea Tirali da Wikipedia, detto settecentesco dalla relazione del Patriarcato del 2023 e cinquecentesco da Marra (1970). La scheda del catalogo, che in un riassunto di ricerca indica 1703–1714, non si è potuta leggere."
-    },
-    "settle": {
-      "en": "A reading of heritage record 0500242651, Lionello's survey of the Venetian campanili (2011) or a building record of 1703–1714.",
-      "it": "Una lettura della scheda 0500242651, del rilievo dei campanili veneziani di Lionello (2011) o di un documento di cantiere del 1703–1714."
-    },
-    "notes": [
-      "research/notes/registers/islands-burano-torcello.md",
-      "research/notes/registers/gaps-cartography-burano.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Marra’s p. 262 summary directly calls the standing 53 m tower a sixteenth-century monument, without citing a construction record. Lionello and Romaro’s later survey report calls it eighteenth-century. The 1913 Baedeker p. 415 already identifies the lofty leaning campanile but gives no foundation year. The earlier tower’s depiction in the woodcut cannot date the shaft visible in either modern technical report. The 1703–1714 heritage attribution still needs the item itself or a primary witness.",
-        "it": "La sintesi di Marra a p. 262 chiama direttamente il campanile attuale di 53 m monumento del Cinquecento, senza documento di costruzione. Il successivo rilievo di Lionello e Romaro lo dice settecentesco. Baedeker 1913 p. 415 identifica l’alto campanile pendente senza anno di fondazione. La raffigurazione del precedente campanile nella xilografia non data la canna dei due rapporti tecnici moderni. L’attribuzione di catalogo 1703–1714 richiede ancora la scheda stessa o una fonte primaria."
-      },
-      "next": {
-        "en": "Read ICCD record 0500242651 and its dating citation, or Lionello’s bibliographic notes and the 1703–1714 parish or works accounts. Distinguish the dates of foundation, shaft, belfry and spire.",
-        "it": "Leggere la scheda ICCD 0500242651 e la sua citazione per la datazione, o le note bibliografiche di Lionello e i conti parrocchiali o di fabbrica del 1703–1714. Distinguere fondazione, canna, cella e cuspide."
-      },
-      "sources": [
-        "https://associazionegeotecnica.it/wp-content/uploads/2011/04/rig_1971_4_255.pdf",
-        "https://www.patriarcatovenezia.it/ufficio-amministrativo/wp-content/uploads/sites/8/2023/08/scheda-di-proposta-progettuale-249.pdf",
-        "https://archive.org/details/northernitalyi00karl/page/415/mode/1up"
-      ]
-    }
-  },
-  {
     "id": "islands-burano-torcello-campanile-lean",
     "places": [
       "early-torcello"
@@ -238,40 +203,6 @@
       },
       "sources": [
         "https://commons.wikimedia.org/wiki/File:Torcello_mappa.jpg"
-      ]
-    }
-  },
-  {
-    "id": "islands-burano-torcello-catalogue-records",
-    "places": [
-      "early-torcello",
-      "early-san-francesco-del-deserto"
-    ],
-    "status": "source",
-    "text": {
-      "en": "Nine heritage catalogue records for San Martino's tower, the Santa Caterina complex, San Francesco del Deserto's church, novitiates and boathouse, and the Palazzo del Consiglio were seen only in search summaries, because the catalogue refused automated access. Their dates (1639 for the boathouse, 1858 and 1931 for the novitiates, 1762 for Santa Caterina's tower) are not relied on.",
-      "it": "Nove schede del catalogo per il campanile di San Martino, il complesso di Santa Caterina, la chiesa, i noviziati e la cavana di San Francesco del Deserto e il palazzo del Consiglio sono state viste solo in riassunti di ricerca, perché il catalogo ha rifiutato l’accesso automatico. Le loro date (1639 per la cavana, 1858 e 1931 per i noviziati, 1762 per il campanile di Santa Caterina) non sono usate."
-    },
-    "settle": {
-      "en": "A browser reading of records 0500242651, 0500267121–0500267123, 0500242300, 0500242304–0500242306 and 0500267154.",
-      "it": "Una lettura in browser delle schede 0500242651, 0500267121–0500267123, 0500242300, 0500242304–0500242306 e 0500267154."
-    },
-    "notes": [
-      "research/notes/registers/islands-burano-torcello.md",
-      "research/notes/registers/gaps-cartography-burano.md"
-    ],
-    "work": {
-      "checked": "2026-12-11",
-      "result": {
-        "en": "Direct heritage record requests for 0500242651, 0500267121, 0500242300 and 0500267154 returned the same HTTP 401 access-challenge page. Those responses reveal no object information. The Museo di Torcello page independently describes the acquisition and restoration of Palazzo del Consiglio in 1870–1872. It does not provide the cataloguer’s measurements, dates or source for the other buildings.",
-        "it": "Le richieste dirette delle schede 0500242651, 0500267121, 0500242300 e 0500267154 hanno restituito la stessa pagina di verifica HTTP 401 senza informazioni sugli oggetti. Il Museo di Torcello descrive indipendentemente acquisto e ripristino del Palazzo del Consiglio nel 1870–1872. Non fornisce misure, date o fonti del catalogatore per gli altri edifici."
-      },
-      "next": {
-        "en": "Obtain public record exports or holder snapshots for all nine specified identifiers. Record construction and restoration dates separately, the basis for the novitiate and cavana dates, and any measurements for the tower and Santa Caterina.",
-        "it": "Acquisire esportazioni pubbliche o copie del detentore per tutti e nove gli identificativi. Registrare separatamente costruzione e restauri, le basi per le date dei noviziati e della cavana e le eventuali misure di campanile e Santa Caterina."
-      },
-      "sources": [
-        "https://torcello.visitmuve.it/en/building-and-history/"
       ]
     }
   },
