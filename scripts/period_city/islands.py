@@ -21,9 +21,6 @@ INPUTS = DATA / 'islands'
 STOCK = DATA / 'period-city' / 'island-stock.geojson.gz'
 AREAS = ('murano', 'burano-torcello', 'sant-erasmo', 'lido', 'minor-islands')
 MIN_AREA = 18
-# A building belongs to the island whose outline, widened by this many metres, holds its representative point, so a
-# house on the quay edge of the mapped coastline still counts.
-MEMBERSHIP = 20
 STOREY = 3.1
 ATTRIBUTES = ('position', 'footprint', 'height', 'roof', 'appearance', 'date')
 GRADES = {'A', 'B', 'C', 'D'}
@@ -61,6 +58,17 @@ def area_polygons():
         if item['properties']['areaId'] in areas:
             areas[item['properties']['areaId']].append(make_valid(project(shape(item['geometry']))))
     return areas
+
+
+def area_owner(geometry, rows, tree):
+    """The island area whose registered polygons a footprint overlaps most, or None where it overlaps none. `rows` are
+    (area, polygon) pairs in the metric frame and `tree` an STRtree over the polygons."""
+    shares = {}
+    for index in tree.query(geometry, predicate='intersects'):
+        area, polygon = rows[index]
+        shares[area] = shares.get(area, 0) + geometry.intersection(polygon).area
+    shares = {area: share for area, share in shares.items() if share > 0}
+    return min(shares, key=lambda area: (-shares[area], area)) if shares else None
 
 
 def validate(data, area):
@@ -153,20 +161,17 @@ HEIGHT_NOTES = {
 }
 OUTLINE_NOTES = {
     'ctrn': (
-        'The outline is a footprint of the Regione Veneto building survey (CTRN, updated {updated}).',
-        'La sagoma è un’impronta del rilievo degli edifici della Regione Veneto (CTRN, aggiornato al {updated}).'),
-    'agreed': (
-        ' OpenStreetMap maps the same building in December 2026 within the agreement the grades require, so position and footprint are graded A and the building is taken to stand.',
-        ' OpenStreetMap cartografa lo stesso edificio nel dicembre 2026 entro la concordanza richiesta dai gradi, perciò posizione e pianta hanno grado A e l’edificio si considera esistente.'),
-    'partial': (
-        ' OpenStreetMap maps an outline that only partly agrees with it in December 2026, so position and footprint are graded B.',
-        ' Nel dicembre 2026 OpenStreetMap cartografa una sagoma che concorda solo in parte, perciò posizione e pianta hanno grado B.'),
+        'The outline is a footprint of the Regione Veneto building survey (CTRN, updated {updated}), graded B as the city grades its mapped Today outlines.',
+        'La sagoma è un’impronta del rilievo degli edifici della Regione Veneto (CTRN, aggiornato al {updated}), con grado B come le sagome cartografate di oggi della città.'),
+    'matched': (
+        ' An OpenStreetMap outline of the 11 December 2026 extract matches it, but the extract does not say when the building was last observed, so its position and its presence Today are graded C, as in the city.',
+        ' Una sagoma OpenStreetMap dell’estratto dell’11 dicembre 2026 vi corrisponde, ma l’estratto non dice quando l’edificio fu osservato l’ultima volta, perciò posizione e presenza oggi hanno grado C, come in città.'),
     'alone': (
-        ' No OpenStreetMap outline of December 2026 confirms it, so it may have changed since the survey and its date is graded C.',
-        ' Nessuna sagoma OpenStreetMap del dicembre 2026 la conferma, perciò può essere cambiata dopo il rilievo e la data ha grado C.'),
+        ' No OpenStreetMap outline of the December 2026 extract matches it, so it may have changed since the survey. Its position and its presence Today are graded C.',
+        ' Nessuna sagoma OpenStreetMap dell’estratto del dicembre 2026 vi corrisponde, perciò può essere cambiata dopo il rilievo. Posizione e presenza oggi hanno grado C.'),
     'osm': (
-        'The outline is an OpenStreetMap building of December 2026 that the 2010 survey does not record. It is mapped, not surveyed, so position and footprint are graded B.',
-        'La sagoma è un edificio OpenStreetMap del dicembre 2026 che il rilievo del 2010 non registra. È cartografata, non rilevata, perciò posizione e pianta hanno grado B.'),
+        'The outline is an OpenStreetMap building of the 11 December 2026 extract that the 2010 survey does not record. It is mapped, not surveyed: as in the city, the footprint is graded B and its position and presence Today C.',
+        'La sagoma è un edificio OpenStreetMap dell’estratto dell’11 dicembre 2026 che il rilievo del 2010 non registra. È cartografata, non rilevata: come in città, la pianta ha grado B, posizione e presenza oggi grado C.'),
 }
 ROOF_NOTE = ('The roof is generated from the outline and the façade from the building type that OpenStreetMap gives the outline, or from its size.',
              'Il tetto è generato dalla sagoma e la facciata dal tipo edilizio che OpenStreetMap attribuisce alla sagoma, o dalla sua dimensione.')
@@ -179,7 +184,7 @@ def today_record(evidence, props):
     values = dict(cells=props.get('lidarCells', 0), storey=f'{LEVEL_HEIGHT:g}', storeys=round(props['height'] / STOREY))
     note = {'en': en.format(**values), 'it': it.format(**{**values, 'storey': values['storey'].replace('.', ',')})}
     if props['source'] == 'ctrn':
-        state = 'agreed' if props['grades']['footprint'] == 'A' else 'partial' if props['grades']['date'] == 'B' else 'alone'
+        state = 'matched' if 'osm' in props else 'alone'
         outline = {language: OUTLINE_NOTES['ctrn'][i].format(updated=props.get('updated') or '2010') + OUTLINE_NOTES[state][i]
                    for i, language in enumerate(('en', 'it'))}
         footprint_sources = ['veneto-edifici-2010', *(['osm-islands-2026-12-11'] if 'osm' in props else [])]

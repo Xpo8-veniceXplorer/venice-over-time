@@ -27,7 +27,7 @@ from shapely.ops import polygonize
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from period_city.islands import AREAS, LEVEL_HEIGHT, MEMBERSHIP, MIN_AREA, area_polygons, geographic, project  # noqa: E402
+from period_city.islands import AREAS, LEVEL_HEIGHT, MIN_AREA, area_owner, area_polygons, geographic, project  # noqa: E402
 
 CACHE = ROOT / '.cache' / 'islands'
 OUTPUT = ROOT / 'research' / 'data' / 'period-city' / 'island-stock.geojson.gz'
@@ -37,8 +37,9 @@ IDT2 = 'https://idt2-geoserver.regione.veneto.it/geoserver/ows'
 CTRN_LAYER = 'rv:edifici_veneto_feb2022'
 # An OpenStreetMap outline is added where the survey covers less than this share of it.
 SURVEY_COVER = 0.5
-# Two outlines agree when their intersection over union reaches this share (graded A) or the lower one (B).
-AGREE = (0.7, 0.4)
+# A survey footprint takes the tags of the OpenStreetMap outline that matches it with an intersection over union of
+# at least this share.
+MATCH = 0.4
 STOREY = 3.1
 # The share of an OpenStreetMap storey height below which a LiDAR eaves proxy gives way to the storey count.
 LIDAR_FLOOR = 0.6
@@ -140,14 +141,10 @@ def tagged(value, low, high, unit=False):
 
 
 def membership(areas):
-    """The island areas widened by MEMBERSHIP, as (area, geometry) pairs and a tree over them."""
-    rows = [(area, polygon.buffer(MEMBERSHIP)) for area, items in areas.items() for polygon in items]
+    """The registered island polygons as (area, polygon) pairs and a tree over them. A building belongs to the area whose
+    polygons it overlaps most; one that overlaps none, such as a pontoon off the mapped shore, is not island stock."""
+    rows = [(area, polygon) for area, items in areas.items() for polygon in items]
     return rows, STRtree([geometry for _, geometry in rows])
-
-
-def area_of(point, rows, tree):
-    hits = sorted(rows[i][0] for i in tree.query(point, predicate='within'))
-    return hits[0] if hits else None
 
 
 def footprints(areas, osm, ctrn):
@@ -157,7 +154,7 @@ def footprints(areas, osm, ctrn):
     for row in ctrn['features']:
         geometry = make_valid(project(shape(row['geometry']).buffer(0) if row['geometry'] else Polygon()))
         geometry = union_all([part for part in polygons(geometry)])
-        area = area_of(geometry.representative_point(), rows, tree) if not geometry.is_empty else None
+        area = area_owner(geometry, rows, tree) if not geometry.is_empty else None
         if area:
             survey.append(dict(geometry=geometry, area=area, ctrn=row['properties']['classid'],
                                state=row['properties']['edi_stat'], updated=row['properties']['anno_agg']))
@@ -166,7 +163,7 @@ def footprints(areas, osm, ctrn):
         geometry = make_valid(project(osm_geometry(element)))
         if geometry.is_empty or geometry.area <= 0:
             continue
-        area = area_of(geometry.representative_point(), rows, tree)
+        area = area_owner(geometry, rows, tree)
         if area:
             mapped.append(dict(geometry=geometry, area=area, ref=f"{element['type']}/{element['id']}",
                                version=element.get('version'), tags=element.get('tags', {})))
@@ -245,7 +242,7 @@ def lidar_eaves(geometry, cells):
 
 
 def kind_of(row):
-    tags = (row['match'] or {}).get('tags', {}) if row['iou'] is None or (row['iou'] or 0) >= AGREE[1] else {}
+    tags = (row['match'] or {}).get('tags', {}) if row['iou'] is None or (row['iou'] or 0) >= MATCH else {}
     kind = osm_class(tags) or osm_class((row['container'] or {}).get('tags', {}))
     if kind:
         return kind
@@ -261,7 +258,7 @@ def build(areas, osm, ctrn, cells):
     # The taller outline wins an overlap, as in the city bake, so heights come first.
     for row in stock:
         row['kind'] = kind_of(row)
-        tags = (row['match'] or {}).get('tags', {}) if row['source'] == 'osm' or row['iou'] >= AGREE[1] else {}
+        tags = (row['match'] or {}).get('tags', {}) if row['source'] == 'osm' or row['iou'] >= MATCH else {}
         lidar = lidar_eaves(row['geometry'], cells) if cells else None
         height_tag = tagged(tags.get('height'), 2, 110, unit=True)
         levels = tagged(tags.get('building:levels'), 1, 30)
@@ -294,40 +291,44 @@ def build(areas, osm, ctrn, cells):
     stock.sort(key=lambda row: (-row['height'], row['source'], row['ctrn'] if row['source'] == 'ctrn' else row['match']['ref'],
                                 row['geometry'].wkb_hex))
     tree = STRtree([row['geometry'] for row in stock])
-    output = []
+    rows, area_tree = membership(areas)
+    pieces = defaultdict(list)
     for index, row in enumerate(stock):
         earlier = [stock[i]['geometry'] for i in tree.query(row['geometry'], predicate='intersects') if i < index]
         geometry = row['geometry'].difference(union_all(earlier)) if earlier else row['geometry']
-        parts = sorted((part for part in polygons(geometry) if part.area >= MIN_AREA and not part.buffer(-0.5).is_empty),
-                       key=lambda part: (-part.area, part.wkb_hex))
-        for number, part in enumerate(parts):
-            output.append(feature(row, part, number))
+        for part in polygons(geometry):
+            # Every drawn part keeps a footing on its own area's registered polygons.
+            if part.area >= MIN_AREA and not part.buffer(-0.5).is_empty and area_owner(part, rows, area_tree) == row['area']:
+                pieces[base_id(row)].append((row, part))
+    # The pieces of one survey footprint or OpenStreetMap outline, however it was cut, are numbered together: the
+    # largest keeps the bare ID and the others take -2, -3 and so on.
+    output = []
+    for base, items in pieces.items():
+        items.sort(key=lambda item: (-item[1].area, item[1].wkb_hex))
+        output.extend(feature(row, part, base + (f'-{number + 1}' if number else '')) for number, (row, part) in enumerate(items))
     return output, summary(areas, stock, survey, mapped, output)
 
 
+def base_id(row):
+    return 'island-ctrn-' + row['ctrn'] if row['source'] == 'ctrn' else 'island-osm-' + row['match']['ref'].replace('/', '-')
+
+
 def grades(row):
-    """Per-attribute grades of a Today island building (research/notes/city/islands-bake.md#grades)."""
-    if row['source'] == 'ctrn':
-        agreed = row['iou'] >= AGREE[0]
-        position = footprint = 'A' if agreed else 'B'
-        date = 'B' if row['iou'] >= AGREE[1] else 'C'
-    else:
-        position, footprint, date = 'B', 'B', 'B'
+    """Per-attribute grades of a Today island building (research/notes/city/islands-bake.md#grades). They follow the
+    city's own Today outlines: a mapped or surveyed outline is footprint B, its position and its presence Today C. Neither
+    the 2010 survey nor the extract date of an OpenStreetMap outline says when the building was last seen."""
     height = 'C' if row['method'] in ('lidar-2008', 'osm-height', 'osm-levels', 'island-type-median') else 'D'
     appearance = 'C' if row['container'] or (row['match'] and row['source'] == 'osm') else 'D'
-    return dict(position=position, footprint=footprint, height=height, roof='C', appearance=appearance, date=date)
+    return dict(position='C', footprint='B', height=height, roof='C', appearance=appearance, date='C')
 
 
-def feature(row, part, number):
+def feature(row, part, identifier):
     geometry = orient_polygons(set_precision(transform(part, geographic, interleaved=False), 1e-7))
-    # A footprint that a taller neighbour cuts in two keeps its identity, with a suffix for each further part.
-    identifier = ('island-ctrn-' + row['ctrn'] if row['source'] == 'ctrn' else
-                  'island-osm-' + row['match']['ref'].replace('/', '-')) + (f'-{number + 1}' if number else '')
     properties = dict(id=identifier, area=row['area'], source=row['source'], height=row['height'], method=row['method'],
                       kind=row['kind'], facade=FACADES[row['kind']], grades=grades(row))
     if row['source'] == 'ctrn':
         properties.update(updated=row['updated'][:4] if row['updated'] else None, state=row['state'], iou=row['iou'])
-        if row['match'] and row['iou'] >= AGREE[1]:
+        if row['match'] and row['iou'] >= MATCH:
             properties['osm'] = row['match']['ref']
     else:
         properties.update(osm=row['match']['ref'], osmVersion=row['match']['version'])
@@ -342,7 +343,7 @@ def summary(areas, stock, survey, mapped, output):
         rows = [row for row in output if row['properties']['area'] == area]
         checks = [(row['lidarCheck']['height'], row) for row in stock if row['area'] == area and row.get('lidarCheck')]
         tags = [(height, row['match']['tags']) for height, row in checks
-                if row['match'] and (row['source'] == 'osm' or row['iou'] >= AGREE[1])]
+                if row['match'] and (row['source'] == 'osm' or row['iou'] >= MATCH)]
         tagged_rows = [(height, tagged(row.get('height'), 2, 110, unit=True)) for height, row in tags
                        if tagged(row.get('height'), 2, 110, unit=True)]
         level_rows = [(height, tagged(row.get('building:levels'), 1, 30) * LEVEL_HEIGHT) for height, row in tags
