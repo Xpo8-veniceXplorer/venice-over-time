@@ -1,0 +1,344 @@
+{
+  "area": "cannaregio",
+  "edition": "c1863",
+  "key": "cannaregio/c1863",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent bridge recheck · Cannaregio",
+  "date": "2026-12-11",
+  "note": {
+    "en": "Cannaregio, c. 1863, ordinary bridges: failed. Of 132 sampled attributes, 0 failed (0.0%). Failed features, sampled or checked in full: cannaregio-ponte-dei-sartori; cannaregio-ponte-de-ghetto-vecchio, cannaregio-ponte-de-gheto-novo-5603038222, cannaregio-ponte-priuli-o-de-lo-squero, cannaregio-ponte-priuli, cannaregio-ponte-nicolo-pasqualigo, cannaregio-ponte-san-canzian. Counts follow the edition rule, the holds and dated bridges were checked in full, there were no console errors, and no ASVe material was found.",
+    "it": "Cannaregio, 1863 circa, ponti comuni: revisione non superata. Su 132 attributi del campione, 0 non superano la verifica (0,0%). Elementi che non la superano, del campione o verificati per intero: cannaregio-ponte-dei-sartori; cannaregio-ponte-de-ghetto-vecchio, cannaregio-ponte-de-gheto-novo-5603038222, cannaregio-ponte-priuli-o-de-lo-squero, cannaregio-ponte-priuli, cannaregio-ponte-nicolo-pasqualigo, cannaregio-ponte-san-canzian. I conteggi seguono la regola delle edizioni, sospensioni e ponti datati sono stati verificati per intero, non ci sono errori di console e non è stato trovato materiale ASVe."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-11-bridges.json",
+  "reviewedHead": "954dfab3cbf180bd74dd09473da75759433c597b",
+  "scope": "The ordinary bridges of c. 1729 to 1997 that branch bridges-c1729-1997 adds in Cannaregio (research/data/period-city/bridges-1729-1997/cannaregio.json, drawn through src/bridges-period.js): the bridges this edition draws, the holds that name it, and the dated bridges. The accepted row’s buildings, ground and landmarks stand and were not re-checked.",
+  "method": {
+    "en": "A single-pass independent re-check of the bridge layer by a Claude agent (claude-opus-5-5) that built none of it and wrote none of the area’s earlier review records, on branch review/bridges-san-marco-cannaregio from origin/bridges-c1729-1997 at 954dfab3cbf180bd74dd09473da75759433c597b. Read AGENTS.md, the plan’s accuracy standard, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, the area file and its research-directory entries. Sample: the area’s bridge ids sorted by SHA-256 of “<run id>:<bridge id>”, the first 12. Each sampled bridge was traced in every edition. Ughi and Wagner & Debes were read on the full-resolution Library of Congress IIIF images (ct001653, 21534 px wide; ct000630), cropped around each crossing by an affine fit to scripts/surveys/control-points.csv with an inverse-distance local correction, and overlaid with the present-day bridge outlines. The 1808 crossings were read on the EPFL release itself (zenodo 16761169; SHA-256 matching public/cadastre/source.json), along each bridge’s axis and on 1 m grids, not only on its simplified tiles. Dates and forms were read against the cited Conoscere Venezia pages and the event list, the Italian against the English. Every landmark, no-present-outline, ambiguous and not-a-bridge hold and the dated bridges were checked in full, the counts recomputed by the edition rule, every drawn centre tested against the edition’s water as the shore bake reads it, and the files src/ imports searched for ASVe material. Visual pass: npm run build and vite preview, Google Chrome headless (Playwright, 1280 × 800, --enable-unsafe-swiftshader) at the two fixed San Marco and two Cannaregio district cameras and close views of three sampled bridges per area, plus 5578157252 and 5602730052, in all six editions. Decision: a sampled attribute is presence, plus, where drawn, date, position, footprint, height, roof, material, colour, profile, parapets and Italian. An area–edition fails when more than 2% of its sampled attributes fail, or when any item checked in full (holds, dated bridges, visual) fails.",
+    "it": "Una riverifica indipendente in un solo passaggio dello strato dei ponti, svolta da un agente Claude (claude-opus-5-5) che non ne ha costruito alcuna parte né scritto alcuna precedente scheda di revisione dell’area, sul ramo review/bridges-san-marco-cannaregio da origin/bridges-c1729-1997 a 954dfab3cbf180bd74dd09473da75759433c597b. Letti AGENTS.md, lo standard di accuratezza del piano, research/notes/city/bridges-1729-1997.md, src/bridges-period.js, test/bridges-period.test.js, il file d’area e le sue voci nella directory delle ricerche. Campione: gli id dei ponti dell’area ordinati per SHA-256 di «<run id>:<id del ponte>», i primi 12. Ogni ponte del campione è stato verificato in ogni edizione. Ughi e Wagner & Debes sono stati letti sulle immagini IIIF a piena risoluzione della Library of Congress (ct001653, larga 21534 px; ct000630), ritagliate attorno a ogni attraversamento con un adattamento affine a scripts/surveys/control-points.csv e una correzione locale pesata sulla distanza, e sovrapposte alle sagome attuali dei ponti. Gli attraversamenti del 1808 sono stati letti sul rilascio EPFL stesso (zenodo 16761169; SHA-256 uguale a public/cadastre/source.json), lungo l’asse di ogni ponte e su griglie di 1 m, non solo sulle sue tessere semplificate. Date e forme sono state confrontate con le pagine di Conoscere Venezia citate e con l’elenco degli eventi, l’italiano con l’inglese. Sono state verificate per intero tutte le sospensioni landmark, no-present-outline, ambiguous e not-a-bridge e i ponti datati, ricalcolati i conteggi secondo la regola delle edizioni, controllato ogni centro disegnato sull’acqua dell’edizione come la legge l’elaborazione delle rive, e cercato materiale ASVe nei file importati da src/. Passaggio visivo: npm run build e vite preview, Google Chrome headless (Playwright, 1280 × 800, --enable-unsafe-swiftshader) alle due inquadrature fisse di San Marco e alle due di Cannaregio e in viste ravvicinate di tre ponti del campione per area, oltre a 5578157252 e 5602730052, in tutte e sei le edizioni. Decisione: un attributo del campione è la presenza e, dove il ponte è disegnato, data, posizione, impronta, altezza, copertura, materiale, colore, profilo, parapetti e italiano. Un’area–edizione non passa quando più del 2% degli attributi del campione non passa, o quando non passa un elemento verificato per intero (sospensioni, ponti datati, passaggio visivo)."
+  },
+  "checked": {
+    "sample": {
+      "runId": "cannaregio-bridges-1729-1997@954dfab3cbf180bd74dd09473da75759433c597b",
+      "method": "The area file’s bridge ids sorted by SHA-256 of \"<runId>:<bridge id>\", ascending; the first 12.",
+      "ids": [
+        "cannaregio-ponte-5595513652",
+        "cannaregio-ponte-turlona",
+        "cannaregio-ponte-dei-miracoli",
+        "cannaregio-ponte-ubaldo-belli",
+        "cannaregio-ponte-5602692342",
+        "cannaregio-ponte-storto-5557021322",
+        "cannaregio-ponte-widmann",
+        "cannaregio-ponte-madonna-dell-orto",
+        "cannaregio-ponte-dei-gesuiti",
+        "cannaregio-ponte-correr",
+        "cannaregio-ponte-pasqualigo",
+        "cannaregio-ponte-del-piovan"
+      ],
+      "attributesPerBridge": "presence; where drawn also date, position, footprint, height, roof, material, colour, profile, parapets, italian",
+      "sampledAttributes": 132,
+      "failedAttributes": 0,
+      "failureRate": 0.0,
+      "threshold": 0.02,
+      "overThreshold": false,
+      "bridges": [
+        {
+          "id": "cannaregio-ponte-5595513652",
+          "name": "Ponte senza nome (5595513652)",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the Rio di S. Andrea at the Cale dei Albanesi, and Wagner & Debes shows the crossing. Stone arch, no parapets before 1850, rails from 1850."
+        },
+        {
+          "id": "cannaregio-ponte-turlona",
+          "name": "Ponte Turlona",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "iron",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck at the north end of the Cale Turlona. The Conoscere Venezia list records the iron rebuilding of 1852 by Neville, “poi sostituito da uno in legno”. The timber deck is carried from today to 1997 only, the replacement date being unrecorded (C)."
+        },
+        {
+          "id": "cannaregio-ponte-dei-miracoli",
+          "name": "Ponte dei Miracoli",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the Rio dei Miracoli by the church, and the deck meets both quays in every edition. Stone arch, no parapets before 1850, rails from 1850."
+        },
+        {
+          "id": "cannaregio-ponte-ubaldo-belli",
+          "name": "Ponte Ubaldo Belli",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck at the Cale di S. Felise by Campo San Felice. It is distinct from the Ponte novo San Felice of the Strada Nova (1870), about 35 m south-west."
+        },
+        {
+          "id": "cannaregio-ponte-5602692342",
+          "name": "Ponte senza nome (5602692342)",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "On the Rio Madonna dell’Orto at the Calle Loredan. Ughi draws a deck at the north end of the Cale Loredana, and Wagner & Debes shows the crossing."
+        },
+        {
+          "id": "cannaregio-ponte-storto-5557021322",
+          "name": "Ponte Storto",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck at the canal junction by the Cale del Remer, within the plan’s offset."
+        },
+        {
+          "id": "cannaregio-ponte-widmann",
+          "name": "Ponte Widmann",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck at mid-reach on the Rio di Cà Vidiman, which matches this crossing by its distance along the canal from the junction deck at the Ponte de la Panada."
+        },
+        {
+          "id": "cannaregio-ponte-madonna-dell-orto",
+          "name": "Ponte Madonna dell'Orto",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the Rio della Madona at the Campo dei Mori end, within the plan’s offset."
+        },
+        {
+          "id": "cannaregio-ponte-dei-gesuiti",
+          "name": "Ponte dei Gesuiti",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck across the Rio di Santa Catterina at the Cale dei volti, beside the outline."
+        },
+        {
+          "id": "cannaregio-ponte-correr",
+          "name": "Ponte Correr",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "First by 1808 (B). In the EPFL release a street crosses the Rio della Madalena 2 m from the outline. Ughi is unclear here, as the reading says."
+        },
+        {
+          "id": "cannaregio-ponte-pasqualigo",
+          "name": "Ponte Pasqualigo",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Drawn from c. 1729 as one of Ughi’s decks. Ughi draws three decks on the Rio di Cà Vidiman, 0, 43 and 103 m along the canal from the junction deck by the Ponte de la Panada. The present Widmann, Pasqualigo and Noris crossings lie 64, 86 and 109 m along it. Wagner & Debes puts the Noris at the canal’s northern bend, where Ughi’s top deck lies. Ughi’s top deck is therefore the Noris (held in c. 1729 and first dated by 1808), and Ughi shows no deck at the Pasqualigo, 22.8 m south. Both stood by 1808: the EPFL release maps a street across the water at each."
+        },
+        {
+          "id": "cannaregio-ponte-del-piovan",
+          "name": "Ponte del Piovan",
+          "drawn": true,
+          "attributes": 11,
+          "form": {
+            "material": "stone",
+            "profile": "arched",
+            "parapets": "rails"
+          },
+          "result": "pass",
+          "evidence": "Ughi draws a deck by Santa Maria Nova at the outline, within the plan’s offset."
+        }
+      ]
+    },
+    "holds": "All 13 holds of reason landmark, no-present-outline and ambiguous were checked, along with the 32 not-confirmed holds. The Guglie is held as landmark in all six editions, and the ponte-delle-guglie anchor stands in every edition from 1500. The Libertà approach is held in 1997 only (event ponte-della-liberta, 1931–33). The railway bridge by the station is held from 1846 (railway-bridge-1846, 1841–46). Saponela and Tre Archi (22.9 m apart), and Aseo and Lustraferi (13.3 m), are held in c. 1729 only, and the EPFL release maps a street across the water within 2 m of each. The Crea crossing ends “in 1834” from rio-de-la-crea-fill (1834–35, C). The Ospisio Da Ponte and 5593437272 holds at the reopened Crea, and the five San Giobbe holds in the former ENEL works, are held for the right reasons and editions. The lost crossings of the Barba Frutariol (1808–18), Franceschi (1806), Persemolo (1775), Bagatin (1774–86), San Leonardo (1787–1818), Do Ponti (1818–50) and Rio Morto (1818–1915) match the event list. One hold fails: the Do Ponti second-crossing note.",
+    "datedBridges": "These match the Conoscere Venezia list or their cited records: the Giustinian (1924–26, first “in 1924”); the Ponte novo San Felice (1870, within strada-nova-cut 1869–71, A; Meneghin’s 1872 noted); the Macello (1893–mid 1990s, last “by 1996”, not drawn in 1997); the iron Turlona (1852), Acquavita (1854), Gheto Novo (1865, “NEVILLE E G.O 1865”), both Priuli bridges (1868), Noris (1889), Ghetto Vecchio (1891) and Sant’Antonio (1859, stone from 1909); and San Canzian (1868) and Nicolò Pasqualigo (1870). Failures: the Sartori (19th-century iron), the Giustinian parapets, and the rule of rails from 1850 before each rebuilding.",
+    "counts": {
+      "drawn": 62,
+      "byEditionRule": 62,
+      "entries": 79,
+      "periodOutlines": 0,
+      "heldInEdition": 24,
+      "forms": {
+        "iron/arched/rails": 3,
+        "stone/arched/none": 8,
+        "stone/arched/rails": 47,
+        "stone/arched/walls": 1,
+        "timber/arched/rails": 2,
+        "timber/flat/none": 1
+      }
+    },
+    "water": "Each drawn bridge centre was tested against the edition’s water as the shore bake reads it (the test’s wet() logic). None in Cannaregio is dry.",
+    "restricted": "There are no ASVe readings, no ASVE_MA_* references and no period outlines in the area file, which src/bridges-period.js imports. The research-directory entries list no restricted source (docs/rights.md, item 5).",
+    "tests": "node --test test/bridges-period.test.js at the reviewed head: 9 pass, 0 fail."
+  },
+  "failures": [
+    {
+      "feature": "cannaregio-ponte-dei-sartori",
+      "attribute": "material and parapets",
+      "sampled": false,
+      "editions": [
+        "c1863",
+        "c1886",
+        "1913"
+      ],
+      "en": "It is drawn as a stone arch without parapets until 1997. The cited Conoscere Venezia list (p=118890) names the “Ponte dei Sartori realizzato dalla ditta Agostino Ganassa” among the “ponti pubblici in ferro realizzati nell’Ottocento”, and Ganassa’s dated works there are of 1875 and 1882. So 1913 should draw iron with rails, and c. 1863 and c. 1886 at least stone with rails, under the rule of rails from 1850. The reading’s “undated in the list” is true of the year only.",
+      "it": "È disegnato come arco in pietra senza parapetti fino al 1997. L’elenco di Conoscere Venezia citato (p=118890) annovera il «Ponte dei Sartori realizzato dalla ditta Agostino Ganassa» tra i «ponti pubblici in ferro realizzati nell’Ottocento», e le opere datate di Ganassa nell’elenco sono del 1875 e del 1882. Il 1913 dovrebbe quindi disegnare il ferro con ringhiere, e il 1863 e il 1886 circa almeno la pietra con ringhiere, secondo la regola delle ringhiere dal 1850. Il «non datato nell’elenco» della lettura vale solo per l’anno."
+    },
+    {
+      "feature": "cannaregio-ponte-de-ghetto-vecchio, cannaregio-ponte-de-gheto-novo-5603038222, cannaregio-ponte-priuli-o-de-lo-squero, cannaregio-ponte-priuli, cannaregio-ponte-nicolo-pasqualigo, cannaregio-ponte-san-canzian",
+      "attribute": "parapets",
+      "sampled": false,
+      "editions": [
+        "c1863",
+        "c1886"
+      ],
+      "en": "Each keeps its first form, stone without parapets, past 1850 until its dated rebuilding: 1891 (Ghetto Vecchio, so in c. 1863 and c. 1886), 1865 (Gheto Novo), 1868 (both Priuli bridges and San Canzian) and 1870 (Nicolò Pasqualigo), the last five in c. 1863. The area’s rule draws rails from 1850 unless a dated record shows otherwise, and none is cited. Split each first form at 1850.",
+      "it": "Ciascuno conserva la prima forma, pietra senza parapetti, oltre il 1850 fino alla ricostruzione datata: 1891 (Ghetto Vecchio, quindi nel 1863 e nel 1886 circa), 1865 (Gheto Novo), 1868 (i due ponti Priuli e San Canzian) e 1870 (Nicolò Pasqualigo), gli ultimi cinque nel 1863 circa. La regola dell’area disegna le ringhiere dal 1850, salvo un documento datato che mostri altro, e non ne è citato alcuno. Va divisa ciascuna prima forma al 1850."
+    }
+  ],
+  "observations": [
+    {
+      "feature": "cannaregio-ponte-de-la-crea",
+      "blocking": false,
+      "en": "The second form (rails from 1850, “as it stands today”) is never drawn, since the crossing ends with the fill of 1834–35. The c. 1729 form, dates and the `rio-de-la-crea-fill` event (1834–35, C) are right.",
+      "it": "La seconda forma (ringhiere dal 1850, «com’è oggi») non è mai disegnata, poiché l’attraversamento termina con l’interramento del 1834–35. La forma del 1729 circa, le date e l’evento `rio-de-la-crea-fill` (1834–35, C) sono corretti."
+    },
+    {
+      "feature": "cannaregio-ponte-del-macello",
+      "blocking": false,
+      "en": "Conoscere Venezia p=37377 files the Ponte Valeria Solesin (2017) “sul Rio de la Crea”. The 1893 iron bridge drawn here stands outside the reopened-Crea cut and over water in 1913, by the shore-bake test, so it is drawn correctly.",
+      "it": "Conoscere Venezia p=37377 colloca il ponte Valeria Solesin (2017) «sul Rio de la Crea». Il ponte in ferro del 1893 qui disegnato sta fuori dal taglio del rio de la Crea riaperto e sull’acqua nel 1913, secondo la verifica delle rive, per cui è disegnato correttamente."
+    },
+    {
+      "feature": "cannaregio-railway-bridge-by-the-station, cannaregio-ponte-della-liberta-approach",
+      "blocking": false,
+      "en": "Both are held as `landmark`, but only 1846 has a railway landmark model, and no `ponte-` anchor covers either. The outcome (not drawn by the ordinary layer) is right, but `not-a-bridge` or a note naming the layer that draws them would be more exact.",
+      "it": "Entrambi sono sospesi come `landmark`, ma solo il 1846 ha un modello della ferrovia e nessuna ancora `ponte-` li copre. L’esito (non disegnati dallo strato comune) è corretto, ma `not-a-bridge` o una nota che nomini lo strato che li disegna sarebbe più esatta."
+    },
+    {
+      "feature": "hold notes, Italian",
+      "blocking": false,
+      "en": "Eleven Cannaregio hold notes read “da il catasto del 1808” or “da il documento datato”, which should be “dal”. The English matches.",
+      "it": "Undici note di sospensione di Cannaregio recitano «da il catasto del 1808» o «da il documento datato», che va corretto in «dal». L’inglese corrisponde."
+    },
+    {
+      "feature": "public/cadastre tiles",
+      "blocking": false,
+      "en": "At z16 the simplified 1808 tiles lose narrow street crossings, so the water looks unbroken at the Ponte Noris and the Ponte Correr, where the EPFL release maps a street across it. Read crossings on the release (zenodo 16761169).",
+      "it": "A z16 le tessere semplificate del 1808 perdono gli attraversamenti stradali stretti, per cui l’acqua sembra continua al ponte Noris e al ponte Correr, dove il rilascio EPFL vi traccia una strada. Gli attraversamenti vanno letti sul rilascio (zenodo 16761169)."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, channel chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=c1863&view=3d&cam=12.32890,45.44470,14.60,35.0,118.0",
+      "/?era=c1863&view=3d&cam=12.32179,45.44093,16.50,52.0,132.0",
+      "/?era=c1863&view=3d&cam=12.32690,45.44679,18.00,20.0,0.0",
+      "/?era=c1863&view=3d&cam=12.33899,45.43932,18.00,20.0,0.0",
+      "/?era=c1863&view=3d&cam=12.33371,45.44185,18.00,20.0,0.0"
+    ],
+    "result": "From the two district cameras: the Scalzi is absent before 1858, iron from c. 1863 to 1913 and stone in 1997, the Guglie is drawn by its model, and no rio deck floats or appears twice. In the close views the Turlona (stone, iron, then timber in 1997), Miracoli and Ubaldo Belli decks meet both quays over water in every edition.",
+    "errors": 0
+  },
+  "sources": [
+    "research/data/period-city/bridges-1729-1997/cannaregio.json",
+    "research/notes/city/bridges-1729-1997.md",
+    "src/bridges-period.js",
+    "test/bridges-period.test.js",
+    "research/data/period-city/events.json",
+    "research/data/surveys.json",
+    "scripts/surveys/control-points.csv",
+    "research/directory/datasets/bridges-1729-1997-san-marco-cannaregio.json",
+    "research/directory/sources/bridges-1729-1997-san-marco-cannaregio.json",
+    "research/directory/gaps/bridges-1729-1997-san-marco-cannaregio.json",
+    "src/city-landmarks.js",
+    "docs/rights.md",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653",
+    "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct000630",
+    "https://doi.org/10.5281/zenodo.16761169",
+    "https://www.conoscerevenezia.it/?p=118890",
+    "https://www.conoscerevenezia.it/?p=37238",
+    "https://www.conoscerevenezia.it/?p=37377",
+    "https://www.conoscerevenezia.it/?p=37751",
+    "https://www.conoscerevenezia.it/?p=37787"
+  ],
+  "reviewedObjects": {
+    "research/data/period-city/bridges-1729-1997/san-marco.json": "d935003aff301f847f6a65b0a1d30f7b3df15cd7",
+    "research/data/period-city/bridges-1729-1997/cannaregio.json": "ae1387833bd0d3ac8319e8c2dcbade02cadc2a26",
+    "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+    "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+    "research/notes/city/bridges-1729-1997.md": "ae8af87edecff63b431412dbe44ff6cf36553c43",
+    "research/data/period-city/events.json": "6cddf5b9796a9832d392b2bbd74cf83d7a0692f4",
+    "research/directory/datasets/bridges-1729-1997-san-marco-cannaregio.json": "4d0188bc40a0bee40cefbf43728b935521916d7b",
+    "research/directory/sources/bridges-1729-1997-san-marco-cannaregio.json": "ebf0e25c0ff547aae564bd7e56bdd6e2b3762e21",
+    "research/directory/gaps/bridges-1729-1997-san-marco-cannaregio.json": "d83d4a1c6d02af7f77c4b7cfc46629c8f14ef8eb",
+    "research/data/surveys.json": "268eef78cbb391df1ca201ea716ab392ec6e9158",
+    "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+    "src/city-landmarks.js": "e02ca4390477f105f5b05df7fb05d7d3e606009c",
+    "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5"
+  },
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent bridge recheck · Cannaregio",
+    "date": "2026-12-11",
+    "note": {
+      "en": "Cannaregio, c. 1863, ordinary bridges: failed. Of 132 sampled attributes, 0 failed (0.0%). Failed features, sampled or checked in full: cannaregio-ponte-dei-sartori; cannaregio-ponte-de-ghetto-vecchio, cannaregio-ponte-de-gheto-novo-5603038222, cannaregio-ponte-priuli-o-de-lo-squero, cannaregio-ponte-priuli, cannaregio-ponte-nicolo-pasqualigo, cannaregio-ponte-san-canzian. Counts follow the edition rule, the holds and dated bridges were checked in full, there were no console errors, and no ASVe material was found.",
+      "it": "Cannaregio, 1863 circa, ponti comuni: revisione non superata. Su 132 attributi del campione, 0 non superano la verifica (0,0%). Elementi che non la superano, del campione o verificati per intero: cannaregio-ponte-dei-sartori; cannaregio-ponte-de-ghetto-vecchio, cannaregio-ponte-de-gheto-novo-5603038222, cannaregio-ponte-priuli-o-de-lo-squero, cannaregio-ponte-priuli, cannaregio-ponte-nicolo-pasqualigo, cannaregio-ponte-san-canzian. I conteggi seguono la regola delle edizioni, sospensioni e ponti datati sono stati verificati per intero, non ci sono errori di console e non è stato trovato materiale ASVe."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1863-independent-recheck-2026-12-11-bridges.json"
+  }
+}
