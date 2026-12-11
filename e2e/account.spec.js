@@ -6,8 +6,8 @@ const jwt = payload => ['{"alg":"none"}', JSON.stringify(payload), 'signature'].
 /**
  * Stands in for the Cognito user pool's API, so Amplify runs its real sign-up, SRP sign-in and sign-out in the
  * browser. It holds one account, Jane Doe's, accepts the code 123456, and records the calls the page makes.
- * `resendRefused` refuses new codes, `signInFailures` refuses that many sign-ins and `held` delays each sign-in's
- * answer until it resolves.
+ * `resendRefused` refuses new codes, `signInFailures` refuses that many sign-ins and `held` delays the answers to
+ * sign-ins and new codes until it resolves.
  */
 async function stubCognito(page, { confirmed = false, wrongPassword = false, resendRefused = false, signInFailures = 0, held = undefined } = {}) {
   const calls = []
@@ -22,7 +22,10 @@ async function stubCognito(page, { confirmed = false, wrongPassword = false, res
     const delivery = { CodeDeliveryDetails: { DeliveryMedium: 'EMAIL', AttributeName: 'email', Destination: 'j***@e***' } }
     const now = Math.floor(Date.now() / 1000)
     if (action === 'SignUp') return reply(200, { UserConfirmed: false, UserSub: 'jane', ...delivery })
-    if (action === 'ResendConfirmationCode') return resendRefused ? refuse('LimitExceededException') : reply(200, delivery)
+    if (action === 'ResendConfirmationCode') {
+      await held
+      return resendRefused ? refuse('LimitExceededException') : reply(200, delivery)
+    }
     if (action === 'ConfirmSignUp') {
       if (confirmed) return refuse('NotAuthorizedException')
       if (body.ConfirmationCode !== '123456') return refuse('CodeMismatchException')
@@ -172,7 +175,8 @@ test('a wrong password keeps the form open with Cognito’s refusal', async ({ p
 })
 
 test('an account that Cognito sends no new code can still enter the code it already has', async ({ page }) => {
-  await stubCognito(page, { resendRefused: true })
+  let answer
+  await stubCognito(page, { resendRefused: true, held: new Promise(resolve => { answer = resolve }) })
   await visit(page, '/')
   await page.locator('#account').click()
   const dialog = page.getByRole('dialog')
@@ -180,14 +184,18 @@ test('an account that Cognito sends no new code can still enter the code it alre
   await dialog.getByLabel('Password').fill('Gondola1!')
   await dialog.getByRole('button', { name: 'Sign in' }).click()
   await expect(dialog.getByRole('heading', { name: 'Check your email' })).toBeVisible()
+  // The code form opens while the automatic request for a new code is out, and cannot send a second one.
+  await expect(dialog.getByRole('button', { name: 'Send a new code' })).toBeDisabled()
+  answer()
   await expect(dialog.getByRole('alert')).toHaveText('Too many attempts. Try again later.')
+  await expect(dialog.getByRole('button', { name: 'Send a new code' })).toBeEnabled()
   await dialog.getByLabel('Code').fill('123456')
   await dialog.getByRole('button', { name: 'Confirm' }).click()
   await expect(dialog).toBeHidden()
   await expect(page.locator('#account')).toHaveText('Jane')
 })
 
-test('after Cognito takes the code, a failed sign-in is retried without the code', async ({ page }) => {
+test('after Cognito takes the code, a failed sign-in leaves the sign-in form with the email filled in', async ({ page }) => {
   // Amplify retries a throttled request twice, so three refusals reach the page.
   const calls = await stubCognito(page, { signInFailures: 3 })
   await visit(page, '/')
@@ -198,8 +206,11 @@ test('after Cognito takes the code, a failed sign-in is retried without the code
   await dialog.getByRole('button', { name: 'Sign in' }).click()
   await dialog.getByLabel('Code').fill('123456')
   await dialog.getByRole('button', { name: 'Confirm' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Sign in' })).toBeVisible()
   await expect(dialog.getByRole('alert')).toHaveText('Too many attempts. Try again later.')
-  await dialog.getByRole('button', { name: 'Confirm' }).click()
+  await expect(dialog.getByLabel('Email')).toHaveValue('jane@example.org')
+  await dialog.getByLabel('Password').fill('Gondola1!')
+  await dialog.getByRole('button', { name: 'Sign in' }).click()
   await expect(dialog).toBeHidden()
   await expect(page.locator('#account')).toHaveText('Jane')
   expect(calls.filter(({ action }) => action === 'ConfirmSignUp')).toHaveLength(1)
@@ -214,6 +225,7 @@ test('a sign-in that answers after the dialog shows other notes leaves them open
   await dialog.getByLabel('Email').fill('jane@example.org')
   await dialog.getByLabel('Password').fill('Gondola1!')
   await dialog.getByRole('button', { name: 'Sign in' }).click()
+  await expect(dialog.getByRole('button', { name: 'Create an account' })).toBeDisabled()
   await page.keyboard.press('Escape')
   await expect(dialog).toBeHidden()
   await page.locator('#survey-credit').click()

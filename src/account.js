@@ -28,17 +28,24 @@ export async function openAccount(dialog, host, locale, changed) {
   const a = copy[locale].account
   // The account emails' language (the pool's custom email sender reads it on sign-up and resend).
   const clientMetadata = { locale }
-  // The email and password of an account that waits for its emailed code, and whether Cognito has taken the code.
+  // The email and password of an account that waits for its emailed code.
   let pending
   // The account view in the dialog. Once other content replaces it, answers that arrive late leave the dialog alone.
   let shown
   const active = () => shown.isConnected
+  // While Cognito answers, every button of the view is disabled, even in a view shown meanwhile, so the person
+  // can neither switch views nor send a request twice.
+  let busy = false
+  const hold = on => {
+    busy = on
+    for (const button of shown.querySelectorAll('button')) button.disabled = on
+  }
   const field = (name, label, type, extra = '') =>
     `<label>${h(label)}<input name="${name}" type="${type}" ${extra} required></label>`
   const message = '<p class="account-message" role="alert"></p>'
   const views = {
-    signIn: () => `<h2>${h(a.signIn)}</h2><p>${h(a.signInNote)}</p>
-      <form>${field('email', a.email, 'email', 'autocomplete="email"')}${field('password', a.password, 'password', 'autocomplete="current-password"')}
+    signIn: email => `<h2>${h(a.signIn)}</h2><p>${h(a.signInNote)}</p>
+      <form>${field('email', a.email, 'email', `autocomplete="email" value="${h(email ?? '')}"`)}${field('password', a.password, 'password', 'autocomplete="current-password"')}
       ${message}<button class="account-submit">${h(a.signIn)}</button></form>
       <p class="account-links"><a href="${h(a.forgotURL)}" target="_blank" rel="noopener">${h(a.forgot)}</a>
       <button type="button" data-account-view="signUp">${h(a.create)}</button></p>`,
@@ -61,17 +68,18 @@ export async function openAccount(dialog, host, locale, changed) {
     line.textContent = text
     line.classList.toggle('ok', ok)
   }
-  // Runs a step with its button disabled. A step returns an error key for input it refuses before calling Cognito.
-  async function run(button, step) {
+  // Runs a step while the view's buttons are disabled. A step returns an error key for input it refuses before
+  // calling Cognito.
+  async function run(step) {
     say('')
-    button.disabled = true
+    hold(true)
     try {
       const problem = await step()
       if (problem) say(a.errors[problem])
     } catch (error) {
       say(a.errors[errorKey(error)])
     } finally {
-      button.disabled = false
+      hold(false)
     }
   }
   async function enter(email, password) {
@@ -79,7 +87,7 @@ export async function openAccount(dialog, host, locale, changed) {
     if (nextStep.signInStep === 'CONFIRM_SIGN_UP') {
       // An account that never entered its code gets a fresh one, as on venicexplorer.com. The code form opens
       // first, so a code that arrived earlier still works when Cognito refuses to send another.
-      pending = { email, password, confirmed: false }
+      pending = { email, password }
       if (active()) show('confirm')
       await resendSignUpCode({ username: email, options: { clientMetadata } })
       return
@@ -99,13 +107,13 @@ export async function openAccount(dialog, host, locale, changed) {
         // custom:role 0 is a visitor's account on venicexplorer.com.
         options: { userAttributes: { email, given_name: firstName, family_name: lastName, 'custom:role': '0' }, clientMetadata },
       })
-      pending = { email, password, confirmed: false }
+      pending = { email, password }
       if (active()) show('confirm')
     },
     async confirm({ code }) {
-      // After a sign-in that failed, a retry only signs in: Cognito refuses a second confirmation.
-      if (!pending.confirmed) await confirmSignUp({ username: pending.email, confirmationCode: code })
-      pending.confirmed = true
+      await confirmSignUp({ username: pending.email, confirmationCode: code })
+      // Cognito has taken the code, so the sign-in runs from the sign-in form: if it fails, the person signs in there.
+      if (active()) show('signIn', pending.email)
       return enter(pending.email, pending.password)
     },
   }
@@ -115,12 +123,12 @@ export async function openAccount(dialog, host, locale, changed) {
     const form = host.querySelector('form')
     if (form) form.onsubmit = event => {
       event.preventDefault()
-      run(form.querySelector('.account-submit'), () => steps[view](Object.fromEntries(new FormData(form))))
+      run(() => steps[view](Object.fromEntries(new FormData(form))))
     }
     for (const button of /** @type {NodeListOf<HTMLElement>} */ (host.querySelectorAll('[data-account-view]')))
       button.onclick = () => show(button.dataset.accountView)
     const resend = /** @type {HTMLButtonElement | null} */ (host.querySelector('[data-account-resend]'))
-    if (resend) resend.onclick = () => run(resend, async () => {
+    if (resend) resend.onclick = () => run(async () => {
       await resendSignUpCode({ username: pending.email, options: { clientMetadata } })
       say(a.resent, true)
     })
@@ -132,6 +140,7 @@ export async function openAccount(dialog, host, locale, changed) {
       if (active()) dialog.close()
       changed(null, a.signedOut)
     }
+    if (busy) hold(true)
     if (dialog.open) focusFirst()
   }
   const user = await currentUser().catch(() => null)
