@@ -4,30 +4,30 @@
     "areaEditions": ["dorsoduro/1846"],
     "status": "rights",
     "text": {
-      "en": "Two features in the 1846 Dorsoduro layer are read on the Austrian cadastral sheets: the Santa Marta foreshore line on sheet IV and the Calle del Zuccaro locator on sheet IX. Ten further study traces on sheets VI, IX and X wait on reuse terms before their geometry can be published.",
-      "it": "Due elementi dello strato di Dorsoduro del 1846 sono letti sui fogli del catasto austriaco: la linea della riva di Santa Marta sul foglio IV e il riferimento di calle del Zuccaro sul foglio IX. Altri dieci tracciati di studio sui fogli VI, IX e X attendono le condizioni di riuso prima che se ne possa pubblicare la geometria."
+      "en": "The project recorded receipt of written clearance on 10 December 2026 for the proposed Austrian sheet uses, including the public repository. Its reference, date and credit line still need filing for the two shipped Dorsoduro readings and ten study traces.",
+      "it": "Il progetto ha registrato il 10 dicembre 2026 il ricevimento del nulla osta scritto per gli usi proposti dei fogli austriaci, compreso il repository pubblico. Restano da registrare protocollo, data e dicitura di credito per le due letture di Dorsoduro già pubblicate e i dieci tracciati di studio."
     },
     "settle": {
-      "en": "The Archivio di Stato di Venezia’s written clearance (nulla osta) for geometry derived from these sheets.",
-      "it": "Il nulla osta scritto dell’Archivio di Stato di Venezia per la geometria ricavata da questi fogli."
+      "en": "File the Archivio di Stato di Venezia’s written clearance for derived geometry from sheets IV, VI, IX and X, including its reference, date and credit wording.",
+      "it": "Registrare il nulla osta scritto dell’Archivio di Stato di Venezia per le geometrie ricavate dai fogli IV, VI, IX e X, con protocollo, data e dicitura di credito."
     },
     "holder": "Archivio di Stato di Venezia",
-    "notes": ["research/notes/districts/dorsoduro.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"]
   },
   {
     "id": "city-west-dorsoduro-orthophoto-outline-terms",
     "areaEditions": ["dorsoduro/1997", "dorsoduro/today"],
     "status": "rights",
     "text": {
-      "en": "Nine Dorsoduro study outlines traced on the AIMA orthophotos of August 1996, and three traced on the AGEA orthophoto of 30 May 2012, wait on the ministry’s answer: whether such outlines may be published, and with what credit.",
-      "it": "Nove sagome di studio di Dorsoduro ricavate dalle ortofoto AIMA dell’agosto 1996, e tre ricavate dall’ortofoto AGEA del 30 maggio 2012, attendono la risposta del ministero: se si possano pubblicare e con quale dicitura di credito."
+      "en": "The AIMA and AGEA layer metadata require credit for the public viewing service. The Geoportale’s CC BY 4.0 notice applies to download-service data. Publication terms remain unconfirmed for nine outlines traced from the August 1996 view and three from the May 2012 view.",
+      "it": "I metadati degli strati AIMA e AGEA richiedono di citare il servizio pubblico di consultazione. L’avviso CC BY 4.0 del Geoportale riguarda i dati del servizio di scaricamento. Restano da confermare le condizioni di pubblicazione per nove contorni tracciati dalla vista dell’agosto 1996 e tre da quella del maggio 2012."
     },
     "settle": {
-      "en": "The ministry’s written terms for publishing outlines traced from the two orthophotos.",
-      "it": "Le condizioni scritte del ministero per pubblicare sagome ricavate dalle due ortofoto."
+      "en": "Written MASE terms for publishing and crediting traced outlines from layers OI.ORTOIMMAGINI.1994.32 and OI.ORTOIMMAGINI.2012.32.",
+      "it": "Le condizioni scritte del MASE per la pubblicazione e l’attribuzione dei contorni tracciati dagli strati OI.ORTOIMMAGINI.1994.32 e OI.ORTOIMMAGINI.2012.32."
     },
     "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
-    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/city-survey-evidence.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/city-survey-evidence.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"]
   },
   {
     "id": "city-west-dorsoduro-cubo-court",
@@ -187,33 +187,18 @@
     "notes": ["research/notes/city/period-city-events.md"]
   },
   {
-    "id": "city-west-dorsoduro-ca-rezzonico",
-    "areaEditions": ["dorsoduro/c1729"],
-    "places": ["ca-rezzonico"],
-    "status": "source",
-    "text": {
-      "en": "Ca’ Rezzonico is a visible change that has not been entered among the dated events, because no dated source was read for its construction.",
-      "it": "Ca’ Rezzonico è un cambiamento visibile non ancora inserito tra gli eventi datati, perché non è stata letta alcuna fonte datata sulla sua costruzione."
-    },
-    "settle": {
-      "en": "A dated source for the stages of the palace’s construction.",
-      "it": "Una fonte datata sulle fasi di costruzione del palazzo."
-    },
-    "notes": ["research/notes/city/period-city-events.md"]
-  },
-  {
     "id": "city-west-dorsoduro-gesuati",
     "areaEditions": ["dorsoduro/1500", "dorsoduro/c1729"],
     "status": "source",
     "text": {
-      "en": "No earlier building on the Gesuati site is recorded, so the 1500 edition leaves the site open, a coverage gap the 1500 review notes. The church was under construction around 1729, and no dated source was read for its state then.",
-      "it": "Sul sito dei Gesuati non è documentato alcun edificio precedente, per cui l’edizione del 1500 lascia il sito vuoto, una lacuna che la revisione del 1500 segnala. Attorno al 1729 la chiesa era in costruzione, e non è stata letta alcuna fonte datata sul suo stato in quel momento."
+      "en": "Corner identifies the earlier Visitazione beside the later Rosario. Piccoli’s July 1729 survey adds the projected new frontage, steps and landing on a flap. The structures on Massari’s actual footprint before construction and the building progress inland by 1729 still need evidence.",
+      "it": "Corner identifica la Visitazione, chiesa più antica accanto al futuro Rosario. Il rilievo di Piccoli del luglio 1729 aggiunge su una ribalta il progetto della nuova facciata, della scalinata e dell’approdo. Restano da documentare le preesistenze sul sedime effettivo di Massari e lo stato dei lavori all’interno nel 1729."
     },
     "settle": {
-      "en": "A dated record of what stood on the site before 1724 and of how far the works had gone by 1729.",
-      "it": "Un documento datato di ciò che sorgeva sul sito prima del 1724 e dello stato dei lavori nel 1729."
+      "en": "A dated property or site record for Massari’s footprint before construction and a dated works record showing the progress behind the quay by July 1729.",
+      "it": "Un documento datato di proprietà o di sito per il sedime di Massari prima dei lavori e un documento datato di cantiere che mostri l’avanzamento dietro la fondamenta entro luglio 1729."
     },
-    "notes": ["research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-early-works.md"]
   },
   {
     "id": "city-west-dorsoduro-dogana-start",
@@ -421,12 +406,7 @@
   },
   {
     "id": "city-west-dorsoduro-san-trovaso-cupola",
-    "areaEditions": [
-      "dorsoduro/1846",
-      "dorsoduro/c1863",
-      "dorsoduro/c1886",
-      "dorsoduro/1913"
-    ],
+    "areaEditions": ["dorsoduro/1846", "dorsoduro/c1863", "dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
       "en": "Levi gives San Trovaso’s tower as 56 m and says the cupola was taken down for the telegraph shortly before 1890. The date of removal and the elevations before and after it remain unresolved.",
@@ -436,8 +416,6 @@
       "en": "A dated works record for the telegraph installation and an elevation or survey distinguishing the shaft, cupola and summit.",
       "it": "Un documento datato sui lavori per il telegrafo e un prospetto o un rilievo che distingua canna, cupola e sommità."
     },
-    "notes": [
-      "research/notes/city/period-city.md"
-    ]
+    "notes": ["research/notes/city/period-city.md"]
   }
 ]

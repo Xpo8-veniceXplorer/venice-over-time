@@ -1,0 +1,21 @@
+# Dorsoduro cadastral and aerial reuse checks
+
+Checked 11 December 2026.
+
+## Filing the Austrian clearance
+
+`city-west-dorsoduro-1846-austrian-geometry-clearance` · Open
+
+The atlas inventory identifies the two already shipped readings as the Santa Marta foreshore on sheet IV (ASVE_MA_003278) and the Calle del Zuccaro locator on IX (ASVE_MA_003283). Ten other study traces use VI, IX and X. The four IIIF manifests were retrieved and checked for a rights or licence field. The archive catalogue links and stable manifest identifiers are in the sheet register. None of the four manifests supplied a licence. [Rights inventory, item 5](../../../docs/rights.md) · [Austrian sheet register, Dorsoduro group 6, sheets 4, 6, 9 and 10](../city/austrian-cadastre-sheets.csv)
+
+The archive’s “Uso gratuito in esenzione dal pagamento del canone di concessione” section says open access can qualify for exemption and describes a written *nulla osta* following review. The project’s human-actions register records the owner's report on 10 December 2026 that written clearance arrived, including the public repository and the proposed geometry uses, with credit and without further reuse. The register still lacks the reference, date and credit wording of the instrument. Its scope and conditions are therefore reported here from the project record. [ASVe publication procedure](https://archiviodistatovenezia.it/servizi-al-pubblico/servizio-di-fotoriproduzione/uso-di-immagini-di-documenti/) · [Human actions, row 1](../../../docs/human-actions.md#actions)
+
+**Next evidence.** File the issued ASVe instrument with protocol, date and credit wording for the derivatives from sheets IV, VI, IX and X. The project has a record of receipt to reconcile with that document.
+
+## AIMA and AGEA outlines
+
+`city-west-dorsoduro-orthophoto-outline-terms` · Open
+
+The WMS advertises “Nessuno” under service access constraints for both ORTOIMMAGINI layers. I followed each layer's MetadataURL to the UTM32 ISO record and read its use constraints. The AIMA record m_amte:299FN3:4dca3621-4baa-49ee-90b5-33ca42a4bb4e and the AGEA record m_amte:299FN3:0cf65452-2c51-49d7-b57b-a5871f108335 both describe a public service and require citation of that service. Their wording addresses the view service. The Geoportale legal notice separately assigns CC BY 4.0 to data available through its download service and directs readers to each product's metadata for conditions. None of these provisions expressly covers publication of the nine August 1996 outlines or the three May 2012 outlines. [AIMA capabilities, OI.ORTOIMMAGINI.1994.32](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_bn_94.map&service=WMS&request=GetCapabilities&version=1.3.0) · [AGEA capabilities, OI.ORTOIMMAGINI.2012.32](https://wms.pcn.minambiente.it/ogc?map=/ms_ogc/WMS_v1.3/raster/ortofoto_colore_12.map&service=WMS&request=GetCapabilities&version=1.3.0) · [MASE legal notice, “Condizioni d’uso e distribuzione dei dati cartografici del Geoportale Nazionale”](https://gn.mase.gov.it/portale/note-legali)
+
+**Next evidence.** A written MASE answer covering publication and attribution of vector outlines from OI.ORTOIMMAGINI.1994.32 (August 1996 AIMA over Dorsoduro) and OI.ORTOIMMAGINI.2012.32 (30 May 2012 AGEA), as specified in human-actions row 16 and draft 12.
