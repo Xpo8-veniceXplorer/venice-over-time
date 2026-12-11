@@ -128,12 +128,15 @@ export function earlySiteRecord(id, era, reading = defaultChurchReading, arcades
 }
 
 /** The block groups replace the absorbed representative groups unless `absorbed` asks for them.
+ * With `water: 'high'`, groups whose edition record sets `marshAtHigh` are left out: the terrain is marsh under them.
+ * Without `water`, every group is included, as the inventories and the block bake need.
  * @returns {GeoJSON.FeatureCollection} */
-export function earlySiteFeatures(era, reading = defaultChurchReading, arcades = undefined, { absorbed = false } = {}) {
+export function earlySiteFeatures(era, reading = defaultChurchReading, arcades = undefined, { absorbed = false, water = undefined } = {}) {
   const features = []
   for (const packet of packets) for (const { geometry, properties: stored } of packet.features) {
     if (!visible(stored, era, reading, arcades) || absorbedBlock(era, stored.id) !== absorbed) continue
     const properties = propertiesForEra(stored, era)
+    if (water === 'high' && properties.marshAtHigh) continue
     const grades = Object.fromEntries(Object.entries(properties.grades)
       .map(([attribute, grade]) => [attribute + '_grade', grade]))
     const arcade = arcadeRecord(properties.id, era)

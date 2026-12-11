@@ -3,6 +3,7 @@ import test from 'node:test'
 import { earlyInventory } from '../scripts/early-coverage.mjs'
 import { earlyLandscape } from '../src/early-landscape.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
+import { earlyStyle } from '../src/early-style.js'
 import { appearanceFor } from '../src/period-materials.js'
 
 // Wave 4 of docs/islands-3d-plan.md: island settlement groups and locators in c. 1200 and c. 1346.
@@ -37,33 +38,60 @@ function includesPoint(ring, [x, y]) {
 const polygons = ({ type, coordinates }) => type === 'Polygon' ? [coordinates] : type === 'MultiPolygon' ? coordinates : []
 const covers = (geometry, point) => polygons(geometry).some(([outer, ...holes]) =>
   includesPoint(outer, point) && holes.every(ring => !includesPoint(ring, point)))
-// The corners of a part and its centre.
-const samples = ring => [...ring.slice(0, -1), ring.slice(0, -1).reduce(([x, y], [px, py], _, { length }) =>
-  [x + px / length, y + py / length], [0, 0])]
-const site = (era, id) => earlySiteFeatures(era).features.find(({ properties }) => properties.id === id)
+const edges = rings => rings.flatMap(ring => ring.slice(1).map((point, i) => [ring[i], point]))
+const turn = ([ax, ay], [bx, by], [cx, cy]) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax))
+// Two segments cross at a point inside both.
+const cross = ([a, b], [c, d]) => turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0
+// A part's footprint and a polygon share area: their edges cross, or a vertex of one lies inside the other.
+function overlaps(ring, geometry) {
+  const rings = polygons(geometry).flat()
+  const sides = edges([ring])
+  return edges(rings).some(edge => sides.some(side => cross(edge, side))) ||
+    ring.some(point => covers(geometry, point)) || rings.flat().some(point => includesPoint(ring, point))
+}
+const site = (era, id, water) => earlySiteFeatures(era, undefined, undefined, { water }).features
+  .find(({ properties }) => properties.id === id)
+const marshAtHigh = (era, id) => era === 'c1200' && id === 'medieval-torcello-groups'
 
-test('island settlement groups stand on the land of their edition', () => {
+test('island settlement groups stand wholly on the land of their edition', () => {
   for (const [id, { eras, parts }] of Object.entries(groups)) {
     for (const era of eras) {
       const { geometry } = site(era, id)
       assert.equal(geometry.type, 'MultiPolygon', id)
       assert.equal(geometry.coordinates.length, parts, `${era} ${id}`)
       for (const water of waters) {
-        // The c. 1200 terrain floods the Torcello shore at high water; the record says so.
-        if (era === 'c1200' && water === 'high' && id === 'medieval-torcello-groups') continue
-        const land = earlyLandscape(era, water).features.filter(({ properties }) => properties.classification === 'land')
+        // The terrain cells tile the model's extent, so a part lies on land when no other cell overlaps it.
+        const cells = earlyLandscape(era, water).features
+        const wet = cells.filter(({ properties }) => properties.classification !== 'land')
         for (const [ring] of geometry.coordinates) {
-          for (const point of samples(ring)) {
-            assert.ok(land.some(({ geometry }) => covers(geometry, point)), `${era} ${water} ${id} ${point}`)
-          }
+          assert.ok(cells.some(cell => overlaps(ring, cell.geometry)), `${era} ${water} ${id}`)
+          const under = wet.filter(cell => overlaps(ring, cell.geometry)).map(({ properties }) => properties.classification)
+          if (water === 'high' && marshAtHigh(era, id)) assert.ok(under.length, `${era} ${water} ${id}`)
+          else assert.deepEqual(under, [], `${era} ${water} ${id} ${ring[0]}`)
         }
       }
     }
   }
-  const highLand = earlyLandscape('c1200', 'high').features.filter(({ properties }) => properties.classification === 'land')
-  const [ring] = site('c1200', 'medieval-torcello-groups').geometry.coordinates[0]
-  assert.ok(!highLand.some(({ geometry }) => covers(geometry, ring[0])))
-  assert.match(earlySiteRecord('medieval-torcello-groups', 'c1200').properties.note.en, /high-water scenario the model shows this ground as marsh/)
+})
+
+test('the c. 1200 Torcello groups leave the high-water scene, where the terrain under them is marsh', () => {
+  for (const [id, { eras }] of Object.entries(groups)) {
+    for (const era of eras) {
+      for (const water of waters) {
+        const shown = !(water === 'high' && marshAtHigh(era, id))
+        assert.equal(Boolean(site(era, id, water)), shown, `${era} ${water} ${id}`)
+        const style = earlyStyle(era, { water })
+        assert.equal(style.sources['early-sites'].data.features.some(({ properties }) => properties.id === id), shown,
+          `${era} ${water} ${id} style`)
+      }
+      // The record stays readable in every scenario, and the inventories keep it.
+      assert.ok(earlySiteRecord(id, era), `${era} ${id}`)
+      assert.ok(site(era, id), `${era} ${id}`)
+    }
+  }
+  const { note } = earlySiteRecord('medieval-torcello-groups', 'c1200').properties
+  assert.match(note.en, /model shows this ground as marsh, so the volumes are left out of that scenario/)
+  assert.match(note.it, /i volumi non compaiono in quello scenario/)
 })
 
 test('island groups keep clear of the other dated sites and of the locators', () => {
@@ -72,11 +100,9 @@ test('island groups keep clear of the other dated sites and of the locators', ()
     for (const id of Object.keys(groups).filter(id => groups[id].eras.includes(era))) {
       const { geometry } = features.find(({ properties }) => properties.id === id)
       for (const other of features.filter(({ properties }) => properties.id !== id)) {
-        const points = other.geometry.type === 'Point' ? [other.geometry.coordinates]
-          : polygons(other.geometry).flatMap(([outer]) => samples(outer))
-        for (const point of points) assert.ok(!covers(geometry, point), `${era} ${id} covers ${other.properties.id}`)
         for (const [ring] of geometry.coordinates) {
-          for (const point of samples(ring)) assert.ok(!covers(other.geometry, point), `${era} ${other.properties.id} covers ${id}`)
+          if (other.geometry.type === 'Point') assert.ok(!includesPoint(ring, other.geometry.coordinates), `${era} ${id} covers ${other.properties.id}`)
+          else assert.ok(!overlaps(ring, other.geometry), `${era} ${id} overlaps ${other.properties.id}`)
         }
       }
     }
