@@ -261,6 +261,9 @@ export const bridgeRise = (/** @type {number} */ length) => Math.min(2.4, Math.m
 // each one flat, gently ramped or arched; the rises are illustrative (research/notes/city/bridges-1500.md).
 const [timberDeckColour, timberFasciaColour] = ['#9a7a58', '#6f5640'].map(colour => new Color(colour).toArray())
 const timberFascia = 0.3
+// Over the water a timber deck stands on pairs of posts, a few metres apart, set in from its sides. The spacing
+// and sizes are illustrative.
+const [bentSpacing, postSide, postInset] = [3, 0.25, 0.3]
 
 /** The crown of a timber bridge above its landings, from the profile the woodcut shows and its length in metres. */
 export function timberRise(/** @type {'flat' | 'ramped' | 'arched'} */ profile, /** @type {number} */ length) {
@@ -370,10 +373,10 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   const rise = stepped ? smooth ? timberRise(timber, length) : bridgeRise(length) : 0
   // A smooth deck follows the same curve through every point along the axis, cut into even slices.
   const surface = (/** @type {number[]} */ point) => rise * Math.sin(Math.PI * Math.min(1, Math.max(0, (along(point) - start) / length)))
-  // The stretches of a stone deck's centre line over the water, each from a shore whose water lies ahead to one behind.
+  // The stretches of a rising deck's centre line over the water, each from a shore whose water lies ahead to one behind.
   /** @type {number[][]} */
   const crossings = []
-  for (const shore of stepped && !smooth ? shores : []) {
+  for (const shore of stepped ? shores : []) {
     for (let i = 1; i < shore.length; i++) {
       const [[ax, ay], [bx, by]] = [shore[i - 1], shore[i]]
       const [dx, dy, qx, qy] = [bx - ax, by - ay, ax - cx, ay - cy]
@@ -411,7 +414,8 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
     const [[s0, z0], [s1, z1]] = [feet[i - 1], feet[i]]
     return z0 + (z1 - z0) * (s - s0) / (s1 - s0)
   }
-  const arches = water.map(([from, to]) => ({ from, to, crown: under((from + to) / 2) - crownDepth }))
+  // A stone deck stands on arches and a timber one on posts.
+  const arches = smooth ? [] : water.map(([from, to]) => ({ from, to, crown: under((from + to) / 2) - crownDepth }))
   /** The underside of an arch, half an ellipse from its springing on each shore. */
   const intrados = (arch, /** @type {number} */ s) => Math.min(under(s) - deckDepth,
     springing + (arch.crown - springing) * Math.sqrt(Math.max(0, 1 - (2 * (s - arch.from) / (arch.to - arch.from) - 1) ** 2)))
@@ -428,7 +432,27 @@ export function bridgeDeck(parts, positions, colours, timber, { paths = [], shor
   slices.forEach((slice, i) => {
     for (const ring of rings) treadPiece(ring, slice, slices[i + 1])
   })
+  for (const [from, to] of smooth ? water : []) {
+    const bents = Math.max(1, Math.round((to - from) / bentSpacing))
+    for (let bent = 0; bent < bents; bent++) posts(from + (to - from) * (bent + 0.5) / bents)
+  }
   return length
+
+  /** A pair of posts from the water to the planking, across the deck at s metres along it. */
+  function posts(s) {
+    const across = (/** @type {number[]} */ [x, y]) => (y - cy) * axis[0] - (x - cx) * axis[1]
+    const cut = rings.flatMap(ring => clipPolygon(clipPolygon(ring, point => along(point) - s + 0.01), point => s + 0.01 - along(point)))
+    if (!cut.length) return
+    const sides = [Math.min(...cut.map(across)) + postInset, Math.max(...cut.map(across)) - postInset]
+    if (sides[1] - sides[0] < postSide) return
+    const at = (/** @type {number} */ u, /** @type {number} */ v) => [cx + u * axis[0] - v * axis[1], cy + u * axis[1] + v * axis[0]]
+    const half = postSide / 2
+    for (const v of sides) {
+      const corners = [at(s - half, v - half), at(s + half, v - half), at(s + half, v + half), at(s - half, v + half)]
+      const top = Math.min(...corners.map(surface)) - timberFascia
+      corners.forEach((corner, i) => wall(corner, corners[(i + 1) % 4], -quayDepth, top, -quayDepth, top, timberFasciaColour))
+    }
+  }
 
   function treadPiece(ring, { from, to, z, colour }, next) {
     const piece = clipPolygon(clipPolygon(ring, point => along(point) - from), point => to - along(point))

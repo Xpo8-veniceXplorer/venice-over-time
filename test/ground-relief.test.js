@@ -309,6 +309,35 @@ test('a timber bridge on posts with rails keeps its rail a metre above the curve
   assert.ok(Math.abs(top - (rise + 1)) < 0.05, `rail at ${top}`)
 })
 
+test('over the water a timber bridge stands on pairs of posts, and a stone one on its arch', () => {
+  const ring = [[0, 0], [12, 0], [12, 3], [0, 3]]
+  /** The vertices that reach the water. */
+  const footings = (timber, shores) => {
+    const positions = []
+    bridgeDeck([ring], positions, [], timber, { shores })
+    const feet = []
+    for (let i = 0; i < positions.length; i += 3) if (Math.abs(positions[i + 2] + quayDepth) < 1e-9) feet.push(positions.slice(i, i + 3))
+    return { feet, positions }
+  }
+  const { feet, positions } = footings('ramped', canal)
+  assert.ok(feet.every(([x]) => x > 3 && x < 9), 'only over the canal')
+  // Two bents across the 6 m canal, each a post near either side of the deck.
+  const centres = new Set(feet.map(([x, y]) => `${Math.round((x - 1.5) / 3)},${y < 1.5}`))
+  assert.equal(centres.size, 4, [...centres].join(' '))
+  assert.ok(feet.every(([x]) => Math.abs(x - 4.5) < 0.2 || Math.abs(x - 7.5) < 0.2), 'evenly along the canal')
+  assert.ok(feet.every(([, y]) => y > 0.1 && y < 2.9), 'set in from the sides')
+  // Each post stops under the planking.
+  const rise = timberRise('ramped', 12)
+  for (let i = 0; i < positions.length; i += 3) {
+    const [x, y, z] = positions.slice(i, i + 3)
+    if (feet.some(([fx, fy]) => Math.hypot(fx - x, fy - y) < 1e-9)) {
+      assert.ok(z <= rise * Math.sin(Math.PI * x / 12) - 0.3 + 1e-6 || z === -quayDepth)
+    }
+  }
+  assert.equal(footings('ramped', []).feet.length, 0, 'no posts without a shore')
+  assert.equal(footings(undefined, canal).feet.length, 0, 'a stone bridge stands on its arch')
+})
+
 test('a deck takes the shape of an irregular outline, closed or open', () => {
   const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
   const positions = []
