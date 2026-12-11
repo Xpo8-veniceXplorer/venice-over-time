@@ -3,15 +3,15 @@
   "edition": "c1729",
   "key": "santa-croce/c1729",
   "stage": "independent",
-  "status": "passed",
+  "status": "failed",
   "reviewer": "Independent bridge recheck · Santa Croce",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "note": {
-    "en": "Passed: none of the 42 sampled attributes failed. Each of the 6 sampled bridges drawn in c. 1729 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 26 bridges counted by the edition rule and the visual pass check out. The Ponte dei Tabacchi and Ponte sul Rio de Ca’ Rizzi are rightly absent: Ughi draws gardens at both.",
-    "it": "Superata: nessuno dei 42 attributi del campione è errato. Ciascuno dei 6 ponti del campione disegnati nel c. 1729 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 26 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Il ponte dei Tabacchi e il ponte sul rio de Ca’ Rizzi mancano giustamente: Ughi vi disegna giardini."
+    "en": "Failed on re-check: 2 of 28 re-checked attributes (7.14%) fail in c. 1729, over the 2% line: the Santa Chiara crossing of the Scomenzera, which Ughi and the 1808 register both draw, is neither drawn nor held. The Tabacchi, Giovanelli, Grue, Tre Ponti and Scomenzera fixes pass where this edition draws them. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+    "it": "Non superata alla riverifica: 2 dei 28 attributi riverificati (7.14%) sono errati nel 1729 circa, oltre la soglia del 2%: il passaggio di Santa Chiara sulla Scomenzera, che Ughi e il catasto del 1808 disegnano entrambi, non è né disegnato né tenuto fuori. Le correzioni dei Tabacchi, Giovanelli, Grue, Tre Ponti e della Scomenzera sono corrette dove questa edizione le disegna. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
   },
   "record": "/reviews/district-audits/santa-croce-c1729-independent-recheck-2026-12-11-bridges.json",
-  "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+  "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
   "scope": "The ordinary bridges that branch bridges-c1729-1997 adds to Santa Croce in c. 1729 (research/data/period-city/bridges-1729-1997/santa-croce.json), their holds and the forms the deck builder draws for them. The rest of the accepted area–edition stands.",
   "method": {
     "en": "A single-pass recheck of the ordinary bridges this branch adds, by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-san-polo-santa-croce-dorsoduro from 36a7b10a. For each area, 12 bridges were drawn in SHA-256 order of “<run id>:<bridge id>”, the run id naming the area, the layer and the commit. Each sampled bridge was traced in every edition it is drawn in: Ughi’s plan read on the Library of Congress full-resolution scan (21,534 px, about 0.2 m/px) through a local affine fit of the committed control points, with today’s canals and bridge outlines overlaid; the 1846, c. 1863 and c. 1886 scans read through their IIIF services and the 1913 sheet from its University of Texas file at full resolution; the EPFL 1808 vectors of public/cadastre read along each rio, sampling the register’s classes every 1.5 m for 15 m on either side of the crossing on three parallel lines, and drawn at 18–28 m windows; the cited Conoscere Venezia, Google Arts & Culture and Marascalchi pages read for each form and date; each grade and its English and Italian reasoning compared with the evidence. Every hold was checked against the event list’s fill dates and edition slots and the landmark anchors of src/city-landmarks.js. The same 1808 test was run on every crossing dated after 1808 in the three areas, and on every crossing carried back to c. 1729 from the register. Basemap bridges in the three areas that no file lists were listed from the z14 tiles and identified from their OpenStreetMap tags. Counts were taken from src/bridges-period.js. Ran npm run build and vite preview, and drove Chromium headless (Playwright, 1280 × 800, SwiftShader) to the district cameras of scripts/review-cameras.mjs and close cameras at zoom 18 on sampled bridges. Attributes are counted per edition as the seven graded attributes of each sampled bridge the edition draws or should draw: a bridge missing from an edition fails its position and date there, and a wrong value fails in every edition that draws it.",
@@ -378,13 +378,271 @@
     "research/data/period-city/bridges-1729-1997-sheet-checks/dorsoduro.json": "d42d04e9754ae9b1b8bf5614ea21456b9b4bdd5b"
   },
   "registryEntry": {
-    "status": "passed",
+    "status": "failed",
     "reviewer": "Independent bridge recheck · Santa Croce",
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "note": {
-      "en": "Passed: none of the 42 sampled attributes failed. Each of the 6 sampled bridges drawn in c. 1729 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 26 bridges counted by the edition rule and the visual pass check out. The Ponte dei Tabacchi and Ponte sul Rio de Ca’ Rizzi are rightly absent: Ughi draws gardens at both.",
-      "it": "Superata: nessuno dei 42 attributi del campione è errato. Ciascuno dei 6 ponti del campione disegnati nel c. 1729 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 26 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Il ponte dei Tabacchi e il ponte sul rio de Ca’ Rizzi mancano giustamente: Ughi vi disegna giardini."
+      "en": "Failed on re-check: 2 of 28 re-checked attributes (7.14%) fail in c. 1729, over the 2% line: the Santa Chiara crossing of the Scomenzera, which Ughi and the 1808 register both draw, is neither drawn nor held. The Tabacchi, Giovanelli, Grue, Tre Ponti and Scomenzera fixes pass where this edition draws them. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+      "it": "Non superata alla riverifica: 2 dei 28 attributi riverificati (7.14%) sono errati nel 1729 circa, oltre la soglia del 2%: il passaggio di Santa Chiara sulla Scomenzera, che Ughi e il catasto del 1808 disegnano entrambi, non è né disegnato né tenuto fuori. Le correzioni dei Tabacchi, Giovanelli, Grue, Tre Ponti e della Scomenzera sono corrette dove questa edizione le disegna. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
     },
     "record": "/reviews/district-audits/santa-croce-c1729-independent-recheck-2026-12-11-bridges.json"
-  }
+  },
+  "rechecks": [
+    {
+      "run": "bridges-west-recheck@5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "date": "2026-12-12",
+      "reviewer": "Independent bridge recheck · Santa Croce",
+      "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "status": "failed",
+      "original": {
+        "status": "passed",
+        "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+        "reviewer": "Independent bridge recheck · Santa Croce",
+        "date": "2026-12-11",
+        "note": {
+          "en": "Passed: none of the 42 sampled attributes failed. Each of the 6 sampled bridges drawn in c. 1729 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 26 bridges counted by the edition rule and the visual pass check out. The Ponte dei Tabacchi and Ponte sul Rio de Ca’ Rizzi are rightly absent: Ughi draws gardens at both.",
+          "it": "Superata: nessuno dei 42 attributi del campione è errato. Ciascuno dei 6 ponti del campione disegnati nel c. 1729 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 26 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Il ponte dei Tabacchi e il ponte sul rio de Ca’ Rizzi mancano giustamente: Ughi vi disegna giardini."
+        }
+      },
+      "scope": {
+        "en": "The features the builder changed after 36a7b10a in this area, their same-cause crossings, the builder’s disputes and the new hold, in this edition.",
+        "it": "Gli elementi che il costruttore ha modificato dopo 36a7b10a in quest’area, i passaggi con la stessa causa, le contestazioni del costruttore e il nuovo passaggio tenuto fuori, in questa edizione."
+      },
+      "method": {
+        "en": "A re-check of the features the builder changed after the review of 36a7b10a, at head 5fa45d07a (the three area files are byte-identical to 05a189971), by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, started afresh after an earlier attempt stopped in a provider outage. The original sample stands; no fresh sample was drawn. Re-checked: the ten changed bridges in every edition each is drawn or should be drawn in; the builder’s two disputes; the new hold; the wording of three stone forms; and a sweep of the 30 crossings in the three files first dated after 1808. The 1808 vectors were read on the full EPFL release (SHA-256 144775c7…, as public/cadastre/source.json), drawn at 0.25 m per pixel in 40–140 m windows, sampled every 0.25–0.5 m on up to nine lines along each rio, and the water polygons on either side of each street measured apart. Ughi’s plan was read on the Library of Congress IIIF service at full resolution (ct001653), through a local affine of the six nearest committed control points, shifted onto the 1808 canals where they disagreed. Also read: the cited Conoscere Venezia pages (?p=118890, ?p=32921, ?p=32595), the OpenStreetMap history of way 1392199150, the AIMA 1994–98 orthophoto WMS, which answered again, and the edition water as test/bridges-period.test.js reads it. Ran npm run build and vite preview at 5fa45d07a and drove headless Chromium (Playwright, SwiftShader, 1280 × 800) to top-down and side views at zoom 18 of the Tabacchi, Giovanelli and Tre Ponti crossings in 1846 and 1997 and of Bergama and Forner in 1913. Attributes are counted per edition as the seven graded attributes of each re-checked bridge the edition draws or should draw; a bridge missing from an edition fails its position and date there, and a wrong first date fails in every edition that draws it.",
+        "it": "Una riverifica degli elementi che il costruttore ha modificato dopo la revisione di 36a7b10a, al commit 5fa45d07a (i tre file delle aree sono identici byte per byte a 05a189971), svolta da un agente Claude (claude-opus-5-5) che non ha costruito lo strato dei ponti né firmato alcuna sua scheda, ripartita da capo dopo che un tentativo precedente si era fermato per un’interruzione del fornitore. Il campione originale resta valido; non è stato estratto un nuovo campione. Riverificati: i dieci ponti modificati in ogni edizione che li disegna o dovrebbe disegnarli; le due contestazioni del costruttore; il nuovo passaggio tenuto fuori; la formulazione di tre forme in pietra; e un controllo dei 30 passaggi dei tre file datati dopo il 1808. I vettori del 1808 sono stati letti sul rilascio completo dell’EPFL (SHA-256 144775c7…, come in public/cadastre/source.json), disegnati a 0,25 m per pixel in finestre di 40–140 m, campionati ogni 0,25–0,5 m su un massimo di nove linee lungo ciascun rio, misurando la distanza tra i poligoni d’acqua ai due lati di ogni strada. La pianta di Ughi è stata letta sul servizio IIIF della Library of Congress a piena risoluzione (ct001653), con un’affinità locale sui sei punti di controllo registrati più vicini, spostata sui rii del 1808 dove non coincidevano. Lette inoltre: le pagine citate di Conoscere Venezia (?p=118890, ?p=32921, ?p=32595), la cronologia OpenStreetMap della via 1392199150, il WMS dell’ortofoto AIMA 1994–98, tornato a rispondere, e l’acqua di ogni edizione come la legge test/bridges-period.test.js. Eseguiti npm run build e vite preview a 5fa45d07a e guidato Chromium headless (Playwright, SwiftShader, 1280 × 800) a viste zenitali e laterali a zoom 18 dei ponti dei Tabacchi, Giovanelli e dei Tre Ponti nel 1846 e nel 1997, e di Bergama e Forner nel 1913. Gli attributi sono contati per edizione come i sette attributi graduati di ciascun ponte riverificato che l’edizione disegna o dovrebbe disegnare; un ponte mancante in un’edizione fallisce lì posizione e data, e una data iniziale errata fallisce in ogni edizione che lo disegna."
+      },
+      "attributes": {
+        "rechecked": 28,
+        "failed": 2,
+        "rate": "7.14%",
+        "failing": [
+          {
+            "feature": "santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara",
+            "attributes": [
+              "position",
+              "date"
+            ]
+          }
+        ]
+      },
+      "checked": {
+        "bridges": [
+          {
+            "id": "santa-croce-ponte-dei-tabacchi",
+            "drawnOrDue": [
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "not drawn in this edition",
+            "result": "pass",
+            "finding": "First 1808 “by” epfl-1808 (B). The register’s street crosses the Rio delle Burchielle 1.25–3.25 m east of the outline centre and divides way/19795 from the basin. Ughi’s full-resolution scan draws the rio continuous between the gardens by the Rio di S. Andrea and the Rio dei Pensieri, with no deck within about 45 m, so c. 1729 rightly leaves it out. Drawn from 1846: stone without parapets in 1846, with rails in c. 1863, iron from 1883 by the list (“Ponte Manifattura Tabacchi (1883) in ferro”). Grades position B, footprint C, height C, roof N, material C, colour C, date B, with English and Italian reasoning that agree. The street’s width is a nit (observations)."
+          },
+          {
+            "id": "santa-croce-ponte-giovanelli",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "pass",
+            "finding": "Iron from 1900, a stated placeholder, at C. ?p=32921 reads “Ponte in ferro; struttura in ferro, bande in ferro. Restaurato nell’anno 2004” and “È un piccolo ponte in ferro”; ?p=118890 lists “Altri ponti pubblici in ferro realizzati nell’Ottocento: … Ponte Giovanelli in ferro a San Stae”, so iron by 1900 at the latest holds. Stone until 1900, so c. 1886 keeps the arch; iron in 1913 and 1997, drawn with iron sides and rails. Italian matches."
+          },
+          {
+            "id": "santa-croce-ponte-sul-rio-san-stae-a-fondamenta-de-le-grue",
+            "drawnOrDue": [
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "not drawn in this edition",
+            "result": "pass",
+            "finding": "First 1808 “by” epfl-1808 (B), position C. A 2.65 m register street divides way/17062 from way/16024 about 10–13 m south-west of the outline; the nearest other present-day bridge on the rio, the Ponte de la Rioda about 31 m north-east, has its own 1808 street and is Ughi’s deck by the “S. Stae” label. Ughi draws no deck at this outline. Position C for the 10 m offset is stated in both languages. Forms follow the type and the parapet rule."
+          },
+          {
+            "id": "santa-croce-ponte-dei-tre-ponti",
+            "drawnOrDue": [
+              "1997"
+            ],
+            "inThisEdition": "not drawn in this edition",
+            "result": "pass",
+            "finding": "Stone with rails from 1933 at C. ?p=32595 lists only “Tre Ponti (IV arco), in legno”, so the stone of the older spans is an inference, which the form states, and the timber arch is not drawn apart. Drawn in stone in 1997; held from c. 1729 to 1913 (no-present-outline), and the 1846 view shows water at the junction and no deck."
+          },
+          {
+            "id": "santa-croce-ponte-de-la-bergama",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "fail: height in c. 1886, 1913 and 1997",
+            "finding": "Dates, material, colour and the iron year pass (?p=118890: “Ponte de la Bergama (1875) ponte passerella”). The iron form is recorded flat but drawn as a stepped arch (failures)."
+          },
+          {
+            "id": "santa-croce-ponte-del-forner",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "fail: height in c. 1886, 1913 and 1997",
+            "finding": "Dates, material, colour and the iron year pass (?p=118890: “Ponte del Forner (1868) a Santa Croce passerella”). The iron form is recorded flat but drawn as a stepped arch (failures)."
+          },
+          {
+            "id": "santa-croce-ponte-sul-canale-de-la-scomenzera-est",
+            "drawnOrDue": [
+              "1997"
+            ],
+            "inThisEdition": "not drawn in this edition",
+            "result": "pass (readings)",
+            "finding": "Its first-date reading now points to the ambiguous hold santa-croce-ponte-raccordo-alla-marittima, whose candidates are the two decks (5694274002, 5694273992), and no longer contradicts it (?p=118890: “Ponte raccordo alla Marittima (1881) in ferro”). Italian matches. Its iron flat form shares the drawing cause of the Bergama failure."
+          },
+          {
+            "id": "santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "fail: position and date in c. 1729, 1846 and c. 1863; date in 1997",
+            "finding": "Found by the 1808 sweep: Ughi and the register both draw this crossing (failures)."
+          }
+        ],
+        "holds": [
+          {
+            "id": "santa-croce-passerella-a-piazzale-roma",
+            "result": "pass",
+            "note": "OpenStreetMap way 1392199150, version 1 of 4 June 2025, man_made=bridge, layer 1; the tile outline is 17.3 m across and none of it lies over basemap water. 1997 only, reason not-a-bridge; the English and Italian notes agree."
+          },
+          {
+            "id": "Piazzale Roma ways 780023286 and 1232707316",
+            "result": "pass",
+            "note": "Held in cannaregio.json as cannaregio-ponte-della-liberta-approach (1997, landmark, candidate 7800232862) and cannaregio-railway-bridge-by-the-station (1846 to 1997, landmark, candidate 12327073162), as the builder says."
+          }
+        ],
+        "wording": {
+          "en": "santa-croce-ponte-bembo, san-polo-ponte-de-le-tette and dorsoduro-ponte-dei-squartai: the stone form before 1850 lost the clause on the 1486 programme in both languages and nothing else changed (dates, forms and grades identical to 36a7b10a); the Italian matches the English. No reading in the three files mentions 1486.",
+          "it": "santa-croce-ponte-bembo, san-polo-ponte-de-le-tette e dorsoduro-ponte-dei-squartai: la forma in pietra prima del 1850 ha perso la frase sul programma del 1486 in entrambe le lingue e nient’altro è cambiato (date, forme e gradi identici a 36a7b10a); l’italiano corrisponde all’inglese. Nessuna lettura dei tre file cita il 1486."
+        },
+        "sweep1808": {
+          "en": "All 30 crossings in the three files first dated after 1808 were sampled on nine lines along their rio (offsets up to 6 m, 20 m either side). Two have a register street across the water at their outline and are failures: san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma and santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara. The Ponte del Pagan and the Ponte Lombardo were flagged by lines running along a quay; drawn, the rio is continuous at both. The Tre Ponti’s street is the older crossing its hold covers. The Do Spade is an observation.",
+          "it": "Tutti i 30 passaggi dei tre file datati dopo il 1808 sono stati campionati su nove linee lungo il loro rio (scarti fino a 6 m, 20 m per lato). Due hanno una strada del catasto attraverso l’acqua sulla sagoma e sono errori: san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma e santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara. Il ponte del Pagan e il ponte Lombardo sono stati segnalati da linee che correvano lungo una fondamenta; disegnato, il rio è continuo in entrambi. La strada dei Tre Ponti è il passaggio più antico coperto dal suo passaggio tenuto fuori. Le Do Spade sono un’osservazione."
+        },
+        "counts": {
+          "c1729": 26,
+          "1846": 29,
+          "c1863": 29,
+          "c1886": 29,
+          "1913": 29,
+          "1997": 37,
+          "entries": 37,
+          "periodOutlines": 0,
+          "held": 5,
+          "source": "periodBridgeEditions in src/bridges-period.js at 5fa45d07a; they match the note’s table"
+        }
+      },
+      "failures": [
+        {
+          "feature": "santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara",
+          "attributes": [
+            "date",
+            "position"
+          ],
+          "editions": [
+            "c1729",
+            "1846",
+            "c1863",
+            "1997"
+          ],
+          "sameCause": [
+            "santa-croce-ponte-dei-tabacchi"
+          ],
+          "evidence": [
+            "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/2986,6714,240,200/full/0/default.jpg",
+            "epfl-1808: relation/1099 (street), way/18900 (courtyard), relation/1098 (water)"
+          ],
+          "en": "Drawn in 1997 only, its reading saying neither Ughi’s plan nor the 1808 register draws a crossing here. Both do. Ughi draws a deck from the island of S. Chiara to the Corte del aqua at about (3087, 6819) px on the full-resolution scan, and the 1808 register draws a 2.5 m street on this outline from the quay to the S. Chiara courtyard (way/18900), with water on both sides. The atlas draws dry ground at the outline in c. 1729, 1846 and c. 1863 (the shore bake, as test/bridges-period.test.js reads it), so the crossing cannot stand on the present outline there and needs a hold citing this evidence. The c. 1886 and 1913 readings (seen false) must be reconciled with a crossing that stood in 1808 and stands today: drawn by persistence, or split into -1 and -2 entries. Same cause as the Ponte dei Tabacchi; neither the builder’s nor the earlier 1808 sweep found it.",
+          "it": "Disegnato solo nel 1997, con una lettura secondo cui né la pianta di Ughi né il catasto del 1808 vi disegnano un passaggio. Lo disegnano entrambi. Ughi disegna un impalcato dall’isola di S. Chiara alla Corte del aqua a circa (3087, 6819) px sulla scansione a piena risoluzione, e il catasto del 1808 disegna su questa sagoma una strada di 2,5 m dalla fondamenta alla corte di S. Chiara (way/18900), con acqua su entrambi i lati. L’atlante disegna terreno asciutto sulla sagoma nel 1729 circa, nel 1846 e nel 1863 circa (la cottura delle rive, come la legge test/bridges-period.test.js), perciò lì il passaggio non può stare sulla sagoma attuale e richiede un passaggio tenuto fuori che citi questa prova. Le letture del 1886 circa e del 1913 (seen false) vanno conciliate con un passaggio che esisteva nel 1808 ed esiste oggi: disegnato per persistenza, oppure diviso in voci -1 e -2. Stessa causa del ponte dei Tabacchi; né la verifica del costruttore né quella precedente sul catasto del 1808 lo hanno trovato."
+        }
+      ],
+      "observations": [
+        {
+          "feature": "giovanelli-material-reason",
+          "blocking": false,
+          "en": "The Ponte Giovanelli’s material reason says a compiled list “dates the iron bridge here”, but the list names it without a year; the form’s reading says so correctly. A wording nit.",
+          "it": "La motivazione del materiale del ponte Giovanelli dice che un elenco compilato «data qui il ponte in ferro», ma l’elenco lo nomina senza anno; la lettura della forma lo dice correttamente. Una questione di formulazione."
+        },
+        {
+          "feature": "santa-chiara-ground",
+          "blocking": false,
+          "en": "The atlas draws dry ground at the Santa Chiara crossing in c. 1729, 1846 and c. 1863, where Ughi and the 1808 register draw water between the island of S. Chiara and the quay. That is the shore layer’s reading, outside this layer; noted for its owner.",
+          "it": "L’atlante disegna terreno asciutto al passaggio di Santa Chiara nel 1729 circa, nel 1846 e nel 1863 circa, dove Ughi e il catasto del 1808 disegnano acqua tra l’isola di S. Chiara e la fondamenta. È la lettura dello strato delle rive, fuori da questo strato; segnalata al suo responsabile."
+        }
+      ],
+      "visual": {
+        "browser": "Chromium headless shell (Playwright 1.65.1), SwiftShader",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "build": "npm run build and vite preview at 5fa45d07a, local only",
+        "cameraPaths": [
+          "/?era=1846&view=3d&cam=12.316924,45.436449,18,0,0",
+          "/?era=1846&view=3d&cam=12.316924,45.436449,18,60,250",
+          "/?era=1997&view=3d&cam=12.316924,45.436449,18,0,0",
+          "/?era=1997&view=3d&cam=12.316924,45.436449,18,60,250",
+          "/?era=1846&view=3d&cam=12.330973,45.441318,18,60,210",
+          "/?era=1997&view=3d&cam=12.330973,45.441318,18,60,210",
+          "/?era=1846&view=3d&cam=12.319995,45.437074,18,0,0",
+          "/?era=1997&view=3d&cam=12.319995,45.437074,18,0,0",
+          "/?era=1913&view=3d&cam=12.323973,45.440464,18,60,330",
+          "/?era=1913&view=3d&cam=12.33089,45.440648,18,60,220"
+        ],
+        "findings": "Tabacchi: a stone stepped arch without parapets in 1846, iron sides and rails in 1997. Giovanelli: stone without parapets in 1846, iron sides and rails in 1997. Tre Ponti: no deck in 1846, where the hold applies; one stone deck over the junction in 1997. Bergama and Forner in 1913: stepped arches with rails, although recorded flat. No deck floats or is doubled in these views.",
+        "consoleErrors": 0,
+        "screenshots": "System temporary directory, not committed"
+      },
+      "tests": {
+        "command": "npm test",
+        "before": "1146 pass, 0 fail on this branch before the re-check",
+        "after": "1146 pass, 0 fail with the 18 records updated"
+      },
+      "reviewedObjects": {
+        "research/data/period-city/bridges-1729-1997/san-polo.json": "0fd82990f19b747014d48743103616e07715bd41",
+        "research/data/period-city/bridges-1729-1997/santa-croce.json": "da83865abe03f31aed10be4617249557f568959f",
+        "research/data/period-city/bridges-1729-1997/dorsoduro.json": "dfc475e3a49d0a9f309623f266cf815f268d82e8",
+        "research/data/period-city/bridges-1729-1997/cannaregio.json": "ae1387833bd0d3ac8319e8c2dcbade02cadc2a26",
+        "research/notes/city/bridges-1729-1997.md": "240d0d50ff0a8d32bdb648b081caf2528578c2b5",
+        "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+        "src/ground-relief.js": "752b74e8e386ccbb83f9bcd030992ab477f47f44",
+        "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+        "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5",
+        "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+        "src/evidence-sources.js": "24517e264af2af2d08ef7960b8db23ded566ea67"
+      },
+      "note": {
+        "en": "Failed on re-check: 2 of 28 re-checked attributes (7.14%) fail in c. 1729, over the 2% line: the Santa Chiara crossing of the Scomenzera, which Ughi and the 1808 register both draw, is neither drawn nor held. The Tabacchi, Giovanelli, Grue, Tre Ponti and Scomenzera fixes pass where this edition draws them. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+        "it": "Non superata alla riverifica: 2 dei 28 attributi riverificati (7.14%) sono errati nel 1729 circa, oltre la soglia del 2%: il passaggio di Santa Chiara sulla Scomenzera, che Ughi e il catasto del 1808 disegnano entrambi, non è né disegnato né tenuto fuori. Le correzioni dei Tabacchi, Giovanelli, Grue, Tre Ponti e della Scomenzera sono corrette dove questa edizione le disegna. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
+      }
+    }
+  ]
 }

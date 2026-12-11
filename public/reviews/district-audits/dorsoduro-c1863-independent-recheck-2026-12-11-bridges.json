@@ -3,15 +3,15 @@
   "edition": "c1863",
   "key": "dorsoduro/c1863",
   "stage": "independent",
-  "status": "passed",
+  "status": "failed",
   "reviewer": "Independent bridge recheck · Dorsoduro",
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "note": {
-    "en": "Passed: none of the 77 sampled attributes failed. Each of the 11 sampled bridges drawn in c. 1863 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 61 bridges counted by the edition rule and the visual pass check out. Outside the sample, the Ponte de la Scuola and Ponte Santa Maria Maggiore have a 1808 crossing but are drawn only in 1997; they are fixed with the Tabacchi failure’s cause.",
-    "it": "Superata: nessuno dei 77 attributi del campione è errato. Ciascuno dei 11 ponti del campione disegnati nel c. 1863 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 61 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Fuori dal campione, il ponte de la Scuola e il ponte Santa Maria Maggiore hanno un passaggio nel 1808 ma sono disegnati solo nel 1997; si correggono con la causa della mancanza del Tabacchi."
+    "en": "Failed on re-check: 2 of 21 re-checked attributes (9.52%) fail in c. 1863, over the 2% line: the Ponte de la Scuola and the Ponte Santa Maria Maggiore are first dated 1808, although Ughi’s plan draws a deck at each. The 1808 street at each is confirmed, the Scomenzera reading now points to the hold, and the builder’s dispute over the Arzere carry-back holds. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+    "it": "Non superata alla riverifica: 2 dei 21 attributi riverificati (9.52%) sono errati nel 1863 circa, oltre la soglia del 2%: il ponte de la Scuola e il ponte Santa Maria Maggiore hanno data iniziale 1808, benché la pianta di Ughi disegni un impalcato in ciascuno. La strada del 1808 in ciascuno è confermata, la lettura della Scomenzera ora rimanda al passaggio tenuto fuori e la contestazione del costruttore sul riporto dell’Arzere regge. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
   },
   "record": "/reviews/district-audits/dorsoduro-c1863-independent-recheck-2026-12-11-bridges.json",
-  "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+  "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
   "scope": "The ordinary bridges that branch bridges-c1729-1997 adds to Dorsoduro in c. 1863 (research/data/period-city/bridges-1729-1997/dorsoduro.json), their holds and the forms the deck builder draws for them. The rest of the accepted area–edition stands.",
   "method": {
     "en": "A single-pass recheck of the ordinary bridges this branch adds, by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, on branch review/bridges-san-polo-santa-croce-dorsoduro from 36a7b10a. For each area, 12 bridges were drawn in SHA-256 order of “<run id>:<bridge id>”, the run id naming the area, the layer and the commit. Each sampled bridge was traced in every edition it is drawn in: Ughi’s plan read on the Library of Congress full-resolution scan (21,534 px, about 0.2 m/px) through a local affine fit of the committed control points, with today’s canals and bridge outlines overlaid; the 1846, c. 1863 and c. 1886 scans read through their IIIF services and the 1913 sheet from its University of Texas file at full resolution; the EPFL 1808 vectors of public/cadastre read along each rio, sampling the register’s classes every 1.5 m for 15 m on either side of the crossing on three parallel lines, and drawn at 18–28 m windows; the cited Conoscere Venezia, Google Arts & Culture and Marascalchi pages read for each form and date; each grade and its English and Italian reasoning compared with the evidence. Every hold was checked against the event list’s fill dates and edition slots and the landmark anchors of src/city-landmarks.js. The same 1808 test was run on every crossing dated after 1808 in the three areas, and on every crossing carried back to c. 1729 from the register. Basemap bridges in the three areas that no file lists were listed from the z14 tiles and identified from their OpenStreetMap tags. Counts were taken from src/bridges-period.js. Ran npm run build and vite preview, and drove Chromium headless (Playwright, 1280 × 800, SwiftShader) to the district cameras of scripts/review-cameras.mjs and close cameras at zoom 18 on sampled bridges. Attributes are counted per edition as the seven graded attributes of each sampled bridge the edition draws or should draw: a bridge missing from an edition fails its position and date there, and a wrong value fails in every edition that draws it.",
@@ -432,13 +432,230 @@
     "research/data/period-city/bridges-1729-1997-sheet-checks/dorsoduro.json": "d42d04e9754ae9b1b8bf5614ea21456b9b4bdd5b"
   },
   "registryEntry": {
-    "status": "passed",
+    "status": "failed",
     "reviewer": "Independent bridge recheck · Dorsoduro",
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "note": {
-      "en": "Passed: none of the 77 sampled attributes failed. Each of the 11 sampled bridges drawn in c. 1863 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 61 bridges counted by the edition rule and the visual pass check out. Outside the sample, the Ponte de la Scuola and Ponte Santa Maria Maggiore have a 1808 crossing but are drawn only in 1997; they are fixed with the Tabacchi failure’s cause.",
-      "it": "Superata: nessuno dei 77 attributi del campione è errato. Ciascuno dei 11 ponti del campione disegnati nel c. 1863 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 61 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Fuori dal campione, il ponte de la Scuola e il ponte Santa Maria Maggiore hanno un passaggio nel 1808 ma sono disegnati solo nel 1997; si correggono con la causa della mancanza del Tabacchi."
+      "en": "Failed on re-check: 2 of 21 re-checked attributes (9.52%) fail in c. 1863, over the 2% line: the Ponte de la Scuola and the Ponte Santa Maria Maggiore are first dated 1808, although Ughi’s plan draws a deck at each. The 1808 street at each is confirmed, the Scomenzera reading now points to the hold, and the builder’s dispute over the Arzere carry-back holds. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+      "it": "Non superata alla riverifica: 2 dei 21 attributi riverificati (9.52%) sono errati nel 1863 circa, oltre la soglia del 2%: il ponte de la Scuola e il ponte Santa Maria Maggiore hanno data iniziale 1808, benché la pianta di Ughi disegni un impalcato in ciascuno. La strada del 1808 in ciascuno è confermata, la lettura della Scomenzera ora rimanda al passaggio tenuto fuori e la contestazione del costruttore sul riporto dell’Arzere regge. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
     },
     "record": "/reviews/district-audits/dorsoduro-c1863-independent-recheck-2026-12-11-bridges.json"
-  }
+  },
+  "rechecks": [
+    {
+      "run": "bridges-west-recheck@5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "date": "2026-12-12",
+      "reviewer": "Independent bridge recheck · Dorsoduro",
+      "reviewedHead": "5fa45d07a96e78db97bf19c4dfc6a0792e9b4af3",
+      "status": "failed",
+      "original": {
+        "status": "passed",
+        "reviewedHead": "36a7b10a072814fd6b44f1dd50e121fb615b6e37",
+        "reviewer": "Independent bridge recheck · Dorsoduro",
+        "date": "2026-12-11",
+        "note": {
+          "en": "Passed: none of the 77 sampled attributes failed. Each of the 11 sampled bridges drawn in c. 1863 rests on what its reading cites (Ughi’s plan, the 1808 register, a dated record or persistence to today), with its dates, type forms and grades supported and its Italian matching. Holds, the 61 bridges counted by the edition rule and the visual pass check out. Outside the sample, the Ponte de la Scuola and Ponte Santa Maria Maggiore have a 1808 crossing but are drawn only in 1997; they are fixed with the Tabacchi failure’s cause.",
+          "it": "Superata: nessuno dei 77 attributi del campione è errato. Ciascuno dei 11 ponti del campione disegnati nel c. 1863 si fonda su ciò che la sua lettura cita (la pianta di Ughi, il catasto del 1808, un documento datato o la persistenza fino a oggi), con date, forme tipiche e gradi sostenuti e l’italiano corrispondente. Passaggi tenuti fuori, i 61 ponti contati con la regola delle edizioni e il controllo visivo sono corretti. Fuori dal campione, il ponte de la Scuola e il ponte Santa Maria Maggiore hanno un passaggio nel 1808 ma sono disegnati solo nel 1997; si correggono con la causa della mancanza del Tabacchi."
+        }
+      },
+      "scope": {
+        "en": "The features the builder changed after 36a7b10a in this area, their same-cause crossings, the builder’s disputes and the new hold, in this edition.",
+        "it": "Gli elementi che il costruttore ha modificato dopo 36a7b10a in quest’area, i passaggi con la stessa causa, le contestazioni del costruttore e il nuovo passaggio tenuto fuori, in questa edizione."
+      },
+      "method": {
+        "en": "A re-check of the features the builder changed after the review of 36a7b10a, at head 5fa45d07a (the three area files are byte-identical to 05a189971), by a Claude agent (claude-opus-5-5) that built none of the bridge layer and signed none of its records, started afresh after an earlier attempt stopped in a provider outage. The original sample stands; no fresh sample was drawn. Re-checked: the ten changed bridges in every edition each is drawn or should be drawn in; the builder’s two disputes; the new hold; the wording of three stone forms; and a sweep of the 30 crossings in the three files first dated after 1808. The 1808 vectors were read on the full EPFL release (SHA-256 144775c7…, as public/cadastre/source.json), drawn at 0.25 m per pixel in 40–140 m windows, sampled every 0.25–0.5 m on up to nine lines along each rio, and the water polygons on either side of each street measured apart. Ughi’s plan was read on the Library of Congress IIIF service at full resolution (ct001653), through a local affine of the six nearest committed control points, shifted onto the 1808 canals where they disagreed. Also read: the cited Conoscere Venezia pages (?p=118890, ?p=32921, ?p=32595), the OpenStreetMap history of way 1392199150, the AIMA 1994–98 orthophoto WMS, which answered again, and the edition water as test/bridges-period.test.js reads it. Ran npm run build and vite preview at 5fa45d07a and drove headless Chromium (Playwright, SwiftShader, 1280 × 800) to top-down and side views at zoom 18 of the Tabacchi, Giovanelli and Tre Ponti crossings in 1846 and 1997 and of Bergama and Forner in 1913. Attributes are counted per edition as the seven graded attributes of each re-checked bridge the edition draws or should draw; a bridge missing from an edition fails its position and date there, and a wrong first date fails in every edition that draws it.",
+        "it": "Una riverifica degli elementi che il costruttore ha modificato dopo la revisione di 36a7b10a, al commit 5fa45d07a (i tre file delle aree sono identici byte per byte a 05a189971), svolta da un agente Claude (claude-opus-5-5) che non ha costruito lo strato dei ponti né firmato alcuna sua scheda, ripartita da capo dopo che un tentativo precedente si era fermato per un’interruzione del fornitore. Il campione originale resta valido; non è stato estratto un nuovo campione. Riverificati: i dieci ponti modificati in ogni edizione che li disegna o dovrebbe disegnarli; le due contestazioni del costruttore; il nuovo passaggio tenuto fuori; la formulazione di tre forme in pietra; e un controllo dei 30 passaggi dei tre file datati dopo il 1808. I vettori del 1808 sono stati letti sul rilascio completo dell’EPFL (SHA-256 144775c7…, come in public/cadastre/source.json), disegnati a 0,25 m per pixel in finestre di 40–140 m, campionati ogni 0,25–0,5 m su un massimo di nove linee lungo ciascun rio, misurando la distanza tra i poligoni d’acqua ai due lati di ogni strada. La pianta di Ughi è stata letta sul servizio IIIF della Library of Congress a piena risoluzione (ct001653), con un’affinità locale sui sei punti di controllo registrati più vicini, spostata sui rii del 1808 dove non coincidevano. Lette inoltre: le pagine citate di Conoscere Venezia (?p=118890, ?p=32921, ?p=32595), la cronologia OpenStreetMap della via 1392199150, il WMS dell’ortofoto AIMA 1994–98, tornato a rispondere, e l’acqua di ogni edizione come la legge test/bridges-period.test.js. Eseguiti npm run build e vite preview a 5fa45d07a e guidato Chromium headless (Playwright, SwiftShader, 1280 × 800) a viste zenitali e laterali a zoom 18 dei ponti dei Tabacchi, Giovanelli e dei Tre Ponti nel 1846 e nel 1997, e di Bergama e Forner nel 1913. Gli attributi sono contati per edizione come i sette attributi graduati di ciascun ponte riverificato che l’edizione disegna o dovrebbe disegnare; un ponte mancante in un’edizione fallisce lì posizione e data, e una data iniziale errata fallisce in ogni edizione che lo disegna."
+      },
+      "attributes": {
+        "rechecked": 21,
+        "failed": 2,
+        "rate": "9.52%",
+        "failing": [
+          {
+            "feature": "dorsoduro-ponte-de-la-scuola",
+            "attributes": [
+              "date"
+            ]
+          },
+          {
+            "feature": "dorsoduro-ponte-santa-maria-maggiore",
+            "attributes": [
+              "date"
+            ]
+          }
+        ]
+      },
+      "checked": {
+        "bridges": [
+          {
+            "id": "dorsoduro-ponte-sul-canale-de-la-scomenzera-ovest",
+            "drawnOrDue": [
+              "1997"
+            ],
+            "inThisEdition": "not drawn in this edition",
+            "result": "pass (readings)",
+            "finding": "Its first-date reading now points to the ambiguous hold santa-croce-ponte-raccordo-alla-marittima and no longer contradicts it. Italian matches. Its iron flat form shares the drawing cause of the Bergama failure."
+          },
+          {
+            "id": "dorsoduro-ponte-de-la-scuola",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "fail: position and date in c. 1729; date from 1846 to 1997",
+            "finding": "The 1808 register’s street (3.2 m, dividing way/10177 from way/18784) lies about 4 m from the outline and apart from San Rocco’s (2.6 m, way/18784 from way/14831) 27 m east, as the reading says; but Ughi draws a deck at each of the two (failures)."
+          },
+          {
+            "id": "dorsoduro-ponte-santa-maria-maggiore",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "fail: position and date in c. 1729; date from 1846 to 1997",
+            "finding": "The 1808 register’s 2.5 m street divides the rio (way/10060) from the basin on this outline, as the reading says; but Ughi draws a deck there too (failures)."
+          },
+          {
+            "id": "dorsoduro-ponte-sul-rio-del-tintor-a-fondamenta-de-l-arzere",
+            "drawnOrDue": [
+              "c. 1729",
+              "1846",
+              "c. 1863",
+              "c. 1886",
+              "1913",
+              "1997"
+            ],
+            "inThisEdition": "re-checked",
+            "result": "pass (builder’s dispute upheld)",
+            "finding": "The register draws a separate street, 1.28 m at its narrowest, that cuts the Tintòr (way/10069) off from the basin (relation/1098) about 5 m north of this outline, apart from the 2.5 m street on the Santa Maria Maggiore outline 23 m away. Ughi also draws a deck across the Tintòr mouth, at about (3554, 9646) px. The carry-back stands."
+          }
+        ],
+        "holds": [],
+        "wording": {
+          "en": "santa-croce-ponte-bembo, san-polo-ponte-de-le-tette and dorsoduro-ponte-dei-squartai: the stone form before 1850 lost the clause on the 1486 programme in both languages and nothing else changed (dates, forms and grades identical to 36a7b10a); the Italian matches the English. No reading in the three files mentions 1486.",
+          "it": "santa-croce-ponte-bembo, san-polo-ponte-de-le-tette e dorsoduro-ponte-dei-squartai: la forma in pietra prima del 1850 ha perso la frase sul programma del 1486 in entrambe le lingue e nient’altro è cambiato (date, forme e gradi identici a 36a7b10a); l’italiano corrisponde all’inglese. Nessuna lettura dei tre file cita il 1486."
+        },
+        "sweep1808": {
+          "en": "All 30 crossings in the three files first dated after 1808 were sampled on nine lines along their rio (offsets up to 6 m, 20 m either side). Two have a register street across the water at their outline and are failures: san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma and santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara. The Ponte del Pagan and the Ponte Lombardo were flagged by lines running along a quay; drawn, the rio is continuous at both. The Tre Ponti’s street is the older crossing its hold covers. The Do Spade is an observation.",
+          "it": "Tutti i 30 passaggi dei tre file datati dopo il 1808 sono stati campionati su nove linee lungo il loro rio (scarti fino a 6 m, 20 m per lato). Due hanno una strada del catasto attraverso l’acqua sulla sagoma e sono errori: san-polo-ponte-sul-rio-de-san-toma-a-fondamenta-san-toma e santa-croce-ponte-sul-canale-di-scomenzera-a-fondamenta-santa-chiara. Il ponte del Pagan e il ponte Lombardo sono stati segnalati da linee che correvano lungo una fondamenta; disegnato, il rio è continuo in entrambi. La strada dei Tre Ponti è il passaggio più antico coperto dal suo passaggio tenuto fuori. Le Do Spade sono un’osservazione."
+        },
+        "counts": {
+          "c1729": 62,
+          "1846": 64,
+          "c1863": 63,
+          "c1886": 63,
+          "1913": 63,
+          "1997": 78,
+          "entries": 79,
+          "periodOutlines": 1,
+          "held": 6,
+          "source": "periodBridgeEditions in src/bridges-period.js at 5fa45d07a; they match the note’s table"
+        }
+      },
+      "failures": [
+        {
+          "feature": "dorsoduro-ponte-de-la-scuola",
+          "attributes": [
+            "date"
+          ],
+          "editions": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "evidence": [
+            "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/6038,7860,1000,800/full/0/default.jpg",
+            "epfl-1808: way/10177, way/18784, way/14831"
+          ],
+          "en": "Ughi’s plan draws two decks on this reach of the Rio de la Frescada, not one. On the Library of Congress scan at full resolution (ct001653) they stand at about (6525, 8175) and (6678, 8237) px, 32 m apart. With the local fit shifted onto the 1808 canals, each lies on one of the register’s two streets across the rio: the 3.2 m street about 4 m from this outline, and the 2.6 m street at the Ponte San Rocco 27 m east. The reading “a single deck on this reach, read as the Ponte San Rocco” does not hold: the first deck is this crossing. Expected: first 1729 “by” c1729 (B), seen c. 1729 true and the stone form from 1729. The bridge is missing from c. 1729 and its first date is wrong in every edition that draws it.",
+          "it": "La pianta di Ughi disegna su questo tratto del rio de la Frescada due impalcati, non uno. Sulla scansione a piena risoluzione della Library of Congress (ct001653) si trovano a circa (6525, 8175) e (6678, 8237) px, a 32 m l’uno dall’altro. Con l’affinità locale spostata sui rii del 1808, ciascuno cade su una delle due strade del catasto che attraversano il rio: quella di 3,2 m a circa 4 m da questa sagoma e quella di 2,6 m al ponte San Rocco, 27 m a est. La lettura «un solo impalcato su questo tratto, letto come il ponte San Rocco» non regge: il primo impalcato è questo passaggio. Atteso: first 1729 «by» c1729 (B), seen c. 1729 true e la forma in pietra dal 1729. Il ponte manca nel 1729 circa e la sua data iniziale è errata in ogni edizione che lo disegna."
+        },
+        {
+          "feature": "dorsoduro-ponte-santa-maria-maggiore",
+          "attributes": [
+            "date"
+          ],
+          "editions": [
+            "c1729",
+            "1846",
+            "c1863",
+            "c1886",
+            "1913",
+            "1997"
+          ],
+          "evidence": [
+            "https://tile.loc.gov/image-services/iiif/service:gmd:gmd6:g6714:g6714v:ct001653/3369,9433,360,300/full/0/default.jpg",
+            "epfl-1808: way/10060, relation/1098"
+          ],
+          "en": "Ughi’s plan draws a deck across the mouth of the Rio di Santa Maria Maggiore, at about (3522, 9513) px on the full-resolution scan, where the 1808 register draws the 2.5 m street that divides that rio (way/10060) from the basin; a second deck crosses the Tintòr mouth about 23 m south. The reading “Ughi … draws the convent gardens of S. Maria Maggiore here and no bridge” does not hold: the convent and its gardens lie on the north bank. Expected: first 1729 “by” c1729 (B), seen c. 1729 true and the stone form from 1729. The bridge is missing from c. 1729 and its first date is wrong in every edition that draws it.",
+          "it": "La pianta di Ughi disegna un impalcato attraverso la bocca del rio di Santa Maria Maggiore, a circa (3522, 9513) px sulla scansione a piena risoluzione, dove il catasto del 1808 disegna la strada di 2,5 m che separa quel rio (way/10060) dal bacino; un secondo impalcato attraversa la bocca del rio del Tintòr circa 23 m a sud. La lettura «la pianta di Ughi … vi disegna i giardini del convento di S. Maria Maggiore e nessun ponte» non regge: il convento e i suoi giardini stanno sulla riva nord. Atteso: first 1729 «by» c1729 (B), seen c. 1729 true e la forma in pietra dal 1729. Il ponte manca nel 1729 circa e la sua data iniziale è errata in ogni edizione che lo disegna."
+        }
+      ],
+      "observations": [
+        {
+          "feature": "arzere-ughi",
+          "blocking": false,
+          "en": "The Fondamenta de l’Arzere crossing is carried back at C, but Ughi’s full-resolution scan draws a deck across the Tintòr mouth at about (3554, 9646) px, about 5 m from the register’s street, so its first date could be graded B from Ughi.",
+          "it": "Il passaggio della fondamenta de l’Arzere è riportato indietro con grado C, ma la scansione a piena risoluzione di Ughi disegna un impalcato attraverso la bocca del rio del Tintòr a circa (3554, 9646) px, a circa 5 m dalla strada del catasto, perciò la sua data iniziale potrebbe avere grado B da Ughi."
+        }
+      ],
+      "visual": {
+        "browser": "Chromium headless shell (Playwright 1.65.1), SwiftShader",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "build": "npm run build and vite preview at 5fa45d07a, local only",
+        "cameraPaths": [
+          "/?era=1846&view=3d&cam=12.316924,45.436449,18,0,0",
+          "/?era=1846&view=3d&cam=12.316924,45.436449,18,60,250",
+          "/?era=1997&view=3d&cam=12.316924,45.436449,18,0,0",
+          "/?era=1997&view=3d&cam=12.316924,45.436449,18,60,250",
+          "/?era=1846&view=3d&cam=12.330973,45.441318,18,60,210",
+          "/?era=1997&view=3d&cam=12.330973,45.441318,18,60,210",
+          "/?era=1846&view=3d&cam=12.319995,45.437074,18,0,0",
+          "/?era=1997&view=3d&cam=12.319995,45.437074,18,0,0",
+          "/?era=1913&view=3d&cam=12.323973,45.440464,18,60,330",
+          "/?era=1913&view=3d&cam=12.33089,45.440648,18,60,220"
+        ],
+        "findings": "Tabacchi: a stone stepped arch without parapets in 1846, iron sides and rails in 1997. Giovanelli: stone without parapets in 1846, iron sides and rails in 1997. Tre Ponti: no deck in 1846, where the hold applies; one stone deck over the junction in 1997. Bergama and Forner in 1913: stepped arches with rails, although recorded flat. No deck floats or is doubled in these views.",
+        "consoleErrors": 0,
+        "screenshots": "System temporary directory, not committed"
+      },
+      "tests": {
+        "command": "npm test",
+        "before": "1146 pass, 0 fail on this branch before the re-check",
+        "after": "1146 pass, 0 fail with the 18 records updated"
+      },
+      "reviewedObjects": {
+        "research/data/period-city/bridges-1729-1997/san-polo.json": "0fd82990f19b747014d48743103616e07715bd41",
+        "research/data/period-city/bridges-1729-1997/santa-croce.json": "da83865abe03f31aed10be4617249557f568959f",
+        "research/data/period-city/bridges-1729-1997/dorsoduro.json": "dfc475e3a49d0a9f309623f266cf815f268d82e8",
+        "research/data/period-city/bridges-1729-1997/cannaregio.json": "ae1387833bd0d3ac8319e8c2dcbade02cadc2a26",
+        "research/notes/city/bridges-1729-1997.md": "240d0d50ff0a8d32bdb648b081caf2528578c2b5",
+        "src/bridges-period.js": "d60574cc04e82c00cc2b3d90307f475ae38947c7",
+        "src/ground-relief.js": "752b74e8e386ccbb83f9bcd030992ab477f47f44",
+        "test/bridges-period.test.js": "f757ca7271e28b7c1b4151b5fc8ddae2f84516b0",
+        "public/cadastre/source.json": "c1817ea5df217a5ec7702f76a5746a2767ff1ea5",
+        "scripts/surveys/control-points.csv": "813c2fa4445087a3f9caafd981beaae808c7d954",
+        "src/evidence-sources.js": "24517e264af2af2d08ef7960b8db23ded566ea67"
+      },
+      "note": {
+        "en": "Failed on re-check: 2 of 21 re-checked attributes (9.52%) fail in c. 1863, over the 2% line: the Ponte de la Scuola and the Ponte Santa Maria Maggiore are first dated 1808, although Ughi’s plan draws a deck at each. The 1808 street at each is confirmed, the Scomenzera reading now points to the hold, and the builder’s dispute over the Arzere carry-back holds. The builder fixes these and the same-cause features; the reviewer re-checks only those. The original sample stands.",
+        "it": "Non superata alla riverifica: 2 dei 21 attributi riverificati (9.52%) sono errati nel 1863 circa, oltre la soglia del 2%: il ponte de la Scuola e il ponte Santa Maria Maggiore hanno data iniziale 1808, benché la pianta di Ughi disegni un impalcato in ciascuno. La strada del 1808 in ciascuno è confermata, la lettura della Scomenzera ora rimanda al passaggio tenuto fuori e la contestazione del costruttore sul riporto dell’Arzere regge. Il costruttore li corregge insieme agli elementi con la stessa causa; il revisore riverifica solo quelli. Il campione originale resta valido."
+      }
+    }
+  ]
 }
