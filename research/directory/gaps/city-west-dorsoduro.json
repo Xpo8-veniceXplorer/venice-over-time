@@ -8,23 +8,23 @@
       "it": "Il progetto ha registrato il 10 dicembre 2026 il ricevimento del nulla osta scritto per gli usi proposti dei fogli austriaci, compreso il repository pubblico. Restano da registrare protocollo, data e dicitura di credito per le due letture di Dorsoduro già pubblicate e i dieci tracciati di studio."
     },
     "settle": {
-      "en": "File the Archivio di Stato di Venezia’s written clearance for derived geometry from sheets IV, VI, IX and X, including its reference, date and credit wording.",
-      "it": "Registrare il nulla osta scritto dell’Archivio di Stato di Venezia per le geometrie ricavate dai fogli IV, VI, IX e X, con protocollo, data e dicitura di credito."
+      "en": "The Archivio di Stato di Venezia’s written clearance (nulla osta) for geometry derived from these sheets.",
+      "it": "Il nulla osta scritto dell’Archivio di Stato di Venezia per la geometria ricavata da questi fogli."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"]
   },
   {
     "id": "city-west-dorsoduro-orthophoto-outline-terms",
-    "areaEditions": ["dorsoduro/1997"],
+    "areaEditions": ["dorsoduro/1997", "dorsoduro/today"],
     "status": "rights",
     "text": {
       "en": "The AIMA and AGEA layer metadata require credit for the public viewing service. The Geoportale’s CC BY 4.0 notice applies to download-service data. Publication terms remain unconfirmed for nine outlines traced from the August 1996 view and three from the May 2012 view.",
       "it": "I metadati degli strati AIMA e AGEA richiedono di citare il servizio pubblico di consultazione. L’avviso CC BY 4.0 del Geoportale riguarda i dati del servizio di scaricamento. Restano da confermare le condizioni di pubblicazione per nove contorni tracciati dalla vista dell’agosto 1996 e tre da quella del maggio 2012."
     },
     "settle": {
-      "en": "Written MASE terms for publishing and crediting traced outlines from layers OI.ORTOIMMAGINI.1994.32 and OI.ORTOIMMAGINI.2012.32.",
-      "it": "Le condizioni scritte del MASE per la pubblicazione e l’attribuzione dei contorni tracciati dagli strati OI.ORTOIMMAGINI.1994.32 e OI.ORTOIMMAGINI.2012.32."
+      "en": "The ministry’s written terms for publishing outlines traced from the two orthophotos.",
+      "it": "Le condizioni scritte del ministero per pubblicare sagome ricavate dalle due ortofoto."
     },
     "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/city-survey-evidence.md", "research/notes/registers/gaps-west-dorsoduro-rights.md"]
@@ -34,12 +34,12 @@
     "areaEditions": ["dorsoduro/1997", "dorsoduro/today"],
     "status": "source",
     "text": {
-      "en": "CMB dates the overall conversion to September 2017–October 2019. Its 30 April 2018 milestone is for the Parallelepipedo. A December 2019 photograph records the Cubo court after opening. The date of its roof cut and its exact aperture remain open.",
-      "it": "CMB data la trasformazione complessiva al periodo settembre 2017–ottobre 2019. Il 30 aprile 2018 è la data di conclusione dei lavori del Parallelepipedo. Una foto del dicembre 2019 documenta la corte aperta del Cubo. Restano aperte la data del taglio del tetto e le misure esatte dell’apertura."
+      "en": "CMB dates the overall conversion to September 2017–October 2019. Its 30 April 2018 milestone is for the Parallelepipedo. A photograph with EXIF dated 19 December 2019 records the Cubo court after opening. The roof cut date and aperture dimensions remain open.",
+      "it": "CMB data la trasformazione complessiva al periodo settembre 2017–ottobre 2019. Il 30 aprile 2018 riguarda il Parallelepipedo. Una foto con data EXIF del 19 dicembre 2019 documenta la corte aperta del Cubo. Restano aperte la data del taglio del tetto e le misure dell’apertura."
     },
     "settle": {
-      "en": "A dated Cubo roof-demolition drawing or site log from 2017–19, with the as-built court dimensions.",
-      "it": "Un elaborato datato di demolizione del tetto del Cubo o il giornale di cantiere 2017–19, con le misure della corte realizzata."
+      "en": "A dated record of the 2017–19 conversion works that shows the court.",
+      "it": "Un documento datato dei lavori di riconversione del 2017–19 che mostri la corte."
     },
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },
@@ -67,8 +67,8 @@
       "it": "Le fotografie CIRCE h3 e h4 coincidono con immagini pubblicate da Donatelli nel 1928. Le didascalie indicano un’arteria e un campiello, senza numeri civici o date di scatto. Resta da verificare la facciata est dell’edificio 35 nel settembre 1997."
     },
     "settle": {
-      "en": "Match Donatelli’s photographs on pp. 96–97 to dated originals and secure street addresses. Establish the appearance of building 35’s east face separately from a photograph or elevation record close to September 1997.",
-      "it": "Identificare gli originali datati e gli indirizzi delle foto alle pp. 96–97 di Donatelli. Verificare separatamente il fronte est dell’edificio 35 con una foto o un rilievo del prospetto prossimo al settembre 1997."
+      "en": "A dated photograph of the east face close to September 1997, or confirmed dates and addresses for views h3 and h4.",
+      "it": "Una fotografia datata della facciata est vicina al settembre 1997, oppure date e indirizzi confermati per le vedute h3 e h4."
     },
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },
@@ -81,8 +81,8 @@
       "it": "Per il piano del 1927 poi accantonato, il testo e l’apparato di De Battisti Besi citano ATER 462/2. La didascalia comune delle figg. 45–46 indica 462/5.a e una rielaborazione dell’autore. Resta da confrontare la documentazione originale. Il fald. 451 individua il quarto gruppo del 1930 e il fald. 460 documenta gli alloggi dell’ottobre 1934. Restano da leggere piante approvate e prospetti dei lotti."
     },
     "settle": {
-      "en": "Read the approved numbered lot plans and elevations in ATER Venezia Santa Marta fald. 451, 460 and 462, with later changes distinguished from the original design.",
-      "it": "Leggere piante numerate approvate e prospetti nei fald. 451, 460 e 462 di Santa Marta dell’ATER Venezia, distinguendo gli interventi successivi dal progetto originario."
+      "en": "Consultation of the ATER files, with copies of the lot plans and elevations.",
+      "it": "La consultazione dei fascicoli ATER, con copia delle planimetrie dei lotti e dei prospetti."
     },
     "holder": "ATER Venezia",
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"]
@@ -96,8 +96,8 @@
       "it": "La pianta pubblicata del primo stralcio individua i lavori a Condulmer e al Magazen e indica l’avvio a settembre 1997 e la quota di progetto. Restano ignoti la data di intervento ai tre fronti campionati e il livello originario della soglia a Condulmer."
     },
     "settle": {
-      "en": "The first-stralcio pre-works sections, photographs and September 1997 site log for Condulmer, Gaffaro and Magazen.",
-      "it": "Le sezioni ante operam, le fotografie e il giornale di cantiere del settembre 1997 del primo stralcio per Condulmer, Gaffaro e Magazen."
+      "en": "Insula’s pre-works survey and site photographs for the Tolentini works.",
+      "it": "Il rilievo precedente ai lavori e le fotografie di cantiere di Insula per l’intervento dei Tolentini."
     },
     "holder": "Insula",
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/districts/santa-croce.md", "research/notes/registers/gaps-west-santa-marta.md"]
@@ -111,8 +111,8 @@
       "it": "La domanda del 1882 riguarda parte del rio dei Sechi. Il resoconto della cessione del gennaio 1883 non ne precisa i limiti. Il progetto dei magazzini descritto nel 1885 prevedeva un ponte, e una pianta del 1927 e una veduta pubblicata nel 1931 individuano il rio rimasto presso le case IACP. Restano aperti i limiti esatti sulle piante del 1886 e del 1913 e i livelli successivi della riva."
     },
     "settle": {
-      "en": "Read the 1886 and 1913 plan banks, or the 1883 cession plan and a dated fill record defining the portion and its tie to the retained reach.",
-      "it": "Leggere le rive nelle piante del 1886 e del 1913, oppure la pianta di cessione del 1883 e un atto datato dell’interramento che ne definisca tratto e raccordo al rio rimasto."
+      "en": "A reading of the c. 1886 and 1913 plans along the rio, or a dated works record of the partial fill.",
+      "it": "La lettura delle piante del 1886 circa e del 1913 lungo il rio, oppure un documento datato dell’interramento parziale."
     },
     "notes": ["research/notes/districts/dorsoduro.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },
@@ -139,8 +139,8 @@
       "it": "La nota Fano menziona case dei ferrovieri entro agosto 1920, mentre una storia locale colloca altri blocchi della cooperativa ferroviaria dopo il primo intervento IACP. Nessuna delle due identifica per lotto i sei fabbricati odierni delle Case Nove."
     },
     "settle": {
-      "en": "A dated plan or construction record that identifies the six Case Nove houses as a group.",
-      "it": "Una pianta datata o un documento di costruzione che identifichi come gruppo le sei Case Nove."
+      "en": "A dated plan or record of when the six houses were built.",
+      "it": "Una pianta o un documento datati della costruzione delle sei case."
     },
     "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },
@@ -153,8 +153,8 @@
       "it": "Il resoconto comunale del 1882 descrive il Campo di Marte già esistente lungo la Scomenzera. Una pianta retrospettiva che raffigura Santa Marta nel 1821 indica «INTERRIMENTO» nelle vicinanze, ma restano da verificare il rilievo originale e la data del lavoro."
     },
     "settle": {
-      "en": "An original dated plan or works record identifying the reclamation of the Campo di Marte parcel.",
-      "it": "Una pianta originale datata o un atto di cantiere che identifichi l’imbonimento dell’area del Campo di Marte."
+      "en": "A dated plan or works record of the reclamation.",
+      "it": "Una pianta o un documento datati dei lavori di imbonimento."
     },
     "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },
@@ -181,8 +181,8 @@
       "it": "Corner identifica la Visitazione, chiesa più antica accanto al futuro Rosario. La nuova facciata, la scalinata e l’approdo sulla ribalta del rilievo di Piccoli del luglio 1729 sembrano rappresentare il progetto per la riva. Restano da documentare le preesistenze sul sedime effettivo di Massari e lo stato dei lavori all’interno nel 1729."
     },
     "settle": {
-      "en": "A dated property or site record for Massari’s footprint before construction and a dated works record showing the progress behind the quay by July 1729.",
-      "it": "Un documento datato di proprietà o di sito per il sedime di Massari prima dei lavori e un documento datato di cantiere che mostri l’avanzamento dietro la fondamenta entro luglio 1729."
+      "en": "A dated record of what stood on the site before 1724 and of how far the works had gone by 1729.",
+      "it": "Un documento datato di ciò che sorgeva sul sito prima del 1724 e dello stato dei lavori nel 1729."
     },
     "notes": ["research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-early-works.md"]
   },
@@ -314,8 +314,8 @@
       "it": "La Gazzetta del giugno 1865 conferma la nuova cappella e la benedizione del 25 giugno. La demolizione della chiesa precedente nel 1813 richiede ancora una datazione indipendente."
     },
     "settle": {
-      "en": "A primary record or independent second account of the 1813 demolition.",
-      "it": "Un documento coevo o una seconda testimonianza indipendente della demolizione del 1813."
+      "en": "Primary records of the demolition and of the chapel’s construction, or independent second accounts.",
+      "it": "Documenti coevi della demolizione e della costruzione della cappella, oppure seconde testimonianze indipendenti."
     },
     "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-churches-and-shore.md"]
   },
@@ -342,8 +342,8 @@
       "it": "Il permesso di costruire a rischio della società è riportato nel maggio 1882. A giugno il cotonificio è ancora detto imminente e nel gennaio 1883 l’autorità interviene per accelerarne la costruzione. Resta ignoto il giorno di avvio del cantiere."
     },
     "settle": {
-      "en": "A dated work order, site log or payment identifying the start of construction in 1882–83.",
-      "it": "Un ordine di servizio, giornale di cantiere o pagamento datato che individui l’inizio della costruzione nel 1882–83."
+      "en": "A dated record of the start of building works.",
+      "it": "Un documento datato dell’avvio dei lavori edilizi."
     },
     "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-santa-marta.md"]
   },

@@ -100,5 +100,19 @@
       "it": "Documenti di rilievo che collochino e datino lo strato sull’edificio."
     },
     "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-san-polo-sites.md"]
+  },
+  {
+    "id": "city-west-san-polo-1846-rio-front-wall-alignments",
+    "areaEditions": ["san-polo/1846"],
+    "status": "source",
+    "text": {
+      "en": "The exact historic wall lines for the Rio di San Polo fronts of 1808 parcels 10409–10410 and 10466 and the later parcel correspondence remain open. The registration check has its own restricted record.",
+      "it": "Restano da precisare le linee storiche dei muri sul rio di San Polo per le particelle del 1808 10409–10410 e 10466 e la corrispondenza con le particelle successive. Il controllo della georeferenziazione ha una scheda riservata."
+    },
+    "settle": {
+      "en": "Independent local wall control on both frontages and a register crosswalk for the later number of parcel 10466.",
+      "it": "Controlli indipendenti sui muri di entrambi i fronti e un riscontro nei registri per il numero catastale successivo della particella 10466."
+    },
+    "notes": ["research/notes/registers/gaps-west-san-polo-cadastre.md", "research/notes/districts/san-polo.md"]
   }
 ]

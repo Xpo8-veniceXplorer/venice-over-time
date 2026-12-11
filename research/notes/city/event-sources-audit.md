@@ -89,7 +89,7 @@ Still open after this audit: the 24 single-source events below, the 59 of the 64
 | `fenice-rebuilt-1837` | *Venezia e le sue lagune*, [p. 398](https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up): finished “nel breve giro di poche lune”; Teatro La Fenice: rebuilt “in tempi brevi”, reopened 26 December, under 1837 | Independent for the completion; no source dates the start of works | C | Still single-source for the start |
 | `scalzi-iron-bridge` | None independent. Other pages repeat the existing catalogue. Tassini (1872) was searched and gives nothing. | — | C | Still single-source |
 | `stazione-marittima-west-mole` | Baiocco (2017): a law of 14 July 1907 funded the enlargement, still in progress in 1914 | Independent, start only | C | Still single-source for the quays and the 1915 completion |
-| `molino-stucky-1890-1896` | The *Gazzetta di Venezia* for 1896–97 mentions a fire at the Stucky works (October 1896), but the OCR is too poor to date the fire, so it is not cited | — | C | Still single-source |
+| `molino-stucky-1890-1896` | The 30 October 1896 *Gazzetta* correction “Per l’esattezza” attributes the reported death to the Hérion works. The paper gives no verified date for a fire at Stucky. The 1905 signed Wullekopf drawing is a silo proposal. [Research findings](../registers/gaps-west-giudecca-industry-housing.md#stucky-expansion-and-fire-reports) | — | C | Construction dates and limits remain open |
 | `molino-stucky-1907` | None found | — | C | Still single-source |
 | `molino-stucky-1920-1925` | None found | — | C | Still single-source |
 | `biennale-first-pavilions` | None opened (see above) | — | B → C | Still single-source |
