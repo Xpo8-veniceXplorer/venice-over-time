@@ -29,6 +29,33 @@
           ]
         ]
       }
+    },
+    "san-lazzaro-church": {
+      "clearance": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3616332, 45.4123473],
+            [12.3615745, 45.4123418],
+            [12.3615391, 45.4124617],
+            [12.3616927, 45.4124811],
+            [12.361682, 45.4125168],
+            [12.3617308, 45.4125225],
+            [12.3617941, 45.4125303],
+            [12.3618021, 45.4124974],
+            [12.3618878, 45.4125074],
+            [12.3618961, 45.4124831],
+            [12.3619635, 45.4124924],
+            [12.3619962, 45.4124758],
+            [12.3620044, 45.412444],
+            [12.3619763, 45.4124209],
+            [12.3619087, 45.4124096],
+            [12.3619172, 45.4123823],
+            [12.3618472, 45.4123748],
+            [12.3616332, 45.4123473]
+          ]
+        ]
+      }
     }
   },
   "editions": {
@@ -180,6 +207,75 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "san-lazzaro-fills-1500",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.3616223, 45.4119806],
+                [12.3616486, 45.4119888],
+                [12.3616681, 45.4120013],
+                [12.3619063, 45.4122769],
+                [12.3619956, 45.4124439],
+                [12.3619889, 45.4124675],
+                [12.3616931, 45.4126634],
+                [12.3606688, 45.4127813],
+                [12.3604828, 45.4127101],
+                [12.3606765, 45.4121475],
+                [12.3608591, 45.411972],
+                [12.3609123, 45.4119669],
+                [12.3616223, 45.4119806]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
         }
       ],
       "landmarks": {
@@ -234,11 +330,16 @@
           "id": "minor-islands-corner-1758-p497",
           "title": "Flaminio Corner · Notizie storiche (1758), p. 497: San Lazzaro",
           "url": "https://archive.org/details/notiziestoriched00corn/page/n570/mode/1up"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are drawn as lagoon. Every other island keeps today’s shoreline as a placeholder; those of San Lazzaro, San Servolo and San Clemente before their dated fills are unknown.",
-        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono disegnate come laguna. Le altre isole conservano il contorno attuale come segnaposto; quelli di San Lazzaro, San Servolo e San Clemente prima delle colmate datate sono ignoti."
+        "en": "No ordinary building is drawn on the minor islands in 1500. The register holds every footprint: nothing depicts these islands within thirty years of 1500 except the woodcut’s view of San Secondo, which gives no footprint, and San Lazzaro’s hospital church waits for a historical fit. Sacca Sessola, made from port spoil in 1860–1870, and Isola Nuova delle Tresse, a twentieth-century fill, are lagoon. San Lazzaro stands at its area before the fill of 1815, 7,900 m², as a placeholder around the monastery. Every other island keeps today’s shoreline as a placeholder; those of San Servolo and San Clemente before their dated fills are unresolved.",
+        "it": "Nel 1500 nelle isole minori non è disegnato alcun edificio ordinario. Il registro sospende ogni impronta: nessuna raffigurazione entro trent’anni dal 1500, salvo la veduta di San Secondo nella xilografia, che non dà impronte, e la chiesa dell’ospedale di San Lazzaro attende una collocazione storica. Sacca Sessola, formata con i fanghi del porto nel 1860–1870, e l’Isola Nuova delle Tresse, una colmata novecentesca, sono laguna. San Lazzaro è disegnata con l’area anteriore alla colmata del 1815, 7.900 m², come segnaposto attorno al monastero. Le altre isole conservano il contorno attuale come segnaposto; quelli di San Servolo e San Clemente prima delle colmate datate restano da accertare."
       }
     },
     "c1729": {
@@ -389,6 +490,75 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "san-lazzaro-fills-c1729",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.3616223, 45.4119806],
+                [12.3616486, 45.4119888],
+                [12.3616681, 45.4120013],
+                [12.3619063, 45.4122769],
+                [12.3619956, 45.4124439],
+                [12.3619889, 45.4124675],
+                [12.3616931, 45.4126634],
+                [12.3606688, 45.4127813],
+                [12.3604828, 45.4127101],
+                [12.3606765, 45.4121475],
+                [12.3608591, 45.411972],
+                [12.3609123, 45.4119669],
+                [12.3616223, 45.4119806]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 7,900 m² before the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 7,900 m² prima della colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
         }
       ],
       "landmarks": {
@@ -448,21 +618,19 @@
           "id": "minor-islands-osm-tresse-nuova",
           "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
           "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
         }
       ],
       "note": {
-        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it with a pyramid roof. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro is in Mekhitar’s rebuilding of 1717–1740, before his bell tower. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
-        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra con cuspide piramidale. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro è nella ricostruzione di Mechitar del 1717–1740, prima del suo campanile. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
+        "en": "No ordinary building is drawn. The bell tower of San Vitale on Poveglia is modelled: the Ministry’s record says it outlived its church because it served as a lighthouse, and Visentini’s plate of 1735–1738 shows it. The other religious islands stood, as Visentini’s plates show, but no open plan of the period has been read, so their footprints are held and nothing is drawn. San Lazzaro, in Mekhitar’s rebuilding of 1717–1740 and before his bell tower, stands at its pre-1815 area as a placeholder. Sacca Sessola and the Tresse fill are lagoon; other shorelines are today’s as a placeholder.",
+        "it": "Non è disegnato alcun edificio ordinario. È modellato il campanile di San Vitale a Poveglia: la scheda del Ministero dice che sopravvisse alla chiesa perché usato come faro, e la tavola di Visentini del 1735–1738 lo mostra. Le altre isole religiose esistevano, come mostrano le tavole di Visentini, ma non è stata letta alcuna pianta aperta del periodo, perciò le impronte restano sospese e non si disegna nulla. San Lazzaro, nella ricostruzione di Mechitar del 1717–1740 e prima del suo campanile, ha l’area anteriore al 1815 come segnaposto. Sacca Sessola e la colmata delle Tresse sono laguna; gli altri contorni sono quelli attuali come segnaposto."
       }
     },
     "1846": {
-      "keep": [
-        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
-        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
-      ],
-      "height": {
-        "rule": "today"
-      },
       "surfaces": [
         {
           "id": "sacca-sessola-1846",
@@ -610,6 +778,79 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "san-lazzaro-fills-1846",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.3609123, 45.4119669],
+                [12.3616223, 45.4119806],
+                [12.3616681, 45.4120013],
+                [12.3619063, 45.4122769],
+                [12.3619567, 45.4123711],
+                [12.362352, 45.4123711],
+                [12.3623792, 45.412422],
+                [12.3623286, 45.4125998],
+                [12.3618644, 45.4129073],
+                [12.3608699, 45.4130217],
+                [12.3600962, 45.4127271],
+                [12.3601986, 45.41243],
+                [12.3604517, 45.4123711],
+                [12.3605995, 45.4123711],
+                [12.3606765, 45.4121475],
+                [12.3608591, 45.411972],
+                [12.3609123, 45.4119669]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
         }
       ],
       "landmarks": {
@@ -617,8 +858,8 @@
         "san-lazzaro-degli-armeni": "bell-tower"
       },
       "grades": {
-        "position": "C",
-        "footprint": "C",
+        "position": "D",
+        "footprint": "D",
         "height": "D",
         "roof": "D",
         "appearance": "D",
@@ -679,21 +920,19 @@
           "id": "minor-islands-osm-tresse-nuova",
           "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
           "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
         }
       ],
       "note": {
-        "en": "Two outlines that the 1847 description shows standing are drawn from today’s survey: the church of San Clemente and the church of San Servolo, built for the Fatebenefratelli from 1734. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them, so it is held. Sacca Sessola is not yet made and the Tresse fill not yet tipped: both are lagoon. The roofs are generated from the outlines and the façades are not typed.",
-        "it": "Sono disegnate dal rilievo attuale due sagome che la descrizione del 1847 mostra esistenti: la chiesa di San Clemente e la chiesa di San Servolo, costruita per i Fatebenefratelli dal 1734. Il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia sono modellati. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre, perciò resta sospesa. Sacca Sessola non è ancora formata e la colmata delle Tresse non ancora iniziata: entrambe sono laguna. I tetti sono generati dalle sagome e le facciate non hanno tipo."
+        "en": "No ordinary building is drawn. The 1847 description shows the churches of San Clemente and San Servolo standing, but no dated source gives their height, roof or front, so they are held rather than drawn with placeholders. Mekhitar’s bell tower on San Lazzaro, the detailed site, and the bell tower of San Vitale on Poveglia are modelled. San Lazzaro stands at its area after the fill of 1815, 13,700 m², as a placeholder. Every other footprint waits for a dated plan, since the island sheets of the 1840s cadastre stay unpublished until the archive’s clearance covers them. Sacca Sessola and the Tresse fill are lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. La descrizione del 1847 mostra esistenti le chiese di San Clemente e San Servolo, ma nessuna fonte datata ne indica altezza, tetto o facciata, perciò restano sospese invece di essere disegnate con valori segnaposto. Sono modellati il campanile di Mechitar a San Lazzaro, sito di dettaglio, e il campanile di San Vitale a Poveglia. San Lazzaro ha l’area successiva alla colmata del 1815, 13.700 m², come segnaposto. Ogni altra impronta attende una pianta datata, poiché i fogli insulari del catasto degli anni 1840 restano inediti finché il nulla osta dell’archivio non li copre. Sacca Sessola e la colmata delle Tresse sono laguna."
       }
     },
     "c1863": {
-      "keep": [
-        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
-        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
-      ],
-      "height": {
-        "rule": "today"
-      },
       "surfaces": [
         {
           "id": "sacca-sessola-c1863",
@@ -841,6 +1080,79 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "san-lazzaro-fills-c1863",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.3609123, 45.4119669],
+                [12.3616223, 45.4119806],
+                [12.3616681, 45.4120013],
+                [12.3619063, 45.4122769],
+                [12.3619567, 45.4123711],
+                [12.362352, 45.4123711],
+                [12.3623792, 45.412422],
+                [12.3623286, 45.4125998],
+                [12.3618644, 45.4129073],
+                [12.3608699, 45.4130217],
+                [12.3600962, 45.4127271],
+                [12.3601986, 45.41243],
+                [12.3604517, 45.4123711],
+                [12.3605995, 45.4123711],
+                [12.3606765, 45.4121475],
+                [12.3608591, 45.411972],
+                [12.3609123, 45.4119669]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
         }
       ],
       "landmarks": {
@@ -848,8 +1160,8 @@
         "san-lazzaro-degli-armeni": "bell-tower"
       },
       "grades": {
-        "position": "C",
-        "footprint": "C",
+        "position": "D",
+        "footprint": "D",
         "height": "D",
         "roof": "D",
         "appearance": "D",
@@ -910,21 +1222,19 @@
           "id": "minor-islands-osm-tresse-nuova",
           "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
           "url": "https://www.openstreetmap.org/way/107637330"
+        },
+        {
+          "id": "minor-islands-harutyunyan-samuelyan-2022",
+          "title": "E. Harutyunyan and A. Samuelyan · the Mekhitarist monastery on San Lazzaro (2022)",
+          "url": "https://www.athena-publishing.com/series/atssh/ahti-22/articles/166/view"
         }
       ],
       "note": {
-        "en": "San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is drawn. San Servolo’s church is drawn; the island’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
-        "it": "San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa è disegnata. È disegnata la chiesa di San Servolo; le colmate del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente is a building site: of the convent only the church was kept while the women’s asylum went up from 1858, and the church is held, as in 1846. San Servolo’s fills of 1849 and 1863–1867, its entrance of 1858 and its infirmary wing have no dated outline and are held. Poveglia’s bell tower and Mekhitar’s tower on San Lazzaro are modelled as in 1846, and San Lazzaro keeps its post-1815 area. Sacca Sessola is forming from the spoil of the Santa Marta port in 1860–1870: it is drawn as made ground at today’s outline, a placeholder, with no building. The Tresse fill is lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. San Clemente è un cantiere: del convento fu conservata solo la chiesa mentre dal 1858 sorgeva il manicomio femminile, e la chiesa resta sospesa, come nel 1846. Le colmate di San Servolo del 1849 e del 1863–1867, l’ingresso del 1858 e l’ala dell’infermeria non hanno sagoma datata e restano sospese. Il campanile di Poveglia e quello di Mechitar a San Lazzaro sono modellati come nel 1846, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola si sta formando con i fanghi del porto di Santa Marta nel 1860–1870: è disegnata come terreno di riporto al contorno attuale, un segnaposto, senza edifici. La colmata delle Tresse è laguna."
       }
     },
     "c1886": {
-      "keep": [
-        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
-        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
-      ],
-      "height": {
-        "rule": "today"
-      },
       "surfaces": [
         {
           "id": "tresse-nuova-c1886",
@@ -1030,6 +1340,79 @@
             "appearance": "C",
             "date": "C"
           }
+        },
+        {
+          "id": "san-lazzaro-fills-c1886",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.3609123, 45.4119669],
+                [12.3616223, 45.4119806],
+                [12.3616681, 45.4120013],
+                [12.3619063, 45.4122769],
+                [12.3619567, 45.4123711],
+                [12.362352, 45.4123711],
+                [12.3623792, 45.412422],
+                [12.3623286, 45.4125998],
+                [12.3618644, 45.4129073],
+                [12.3608699, 45.4130217],
+                [12.3600962, 45.4127271],
+                [12.3601986, 45.41243],
+                [12.3604517, 45.4123711],
+                [12.3605995, 45.4123711],
+                [12.3606765, 45.4121475],
+                [12.3608591, 45.411972],
+                [12.3609123, 45.4119669]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 13,700 m² after the fill to the north of 1815, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 13,700 m² dopo la colmata a nord del 1815, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
         }
       ],
       "landmarks": {
@@ -1037,8 +1420,8 @@
         "san-lazzaro-degli-armeni": "bell-tower"
       },
       "grades": {
-        "position": "C",
-        "footprint": "C",
+        "position": "D",
+        "footprint": "D",
         "height": "D",
         "roof": "D",
         "appearance": "D",
@@ -1092,25 +1475,202 @@
         }
       ],
       "note": {
-        "en": "The churches of San Clemente and San Servolo are drawn, and Poveglia’s and San Lazzaro’s bell towers are modelled. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are San Servolo’s new wings and San Lazzaro’s library rotunda of 1866. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
-        "it": "Sono disegnate le chiese di San Clemente e San Servolo, e sono modellati i campanili di Poveglia e di San Lazzaro. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
+        "en": "No ordinary building is drawn. San Clemente’s asylum, quadrilateral with eleven corridors in an 1875 report, has no dated outline and is held, as are its church, San Servolo’s church and new wings and San Lazzaro’s library rotunda of 1866. Poveglia’s and San Lazzaro’s bell towers are modelled, and San Lazzaro keeps its post-1815 area. Sacca Sessola, made by 1870 and the city’s petroleum depot from 1875, stands at today’s outline with its buildings held. Spignon’s lighthouse lies outside the area’s registered islands and is not drawn. The Tresse fill is lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. Il manicomio di San Clemente, quadrilatero con undici corridoi in un resoconto del 1875, non ha sagoma datata e resta sospeso, come la sua chiesa, la chiesa e le nuove ali di San Servolo e la rotonda della biblioteca di San Lazzaro del 1866. Sono modellati i campanili di Poveglia e di San Lazzaro, e San Lazzaro conserva l’area successiva al 1815. Sacca Sessola, formata entro il 1870 e deposito comunale del petrolio dal 1875, è al contorno attuale con gli edifici sospesi. Il faro dello Spignon è fuori dalle isole registrate dell’area e non è disegnato. La colmata delle Tresse è laguna."
       }
     },
     "1913": {
-      "keep": [
-        "island-ctrn-017bdcfa-bc66-485a-ad52-08cebddd3549",
-        "island-ctrn-0442472b-94d4-48f6-9954-180e799b5d11"
+      "surfaces": [
+        {
+          "id": "tresse-nuova-1913",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.2648114, 45.447354],
+                [12.2648491, 45.4473112],
+                [12.2661744, 45.4470074],
+                [12.2689344, 45.4463225],
+                [12.2690157, 45.4462958],
+                [12.2688981, 45.4460436],
+                [12.2692372, 45.4459538],
+                [12.2697874, 45.4461535],
+                [12.2713314, 45.445713],
+                [12.271367, 45.4455962],
+                [12.2712858, 45.4455324],
+                [12.2713306, 45.4454949],
+                [12.2715453, 45.4454292],
+                [12.2719637, 45.4451055],
+                [12.2720914, 45.4451416],
+                [12.2721242, 45.4452167],
+                [12.2720289, 45.445314],
+                [12.2716904, 45.445413],
+                [12.2714835, 45.4455029],
+                [12.2714404, 45.4456843],
+                [12.272051, 45.4455676],
+                [12.273196, 45.4451939],
+                [12.2734802, 45.4450507],
+                [12.2736319, 45.4448841],
+                [12.2736708, 45.4447014],
+                [12.2737153, 45.4446426],
+                [12.2735754, 45.4443814],
+                [12.2723162, 45.4428767],
+                [12.272266, 45.4427402],
+                [12.2721893, 45.4426696],
+                [12.2721217, 45.4426524],
+                [12.271907, 45.4424291],
+                [12.2719, 45.4423838],
+                [12.2718171, 45.44234],
+                [12.2715243, 45.4420345],
+                [12.2714904, 45.4419423],
+                [12.2715764, 45.4417672],
+                [12.2714358, 45.441702],
+                [12.2710429, 45.4407615],
+                [12.2704792, 45.439558],
+                [12.2694668, 45.4370022],
+                [12.2693455, 45.4364612],
+                [12.2690869, 45.4345916],
+                [12.2689257, 45.4337051],
+                [12.2687087, 45.4334751],
+                [12.2683601, 45.4333247],
+                [12.2678732, 45.4332877],
+                [12.2671068, 45.4333462],
+                [12.2635981, 45.4333182],
+                [12.2632903, 45.433286],
+                [12.263132, 45.4332413],
+                [12.262831, 45.4331065],
+                [12.2626851, 45.4329989],
+                [12.262671, 45.4329373],
+                [12.2625721, 45.4328882],
+                [12.2625023, 45.4329429],
+                [12.2624791, 45.4329986],
+                [12.2624792, 45.4331624],
+                [12.2623863, 45.4334747],
+                [12.2621361, 45.4336991],
+                [12.261992, 45.4339833],
+                [12.2603575, 45.4352998],
+                [12.2598479, 45.436541],
+                [12.2601159, 45.4394903],
+                [12.2600313, 45.4408221],
+                [12.2601437, 45.4445921],
+                [12.2599474, 45.4450346],
+                [12.26018, 45.4460125],
+                [12.260228, 45.4463291],
+                [12.2603348, 45.4471688],
+                [12.2602534, 45.4471996],
+                [12.2602935, 45.4475084],
+                [12.2603898, 45.4475293],
+                [12.2604104, 45.4476984],
+                [12.2609721, 45.4481381],
+                [12.2613393, 45.448075],
+                [12.261356, 45.4480129],
+                [12.2648114, 45.447354]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over the Tresse fill, whose 1913 extent is held",
+            "it": "Laguna sulla colmata delle Tresse, la cui estensione del 1913 è sospesa"
+          },
+          "note": {
+            "en": "Isola Nuova delle Tresse was tipped at Bottenighi through the 20th century and widened in stages, about 0.5 km² by 1994 (Artificial Islands; Favaretti and others, 2007). No source gives whether or how far the fill had begun by 1913, so only lagoon is drawn over today’s outline; the 1913 shore is unresolved.",
+            "it": "L’Isola Nuova delle Tresse fu colmata ai Bottenighi nel corso del Novecento e ampliata per fasi, circa 0,5 km² nel 1994 (Artificial Islands; Favaretti e altri, 2007). Nessuna fonte dice se o fin dove la colmata fosse iniziata nel 1913, perciò sul contorno attuale è disegnata solo laguna; la riva del 1913 resta da accertare."
+          },
+          "grades": {
+            "position": "C",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "D"
+          }
+        },
+        {
+          "id": "san-lazzaro-fills-1913",
+          "kind": "water",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [12.3598602, 45.4124707],
+                [12.3598377, 45.4124542],
+                [12.3597203, 45.4124614],
+                [12.359641, 45.4125202],
+                [12.3596433, 45.4126071],
+                [12.3597342, 45.4126648],
+                [12.3598214, 45.4126634],
+                [12.3614592, 45.4132871],
+                [12.3631399, 45.4121382],
+                [12.363206, 45.4121334],
+                [12.3632208, 45.4120739],
+                [12.3631745, 45.4120307],
+                [12.363121, 45.4120381],
+                [12.3624745, 45.4117477],
+                [12.3609829, 45.4112314],
+                [12.3609519, 45.4111864],
+                [12.3608749, 45.4111804],
+                [12.3608137, 45.4112177],
+                [12.3608317, 45.4112526],
+                [12.3599481, 45.4122443],
+                [12.3599757, 45.4122958],
+                [12.3600456, 45.4123077],
+                [12.3600682, 45.4122963],
+                [12.3602555, 45.4123139],
+                [12.3603579, 45.4122892],
+                [12.3603971, 45.4123459],
+                [12.3598602, 45.4124707]
+              ],
+              [
+                [12.360794, 45.4118951],
+                [12.360906, 45.4118844],
+                [12.3616486, 45.4118988],
+                [12.3617133, 45.411919],
+                [12.3617594, 45.4119483],
+                [12.362012, 45.4122408],
+                [12.3620377, 45.4122888],
+                [12.362433, 45.4122888],
+                [12.3625005, 45.4124151],
+                [12.3624617, 45.4125516],
+                [12.3618102, 45.4129969],
+                [12.3610381, 45.4130858],
+                [12.3599898, 45.4126866],
+                [12.3600676, 45.4124604],
+                [12.3604657, 45.4123679],
+                [12.3604459, 45.4123347],
+                [12.3604651, 45.4123285],
+                [12.3604388, 45.4122888],
+                [12.3605074, 45.4122888],
+                [12.3605682, 45.4121124],
+                [12.360794, 45.4118951]
+              ]
+            ]
+          },
+          "label": {
+            "en": "Lagoon over San Lazzaro’s later fills",
+            "it": "Laguna sulle colmate successive di San Lazzaro"
+          },
+          "note": {
+            "en": "San Lazzaro measured 16,970 m² in 1912, against about three hectares after the fills of 1947–1949 (Harutyunyan and Samuelyan). No dated plan of its shore has been read, so the island is drawn at that area as a placeholder around the monastery, with the 1815 fill to the north, and the rest of today’s island is lagoon. The shoreline is unresolved.",
+            "it": "San Lazzaro misurava 16,970 m² nel 1912, contro circa tre ettari dopo le colmate del 1947–1949 (Harutyunyan e Samuelyan). Non è stata letta alcuna pianta datata della riva, perciò l’isola è disegnata con quell’area come segnaposto attorno al monastero, con la colmata del 1815 a nord, e il resto dell’isola attuale è laguna. Il contorno resta da accertare."
+          },
+          "grades": {
+            "position": "D",
+            "footprint": "D",
+            "height": "N",
+            "roof": "N",
+            "appearance": "C",
+            "date": "C"
+          }
+        }
       ],
-      "height": {
-        "rule": "today"
-      },
       "landmarks": {
         "poveglia-bell-tower": "present",
         "san-lazzaro-degli-armeni": "bell-tower-and-church"
       },
       "grades": {
-        "position": "C",
-        "footprint": "C",
+        "position": "D",
+        "footprint": "D",
         "height": "D",
         "roof": "D",
         "appearance": "D",
@@ -1151,11 +1711,21 @@
           "id": "minor-islands-artificial-islands-tresse",
           "title": "Artificial Islands · “Isola Nuova delle Tresse”",
           "url": "https://artificialislands.org/island/isola-nuova-delle-tresse"
+        },
+        {
+          "id": "minor-islands-favaretti-tresse-2007",
+          "title": "Favaretti and others · a dredged-mud fill in the Venice lagoon (2007), abstract",
+          "url": "https://www.research.unipd.it/handle/11577/1779819"
+        },
+        {
+          "id": "minor-islands-osm-tresse-nuova",
+          "title": "OpenStreetMap · Isola Nuova delle Tresse, island outline (way 107637330)",
+          "url": "https://www.openstreetmap.org/way/107637330"
         }
       ],
       "note": {
-        "en": "The churches of San Clemente and San Servolo are drawn and Poveglia’s bell tower is modelled as in c. 1886. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site. San Servolo lost its infirmary and other wings in 1903–1905; what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. Isola Nuova delle Tresse is held too: today’s outline stands as a placeholder for a fill whose 1913 extent no source gives.",
-        "it": "Le chiese di San Clemente e San Servolo sono disegnate e il campanile di Poveglia è modellato come nel 1886 circa. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio. San Servolo perse l’infermeria e altre ali nel 1903–1905; ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Anche l’Isola Nuova delle Tresse resta sospesa: il contorno attuale è un segnaposto per una colmata di cui nessuna fonte dà l’estensione nel 1913."
+        "en": "No ordinary building is drawn. On San Lazzaro the church, its apse extended in 1899, joins Mekhitar’s bell tower in the detailed site, and the island stands at its 1912 area, 16,970 m², as a placeholder. Poveglia’s bell tower is modelled. The churches of San Clemente and San Servolo stay held; San Servolo lost its infirmary and other wings in 1903–1905, and what replaced them has no dated outline. Sacca Sessola’s hospital buildings are contested between works from 1892 and plans from 1904, so they are held. No source gives how far the Tresse fill had been tipped by 1913, so it is lagoon.",
+        "it": "Non è disegnato alcun edificio ordinario. A San Lazzaro la chiesa, con l’abside prolungata nel 1899, si aggiunge al campanile di Mechitar nel sito di dettaglio, e l’isola ha l’area del 1912, 16.970 m², come segnaposto. È modellato il campanile di Poveglia. Le chiese di San Clemente e San Servolo restano sospese; San Servolo perse l’infermeria e altre ali nel 1903–1905, e ciò che le sostituì non ha sagoma datata. Gli edifici ospedalieri di Sacca Sessola sono contesi tra lavori dal 1892 e progetti dal 1904, perciò restano sospesi. Nessuna fonte dice fin dove fosse colmata nel 1913 l’Isola Nuova delle Tresse, perciò è laguna."
       }
     },
     "1997": {
@@ -1275,7 +1845,7 @@
       },
       "landmarks": {
         "poveglia-bell-tower": "present",
-        "san-lazzaro-degli-armeni": "bell-tower"
+        "san-lazzaro-degli-armeni": "bell-tower-and-church"
       },
       "grades": {
         "position": "C",
@@ -1323,8 +1893,8 @@
         }
       ],
       "note": {
-        "en": "Each of today’s outlines was compared with the national orthophotos of the layers labelled 1994 and 2000, and stands only where both show the building. Ruins under trees, such as San Secondo, the Tezon Grande on the Lazzaretto Vecchio and three ranges on San Giacomo in Paludo, small sheds both images leave unclear and later buildings, such as the house in a field on Santa Cristina, are left out. The layers’ capture dates over these islands are unconfirmed: the flight index answered with a database error on 11 December 2026. Isola Nuova delle Tresse is land without buildings. The bell towers of San Lazzaro, the detailed site, and of Poveglia are modelled.",
-        "it": "Ogni sagoma attuale è stata confrontata con le ortofoto nazionali degli strati intitolati 1994 e 2000, ed è disegnata solo dove entrambi mostrano l’edificio. Sono esclusi i ruderi sotto gli alberi, come San Secondo, il Tezon Grande del Lazzaretto Vecchio e tre corpi di San Giacomo in Paludo, le piccole baracche che le due immagini non chiariscono e gli edifici successivi, come la casa in un campo a Santa Cristina. Le date di ripresa degli strati su queste isole non sono confermate: l’indice dei voli ha risposto con un errore di database l’11 dicembre 2026. L’Isola Nuova delle Tresse è terra senza edifici. Sono modellati i campanili di San Lazzaro, sito di dettaglio, e di Poveglia."
+        "en": "Each of today’s outlines was compared with the national orthophotos of the layers labelled 1994 and 2000, and stands only where both show the building. Ruins under trees, such as San Secondo, the Tezon Grande on the Lazzaretto Vecchio and three ranges on San Giacomo in Paludo, small sheds both images leave unclear and later buildings, such as the house in a field on Santa Cristina, are left out. The layers’ capture dates over these islands are unconfirmed: the flight index answered with a database error on 11 December 2026. Isola Nuova delle Tresse is land without buildings. San Lazzaro’s church and bell tower, the detailed site, and Poveglia’s bell tower are modelled.",
+        "it": "Ogni sagoma attuale è stata confrontata con le ortofoto nazionali degli strati intitolati 1994 e 2000, ed è disegnata solo dove entrambi mostrano l’edificio. Sono esclusi i ruderi sotto gli alberi, come San Secondo, il Tezon Grande del Lazzaretto Vecchio e tre corpi di San Giacomo in Paludo, le piccole baracche che le due immagini non chiariscono e gli edifici successivi, come la casa in un campo a Santa Cristina. Le date di ripresa degli strati su queste isole non sono confermate: l’indice dei voli ha risposto con un errore di database l’11 dicembre 2026. L’Isola Nuova delle Tresse è terra senza edifici. Sono modellati la chiesa e il campanile di San Lazzaro, sito di dettaglio, e il campanile di Poveglia."
       }
     }
   }
