@@ -18,6 +18,7 @@ import { sanSimeonWalls } from './san-simeon-1913-evidence.js'
 import { cityPavingImage, cityPavingLayerId } from './city-paving.js'
 import { cityGroundImage } from './city-ground.js'
 import { cityGardenLayerId } from './city-gardens.js'
+import { cityCemeteryLayerId } from './city-cemetery.js'
 import { earlyPiazzaImage } from './early-piazza.js'
 import { mosto1913 } from './mosto-1913.js'
 import { dolfin1913 } from './rialto-right-bank-1913.js'
@@ -300,7 +301,7 @@ export function mountMap(
       const pickLaneRoof = !inspection && ['c1863', 'c1886', '1913', '1997'].includes(current.id)
       const roofLayers = pickVectorRoof || pickLaneRoof || ['c1863', '1913', '1997', 'today'].includes(current.id) ? ['city-roofs', 'city-ridges'] : []
       normalLayers.unshift(...roofLayers)
-      normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId, cityGardenLayerId)
+      normalLayers.push('city-giudecca-1846-ground', 'city-giudecca-c1863-ground', cityPavingLayerId, cityGardenLayerId, cityCemeteryLayerId)
       const layers = (inspection === 'cadastre'
         ? ['cadastre-fill'] : inspection === 'tracings' ? ['district-shorelines', 'district-volumes', 'district-surfaces']
         : !inspection ? normalLayers

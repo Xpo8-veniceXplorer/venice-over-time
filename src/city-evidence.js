@@ -9,6 +9,7 @@ import { giudeccaTodayEvidence, giudeccaTodayFeatureIds } from './giudecca-today
 import { balbiEvidenceFor, balbiId } from './balbi-evidence.js'
 import { cityPavingAttributes, cityPavingFor, cityPavingId, cityPavingLabel } from './city-paving.js'
 import { cityGardenEvidence } from './city-gardens.js'
+import { cityCemeteryEvidence } from './city-cemetery.js'
 import { areaReview } from './area-review.js'
 export { reviewStages } from './area-review.js'
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
@@ -257,6 +258,8 @@ export function featureEvidence(eraId, id) {
   }
   const garden = cityGardenEvidence(eraId, id)
   if (garden) return garden
+  const cemetery = cityCemeteryEvidence(eraId, id)
+  if (cemetery) return cemetery
   if (id === cityPavingId) {
     const paving = cityPavingFor(eraId)
     if (!paving) return undefined
