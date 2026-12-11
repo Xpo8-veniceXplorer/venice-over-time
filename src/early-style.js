@@ -359,7 +359,7 @@ export function earlyStyle(eraId, {
     ],
   }
   if (terrainReference) return style
-  const sites = earlySiteFeatures(eraId, reading, arcades)
+  const sites = earlySiteFeatures(eraId, reading, arcades, { water })
   const lateMedieval = eraId === 'c1346'
   style.sources['early-sites'] = {
     type: 'geojson',

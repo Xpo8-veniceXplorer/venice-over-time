@@ -1,0 +1,280 @@
+[
+  {
+    "id": "minor-islands-reg-octagon-dates",
+    "areaEditions": [
+      "minor-islands/1500",
+      "minor-islands/c1729",
+      "minor-islands/1846",
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The lagoon octagons are dated two ways. Venezia e le sue lagune (1847, vol. II part I, p. 46) names the octagons of Poveglia, Campana, Alberoni, San Pietro and Caroman as walled batteries built in Sanmicheli’s time. The Comune’s island pages of about 2001 say the Republic fortified the Ottagono Abbandonato and the Ottagono Alberoni during the War of Chioggia. The Ottagono Abbandonato is not in the 1847 list, and Campana is an octagon in 1847 but a 19th-century battery in the Comune’s pages.",
+      "it": "Gli ottagoni della laguna sono datati in due modi. Venezia e le sue lagune (1847, vol. II parte I, p. 46) nomina gli ottagoni di Poveglia, Campana, Alberoni, San Pietro e Caroman come batterie murate costruite all’epoca del Sanmicheli. Le pagine comunali delle isole del 2001 circa dicono che la Repubblica fortificò l’Ottagono Abbandonato e l’Ottagono Alberoni durante la guerra di Chioggia. L’Ottagono Abbandonato non è nell’elenco del 1847, e Campana è un ottagono nel 1847 ma una batteria ottocentesca nelle pagine comunali."
+    },
+    "settle": {
+      "en": "A dated record of the octagons’ construction, such as a decree of the Senate or a Provveditori alle fortezze drawing, or a dated map that names each octagon at its present position.",
+      "it": "Un documento datato della costruzione degli ottagoni, come un decreto del Senato o un disegno dei Provveditori alle fortezze, o una carta datata che nomini ogni ottagono nella sua posizione attuale."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-battery-dates",
+    "areaEditions": [
+      "minor-islands/1846",
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ex Poveglia, Fisolo, the Trezze, Campalto and Tessera are 19th-century batteries, and Carbonera a small works island with three buildings, according to the Comune’s pages of about 2001, which give no dates. The 1847 text mentions “le fortificazioni di Campalto” near Fort Marghera without saying whether they stood on the islet. Tessera held the navy’s radio station in the early 20th century. Until dated, the batteries are held in every edition before 1997.",
+      "it": "Ex Poveglia, Fisolo, le Trezze, Campalto e Tessera sono batterie ottocentesche, e Carbonera una piccola isola con tre fabbricati, secondo le pagine comunali del 2001 circa, che non danno date. Il testo del 1847 cita “le fortificazioni di Campalto” presso il forte di Marghera senza dire se fossero sull’isolotto. Tessera ospitò la stazione radiotelegrafica della Marina all’inizio del Novecento. Finché non sono datate, le batterie restano sospese in ogni edizione prima del 1997."
+    },
+    "settle": {
+      "en": "A dated military plan or IGM sheet (1887, 1908 or 1910) showing each battery island, or a published history of the Austrian and Italian lagoon defences with dates.",
+      "it": "Una pianta militare datata o una tavoletta IGM (1887, 1908 o 1910) che mostri ogni isola-batteria, o una storia pubblicata delle difese lagunari austriache e italiane con le date."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-la-grazia-1849",
+    "areaEditions": [
+      "minor-islands/1846",
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "What happened to La Grazia after the suppression is contested. Venezia e le sue lagune (1847, p. 492) says the island was turned into vegetable gardens and does not mention a powder magazine. Italian Wikipedia says the convent became a powder magazine that exploded in 1849, destroying church and convent; its notes cite only newspapers. The date of the later infectious-diseases hospital is not known from any source read. The church is held between 1810 and 1849.",
+      "it": "La sorte della Grazia dopo la soppressione è contestata. Venezia e le sue lagune (1847, p. 492) dice che l’isola fu ridotta ad orti e non parla di polveriera. Wikipedia in italiano dice che il convento divenne polveriera ed esplose nel 1849, distruggendo chiesa e convento; le sue note citano solo giornali. La data del successivo ospedale per malattie infettive non risulta da alcuna fonte letta. La chiesa resta sospesa tra il 1810 e il 1849."
+    },
+    "settle": {
+      "en": "A record of 1849 of the explosion, such as a report of the siege of Venice, and a dated record of the hospital’s building.",
+      "it": "Un documento del 1849 sull’esplosione, come un resoconto dell’assedio di Venezia, e un documento datato della costruzione dell’ospedale."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-open-baseline-maps",
+    "areaEditions": [
+      "minor-islands/1846",
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "No map with established reuse terms shows the islands’ footprints between the Napoleonic survey and 1913. The Austrian sheets are held under human-only action 30, the IGM sheets are for sale only and the second military survey’s terms are unverified. Until one is available, 1846 to 1913 rest on the 1847 description and the c. 1729 form carried forward, at C.",
+      "it": "Nessuna carta con condizioni di riuso accertate mostra le impronte delle isole tra il rilievo napoleonico e il 1913. I fogli austriaci sono sospesi dall’azione umana 30, le tavolette IGM sono solo in vendita e le condizioni del secondo rilievo militare non sono verificate. Finché non ce n’è una, dal 1846 al 1913 si usano la descrizione del 1847 e la forma del 1729 circa riportata avanti, a grado C."
+    },
+    "settle": {
+      "en": "Action 30 filed, or IGM sheets bought under a licence that allows tracing, or a public-domain chart of the lagoon of 1840–1913 in a library with open images.",
+      "it": "L’azione 30 archiviata, o tavolette IGM acquistate con una licenza che consenta il ricalco, o una carta della laguna del 1840–1913 di pubblico dominio in una biblioteca con immagini aperte."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-genio-civile-drawings",
+    "areaEditions": [
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "The dated project drawings of San Servolo’s entrance (1858) and infirmary wing (1864–1867), in ASVe, Ufficio del Genio Civile, bb. 737 and 740, and the Archivio di San Servolo, b. 893, are unread. San Clemente’s asylum drawings (1858–1873) were not looked for.",
+      "it": "I disegni di progetto datati dell’ingresso (1858) e dell’ala dell’infermeria (1864–1867) di San Servolo, all’ASVe, Ufficio del Genio Civile, bb. 737 e 740, e all’Archivio di San Servolo, b. 893, non sono stati letti. I disegni del manicomio di San Clemente (1858–1873) non sono stati cercati."
+    },
+    "settle": {
+      "en": "A reading of the Genio Civile drawings and of the San Servolo archive, which would grade the 1858–1867 changes at A.",
+      "it": "Una lettura dei disegni del Genio Civile e dell’archivio di San Servolo, che darebbe grado A ai cambiamenti del 1858–1867."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ],
+    "holder": "Archivio di Stato di Venezia; Fondazione San Servolo"
+  },
+  {
+    "id": "minor-islands-reg-1500-views",
+    "areaEditions": [
+      "minor-islands/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Only San Secondo is depicted near 1500, on the woodcut. Benedetto Bordone’s lagoon map (1528) was located in a copy of the 1534 edition but its page was not found. The ASVe drawing of the Malamocco shore by Domenico Gallo and Nicolò Dal Cortivo (1552) shows the Lazzaretto Vecchio but was not seen.",
+      "it": "Solo San Secondo è raffigurato intorno al 1500, nella xilografia. La carta della laguna di Benedetto Bordone (1528) è stata trovata in una copia dell’edizione del 1534, ma non la sua pagina. Il disegno dell’ASVe del lido di Malamocco di Domenico Gallo e Nicolò Dal Cortivo (1552) mostra il Lazzaretto Vecchio ma non è stato visto."
+    },
+    "settle": {
+      "en": "Bordone’s 1528 map read for each island, and the 1552 drawing (Savi ed esecutori alle acque, Lidi, dis. 5).",
+      "it": "La carta del Bordone del 1528 letta per ogni isola, e il disegno del 1552 (Savi ed esecutori alle acque, Lidi, dis. 5)."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-napoleonic-sheets",
+    "areaEditions": [
+      "minor-islands/c1729",
+      "minor-islands/1846"
+    ],
+    "status": "archive",
+    "text": {
+      "en": "Fatuzzo and Panarotto cite the Napoleonic cadastre of 1809 (ASVe, Catasto napoleonico) for San Servolo. The Napoleonic sheets of the other islands were not located in the online catalogue. They would carry footprints back to c. 1729 more safely than the 1840s.",
+      "it": "Fatuzzo e Panarotto citano il catasto napoleonico del 1809 (ASVe, Catasto napoleonico) per San Servolo. I fogli napoleonici delle altre isole non sono stati trovati nel catalogo online. Permetterebbero di riportare le impronte al 1729 circa con più sicurezza degli anni Quaranta dell’Ottocento."
+    },
+    "settle": {
+      "en": "The ASVe catalogue records and images of the Napoleonic cadastre sheets for the Venice islands and Malamocco, with their reuse terms.",
+      "it": "Le schede di catalogo e le immagini dell’ASVe dei fogli del catasto napoleonico per le isole di Venezia e per Malamocco, con le condizioni di riuso."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ],
+    "holder": "Archivio di Stato di Venezia"
+  },
+  {
+    "id": "minor-islands-reg-sacca-sessola-phases",
+    "areaEditions": [
+      "minor-islands/c1863",
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "Sacca Sessola’s phases between 1875 and 1936 are contested. The Ateneo Veneto lecture announcement has the petroleum depot until 1892 and a hospital planned from 1904. Italian Wikipedia has hospital works from 1892, a facility used in the cholera of 1911 and converted in 1914 as the San Marco tuberculosis hospital, a church and recreation pavilion in 1921–1923, and the old pavilions demolished in 1942. Both agree on the fill of 1860–1870. What stood in c. 1886 and 1913 is unresolved; presence of hospital buildings in 1913 is C at best and their footprint is held.",
+      "it": "Le fasi di Sacca Sessola tra il 1875 e il 1936 sono contestate. L’annuncio della lezione all’Ateneo Veneto dà il deposito dei petroli fino al 1892 e un ospedale progettato dal 1904. Wikipedia in italiano dà lavori ospedalieri dal 1892, una struttura usata nel colera del 1911 e convertita nel 1914 come Ospedale San Marco per la tubercolosi, una chiesa e un padiglione ricreativo nel 1921–1923 e la demolizione dei vecchi padiglioni nel 1942. Entrambe concordano sulla colmata del 1860–1870. Cosa ci fosse nel 1886 circa e nel 1913 non è risolto; la presenza di edifici ospedalieri nel 1913 è al più C e la loro impronta resta sospesa."
+    },
+    "settle": {
+      "en": "A dated plan or operating record of the island’s hospital before 1914, such as the Comune’s records of the depot and the hospital works, or N.-E. Vanzan Marchini’s published work on the islands of care.",
+      "it": "Una pianta datata o un documento di esercizio dell’ospedale dell’isola prima del 1914, come gli atti comunali del deposito e dei lavori ospedalieri, o le opere pubblicate di N.-E. Vanzan Marchini sulle isole della cura."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-igm-sheets",
+    "areaEditions": [
+      "minor-islands/c1886",
+      "minor-islands/1913"
+    ],
+    "status": "rights",
+    "text": {
+      "en": "The IGM 1:25,000 sheets 51 II NE Venezia and 51 II SE Malamocco of 1887, and their editions of 1908 and 1910, are sold as scans and were not seen. Which island falls on which sheet, including 51 II NO and SO, is unchecked. Their survey dates, coverage, reuse terms, local fit and building resolution are unrecorded; at 1:25,000 buildings are generalized symbols, so the sheets can give presence, not footprints.",
+      "it": "Le tavolette IGM 1:25.000 51 II NE Venezia e 51 II SE Malamocco del 1887, e le edizioni del 1908 e del 1910, sono vendute come scansioni e non sono state consultate. Non è verificato su quale tavoletta, comprese 51 II NO e SO, cada ogni isola. Non sono registrati date di rilievo, copertura, condizioni di riuso, adattamento locale e risoluzione degli edifici; a 1:25.000 gli edifici sono simboli generalizzati, quindi le tavolette danno la presenza, non le impronte."
+    },
+    "settle": {
+      "en": "Copies of the 1887 and 1908 or 1910 sheets with the IGM’s licence terms, read for each island’s survey date, coverage and a local fit with held-out checks.",
+      "it": "Copie delle tavolette del 1887 e del 1908 o 1910 con le condizioni di licenza dell’IGM, lette per data del rilievo, copertura e adattamento locale con controlli esclusi per ogni isola."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ],
+    "holder": "Istituto Geografico Militare"
+  },
+  {
+    "id": "minor-islands-reg-sant-angelo-lightning",
+    "areaEditions": [
+      "minor-islands/1500",
+      "minor-islands/c1729",
+      "minor-islands/1846"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The destruction of Sant’Angelo della Polvere’s powder works is dated two ways. Venezia e le sue lagune (1847, p. 491, checked on the page image) reads “un fulmine caduto nel 1589 distrusse ogni cosa”. Italian Wikipedia, citing the Comune’s island pages, gives 29 August 1689, with 800 barrels of powder exploding. Neither is a primary record. Separately, the Benedictine nunnery is established only before its suppression in 1474 (Corner, p. 466); its foundation in 1060, which the Comune’s exhibition page and Wikipedia give, is untraced, so it is held in c. 1200 and c. 1346.",
+      "it": "La distruzione della polveriera di Sant’Angelo della Polvere è datata in due modi. Venezia e le sue lagune (1847, p. 491, verificato sull’immagine della pagina) legge “un fulmine caduto nel 1589 distrusse ogni cosa”. Wikipedia in italiano, citando le pagine comunali delle isole, indica il 29 agosto 1689, con l’esplosione di 800 barili di polvere. Nessuna delle due è una fonte primaria. A parte, il monastero benedettino è attestato solo prima della soppressione del 1474 (Corner, p. 466); la sua fondazione nel 1060, data dalla pagina della mostra comunale e da Wikipedia, non è verificata, quindi è sospeso nel 1200 e nel 1346 circa."
+    },
+    "settle": {
+      "en": "A record of the explosion of the Provveditori alle artiglierie or the Senate, and a dated document of the nunnery before 1346.",
+      "it": "Un documento dell’esplosione dei Provveditori alle artiglierie o del Senato, e un documento datato del monastero anteriore al 1346."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-1997-frames",
+    "areaEditions": [
+      "minor-islands/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The registered orthophoto layers labelled 1994 and 2000 carry layer names, not capture dates; the Murano register found an August 1996 capture in the “1994” layer. No frame identifier, capture date or coverage was recorded for these islands, so 1997 extent, footprints and shorelines are C, with a building admitted only where both layers show it.",
+      "it": "I livelli di ortofoto registrati come 1994 e 2000 portano nomi di livello, non date di ripresa; il registro di Murano ha trovato una ripresa dell’agosto 1996 nel livello “1994”. Per queste isole non sono stati registrati identificativo del fotogramma, data di ripresa né copertura, quindi estensione, impronte e contorni del 1997 sono C, e un edificio è ammesso solo dove entrambi i livelli lo mostrano."
+    },
+    "settle": {
+      "en": "The frame identifiers and capture dates over each island, from the regional aerial photo library or the layers’ metadata, and a measured agreement between the frames bracketing 17 September 1997.",
+      "it": "Gli identificativi dei fotogrammi e le date di ripresa su ogni isola, dall’aerofototeca regionale o dai metadati dei livelli, e una concordanza misurata tra i fotogrammi che inquadrano il 17 settembre 1997."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-today-shore",
+    "areaEditions": [
+      "minor-islands/today"
+    ],
+    "status": "source",
+    "text": {
+      "en": "No dated current measurement of the islands has been read. The CTRN building layer is a survey of its own, earlier date; OpenStreetMap gives no survey date; their agreement does not fix the present state. Shorelines are a separate problem: OpenStreetMap’s coastline is undated and the CTRN building layer does not measure shores. So Today’s footprints and shorelines are C.",
+      "it": "Non è stata letta alcuna misura attuale datata delle isole. Il livello CTRN degli edifici è un rilievo di data propria e anteriore; OpenStreetMap non dà una data di rilievo; il loro accordo non fissa lo stato attuale. I contorni sono un problema a parte: la linea di costa di OpenStreetMap non è datata e il livello CTRN non misura le rive. Quindi impronte e contorni di oggi sono C."
+    },
+    "settle": {
+      "en": "A dated current orthophoto or survey read for each island’s buildings, and a dated shoreline survey, such as the regional technical map’s shore layer with its date or a dated orthophoto.",
+      "it": "Un’ortofoto o un rilievo attuale datato letto per gli edifici di ogni isola, e un rilievo datato delle rive, come lo strato delle rive della carta tecnica regionale con la sua data o un’ortofoto datata."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-boccalama-position",
+    "areaEditions": [
+      "minor-islands/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "San Marco in Boccalama is present in c. 1346 (Corner, pp. 505–506; INA Quarterly 30.1, 2003), but its position is known here only from a small-scale map and a description placing it between the Motte di Volpego and the canale Campanella. The locator is approximate and label-only, so nothing is placed. Its state in 1500 is undated: priors are named to 1383, the priory was united to the seminary in 1441, and 16th-century maps call the island lost. The c. 1346 edition belongs to the lido-mainland-edge area.",
+      "it": "San Marco in Boccalama è presente nel 1346 circa (Corner, pp. 505–506; INA Quarterly 30.1, 2003), ma la sua posizione è nota qui solo da una carta a piccola scala e da una descrizione che la colloca tra le Motte di Volpego e il canale Campanella. Il localizzatore è approssimativo e solo indicativo, quindi nulla si colloca. Il suo stato nel 1500 non è datato: priori sono nominati fino al 1383, il priorato fu unito al seminario nel 1441, e le carte del Cinquecento dicono l’isola perduta. L’edizione del 1346 circa appartiene all’area lido-mainland-edge."
+    },
+    "settle": {
+      "en": "The excavation’s photogrammetric survey of 2001, or Canal’s location of 1966–1969, with coordinates; and a dated record or map of the island between 1441 and 1500.",
+      "it": "Il rilievo fotogrammetrico dello scavo del 2001, o la localizzazione di Canal del 1966–1969, con coordinate; e un documento o una carta datata dell’isola tra il 1441 e il 1500."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  },
+  {
+    "id": "minor-islands-reg-area-boundary",
+    "areaEditions": [
+      "minor-islands/1500",
+      "minor-islands/today"
+    ],
+    "status": "contested",
+    "text": {
+      "en": "The event list’s inventory gives every island OpenStreetMap tags in the footprint an owner or a documented exception. Where the model’s production areas hold an island, that area is its owner; the rest are proposals. 51 islands and islets around Burano and Torcello are proposed for burano-torcello as the plan’s “small islands around them”, though neither the model nor its register (PR #394) names them. Two islets in the Vignole shallows (ways 140952294 and 172688464) lie inside the model’s sant-erasmo polygons and are assigned to it; five more there are proposed for sant-erasmo, though neither the model nor its register (PR #396) names them. Forte Marghera and its moat islets are treated as mainland. The Porto Marghera port fills (Isola dei Petroli and one islet) and six islets off the Cavallino–Treporti shore are pending exceptions. Otherwise all of these fall to minor-islands under the plan’s catch-all. San Giacomo in Paludo and Santa Cristina are drawn in this area by the model but researched in the burano-torcello register.",
+      "it": "L’inventario dell’elenco degli eventi assegna a ogni isola che OpenStreetMap indica nel perimetro un’area o un’eccezione documentata. Dove le aree di produzione del modello comprendono un’isola, quell’area ne è titolare; il resto sono proposte. 51 isole e isolotti intorno a Burano e Torcello sono proposti per burano-torcello come “piccole isole intorno” del piano, benché né il modello né il suo registro (PR #394) li nominino. Due isolotti nei bassifondi delle Vignole (way 140952294 e 172688464) cadono nei poligoni sant-erasmo del modello e le sono assegnati; altri cinque vi sono proposti per sant-erasmo, benché né il modello né il suo registro (PR #396) li nominino. Il forte Marghera e gli isolotti del suo fossato sono trattati come terraferma. Le colmate portuali di Porto Marghera (Isola dei Petroli e un isolotto) e sei isolotti davanti alla costa di Cavallino–Treporti sono eccezioni da confermare. Altrimenti tutti ricadono in minor-islands per la clausola residuale del piano. San Giacomo in Paludo e Santa Cristina sono disegnate in quest’area dal modello ma studiate nel registro di burano-torcello."
+    },
+    "settle": {
+      "en": "A decision by the coordinator, recorded in the islands plan, on each proposal and pending exception.",
+      "it": "Una decisione del coordinatore, registrata nel piano delle isole, su ogni proposta ed eccezione da confermare."
+    },
+    "notes": [
+      "research/notes/registers/islands-minor.md"
+    ]
+  }
+]

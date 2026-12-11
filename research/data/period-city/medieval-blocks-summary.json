@@ -141,7 +141,7 @@
       "outsideOrCut": 3447,
       "sliver": 983
     },
-    "gzipBytes": 741749,
+    "gzipBytes": 741753,
     "landmarks": {
       "campanili": [
         "san-samuele"
@@ -450,7 +450,7 @@
       "outsideOrCut": 1251,
       "sliver": 1062
     },
-    "gzipBytes": 891456,
+    "gzipBytes": 891462,
     "landmarks": {
       "campanili": [
         "san-nicolo-dei-mendicoli",
@@ -627,9 +627,9 @@
   },
   "inputs": {
     "blocks-1500.geojson.gz": "be4e9a620027de25c69ff0e79283fb6cacf575a6a246900b8599e306718f5b1e",
-    "canals-c1200.geojson.gz": "05a6e9276a4b5e50e1d92958507b51d1523f23e31715979209f0034a00760444",
-    "canals-c1346.geojson.gz": "ba82db3fb761bb7ebbd72805555804f03b36ce3a02127f5842f1f8a2ef4bc330",
-    "earlySites": "ab6ce140d911bddbebeac7ba3c930d09261d3ccf8f5312a45c324d34d391fd7e",
+    "canals-c1200.geojson.gz": "d80f617797ca18f4d3128a329ab6e3228a2ff57e46473887a054c5636a0dc5ec",
+    "canals-c1346.geojson.gz": "f41d373e4c3900f7dfc36b1742ddd53709f7d3db64065cddcf125112df951fd3",
+    "earlySites": "3b8f8925b185407298a99436939279cd02a333a8a56261346d4621a205e100d0",
     "events.json": "b38d44f9665dd22a7321141c4a9e5e19fb9246a71884ea7927b6c110284c00e7",
     "medieval-edges.json": "e6d12207a82bc4ebbebea313461ed3bbc48878b0c17d63f03ee307bbae8f41de",
     "medieval-landmarks.json": "002dabfb172c60f34dce4f53464fd2e89f1f39d0e5bf1e41d32fb5fde376cbdd"
