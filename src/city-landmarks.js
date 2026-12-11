@@ -23,6 +23,7 @@ import { frari1913Edition, frari1913Landmark } from './frari-1913.js'
 import { sanGiorgio1913Crossing } from './san-giorgio-1913.js'
 import { minorIslandsLandmarks } from './minor-islands-landmarks.js'
 import { LandmarkGeometry } from './landmark-geometry.js'
+import { muranoDonatoLandmarks } from './murano-donato-editions.js'
 import { arsenaleGate } from './scene-location.js'
 import { buranoTorcelloLandmarks } from './burano-torcello-sites.js'
 
@@ -326,6 +327,7 @@ export function landmarkDefinitions(eraId) {
   if (year >= 2008) landmarks.push({ id: 'ponte-della-costituzione', coordinate: [12.319437, 45.438842], bearing: -52, build: overview => costituzione(overview) })
   landmarks.push(...buranoTorcelloLandmarks(eraId))
   landmarks.push(...minorIslandsLandmarks(eraId))
+  landmarks.push(...muranoDonatoLandmarks(eraId))
   return landmarks
 }
 

@@ -384,7 +384,8 @@ const blockRecords = Object.fromEntries(['1500', 'c1729'].map(era => [era, new M
 
 test('block roof units stand in 1500 and c. 1729 with the grades, height, type and events of their export record', () => {
   for (const [edition, era] of [[0, '1500'], [1, 'c1729']]) {
-    const walls = overview.filter(p => p.tier === 'wall' && p.height_source === blockSource && p.first <= edition && p.last >= edition)
+    // An island area's block groups take the same source and carry their own records (test/murano-island.test.js).
+    const walls = overview.filter(p => p.tier === 'wall' && p.height_source === blockSource && p.first <= edition && p.last >= edition && !p.island_area)
     assert.ok(new Set(walls.map(p => p.building_id)).size > 14000, era)
     for (const wall of walls) {
       const record = blockRecords[era].get(wall.building_id)

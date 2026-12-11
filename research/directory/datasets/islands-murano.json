@@ -28,5 +28,49 @@
       "early-murano"
     ],
     "licence": "ODbL-1.0"
+  },
+  {
+    "path": "research/data/islands/reader-inputs.json",
+    "title": {
+      "en": "Island inputs for the reader",
+      "it": "Dati delle isole per il lettore"
+    },
+    "summary": {
+      "en": "The five island areas’ dated inputs without their geometry, written by the city bake (scripts/period_city/islands.py): each edition’s note and grades with the IDs of its sources and dated surfaces, and each area’s sources and surfaces once, with titles, links, kinds, labels and notes. The reader’s coverage rows and surface revisions read it, so the startup script carries no built extent.",
+      "it": "I dati datati delle cinque aree insulari senza la geometria, scritti dall’elaborazione della città (scripts/period_city/islands.py): per ogni edizione nota e gradi con gli identificativi delle fonti e delle superfici datate, e per ogni area fonti e superfici una sola volta, con titoli, collegamenti, tipi, etichette e note. Le righe di copertura e le revisioni delle superfici del lettore lo leggono, perciò lo script di avvio non contiene estensioni costruite."
+    },
+    "editions": [
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997"
+    ],
+    "areas": [
+      "murano"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/data/islands/murano-1997.json",
+    "title": {
+      "en": "Murano’s Today outlines against the CTR raster of 1994",
+      "it": "Le sagome odierne di Murano sul raster CTR del 1994"
+    },
+    "summary": {
+      "en": "Each of the 1,245 Today outlines of Murano with its share of ink inside it and along its edge on the CTR raster of element 128093 (1994), and whether it stands in 1997 (hatched inside), is disputed and held, or is absent. Written by scripts/island-murano.py; the 1997 entry of research/data/islands/murano.json removes every outline not carried.",
+      "it": "Ciascuna delle 1.245 sagome odierne di Murano con la quota d’inchiostro al suo interno e lungo il bordo sul raster CTR dell’elemento 128093 (1994), e se è presente nel 1997 (tratteggiata all’interno), controversa e in sospeso, o assente. Scritto da scripts/island-murano.py; la voce 1997 di research/data/islands/murano.json toglie ogni sagoma non riportata."
+    },
+    "editions": [
+      "1997"
+    ],
+    "areas": [
+      "murano"
+    ],
+    "places": [],
+    "licence": "CC-BY-4.0"
   }
 ]
