@@ -1,0 +1,242 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1100",
+  "key": "northern-lagoon/c1100",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
+    "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+  },
+  "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json",
+  "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+  "reviewRounds": 1,
+  "method": {
+    "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1100-896a6ad747d6a5cd82dcb7120e2237128f320200",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds. Market stalls were reviewed with the market.",
+    "population": 554,
+    "requested": 12,
+    "ordinary": [
+      "c1100-torcello-shed-119",
+      "c1100-murano-house-073",
+      "c1100-murano-elite-004",
+      "c1100-torcello-shed-065",
+      "c1100-murano-shed-067",
+      "c1100-murano-house-016",
+      "c1100-torcello-house-093",
+      "c1100-torcello-house-009",
+      "c1100-torcello-house-094",
+      "c1100-torcello-house-060",
+      "c1100-torcello-house-116",
+      "c1100-murano-house-077"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 10,
+    "failureRate": 0.1388888888888889,
+    "notes": [
+      "Each position and date are inferred from the documented nucleus and the generator’s illustrative bank or inland slot.",
+      "Read each building’s dimensions, wall, roof and pitch with the position, footprint, height, roof, appearance and date grades and source reasoning on its generated profile.",
+      "Compared houses with the c. 1100 table and sheds with the drawn plank T7 shed analogue. Reeds at 50° and shingles at 40° match the packet in the sample. The grade D conjectural geometry and colour are identified in the reader."
+    ]
+  },
+  "failures": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Both working- and high-water 3D show only a draped footprint. The 14 m eaves, nave gable, aisle roofs and inferred reused Roman tile covering are not delivered. The site is excluded from MapLibre extrusion by roofMeshVolumes, but earlyRoofForms supplies a basilica mesh only in c. 1200 and c. 1346.",
+      "evidence": [
+        "research/data/early-c1100-sites.json",
+        "research/data/period-appearance.json",
+        "src/early-roof-forms.js",
+        "src/early-style.js"
+      ],
+      "correction": "Register the c. 1100 cathedral mesh and verify the same Torcello cameras in both water scenarios."
+    },
+    {
+      "id": "c1100-murano-house-073",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-murano-elite-004",
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The 5 × 9 m altinella-brick house uses the ordinary Torcello footprint even though the appearance reasoning classifies the masonry houses as Dorigo’s domus maiores.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives domus maiores a footprint of 8–12 by 15–20 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-093",
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 5.5 m width and 2.4 m eaves fall outside the packet.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-009",
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 5.5 m width and 2.4 m eaves fall outside the packet.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-094",
+      "attributes": [
+        "footprint"
+      ],
+      "finding": "The house is 5.5 m wide.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-060",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-torcello-house-116",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-murano-house-077",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.2 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    }
+  ],
+  "observations": [
+    "Torcello, Murano and Ammiana draw 160, 105 and 12 households. The inherited northern densities are distinct from the Rivoalto hamlet rule. The 29 two-level and 14 masonry houses fit the packet’s shares.",
+    "The low, working and high levels are −0.91, −0.66 and −0.41 m. Santa Fosca and the campanile are held as unresolved before 1100. The method note’s blanket clay-tile exclusion can be clarified to distinguish later curved tiles from inferred Roman flanged reuse.",
+    "Italian site and reader text follows the English. The public inventory has empty eventIds and gives the 1008 anchor in the site and place notes.",
+    "The packet says the works began for Bishop Orso in 1008. John the Deacon names Doge Pietro II as patron, while Dandolo gives Bishop Orso the initiative with paternal support. The site and place notes adopt the bishop’s agency. The biographical dictionary attributes a campanile to this phase, while both chronicles omit it, so excluding the tower is defensible and the attribution remains disputed."
+  ],
+  "siteChecks": [
+    {
+      "id": "torcello-cathedral-orseolo",
+      "grades": "C C C C C C",
+      "evidence": "John the Deacon dates the start to 1008. Lorenzoni’s Vitale phase makes the later form C. The surviving complex, the ICCD record and Venturi support the position, inferred outline, three aisles, 14 m eaves and 22° gable. Masonry is inferred from the complex and the tile card cites the earlier flanged-tile analogy at Altinum. The 3D renderer omits the volume."
+    },
+    {
+      "id": "murano-santa-maria-early-church",
+      "grades": "C C D D D B",
+      "evidence": "The carried generic church uses the February 999 charter quoted by Monticolo, the present church as a locator and the Equilo footprint analogy. Monticolo’s cited page is labelled for Torcello and also carries the Murano charter in its note. The 1141 floor and 12th-century rebuild are excluded."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on the local Vite release build",
+    "cameras": [
+      "overview",
+      "boundary",
+      "torcello"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 9,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "The cathedral remains a footprint in both 3D water settings and flat. At working water surrounding wooden houses meet the terrain at the fixed camera’s resolution. At high water the houses on reclassified marsh are hidden. No later tower or Santa Fosca appears."
+    ]
+  },
+  "regression": {
+    "stackBase": "8b108b82f9e4f71e1148acde1d38c0a17db0bb26",
+    "result": "The sea-level, archipelago, lagoon and settlement generators left git status clean before the review records were written. The c. 1000 settlement and archipelago outputs and the shared terrain output match both the stack base and the fetched #418 tip. The c. 1000, c. 1200 and c. 1346 place-note branches retain their own dates. The c. 1200 and c. 1346 cathedral meshes remain registered."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1000-1100.md",
+    "research/data/early-1000-1100.json",
+    "research/notes/early/settlement-1100.md",
+    "research/directory/datasets/c1100-edition.json",
+    "research/directory/sources/c1100-edition.json",
+    "research/directory/notes/c1100-edition.json",
+    "research/directory/gaps/c1100-edition.json",
+    "research/data/early-c1100-sites.json",
+    "research/data/early-settlement-c1100.geojson",
+    "research/data/early-north.json",
+    "research/data/period-appearance.json",
+    "research/data/early-lagoon/sea-levels.json",
+    "src/early-roof-forms.js",
+    "src/early-style.js",
+    "research/notes/registers/northern-lagoon.md"
+  ],
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The Orseolo cathedral’s historical record is present, but the c. 1100 3D scene omits its volume and roof. Ten of 72 ordinary-building attributes differ from the research packet.",
+      "it": "La scheda storica della cattedrale orseoliana è presente, ma nella scena 3D del 1100 circa mancano il volume e la copertura. Dieci dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1100-independent.json"
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "area": "rivoalto",
+  "edition": "c1100",
+  "key": "rivoalto/c1100",
+  "stage": "independent",
+  "status": "failed",
+  "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The Contarini basilica has low brick domes beside the old castle plans and the campanile base. The market, vineyard and eight new church volumes retain unsupported detailed attributes. Five of 72 ordinary-building attributes differ from the research packet.",
+    "it": "La basilica contariniana ha cupole basse in laterizio accanto alle piante del castello e al basamento del campanile. Il mercato, la vigna e gli otto nuovi volumi ecclesiastici conservano attributi di dettaglio privi di riscontro. Cinque dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+  },
+  "record": "/reviews/district-audits/rivoalto-c1100-independent.json",
+  "reviewedHead": "896a6ad747d6a5cd82dcb7120e2237128f320200",
+  "reviewRounds": 1,
+  "method": {
+    "en": "One independent pass against the diff from the c. 1000 stack base at 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Checked the six attributes of each specified site, the dated anchors, bilingual reader text and source register against the checked-in research, source readings and named survey records. Drew 12 ordinary buildings per populated area using the SHA-256 sort of auditPlan, with the area, edition, run ID and feature ID as input. Verified the release build in headless Chromium at the fixed cameras. Linked source sites were not opened during this review.",
+    "it": "Un’unica revisione indipendente delle modifiche rispetto alla base del 1000 circa, 8b108b82f9e4f71e1148acde1d38c0a17db0bb26. Sono stati verificati i sei attributi di ciascun sito indicato, gli eventi datati, i testi bilingui del lettore e il registro delle fonti sulla base della ricerca, delle letture e dei rilievi citati nel repository. Sono stati estratti 12 edifici ordinari per area abitata, ordinando con SHA-256 come in auditPlan sulla base di area, edizione, identificativo della verifica e identificativo dell’elemento. La versione compilata è stata verificata con Chromium senza interfaccia grafica alle inquadrature fisse. Durante la revisione non sono stati aperti i siti esterni delle fonti."
+  },
+  "sample": {
+    "run": "c1100-896a6ad747d6a5cd82dcb7120e2237128f320200",
+    "method": "SHA-256 of JSON.stringify([area, edition, run, featureId]), lexicographic digest order with feature ID as tie-break. First 12 household roof units, including sheds. Market stalls were reviewed with the market.",
+    "population": 3656,
+    "requested": 12,
+    "ordinary": [
+      "c1100-ca-foscari-house-003",
+      "c1100-upper-bend-shed-026",
+      "c1100-civitas-strip-shed-171",
+      "c1100-san-lorenzo-shed-039",
+      "c1100-civitas-strip-shed-401",
+      "c1100-santa-maria-formosa-house-078",
+      "c1100-civitas-strip-house-402",
+      "c1100-east-dorsoduro-house-066",
+      "c1100-san-lorenzo-shed-033",
+      "c1100-san-giacomo-dall-orio-shed-064",
+      "c1100-civitas-strip-shed-405",
+      "c1100-civitas-strip-shed-127"
+    ],
+    "attributes": [
+      "position",
+      "footprint",
+      "height",
+      "roof",
+      "appearance",
+      "date"
+    ],
+    "checkedAttributes": 72,
+    "failedAttributes": 5,
+    "failureRate": 0.06944444444444445,
+    "notes": [
+      "Each position and date are inferred from the documented nucleus and the generator’s illustrative bank or inland slot.",
+      "Read each building’s dimensions, wall, roof and pitch with the position, footprint, height, roof, appearance and date grades and source reasoning on its generated profile.",
+      "Compared houses with the c. 1100 table and sheds with the drawn plank T7 shed analogue. Reeds at 50° and shingles at 40° match the packet in the sample. The grade D conjectural geometry and colour are identified in the reader."
+    ]
+  },
+  "failures": [
+    {
+      "id": "san-stin-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1038 Badoer division locates San Stin. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-giovanni-elemosinario-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1051 Gradenigo division names the church. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-benetto-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1069 deed puts a two-storey house on monastery land. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "sant-agostin-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1088 confinio and the excavated construction surface support presence. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-giacomo-di-rialto-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "Dolfin’s Selvo tradition and the 1152 first record support a probable date. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-cassiano-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1105–1106 fire supports inferred presence in 1100. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "santa-maria-mater-domini-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1105–1106 fire supports inferred presence in 1100. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "sant-agata-san-boldo-early-church",
+      "attributes": [
+        "height",
+        "roof",
+        "appearance"
+      ],
+      "finding": "The 1105–1106 fire supports inferred presence and the EPFL parcel locates the later church. The 1808 alignment and Equilo plan analogy support position and footprint at C. The site card explicitly grades the 7 m height, flat-topped roof placeholder and neutral appearance D. The review brief includes this church as a detailed site.",
+      "evidence": [
+        "research/data/early-1000-1100.json#parishes",
+        "research/data/early-c1100-sites.json"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "rialto-market-block",
+      "attributes": [
+        "appearance"
+      ],
+      "finding": "The 1051 and 1097 documents support the market and Dorigo gives about 89 × 71 m. The displayed market surface is grade D.",
+      "evidence": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-1000-1100.json#anchors.gradenigo-1051",
+        "research/data/early-1000-1100.json#anchors.aurio-1097"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "c1100-settlement-rialto-market",
+      "attributes": [
+        "height",
+        "roof"
+      ],
+      "finding": "All 124 stalls inherit grade D for their eaves and roof. Dorigo’s statio sizes support the footprint, and the deeds support a market. The four rows, height and roof have no comparable support.",
+      "evidence": [
+        "research/data/early-settlement-c1100.geojson",
+        "research/data/early-settlement-1100.json",
+        "research/data/early-1000-1100.json#houses.parameters.c1100.marketStallsM"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-silvestro-vineyard",
+      "attributes": [
+        "footprint",
+        "appearance"
+      ],
+      "finding": "The 50 × 40 m outline and the displayed surface are grade D. The note places the vineyard by the church from the Agazzi reading. That reading supplies neither a measured footprint nor the surface shown.",
+      "evidence": [
+        "research/data/early-c1100-sites.json",
+        "research/data/early-1000-1100.json#anchors.san-silvestro-1098"
+      ],
+      "correction": "Use a cited A–C reading for the applicable attributes or withhold the unsupported detailed form."
+    },
+    {
+      "id": "san-silvestro-vineyard",
+      "attributes": [
+        "date"
+      ],
+      "finding": "The card gives the 1098 parcel and rent date B. The packet lists no primary record and cites only Agazzi, and the c. 1100 gap register records that the chapter could not be read.",
+      "evidence": [
+        "research/data/early-1000-1100.json#anchors.san-silvestro-1098",
+        "research/directory/gaps/c1100-edition.json"
+      ],
+      "correction": "Trace the date to the dated record or use grade C for the secondary reading."
+    },
+    {
+      "id": "c1100-ca-foscari-house-003",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.2 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-santa-maria-formosa-house-078",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-civitas-strip-house-402",
+      "attributes": [
+        "footprint",
+        "height"
+      ],
+      "finding": "The 5.5 m width and 2.4 m eaves both fall outside the packet.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives ordinary houses a width of 4–5 m. The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    },
+    {
+      "id": "c1100-east-dorsoduro-house-066",
+      "attributes": [
+        "height"
+      ],
+      "finding": "The house has 2.4 m eaves.",
+      "evidence": [
+        "research/data/early-1000-1100.json#houses.parameters.c1100",
+        "research/data/early-settlement-c1100.geojson"
+      ],
+      "correction": "The packet gives one-storey house eaves of 2.5–3.2 m. Align the generated dimension with the packet or document and support the c. 1100 departure."
+    }
+  ],
+  "observations": [
+    "Confirmed 26 eligible church centres with an 80 m radius. Effective made ground grows from 28.79 to 31.48 ha after terrain clipping.",
+    "Rivoalto draws 1,837 households, including 530 in the civitas at 39.3 per ha. The other nuclei range from 12.6 to 20.0 per ha. The 184 two-level and 94 masonry houses are about 10% and 5%. The dataset summary counts twenty church hamlets in addition to the civitas, but the output contains nineteen.",
+    "The Contarini reader uses the c. 1200 altinella palette for the exposed brick at c. 1100. The cited reading establishes brick. The surviving subtype for the 1094 fabric is unspecified.",
+    "The packet lists the dated anchors. The exported early inventory has empty eventIds and the reader supplies chronology through place and site notes. Italian and English convey the same material qualifications. The Italian market card can render upper rooms as vani ai piani superiori."
+  ],
+  "siteChecks": [
+    {
+      "id": "ducal-basilica",
+      "grades": "A C C C C C",
+      "evidence": "Boston College’s 1063–1094 plan and the surviving core tied to the CTRN survey support position A. The Greek-cross simplification and 19 m springing are C. Lorenzoni supports the low domes and exposed brick at C. The Procuratoria chronology and unread primary consecration record support date C. Mesh and images show five low domes and no later west narthex."
+    },
+    {
+      "id": "ducal-castrum",
+      "grades": "C C N N C B",
+      "evidence": "Dorigo’s Piazzetta wall reading and the MUVE Old Castle fix the approximate position. Lorenzoni and the repaired castle in John the Deacon support the inferred masonry and the dated phase. The inherited plan loses 51.9 m² beneath the new church. Only a plan is drawn."
+    },
+    {
+      "id": "ducal-castrum-towers",
+      "grades": "C C N N C C",
+      "evidence": "John the Deacon names the eastern tower, Dorigo infers towers toward the brolo, and three tower plans use the c. 840 layout. The Contarini overlap removes 6.0 m². Masonry and the persistence of the set are inferred."
+    },
+    {
+      "id": "ducal-castrum-hall",
+      "grades": "C C N N C B",
+      "evidence": "Lorenzoni’s reading of John the Deacon gives Orseolo’s palace and chapel. MUVE and the inherited enclosure orient the hall. Layout and masonry treatment use the inferred castle plan."
+    },
+    {
+      "id": "ducal-campanile-base",
+      "grades": "C C N N C C",
+      "evidence": "The Procuratoria and Dorigo give the location, 12 m square, foundation and shaft dates. The material is inferred. The drawn base has no height or roof and the bell chamber follows in 1156–1172."
+    },
+    {
+      "ids": [
+        "san-stin-early-church",
+        "san-giovanni-elemosinario-early-church",
+        "san-benetto-early-church",
+        "sant-agostin-early-church",
+        "san-giacomo-di-rialto-early-church",
+        "san-cassiano-early-church",
+        "santa-maria-mater-domini-early-church",
+        "sant-agata-san-boldo-early-church"
+      ],
+      "evidence": "Checked each declared deed, fire or later tradition against the parish packet. Checked the position evidence against the core or 1808 locator and the footprint against Equilo. The unsupported attributes are listed per church."
+    },
+    {
+      "ids": [
+        "rialto-market-block",
+        "c1100-settlement-rialto-market",
+        "san-silvestro-vineyard"
+      ],
+      "evidence": "Compared the 1051, 1097 and 1098 anchors with the cards. The measured polygons are 6,317 and 2,000 m² respectively. All 124 stalls lie inside the market. No ordinary building intersects either polygon."
+    }
+  ],
+  "visual": {
+    "browser": "Headless Chromium through the repository’s Playwright, on the local Vite release build",
+    "cameras": [
+      "overview",
+      "boundary",
+      "ducal"
+    ],
+    "modes": [
+      "3D working water",
+      "3D high water",
+      "flat working water"
+    ],
+    "captures": 9,
+    "consoleErrors": 0,
+    "externalRequests": 0,
+    "screenshots": "System temporary directory",
+    "findings": [
+      "Five low domes, the castle plans, a roofless campanile base and the market rows remained visible. No floating ordinary houses, wall gaps, Rialto crossing, Arsenale, raised domes or curved clay-tile roofs were apparent at the fixed views."
+    ]
+  },
+  "regression": {
+    "stackBase": "8b108b82f9e4f71e1148acde1d38c0a17db0bb26",
+    "result": "The sea-level, archipelago, lagoon and settlement generators left git status clean before the review records were written. The c. 1000 settlement and archipelago outputs and the shared terrain output match both the stack base and the fetched #418 tip. The c. 1000, c. 1200 and c. 1346 place-note branches retain their own dates. The c. 1200 and c. 1346 cathedral meshes remain registered."
+  },
+  "sources": [
+    "docs/citywide-3d-delivery-plan.md#accuracy-standard",
+    "research/notes/early/early-1000-1100.md",
+    "research/data/early-1000-1100.json",
+    "research/notes/early/settlement-1100.md",
+    "research/directory/datasets/c1100-edition.json",
+    "research/directory/sources/c1100-edition.json",
+    "research/directory/notes/c1100-edition.json",
+    "research/directory/gaps/c1100-edition.json",
+    "research/data/early-c1100-sites.json",
+    "research/data/early-settlement-c1100.geojson",
+    "research/data/early-ducal.json",
+    "research/data/period-appearance.json",
+    "research/data/early-lagoon/rivoalto-archipelago-c1100.json"
+  ],
+  "registryEntry": {
+    "status": "failed",
+    "reviewer": "Independent review of the c. 1100 edition (GPT Sol)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The Contarini basilica has low brick domes beside the old castle plans and the campanile base. The market, vineyard and eight new church volumes retain unsupported detailed attributes. Five of 72 ordinary-building attributes differ from the research packet.",
+      "it": "La basilica contariniana ha cupole basse in laterizio accanto alle piante del castello e al basamento del campanile. Il mercato, la vigna e gli otto nuovi volumi ecclesiastici conservano attributi di dettaglio privi di riscontro. Cinque dei 72 attributi degli edifici ordinari divergono dal pacchetto di ricerca."
+    },
+    "record": "/reviews/district-audits/rivoalto-c1100-independent.json"
+  }
+}
