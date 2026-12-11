@@ -1,0 +1,105 @@
+# Murano in 3D, 1500 to Today
+
+The Murano island area draws its ordinary buildings in every edition from 1500, on dated land and water, with Santi Maria e Donato and its bell tower as its detailed site. It follows the [Murano register](../registers/islands-murano.md) and its [event list](../../data/islands/murano-events.json): what the register holds stays undrawn, and nothing read on the Austrian island sheets is used. [Islands plan](../../../docs/islands-3d-plan.md) · [Dated input](../../data/islands/murano.json) · [Island bake](islands-bake.md)
+
+## What each edition draws
+
+| Edition | Ordinary buildings | Land and water | Grades (position, footprint, height, roof, appearance, date) |
+| --- | --- | --- | --- |
+| 1500 | None: the woodcut is not fitted. Palazzo Da Mula and Santa Chiara stand as dated buildings; San Pietro Martire and Santa Maria degli Angeli, being rebuilt, are site locators | Sacca San Mattia and Sacca Serenella are water | C C D D C C |
+| c. 1729 | A block group: the plan's built blocks within 30 m of a canal bank, and the five dated buildings | The same | C C D D C C |
+| 1846, c. 1863, c. 1886, 1913 | A block group: the plan's built land within today's blocks, and the five dated buildings | The same | C C D D C C |
+| 1997 | Today's outlines that the CTR raster of 1994 hatches | Today's | C C D C D C |
+| Today | The island stock ([island bake](islands-bake.md#todays-island-stock)) | Today's | Per building |
+
+Before 1997 no modern outline stands on its own. The plan's fit allows blocks, not single buildings, so its built land is one [block group](islands-bake.md#block-groups) with the edges it fronts, today's block edges along streets, canals, campi and the lagoon. The bake renders it typologically: rows of roof units along that frontage, an illustrative 12 m deep and split at a nominal 8–12 m, of three storeys give or take one, with the period house façade, each with its own pitched roof, and the blocks' interiors open as courtyards and gardens. The units are not buildings, so their footprints are D. In 1846 the group's 21.6 ha give 1,312 units; a part of the group that the frontage does not reach stays open unless it is narrower than two rows. The buildings a dated source shows standing are groups of their own 2010 outlines in the editions that source supports, each with its own note and a placeholder height: San Pietro Martire and Santa Maria degli Angeli from c. 1729, both being rebuilt in 1500; Palazzo Da Mula and Santa Chiara from 1500; Palazzo Giustinian from c. 1729, rebuilt after 1689. 1997 keeps the Today height, which on Murano is mostly the storey rule or a type median, at D. Each edition's note in the dated input gives its reasons and sources, and each wall's card repeats them.
+
+## The plan of about 1880
+
+The undated *Pianta di Murano* at 1:5000, a Commons photograph of a plan whose lettered works date it to about 1870–1890 ([file](https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg)), colours built land pink with red outlines and draws gardens and vineyards over much of the island. Its holder and print date are unknown, so the register grades it C until its holder's copy is found.
+
+- **Fit.** An affine transform from the photograph's pixels to the bake's metric frame, over 11 control points: five canal corners and junctions read on the OpenStreetMap water, the Rio dei Vetrai mouth and three standing churches (Santa Maria degli Angeli, San Pietro Martire, Santi Maria e Donato). The residual is 17.7 m RMS. Held out one at a time, the points fall a median 20.4 m, at the 90th percentile 46.4 m and at most 46.5 m from their place. A thin-plate spline did no better held out. The worst points are the San Donato canal branch and the church beside it, which the plan draws closer together than they stand.
+- **Built land.** Pixels whose red exceeds green by 28 and whose blue is within 40 of green, with the red outlines closed around buildings, holes under 400 px filled and specks under 60 px dropped, inside the island and outside the key. The result is warped and grown by 6 m for the fit.
+- **Blocks.** Today's blocks are the island's ground less its OpenStreetMap water, campi and a 1 m band either side of each street. The plan's built land within them, less the five dated buildings and parts under 40 m², is the 21.6 ha block group of 1846–1913.
+- **Bank frontage.** The part of that group within 30 m of today's canals, 8.6 ha, is the block group of c. 1729. The de' Barbari woodcut shows building along every bank in 1500 and the plan shows the same banks built about 1880, so these blocks are bracketed at C. The woodcut itself is not fitted, so 1500 draws no block.
+
+## 1997
+
+The CTR raster of element 128093 (1994) is read through the regional WMS at 0.39 m a pixel, its four tiles joined into one mosaic so an outline across a seam is read whole. Inside each Today outline shrunk by 0.8 m, and within 0.6 m of its edge, the share of ink is measured ([each outline's reading](../../data/islands/murano-1997.json)). The raster hatches buildings, which reads 15–50% inside; a single line crossing an outline reads under 8%, so an outline stands in 1997 only with at least 15% inside. The raster and the 2010 outlines sit up to about a metre apart, so the edge is not required. Of the 1,245 outlines, 1,065 stand, 78 the raster leaves blank (under 4% inside and 15% along the edge) are absent, and 102 in between, lines crossing outlines or unhatched structures, are disputed and held. The frames of 29 April 1994 and 31 August 1999 bracket the raster, but their records link no image and neither was checked, so presence is C. Buildings standing in 1994 and gone today are not traced: hatching found by machine on the raster outside today's outlines fell mostly on spot heights, lettering and bank lines.
+
+## Land and water
+
+- **Sacca San Mattia** is everything north of the San Mattia canal's centre line and of the water north of the Fondamenta San Giovanni dei Battuti. The fitted plan puts Murano's north shore of about 1880 within 30 m of that canal. It is water to 1913: the plan draws lagoon there, and the frame of October 1955 first shows a partly filled enclosure.
+- **Sacca Serenella** is the made ground west of the Canale di Serenella; the water drawn over it, 13.8 ha, takes in the canals round it, where Insula gives about 10 ha of ground. It is water to 1913: it was begun between the World Wars.
+- **Held.** The medieval San Mattia islet, which the woodcut draws north of Murano, until a historical fit places it; the iron lighthouse of 1912; and the churches, convents and palaces pulled down between 1806 and 1861, which are label points from texts and street names.
+
+## Santi Maria e Donato
+
+The c. 1200 and c. 1346 model in [`early-donato.js`](../../../src/early-donato.js) is unchanged. From 1500 the church and the bell tower are two landmark models in [`murano-donato-editions.js`](../../../src/murano-donato-editions.js), each with its own evidence card. Their plans are the input's site clearances, which keep every island wall off the models in every edition, Today included ([island bake](islands-bake.md)).
+
+| Measurement | Value | Source |
+| --- | --- | --- |
+| Width | 24.1 m | West elevation, Rahtgens fig. 4, 1:250; the 2010 survey outline measures 24.2 m |
+| Aisle eaves, clerestory foot, clerestory eaves, gable apex | 7.1, 10, 14.3 and 17.1 m | Rahtgens fig. 4; Forcellini's elevation of 1862 (fig. 4a) agrees within 0.2 m |
+| Transept | 9 m deep, eaves 14.2 m, ridge 17 m, across the church | Fig. 3a and the level top of its south arm on fig. 4 |
+| South range of the sacristy and baptistery | 5.3 m deep lean-to, 9.5 m to 7.2 m, along the choir and transept | Forcellini's plan and transept section (figs. 3a and 8a) |
+| Cappella Filomena (1838) | 4.2 × 6.1 m, eaves 8.1 m, hipped roof to 9.7 m | Fig. 4a and the plan |
+| Bell tower | 45 m, 8.5 × 8.1 m, 8.5 m off the church's south-west corner and turned against it | Rahtgens p. 92; the 2010 outline; the 8.07 m belfry plan (fig. 99) |
+
+The scale bars of figs. 4, 8 and 8a read 94 px a metre on the Internet Archive page images; the plan's axis agrees with the survey outline within about a metre. The scan omits the tower's elevation and section (figs. 96–97), so its storey, belfry and cube levels are scaled from the type and only its total is measured.
+
+| Edition | State | Church grades | Tower grades |
+| --- | --- | --- | --- |
+| 1500 | The church without annexes; the old baptistery to the west, pulled down in 1719, has no recorded form and is held. The tower with the tall spire Rahtgens reads on the woodcut. | C C C C C B | C C C B C B |
+| c. 1729 | The south range of the sixteenth or seventeenth century; the tower's cube of about 1536 and pyramid roof | C C C C C C | C C C C C C |
+| 1846 | Also the Cappella Filomena of 1838 | C C C C C C | C C C C C C |
+| c. 1863 | Forcellini's survey of 1862, the church closed and shored since 1858 | C C A A C A | C C C C C C |
+| c. 1886 | Restored: the south side cleared. The sacristy and baptistery chapel built on the north side stand as ordinary buildings. | C C C C B C | C C C C C C |
+| 1913, 1997, Today | Restored | C C C C C C | C C C C C C |
+
+No attribute of the site is D. The height and roof form of the church are A only in c. 1863: Forcellini measured them in 1862, and the church stood closed and unchanged between the emergency works of 1858 and the works let in 1866, so his survey is the state of that edition. Rahtgens' survey of about 1903 falls in no edition, so it carries to c. 1886, 1913, 1997 and Today at C. The roof covering is not named by any source read and is drawn as tile, from type, which the appearance grades C. The side walls take the restored windows only from c. 1886; before the restoration no measured drawing places their openings, so they are drawn plain.
+
+## The lighthouse
+
+The Istrian-stone lighthouse of 1934–1936 stands from 1997 as a small model of its own on the round 5.8 m outline of the 2010 survey, 35 m high, with the black bands near its top and the glass lantern Italian Wikipedia describes; its card grades everything C. The Today stock drew it as a 2.76 m pavilion, the small-building median of the island stock, and gives way to it through its site clearance. The iron tower of 1912 stood inland of it on a site no source places, so it is held.
+
+## Measured hours
+
+The finish-date method asks for the time each unit took ([citywide plan](../../../docs/citywide-3d-delivery-plan.md#recalculate-the-finish-date-after-accademia)). One agent built Murano on 11 December 2026; the times are wall-clock, including the dead ends.
+
+| Unit | Hours |
+| --- | ---: |
+| Reading the plan, the register and the bake | 0.1 |
+| 1846–1913 block groups: fitting the plan of about 1880 and segmenting its built land | 0.55 |
+| 1997: the CTR raster check of 1,245 outlines | 0.2 |
+| 1500 and c. 1729 bank frontage, and the woodcut read without a fit | 0.2 |
+| Dated land and water: the two Sacche | 0.05 |
+| Detailed site research: Rahtgens' and Forcellini's figures | 0.85 |
+| Generator script and dated input with notes | 1.05 |
+| Detailed site models, cards and clearances | 0.4 |
+| Bakes, test fixes and screenshots | 1.0 |
+| Moving to the Burano–Torcello build's clearances and surface text, and the reader's copy of the inputs | 0.75 |
+| Review round 1: block groups in the island engine, with tests and documentation | 0.15 |
+| Review round 1: Murano on block groups and dated buildings, the 1997 hatch test, the lost-building attempt and the lighthouse | 0.4 |
+| Review round 1: Donato's windows and card, the reader copy, bake, tests and screenshots | 0.35 |
+| Typological row units for block groups, with the edition merge, bake, tests and screenshots | 0.7 |
+| Review round 2: the frontage fallback, the wording of the row dimensions, bake, tests and a screenshot | 0.3 |
+| **All of Murano, 1500 to 1997 with its detailed site** | **7.05** |
+
+## Rebuild
+
+```sh
+uv run --python 3.13 --with 'shapely==2.2.0' --with numpy --with scipy --with pillow --with rasterio --with mapbox-vector-tile python scripts/island-murano.py
+```
+
+The script caches the plan photograph and the four CTR tiles under `.cache/island-murano/`, rewrites the built extents, removed outlines, water and site clearances of the dated input, and keeps its grades, notes, sources, storey rules and landmark states. Then bake as in [Rebuilding the dated geography](city-geography.md). The bake also writes the inputs without their geometry to [`reader-inputs.json`](../../data/islands/reader-inputs.json), which the reader's coverage rows and surface revisions read: the startup script carries the surface revisions, and Murano's built extents alone would take it past its 1 MB budget.
+
+## Open
+
+Recorded in [the build's gap file](../../directory/gaps/islands-murano-build.json).
+
+- Fit the woodcut with its own held-out points, which would let 1500 draw the districts lost between 1806 and 1861 and grade its blocks B.
+- Find the plan's holder's copy, which would raise 1846–1913 to B; read the Austrian sheets once the archive confirms the island clearance.
+- Check the 1997 outlines against the frames of 1994 and 1999 one by one.
+- Measure the bell tower's storeys on an uncut copy of Rahtgens' figs. 96–97.
+- Date the paving of Murano's campi and fondamente; until then the ground before Today is bare.

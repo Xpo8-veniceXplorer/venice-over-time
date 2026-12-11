@@ -63,7 +63,13 @@ const site1346Corrections = {
 
 const torcelloSources = { ...north.sources, ...torcello.sources }
 
+// The state at c. 1000 of a site an earlier edition also draws: its own note, date and sources, and, in a detailed
+// site, a plan on the ground without height, since no source gives one after 900 and grade D is not allowed then.
+const c1000SiteEvidence = { ...north.c1000SiteEvidence, ...rivoalto.c1000SiteEvidence, ...ducal.c1000SiteEvidence }
+
 function propertiesForEra(properties, era) {
+  const evidence1000 = era === 'c1000' && c1000SiteEvidence[properties.id]
+  if (evidence1000) return { ...properties, ...evidence1000, grades: { ...properties.grades, ...evidence1000.grades } }
   const castelloEvidence = era === 'c1346' && castello.overrides[properties.id]?.properties
   if (castelloEvidence) return { ...properties, ...castelloEvidence }
   const arcade = arcadeRecord(properties.id, era)
@@ -93,8 +99,10 @@ export const torcelloHouses = 'torcello-north-timber-houses'
 
 // An omitted arcade reading includes all evidence records for the atlas inventories. The same argument
 // carries the edition's other alternative readings, such as the c. 540 Torcello houses.
+// Only c. 840 offers the four San Marco plans. c. 1000 draws the one plan whose records list it, Dorigo's, whatever
+// reading the link carries, and its c. 1000 evidence clears the reading.
 function visible(properties, era, reading, arcades) {
-  return properties.eras.includes(era) && (!properties.reading || properties.reading === reading) &&
+  return properties.eras.includes(era) && (!properties.reading || era === 'c1000' || properties.reading === reading) &&
     (era !== 'c1200' || properties.id !== loredan || arcades === undefined || arcades === arcadeReading) &&
     (!properties.alternative || arcades === undefined || arcades === properties.alternative)
 }

@@ -4,13 +4,14 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { argv, exit, stderr, stdout } from 'node:process'
+import { pathToFileURL } from 'node:url'
 
 // The first cell of each table row, and the files it covers.
-const rows = [
+export const rows = [
   ['`index.html`, `it/index.html`', /^(it\/)?index\.html$/],
-  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`', /^assets\/([^/]+\.js|app-[^/]+\.css|print-[^/]+\.css)$/],
-  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/sources.csv`, `research/note/*.html`',
-    /^((it\/)?research\/index\.html|research\/directory\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
+  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`', /^assets\/([^/]+\.js|(app|print|timeline)-[^/]+\.css)$/],
+  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/sources.csv`, `research/note/*.html`',
+    /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
   ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
@@ -24,6 +25,8 @@ const rows = [
   ['`assets/{c1200,c1346,1500,c1729,1846,c1863,c1886,1913,1997,today}-*.json`',
     /^assets\/(c1200|c1346|1500|c1729|1846|c1863|c1886|1913|1997|today)-[^/]+\.json$/],
   ['`city/boats/*.json`', /^city\/boats\/[^/]+\.json$/],
+  ['`assets/early-settlement-c700-*.geojson`, `assets/early-settlement-c840-*.geojson`, `assets/early-settlement-c1000-*.geojson`',
+    /^assets\/early-settlement-c(700|840|1000)-[^/]+\.geojson$/],
   ['`cadastre/tiles/**`, `cadastre/CREDITS.txt`, `cadastre/source.json`', /^cadastre\/(tiles\/|CREDITS\.txt$|source\.json$)/],
   ['`city/tiles/**`', /^city\/tiles\//],
   ['`roofscape/**`', /^roofscape\//],
@@ -45,18 +48,23 @@ const rows = [
   ['`reviews/paolino-c1346.json`', /^reviews\/paolino-c1346\.json$/],
 ]
 
-const dir = argv[2] ?? 'dist'
-const manifest = JSON.parse(readFileSync(join(dir, 'collection-manifest.json'), 'utf8'))
-const counts = rows.map(() => 0)
-const problems = []
-for (const [file] of manifest.files) {
-  const hits = rows.flatMap(([, pattern], index) => pattern.test(file) ? [index] : [])
-  if (hits.length === 1) counts[hits[0]]++
-  else problems.push(`${file}: ${hits.length ? 'matches rows ' + hits.map(i => i + 1).join(', ') : 'matches no row'}`)
-}
-for (const [index, [label]] of rows.entries()) stdout.write(`${String(counts[index]).padStart(5)}  ${label}\n`)
-stdout.write(`${String(manifest.files.length).padStart(5)}  manifest entries\n`)
-if (problems.length) {
-  stderr.write(problems.join('\n') + '\n')
-  exit(1)
+/** The indexes of the rows that cover a file of the manifest. @param {string} file */
+export const rowsFor = file => rows.flatMap(([, pattern], index) => pattern.test(file) ? [index] : [])
+
+if (argv[1] && import.meta.url === pathToFileURL(argv[1]).href) {
+  const dir = argv[2] ?? 'dist'
+  const manifest = JSON.parse(readFileSync(join(dir, 'collection-manifest.json'), 'utf8'))
+  const counts = rows.map(() => 0)
+  const problems = []
+  for (const [file] of manifest.files) {
+    const hits = rowsFor(file)
+    if (hits.length === 1) counts[hits[0]]++
+    else problems.push(`${file}: ${hits.length ? 'matches rows ' + hits.map(i => i + 1).join(', ') : 'matches no row'}`)
+  }
+  for (const [index, [label]] of rows.entries()) stdout.write(`${String(counts[index]).padStart(5)}  ${label}\n`)
+  stdout.write(`${String(manifest.files.length).padStart(5)}  manifest entries\n`)
+  if (problems.length) {
+    stderr.write(problems.join('\n') + '\n')
+    exit(1)
+  }
 }

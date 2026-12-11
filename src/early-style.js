@@ -34,6 +34,8 @@ const bankColor = '#56786f'
 const settlementZones = ['san-marco-settlement-ground', 'torcello-cathedral-ground', 'torcello-port', 'san-francesco-monastery-ground']
 // The barrier islands between the lagoon and the sea read as dunes.
 const dunes = ['lido-barrier', 'east-barrier', 'san-nicolo-shore']
+// The salt pans of c. 1000 are closed water behind dikes. Their outlines are approximate basin extents.
+export const saltPanZones = ['rivoalto-salt-pans', 'murano-salt-pans']
 const cityZones = ['rivoalto-north', 'rivoalto-south', 'rivoalto-flats', 'dorsoduro-flats', 'olivolo', 'rialto-east-bank', 'rialto-west-bank']
 // From c. 1200 the settled ground is the built city, so it takes the 1500 to Today
 // ground colour (palettes.plain.land in city-style.js) under the same settled texture.
@@ -344,6 +346,14 @@ export function earlyStyle(eraId, {
           // Ink on the built city would trace the seams between its ground patches; the quay edge marks its shore.
           builtCity ? ['!', cityEdge] : true] : definiteLandscape,
         paint: landscapeEdge,
+      },
+      // A dike of earth round each salt-pan basin, at every water level and in every view, where the closed water alone
+      // would read as open lagoon. Its width is illustrative.
+      {
+        id: 'early-salt-pan-dikes', type: 'line', source: 'early-landscape',
+        filter: ['in', ['get', 'zone'], ['literal', saltPanZones]],
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': mix(colors.land, '#5e4b33', 0.35), 'line-width': metresAtLeast(4, 1.5), 'line-opacity': 0.95 },
       },
       ...(banks ? [/** @type {import('maplibre-gl').LineLayerSpecification} */ ({
         id: 'early-landscape-waterway-banks', type: 'line', source: 'early-waterway-banks',
