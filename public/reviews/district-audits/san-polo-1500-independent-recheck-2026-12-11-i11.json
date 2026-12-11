@@ -1,0 +1,1058 @@
+{
+  "area": "san-polo",
+  "edition": "1500",
+  "key": "san-polo/1500",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 recheck · San Polo",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The 6 cards that failed on 10 December now cite both sources of their range: the 2 San Rocco cards give 1725–1732 beside Corner (1758, p. 379) and the encyclopaedia, and the 4 San Giacomo di Rialto cards give 1600–1601 beside Corner (p. 370) and the encyclopaedia, each under “Primary record or independent corroboration needed”. A sweep of the 6,378 cards of the 1,597 buildings drawn finds no storey count of one in the plural. The dated rows of 11 events on 32 features, of 4 event surfaces and of 10 sampled cards cite every linked source once under the label of their basis and read correctly in both languages.",
+    "it": "Le 6 schede che non avevano superato la verifica del 10 dicembre citano ora entrambe le fonti del loro intervallo: le 2 schede di San Rocco danno il 1725–1732 accanto a Corner (1758, p. 379) e all’enciclopedia, e le 4 di San Giacomo di Rialto il 1600–1601 accanto a Corner (p. 370) e all’enciclopedia, tutte con «Serve una fonte primaria o una conferma indipendente». Un controllo delle 6.378 schede dei 1.597 edifici disegnati non trova alcun numero di piani pari a uno al plurale. Le righe datate di 11 eventi su 32 elementi, di 4 superfici d’evento e di 10 schede campione citano una sola volta ogni fonte collegata, con la dicitura della sua base, e si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-i9-i10.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of the I11 changes, on commit 0ca977d6 (the I11 bake with its follow-up on unlinked primary records and repeated links). Read AGENTS.md, the row’s I9–I10 re-check record of 10 December, bake-i11-corrections.json (perRow, surfaces, entries, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js and events.json. Took what each cited source gives from the event notes of events.json and from the I9–I10 record, which read Corner, Stringa and Levi §77 in their scans; opened Levi (1890) §51 on Santa Fosca in the archive.org OCR text. Decoded every z16 building tile, gave each feature the area that contains its anchor point in production-areas.geojson, and rendered featureCard in English and Italian for every distinct wall and roof feature the edition draws in the area and for each of the area’s event surfaces in the edition: searched every card for a storey count of one in the plural (the pattern of test/i11-rebake.test.js), compared every dated-change row’s range, label and links with its event under the dated-change rule, and checked that no list on the card repeats a link. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened each card by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and opened the event surfaces in the date grade view (inspect=date); compared the record ID, the six grades and the card text with the tile and with featureCard, and read each note and dated-change row in both languages. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna delle modifiche dell’I11, sul commit 0ca977d6 (l’elaborazione I11 con il suo seguito sulle fonti primarie senza collegamento e sui collegamenti ripetuti). Letti AGENTS.md, il resoconto della riverifica I9–I10 del 10 dicembre per la riga, bake-i11-corrections.json (perRow, surfaces, entries, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js ed events.json. Quanto dà ciascuna fonte citata è stato preso dalle note degli eventi di events.json e dal resoconto I9–I10, che ha letto Corner, lo Stringa e il §77 del Levi nelle scansioni; aperto il §51 del Levi (1890) su Santa Fosca nel testo OCR di archive.org. Decodificate tutte le tessere z16 degli edifici, assegnato a ogni elemento la zona che ne contiene il punto di ancoraggio in production-areas.geojson e generata con featureCard, in inglese e in italiano, la scheda di ogni elemento distinto di muro e di tetto che l’edizione disegna nella zona e di ogni superficie d’evento della zona nell’edizione: cercato in ogni scheda un numero di piani pari a uno al plurale (lo schema di test/i11-rebake.test.js), confrontati intervallo, dicitura e collegamenti di ogni riga dei cambiamenti datati con il suo evento secondo la regola dei cambiamenti datati, e verificato che nessun elenco della scheda ripeta un collegamento. Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta ogni scheda con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e aperte le superfici d’evento nella vista dei gradi della data (inspect=date); confrontati l’identificativo del record, i sei gradi e il testo della scheda con la tessera e con featureCard, e lette in entrambe le lingue ogni nota e ogni riga dei cambiamenti datati. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I11": {
+        "citation": 27,
+        "label": 19
+      },
+      "causes": [
+        "event-citations",
+        "event-labels"
+      ],
+      "eventSurfaces": 4,
+      "i9i10Failures": 6
+    },
+    "features": [
+      {
+        "id": "osm-1388437500-a4595043605d1312",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e21",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "21b855f212eb2d3ae17d39ba2cf3dec204509a5d07ee3bb032614f417d830b05"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "88577d740864e4c2e9e2fe9ebb160c56636d0a395122ea93afcd9e68fc3aa1c7"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "range": "1725–1732",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Rocco (Venezia, San Polo)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 379"
+          ],
+          "printedYears": {
+            "1725": "Corner (1758), p. 379",
+            "1732": "Wikipedia (it), Chiesa di San Rocco, oldid 145878685"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269990-d983e2e31e90b589",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-kept",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "ea0b77b095f68348cfbc201276b4ecb24e9bb34dd1d19a8bc7f687a7dee6b8a5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "33d0d080d77e35efff80ba10cd7f90b677e4065118aba54cc9632f02c2cc7fa5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "range": "1600–1601",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 370"
+          ],
+          "printedYears": {
+            "1600": "Corner (1758), p. 370",
+            "1601": "Wikipedia (it), Chiesa di San Giacomo di Rialto, oldid 153496219"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20223010-e052f24780c30191",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3353933%2C45.4385274%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-e052f24780c30191",
+              "cardTextSha256": "969d58a5464641a625225c631d94e7d5609f3a02b92190b2603acb62daed9a2e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3353933%2C45.4385274%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-e052f24780c30191",
+              "cardTextSha256": "408d512734228fabc8c168ab04412614b07db24b921d70f1409195c229860c1f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "range": "1600–1601",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 370"
+          ],
+          "printedYears": {
+            "1600": "Corner (1758), p. 370",
+            "1601": "Wikipedia (it), Chiesa di San Giacomo di Rialto, oldid 153496219"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-20717560-86aa7525803ae7fc",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-kept",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3355872%2C45.4384906%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-86aa7525803ae7fc",
+              "cardTextSha256": "ce3bd16a86d1e3c51a944eaffbbf967d3799d4e69afac0ebb5f6fc99e1662d10"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3355872%2C45.4384906%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-86aa7525803ae7fc",
+              "cardTextSha256": "de406a0552e33b458f3ef8894aeee27b0e5ff1a29c6479ad17630bdc17c3b861"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "range": "1600–1601",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 370"
+          ],
+          "printedYears": {
+            "1600": "Corner (1758), p. 370",
+            "1601": "Wikipedia (it), Chiesa di San Giacomo di Rialto, oldid 153496219"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e88",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3353447%2C45.4385346%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15890-block-64c8cc9226696a4c",
+              "cardTextSha256": "a8fc7fafebdc96c86d03e8dd98ca25009f5ad8f1915f6330325fc9074c1f2b13"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3353447%2C45.4385346%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15890-block-64c8cc9226696a4c",
+              "cardTextSha256": "aa80c80ed230e1e4915bbfc74e6c00325adf3ee1f664f247457a5e0cb34b08c9"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "range": "1600–1601",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giacomo di Rialto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 370"
+          ],
+          "printedYears": {
+            "1600": "Corner (1758), p. 370",
+            "1601": "Wikipedia (it), Chiesa di San Giacomo di Rialto, oldid 153496219"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15937-block-577cb208c5b9024e",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e90",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "d965408c76cbdf3edaa8454952fefc542b721d2ef1493493ead4d86bbd4cb1da"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "7e9342afddb8535928c65d729ce454ed2402f193b3d83f45d142b56c1c5e2e71"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "range": "1725–1732",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Rocco (Venezia, San Polo)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 379"
+          ],
+          "printedYears": {
+            "1725": "Corner (1758), p. 379",
+            "1732": "Wikipedia (it), Chiesa di San Rocco, oldid 145878685"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      }
+    ],
+    "cardSweep": {
+      "scope": "every wall and roof feature the edition draws in the area, rendered with featureCard in English and Italian",
+      "buildings": 1597,
+      "tileFeatures": 3640,
+      "distinctFeatures": 3189,
+      "cards": 6378,
+      "pattern": "(?<![\\d.,])1 (storeys|piani)\\b",
+      "plural": 0,
+      "singularBuildings": 0,
+      "cardsListingALinkTwice": 0,
+      "browser": {
+        "cards": 40,
+        "plural": 0
+      }
+    },
+    "eventCardSweep": {
+      "events": 11,
+      "featureEventPairs": 32,
+      "datedRowsRendered": 128,
+      "byBasis": {
+        "primary": 4,
+        "independent": 2,
+        "pending": 5
+      },
+      "citationFailures": 0,
+      "labelFailures": 0
+    },
+    "changedCardSample": {
+      "sampled": 10,
+      "of": 21,
+      "rule": "one card per event group of perRow citation and label, alternating label changes and citation-only changes, a wall before a roof unit",
+      "cards": [
+        {
+          "id": "roof-epfl1808-15917-block-ad4419aab8ff411e",
+          "events": [
+            "san-stin-demolished"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "b27",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.326947%2C45.437753%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15917-block-ad4419aab8ff411e",
+              "cardTextSha256": "654a7a2050c010219b4f7c963a1ba479dc82e786acc56174e53392b40ef997e9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.326947%2C45.437753%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15917-block-ad4419aab8ff411e",
+              "cardTextSha256": "de2d011a03dfc6fc57bcb79fed55ed9156904daa874fc620148e4c49a93f0417"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1810–1846, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-15907-block-8d43f0759eabe0c8",
+          "events": [
+            "san-mattio-demolished"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b35",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.333322%2C45.438788%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15907-block-8d43f0759eabe0c8",
+              "cardTextSha256": "3f3c1f1a434ea33739d2319b41bda4550b420e8087678ce3e401ca468ee0ac48"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.333322%2C45.438788%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15907-block-8d43f0759eabe0c8",
+              "cardTextSha256": "58986dc5049aa4a11f3296f2b046116cad26577ef5e0310bb5ef627e297186e5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1808–1818, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-825-block-ae64c3c8fd5f5aab",
+          "events": [
+            "san-boldo-demolished"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "b27",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.328742%2C45.439405%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-825-block-ae64c3c8fd5f5aab",
+              "cardTextSha256": "595ab9c7b339afd93032830b4daf456c1041c262fbbc5531e6552406362380b5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.328742%2C45.439405%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-825-block-ae64c3c8fd5f5aab",
+              "cardTextSha256": "2e7c4467c0883f9233e8daa8ea2c9c16394af318267bafffd23cd6e79952a576"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1826–1830, Two independent sources, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-15942-block-577cb208c5b9024e",
+          "events": [
+            "rielo-de-san-toma-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b44",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.326466%2C45.437342%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15942-block-577cb208c5b9024e",
+              "cardTextSha256": "169dd0bc4b3cc3393373c97f4bffdbc7ec6e95cb6effd21e7e9c599248398421"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.326466%2C45.437342%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15942-block-577cb208c5b9024e",
+              "cardTextSha256": "d61a9a5a0a24390c7814bd3bbd495b920931f7130ff7e870d2e7a0b702ca1f90"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1801–1805, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-775-block-f49877c214dfb893",
+          "events": [
+            "rio-del-parucheta-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.328069%2C45.439137%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-775-block-f49877c214dfb893",
+              "cardTextSha256": "b4ca6adfc27eabf4b3d4a3c8b75d48087641b0d928c770dfd7b704733183b78e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.328069%2C45.439137%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-775-block-f49877c214dfb893",
+              "cardTextSha256": "2dd4eae76dff1f879aa66f357aa74f24d399073e249d4ffd3652f34b382099cd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1780–1806, Primary record, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-788-block-bc5e2fd94afc0da5",
+          "events": [
+            "rio-de-la-pergola-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.328848%2C45.438573%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-788-block-bc5e2fd94afc0da5",
+              "cardTextSha256": "e065b0034ca22f3ad8d7d3555cff6a7791ad8e52e8be48c25e1f8d62ddbcdc87"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.328848%2C45.438573%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-788-block-bc5e2fd94afc0da5",
+              "cardTextSha256": "38ee1fd8d81fdba0a5bb8744eeb16c2b11b9c69401681ef4edfd980b74d05366"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1806, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-695-block-c896f184745a11c3",
+          "events": [
+            "rielo-de-san-toma-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b22",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.327139%2C45.437533%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-695-block-c896f184745a11c3",
+              "cardTextSha256": "b552f0f11e764dd3ed78e1494b1f0ecd2f832ad366db2178e2bfa010d7b8fecf"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.327139%2C45.437533%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-695-block-c896f184745a11c3",
+              "cardTextSha256": "0dc1fe4daca52310339fe667c634c742623d31bfa911262fb87ed3e0d9062a19"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1801–1805, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-777-block-f49877c214dfb893",
+          "events": [
+            "rio-del-parucheta-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.328349%2C45.438977%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-777-block-f49877c214dfb893",
+              "cardTextSha256": "ed12e938bb3cfe4bf8bda4f975b2f768f138f9f5521d1c9c3260dfad77b4cbd5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.328349%2C45.438977%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-777-block-f49877c214dfb893",
+              "cardTextSha256": "6e8b76bf504544b8796ebca00610b5776d903fe055bb7d95c6a6fd5ed98adc84"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1780–1806, Primary record, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-790-block-bc5e2fd94afc0da5",
+          "events": [
+            "rio-de-la-pergola-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b54",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.328818%2C45.438763%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-790-block-bc5e2fd94afc0da5",
+              "cardTextSha256": "8009a524ead6588d1eb4e1a24975c362707bdbc2b66d6e8dc9bd9710d7c89ba5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.328818%2C45.438763%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-790-block-bc5e2fd94afc0da5",
+              "cardTextSha256": "0851e10c3b1348d1d2392691d64782af7385bdffdbd0f2b91ade98b2e50158f4"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1806, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-696-block-c896f184745a11c3",
+          "events": [
+            "rielo-de-san-toma-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.327294%2C45.437537%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-696-block-c896f184745a11c3",
+              "cardTextSha256": "467fa96a0810ba1429bb04db3e392aae8ed2c5417f570700c665b61cddb4ae63"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.327294%2C45.437537%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-696-block-c896f184745a11c3",
+              "cardTextSha256": "90aeaa2fae765dff13a5a1c272af56463dfc0075aee0903a7fc03c40250ed2ad"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1801–1805, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        }
+      ]
+    },
+    "eventSurfaces": [
+      {
+        "id": "rio-de-san-silvestro-fill-before",
+        "event": "rio-de-san-silvestro-fill",
+        "range": "1808–1846",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 2,
+          "citedAfter": 4,
+          "labelBefore": "corroborated",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 4,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3329323%2C45.4379173%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-san-silvestro-fill-before",
+            "cardTextSha256": "f38d4fe1dfadd71747794f5c48d0e135a5fa84bd8fcde9dc9dcd5ef2bbac3cc9"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3329323%2C45.4379173%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-san-silvestro-fill-before",
+            "cardTextSha256": "9e3de0bb1d254e7ee0e5b311e79ec97f6096db9c35208aa57e5e313d96fb2868"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-de-sant-aponal-fill-before",
+        "event": "rio-de-sant-aponal-fill",
+        "range": "1808–1846",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 2,
+          "citedAfter": 4,
+          "labelBefore": "corroborated",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 4,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3324245%2C45.4382885%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-sant-aponal-fill-before",
+            "cardTextSha256": "b138aeb95cfa6aeef36e87b9bc77e8ca2ddc03f461a0fe9e13f0d051d4de29cf"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3324245%2C45.4382885%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-sant-aponal-fill-before",
+            "cardTextSha256": "dfccd12854799458cca2a9fee9cd99dd7a865e27e860f92be2ec572be2764fe2"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-dei-nomboli-fill-before",
+        "event": "rio-dei-nomboli-fill",
+        "range": "1808–1846",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 2,
+          "citedAfter": 4,
+          "labelBefore": "corroborated",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 4,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3279513%2C45.4366888%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-dei-nomboli-fill-before",
+            "cardTextSha256": "baf22e307e89eb5a7868b0ad6c8702bbd47fe1a1b95da96cd0a2399100c7b53f"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3279513%2C45.4366888%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-dei-nomboli-fill-before",
+            "cardTextSha256": "e9c44f519729dbcbdd4371589fea798ecff0e401b085c9356acfdec56178ddf8"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-de-le-carampane-fill-before",
+        "event": "rio-de-le-carampane-fill",
+        "range": "1808–1846",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 2,
+          "citedAfter": 4,
+          "labelBefore": "corroborated",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 4,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1500&cam=12.3313326%2C45.4385927%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-le-carampane-fill-before",
+            "cardTextSha256": "ab5aeb58920fabfef0c68c379da301524f65d875ebdfb4c1e5f85ade258c4c82"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1500&cam=12.3313326%2C45.4385927%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1500 / rio-de-le-carampane-fill-before",
+            "cardTextSha256": "528d3ff18fcc3329a8f52df879fd789486e0b78b2d72aa801e512f6f68afb217"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      }
+    ],
+    "failures": [],
+    "observations": [
+      {
+        "name": "One-language event source titles",
+        "note": {
+          "en": "Event source titles in events.json are written once and served to both languages, as the Italian check of December 2026 records (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, outstanding). Because I11 shows every linked source, Italian cards now print more of them, for example “Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143”, “Napoleonic cadastre of 1808, vector edition by EPFL …” and “Wikipedia (it), Rio terà, chronological list of fills”. The Italian labels, notes and headings read correctly; the titles need the schema change that record names, and do not change this result.",
+          "it": "I titoli delle fonti degli eventi in events.json sono scritti una volta e serviti in entrambe le lingue, come registra il controllo dell’italiano di dicembre 2026 (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, in sospeso). Poiché l’I11 mostra ogni fonte collegata, le schede italiane ne stampano ora di più, per esempio «Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143», «Napoleonic cadastre of 1808, vector edition by EPFL …» e «Wikipedia (it), Rio terà, chronological list of fills». Diciture, note e intestazioni italiane si leggono correttamente; i titoli richiedono la modifica di schema indicata da quel resoconto e non cambiano questo esito."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "Tower volume 14856 before 1846",
+        "source": "bake-i10-corrections.json holds",
+        "reason": "San Giovanni Elemosinario’s tower overlaps osm-20223010-54bfc881731a438c by 3.93 m² in 1500 and c. 1729 (measured on the tiles), unchanged by I10 and held for the Rialto coppi faces; not a change of this row."
+      },
+      {
+        "name": "The 1808 cadastre as the primary record of later changes",
+        "source": "bake-i11-corrections.json holds",
+        "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it, although for a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the record dates one end only. The coordinator accepted this: the label states the kind of source, and the C grade and its note carry the uncertainty."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1436 @@
+{
+  "area": "cannaregio",
+  "edition": "c1729",
+  "key": "cannaregio/c1729",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I11 recheck · Cannaregio",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The 10 cards that failed on 10 December now cite every linked source of their event, San Marcuola 1728–1736, Santa Fosca 1679–1741 and the San Giovanni Grisostomo bell tower 1590–1604, whose note now says that Levi gives no year and whose date rows cite Stringa’s 1604 Sansovino. The 3 Santa Fosca walls and the Santa Fosca roof unit still say that Levi (1890, p. 33) dates a renewal to the end of the seventeenth century, as his §51 does, but cite no page of Levi; the text predates I11. A sweep of 16,288 cards finds no storey count of one in the plural, and the dated rows of 20 events on 110 features, of 5 event surfaces and of 10 sampled cards cite every linked source once under the label of their basis.",
+    "it": "Le 10 schede che non avevano superato la verifica del 10 dicembre citano ora tutte le fonti collegate del loro evento, San Marcuola 1728–1736, Santa Fosca 1679–1741 e il campanile di San Giovanni Grisostomo 1590–1604, la cui nota dice ora che Levi non indica un anno e le cui righe della data citano il Sansovino dello Stringa del 1604. I 3 muri di Santa Fosca e l’unità di tetto di Santa Fosca dicono ancora che Levi (1890, p. 33) data un rinnovamento alla fine del Seicento, come fa il suo §51, ma non citano alcuna pagina del Levi; il testo è anteriore all’I11. Un controllo di 16.288 schede non trova alcun numero di piani pari a uno al plurale, e le righe datate di 20 eventi su 110 elementi, di 5 superfici d’evento e di 10 schede campione citano una sola volta ogni fonte collegata, con la dicitura della sua base."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-10-i9-i10.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of the I11 changes, on commit 0ca977d6 (the I11 bake with its follow-up on unlinked primary records and repeated links). Read AGENTS.md, the row’s I9–I10 re-check record of 10 December, bake-i11-corrections.json (perRow, surfaces, entries, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js and events.json. Took what each cited source gives from the event notes of events.json and from the I9–I10 record, which read Corner, Stringa and Levi §77 in their scans; opened Levi (1890) §51 on Santa Fosca in the archive.org OCR text. Decoded every z16 building tile, gave each feature the area that contains its anchor point in production-areas.geojson, and rendered featureCard in English and Italian for every distinct wall and roof feature the edition draws in the area and for each of the area’s event surfaces in the edition: searched every card for a storey count of one in the plural (the pattern of test/i11-rebake.test.js), compared every dated-change row’s range, label and links with its event under the dated-change rule, and checked that no list on the card repeats a link. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened each card by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and opened the event surfaces in the date grade view (inspect=date); compared the record ID, the six grades and the card text with the tile and with featureCard, and read each note and dated-change row in both languages. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna delle modifiche dell’I11, sul commit 0ca977d6 (l’elaborazione I11 con il suo seguito sulle fonti primarie senza collegamento e sui collegamenti ripetuti). Letti AGENTS.md, il resoconto della riverifica I9–I10 del 10 dicembre per la riga, bake-i11-corrections.json (perRow, surfaces, entries, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js ed events.json. Quanto dà ciascuna fonte citata è stato preso dalle note degli eventi di events.json e dal resoconto I9–I10, che ha letto Corner, lo Stringa e il §77 del Levi nelle scansioni; aperto il §51 del Levi (1890) su Santa Fosca nel testo OCR di archive.org. Decodificate tutte le tessere z16 degli edifici, assegnato a ogni elemento la zona che ne contiene il punto di ancoraggio in production-areas.geojson e generata con featureCard, in inglese e in italiano, la scheda di ogni elemento distinto di muro e di tetto che l’edizione disegna nella zona e di ogni superficie d’evento della zona nell’edizione: cercato in ogni scheda un numero di piani pari a uno al plurale (lo schema di test/i11-rebake.test.js), confrontati intervallo, dicitura e collegamenti di ogni riga dei cambiamenti datati con il suo evento secondo la regola dei cambiamenti datati, e verificato che nessun elenco della scheda ripeta un collegamento. Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta ogni scheda con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e aperte le superfici d’evento nella vista dei gradi della data (inspect=date); confrontati l’identificativo del record, i sei gradi e il testo della scheda con la tessera e con featureCard, e lette in entrambe le lingue ogni nota e ogni riga dei cambiamenti datati. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I11": {
+        "citation": 99,
+        "label": 62,
+        "text": 1
+      },
+      "causes": [
+        "event-citations",
+        "event-labels",
+        "grisostomo-tower"
+      ],
+      "eventSurfaces": 5,
+      "i9i10Failures": 10
+    },
+    "features": [
+      {
+        "id": "osm-1388003650-eb77f12c87d9143e",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e4",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3288948%2C45.4429641%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388003650-eb77f12c87d9143e",
+              "cardTextSha256": "f654ba2f42edd71ad6b1ff6a2cbd56a6b97921799444b817be671847b0e144e3"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3288948%2C45.4429641%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388003650-eb77f12c87d9143e",
+              "cardTextSha256": "761218b30f6910c86d7c8668b23fd6bfbcf93612984e3fa65f824d77255da574"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, Primary record or independent corroboration needed, 3 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "range": "1728–1736",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Marcuola",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 259",
+            "Martina Mander, Massari, Giorgio, Dizionario Biografico degli Italiani, vol. 71 (2008)"
+          ],
+          "printedYears": {
+            "1728": "Corner (1758), p. 259; Mander, Dizionario Biografico degli Italiani (2008)",
+            "1736": "Wikipedia (it), Chiesa di San Marcuola, oldid 152761254"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-1388008450-6c17ff8955fed05a",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e4",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3286954%2C45.4429195%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388008450-6c17ff8955fed05a",
+              "cardTextSha256": "e71724c255e27773320a86aa8ff5e90c6916f31dfb1af15480fb4b83e5de1e67"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3286954%2C45.4429195%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388008450-6c17ff8955fed05a",
+              "cardTextSha256": "65e1342ecccd273d3832eead365c3df325bd78f988bec57f3185883d6dd3c670"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, Primary record or independent corroboration needed, 3 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "range": "1728–1736",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Marcuola",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 259",
+            "Martina Mander, Massari, Giorgio, Dizionario Biografico degli Italiani, vol. 71 (2008)"
+          ],
+          "printedYears": {
+            "1728": "Corner (1758), p. 259; Mander, Dizionario Biografico degli Italiani (2008)",
+            "1736": "Wikipedia (it), Chiesa di San Marcuola, oldid 152761254"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "i9i10Failure": "uncited-range-year and Levi text",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-persisted",
+          "grades": "CCDCCC",
+          "evidence": "c38",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "4ae09dc5e76cc45a9894621b5ea9b4950dbe820819782965faab24728b7cbcfc"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "cf843b1adeafff698e2ed57e4b56edc3137927797d4f0ee31b6f42a4cccae9b5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "range": "1590–1604",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giovanni Grisostomo",
+            "Francesco Sansovino and Giovanni Stringa, Venetia città nobilissima et singolare (Venezia, 1604), book III, c. 143"
+          ],
+          "printedYears": {
+            "1590": "Wikipedia (it), Chiesa di San Giovanni Grisostomo, oldid 153271867",
+            "1604": "Sansovino and Stringa, Venetia città nobilissima (1604), book III, c. 143"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "text": {
+          "en": "The note says that Levi (1890, §77, p. 47) gives an overall height of 21 m and has the tower finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished (“in questi giorni”), as the I9–I10 record read both; the Italian says the same, with “libro III”. The height and roof rows cite Levi’s page n48.",
+          "it": "La nota dice che Levi (1890, §77, p. 47) dà un’altezza complessiva di 21 m e il campanile ultimato solo al tempo dello Stringa, senza un anno, e che lo Stringa (1604, libro III, c. 143) lo dice appena ultimato («in questi giorni»), come il resoconto I9–I10 li ha letti; l’inglese dice lo stesso. Le righe dell’altezza e del tetto citano la pagina n48 del Levi."
+        },
+        "result": "passed"
+      },
+      {
+        "id": "osm-19270230-c1337699f15b621a",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19270230-c1337699f15b621a",
+              "cardTextSha256": "387250b36793f4a1643d4fdcdbbc1344f43d234b2039361091f5cd358d5a9b9e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-19270230-c1337699f15b621a",
+              "cardTextSha256": "c388d81d286f57f7379404d2a0c6e189c9dd6b3c1514eb16a4d8dceee1eaccb8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "range": "1679–1741",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 265"
+          ],
+          "printedYears": {
+            "1679": "Corner (1758), p. 265",
+            "1741": "Wikipedia (it), Chiesa di Santa Fosca, oldid 125265108"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "failed",
+        "failure": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "id": "osm-23733090-7343bc12bf7fc1d0",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-23733090-7343bc12bf7fc1d0",
+              "cardTextSha256": "2a0d1569f1dcb6d811ce4d54bf276eaa8fecd900b7a0b8218f66544986d99653"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-23733090-7343bc12bf7fc1d0",
+              "cardTextSha256": "d8fb3486b68842068eb3d5cab7b6a522b33900dff850297f532c28b4eeae6785"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "range": "1679–1741",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 265"
+          ],
+          "printedYears": {
+            "1679": "Corner (1758), p. 265",
+            "1741": "Wikipedia (it), Chiesa di Santa Fosca, oldid 125265108"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "failed",
+        "failure": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "id": "osm-3321261780-67d0a36116ca0a69",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-3321261780-67d0a36116ca0a69",
+              "cardTextSha256": "538304512d4c49a4882327098f5d211eb0e8963b4a23f78ae1dc3b25a96da9f3"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-3321261780-67d0a36116ca0a69",
+              "cardTextSha256": "720f3fdbb210205f6ee63e2c68f3953bfaf7cc60e035ee49abe6f9fc320601af"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "range": "1679–1741",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 265"
+          ],
+          "printedYears": {
+            "1679": "Corner (1758), p. 265",
+            "1741": "Wikipedia (it), Chiesa di Santa Fosca, oldid 125265108"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "failed",
+        "failure": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 6.2,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e97",
+          "events": [
+            "santa-fosca-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15841-block-aaea983d124a5bf0",
+              "cardTextSha256": "d599a72c0124da38e7bf9eece61dd078fadf489a72d124bd6b94602b987fe9f9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15841-block-aaea983d124a5bf0",
+              "cardTextSha256": "ca301e5a46b4dc0c345286217410725c1431ed539bd6288d0f43ae0c6428f01a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1679–1741, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "santa-fosca-rebuilt",
+          "range": "1679–1741",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di Santa Fosca (Venezia, Cannaregio)",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 265"
+          ],
+          "printedYears": {
+            "1679": "Corner (1758), p. 265",
+            "1741": "Wikipedia (it), Chiesa di Santa Fosca, oldid 125265108"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "failed",
+        "failure": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15844-block-b0993cf24b8fd902",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e84",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3287875%2C45.44304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15844-block-b0993cf24b8fd902",
+              "cardTextSha256": "1acbbd15a839e655d189a7e455a8eb4631f4136d868cc7062de21e03986c2bd8"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3287875%2C45.44304%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15844-block-b0993cf24b8fd902",
+              "cardTextSha256": "b56816248f1c612bac2122cf74842a66a657fada08effb7809c096a498ae8f80"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, Primary record or independent corroboration needed, 3 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "range": "1728–1736",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Marcuola",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 259",
+            "Martina Mander, Massari, Giorgio, Dizionario Biografico degli Italiani, vol. 71 (2008)"
+          ],
+          "printedYears": {
+            "1728": "Corner (1758), p. 259; Mander, Dizionario Biografico degli Italiani (2008)",
+            "1736": "Wikipedia (it), Chiesa di San Marcuola, oldid 152761254"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e85",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3289352%2C45.4430104%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+              "cardTextSha256": "39de60c353a3070ad7a7e21ed32897fc852033723b4c00eeca3aaadbc0810ba4"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3289352%2C45.4430104%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15844-way-21257-block-b0993cf24b8fd902",
+              "cardTextSha256": "b9cfe927e7f2e9f722f4d410e4168ce6603d73f8a44fa8a03f30c6842580cffb"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, Primary record or independent corroboration needed, 3 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "range": "1728–1736",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Marcuola",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 259",
+            "Martina Mander, Massari, Giorgio, Dizionario Biografico degli Italiani, vol. 71 (2008)"
+          ],
+          "printedYears": {
+            "1728": "Corner (1758), p. 259; Mander, Dizionario Biografico degli Italiani (2008)",
+            "1736": "Wikipedia (it), Chiesa di San Marcuola, oldid 152761254"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15845-block-b0993cf24b8fd902",
+        "i9i10Failure": "uncited-range-year",
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e86",
+          "events": [
+            "san-marcuola-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3284716%2C45.4429354%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15845-block-b0993cf24b8fd902",
+              "cardTextSha256": "e76e8fb0ed628d7472ae0dc05c407015d0069367d6cdc5671d4090c4f6b7b908"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3284716%2C45.4429354%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15845-block-b0993cf24b8fd902",
+              "cardTextSha256": "2c721605295dc816086cb459c735a7a1b965c32002887b93980def9c0faedea6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1728–1736, Primary record or independent corroboration needed, 3 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-marcuola-rebuilt",
+          "range": "1728–1736",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Marcuola",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), p. 259",
+            "Martina Mander, Massari, Giorgio, Dizionario Biografico degli Italiani, vol. 71 (2008)"
+          ],
+          "printedYears": {
+            "1728": "Corner (1758), p. 259; Mander, Dizionario Biografico degli Italiani (2008)",
+            "1736": "Wikipedia (it), Chiesa di San Marcuola, oldid 152761254"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "result": "passed"
+      }
+    ],
+    "cardSweep": {
+      "scope": "every wall and roof feature the edition draws in the area, rendered with featureCard in English and Italian",
+      "buildings": 4071,
+      "tileFeatures": 9258,
+      "distinctFeatures": 8144,
+      "cards": 16288,
+      "pattern": "(?<![\\d.,])1 (storeys|piani)\\b",
+      "plural": 0,
+      "singularBuildings": 0,
+      "cardsListingALinkTwice": 0,
+      "browser": {
+        "cards": 50,
+        "plural": 0
+      }
+    },
+    "eventCardSweep": {
+      "events": 20,
+      "featureEventPairs": 110,
+      "datedRowsRendered": 440,
+      "byBasis": {
+        "primary": 10,
+        "independent": 1,
+        "pending": 9
+      },
+      "citationFailures": 0,
+      "labelFailures": 0
+    },
+    "changedCardSample": {
+      "sampled": 10,
+      "of": 89,
+      "rule": "one card per event group of perRow citation and label, alternating label changes and citation-only changes, a wall before a roof unit",
+      "cards": [
+        {
+          "id": "osm-1388006700-0fafba4055cbb96f",
+          "events": [
+            "san-canciano-nave-raised"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "e5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.338752%2C45.440164%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388006700-0fafba4055cbb96f",
+              "cardTextSha256": "f4540fe1bd4035ad769c587b5be6bef87806786192a886213757cb87958f0698"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.338752%2C45.440164%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388006700-0fafba4055cbb96f",
+              "cardTextSha256": "db5e1789a646b4cfe7352dc1ee3d3f7b97ea397c93377e27394499ad5127aea5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1760–1763, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-10750-block-c649657539742614",
+          "events": [
+            "rio-dei-franceschi-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b62",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.336324%2C45.441319%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10750-block-c649657539742614",
+              "cardTextSha256": "eb962032cb8fa5ca358b350d99ca3889be87a44799e4ae2720b93e5e3db86111"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.336324%2C45.441319%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10750-block-c649657539742614",
+              "cardTextSha256": "f19a95d598ac0fa1f82fc9c6ec16715f116138cffd074ebfd16bd5aef2c752c8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1806, Primary record, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "osm-1388438570-094b99d10c83be2b",
+          "events": [
+            "san-geremia-rebuilt"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "e25",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.325183%2C45.442617%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388438570-094b99d10c83be2b",
+              "cardTextSha256": "14105b4bf4bbd28b773d9a74ce1c2f88f02b69ee3ebeeef34a4b75fac2f7d745"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.325183%2C45.442617%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388438570-094b99d10c83be2b",
+              "cardTextSha256": "ac9e8ae56744ed072da7659497b6f869deb400842b05504b3bb8bf508887a2c9"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1753–1760, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-10871-block-133cb7bbcefb8251",
+          "events": [
+            "rielo-de-santi-apostoli-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.337573%2C45.440858%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10871-block-133cb7bbcefb8251",
+              "cardTextSha256": "f07ded126651e4923f6fd6b7670aaf014e06694365dee5ca790b7192a82ff481"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.337573%2C45.440858%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10871-block-133cb7bbcefb8251",
+              "cardTextSha256": "49d8b972114e5503c0c19d4d0f4a74cd891ae533fe825d2ecb627398eee285e8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1776–1806, Primary record, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-12079-block-6dbd0b5dce319b87",
+          "events": [
+            "anconetta-oratory-demolished"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.329105%2C45.443992%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12079-block-6dbd0b5dce319b87",
+              "cardTextSha256": "b694b70424e8ceaf6429a7584a3d3356fdc84d72a79958477e10f4b10e9482fb"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.329105%2C45.443992%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12079-block-6dbd0b5dce319b87",
+              "cardTextSha256": "5d083e549afd227f02dfe5f2ff7e3e2ba9a950ade2f145b3ed226789bfc2c040"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1855, Primary record or independent corroboration needed, 2 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-10873-block-679358b706097033",
+          "events": [
+            "rielo-de-santi-apostoli-fill",
+            "rio-dei-franceschi-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3376%2C45.441127%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10873-block-679358b706097033",
+              "cardTextSha256": "1a67eab0fb00fa66036aebc6578d72e05a6e0530a0d97bc5b2f37716a82bb715"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3376%2C45.441127%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-10873-block-679358b706097033",
+              "cardTextSha256": "d4953a6eff498e55ceef8c4e3bd121fe0ef3052c073a2d619a6a5e9fde6a4805"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1776–1806, Primary record, 3 linked sources",
+            "1806, Primary record, 3 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-7773-block-d32f8aaf950cf98d",
+          "events": [
+            "teatro-san-giovanni-grisostomo-built"
+          ],
+          "labelChangedByI11": false,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.338123%2C45.438976%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-7773-block-d32f8aaf950cf98d",
+              "cardTextSha256": "d960b6ef6a9cec87cbd84774ba1fe5f823f57fa011ac3cc4a8f8fe83bba67dfd"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.338123%2C45.438976%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-7773-block-d32f8aaf950cf98d",
+              "cardTextSha256": "2f97767c80d7376a170a90a38e71ab64d527e8c2c2edb897cef3b3c0e7461b12"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1677–1678, Primary record or independent corroboration needed, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+          "events": [
+            "rio-de-san-leonardo-east-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.327692%2C45.443728%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+              "cardTextSha256": "b5758d5cc92b5ef998acc39ce9c07390722cd44fe56a983109bb3ce6d1796bc5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.327692%2C45.443728%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12433-block-8ec9dcd721b68fb8",
+              "cardTextSha256": "4b9c82fc0834b3504bf44656d306e2c4d15fe2bb8edce7f6088d0d0233bcf614"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1787–1809, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-12591-block-6f577156b096b053",
+          "events": [
+            "rio-de-san-leonardo-west-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.32591%2C45.443509%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12591-block-6f577156b096b053",
+              "cardTextSha256": "5eed4aeb4e7c994cb62ef45c1c10afbbfb1d08b5c8c4ca908df1627d46aa3ad2"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.32591%2C45.443509%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                7,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12591-block-6f577156b096b053",
+              "cardTextSha256": "11c1f02b79a7f334ed67743f217b95a3b9f5d103dedaa0163370b30cca7ac6e0"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1808–1818, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        },
+        {
+          "id": "roof-epfl1808-12597-block-d96051abede74697",
+          "events": [
+            "rio-de-san-leonardo-east-fill",
+            "rio-de-san-leonardo-west-fill"
+          ],
+          "labelChangedByI11": true,
+          "evidence": "b59",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.326502%2C45.443622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12597-block-d96051abede74697",
+              "cardTextSha256": "c478d50e7b90d89eb26099e47127283e1de07c67b7d4fe70427efcbdb0a6d0a1"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.326502%2C45.443622%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-12597-block-d96051abede74697",
+              "cardTextSha256": "0d2a5ac0468afee817e1e7ab17bc3c4945ad3addf2977566a4f912cfa0167f97"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "datedRows": [
+            "1787–1809, Primary record, 4 linked sources",
+            "1808–1818, Primary record, 4 linked sources"
+          ],
+          "citesAllLinkedSources": true,
+          "repeatsNoLink": true,
+          "labelFitsBasis": true,
+          "readsCorrectlyInItalian": true
+        }
+      ]
+    },
+    "eventSurfaces": [
+      {
+        "id": "rio-barba-frutariol-fill-before",
+        "event": "rio-barba-frutariol-fill",
+        "range": "1808–1818",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.3375554%2C45.4417215%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-barba-frutariol-fill-before",
+            "cardTextSha256": "0db773fe749b8a363bf1dd4cbb8fb6814c251f104d104468da772e3d613525e2"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.3375554%2C45.4417215%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-barba-frutariol-fill-before",
+            "cardTextSha256": "761f0b941085693961ccad655d51a4e57739f92a16570e496e6b978f8f205f4d"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-dei-do-ponti-cristo-fill-before",
+        "event": "rio-dei-do-ponti-cristo-fill",
+        "range": "1818–1850",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 4,
+          "labelBefore": "lead",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 4,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.3285007%2C45.4432257%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              -21
+            ],
+            "recordId": "c1729 / rio-dei-do-ponti-cristo-fill-before",
+            "cardTextSha256": "e9d7f0af6d960f3a9aaed4c15a008b484682c3948922bdd0ec8534ed08e1afe7"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.3285007%2C45.4432257%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              -21
+            ],
+            "recordId": "c1729 / rio-dei-do-ponti-cristo-fill-before",
+            "cardTextSha256": "5b06ef040de68bdda85a0b55a07527fdabadb17a4540b244b9845708b3ba3d9c"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-dei-do-ponti-drio-la-chiesa-fill-before",
+        "event": "rio-dei-do-ponti-drio-la-chiesa-fill",
+        "range": "1818–1850",
+        "i11": {
+          "kinds": [
+            "citation"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "lead"
+        },
+        "label": "Primary record or independent corroboration needed",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.3292542%2C45.442891%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-dei-do-ponti-drio-la-chiesa-fill-before",
+            "cardTextSha256": "a2bb15f7e1547e5a9eaca8334fbc895c1db27c4349531883f49d6fee6c8997c3"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.3292542%2C45.442891%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-dei-do-ponti-drio-la-chiesa-fill-before",
+            "cardTextSha256": "6b3cfa9459a61113b8b59ee72f4cbb9e266bbe209287dd67e4052dbf89c2404c"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-morto-farsetti-fill-before",
+        "event": "rio-morto-farsetti-fill",
+        "range": "1818–1915",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.3287259%2C45.4442796%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-morto-farsetti-fill-before",
+            "cardTextSha256": "ece6d94709b20c09b7d353722a5cb3a017608479f2633a0ec607edec40528ac7"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.3287259%2C45.4442796%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-morto-farsetti-fill-before",
+            "cardTextSha256": "0934b0ba9199a32dd3af14e464ef27f7cdc70df0a88f7e39fda375f3fad93275"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      },
+      {
+        "id": "rio-de-la-crea-fill-before",
+        "event": "rio-de-la-crea-fill",
+        "range": "1834–1835",
+        "i11": {
+          "kinds": [
+            "citation",
+            "label"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 5,
+          "labelBefore": "lead",
+          "labelAfter": "primary-record"
+        },
+        "label": "Primary record",
+        "linkedSources": 5,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=c1729&cam=12.321614%2C45.4450244%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-de-la-crea-fill-before",
+            "cardTextSha256": "5799db344c4cdfa0743285e0d430891e31a8251b0b8532bef051da610a75edc5"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=c1729&cam=12.321614%2C45.4450244%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "c1729 / rio-de-la-crea-fill-before",
+            "cardTextSha256": "db7c72cc07cb5afd87d893e252e363d41434c33f6609e4a445d73bbd4e9acaba"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      }
+    ],
+    "failures": [
+      {
+        "feature": "osm-19270230-c1337699f15b621a",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+        "cause": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "feature": "osm-23733090-7343bc12bf7fc1d0",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+        "cause": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "feature": "osm-3321261780-67d0a36116ca0a69",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+        "cause": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15841-block-aaea983d124a5bf0",
+        "edition": "c1729",
+        "camera": "/?view=3d&era=c1729&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+        "cause": {
+          "en": "The note says that Levi (1890, p. 33) dates a renewal of Santa Fosca to the end of the seventeenth century, which his §51 does (“E poscia alla fine del secolo XVII”), but the card cites no page of Levi: its date row and dated change cite only the encyclopaedia and Corner (p. 265), and the atlas’s reference to that page (levi-1890-n34) is cited only by the Santa Fosca bell-tower records. The text and its sources are unchanged since the I8 bake, so I11 did not cause it, but the card names a dated source it does not cite.",
+          "it": "La nota dice che Levi (1890, p. 33) data un rinnovamento di Santa Fosca alla fine del Seicento, come fa il suo §51 («E poscia alla fine del secolo XVII»), ma la scheda non cita alcuna pagina del Levi: la riga della data e il cambiamento datato citano solo l’enciclopedia e Corner (p. 265), e il riferimento dell’atlante a quella pagina (levi-1890-n34) è citato solo dai record del campanile di Santa Fosca. Testo e fonti sono invariati dall’elaborazione I8, quindi non li ha causati l’I11, ma la scheda nomina una fonte datata che non cita."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "name": "One-language event source titles",
+        "note": {
+          "en": "Event source titles in events.json are written once and served to both languages, as the Italian check of December 2026 records (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, outstanding). Because I11 shows every linked source, Italian cards now print more of them, for example “Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143”, “Napoleonic cadastre of 1808, vector edition by EPFL …” and “Wikipedia (it), Rio terà, chronological list of fills”. The Italian labels, notes and headings read correctly; the titles need the schema change that record names, and do not change this result.",
+          "it": "I titoli delle fonti degli eventi in events.json sono scritti una volta e serviti in entrambe le lingue, come registra il controllo dell’italiano di dicembre 2026 (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, in sospeso). Poiché l’I11 mostra ogni fonte collegata, le schede italiane ne stampano ora di più, per esempio «Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143», «Napoleonic cadastre of 1808, vector edition by EPFL …» e «Wikipedia (it), Rio terà, chronological list of fills». Diciture, note e intestazioni italiane si leggono correttamente; i titoli richiedono la modifica di schema indicata da quel resoconto e non cambiano questo esito."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "San Marcuola and Santa Fosca in c. 1729",
+        "source": "bake-i9-corrections.json holds; event-sources-audit.md, coordinator decisions",
+        "reason": "c. 1729 falls inside both ranges (1728–1736 and 1679–1741). The bake draws both earlier churches; the San Marcuola card says “In this edition the earlier church stood” without the events.json effect note, and the Santa Fosca card does not name Corner’s 1679 demolition. Left to the coordinator, not re-judged here."
+      },
+      {
+        "name": "The 1808 cadastre as the primary record of later changes",
+        "source": "bake-i11-corrections.json holds",
+        "reason": "21 event surfaces, 20 of them fills whose primary record is the 1808 cadastre, and 32 events that walls cite have a linked primary record, so their rows read “Primary record”, as the dated-change rule (test/dated-change-rule.test.js) counts it, although for a change long after 1808, such as the Rio de l’Isola fill of 1966–67, the record dates one end only. The coordinator accepted this: the label states the kind of source, and the C grade and its note carry the uncertainty."
+      }
+    ]
+  }
+}

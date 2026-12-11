@@ -1,0 +1,191 @@
+{
+  "area": "cannaregio",
+  "edition": "1997",
+  "key": "cannaregio/1997",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 recheck · Cannaregio",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The San Giovanni Grisostomo bell tower, the only card in this row that I11 changed, now gives 1590–1604 beside the encyclopaedia and Stringa’s 1604 Sansovino, under “Primary record or independent corroboration needed”, and its note says that Levi gives no year, in both languages. A sweep of the 6,884 cards of the 1,727 buildings drawn finds no storey count of one in the plural, and the reopened Rio de la Crea surface cites its 3 linked sources once.",
+    "it": "Il campanile di San Giovanni Grisostomo, unica scheda di questa riga cambiata dall’I11, dà ora il 1590–1604 accanto all’enciclopedia e al Sansovino dello Stringa del 1604, con «Serve una fonte primaria o una conferma indipendente», e la sua nota dice che Levi non indica un anno, in entrambe le lingue. Un controllo delle 6.884 schede dei 1.727 edifici disegnati non trova alcun numero di piani pari a uno al plurale, e la superficie del rio de la Crea riaperto cita una sola volta le sue 3 fonti collegate."
+  },
+  "record": "/reviews/district-audits/cannaregio-1997-independent-recheck-2026-12-11-i11.json",
+  "reviewedHead": "0ca977d637c76d36cdd2f832b3c513a520a20ca4",
+  "rechecks": "/reviews/district-audits/cannaregio-1997-independent-recheck-2026-12-10-i9-i10.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of the I11 changes, on commit 0ca977d6 (the I11 bake with its follow-up on unlinked primary records and repeated links). Read AGENTS.md, the row’s I9–I10 re-check record of 10 December, bake-i11-corrections.json (perRow, surfaces, entries, holds), the I11 section of research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js and events.json. Took what each cited source gives from the event notes of events.json and from the I9–I10 record, which read Corner, Stringa and Levi §77 in their scans; opened Levi (1890) §51 on Santa Fosca in the archive.org OCR text. Decoded every z16 building tile, gave each feature the area that contains its anchor point in production-areas.geojson, and rendered featureCard in English and Italian for every distinct wall and roof feature the edition draws in the area and for each of the area’s event surfaces in the edition: searched every card for a storey count of one in the plural (the pattern of test/i11-rebake.test.js), compared every dated-change row’s range, label and links with its event under the dated-change rule, and checked that no list on the card repeats a link. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened each card by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and opened the event surfaces in the date grade view (inspect=date); compared the record ID, the six grades and the card text with the tile and with featureCard, and read each note and dated-change row in both languages. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna delle modifiche dell’I11, sul commit 0ca977d6 (l’elaborazione I11 con il suo seguito sulle fonti primarie senza collegamento e sui collegamenti ripetuti). Letti AGENTS.md, il resoconto della riverifica I9–I10 del 10 dicembre per la riga, bake-i11-corrections.json (perRow, surfaces, entries, holds), la sezione I11 di research/notes/city/period-city.md, src/event-citations.js, src/pipeline-evidence.js, src/review-reader.js, test/i11-rebake.test.js, test/dated-change-rule.test.js ed events.json. Quanto dà ciascuna fonte citata è stato preso dalle note degli eventi di events.json e dal resoconto I9–I10, che ha letto Corner, lo Stringa e il §77 del Levi nelle scansioni; aperto il §51 del Levi (1890) su Santa Fosca nel testo OCR di archive.org. Decodificate tutte le tessere z16 degli edifici, assegnato a ogni elemento la zona che ne contiene il punto di ancoraggio in production-areas.geojson e generata con featureCard, in inglese e in italiano, la scheda di ogni elemento distinto di muro e di tetto che l’edizione disegna nella zona e di ogni superficie d’evento della zona nell’edizione: cercato in ogni scheda un numero di piani pari a uno al plurale (lo schema di test/i11-rebake.test.js), confrontati intervallo, dicitura e collegamenti di ogni riga dei cambiamenti datati con il suo evento secondo la regola dei cambiamenti datati, e verificato che nessun elenco della scheda ripeta un collegamento. Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta ogni scheda con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e aperte le superfici d’evento nella vista dei gradi della data (inspect=date); confrontati l’identificativo del record, i sei gradi e il testo della scheda con la tessera e con featureCard, e lette in entrambe le lingue ogni nota e ogni riga dei cambiamenti datati. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I11": {
+        "citation": 1
+      },
+      "causes": [
+        "event-citations"
+      ],
+      "eventSurfaces": 1,
+      "i9i10Failures": 1
+    },
+    "features": [
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "i9i10Failure": "uncited-range-year and Levi text",
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-1997",
+          "grades": "CCCCCC",
+          "evidence": "y110",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1997&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "80e8cb2dd15561045efceca8dfb68adedfecfab68326fceac4cc946f78258e31"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1997&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1997 / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "525705db4ebe39600b8850f4358b9795998776d9c19db514f8379310c09540de"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "matchesFeatureCard": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, Primary record or independent corroboration needed, 2 linked sources"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "range": "1590–1604",
+          "dateGrade": "C",
+          "basis": "pending",
+          "label": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "linkedSources": [
+            "Wikipedia (it), Chiesa di San Giovanni Grisostomo",
+            "Francesco Sansovino and Giovanni Stringa, Venetia città nobilissima et singolare (Venezia, 1604), book III, c. 143"
+          ],
+          "printedYears": {
+            "1590": "Wikipedia (it), Chiesa di San Giovanni Grisostomo, oldid 153271867",
+            "1604": "Sansovino and Stringa, Venetia città nobilissima (1604), book III, c. 143"
+          }
+        },
+        "citesRightSources": true,
+        "labelMatchesBasis": true,
+        "text": {
+          "en": "The note says that Levi (1890, §77, p. 47) gives an overall height of 21 m and has the tower finished only in Stringa’s time, without a year, and that Stringa (1604, book III, c. 143) has it just finished (“in questi giorni”), as the I9–I10 record read both; the Italian says the same, with “libro III”. The height and roof rows cite Levi’s page n48.",
+          "it": "La nota dice che Levi (1890, §77, p. 47) dà un’altezza complessiva di 21 m e il campanile ultimato solo al tempo dello Stringa, senza un anno, e che lo Stringa (1604, libro III, c. 143) lo dice appena ultimato («in questi giorni»), come il resoconto I9–I10 li ha letti; l’inglese dice lo stesso. Le righe dell’altezza e del tetto citano la pagina n48 del Levi."
+        },
+        "result": "passed"
+      }
+    ],
+    "cardSweep": {
+      "scope": "every wall and roof feature the edition draws in the area, rendered with featureCard in English and Italian",
+      "buildings": 1727,
+      "tileFeatures": 4035,
+      "distinctFeatures": 3442,
+      "cards": 6884,
+      "pattern": "(?<![\\d.,])1 (storeys|piani)\\b",
+      "plural": 0,
+      "singularBuildings": 0,
+      "cardsListingALinkTwice": 0,
+      "browser": {
+        "cards": 4,
+        "plural": 0
+      }
+    },
+    "eventCardSweep": {
+      "events": 1,
+      "featureEventPairs": 1,
+      "datedRowsRendered": 2,
+      "byBasis": {
+        "pending": 1
+      },
+      "citationFailures": 0,
+      "labelFailures": 0
+    },
+    "changedCardSample": {
+      "sampled": 0,
+      "of": 0,
+      "rule": "one card per event group of perRow citation and label, alternating label changes and citation-only changes, a wall before a roof unit",
+      "cards": []
+    },
+    "eventSurfaces": [
+      {
+        "id": "rio-de-la-crea-reopened-before",
+        "event": "rio-de-la-crea-reopened",
+        "range": "1998–2012",
+        "i11": {
+          "kinds": [
+            "citation"
+          ],
+          "citedBefore": 1,
+          "citedAfter": 3,
+          "labelBefore": "lead",
+          "labelAfter": "lead"
+        },
+        "label": "Primary record or independent corroboration needed",
+        "linkedSources": 3,
+        "clicks": {
+          "en": {
+            "url": "/?view=3d&era=1997&cam=12.321376%2C45.4448035%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1997 / rio-de-la-crea-reopened-before",
+            "cardTextSha256": "a7ebb793f413c08ac0c5fe40de40d084fecf8e0abf06efc2f6c6e90aaed12a0d"
+          },
+          "it": {
+            "url": "/it/?view=3d&era=1997&cam=12.321376%2C45.4448035%2C18%2C0%2C0&inspect=date",
+            "action": "map click in the date grade view",
+            "pixelOffsetFromMapCentre": [
+              0,
+              0
+            ],
+            "recordId": "1997 / rio-de-la-crea-reopened-before",
+            "cardTextSha256": "b26fbfa3329977d70e52b42c4f69d9e9d996ce70fce709a264d9844ddd9a762e"
+          }
+        },
+        "matchesFeatureCard": true,
+        "citesAllLinkedSources": true,
+        "labelFitsBasis": true,
+        "repeatsNoLink": true
+      }
+    ],
+    "failures": [],
+    "observations": [
+      {
+        "name": "One-language event source titles",
+        "note": {
+          "en": "Event source titles in events.json are written once and served to both languages, as the Italian check of December 2026 records (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, outstanding). Because I11 shows every linked source, Italian cards now print more of them, for example “Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143”, “Napoleonic cadastre of 1808, vector edition by EPFL …” and “Wikipedia (it), Rio terà, chronological list of fills”. The Italian labels, notes and headings read correctly; the titles need the schema change that record names, and do not change this result.",
+          "it": "I titoli delle fonti degli eventi in events.json sono scritti una volta e serviti in entrambe le lingue, come registra il controllo dell’italiano di dicembre 2026 (italian-check-2026-12.json, oneLanguageForBoth.eventSourceTitles, in sospeso). Poiché l’I11 mostra ogni fonte collegata, le schede italiane ne stampano ora di più, per esempio «Francesco Sansovino and Giovanni Stringa, … (Venezia, 1604), book III, c. 143», «Napoleonic cadastre of 1808, vector edition by EPFL …» e «Wikipedia (it), Rio terà, chronological list of fills». Diciture, note e intestazioni italiane si leggono correttamente; i titoli richiedono la modifica di schema indicata da quel resoconto e non cambiano questo esito."
+        }
+      }
+    ],
+    "holdsCarried": []
+  }
+}
