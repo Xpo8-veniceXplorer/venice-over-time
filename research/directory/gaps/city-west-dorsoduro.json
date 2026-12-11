@@ -49,14 +49,14 @@
     "places": ["santa-maria-dei-carmini"],
     "status": "source",
     "text": {
-      "en": "The heights, roof covering and statue of the Carmini bell tower in 1846 are unresolved. The model takes its silhouette from Levi’s study of 1890, which postdates the edition.",
-      "it": "Altezze, copertura e statua del campanile dei Carmini nel 1846 restano da stabilire. Il modello ne riprende la sagoma dallo studio di Levi del 1890, successivo all’edizione."
+      "en": "The 1847 guide records Sardi’s earlier works. Levi’s 1890 plate and 66 m figure still supply a later tower comparison, with the 1846 summit materials and height unresolved.",
+      "it": "La guida del 1847 ricorda l’intervento anteriore di Sardi. Tavola e quota di 66 m di Levi (1890) offrono un confronto posteriore. Restano ignoti materiali e altezza della sommità nel 1846."
     },
     "settle": {
       "en": "A dated view or measured drawing of the tower from around 1846.",
       "it": "Una veduta datata o un rilievo del campanile risalenti al 1846 circa."
     },
-    "notes": ["research/notes/districts/dorsoduro.md"]
+    "notes": ["research/notes/districts/dorsoduro.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-formenti-riosa-1997",
@@ -192,14 +192,14 @@
     "places": ["punta-della-dogana"],
     "status": "source",
     "text": {
-      "en": "The completion of the Dogana da Mar in 1682 has independent support, but the start of works in 1676 rests on one chain: the Dizionario Biografico and Venezia e le sue lagune both draw on Lazzari.",
-      "it": "Il completamento della Dogana da Mar nel 1682 ha conferme indipendenti, ma l’avvio dei lavori nel 1676 poggia su un’unica tradizione: il Dizionario Biografico e Venezia e le sue lagune derivano entrambi da Lazzari."
+      "en": "1675 is a decision date, and completion in 1682 is independently attested. The actual beginning of works after the 1676 invitation still rests on the Lazzari chain.",
+      "it": "Il 1675 è la data della decisione e il completamento del 1682 ha riscontro indipendente. L’avvio effettivo del cantiere dopo l’invito del 1676 dipende ancora dalla tradizione di Lazzari."
     },
     "settle": {
       "en": "A works record of 1676, or an account of the start that does not derive from Lazzari.",
       "it": "Un documento dei lavori del 1676, oppure una testimonianza sull’avvio che non derivi da Lazzari."
     },
-    "notes": ["research/notes/city/event-sources-audit.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-dogana-belvedere-height",
@@ -207,14 +207,14 @@
     "places": ["punta-della-dogana"],
     "status": "contested",
     "text": {
-      "en": "The Dogana belvedere stands on the 12.4 m warehouse and reaches about 31 m, but the surveyed eaves of the present warehouse are at about 9 m, so the tower may stand 3.4 m too high.",
-      "it": "Il belvedere della Dogana poggia sul magazzino alto 12,4 m e arriva a circa 31 m, ma la gronda rilevata del magazzino attuale è a circa 9 m: la torre potrebbe essere 3,4 m troppo alta."
+      "en": "The CTRN eaves and model base differ by about 3.4 m. The restoration account identifies the separate tower pavilion but supplies no common sectional datum.",
+      "it": "Le gronde CTRN e la base del modello differiscono di circa 3,4 m. Il resoconto del restauro individua il padiglione terminale ma non fornisce una quota comune di sezione."
     },
     "settle": {
       "en": "A measured section of the warehouse and the belvedere.",
       "it": "Una sezione rilevata del magazzino e del belvedere."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-salute-measured-record",
@@ -222,14 +222,14 @@
     "places": ["santa-maria-della-salute"],
     "status": "source",
     "text": {
-      "en": "The Salute’s executed footprint and dome diameter have no measured record of the built church. Plates 213 and 214 of 1858 set its principal heights, but the date of their measurement is unestablished, and the finial, roof radius and other dome details remain approximate.",
-      "it": "Per l’impronta e il diametro della cupola della Salute come furono costruite manca un rilievo della chiesa. Le tavole 213 e 214 del 1858 ne fissano le altezze principali, ma la data delle misure non è accertata, e il pinnacolo, il raggio della copertura e gli altri dettagli della cupola restano approssimati."
+      "en": "Plate 214 supports approximate printed spans of 25.5 m externally and 21.4 m inside the coffered shell. The measurement date and exact built plan and dome geometry remain unverified.",
+      "it": "La tavola 214 consente stime grafiche di circa 25,5 m all’esterno e 21,4 m all’interno del guscio a cassettoni. Restano da verificare la data del rilievo e le geometrie esatte di pianta e cupola."
     },
     "settle": {
       "en": "A dated measured survey of the built church.",
       "it": "Un rilievo datato della chiesa costruita."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-accademia-iron-bridge-start",
@@ -237,14 +237,14 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "Revellini and Tassini independently date the opening of the iron Accademia bridge to 1854, but the start of works, about 1852, rests on Revellini alone. No works record has been found, and Miozzi’s 1932 report on the bridge is not available online.",
-      "it": "Revellini e Tassini datano in modo indipendente l’apertura del ponte in ferro dell’Accademia al 1854, ma l’avvio dei lavori, attorno al 1852, poggia sul solo Revellini. Non è stato trovato alcun documento dei lavori, e la relazione di Miozzi del 1932 sul ponte non è consultabile in rete."
+      "en": "The 10 May 1852 resolution and November 1854 notices bracket the Neville works. The site-delivery or physical construction start still lacks a direct record.",
+      "it": "La deliberazione del 10 maggio 1852 e gli avvisi del novembre 1854 delimitano il cantiere Neville. Manca l’atto di consegna o un documento dell’avvio materiale."
     },
     "settle": {
       "en": "A works record of 1852–54, or a second source that dates the start independently.",
       "it": "Un documento dei lavori del 1852–54, oppure una seconda fonte che dati l’avvio in modo indipendente."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-accademia-rebuild-start",
@@ -252,14 +252,14 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "Art Bonus dates visible works on the Accademia bridge to 1985, but the 1984 start of the rebuilding rests on Wikipedia, and the designer’s project list could not be reopened. Ballio’s article on the 1984–86 rebuild, in L’Industria Italiana delle Costruzioni no. 194 (December 1987), is not available online.",
-      "it": "Art Bonus data al 1985 i lavori visibili sul ponte dell’Accademia, ma l’avvio della ricostruzione nel 1984 poggia su Wikipedia, e l’elenco dei progetti del progettista non si è potuto riaprire. L’articolo di Ballio sulla ricostruzione del 1984–86, in L’Industria Italiana delle Costruzioni n. 194 (dicembre 1987), non è consultabile in rete."
+      "en": "The Comune records steel bracing work in 1985. A 1984 start of on-site work still needs Ballio’s report or the original contract record.",
+      "it": "Il Comune documenta i controventi metallici del 1985. L’avvio materiale nel 1984 richiede ancora l’articolo di Ballio o un atto di cantiere."
     },
     "settle": {
       "en": "Ballio’s article read in print, or another dated record of the start of works.",
       "it": "L’articolo di Ballio letto su carta, oppure un altro documento datato dell’avvio dei lavori."
     },
-    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md"]
+    "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city-events.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-accademia-iron-bridge-colour",
@@ -267,14 +267,14 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "The colour of the exposed finish on the iron Accademia bridge is unknown, both at its opening in 1854 and in c. 1863, c. 1886 and 1913. The municipal notice of November 1854 gives no coating details.",
-      "it": "Non si conosce il colore della finitura a vista del ponte in ferro dell’Accademia, né all’apertura nel 1854 né nelle edizioni del 1863 circa, del 1886 circa e del 1913. L’avviso municipale del novembre 1854 non dice nulla delle vernici."
+      "en": "The opening notice and later monochrome views establish the lattice and relative tone. The coating colour and repainting sequence remain open.",
+      "it": "L’avviso di apertura e le successive vedute monocrome documentano il traliccio e il tono relativo. Restano aperti il colore della vernice e la sequenza delle riverniciature."
     },
     "settle": {
       "en": "Dated evidence of the coats applied at the opening and in later repainting.",
       "it": "Testimonianze datate delle vernici stese all’apertura e nelle riverniciature successive."
     },
-    "notes": ["research/notes/city/period-appearance.md"]
+    "notes": ["research/notes/city/period-appearance.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-accademia-dimensions",
@@ -282,14 +282,14 @@
     "places": ["ponte-dell-accademia"],
     "status": "source",
     "text": {
-      "en": "The historic alignment, tread geometry and structural dimensions of the Accademia bridges are still approximations, as are the iron bridge’s metalwork, deck details and the positions of its historical landings. Trovò and Chiarelli’s study of the bridge is catalogued with restricted full text.",
-      "it": "L’allineamento storico, la geometria dei gradini e le dimensioni strutturali dei ponti dell’Accademia sono ancora approssimati, come la carpenteria metallica, i dettagli dell’impalcato e la posizione degli approdi storici del ponte in ferro. Lo studio di Trovò e Chiarelli sul ponte è catalogato con testo integrale ad accesso riservato."
+      "en": "Official span figures and the 1933 coexistence photographs distinguish the two structures. Their exact landings, treads and structural dimensions still lack measured drawings.",
+      "it": "Le luci ufficiali e le foto del 1933 con entrambi i ponti distinguono le due strutture. Restano da verificare su rilievi le spalle, le pedate e le misure strutturali."
     },
     "settle": {
       "en": "Measured drawings of each bridge, with the positions of its landings.",
       "it": "Rilievi di ciascun ponte, con la posizione dei suoi approdi."
     },
-    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md"]
+    "notes": ["research/notes/city/landmark-source-comparisons.md", "research/notes/city/city-landmarks.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   },
   {
     "id": "city-west-dorsoduro-san-basilio-demolished",
@@ -395,13 +395,13 @@
     "areaEditions": ["dorsoduro/1846", "dorsoduro/c1863", "dorsoduro/c1886", "dorsoduro/1913"],
     "status": "source",
     "text": {
-      "en": "Levi gives San Trovaso’s tower as 56 m and says the cupola was taken down for the telegraph shortly before 1890. The date of removal and the elevations before and after it remain unresolved.",
-      "it": "Levi indica 56 m per il campanile di San Trovaso e scrive che la cupola fu rimossa per il telegrafo poco prima del 1890. Restano da accertare la data della rimozione e le quote prima e dopo i lavori."
+      "en": "Levi gives recent removal for the telegraph and a 56 m height without a cap datum. The installation date and comparable profiles before and after remain unknown.",
+      "it": "Levi riferisce una recente rimozione per il telegrafo e un’altezza di 56 m senza riferimento alla copertura. Restano ignote la data d’installazione e le quote confrontabili prima e dopo."
     },
     "settle": {
       "en": "A dated works record for the telegraph installation and an elevation or survey distinguishing the shaft, cupola and summit.",
       "it": "Un documento datato sui lavori per il telegrafo e un prospetto o un rilievo che distingua canna, cupola e sommità."
     },
-    "notes": ["research/notes/city/period-city.md"]
+    "notes": ["research/notes/city/period-city.md", "research/notes/registers/gaps-west-dorsoduro-structures.md"]
   }
 ]
