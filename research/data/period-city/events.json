@@ -7929,11 +7929,25 @@
       "area": [
         "castello"
       ],
-      "earliest": 1932,
-      "latest": 1941,
-      "primaryRecord": null,
-      "primaryRecordMissing": "Primary record not found. The municipal works files were not located; a dated photograph caption of 23 March 1937 is known only from a dealer’s listing.",
+      "earliest": 1933,
+      "latest": 1937,
+      "primaryRecord": {
+        "title": "Gazzetta di Venezia, 20 March 1937, La grandiosa Riva dell’Impero",
+        "url": "https://archive.org/details/GV1937-03/page/n120/mode/1up",
+        "inspected": true,
+        "note": "The technical account dates the lagoon and maritime works to 1933–36. The notice schedules inauguration on 23 March. The introductory passage separately mentions a 1932 start to the undertaking."
+      },
       "secondarySources": [
+        {
+          "title": "Donadon, Per una dimensione imperiale, p. 71 and n. 11",
+          "url": "https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-349-6/978-88-6969-349-6-ch-02.pdf",
+          "note": "Inauguration on 23 March 1937. Cites the Gazzetta of 20 and 24 March and Luce B1068, issued 31 March 1937."
+        },
+        {
+          "title": "Gazzetta di Venezia, 24 March 1937, La Riva dell’Impero inaugurata",
+          "url": "https://archive.org/details/GV1937-03/page/n153/mode/1up",
+          "note": "Contemporary report confirming inauguration and showing the Cigno alongside the new quay."
+        },
         {
           "title": "Wikipedia (it), Riva dei Sette Martiri",
           "url": "https://it.wikipedia.org/wiki/Riva_dei_Sette_Martiri",
@@ -7965,8 +7979,11 @@
           ]
         }
       ],
-      "dateGrade": "C",
-      "dateNote": "The sources conflict between 1937 and 1941 for completion.",
+      "dateGrade": "A",
+      "dateNote": {
+        "en": "The scheme was under way in 1932. The Gazzetta’s technical account dates the two phases of lagoon and maritime works to 1933–36. The quay was inaugurated on 23 March 1937, as confirmed in the next day’s Gazzetta. The Luce reel is catalogued as 31 March 1937 and remains a separate viewing question.",
+        "it": "L’iniziativa era avviata nel 1932. La relazione tecnica della Gazzetta data le due fasi dei lavori lagunari e marittimi al 1933–36. La riva fu inaugurata il 23 marzo 1937, come conferma la Gazzetta del giorno successivo. Il cinegiornale Luce è catalogato al 31 marzo 1937 e resta da visionare separatamente."
+      },
       "effect": {
         "before": [
           0,
@@ -7981,7 +7998,10 @@
           7
         ]
       },
-      "corroborationPending": "The sources still conflict between 1937 and 1941. The Istituto Luce newsreel “La riva dell’Impero” (Giornale Luce B1068, catalogued as 31 March 1937), a dated record of the inauguration, would settle the 1937 end if its catalogue record can be opened."
+      "repoEvidence": [
+        "research/notes/registers/gaps-east-castello-waterfront-and-giardini.md",
+        "research/notes/registers/gaps-east-castello-register-checks.md"
+      ]
     },
     {
       "id": "santa-lucia-new-station",
