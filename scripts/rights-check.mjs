@@ -8,9 +8,9 @@ import { argv, exit, stderr, stdout } from 'node:process'
 // The first cell of each table row, and the files it covers.
 const rows = [
   ['`index.html`, `it/index.html`', /^(it\/)?index\.html$/],
-  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`', /^assets\/([^/]+\.js|app-[^/]+\.css|print-[^/]+\.css)$/],
-  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/sources.csv`, `research/note/*.html`',
-    /^((it\/)?research\/index\.html|research\/directory\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
+  ['`assets/*.js`, `assets/app-*.css`, `assets/print-*.css`, `assets/timeline-*.css`', /^assets\/([^/]+\.js|(app|print|timeline)-[^/]+\.css)$/],
+  ['`research/index.html`, `it/research/index.html`, `research/directory.json`, `research/place-forms.json`, `research/sources.csv`, `research/note/*.html`',
+    /^((it\/)?research\/index\.html|research\/(directory|place-forms)\.json|research\/sources\.csv|research\/note\/[^/]+\.html)$/],
   ['Libraries inside `assets/*.js`, and `assets/maplibre-gl-*.css`', /^assets\/maplibre-gl-[^/]+\.css$/],
   ['`assets/roboto-*.woff2`', /^assets\/roboto-[^/]+\.woff2$/],
   ['`assets/plus-jakarta-sans-*.woff2`', /^assets\/plus-jakarta-sans-[^/]+\.woff2$/],
