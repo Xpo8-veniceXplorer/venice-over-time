@@ -35,6 +35,22 @@
         "en": "Cited for the parts of a lagoon salt-pan complex named in deeds from 958 onwards: outer dike, first basins, settling basins and pans about 10.5 m wide.",
         "it": "Citato per le parti di una salina lagunare nominate negli atti dal 958 in poi: argine esterno, morarii, corboli e saline larghe circa 10,5 m."
       }
+    },
+    "della-mora-2022": {
+      "title": "Della Mora, Lio Piccolo e Lio Maggiore: topografie e potenziale archeologico degli antichi lidi Altinati (MA thesis, Ca’ Foscari, 2021/2022)",
+      "url": "https://unitesi.unive.it/retrieve/46d9fe33-c058-4981-bf93-2660a3d326f6/858809-1261113.pdf",
+      "rights": {
+        "en": "Cited, through the northern-lagoon source register, for the timber-caisson banks of fish ponds or salt pans grouped near building sites along the Lio Piccolo shore.",
+        "it": "Citata, attraverso il registro delle fonti della laguna nord, per gli argini a cassone ligneo di peschiere o saline raggruppati presso gli edifici lungo la riva di Lio Piccolo."
+      }
+    },
+    "zug-tucci-pesca": {
+      "title": "Zug Tucci, Pesca e caccia in laguna, in Storia di Venezia (Treccani), section 2",
+      "url": "https://www.treccani.it/enciclopedia/pesca-e-caccia-in-laguna_(Storia-di-Venezia)/",
+      "rights": {
+        "en": "Cited for the lagoon fish enclosures of the documents, whose mouths were closed by fences of upright reeds that let the tide through but held the fish.",
+        "it": "Citato per le valli da pesca lagunari dei documenti, la cui bocca era chiusa da grisiole di canne verticali che lasciavano passare la marea ma trattenevano il pesce."
+      }
     }
   },
   "features": [
@@ -410,6 +426,110 @@
         ],
         "site": "lio-piccolo",
         "surfaceColour": "rgba(232, 236, 226, 0.6)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                12.482317,
+                45.492774
+              ],
+              [
+                12.482198,
+                45.492706
+              ],
+              [
+                12.482133,
+                45.492761
+              ],
+              [
+                12.482073,
+                45.492727
+              ],
+              [
+                12.482138,
+                45.492671
+              ],
+              [
+                12.482019,
+                45.492603
+              ],
+              [
+                12.482279,
+                45.49238
+              ],
+              [
+                12.482577,
+                45.492551
+              ],
+              [
+                12.482317,
+                45.492774
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                12.482156,
+                45.492742
+              ],
+              [
+                12.482096,
+                45.492708
+              ],
+              [
+                12.482099,
+                45.492705
+              ],
+              [
+                12.482159,
+                45.492739
+              ],
+              [
+                12.482156,
+                45.492742
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "lio-piccolo-fish-pond",
+        "eras": [
+          "c540"
+        ],
+        "kind": "block",
+        "height": 0,
+        "label": {
+          "en": "Lio Piccolo · Conjectural fish pond",
+          "it": "Lio Piccolo · Peschiera ipotetica"
+        },
+        "note": {
+          "en": "Fishing mattered at the Sparesera villa: the excavators found lead and terracotta net weights, and the underwater excavation found a first-century tank, perhaps a vivarium. Cassiodorus writes in 537–538 that the people of maritime Venetia live chiefly on fish. Della Mora reads the timber-caisson banks along the Lio Piccolo shore as banks of fish ponds or salt pans, grouped near building sites. No late antique fish pond has been identified or excavated in the lagoon. This schematic pond of about 0.1 ha lies beside the conjectural salt works. Its mouth opens on the channel and is closed by a reed fence that lets the tide through but holds the fish, as in the enclosures of later documents. Its existence around 540, its size, position and form are conjectural.",
+          "it": "La pesca contava nella villa di Sparesera: gli archeologi hanno trovato pesi da rete in piombo e in terracotta, e lo scavo subacqueo una vasca del I secolo, forse un vivarium. Nel 537–538 Cassiodoro scrive che gli abitanti della Venezia marittima vivono soprattutto di pesce. Della Mora interpreta gli argini a cassone ligneo lungo la riva di Lio Piccolo come argini di peschiere o di saline, raggruppati presso gli edifici. In laguna non è stata identificata né scavata alcuna peschiera tardoantica. Questa peschiera schematica di circa 0,1 ha si trova accanto alle saline ipotetiche. La bocca si apre sul canale ed è chiusa da una grisiola di canne, che lascia passare la marea ma trattiene il pesce, come nelle valli dei documenti successivi. L’esistenza intorno al 540, le dimensioni, la posizione e la forma sono ipotetiche."
+        },
+        "grades": {
+          "position": "D",
+          "footprint": "D",
+          "height": "D",
+          "roof": "N",
+          "appearance": "D",
+          "date": "D"
+        },
+        "sourceIds": [
+          "sparesera-2024-season",
+          "cassiodorus-variae-12-24",
+          "della-mora-2022",
+          "zug-tucci-pesca"
+        ],
+        "site": "lio-piccolo",
+        "surfaceColour": "rgba(84, 120, 112, 0.35)"
       }
     }
   ]

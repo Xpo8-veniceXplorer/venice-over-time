@@ -9,15 +9,15 @@
   "record": "/reviews/district-audits/northern-lagoon-c540-editor-water-works.json",
   "addendumTo": "/reviews/district-audits/northern-lagoon-c540-editor.json",
   "note": {
-    "en": "Editor check of the one site added after the editor audit of 28 November: each attribute traced to its source. Nothing else in the area–edition changed.",
-    "it": "Verifica editoriale di un sito aggiunti dopo la verifica editoriale del 28 novembre: ogni attributo è ricondotto alla sua fonte. Nient’altro è cambiato nell’area–edizione."
+    "en": "Editor check of the 2 sites added after the editor audit of 28 November: each attribute traced to its source. Nothing else in the area–edition changed.",
+    "it": "Verifica editoriale di 2 siti aggiunti dopo la verifica editoriale del 28 novembre: ogni attributo è ricondotto alla sua fonte. Nient’altro è cambiato nell’area–edizione."
   },
   "provenance": {
     "en": "Run by the implementation agent that added the sites. Independence comes from the separate independent stage.",
     "it": "Eseguita dall’agente che ha aggiunto i siti. L’indipendenza è garantita dalla fase indipendente distinta."
   },
   "reviewedFiles": {
-    "research/data/early-water-works.json": "e3724807037322e1cb77a1f6f605d7048abe1d15488077abdc4e56b87e5e8e19"
+    "research/data/early-water-works.json": "92c0ab21dbb3e2bdd5e4cd0274a314885291e7839f791f7a66341c708b777277"
   },
   "scope": "Editor check of every attribute of the added water-works sites, tracing each to its source.",
   "findings": [
@@ -67,6 +67,55 @@
           "grade": "C",
           "outcome": "supported",
           "basis": "Cassiodorus records salt working in maritime Venetia in 537–538. The villa was stripped between the late sixth and the seventh century. The banks themselves are undated, as the note says."
+        }
+      }
+    },
+    {
+      "id": "lio-piccolo-fish-pond",
+      "layer": "site",
+      "label": {
+        "en": "Lio Piccolo · Conjectural fish pond",
+        "it": "Lio Piccolo · Peschiera ipotetica"
+      },
+      "owners": [
+        "northern-lagoon"
+      ],
+      "sourceIds": [
+        "site/lio-piccolo/sparesera-2024-season",
+        "site/lio-piccolo/cassiodorus-variae-12-24",
+        "site/lio-piccolo/della-mora-2022",
+        "site/lio-piccolo/zug-tucci-pesca"
+      ],
+      "attributes": {
+        "position": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Della Mora reads the timber-caisson banks along the Lio Piccolo shore as fish-pond or salt-pan banks grouped near building sites, but none is identified as a fish pond. The pond is placed beside the salt works with its mouth on the channel."
+        },
+        "footprint": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Schematic basin of about 0.1 ha with a mouth on the channel. No late antique fish pond has been excavated in the lagoon."
+        },
+        "height": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Non-detailed site, drawn flat. No bank crest of this date is measured."
+        },
+        "roof": {
+          "grade": "N",
+          "outcome": "not-applicable",
+          "basis": "A fish pond and its banks have no roof."
+        },
+        "appearance": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "A water tint for the basin and a thin line for the reed fence at its mouth, after the fences of later documents (Zug Tucci). Bank material is unknown."
+        },
+        "date": {
+          "grade": "D",
+          "outcome": "supported",
+          "basis": "Fishing at the villa is attested by net weights, and Cassiodorus says in 537–538 that the people live chiefly on fish. No fish pond is dated, so its existence around 540 is conjectural, as the note says."
         }
       }
     }

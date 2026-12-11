@@ -164,7 +164,7 @@ test('Sparesera distinguishes the possible warehouse, later court and schematic 
   const timber = 'lio-piccolo-timber-building'
   const court = 'lio-piccolo-brick-courtyard'
   const bank = 'c540-lio-piccolo-bank-1'
-  for (const [eraId, expected] of [['421', [timber]], ['c540', [court, 'lio-piccolo-salt-works']], ['c700', []], ['c840', []]]) {
+  for (const [eraId, expected] of [['421', [timber]], ['c540', [court, 'lio-piccolo-salt-works', 'lio-piccolo-fish-pond']], ['c700', []], ['c840', []]]) {
     assert.deepEqual(earlySiteFeatures(eraId).features
       .filter(({ properties }) => properties.site === 'lio-piccolo').map(({ properties }) => properties.id), expected)
   }

@@ -88,7 +88,7 @@ const editorAddenda = { c540: ['/reviews/district-audits/northern-lagoon-c540-ed
 
 test('the northern stage audits record every current grade from 421 to c. 840', () => {
   const report = auditEarlyPolygons()
-  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 16, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
+  for (const [eraId, sites, cells] of [['421', 12, 30], ['c540', 17, 35], ['c700', 6, 34], ['c840', 2, 34]]) {
     const suffix = eraId === '421' ? '-rerun' : ''
     const editor = JSON.parse(readFileSync(new URL(`../public/reviews/district-audits/northern-lagoon-${eraId}-editor${suffix}.json`, import.meta.url), 'utf8'))
     const edition = report.editions.find(edition => edition.eraId === eraId)
