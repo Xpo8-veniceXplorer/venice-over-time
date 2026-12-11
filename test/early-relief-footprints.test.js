@@ -1,0 +1,243 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
+import {
+  footprintGround, reliefCells, reliefEditions, reliefHeight, reliefTile, revetmentSlope, terraces,
+} from '../src/early-relief.js'
+import { earlyStyle } from '../src/early-style.js'
+import * as groundRelief from '../src/ground-relief.js'
+import { churchReadings, torcelloHouseReading } from '../src/state.js'
+
+globalThis.location ??= /** @type {any} */ (new URL('https://example.com'))
+
+const scenarios = /** @type {const} */ (['low', 'working', 'high'])
+const mercatorX = (/** @type {number} */ lng) => (lng + 180) / 360
+const mercatorY = (/** @type {number} */ lat) => (1 - Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / Math.PI) / 2
+const [z, size] = [14, 512]
+const pixel = 1 / 2 ** z / size
+
+/** Whether a point lies in a polygon, by the even-odd rule over all its rings. */
+function includesPoint(rings, [x, y]) {
+  let result = false
+  for (const ring of rings) {
+    for (let i = 1; i < ring.length; i++) {
+      const [x1, y1] = ring[i - 1]
+      const [x2, y2] = ring[i]
+      if ((y1 > y) !== (y2 > y) && x < x1 + (y - y1) * (x2 - x1) / (y2 - y1)) result = !result
+    }
+  }
+  return result
+}
+
+/** The distance from a point to a ring, 0 inside it. */
+function distanceToRing(ring, [x, y]) {
+  if (includesPoint([ring], [x, y])) return 0
+  return Math.min(...ring.slice(1).map(([bx, by], i) => {
+    const [ax, ay] = ring[i]
+    const [dx, dy] = [bx - ax, by - ay]
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)))
+    return Math.hypot(x - ax - t * dx, y - ay - t * dy)
+  }))
+}
+
+/** Every reading of an edition that draws a different set of volumes, with the polygons it extrudes. */
+function readings(eraId, water) {
+  /** @type {Map<string, {options: {reading: string, arcades: string}, volumes: {id: string, polygon: number[][][], top: number, base: number}[]}>} */
+  const found = new Map()
+  for (const reading of churchReadings) {
+    for (const arcades of ['', torcelloHouseReading]) {
+      const style = earlyStyle(eraId, { water, reading, arcades })
+      const layer = style.layers.find(({ id }) => id === 'early-site-volume')
+      const filter = featureFilter(/** @type {any} */ (layer).filter)
+      const source = /** @type {any} */ (style.sources['early-sites']).data
+      const volumes = source.features.filter(({ properties }) => filter.filter({ zoom: 17 }, { type: 3, properties, geometry: [] }))
+        .flatMap(({ geometry, properties }) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates)
+          .map((polygon, index) => ({ id: `${properties.id} ${index}`, polygon, top: Number(properties.height), base: Number(properties.base) || 0 })))
+      const key = volumes.map(({ id }) => id).sort().join()
+      if (!found.has(key)) found.set(key, { options: { reading, arcades }, volumes })
+    }
+  }
+  return [...found.values()]
+}
+
+/** Where MapLibre stands an extrusion on the terrain: the mean of its rings' points, leaving out each closing point. */
+function centroid(polygon) {
+  const points = polygon.flatMap(ring => ring.slice(0, -1))
+  return [0, 1].map(axis => points.reduce((sum, point) => sum + point[axis], 0) / points.length)
+}
+
+/** Points about every half metre over a polygon's footprint. */
+function footprintPoints(polygon) {
+  const [lngs, lats] = [0, 1].map(axis => polygon[0].map(point => point[axis]))
+  const [lngStep, latStep] = [0.5 / (111320 * Math.cos(lats[0] * Math.PI / 180)), 0.5 / 111320]
+  const points = polygon.flat()
+  for (let lng = Math.min(...lngs); lng <= Math.max(...lngs); lng += lngStep) {
+    for (let lat = Math.min(...lats); lat <= Math.max(...lats); lat += latStep) {
+      if (includesPoint(polygon, [lng, lat])) points.push([lng, lat])
+    }
+  }
+  return points
+}
+
+/**
+ * The ground shadow the period scene draws for a prism (prismShadow, kept to the ground at its
+ * level by shadowOnGround), as points about every half metre, with the share of the shadow kept.
+ */
+function drawnShadow(polygon, top, base, level, groundAt) {
+  const [lng0, lat0] = polygon[0][0]
+  const origin = { x: mercatorX(lng0), y: mercatorY(lat0) }
+  const scale = 1 / (40075016.686 * Math.cos(lat0 * Math.PI / 180))
+  const toLocal = groundRelief.localFrame(origin, scale)
+  const toLngLat = ([x, y]) => [(origin.x + x * scale) * 360 - 180,
+    Math.atan(Math.sinh(Math.PI * (1 - 2 * (origin.y - y * scale)))) * 180 / Math.PI]
+  /** @type {number[]} */
+  const whole = []
+  groundRelief.prismShadow(polygon.map(ring => ring.map(toLocal)), top, whole, base)
+  const kept = groundRelief.shadowOnGround(whole, point => groundAt(toLngLat(point)), level)
+  const area = (/** @type {number[]} */ triangles) => {
+    let sum = 0
+    for (let i = 0; i < triangles.length; i += 9) {
+      sum += Math.abs((triangles[i + 3] - triangles[i]) * (triangles[i + 7] - triangles[i + 1]) -
+        (triangles[i + 6] - triangles[i]) * (triangles[i + 4] - triangles[i + 1])) / 2
+    }
+    return sum
+  }
+  const points = []
+  for (let i = 0; i < kept.length; i += 9) {
+    const [a, b, c] = [0, 3, 6].map(offset => [kept[i + offset], kept[i + offset + 1]])
+    const steps = Math.max(1, Math.ceil(Math.max(Math.hypot(b[0] - a[0], b[1] - a[1]), Math.hypot(c[0] - a[0], c[1] - a[1])) / 0.5))
+    for (let u = 0; u <= steps; u++) {
+      for (let v = 0; u + v <= steps; v++) {
+        points.push(toLngLat([0, 1].map(axis => a[axis] + (b[axis] - a[axis]) * u / steps + (c[axis] - a[axis]) * v / steps)))
+      }
+    }
+  }
+  return { points, share: area(kept) / area(whole) }
+}
+
+/** The cell holding a point, in Mercator units. */
+function cellAt(cells, [x, y]) {
+  return cells.find(({ box: [left, top, right, bottom], edges }) => x >= left && x <= right && y >= top && y <= bottom &&
+    edges.filter(([ax, ay, bx, by]) => (ay > y) !== (by > y) && x < ax + (y - ay) * (bx - ax) / (by - ay)).length % 2)
+}
+
+/** The lowest and highest of many numbers. */
+const extent = (/** @type {number[]} */ values) => values.reduce(([low, high], value) =>
+  [Math.min(low, value), Math.max(high, value)], [Infinity, -Infinity])
+
+// A building stands on the land it was built on, never lowered towards the water by its bank.
+test('every volume before 900 stands at the surface of the cell it stands on', () => {
+  const failures = []
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      const cells = reliefCells(eraId, water)
+      for (const { options, volumes } of readings(eraId, water)) {
+        for (const { id, polygon } of volumes) {
+          const [lng, lat] = centroid(polygon)
+          const cell = cellAt(cells, [mercatorX(lng), mercatorY(lat)])
+          const stand = reliefHeight(eraId, water, [lng, lat], options)
+          if (Math.abs(stand - cell.height) > 0.01) failures.push(`${eraId} ${water} ${options.reading} ${id}: stands at ${stand.toFixed(2)} m on ${cell.id} at ${cell.height.toFixed(2)} m`)
+        }
+      }
+    }
+  }
+  assert.deepEqual(failures, [])
+})
+
+// MapLibre lifts each extrusion to the relief at one point and lays its ground shadow flat at
+// that height, so the ground must lie level under the volume and under the shadow drawn.
+test('every volume before 900 stands on level ground with the shadow drawn on that ground', () => {
+  const failures = []
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      for (const { options, volumes } of readings(eraId, water)) {
+        const groundAt = (/** @type {number[]} */ point) => reliefHeight(eraId, water, point, options)
+        for (const { id, polygon, top, base } of volumes) {
+          const name = `${eraId} ${water} ${options.reading}${options.arcades ? ` ${options.arcades}` : ''} ${id}`
+          const stand = groundAt(centroid(polygon))
+          const drawn = footprintGround(eraId, water, options)(polygon[0])
+          if (Math.abs(drawn - stand) > 0.05) failures.push(`${name}: shadow drawn at ${drawn.toFixed(2)} m, volume at ${stand.toFixed(2)} m`)
+          const [sunk, buried] = extent(footprintPoints(polygon).map(point => groundAt(point) - stand))
+          if (buried > 0.3 || sunk < -0.3) failures.push(`${name}: ground under the walls from ${sunk.toFixed(2)} to +${buried.toFixed(2)} m of ${stand.toFixed(2)} m`)
+          const { points, share } = drawnShadow(polygon, top, base, drawn, groundAt)
+          const [floats, covers] = extent(points.map(point => groundAt(point) - drawn))
+          if (floats < -0.5 || covers > 0.5) failures.push(`${name}: ground under the shadow from ${floats.toFixed(2)} to +${covers.toFixed(2)} m of ${drawn.toFixed(2)} m`)
+          // A shadow loses only the part over ground below its terrace: here, the water beyond a quay.
+          if (share < 0.6) failures.push(`${name}: draws ${(share * 100).toFixed(0)}% of its shadow`)
+        }
+      }
+    }
+  }
+  assert.deepEqual(failures, [])
+})
+
+// Tiles are drawn per reading, so a reading's terraces hold exactly the volumes it draws.
+test('each reading levels the ground under its own volumes only', () => {
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      for (const { options, volumes } of readings(eraId, water)) {
+        assert.equal(terraces(eraId, water, options).flatMap(({ footprints }) => footprints).length, volumes.length,
+          `${eraId} ${water} ${JSON.stringify(options)}`)
+      }
+    }
+  }
+})
+
+// A terrace cuts and builds out the banks around it. The water rises only as a quay, within one
+// blending margin of a footprint, and no other bank steepens beyond the revetment slope.
+test('the terraces raise the water only as quays and steepen no other bank beyond the revetment slope', () => {
+  let checked = 0
+  for (const eraId of reliefEditions) {
+    for (const water of scenarios) {
+      const cells = reliefCells(eraId, water)
+      for (const { options, volumes } of readings(eraId, water)) {
+        const rings = volumes.map(({ polygon }) => polygon[0].map(([lng, lat]) => [mercatorX(lng), mercatorY(lat)]))
+        const boxes = terraces(eraId, water, options).map(({ box }) => box)
+        const tiles = new Set(boxes.flatMap(box => {
+          const [x0, y0, x1, y1] = box.map(value => Math.floor(value * 2 ** z))
+          return Array.from({ length: (x1 - x0 + 1) * (y1 - y0 + 1) }, (_, i) => `${x0 + i % (x1 - x0 + 1)}/${y0 + Math.floor(i / (x1 - x0 + 1))}`)
+        }))
+        for (const key of tiles) {
+          const [x, y] = key.split('/').map(Number)
+          const tile = reliefTile(eraId, water, z, x, y, size, options)
+          const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / 2 ** z)))
+          const steepest = revetmentSlope * 40075016.686 * Math.cos(latitude) / 2 ** z / size * 1.01
+          const at = (/** @type {number} */ column, /** @type {number} */ row) => [(x * size + column) * pixel, (y * size + row) * pixel]
+          // The quays: the pixels MapLibre blends into a footprint, those within a diagonal of it.
+          const quay = new Set()
+          for (const ring of rings) {
+            const [left, top] = [0, 1].map(axis => Math.floor(Math.min(...ring.map(point => point[axis])) / pixel) - 2)
+            const [right, bottom] = [0, 1].map(axis => Math.ceil(Math.max(...ring.map(point => point[axis])) / pixel) + 2)
+            for (let row = Math.max(0, top - y * size); row <= Math.min(size - 1, bottom - y * size); row++) {
+              for (let column = Math.max(0, left - x * size); column <= Math.min(size - 1, right - x * size); column++) {
+                if (distanceToRing(ring, at(column, row)) <= Math.SQRT2 * pixel) quay.add(row * size + column)
+              }
+            }
+          }
+          // Every other pixel of a cell at the water, within a bank's reach of a terrace, stays at the water.
+          const reach = 60 * pixel
+          for (let row = 0; row < size; row += 2) {
+            for (let column = 0; column < size; column += 2) {
+              const [px, py] = at(column, row)
+              if (quay.has(row * size + column) ||
+                !boxes.some(box => px >= box[0] - reach && px <= box[2] + reach && py >= box[1] - reach && py <= box[3] + reach)) continue
+              const cell = cellAt(cells, [px, py])
+              if (cell?.height !== 0) continue
+              assert.equal(tile[row * size + column], 0, `${eraId} ${water} ${options.reading} ${cell.id} at ${column}, ${row} of ${key}`)
+              checked++
+            }
+          }
+          for (let row = 0; row < size; row++) {
+            for (let column = 0; column < size; column++) {
+              const i = row * size + column
+              if (quay.has(i)) continue
+              if (column > 0 && !quay.has(i - 1)) assert.ok(Math.abs(tile[i] - tile[i - 1]) <= steepest, `${eraId} ${water} ${key} ${column}, ${row}`)
+              if (row > 0 && !quay.has(i - size)) assert.ok(Math.abs(tile[i] - tile[i - size]) <= steepest, `${eraId} ${water} ${key} ${column}, ${row}`)
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.ok(checked > 0, 'the terraces stand near the water')
+})

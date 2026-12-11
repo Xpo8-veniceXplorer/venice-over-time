@@ -66,6 +66,10 @@ TALL_PART = 20
 # outlines of the same wall commonly differ by about a metre.
 VERTEX_TOLERANCE = 1.5
 
+def il_percent(share):
+    """'il 12%' or 'l’87%': the Italian article follows how the number is read."""
+    return ('l’' if share in (1, 8, 11) or 80 <= share <= 89 else 'il ') + f'{share}%'
+
 
 def read_json(path):
     return json.loads(path.read_text())
@@ -543,6 +547,26 @@ def giudecca_stock(buildings):
                         existingBuildings=sum(item['properties']['kind'] == 'giudecca-building' for item in scene))
 
 
+def historical_stock(buildings, packet, omitted):
+    """The 1997 footprints: the Giudecca scene trim, less the stock the inventory omits, clipped by the 1997 masks."""
+    historical, giudecca = giudecca_stock(buildings)
+    removed = omitted.intersection(historical)
+    historical = {key: footprint for key, footprint in historical.items() if key not in omitted}
+    masks = [bake.project(shape(item['geometry'])) for item in packet['landmarkMasks']]
+    masks.extend(geometry for first, last, geometry in bake.build_masks if first <= 6 <= last)
+    historical_mask = union_all(masks)
+    prior = len(historical)
+    for key, footprint in list(historical.items()):
+        if footprint.intersects(historical_mask):
+            parts = [part for part in bake.features(footprint.difference(historical_mask), 'Polygon')
+                     if part.area >= 18]
+            if parts:
+                historical[key] = union_all(parts)
+            else:
+                del historical[key]
+    return historical, giudecca, removed, prior - len(historical)
+
+
 def historical_feature(key, footprint, entry, check, unresolved):
     grade = entry['grade']
     height_sources = [CTRN] if entry['source'] not in ('osm-height', 'osm-levels') else [OSM_TAGS]
@@ -558,7 +582,7 @@ def historical_feature(key, footprint, entry, check, unresolved):
         height_sources.append(OSM_TAGS)
         height_note = dict(
             en=f'OpenStreetMap tags this outline {tagged:g} m, a height that includes the roof. CTRN survey record {entry["sourceId"]}, which covers {share}% of the outline, gives eaves of {entry["height"]:g} m, so the eaves are used. The CTRN mapping dates from 2007 or earlier, with later updates. Persistence to 1997 is assumed.',
-            it=f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {entry["sourceId"]} del rilievo CTRN, che copre il {share}% della sagoma, dà una gronda di {entry["height"]:g} m, perciò si usa la gronda. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.'
+            it=f'OpenStreetMap indica per questa sagoma {tagged:g} m, un’altezza che comprende il tetto. Il record {entry["sourceId"]} del rilievo CTRN, che copre {il_percent(share)} della sagoma, dà una gronda di {entry["height"]:g} m, perciò si usa la gronda. La CTRN risale al 2007 o prima, con aggiornamenti successivi. Si presume la permanenza fino al 1997.'
             .replace(f'{tagged:g} m', f'{tagged:g} m'.replace('.', ',')).replace(f'{entry["height"]:g} m', f'{entry["height"]:g} m'.replace('.', ',')))
     elif entry['source'] == CTRN and grade == 'B':
         height_note = dict(
@@ -650,22 +674,7 @@ def build(extract, output=OUTPUT, overpass=None):
     unresolved = {key: row for key, row in identified.items() if row['action'] == 'unresolved'}
     check_rows = read_json(output / '1997-aerial-checks.json')['buildings']
     aerial = {row['buildingId']: row for row in check_rows}
-    historical, giudecca = giudecca_stock(buildings)
-    removed = omitted.intersection(historical)
-    historical = {key: footprint for key, footprint in historical.items() if key not in omitted}
-    masks = [bake.project(shape(item['geometry'])) for item in packet['landmarkMasks']]
-    masks.extend(geometry for first, last, geometry in bake.build_masks if first <= 6 <= last)
-    historical_mask = union_all(masks)
-    prior = len(historical)
-    for key, footprint in list(historical.items()):
-        if footprint.intersects(historical_mask):
-            parts = [part for part in bake.features(footprint.difference(historical_mask), 'Polygon')
-                     if part.area >= 18]
-            if parts:
-                historical[key] = union_all(parts)
-            else:
-                del historical[key]
-    masked = prior - len(historical)
+    historical, giudecca, removed, masked = historical_stock(buildings, packet, omitted)
     if unknown := aerial.keys() - buildings.keys():
         raise ValueError(f'Aerial audit refers to missing stock: {sorted(unknown)}')
     carried = attach_records(historical, records)

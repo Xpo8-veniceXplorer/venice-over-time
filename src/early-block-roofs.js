@@ -229,10 +229,11 @@ function split(triangles, step) {
 // so no sliver of sky shows where the drawn ground bends between two samples. A fence stands on the ground itself, so it
 // samples more closely.
 const groundStep = 1.5
-const footing = 0.3
+const footing = 0.5
 // A house on the bank of the exaggerated relief keeps at least this much wall above the highest ground under its roof.
 const eaveClearance = 0.3
 const fenceStep = 1
+// Hulls, their rim lines and the sides of landings, which run down the steepest part of the bank, sample it closer.
 const hullStep = 0.5
 // The ground shadows follow the ground on this spacing.
 const shadowCell = 3
@@ -381,7 +382,7 @@ export function earlyBlockRoofGroup(blocks, origin, scale, grade = '', { water =
       const ring = /** @type {GeoJSON.Polygon} */ (geometry).coordinates[0].map(local)
       const height = Number(properties.height)
       add(roofs, 'conjectural-' + (properties.roof ?? properties.wall), sheet(grid(ring, groundStep), (x, y) => groundAt(x, y) + height), owner)
-      add(unitWalls, 'conjectural-' + properties.wall, upright(along(ring, groundStep), base => base - foot, base => base + height), owner)
+      add(unitWalls, 'conjectural-' + properties.wall, upright(along(ring, hullStep), base => base - foot, base => base + height), owner)
       cast(ring, height)
       continue
     }

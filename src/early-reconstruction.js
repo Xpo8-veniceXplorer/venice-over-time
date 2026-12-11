@@ -191,9 +191,11 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
   // Before 900 the landmarks stand on the relief of the plain scene, and MapLibre raises each extrusion by the ground
   // under its footprint.
   const relief = reliefShown(eraId, { grade })
-  const extrusionGround = relief ? footprintGround(eraId, water) : undefined
+  // The relief levels the ground under the sites of the chosen reading (early-relief.js).
+  const sites = { reading, arcades }
+  const extrusionGround = relief ? footprintGround(eraId, water, sites) : undefined
   const landmarks = earlySceneLandmarks(eraId, features, reading, arcades, water)
-    .map(landmark => relief ? onRelief(landmark, eraId, water) : landmark)
+    .map(landmark => relief ? onRelief(landmark, eraId, water, sites) : landmark)
   const hallAppearance = grade === 'appearance' && grades?.has(altinumHall) ? appearanceFor(eraId, altinumHall) : undefined
   const donatoAppearance = eraId === 'c1200' && grades?.has(donatoId) ? appearanceFor(eraId, donatoId) : undefined
   return renderLandmarks(landmarks, grades ? (id, tone) => {
@@ -221,9 +223,10 @@ export function createPeriodSceneLayer({ eraId, grade, reading, arcades = '', wa
     return grades.get(id) ?? 'D'
   } : undefined, eraId, (map, scene, origin, scale) => {
     const removeRoofs = drawsEarlyBlocks(eraId, settlement) ? earlyBlockRoofs({
-      eraId, grade, water, ground: relief ? point => reliefHeight(eraId, water, point) : undefined, onBusy,
+      eraId, grade, water, ground: relief ? point => reliefHeight(eraId, water, point, sites) : undefined, onBusy,
     })(map, scene, origin, scale) : undefined
-    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters, extrusionGround)
+    const removeShadows = grade ? undefined : attachGroundShadows(map, scene, origin, scale, earlyShadowCasters,
+      extrusionGround, relief ? lngLat => reliefHeight(eraId, water, lngLat, sites) : undefined)
     return () => {
       removeShadows?.()
       removeRoofs?.()

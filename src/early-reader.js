@@ -509,7 +509,7 @@ const blockWords = {
     passage: 'Sotto la casa passa un sottoportico, come nel gruppo del 1500.',
     replaces: 'Sostituisce il gruppo esemplificativo',
     reasoning: 'Gradi e motivazioni',
-    houses: 'case', plots: 'lotti liberi', groupLink: 'Scheda del gruppo di isolato', replacedOption: 'sostituito dai gruppi di isolato',
+    houses: 'case', plots: 'lotti liberi', groupLink: 'Scheda del gruppo di isolato', replacedOption: 'elemento sostituito dai gruppi di isolato',
     breakdown: (setting, houses, plots) => `${setting}: ${houses} ${houses === 1 ? 'casa' : 'case'}, ${plots} ${plots === 1 ? 'lotto libero' : 'lotti liberi'}.`,
   },
 }

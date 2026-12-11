@@ -1,0 +1,290 @@
+{
+  "area": "cannaregio",
+  "edition": "today",
+  "key": "cannaregio/today",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · Cannaregio",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 cut 6.9 m² and 1.2 m² from osm-19269730-8aa949210b964557 and -7aad62cd199cbb16 where they ran into the Santa Fosca bell tower; the overlap falls from 7.2 m² to 0.16 m² of tile rounding and no gap opens. The San Giovanni Grisostomo bell tower card gives the I9 range 1590–1604 but cites only the encyclopaedia, which gives 1590.",
+    "it": "L’I10 ha tolto 6,9 m² e 1,2 m² a osm-19269730-8aa949210b964557 e -7aad62cd199cbb16 dove entravano nel campanile di Santa Fosca; la sovrapposizione scende da 7,2 m² a 0,16 m² di arrotondamento delle tessere e non si apre alcun vuoto. La scheda del campanile di San Giovanni Grisostomo dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia, che dà il 1590."
+  },
+  "record": "/reviews/district-audits/cannaregio-today-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/cannaregio-today-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 1,
+        "text": 1
+      },
+      "I10": {
+        "geometry": 2
+      }
+    },
+    "features": [
+      {
+        "id": "osm-1629510362-14bba8ce62308626",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 25.26,
+          "heightSource": "period-city-today",
+          "grades": "CBCCCC",
+          "evidence": "t41",
+          "events": [
+            "san-giovanni-grisostomo-campanile-built"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "a2229be92803075041c6f0664fa08d6b7a6d72e14322c2d84cf0ad64a4e260a5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-1629510362-14bba8ce62308626",
+              "cardTextSha256": "36b471e7e580a3318f56342cbf6ed3363c1bc6d6f37ca09c634c29c4a7696e4d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1590–1604, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giovanni-grisostomo-campanile-built",
+          "i9Change": "latest 1590 → 1604",
+          "range": "1590–1604",
+          "dateGrade": "C"
+        },
+        "evidence": "Stringa’s edition of Sansovino (1604), book III, c. 143, in the page image (n380): through the parish priest “fu in questi giorni fatto ridur a fine un bello, & ricco campanile”. Levi (1890), §77, p. 47, in the archive.org OCR text: “Il campanile fu compiuto soltanto ai tempi dello Stringa … È alto metri 21”, with no year. The cited encyclopaedia revision (oldid 153271867, wikitext): “Nel 1590 venne ultimato il campanile attuale”.",
+        "grades": "C is honest: the encyclopaedia’s 1590 and Stringa’s 1604 disagree, and Levi derives from Stringa.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-19269730-7aad62cd199cbb16",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 9.93,
+          "heightSource": "period-city-today",
+          "grades": "CBCCCC",
+          "evidence": "t1",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "tower-volumes",
+            "before": "9.93 m period-city-today CBCCCC t1",
+            "after": "9.93 m period-city-today CBCCCC t1"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.3323839%2C45.4429836%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-7aad62cd199cbb16",
+              "cardTextSha256": "0e84f5ea87e5ad5cf4685c1228dbfe8b23f02a0a3c05b267f1e36ec8a639f62f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.3323839%2C45.4429836%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-7aad62cd199cbb16",
+              "cardTextSha256": "4ba62c93d5ede4ea86bbd6f8bd5f14e1019cb257e0dc9e50bc8f861e5ce8d945"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 55.0,
+          "afterM2": 53.8,
+          "tower": "campanile-epfl1808-15839",
+          "towerName": "Santa Fosca",
+          "towerOverlapOfAllWallsBeforeM2": 7.2,
+          "towerOverlapOfAllWallsAfterM2": 0.16,
+          "gapLeftByAllWallsM2": 0.93,
+          "check": "The wall gives up the tower’s plan and nothing else: the remaining overlap and the gap are tile rounding, and from two oblique cameras the roof stands clear of the shaft."
+        },
+        "cameras": [
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C0%2C0",
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C55%2C200",
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C55%2C20"
+        ],
+        "grades": "Height and six grades unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "osm-19269730-8aa949210b964557",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23460"
+          ],
+          "height": 10.71,
+          "heightSource": "period-city-today",
+          "grades": "CBCCCC",
+          "evidence": "t1",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "tower-volumes",
+            "before": "10.71 m period-city-today CBCCCC t1",
+            "after": "10.71 m period-city-today CBCCCC t1"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.3325374%2C45.4429691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-8aa949210b964557",
+              "cardTextSha256": "c62461dafd875e54428e2c768218bab75c3d4d6d8b79d92f1b8474cee7b31d26"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.3325374%2C45.4429691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-19269730-8aa949210b964557",
+              "cardTextSha256": "888c1101245396d313db14185a424427c1c86fe83832c691ed88f857cddc938f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 160.0,
+          "afterM2": 153.1,
+          "tower": "campanile-epfl1808-15839",
+          "towerName": "Santa Fosca",
+          "towerOverlapOfAllWallsBeforeM2": 7.2,
+          "towerOverlapOfAllWallsAfterM2": 0.16,
+          "gapLeftByAllWallsM2": 0.93,
+          "check": "The wall gives up the tower’s plan and nothing else: the remaining overlap and the gap are tile rounding, and from two oblique cameras the roof stands clear of the shaft."
+        },
+        "cameras": [
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C0%2C0",
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C55%2C200",
+          "/?view=3d&era=today&cam=12.332437%2C45.442952%2C18%2C55%2C20"
+        ],
+        "grades": "Height and six grades unchanged.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 1,
+      "of": 1,
+      "cards": [
+        {
+          "id": "osm-1741865510-3e7b1bafeec1c5dd",
+          "evidence": "t17",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=today&cam=12.3252305%2C45.4460657%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-1741865510-3e7b1bafeec1c5dd",
+              "cardTextSha256": "71eb55a75f3d532f67089d2f4a7fdc52c1b2c4c976766f728cf2be035c2de190"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=today&cam=12.3252305%2C45.4460657%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "today / osm-1741865510-3e7b1bafeec1c5dd",
+              "cardTextSha256": "4c2fa5b9bc687a31180550edce31b36703907bdac1fc52dc918fc3637bcf835e"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1629510362-14bba8ce62308626",
+        "edition": "today",
+        "camera": "/?view=3d&era=today&cam=12.3371421%2C45.4392305%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1590–1604 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), which gives 1590; Stringa’s 1604 Sansovino, the source of 1604, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1590–1604 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giovanni Grisostomo), che dà il 1590; il Sansovino dello Stringa del 1604, fonte del 1604, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      }
+    ],
+    "holdsCarried": []
+  }
+}

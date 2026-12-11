@@ -303,10 +303,12 @@ function areaPage(key) {
   const stageRows = Object.entries(item.stages).map(([stage, record]) => `<tr><th scope="row">${h(t.stages[stage] ?? stage)}</th><td><span class="status status--${record.status === 'passed' ? 'passed' : 'corrections'}">${h(record.status === 'passed' ? t.review.passed : t.review.corrections)}</span></td>
     <td>${h(record.date ?? '')}</td><td>${h(local(record.note) || '')}
       ${record.record ? `<a href="${h(root + record.record)}">${h(t.reviewRecord)}</a>` : ''}</td></tr>`).join('')
-  const mapHref = mapPath + '?' + areaMapQuery(index, key, early.includes(era))
+  const mapQuery = areaMapQuery(index, key, early.includes(era))
+  // An area with no camera yet, such as a pending island area, has nowhere to open on the map.
+  const mapLink = /(?:^|&)(?:cam|area)=/.test(mapQuery) ? `<a class="btn btn--primary" href="${h(mapPath + '?' + mapQuery)}">${h(t.onMap)}</a>` : ''
   return `<main class="page">${crumbs([[t.research, '?'], [t.tabs.areas, routeHref({ tab: 'areas' })], [aeLabel(key)]])}
     <p class="eyebrow">${h(t.areaEdition)}</p><h1 class="title">${h(aeLabel(key))} ${review(key)}</h1>
-    <div class="panel__actions"><a class="btn btn--primary" href="${h(mapHref)}">${h(t.onMap)}</a>${copyButton(t.copyLink, location.href)}</div>
+    <div class="panel__actions">${mapLink}${copyButton(t.copyLink, location.href)}</div>
     <div class="switcher"><span class="dates__label">${h(t.otherDates)}</span><div class="dates__row">${siblings.map(other => `<a class="date-chip status-dot--${statusFor(other)}" href="${h(routeHref({ ae: other }))}" aria-pressed="${other === key}">${h(edition(other.split('/')[1]))}</a>`).join('')}</div></div>
     <div class="switcher"><span class="dates__label">${h(t.otherAreas)}</span><div class="dates__row">${neighbours.map(other => `<a class="pill" href="${h(routeHref({ ae: other }))}">${h(area(other.split('/')[0]))}</a>`).join('')}</div></div>
     <div class="stat-row"><div class="stat"><b>${files.length}</b><span>${h(t.stats.files)}</span></div><div class="stat"><b>${scoped.length}</b><span>${h(t.stats.sources)}</span></div><div class="stat"><b>${gaps.length}</b><span>${h(t.stats.questions)}</span></div></div>

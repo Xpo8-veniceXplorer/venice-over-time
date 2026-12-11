@@ -14,8 +14,8 @@ const target = {
   bearing: 90,
   label: { en: 'Draw 9 · Corrected wall target', it: 'Estrazione n. 9 · Punto corretto sul muro' },
   note: {
-    en: 'The frozen point lies 18.57 m outside this fragment. The atlas frames the released wall at 12.33201° E, 45.42476° N. Its historical attribution remains open.',
-    it: 'Il punto fissato si trova 18,57 m fuori da questo frammento. L’atlante inquadra il muro pubblicato a 12,33201° E, 45,42476° N. L’attribuzione storica resta aperta.',
+    en: 'The audit found the frozen point 18.57 m outside the fragment that the Redentore’s circular clearance left. The clearance now follows the church’s plan, so the whole building stands and the point lies 4.01 m inside it. The atlas frames the released wall at 12.33201° E, 45.42476° N. Its historical attribution remains open.',
+    it: 'La verifica ha trovato il punto fissato 18,57 m fuori dal frammento lasciato dallo sgombero circolare attorno al Redentore. Lo sgombero ora segue la pianta della chiesa, perciò l’edificio è intero e il punto vi cade 4,01 m all’interno. L’atlante inquadra il muro pubblicato a 12,33201° E, 45,42476° N. L’attribuzione storica resta aperta.',
   },
 }
 

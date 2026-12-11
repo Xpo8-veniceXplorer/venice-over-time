@@ -1,0 +1,61 @@
+[
+  {
+    "id": "city-ordinary-bridges-c1729-1997",
+    "areaEditions": [
+      "cannaregio/c1729",
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886",
+      "cannaregio/1913",
+      "cannaregio/1997",
+      "castello/c1729",
+      "castello/1846",
+      "castello/c1863",
+      "castello/c1886",
+      "castello/1913",
+      "castello/1997",
+      "dorsoduro/c1729",
+      "dorsoduro/1846",
+      "dorsoduro/c1863",
+      "dorsoduro/c1886",
+      "dorsoduro/1913",
+      "dorsoduro/1997",
+      "san-marco/c1729",
+      "san-marco/1846",
+      "san-marco/c1863",
+      "san-marco/c1886",
+      "san-marco/1913",
+      "san-marco/1997",
+      "san-polo/c1729",
+      "san-polo/1846",
+      "san-polo/c1863",
+      "san-polo/c1886",
+      "san-polo/1913",
+      "san-polo/1997",
+      "santa-croce/c1729",
+      "santa-croce/1846",
+      "santa-croce/c1863",
+      "santa-croce/c1886",
+      "santa-croce/1913",
+      "santa-croce/1997",
+      "giudecca/c1729",
+      "giudecca/1846",
+      "giudecca/c1863",
+      "giudecca/c1886",
+      "giudecca/1913",
+      "giudecca/1997"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Ordinary bridges over the rii are drawn only in 1500, from the woodcut, and in Today, from OpenStreetMap. From c. 1729 to 1997 the quays at a rio end at open water, as the continuity walk-through of December 2026 found on the Riva degli Schiavoni and the Giudecca, though most of those crossings stood then.",
+      "it": "I ponti comuni sui rii sono disegnati solo nel 1500, dalla xilografia, e nell’edizione attuale, da OpenStreetMap. Dal 1729 circa al 1997 le fondamenta su un rio finiscono sull’acqua aperta, come ha rilevato a dicembre 2026 il percorso di continuità sulla Riva degli Schiavoni e alla Giudecca, benché allora la maggior parte di quei passaggi esistesse."
+    },
+    "settle": {
+      "en": "A dated bridge layer for each edition from c. 1729 to 1997, like research/data/period-city/bridges-1500/, read from the registered plans, the 1808 cadastre and dated views, with each crossing’s first and last dates.",
+      "it": "Uno strato datato di ponti per ciascuna edizione dal 1729 circa al 1997, come research/data/period-city/bridges-1500/, letto dalle piante georeferenziate, dal catasto del 1808 e dalle vedute datate, con le date di inizio e fine di ciascun passaggio."
+    },
+    "notes": [
+      "research/notes/city/city-geography.md"
+    ]
+  }
+]

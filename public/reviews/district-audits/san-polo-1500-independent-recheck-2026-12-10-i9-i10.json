@@ -1,0 +1,784 @@
+{
+  "area": "san-polo",
+  "edition": "1500",
+  "key": "san-polo/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9–I10 recheck · San Polo",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I9 moved the ranges cited by 6 cards and changed the wording of 10. The cards give San Rocco 1725–1732 and San Giacomo di Rialto 1600–1601, which Corner (1758, pp. 379 and 370) supports, but cite only the encyclopaedia, which gives 1726 and 1601. The 10 reworded cards read correctly in both languages.",
+    "it": "L’I9 ha spostato gli intervalli citati da 6 schede e cambiato il testo di 10. Le schede danno San Rocco 1725–1732 e San Giacomo di Rialto 1600–1601, sostenuti da Corner (1758, pp. 379 e 370), ma citano solo l’enciclopedia, che dà il 1726 e il 1601. Le 10 schede riformulate si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-polo-1500-independent-recheck-2026-12-10-woodcut.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "date": 6,
+        "text": 10
+      },
+      "I10": {}
+    },
+    "features": [
+      {
+        "id": "osm-1388437500-a4595043605d1312",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461",
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e21",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "1f193b3b4b7ad54e0e51a2c6c47e581aa684f3bd833754d0fc3bdbad78bab3b6"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-1388437500-a4595043605d1312",
+              "cardTextSha256": "6aaded19480f18a932e9c5d54c8df91a539d9c5aee71ba33b12ac6733852061f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "i9Change": "earliest 1726 → 1725",
+          "range": "1725–1732",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 379, in the page image (n448): the renewal “principiata poscia nell’anno 1725 e ridotta nel corso di qualche anno a perfezione”. The cited encyclopaedia revision (oldid 145878685, wikitext): “Tra 1726 e 1732 la chiesa venne ristrutturata radicalmente”.",
+        "grades": "C is honest: Corner gives 1725 and the encyclopaedia 1726, and the 1732 end rests on the encyclopaedia alone.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-19269990-d983e2e31e90b589",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-kept",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "ce849ca8c7ce70b893c3f987f88be873553af32d75237aec827fe3026f896268"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269990-d983e2e31e90b589",
+              "cardTextSha256": "76bd6879c37fc08f105fe9031f64a242fd33c2bb4a85ba5304eb6ef647d98db1"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "i9Change": "earliest 1601 → 1600",
+          "range": "1600–1601",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 370, in the archive.org OCR text: rebuilt from the foundations “nell’anno secolare 1600”. The cited encyclopaedia revision (oldid 153496219, wikitext): “nel 1601 il doge Marino Grimani …” ordered the restoration.",
+        "grades": "C is honest: each year rests on one source.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-20223010-e052f24780c30191",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-event",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3353933%2C45.4385274%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-e052f24780c30191",
+              "cardTextSha256": "937b18834457f330a46c1776b269e5bb882b59e4aa6777b1c78f5e10ce560b13"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3353933%2C45.4385274%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-e052f24780c30191",
+              "cardTextSha256": "2542131455eb4c0995a0bf81f8666bb5a231135f0f2ee0d6a95ae38560d615b6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "i9Change": "earliest 1601 → 1600",
+          "range": "1600–1601",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 370, in the archive.org OCR text: rebuilt from the foundations “nell’anno secolare 1600”. The cited encyclopaedia revision (oldid 153496219, wikitext): “nel 1601 il doge Marino Grimani …” ordered the restoration.",
+        "grades": "C is honest: each year rests on one source.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "osm-20717560-86aa7525803ae7fc",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-kept",
+          "grades": "CCCCCC",
+          "evidence": "e43",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3355872%2C45.4384906%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-86aa7525803ae7fc",
+              "cardTextSha256": "174860329d29040c5ff874356760ece9b509031613ae808ca0efde1d11095fbc"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3355872%2C45.4384906%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-86aa7525803ae7fc",
+              "cardTextSha256": "e973ce2b27ca0a0cfdf1d3c1967987d25c963a680b23f69c4366fc679c95d1e8"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "i9Change": "earliest 1601 → 1600",
+          "range": "1600–1601",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 370, in the archive.org OCR text: rebuilt from the foundations “nell’anno secolare 1600”. The cited encyclopaedia revision (oldid 153496219, wikitext): “nel 1601 il doge Marino Grimani …” ordered the restoration.",
+        "grades": "C is honest: each year rests on one source.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35013/23461"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e88",
+          "events": [
+            "san-giacomo-di-rialto-replanned"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3353447%2C45.4385346%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15890-block-64c8cc9226696a4c",
+              "cardTextSha256": "373e215734e7c877be2075c89c5784588ea81631a42a954b0624a490a0ee4986"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3353447%2C45.4385346%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15890-block-64c8cc9226696a4c",
+              "cardTextSha256": "1317a5331e958c9e86aa8d05bc68d5a585184b9a0a3174bfed782f3411f366f2"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1600–1601, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-giacomo-di-rialto-replanned",
+          "i9Change": "earliest 1601 → 1600",
+          "range": "1600–1601",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 370, in the archive.org OCR text: rebuilt from the foundations “nell’anno secolare 1600”. The cited encyclopaedia revision (oldid 153496219, wikitext): “nel 1601 il doge Marino Grimani …” ordered the restoration.",
+        "grades": "C is honest: each year rests on one source.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "id": "roof-epfl1808-15937-block-577cb208c5b9024e",
+        "changedBy": {
+          "I9": [
+            "date"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35011/23461",
+            "35011/23462"
+          ],
+          "height": 9,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "e90",
+          "events": [
+            "san-rocco-rebuilt"
+          ]
+        },
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "942ffad10bc5b254428534891396e7252cd1b2adf5c15ed37d2ef55f4bd53099"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / roof-epfl1808-15937-block-577cb208c5b9024e",
+              "cardTextSha256": "3527a0381484455696c8a08ca77093997d336c0322882b38f62d374d63376077"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": [
+            "1725–1732, date grade C"
+          ]
+        },
+        "event": {
+          "id": "san-rocco-rebuilt",
+          "i9Change": "earliest 1726 → 1725",
+          "range": "1725–1732",
+          "dateGrade": "C"
+        },
+        "evidence": "Corner (1758), p. 379, in the page image (n448): the renewal “principiata poscia nell’anno 1725 e ridotta nel corso di qualche anno a perfezione”. The cited encyclopaedia revision (oldid 145878685, wikitext): “Tra 1726 e 1732 la chiesa venne ristrutturata radicalmente”.",
+        "grades": "C is honest: Corner gives 1725 and the encyclopaedia 1726, and the 1732 end rests on the encyclopaedia alone.",
+        "evidenceMatchesRange": true,
+        "citesRightSources": false,
+        "geometry": "Unchanged by I9 (byte-identical tiles); the wall draws only in the editions on its side of the event, as the event’s effect gives.",
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "failed",
+        "failure": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      }
+    ],
+    "wordingSample": {
+      "sampled": 10,
+      "of": 10,
+      "cards": [
+        {
+          "id": "osm-18041640-ad1ed85fce4e8716",
+          "evidence": "b4",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3351327%2C45.4381746%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-ad1ed85fce4e8716",
+              "cardTextSha256": "5e15db7b641a9e2a05cd3d85d34bd7d14acacd3cd5f313c8bb6b5d8b29a388a3"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3351327%2C45.4381746%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-ad1ed85fce4e8716",
+              "cardTextSha256": "13e7eb1fe58bd5725ad15a31ceeef9a0dbf579900d71a6d67bcf530580de0cf9"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-18041640-d1c1aa13857ec020",
+          "evidence": "f1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3350632%2C45.4379499%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-d1c1aa13857ec020",
+              "cardTextSha256": "166e2310e9ca023ee05daeebfcc003056023d8a74dbb34d9383c388c1e8c44a7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3350632%2C45.4379499%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-18041640-d1c1aa13857ec020",
+              "cardTextSha256": "8d560fd30fdefb11ed336019d8bf0b14d269d8f3870fc204fd4c13aa0e75df30"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269730-46761328914815a2",
+          "evidence": "f5",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3309706%2C45.4364177%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-46761328914815a2",
+              "cardTextSha256": "ba1b3d1b0e92dc2df8a8c5164a1813e44d12185fd6e79d82c59c2436ab92b1c9"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3309706%2C45.4364177%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-46761328914815a2",
+              "cardTextSha256": "84ddd4ff5afd24375c23d797d4302734ce78887d8e98c98c1123d904d6ef9c6a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19269730-c59d6d3d67a3dbec",
+          "evidence": "f9",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3329133%2C45.4369956%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-c59d6d3d67a3dbec",
+              "cardTextSha256": "0e98aa69d114c16317fbd33b0121a79df95a099fffde941b751a6a324486b90a"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3329133%2C45.4369956%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-19269730-c59d6d3d67a3dbec",
+              "cardTextSha256": "dc9e81ea4d3b425aaf245df686a7ab5417bd09f272be8444bcc32e8f5c9dcbdd"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-19270230-2f0e0b6f4ccef09f",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.335552%2C45.438527%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-19270230-2f0e0b6f4ccef09f",
+              "cardTextSha256": "43973c845b56cb34d8f5eae7377ea913bbe2bb4ce3deed89977cb19f72f21395"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.335552%2C45.438527%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-19270230-2f0e0b6f4ccef09f",
+              "cardTextSha256": "0796d94cbe0bd9233e43676c427456ea42d9a552cbe8a76ad83407744f881607"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-0214e61b2837db60",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3343366%2C45.4386045%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-0214e61b2837db60",
+              "cardTextSha256": "31c50ae3cdf9d5205b11f309b2eec1641328e648149df524e83e5ddec1b45581"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3343366%2C45.4386045%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-0214e61b2837db60",
+              "cardTextSha256": "30b38b283cae6aec2f47fde68c5ec7ec5f036e8e28bc6232320ca11ea536c60f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-43d4ed3fa41ff253",
+          "evidence": "b6",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3287143%2C45.4389453%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-43d4ed3fa41ff253",
+              "cardTextSha256": "657e81fc2c4ad0c81e2b42fe4b31a4da38b69e0b9f193374fb45d4d81fe3aa9c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3287143%2C45.4389453%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-43d4ed3fa41ff253",
+              "cardTextSha256": "e3f62bfce705ccead54c66528f174c3cae100e6b1d018bfc3c66676078978a2d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-54bfc881731a438c",
+          "evidence": "f13",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3354627%2C45.4381815%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "a338ecbb24f45144de0bec647d8d05403ed8441b14d0fcad27fa1f756a23a8c5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3354627%2C45.4381815%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-54bfc881731a438c",
+              "cardTextSha256": "25529a8ed3ba34423776eda2972346b409d5e037ea30db6122d7df2b18aeac11"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20223010-b9c34f4a5d1594dc",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.334071%2C45.4391141%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-b9c34f4a5d1594dc",
+              "cardTextSha256": "64f8629f856783621db50dbd0ce6be0716300b3c597e31e64ce57dc421de9f96"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.334071%2C45.4391141%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "1500 / osm-20223010-b9c34f4a5d1594dc",
+              "cardTextSha256": "3ebffae8d2a48455181c7befecc12e25ab3b3e07197182b1545b851cbe6d4a93"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20717560-863167b90d968d29",
+          "evidence": "b0",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=1500&cam=12.3354663%2C45.438587%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-863167b90d968d29",
+              "cardTextSha256": "7316e31f5ce1cb5ed77db29a740259418a8cf5c6e13b12271a664a1e2a697606"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=1500&cam=12.3354663%2C45.438587%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "1500 / osm-20717560-863167b90d968d29",
+              "cardTextSha256": "cd99f2db4ef539ba57aa92fa86c6079e991fbefb5ff9fe5f806c786544c38941"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [
+      {
+        "feature": "osm-1388437500-a4595043605d1312",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3253225%2C45.4369146%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-19269990-d983e2e31e90b589",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3355229%2C45.4384691%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-20223010-e052f24780c30191",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3353933%2C45.4385274%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "osm-20717560-86aa7525803ae7fc",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3355872%2C45.4384906%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15890-block-64c8cc9226696a4c",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3353447%2C45.4385346%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1600–1601 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Giacomo di Rialto), which gives 1601; Corner (1758) p. 370, the source of 1600, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1600–1601 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Giacomo di Rialto), che dà il 1601; Corner (1758) p. 370, fonte del 1600, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      },
+      {
+        "feature": "roof-epfl1808-15937-block-577cb208c5b9024e",
+        "edition": "1500",
+        "camera": "/?view=3d&era=1500&cam=12.3250331%2C45.4371289%2C18%2C0%2C0",
+        "cause": {
+          "en": "The dated-change row gives the I9 range 1725–1732 but cites only the encyclopaedia (Wikipedia it, Chiesa di San Rocco), which gives 1726; Corner (1758) p. 379, the source of 1725, is neither named nor cited. The bake cites an event’s first secondary source (src/pipeline-evidence.js), and src/event-corroboration.js adds a second account only for events raised to B.",
+          "it": "La riga del cambiamento datato dà l’intervallo I9 1725–1732 ma cita solo l’enciclopedia (Wikipedia it, Chiesa di San Rocco), che dà il 1726; Corner (1758) p. 379, fonte del 1725, non è né nominato né citato. L’elaborazione cita la prima fonte secondaria dell’evento (src/pipeline-evidence.js), e src/event-corroboration.js aggiunge un secondo resoconto solo per gli eventi saliti al grado B."
+        }
+      }
+    ],
+    "holdsCarried": [
+      {
+        "name": "Tower volume 14856 before 1846",
+        "source": "bake-i10-corrections.json holds",
+        "reason": "San Giovanni Elemosinario’s tower overlaps osm-20223010-54bfc881731a438c by 3.93 m² in 1500 and c. 1729 (measured on the tiles), unchanged by I10 and held for the Rialto coppi faces; not a change of this row."
+      }
+    ]
+  }
+}

@@ -302,35 +302,6 @@
     "notes": ["research/notes/city/event-sources-audit.md", "research/notes/city/period-city.md"]
   },
   {
-    "id": "city-west-santa-croce-scalzi-iron-bridge",
-    "areaEditions": ["santa-croce/c1863"],
-    "places": ["ponte-degli-scalzi"],
-    "status": "source",
-    "text": {
-      "en": "The iron bridge at the Scalzi, dated 1858, rests on one source: other pages repeat the same catalogue, and Tassini (1872) gives nothing.",
-      "it": "Il ponte in ferro degli Scalzi, datato 1858, poggia su una sola fonte: altre pagine ripetono lo stesso catalogo, e Tassini (1872) non dice nulla."
-    },
-    "settle": {
-      "en": "A works record or an independent second account of the 1858 bridge.",
-      "it": "Un documento dei lavori o una seconda testimonianza indipendente sul ponte del 1858."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
-    "id": "city-west-marittima-first-basin",
-    "areaEditions": ["santa-croce/c1886", "dorsoduro/c1886"],
-    "status": "source",
-    "text": {
-      "en": "The dating of the first Stazione Marittima basin and its eastern mole rests on Randolfi and on the Fondazione Pellicani (2025), whose independence is not shown.",
-      "it": "La datazione del primo bacino della Stazione Marittima e del suo molo di levante poggia su Randolfi e sulla Fondazione Pellicani (2025), la cui indipendenza non è dimostrata."
-    },
-    "settle": {
-      "en": "A dated works record of the basin, or a second account shown to be independent.",
-      "it": "Un documento datato dei lavori del bacino, oppure una seconda testimonianza di cui sia dimostrata l’indipendenza."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
     "id": "city-west-santa-croce-marittima-west-mole",
     "areaEditions": ["santa-croce/1913"],
     "status": "source",
@@ -355,20 +326,6 @@
     "settle": {
       "en": "A dated record of the start of the reclamation works.",
       "it": "Un documento datato dell’avvio dei lavori d’imbonimento."
-    },
-    "notes": ["research/notes/city/event-sources-audit.md"]
-  },
-  {
-    "id": "city-west-santa-croce-autorimessa-comunale",
-    "areaEditions": ["santa-croce/1997"],
-    "status": "source",
-    "text": {
-      "en": "Miozzi’s municipal garage (1931–34) rests on one chain: the archive record titled “1931-1934” is the citation the Wikipedia article already uses, and its page could not be opened.",
-      "it": "L’autorimessa comunale di Miozzi (1931–34) poggia su un’unica tradizione: la scheda d’archivio intitolata «1931-1934» è la stessa citata dalla voce di Wikipedia, e la sua pagina non si è potuta aprire."
-    },
-    "settle": {
-      "en": "The archive record read in full, or a second independent source.",
-      "it": "La scheda d’archivio letta per intero, oppure una seconda fonte indipendente."
     },
     "notes": ["research/notes/city/event-sources-audit.md"]
   },

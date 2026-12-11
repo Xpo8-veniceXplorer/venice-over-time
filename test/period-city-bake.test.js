@@ -10,6 +10,7 @@ import post1997 from '../research/data/period-city/post-1997.json' with { type: 
 import giudeccaMask from '../research/data/period-city/giudecca-period-mask.json' with { type: 'json' }
 import churchRebuilds from '../research/data/period-city/church-rebuilds.json' with { type: 'json' }
 import bellTowers from '../research/data/period-city/bell-towers.json' with { type: 'json' }
+import heightOverrides from '../research/data/period-city/height-overrides.json' with { type: 'json' }
 import { evidenceCards } from '../src/evidence-cards/index.js'
 import { facadeTypeFor, typeFacadeEligible } from '../src/facade-types.js'
 import { featureCard } from '../src/review-reader.js'
@@ -53,17 +54,25 @@ const overview = readdirSync(new URL('../public/city/tiles/14/', import.meta.url
     tileFeatures(14, Number(x), Number(file.slice(0, -4))))).flat().map(({ properties }) => properties)
 
 test('a parcel wall appears in 1846–1913 with the grades, height, type and note of its 1808 record', () => {
-  // San Marco II concordance: footprint A and position B (research/notes/city/period-city.md).
+  // San Marco II concordance: footprint A and position B (research/notes/city/period-city.md). Since the I11 bake the
+  // wall takes the height read from a dated photograph, and the reading takes the place of the 1808 record's height
+  // sentence (research/data/period-city/height-overrides.json).
   const record = parcel('epfl1808-6639')
+  const photograph = heightOverrides.walls.find(row => row.id === 'epfl1808-6639')
   const walls = overview.filter(p => p.building_id === 'epfl1808-6639' && p.tier === 'wall')
   assert.ok(walls.length)
   for (const wall of walls) {
     assert.equal(wall.height_source, 'epfl-1808-parcels')
     assert.ok(wall.first >= 2 && wall.last <= 5)
-    assert.equal(wall.height, record.height)
+    assert.equal(wall.height, photograph.heightM)
     assert.equal(wall.facade_type, record.type)
-    assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => record.grades[attribute]))
-    assert.deepEqual(tileEvidence.records[wall.evidence_id].note, record.note)
+    const grades = { ...record.grades, height: photograph.editions[eras[wall.first]] }
+    assert.deepEqual(attributes.map(attribute => wall[attribute + '_grade']), attributes.map(attribute => grades[attribute]))
+    const { note } = tileEvidence.records[wall.evidence_id]
+    for (const locale of ['en', 'it']) {
+      const rest = record.note[locale].slice(record.note[locale].indexOf('. ') + 2)
+      assert.equal(note[locale], `${photograph.note[locale]} ${rest}`)
+    }
   }
   assert.deepEqual([...new Set(walls.map(wall => wall.position_grade + wall.footprint_grade))], ['BA'])
   // Every parcel wall carries all six grades and a resolvable evidence key. Churches, towers and monuments
@@ -114,8 +123,9 @@ test('the inspector shows the parcel grades and its pipeline note in English and
     const card = featureCard(eras[wall.first], 'ordinary-building', locale, wall)
     assert.ok(card.includes(form), locale)
     assert.ok(card.includes(`${eras[wall.first]} / epfl1808-6639`), locale)
-    assert.ok(card.includes(record.note[locale].replaceAll('’', '&#39;').split('. ')[0]) ||
-      card.includes(record.note[locale].split('. ')[0]), locale)
+    // The height sentence gives way to the photograph's reading (I11 bake); the concordance sentence follows it.
+    const concordance = record.note[locale].split('. ')[1]
+    assert.ok(card.includes(concordance.replaceAll('’', '&#39;')) || card.includes(concordance), locale)
     const grades = [...card.matchAll(/<summary>([A-D]) · /g)].slice(0, 6).map(([, grade]) => grade)
     assert.deepEqual(grades, attributes.map(attribute => record.grades[attribute]), locale)
     assert.ok(card.includes(position), locale)
@@ -257,7 +267,7 @@ test('a building raised by a dated construction cites the event for its date', (
     const row = card.slice(start, card.indexOf('</dd>', start))
     // The slaughterhouse is dated C since the source audit of PR #310 (research/data/period-city/events.json).
     assert.match(row, /<summary>C · /, locale)
-    assert.ok(row.includes(tileEvidence.events['macello-san-giobbe'].source.url), locale)
+    assert.ok(row.includes(tileEvidence.events['macello-san-giobbe'].sources[0].url), locale)
     assert.ok(!row.includes('zenodo'), locale)
   }
 })

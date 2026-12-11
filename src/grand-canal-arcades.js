@@ -68,7 +68,7 @@ const c1200Models = {
       {
         grade: 'B', sourceId: dorigo, label: bi('Surviving fabric, late 1200s or later', 'Parti conservate, fine Duecento o oltre'),
         note: bi('Dorigo associates the wider central openings and waterleaf capitals with a partial late-13th-century renewal. The ground portico has been heavily altered. He cautions that both palaces were enlarged and interpreted in 19th-century restorations.',
-          'Dorigo associa le aperture centrali più larghe e i capitelli a foglie d’acqua a un rifacimento parziale di fine Duecento. Il portico è stato molto rimaneggiato. Entrambi i palazzi furono sopraelevati e reinterpretati nei restauri ottocenteschi.'),
+          'Dorigo associa le aperture centrali più larghe e i capitelli a foglie d’acqua a un rifacimento parziale di fine Duecento. Il portico è stato molto rimaneggiato. Dorigo avverte che entrambi i palazzi furono ampliati e reinterpretati nei restauri ottocenteschi.'),
       },
       {
         grade: 'C', sourceId: dorigo, label: bi('Reconstructed bays and stonework', 'Arcate e elementi lapidei ricostruiti'),
