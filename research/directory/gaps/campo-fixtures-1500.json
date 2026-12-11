@@ -1,0 +1,25 @@
+[
+  {
+    "id": "campo-fixtures-1500-positions",
+    "areaEditions": [
+      "cannaregio/1500",
+      "castello/1500",
+      "dorsoduro/1500",
+      "san-marco/1500",
+      "san-polo/1500",
+      "santa-croce/1500"
+    ],
+    "status": "source",
+    "text": {
+      "en": "Eight of the 1500 wellheads and the San Luca flagstaff stand at a campo centre or at an offset converted from the print, because OpenStreetMap maps no present-day wellhead in their campo. Four VPC tracings are held unconfirmed (Campo dei Do Pozzi, a second San Fantin, the Ghetto and Corte de le Gorne), and the print shows wellheads VPC did not trace.",
+      "it": "Otto vere del 1500 e l’antenna di San Luca sono collocate al centro del campo o a uno scostamento convertito dalla stampa, perché OpenStreetMap non riporta una vera attuale nel loro campo. Quattro tracciati VPC restano sospesi perché non confermati (campo dei Do Pozzi, un secondo San Fantin, il Ghetto e la corte de le Gorne), e la stampa mostra vere che VPC non ha tracciato."
+    },
+    "settle": {
+      "en": "A located catalogue of the surviving public wellheads, such as Alberto Rizzi’s Vere da pozzo di Venezia or the Venice Project Center’s wellhead survey, giving each wellhead’s position in its campo and whether it has moved since 1500, and a full reading of the print’s campi for wellheads VPC missed.",
+      "it": "Un catalogo localizzato delle vere pubbliche superstiti, come Vere da pozzo di Venezia di Alberto Rizzi o il censimento delle vere del Venice Project Center, che dia la posizione di ogni vera nel suo campo e se si è spostata dal 1500, e una lettura completa dei campi della stampa per le vere che VPC non ha tracciato."
+    },
+    "notes": [
+      "research/notes/city/campo-fixtures-1500.md"
+    ]
+  }
+]
