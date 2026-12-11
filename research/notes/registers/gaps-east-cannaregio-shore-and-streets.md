@@ -30,7 +30,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-maddalena-san-paternian`
 
-**Open, evidence still missing.** At the Cleveland proof’s dense Maddalena reach, continuous built strokes and the shadow of the canal front make a narrow opening hard to distinguish. The San Paternian problem is a separate reach and a different edition. The BPL revision through 1846 gives the later built-state comparison only. The direct Ughi IIIF overview returned a partial image, so an independent ink reading for the c. 1729 state remains open.
+**Open, evidence still missing.** The Cleveland proof’s Maddalena reach has continuous built strokes and deep waterfront hatching, making a narrow crossing or mouth difficult to identify. An alternate 1,600-pixel IIIF derivative of Ughi loaded after the larger response failed. Its streets and canals show the two neighbourhoods at district scale, but their narrow branches cannot be read to the precision needed to identify the two fill limits. The BPL revision through 1846 supplies a later built-state comparison.
 
 [Cleveland woodcut](https://www.clevelandart.org/art/1949.565) · [Ughi record](https://www.loc.gov/item/2006629148/) · [BPL plan](https://ark.digitalcommonwealth.org/ark:/50959/ht2509636)
 

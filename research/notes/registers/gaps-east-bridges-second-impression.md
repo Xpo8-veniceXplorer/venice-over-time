@@ -22,7 +22,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `bridges-1500-castello-san-marco-crossing-identity`
 
-**Open, partial evidence.** The Minneapolis centre and lower-right sheets repeat the ambiguous small strokes behind the Basilica (K237, K239, K241), at San Zaninovo (K245), San Martin (K266, K267), near San Daniele and the Rielo (K280, K281) and on the tight canal network west of San Marco (K191, the Pignate candidate and the San Maurizio and Zobenigo clusters). Ughi’s eastern sheet separately draws the canal that later became Via Eugenia and the Sant’Anna reach. It shows crossing strokes on the former network, so that canal cannot be excluded as a class of candidate for K276. At Cleveland (2724, 1078), the anchoring bend and landings needed to decide which channel the woodcut mark crosses are still unresolved.
+**Open, partial evidence.** The same ambiguous strokes recur on the Minneapolis sheets behind the Basilica (K237, K239, K241), at San Zaninovo (K245), San Martin (K266, K267), San Daniele and the Rielo (K280, K281), and in the groups near K191, Pignate, San Maurizio and Zobenigo. In the Minneapolis full scan, the arch near (20600, 8110) lies just left of the church labelled s. domenego, over a long channel running across the sheet behind the church. Ughi shows the straight pre-fill Rio di Castello and the separate Sant’Anna reach. The long, continuous depicted reach favours the former Rio di Castello for K276. Locating its two landings on the dated plan remains open.
 
 [Minneapolis impression](https://commons.wikimedia.org/?curid=81225227) · [Ughi, Castello sheet](https://www.loc.gov/item/2006629148/) · [Cleveland impression](https://www.clevelandart.org/art/1949.565)
 

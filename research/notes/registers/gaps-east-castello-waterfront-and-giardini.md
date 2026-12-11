@@ -12,11 +12,11 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-sant-elena-reclamation`
 
-**Open, partial evidence.** Tardivo’s 1911 crop (x 5900–6700, y 1580–2290 at native size) shows the embanked Giardini-side ground, its oval track or path and a separate water channel. This is direct evidence of an early reclamation extent before the 1920s additions. The fit of the eastern margin and the work dates are not established by a photomosaic join or by the 1920 TCI outline.
+**Open, partial evidence.** Carraro reproduces the AMV plans of the 12 June 1884 exchange and the 2 July 1889 handover following the 12 May 1887 contract on p. 60 (1890–1894 I/4/11 and Contratti C/2 no. 1862). The first shows alternate blocks of proposed fill and the second shades three municipal areas. On p. 62, Setti’s 13 January 1920 plan (1915–1920 I/4/10) distinguishes yellow ground proposed for fill from red works under way. The 1911 Tardivo crop (x 5900–6700, y 1580–2290) shows the already embanked ground beside the Giardini. Together these date separate stages and leave the original file texts and a registered as-built perimeter to check.
 
-[Tardivo photoplan](https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg) · [TCI 1920 map reproduction](https://www.conoscerevenezia.it/?p=123544)
+[Tardivo photoplan](https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg) · [TCI 1920 map reproduction](https://www.conoscerevenezia.it/?p=123544) · [Carraro, Il margine orientale](https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf)
 
-**Next evidence.** Read AMV 1890–1894 I/4/11, Contratti C/2 no. 1862 and 1915–1920 I/4/10. Align the 1884 exchange and 1920 enlargement plans to separate phases.
+**Next evidence.** Read the file texts and register the 1884, 1889 and 1920 plates separately against verified outlines. Check an as-built survey rather than treating the proposed polygons as completed fill.
 
 ## `city-east-sant-elena-islet`
 
@@ -28,11 +28,11 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-giardini-clearances`
 
-**Open, partial evidence.** Balistreri’s Selva biography identifies the third accepted gardens design as the one requiring demolition after two rejected proposals. Filipponi, p. 30 n. 12, locates decree 261 in the official bulletin, ASVe b. 28 part III, pp. 1188–1203. The Combatti BnF sheet V shows the resulting paths and laid-out enclosure. These do not depict the pre-clearance individual buildings.
+**Open, partial evidence.** Filipponi, p. 30 n. 12, locates decree 261 in the official bulletin, ASVe b. 28 part III, pp. 1188–1203. Carraro, pp. 57 and 62 nn. 2–5, quotes the 1810 Venturelli and Selva reports in b. 307 fasc. 1, the 7 March 1809 revision in b. 230 fasc. 3, and art. 1 of the 17 March 1810 specification in b. 468 fasc. 10. The specification discusses removing foundations below water level and reusing the spoil. The quotations identify the clearance mechanism and especially the Sant’Antonio hospital, with building-by-building outlines still unverified.
 
-[Filipponi, p. 30 n. 12](https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf) · [DBI, Selva](https://www.treccani.it/enciclopedia/giannantonio-selva_(Dizionario-Biografico)/) · [Combatti sheet V](https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978)
+[Filipponi, p. 30 n. 12](https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2013/2/art-10.14277-2280-8841-MDCCC-2-13-3.pdf) · [DBI, Selva](https://www.treccani.it/enciclopedia/giannantonio-selva_(Dizionario-Biografico)/) · [Combatti sheet V](https://commons.wikimedia.org/wiki/Special:Redirect/page/121225978) · [Carraro, Il margine orientale](https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf)
 
-**Next evidence.** Read decree 261 and Prefettura b. 230, b. 307 fasc. 1 and b. 468 fasc. 10 for individual sites and plan attachments. Match those plans to stable boundaries.
+**Next evidence.** Read decree 261 in full and inspect the original attachments in b. 230, b. 307 fasc. 1 and b. 468 fasc. 10 for pre-demolition plans and individually named clearances.
 
 ## `city-east-biennale-1913-footprints`
 
@@ -68,16 +68,16 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-stadio-penzo`
 
-**Open, partial evidence.** The September 1913 Gazzetta sports column “L’A. C. Udinese a Venezia”, scan leaf 80, names the Sant’Elena field as the venue for the first teams of Udine and Venezia. Later September reports in the same volume continue to name the ground. This confirms football use in 1913 from contemporary reporting. It does not confirm the start of stadium works in 1910 or identify the first event as an inauguration.
+**Open, partial evidence.** The September 1913 Gazzetta sports column “L’A. C. Udinese a Venezia”, scan leaf 80, names the Sant’Elena field as the venue for Udine and Venezia’s first teams. Carraro p. 62 and p. 63 n. 42 places the eventual sports field in a series of site variants, citing AMV 1921–1925 II/2/7 for the location and AMV 1926–1930 IX/2/2 prot. 10371/1926 for the construction. The 1913 notice establishes football use at Sant’Elena. It does not demonstrate that the later structure or alignment already existed.
 
-[Gazzetta, September 1913 sport page](https://archive.org/details/GV1913-09/page/n80/mode/1up)
+[Gazzetta, September 1913 sport page](https://archive.org/details/GV1913-09/page/n80/mode/1up) · [Carraro, Il margine orientale](https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf)
 
-**Next evidence.** Find the 1910 ground-works contract or council resolution and an inauguration notice explicitly naming the field.
+**Next evidence.** Find the initial ground-works and opening records around 1910–13. Collate the location variants and the 1926 construction file to distinguish the earlier pitch from the later stadium.
 
 ## `city-east-sant-elena-housing`
 
-**Open, partial evidence.** The 1911 Tardivo frame shows open ground across the canal from the Giardini. The ENIT 1933 plan labels the sports ground and depicts built-up blocks in the south of the later district. The contrast locates an early built sector, but the tourist plan cannot date the row or building within it.
+**Open, partial evidence.** Carraro p. 61 reproduces Marsich’s 1906 proposed lot and use plan (AMV 1905–1909 X/4/12), and p. 62 reproduces the 1924 definitive lot plan as published in August 1926. The southern built-up sector appears on the 1933 ENIT plan. These records separate planning and first depicted occupation but do not date individual construction within each parcel.
 
-[Tardivo photoplan](https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg) · [ENIT 1933 map reproduction](https://www.conoscerevenezia.it/?p=123547)
+[Tardivo photoplan](https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg) · [ENIT 1933 map reproduction](https://www.conoscerevenezia.it/?p=123547) · [Carraro, Il margine orientale](https://www.insula.it/images/pdf/resource/quadernipdf/Q17-08.pdf)
 
 **Next evidence.** Consult dated housing project maps or building permits against pre-war and later aerial imagery, with construction years for each parcel.

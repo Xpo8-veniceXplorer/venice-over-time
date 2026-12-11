@@ -30,7 +30,7 @@ Evidence checked 2026-12-11. The headings preserve the original research-directo
 
 ## `city-east-santa-lucia-new-station`
 
-**Open, partial evidence.** The 1911 photoplan shows the earlier railway layout, and the Ferrovie.it chronology addresses the bridge’s capacity and subsequent approach changes. Neither establishes acceptance or opening of the present terminal in 1952. An institutional history or contemporary reporting on that milestone remains necessary.
+**Open, partial evidence.** The 1911 photoplan shows the earlier railway layout. The direct Ferrovie.it request returned an interstitial and the railway chronology referenced in the city-sources note addresses the bridge, leaving acceptance or opening of the present terminal in 1952 to be independently documented.
 
 [Tardivo photoplan](https://www.conoscerevenezia.it/wp-content/uploads/2026/01/Fotopiano-1911.jpg) · [Ferrovie.it, railway chronology](https://www.ferrovie.it/portale/leggi.php?id=4527)
 
