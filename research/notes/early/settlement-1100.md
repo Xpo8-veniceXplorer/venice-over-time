@@ -60,20 +60,20 @@ The Rialto archipelago draws 1,837 households, against 1,805 at c. 1000. Every c
 
 ## Houses
 
-- **Type.** As at c. 1000: the 5 × 9 m house of one storey and a shed or dependant’s house for each household.
-- **Upper floors.** 10% of the households (5–15%, the packet) have a two-level house, spread through each nucleus. Dorigo finds an upper floor in 4 of 57 deeds before 1100: C for the direction, D for the value.
-- **Masonry.** 5% of the households (3–8%) have a masonry house: half the two-level houses, spread among them, as Dorigo’s *domus maiores*, with walls of reused Roman brick and of altinella brick in turn. Dorigo finds masonry in 3 of 57 deeds before 1100, and the oldest masonry reused Roman brick and stone. The atlas’s altinella brick starts in 1100.
-- **Roofs.** Reed thatch at 50° and shingle at 40° on the two-level and masonry houses and on 6% of the rest. No clay tile: the tile kiln is first recorded in 1197.
+- **Type.** The packet’s ordinary house of 4 × 6 m to 5 × 10 m, its type the 5 × 9 m house of Torcello Area 1000: each house is drawn 4.5 or 5 m wide and 8, 9 or 10 m long, one storey with eaves at 2.6, 2.8 or 3.0 m, within the packet’s 2.5–3.2 m. c. 1000 keeps the sizes of the pre-1000 synthesis (2.0–2.8 m eaves, widths to 5.5 m), the departure [settlement, c. 1000](settlement-1000.md#houses) records. Each household has a shed or dependant’s house, as at c. 1000.
+- **Upper floors.** 10% of the households (5–15%, the packet) have a two-level house, spread through each nucleus, with eaves at 5.5 m, within the packet’s 5.0–6.5 m for two storeys. Dorigo finds an upper floor in 4 of 57 deeds before 1100: C for the direction, D for the value.
+- **Masonry.** 5% of the households (3–8%) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s *domus maiores* at 8 × 15 m, the smallest of the packet’s 8–12 × 15–20 m, so that they fit the bank plots of the hamlets, with walls of reused Roman brick and of altinella brick in turn. Dorigo finds masonry in 3 of 57 deeds before 1100, and the oldest masonry reused Roman brick and stone. The atlas’s altinella brick starts in 1100. The other two-level houses keep the 5 × 9 m type.
+- **Roofs.** Reed thatch at 50° and shingle at 40° on the two-level and masonry houses and on 6% of the rest. No curved clay tile on any house: the tile kiln is first recorded in 1197.
 
 ## The Rialto market
 
-The market block of 300 × 240 Roman feet, about 89 × 71 m (Dorigo), stands at San Giovanni Elemosinario as a site record of open ground (`rialto-market-block`): position C, footprint C, date B from the Gradenigo division of 1051 and the Aurio gift of 1097. It is centred between San Giovanni Elemosinario and San Giacomo di Rialto, a metre off so that both churches stand inside it, its length along their 1808 church parcels; the deeds give neither its corners nor its bearing. Inside it, 124 one-storey timber stalls of 2.6 × 3.85 m (a *statio* measured 7–8 by 10–12 feet) stand in four rows, one along each long side and two back to back down the middle, with open market ground between: footprint C, height, roof and layout D. No house stands in the block.
+The market block of 300 × 240 Roman feet, about 89 × 71 m (Dorigo), stands at San Giovanni Elemosinario as a site record of open ground (`rialto-market-block`): position C, footprint C, date B from the Gradenigo division of 1051 and the Aurio gift of 1097. It is centred between San Giovanni Elemosinario and San Giacomo di Rialto, a metre off so that both churches stand inside it, its length along their 1808 church parcels; the deeds give neither its corners nor its bearing. The 1051 division lists empty plots and a garden on the market ground and no paving, so the block is drawn as the unpaved, settled ground of the edition (appearance C). Inside it, 124 timber stalls of 2.6 × 3.85 m (a *statio* measured 7–8 by 10–12 feet) stand in four rows, one along each long side and two back to back down the middle, with open market ground between: footprint, one storey (eaves at 2.6 m) and timber C from Dorigo, a shingle roof C from the deeds’ coverings for timber buildings, the layout of the rows and the pitch illustrative. No house stands in the block.
 
 ## Open ground and the edge of the town
 
-- **The San Silvestro vineyard** (`san-silvestro-vineyard`), parcelled but unbuilt in 1098 with its rent reserved for the church and its belfry (Agazzi, date B), stays open ground beside the church: 50 × 40 m on the nearest ground of that size, position C, outline D.
+- **The San Silvestro vineyard** (`san-silvestro-vineyard`), parcelled but unbuilt in 1098 with its rent reserved for the church and its belfry, is a locator beside the church (position C). The packet reads the date in Agazzi, who cites no deed read here, so it is C; the vineyard’s outline and size are unknown. A zone of the settlement keeps the houses off the 50 × 40 m nearest the church, so the vineyard stays open.
 - **No continuous strip from Rialto to San Marco.** The Merceria became a continuous street only in the 13th century (Dorigo). As at c. 1000, about 30 m of open ground separates the San Zulian hamlet from the Rialto rise; no chain of buildings each within 25 m of the next joins the civitas to Rialto.
-- **The forum of 942–959** stays on the San Bartolomeo bank, where the deed of 1112 still places it.
+- **The forum of 942–959** stays on the San Bartolomeo bank, where the deed of 1112 still places it. Its extent is unknown, so at c. 1100 it is a locator, and a zone of the settlement keeps the houses off the 40 × 50 m drawn for it at c. 1000.
 
 ## Churches and the detailed sites
 
@@ -82,13 +82,13 @@ The scene draws every church the packet marks yes, yes-c or probable at c. 1100,
 | Church | How drawn | Date |
 | --- | --- | --- |
 | San Marco | The Contarini church, a detailed site (below) | C |
-| Churches of c. 1000 | As at c. 1000, with a c. 1100 note | B where a record of 1100 or earlier names them, else C |
-| San Stin, San Giovanni Elemosinario, San Benetto, Sant’Agostin | Generic church at the parish core, on the 1808 church parcel’s axis | B (1038, 1051, 1069, 1088) |
-| San Giacomo di Rialto, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo) | Generic church, as above; San Boldo on its 1808 parcel | C (probable: the Selvo tradition, the fires of 1106) |
-| Santa Maria di Murano | As at c. 1000, before its 12th-century rebuilding | B |
-| San Nicolò al Lido | The surveyed basilica of the c. 1200 edition | C |
+| Churches of c. 1000 | The plan of their c. 1000 footprint, with a c. 1100 note | B where a record of 1100 or earlier names them, else C |
+| San Stin, San Giovanni Elemosinario, San Benetto, Sant’Agostin | Plan at the parish core, on the 1808 church parcel’s axis | B (1038, 1051, 1069, 1088) |
+| San Giacomo di Rialto, San Cassiano, Santa Maria Mater Domini, Sant’Agata (San Boldo) | Plan, as above; San Boldo on its 1808 parcel | C (probable: the Selvo tradition, the fires of 1106) |
+| Santa Maria di Murano | The plan of its c. 1000 footprint, before its 12th-century rebuilding | B |
+| San Nicolò al Lido | The surveyed basilica of the c. 1200 edition, on the Lido shore without the support patch of c. 1200, its roof in reused Roman flanged tiles (C) | C |
 
-The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and footprint C, height, roof and appearance D, as these churches are not detailed sites.
+Every church but San Marco and San Nicolò is drawn as its plan on the ground, as the old castle is: the 13 × 18 m footprint of the generic early church from the measured churches of Equilo, or the footprint of c. 1000 for the churches carried over (position and footprint C). No source gives the height, roof or fabric of a parish church of c. 1100, so none is drawn: height, roof and appearance do not apply to a plan (N). c. 1000 keeps its church volumes.
 
 **The ducal centre is a detailed site** and carries no D:
 
@@ -97,13 +97,13 @@ The generic church is the 13 × 18 m volume of c. 1000, 7 m high: position and f
 - **The campanile** is the shaft of c. 1000: only its base, without height or roof, since no source gives its height before 1148.
 - **The first San Marco** is gone.
 
-**Torcello**, the other detailed site, shows the Orseolo cathedral begun in 1008 and raised in a second phase, in the form drawn for c. 1200 (all C), without the first church. Its roof is drawn in reused Roman flanged tiles (C): the surviving church has curved tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197. The campanile and Santa Fosca are not drawn, because no source read dates them before 1100.
+**Torcello**, the other detailed site, shows the Orseolo cathedral begun in 1008 and raised in a second phase, in the form drawn for c. 1200 (all C), with its nave and aisle roofs, without the first church. Its roof is drawn in reused Roman flanged tiles (C): the surviving church has curved tiles, but the atlas dates the curved tiles of the lagoon’s kilns from 1197. The campanile and Santa Fosca are not drawn, because no source read dates them before 1100.
 
 ## What must not appear
 
 - No Arsenale: the 1104 date is tradition.
 - No bell tower, no bell chamber, and no first San Marco.
-- No clay tile on any building; no marble skin, raised dome or horses on San Marco.
+- No curved clay tile on any building; no marble skin, raised dome or horses on San Marco.
 - No house in the market block, the San Silvestro vineyard, the zones without houses at either date, a lake, salt pan or mill lake.
 - No Rialto bridge.
 
@@ -121,7 +121,7 @@ node scripts/early-settlement.mjs
 - **Low water.** At the fit’s low water the open lagoon flats read as marsh; the uncertain area grows from about 127 km² at c. 1000 to about 197 km². It follows from the curves, not from evidence for 1100.
 - **Population.** None is known for c. 1100; the counts follow the packet’s densities on the ground each hamlet holds, and several hamlets draw fewer households than at c. 1000.
 - **The market block’s corners and bearing.** Dorigo gives its size; Agazzi’s chapter could not be read for its plan.
-- **The San Silvestro vineyard’s place and size** beside the church.
+- **The San Silvestro vineyard’s place and size** beside the church, and the deed behind Agazzi’s date of 1098.
 - **San Marco’s west narthex** in 1094, and the day of the consecration and a primary record for 1063.
 - **Torcello’s campanile and Santa Fosca** before 1100, and the cathedral’s roof covering in 1100.
 - **The parishes marked unknown**, whose first records before 1100 the *Codice diplomatico veneziano* holds (ASVe).

@@ -204,7 +204,8 @@ function editionData(data, own) {
   return {
     ...data,
     sources: { ...data.sources, ...own.sources },
-    parameters: { ...data.parameters, ...own.parameters },
+    // The edition's own house dimensions and storeys, where its packet gives them, replace the shared ones.
+    parameters: { ...data.parameters, ...own.sharedParameters, ...own.parameters },
     nuclei: [...data.nuclei.map(nucleus => own.nuclei[nucleus.id]
       ? { ...nucleus, editions: { ...nucleus.editions, ...own.nuclei[nucleus.id] } } : nucleus), ...own.newNuclei],
     waterAndYards: { ...W, ...Object.fromEntries(Object.entries(own.waterAndYards).map(([key, entries]) => [key, { ...W[key], ...entries }])) },
@@ -293,6 +294,8 @@ export function buildEditions() {
       hut: { type: 'hut', width: P.secondaryBuilding.footprintM[0], length: P.secondaryBuilding.footprintM[1], eaves: P.secondaryBuilding.eavesM, storeys: 1, wall: P.walls.secondary },
       ...(E.elite && { elite: { type: 'elite', width: E.elite.footprintM[0], length: E.elite.footprintM[1], eaves: E.elite.drawnEavesM, storeys: E.elite.storeys, wall: P.walls.house } }),
       ...(E.largeBuilding && { large: { type: 'large', width: E.largeBuilding.footprintM[0], length: E.largeBuilding.footprintM[1], eaves: E.largeBuilding.eavesM, storeys: 1, wall: P.walls.house } }),
+      // The masonry houses of an edition that has them take the domus maior's footprint, two storeys high.
+      ...(E.masonry && { masonry: { type: 'elite', width: E.masonry.footprintM[0], length: E.masonry.footprintM[1], eaves: E.masonry.drawnEavesM, storeys: E.masonry.storeys, wall: P.walls.house } }),
     }
     const plannedRows = E.plannedRows && { frontageM: E.plannedRows.frontageM.value, setbacksM: E.plannedRows.setbacksM, periodM: E.plannedRows.periodM }
     const placement = placeSettlement({

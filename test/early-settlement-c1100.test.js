@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { editionInputs, outputPath } from '../scripts/early-settlement.mjs'
 import { earlyDucalLandmarks } from '../src/early-ducal.js'
+import { drawsEarlyRoof, earlyRoofForm, roofMeshVolumes } from '../src/early-roof-forms.js'
 import { earlySceneLandmarks } from '../src/early-reconstruction.js'
 import { toLocal } from '../src/early-settlement-placement.js'
 import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
-import { appearanceFor } from '../src/period-materials.js'
+import { appearanceFieldsFor, appearanceFor } from '../src/period-materials.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const packet = JSON.parse(read('research/data/early-1000-1100.json'))
@@ -104,10 +105,36 @@ test('5–15% of the houses have an upper floor and 3–8% are masonry, of reuse
   assert.deepEqual(E.elite.sharePct.range, packet.houses.parameters.c1100.upperFloorSharePct.value)
 })
 
+test('every house of c. 1100 takes the packet’s sizes: ordinary houses 4–5 × 6–10 m at 2.5–3.2 m eaves, masonry domus maiores 8–12 × 15–20 m', () => {
+  const H = packet.houses.parameters.c1100
+  const within = (value, [low, high]) => value >= low && value <= high
+  const ordinary = buildings.filter(({ properties }) => properties.building === 'house').map(({ properties }) => properties)
+  assert.ok(ordinary.length > 1000)
+  for (const p of ordinary) {
+    assert.ok(within(p.width, [H.ordinaryFootprintM.min[0], H.ordinaryFootprintM.max[0]]), `${p.id} ${p.width} m wide`)
+    assert.ok(within(p.length, [H.ordinaryFootprintM.min[1], H.ordinaryFootprintM.max[1]]), `${p.id} ${p.length} m long`)
+    assert.ok(within(p.height, H.eavesM.oneStorey) && p.storeys === 1, `${p.id} eaves ${p.height} m`)
+  }
+  for (const { properties: p } of buildings.filter(({ properties }) => properties.building === 'elite')) {
+    assert.ok(within(p.height, H.eavesM.twoStorey) && p.storeys === 2, `${p.id} eaves ${p.height} m`)
+    const masonry = p.wall !== 'wattle-and-daub'
+    // A masonry house is a domus maior; a timber house with an upper floor is the Torcello type house of 5 × 9 m.
+    const [width, length] = masonry ? [H.domusMaiorFootprintM.min, H.domusMaiorFootprintM.max].map(bound => bound) : [[5, 5], [9, 9]]
+    if (masonry) {
+      assert.ok(within(p.width, [width[0], length[0]]) && within(p.length, [width[1], length[1]]), `${p.id} ${p.width} × ${p.length} m`)
+    } else assert.deepEqual([p.width, p.length], [5, 9], p.id)
+  }
+  // c. 1000 keeps the sizes of the pre-1000 synthesis, which settlement-1000.md gives as its own departure from the packet.
+  assert.ok(of(before, 'roof-unit').some(({ properties }) => properties.building === 'house' && properties.height < 2.5))
+})
+
 test('the Rialto market block of about 89 × 71 m at San Giovanni Elemosinario holds rows of one-storey timber stalls and no house', () => {
   const block = sites.get('rialto-market-block')
   assert.equal(block.properties.kind, 'land')
-  assert.deepEqual(block.properties.grades, { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'D', date: 'B' })
+  assert.deepEqual(block.properties.grades, { position: 'C', footprint: 'C', height: 'N', roof: 'N', appearance: 'C', date: 'B' })
+  // The stalls take Dorigo's one storey and the deeds' timber and shingle: no attribute of theirs is D.
+  const stallGrades = output.profiles['rialto-market'].grades
+  for (const attribute of ['position', 'footprint', 'height', 'roof', 'appearance']) assert.equal(stallGrades[attribute], 'C', attribute)
   const ring = ringOf(block)
   const [a, b] = sides(ring).slice(0, 2).toSorted((x, y) => y - x)
   assert.ok(Math.abs(a - 89) < 1 && Math.abs(b - 71) < 1, `${a.toFixed(1)} × ${b.toFixed(1)} m`)
@@ -120,7 +147,8 @@ test('the Rialto market block of about 89 × 71 m at San Giovanni Elemosinario h
   for (const stall of stalls) {
     const p = stall.properties
     assert.ok(p.width >= width[0] && p.width <= width[1] && p.length >= length[0] && p.length <= length[1], p.id)
-    assert.ok(p.storeys === 1 && p.wall === 'timber' && p.setting === 'rialto-market', p.id)
+    assert.ok(p.storeys === 1 && p.wall === 'timber' && p.setting === 'rialto-market' && p.roof === 'shingle', p.id)
+    assert.ok(p.height >= packet.houses.parameters.c1100.eavesM.oneStorey[0] && p.height <= packet.houses.parameters.c1100.eavesM.oneStorey[1], p.id)
     assert.ok(probes(stall).every(point => inRing(point, ring)), `${p.id} in the block`)
     for (const id of ['san-giovanni-elemosinario-early-church', 'san-giacomo-di-rialto-early-church']) {
       assert.ok(!probes(stall).some(point => inGeometry(point, sites.get(id).geometry)), `${p.id} clear of ${id}`)
@@ -135,17 +163,23 @@ test('the Rialto market block of about 89 × 71 m at San Giovanni Elemosinario h
 })
 
 test('the San Silvestro vineyard stays open ground beside its church, and no continuous strip joins Rialto to San Marco', () => {
-  const vineyard = sites.get('san-silvestro-vineyard')
-  assert.equal(vineyard.properties.kind, 'land')
-  assert.equal(vineyard.properties.grades.date, 'B')
-  const ring = ringOf(vineyard)
-  const church = centroid(ringOf(sites.get('san-silvestro-early-church')))
-  assert.ok(Math.hypot(...[0, 1].map(axis => centroid(ring)[axis] - church[axis])) < 80)
-  for (const feature of output.features.filter(({ geometry }) => geometry.type === 'Polygon')) {
-    assert.ok(!probes(feature).some(point => inRing(point, ring)), `${feature.properties.id} on the vineyard`)
+  // The vineyard and the forum, whose extents no source gives, are locators; zones of the settlement keep them open.
+  for (const id of ['san-silvestro-vineyard', 'rialto-forum']) {
+    const { properties, geometry } = sites.get(id)
+    assert.deepEqual([properties.kind, geometry.type], ['locator', 'Point'], id)
+    assert.deepEqual([properties.grades.footprint, properties.grades.appearance], ['N', 'N'], id)
+    const zone = E.neverZones.find(zone => zone.id === id).polygon.map(toLocal)
+    assert.ok(inRing(toLocal(geometry.coordinates), zone), `${id} in its zone`)
+    for (const feature of output.features.filter(({ geometry: shape }) => shape.type === 'Polygon')) {
+      assert.ok(!probes(feature).some(point => inRing(point, zone)), `${feature.properties.id} on ${id}`)
+    }
   }
-  const land = terrain.editions.c1100.features.filter(({ classes }) => classes[1] === 'land')
-  assert.ok(probes(vineyard).every(point => land.some(({ geometry }) => inGeometry(point, geometry))))
+  // Agazzi reports the parcelling of 1098 without a deed read here: date C. The forum keeps the B of John the Deacon.
+  assert.equal(sites.get('san-silvestro-vineyard').properties.grades.date, 'C')
+  assert.equal(sites.get('rialto-forum').properties.grades.date, 'B')
+  const church = centroid(ringOf(sites.get('san-silvestro-early-church')))
+  const vineyard = toLocal(sites.get('san-silvestro-vineyard').geometry.coordinates)
+  assert.ok(Math.hypot(vineyard[0] - church[0], vineyard[1] - church[1]) < 80)
   // Buildings joined in a chain, none more than 25 m from the next, centre to centre: the civitas and San Zulian stay
   // apart from the Rialto rise and the market, as at c. 1000 (the Merceria became a continuous street only in the 13th century).
   const centres = buildings.map(feature => ({ setting: feature.properties.setting, point: centroid(ringOf(feature)) }))
@@ -209,7 +243,13 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
     const feature = sites.get(id)
     assert.ok(feature, `${parish.id}: ${id}`)
     const { grades, kind, label, note, sourceIds } = feature.properties
-    assert.equal(kind, 'building', id)
+    // The Contarini church and San Nicolò stand as buildings; every other church is drawn as its plan on the ground.
+    const standing = ['ducal-basilica', 'medieval-lido-san-nicolo-church'].includes(id)
+    assert.equal(kind, standing ? 'building' : 'surface', id)
+    if (!standing) {
+      assert.deepEqual([feature.properties.height, grades.height, grades.roof, grades.appearance], [0, 'N', 'N', 'N'], id)
+      assert.deepEqual(appearanceFieldsFor('c1100', id), [], id)
+    }
     assert.equal(grades.position === 'A' || grades.position === 'C', true, id)
     // Murano's yes-c rests on Wikipedia in the packet, but #418 read the charter of 999 that Monticolo quotes: B.
     const expected = parish.id === 'murano-santa-maria' ? 'B' : ['probable', 'yes-c'].includes(parish.c1100) || probable.has(parish.id) ? 'C' : 'B'
@@ -222,12 +262,18 @@ test('c. 1100 draws every church the packet marks yes, yes-c or probable, with i
   // The new churches of c. 1100 are the generic early church of the editions before, at their parish cores.
   for (const id of Object.values(churchFeatures).filter(id => !earlySiteRecord(id, 'c1000') && id.endsWith('-early-church'))) {
     const { properties } = sites.get(id)
-    assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [7, 'C', 'D', 'D'], id)
+    assert.deepEqual([properties.height, properties.grades.footprint, properties.grades.height, properties.grades.roof], [0, 'C', 'N', 'N'], id)
     const [width, length] = sides(ringOf(sites.get(id))).slice(0, 2).toSorted((a, b) => a - b)
     assert.ok(width >= 12 && width <= 14 && length >= 15 && length <= 20, `${id} ${width.toFixed(1)} × ${length.toFixed(1)} m`)
   }
   // The churches of c. 1000 that the packet leaves out still stand: San Servolo, San Samuele and San Paternian's locator.
   for (const id of ['san-servolo-early-church', 'san-samuele-early-church', 'san-paternian-early-church']) assert.ok(sites.has(id), id)
+  // No site of c. 1100 keeps a grade D: churches, market, vineyard, forum, castle, campanile, Torcello and San Nicolò.
+  for (const { properties } of sites.values()) {
+    for (const [attribute, grade] of Object.entries(properties.grades)) assert.notEqual(grade, 'D', `${properties.id} ${attribute}`)
+  }
+  // c. 1000 keeps its church volumes as #418 drew them.
+  assert.equal(earlySiteRecord('san-zulian-early-church', 'c1000').properties.kind, 'building')
 })
 
 test('the Contarini church of 1094 stands with low brick domes beside the old castle, whose plans keep clear of it, with no grade D', () => {
@@ -281,7 +327,18 @@ test('Torcello shows the Orseolo cathedral of 1008 at c. 1100, without its first
   assert.match(properties.note.en, /second phase/)
   assert.equal(appearanceFor('c1100', 'torcello-cathedral-orseolo').roof.value, 'roman-flanged-roof-tile')
   assert.equal(appearanceFor('c1200', 'torcello-cathedral-orseolo').roof.value, 'clay-roof-tile')
+  // The style leaves the cathedral out of its extrusions, so c. 1100 needs the basilica mesh that draws its walls and roofs.
+  assert.ok(roofMeshVolumes.includes('torcello-cathedral-orseolo'))
+  assert.equal(earlyRoofForm('c1100', 'torcello-cathedral-orseolo')?.form, 'basilica')
+  assert.ok(drawsEarlyRoof('c1100', 'torcello-cathedral-orseolo'))
   // San Nicolò al Lido stands with its basilica of 1053–1063, and the San Nicolò scene draws its surveyed form.
   assert.ok(sites.has('medieval-lido-san-nicolo-church'))
   assert.ok(earlySceneLandmarks('c1100', [...sites.values()]).some(({ id }) => id === 'medieval-lido-san-nicolo-church'))
+  // Its roof covering is graded in each edition, and at c. 1100 the Lido shore holds it without the support patch.
+  for (const [era, covering] of [['c1100', 'roman-flanged-roof-tile'], ['c1200', 'clay-roof-tile'], ['c1346', 'clay-roof-tile']]) {
+    const { roof } = appearanceFor(era, 'medieval-lido-san-nicolo-church')
+    assert.deepEqual([roof.value, roof.grade], [covering, 'C'], era)
+  }
+  assert.ok(!sites.has('medieval-lido-san-nicolo-church-ground'))
+  assert.ok(earlySiteFeatures('c1200').features.some(({ properties }) => properties.id === 'medieval-lido-san-nicolo-church-ground'))
 })

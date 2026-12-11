@@ -8,8 +8,8 @@
   "method": "research/notes/early/settlement-1100.md",
   "extends": "research/data/early-settlement.json",
   "note": {
-    "en": "The c. 1100 entries of the settlement packet, in a file of their own so that the packet, which the c. 700, c. 840 and c. 1000 outputs hash, stays as it was. scripts/early-settlement.mjs adds them to the packet for c. 1100 only: the parameters, an entry for each nucleus it keeps, the new nuclei, the sources and the water-and-yards entries.",
-    "it": "Le voci del 1100 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto, di cui gli esiti del 700, dell’840 e del 1000 circa registrano l’impronta, resti com’era. scripts/early-settlement.mjs le aggiunge al pacchetto solo per il 1100 circa: i parametri, una voce per ogni nucleo che mantiene, i nuovi nuclei, le fonti e le voci su acque e cortili."
+    "en": "The c. 1100 entries of the settlement packet, in a file of their own so that the packet, which the c. 700, c. 840 and c. 1000 outputs hash, stays as it was. scripts/early-settlement.mjs adds them to the packet for c. 1100 only: the parameters, the house dimensions and storeys that replace the shared ones, an entry for each nucleus it keeps, the new nuclei, the sources and the water-and-yards entries.",
+    "it": "Le voci del 1100 circa del pacchetto degli insediamenti, in un file a sé perché il pacchetto, di cui gli esiti del 700, dell’840 e del 1000 circa registrano l’impronta, resti com’era. scripts/early-settlement.mjs le aggiunge al pacchetto solo per il 1100 circa: i parametri, le misure e i piani delle case che sostituiscono quelli comuni, una voce per ogni nucleo che mantiene, i nuovi nuclei, le fonti e le voci su acque e cortili."
   },
   "sources": {
     "agazzi-2023": {
@@ -19,6 +19,66 @@
     "lagoon-c1100": {
       "title": "Rivoalto archipelago at c. 1100",
       "url": "research/data/early-lagoon/rivoalto-archipelago-c1100.json"
+    }
+  },
+  "sharedParameters": {
+    "houseFootprintM": {
+      "type": [
+        5,
+        9
+      ],
+      "range": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "drawnWidths": [
+        4.5,
+        5
+      ],
+      "drawnLengths": [
+        8,
+        9,
+        10
+      ],
+      "grade": {
+        "type": "C",
+        "drawn": "D"
+      },
+      "reason": {
+        "en": "The c. 1100 packet gives ordinary houses of 4 × 6 m to 5 × 10 m, the type the 5 × 9 m house of Torcello Area 1000 (C for the type). Each drawn house takes a width of 4.5 or 5 m and a length of 8, 9 or 10 m, within that range and close to the type (D).",
+        "it": "Il pacchetto del 1100 circa dà case ordinarie da 4 × 6 m a 5 × 10 m, con il tipo nella casa di 5 × 9 m dell’Area 1000 di Torcello (C per il tipo). Ogni casa disegnata ha una larghezza di 4,5 o 5 m e una lunghezza di 8, 9 o 10 m, entro quell’intervallo e vicino al tipo (D)."
+      },
+      "sourceIds": [
+        "early-1000-1100",
+        "torcello-scavata-2"
+      ]
+    },
+    "storeys": {
+      "value": 1,
+      "eavesM": [
+        2.5,
+        3.2
+      ],
+      "drawnEavesM": [
+        2.6,
+        2.8,
+        3.0
+      ],
+      "grade": "D",
+      "reason": {
+        "en": "One storey, with eaves at 2.6, 2.8 or 3.0 m, within the 2.5–3.2 m the c. 1100 packet gives for a one-storey house. No wall height survives in the lagoon (D).",
+        "it": "Un piano, con la gronda a 2,6, 2,8 o 3,0 m, entro i 2,5–3,2 m che il pacchetto del 1100 circa dà per una casa a un piano. In laguna non si conserva alcuna altezza di parete (D)."
+      },
+      "sourceIds": [
+        "early-1000-1100",
+        "dorigo-1995"
+      ]
     }
   },
   "parameters": {
@@ -76,10 +136,10 @@
         ],
         "storeys": 2,
         "eavesM": [
-          4.5,
-          5.5
+          5.0,
+          6.5
         ],
-        "drawnEavesM": 5,
+        "drawnEavesM": 5.5,
         "roof": "shingle",
         "grade": {
           "form": "C",
@@ -87,8 +147,8 @@
           "eaves": "D"
         },
         "reason": {
-          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, for 10% of the households (5–15%, the c. 1100 packet), spread through each nucleus and roofed with shingle. Dorigo finds an upper floor in 4 of 57 deeds before 1100 (1013, 1038, 1069, 1070), the direction of the share (C); its value is D. The eaves are drawn at 5.0 m (4.5–5.5), as at c. 1000.",
-          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, per il 10% dei nuclei familiari (5–15%, il pacchetto del 1100 circa), distribuita in ogni nucleo e coperta di scandole. Dorigo trova un piano superiore in 4 atti su 57 anteriori al 1100 (1013, 1038, 1069, 1070), la tendenza della quota (C); il suo valore è D. La gronda è disegnata a 5,0 m (4,5–5,5), come intorno al 1000."
+          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, for 10% of the households (5–15%, the c. 1100 packet), spread through each nucleus and roofed with shingle. Dorigo finds an upper floor in 4 of 57 deeds before 1100 (1013, 1038, 1069, 1070), the direction of the share (C); its value is D. The eaves are drawn at 5.5 m, within the packet’s 5.0–6.5 m for two storeys.",
+          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, per il 10% dei nuclei familiari (5–15%, il pacchetto del 1100 circa), distribuita in ogni nucleo e coperta di scandole. Dorigo trova un piano superiore in 4 atti su 57 anteriori al 1100 (1013, 1038, 1069, 1070), la tendenza della quota (C); il suo valore è D. La gronda è disegnata a 5,5 m, entro i 5,0–6,5 m del pacchetto per due piani."
         },
         "sourceIds": [
           "early-1000-1100",
@@ -109,14 +169,20 @@
           "reused-roman-brick",
           "altinella-brick"
         ],
+        "footprintM": [
+          8,
+          15
+        ],
+        "storeys": 2,
+        "drawnEavesM": 5.5,
         "grade": {
           "direction": "C",
           "share": "D",
           "material": "C"
         },
         "reason": {
-          "en": "5% of the households (3–8%, the c. 1100 packet) have a masonry house: half the two-level houses, spread among them, as Dorigo’s domus maiores, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. Dorigo finds masonry in 3 of 57 deeds before 1100 (1038, 1048, 1086), the direction of the share (C), and the oldest masonry reused Roman brick and stone; the share’s value is D. The altinella brick is the atlas’s brick from 1100.",
-          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1100 circa) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, come le domus maiores di Dorigo, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. Dorigo trova la muratura in 3 atti su 57 anteriori al 1100 (1038, 1048, 1086), la tendenza della quota (C), e le murature più antiche reimpiegano laterizi e pietre romane; il valore della quota è D. L’altinella è il mattone dell’atlante dal 1100."
+          "en": "5% of the households (3–8%, the c. 1100 packet) have a masonry house: half the two-level houses, spread among them, drawn as Dorigo’s domus maiores at 8 × 15 m, the smallest of the packet’s 8–12 × 15–20 m, two storeys with eaves at 5.5 m, with walls of reused Roman brick and of altinella brick in turn and a roof of shingle. The footprint is the packet’s (D); the smallest is taken so that the house fits the bank plots of the hamlets. Dorigo finds masonry in 3 of 57 deeds before 1100 (1038, 1048, 1086), the direction of the share (C), and the oldest masonry reused Roman brick and stone; the share’s value is D. The altinella brick is the atlas’s brick from 1100.",
+          "it": "Il 5% dei nuclei familiari (3–8%, il pacchetto del 1100 circa) ha una casa in muratura: metà delle case su due livelli, distribuite tra loro, disegnate come le domus maiores di Dorigo di 8 × 15 m, la misura minima degli 8–12 × 15–20 m del pacchetto, a due piani con gronda a 5,5 m, con pareti alternativamente di laterizi romani di reimpiego e di altinelle e tetto di scandole. La sagoma è quella del pacchetto (D); è presa la minima perché la casa entri nei lotti di riva degli abitati. Dorigo trova la muratura in 3 atti su 57 anteriori al 1100 (1038, 1048, 1086), la tendenza della quota (C), e le murature più antiche reimpiegano laterizi e pietre romane; il valore della quota è D. L’altinella è il mattone dell’atlante dal 1100."
         },
         "sourceIds": [
           "early-1000-1100",
@@ -483,6 +549,88 @@
             "pre1000-rialto-archaeology",
             "rossi-2023"
           ]
+        },
+        {
+          "id": "rialto-forum",
+          "label": {
+            "en": "The forum of 942–959",
+            "it": "Il foro del 942–959"
+          },
+          "polygon": [
+            [
+              12.337438,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4392448
+            ],
+            [
+              12.3369254,
+              45.4387952
+            ],
+            [
+              12.337438,
+              45.4387952
+            ]
+          ],
+          "grade": {
+            "presence": "B",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "dorigo-1995",
+            "john-deacon"
+          ],
+          "reason": {
+            "en": "The forum stays open ground: no conjectural house stands on the 40 × 50 m drawn for it at c. 1000. Its extent is unknown, so at c. 1100 it is a locator and this zone, not a drawn ground, keeps the houses off (outline D).",
+            "it": "Il foro resta terreno aperto: nessuna casa congetturale sorge sui 40 × 50 m disegnati per esso intorno al 1000. La sua estensione è ignota, perciò intorno al 1100 è un indicatore e questa zona, non un terreno disegnato, tiene lontane le case (perimetro D)."
+          }
+        },
+        {
+          "id": "san-silvestro-vineyard",
+          "label": {
+            "en": "The San Silvestro vineyard",
+            "it": "La vigna di San Silvestro"
+          },
+          "polygon": [
+            [
+              12.3338354,
+              45.4379056
+            ],
+            [
+              12.334419,
+              45.4380914
+            ],
+            [
+              12.3346308,
+              45.4377638
+            ],
+            [
+              12.3340472,
+              45.437578
+            ],
+            [
+              12.3338354,
+              45.4379056
+            ]
+          ],
+          "grade": {
+            "presence": "C",
+            "outline": "D"
+          },
+          "sourceIds": [
+            "agazzi-2023",
+            "early-1000-1100"
+          ],
+          "reason": {
+            "en": "The vineyard, parcelled but unbuilt in 1098, stays open: no conjectural house stands on the 50 × 40 m nearest the church. Its place and size are unknown, so it is a locator and this zone keeps the houses off (outline D).",
+            "it": "La vigna, lottizzata ma non edificata nel 1098, resta aperta: nessuna casa congetturale sorge sui 50 × 40 m più vicini alla chiesa. Posizione e misura sono ignote, perciò è un indicatore e questa zona tiene lontane le case (perimetro D)."
+          }
         }
       ],
       "largeBuilding": null
@@ -1511,14 +1659,14 @@
             "stall": {
               "widthM": 2.6,
               "depthM": 3.85,
-              "eavesM": 2.5,
+              "eavesM": 2.6,
               "wall": "timber",
               "roof": "shingle",
               "pitchDeg": 40,
               "grades": {
                 "footprint": "C",
-                "height": "D",
-                "roof": "D",
+                "height": "C",
+                "roof": "C",
                 "appearance": "C"
               },
               "reason": {
@@ -1531,12 +1679,12 @@
                   "it": "Una statio misurava 7–8 per 10–12 piedi, circa 2,4–2,8 per 3,5–4,2 m (Dorigo, dagli atti); ogni bancarella è disegnata di 2,6 × 3,85 m, affiancata alle altre nella sua fila (C)."
                 },
                 "height": {
-                  "en": "One storey, some with a timber upper floor (Dorigo); the eaves are drawn at 2.5 m (D).",
-                  "it": "Un piano, alcune con un piano superiore di legno (Dorigo); la gronda è disegnata a 2,5 m (D)."
+                  "en": "One storey, as Dorigo reads the deeds’ stationes (C); some had a timber upper floor, which is not drawn. The eaves are drawn at 2.6 m, within the packet’s 2.5–3.2 m for one storey.",
+                  "it": "Un piano, come Dorigo legge le stationes degli atti (C); alcune avevano un piano superiore di legno, che non è disegnato. La gronda è disegnata a 2,6 m, entro i 2,5–3,2 m del pacchetto per un piano."
                 },
                 "roof": {
-                  "en": "A shingle roof at 40°, as on the timber houses with shingle; no source gives a stall’s roof (D).",
-                  "it": "Un tetto di scandole a 40°, come sulle case lignee con scandole; nessuna fonte indica il tetto di una bancarella (D)."
+                  "en": "A gable of shingle: the deeds of the period name straw, reed and shingle on timber buildings and no clay tile, which the tile kiln of 1197 first records (C, Dorigo). The pitch of 40° is the packet’s for shingle and is illustrative.",
+                  "it": "Un tetto a due falde di scandole: gli atti del periodo nominano paglia, canna e scandole sugli edifici di legno e nessun coppo, che la fornace del 1197 attesta per la prima volta (C, Dorigo). La pendenza di 40° è quella del pacchetto per le scandole ed è indicativa."
                 },
                 "appearance": {
                   "en": "Timber, as Dorigo’s deeds describe the stalls (C); the colour is a schematic tone (D).",

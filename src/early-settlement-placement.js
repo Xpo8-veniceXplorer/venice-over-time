@@ -437,6 +437,7 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
     const counters = { house: 0, elite: 0, large: 0, shed: 0, hut: 0, landing: 0 }
     const shapeFor = (type, id) => {
       const base = rules.types[type]
+      if (!base) throw new Error(`${nucleus.id}: no building type ${type}`)
       if (type !== 'house') return base
       const pick = (values, purpose) => values[Math.floor(draw(id + '|' + purpose) * values.length)]
       return { ...base, width: pick(rules.houseWidthsM, 'width'), length: pick(rules.houseLengthsM, 'length'),
@@ -449,9 +450,12 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
         u: slot.inward, halfLength: shape.length / 2, halfWidth: shape.width / 2,
       }
     }
-    const build = (type, household, candidates) => {
+    /** @param {'house' | 'elite' | 'large' | 'shed' | 'hut'} type @param {number | null} household @param {Slot[]} candidates
+     *  @param {string} [shapeType] The type whose
+     *  shape the building takes, if not its own: a masonry house is a two-level house at the domus maior's footprint. */
+    const build = (type, household, candidates, shapeType = type) => {
       const id = `${prefix}-${type}-${String(++counters[type]).padStart(3, '0')}`
-      const shape = shapeFor(type, id)
+      const shape = shapeFor(shapeType, id)
       for (const slot of candidates) {
         const key = slot.sample + '/' + slot.row
         if (used.has(key)) continue
@@ -505,11 +509,12 @@ export function placeSettlement({ edition, land: landPolygons, highLand: highPol
       const elite = nucleus.elite > 0 && Math.floor(household * nucleus.elite / nucleus.households) !==
         Math.floor((household - 1) * nucleus.elite / nucleus.households)
       const type = elite ? 'elite' : household < Math.min(nucleus.elite, 1) + nucleus.large ? 'large' : 'house'
-      const house = build(type, household, own)
+      // A share of the two-level houses, spread among them, is masonry: a domus maior, its walls of each brick in turn.
+      const isMasonry = type === 'elite' && nucleus.masonry > 0 && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
+        Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)
+      const house = build(type, household, own, isMasonry ? 'masonry' : type)
       if (!house) continue
-      // A share of the two-level houses, spread among them, is masonry, its walls of each brick in turn.
-      if (type === 'elite' && nucleus.masonry && Math.floor(twoLevel * nucleus.masonry / nucleus.elite) !==
-        Math.floor((twoLevel - 1) * nucleus.masonry / nucleus.elite)) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
+      if (isMasonry) house.wall = rules.masonryWalls[masonry++ % rules.masonryWalls.length]
       if (type === 'elite') twoLevel++
       households++
       if (house.row === 0) addLanding(house)

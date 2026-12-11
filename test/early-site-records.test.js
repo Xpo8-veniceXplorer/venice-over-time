@@ -4,6 +4,7 @@ import { earlySiteFeatures, earlySiteRecord } from '../src/early-sites.js'
 import { earlyEditionIds } from '../src/early-editions.js'
 import { evidenceAttributes } from '../src/city-evidence.js'
 import { earlyPiazzaId } from '../src/early-piazza.js'
+import { appearanceFieldsFor } from '../src/period-materials.js'
 
 test('visible early sites resolve to their dated, localized evidence and coordinate records', () => {
   for (const era of earlyEditionIds) {
@@ -24,7 +25,9 @@ test('visible early sites resolve to their dated, localized evidence and coordin
         assert.ok(p.label.en && p.label.it && p.note.en && p.note.it)
         assert.ok(p.sourceIds.length && p.sourceIds.every(id => record.sources[id]?.url.startsWith('https://') && record.sources[id].rights), p.id)
         for (const attr of evidenceAttributes) {
-          const allowsNotApplicable = attr === 'roof' || (attr === 'height' && ['land', 'surface'].includes(p.kind)) ||
+          // A plan on the ground whose fabric no source gives, such as a parish church at c. 1100, draws no walls to grade.
+          const unknownPlan = attr === 'appearance' && p.kind === 'surface' && !appearanceFieldsFor(era, p.id).length
+          const allowsNotApplicable = attr === 'roof' || unknownPlan || (attr === 'height' && ['land', 'surface'].includes(p.kind)) ||
             (p.kind === 'locator' && attr !== 'position' && attr !== 'date') || (attr === 'footprint' && p.id === earlyPiazzaId)
           assert.match(p[attr + '_grade'], allowsNotApplicable ? /^[ABCDN]$/ : /^[ABCD]$/, p.id)
           assert.equal(p[attr + '_grade'], record.properties.grades[attr])

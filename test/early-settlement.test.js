@@ -196,8 +196,9 @@ test('the Rialto archipelago holds about 400 households at c. 840 and about 35 a
 })
 
 test('houses follow the type: thatch at 50° or shingle at 40°, one storey but the elite houses, no tile', () => {
-  const { parameters: P } = data
   for (const edition of editions) {
+    // An edition's own packet may give its own house sizes and storeys, as c. 1100's does.
+    const { parameters: P } = inputs[edition].data
     const units = buildings(edition)
     const shingle = units.filter(({ properties }) => properties.roof === 'shingle').length / units.length
     assert.ok(shingle > 0.05 && shingle < 0.15, `${edition} shingle share ${shingle}`)
