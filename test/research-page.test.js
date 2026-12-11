@@ -299,3 +299,10 @@ test('the build gives the map each detailed place’s forms and grades in a smal
     { edition: '1500', state: 'present', form: { en: 'Timber ramps and lifting leaves', it: forms['ponte-di-rialto'][0].form.it }, grades: 'CCCBBB' })
   assert.ok(Object.values(forms).every(list => list.length && list.every(form => form.grades.length === 6 || form.state === 'absent')))
 })
+
+test('every note and data file in the index lists its areas, so area pages can read them', () => {
+  const index = buildIndex()
+  for (const entry of [...index.notes, ...index.datasets]) assert.ok(Array.isArray(entry.areas), entry.path)
+  const [key] = index.areaEditions.map(item => item.key)
+  assert.doesNotThrow(() => coveringFiles(index, key))
+})
