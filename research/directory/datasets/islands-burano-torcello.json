@@ -1,0 +1,33 @@
+[
+  {
+    "path": "research/data/islands/burano-torcello-events.json",
+    "title": {
+      "en": "Burano–Torcello dated events and edition sources",
+      "it": "Eventi datati e fonti per edizione di Burano–Torcello"
+    },
+    "summary": {
+      "en": "Thirty-eight dated events for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, each with bounds, a location marked standing or label-only, its sources and the grade of its date; and for each edition from c. 1200 to Today the sources for built extent and the best grade of each attribute.",
+      "it": "Trentotto eventi datati per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, ciascuno con limiti, una posizione segnata come superstite o solo etichetta, le fonti e il grado della data; e per ogni edizione dal 1200 circa a Today le fonti dell’estensione edificata e il grado migliore di ogni attributo."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello",
+      "early-san-francesco-del-deserto"
+    ],
+    "licence": "CC-BY-4.0"
+  }
+]

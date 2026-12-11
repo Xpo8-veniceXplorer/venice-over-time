@@ -1,0 +1,53 @@
+[
+  {
+    "path": "research/notes/registers/islands-burano-torcello.md",
+    "title": {
+      "en": "Burano–Torcello source register, 1500 to Today",
+      "it": "Registro delle fonti di Burano–Torcello, dal 1500 a oggi"
+    },
+    "summary": {
+      "en": "Registers 33 new sources in 41 entries, and 13 OpenStreetMap features, for Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto and the small islands around them, for the editions from 1500 to Today and for c. 1200 and c. 1346: the Austrian cadastre group and the Censo stabile fonds, four printed books from Paoletti (1837) to Molmenti and Mantovani (1904), three Tironi–Sandi views of about 1779, six dated aerial frame records from 1954 to 1999, two regional survey layers, four reports and institutional records and twelve encyclopedia entries. It finds that most of Mazzorbo's churches and convents were gone by 1837 and Torcello's by 1871; that a wooden bridge joined Mazzorbo and Burano by 1837; that the San Martino tower is out of plumb by about 170 cm over 27 m and was consolidated in 1964–1966; that aerial frames of April 1994 and August 1999 and CTR sheets updated in 1994 bracket the 1997 edition; and that the regional layer gives 1,195 measured outlines for Today. It adds eleven open questions.",
+      "it": "Registra 33 nuove fonti in 41 voci, e 13 elementi OpenStreetMap, per Burano, Mazzorbo, Mazzorbetto, Torcello, San Francesco del Deserto e le isolette vicine, per le edizioni dal 1500 a oggi e per il 1200 e il 1346 circa: il gruppo del catasto austriaco e il fondo Censo stabile, quattro libri a stampa da Paoletti (1837) a Molmenti e Mantovani (1904), tre vedute Tironi–Sandi del 1779 circa, sei schede di fotogrammi aerei datati dal 1954 al 1999, due strati regionali di rilievo, quattro relazioni e schede istituzionali e dodici voci enciclopediche. Ne risulta che gran parte delle chiese e dei conventi di Mazzorbo era scomparsa entro il 1837 e quelli di Torcello entro il 1871; che un ponte di legno univa Mazzorbo e Burano entro il 1837; che il campanile di San Martino ha un fuoripiombo di circa 170 cm su 27 m e fu consolidato nel 1964–1966; che fotogrammi dell’aprile 1994 e dell’agosto 1999 ed elementi CTR aggiornati nel 1994 delimitano l’edizione 1997; e che lo strato regionale fornisce 1.195 sagome misurate per Today. Aggiunge undici questioni aperte."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "northern-lagoon"
+    ],
+    "places": [
+      "early-torcello",
+      "early-san-francesco-del-deserto"
+    ],
+    "licence": "CC-BY-4.0"
+  },
+  {
+    "path": "research/notes/registers/islands-burano-torcello-cadastre.md",
+    "title": {
+      "en": "Burano–Torcello: readings from the Austrian cadastre sheets (restricted)",
+      "it": "Burano–Torcello: letture dai fogli del catasto austriaco (riservato)"
+    },
+    "summary": {
+      "en": "Readings from the key sheet, sheet 138 and the 1841 rectification of group 8 “Burano” of the ASVe Austrian maps series, kept apart from the public register until the archive's clearance covers the island groups (human-only action 30).",
+      "it": "Letture dal foglio d’unione, dal foglio 138 e dalla rettifica del 1841 del gruppo 8 «Burano» della serie delle mappe austriache dell’Archivio di Stato di Venezia, tenute separate dal registro pubblico finché l’autorizzazione dell’archivio non copre i gruppi delle isole (azione umana 30)."
+    },
+    "editions": [
+      "1846"
+    ],
+    "places": [
+      "early-torcello",
+      "early-san-francesco-del-deserto"
+    ],
+    "licence": "restricted",
+    "public": false
+  }
+]
