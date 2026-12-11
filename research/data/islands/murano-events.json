@@ -1,0 +1,1060 @@
+{
+  "schema": "island-events/1",
+  "area": "murano",
+  "method": "research/notes/registers/islands-murano.md",
+  "note": {
+    "en": "Dated events for the Murano island group, excluding San Michele and San Cristoforo. Years are bounds; null means no bound was found. Positions are today’s OpenStreetMap outlines for standing buildings and surviving street names for lost ones, at C unless an OpenStreetMap id is given. grade is the date grade.",
+    "it": "Eventi datati del gruppo di isole di Murano, esclusi San Michele e San Cristoforo. Gli anni sono limiti; null significa che non si è trovato un limite. Le posizioni sono i perimetri odierni di OpenStreetMap per gli edifici esistenti e i toponimi superstiti per quelli scomparsi, a grado C salvo dove è dato un identificativo OpenStreetMap. grade è il grado della data."
+  },
+  "editions": {
+    "c1200": {
+      "sources": [
+        "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg",
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No survey. Churches dated by Corner and the canal settlement carried back from 1500.",
+        "it": "Nessun rilievo. Chiese datate da Corner e insediamento lungo il canale riportato indietro dal 1500."
+      }
+    },
+    "c1346": {
+      "sources": [
+        "https://www.internetculturale.it/jmms/cacheman/normal/marciana/Biblioteca_nazionale_Marciana_-_Venezia/oai.193.206.197.121.18.VE0049.CSTOR.243.14917/19.jpg",
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Fra Paolino draws Murano as a canal settlement with houses on both banks and one church: presence at B, form at C.",
+        "it": "Fra Paolino disegna Murano come insediamento lungo un canale con case sulle due rive e una chiesa: presenza B, forma C."
+      }
+    },
+    "1500": {
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg",
+        "https://archive.org/details/ARes28207/page/n82/mode/1up"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Block groups fitted to the de’ Barbari woodcut with their own held-out points; Bordone checks the canal and the convents at its ends.",
+        "it": "Gruppi di isolati adattati alla xilografia di de’ Barbari con propri punti di controllo; Bordone verifica il canale e i conventi alle estremità."
+      }
+    },
+    "c1729": {
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873",
+        "https://asve.arianna4.cloud/patrimonio/095a14f8-911d-4806-8d73-34601659f8cb",
+        "https://commons.wikimedia.org/wiki/File:Vincenzo_Coronelli_Murano.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The 1846 sheets carried back, adding buildings demolished 1806–1846 where their sites are known; the Napoleonic sheets would raise this to A.",
+        "it": "I fogli del 1846 riportati indietro, aggiungendo gli edifici demoliti nel 1806–1846 dove il sito è noto; i fogli napoleonici porterebbero ad A."
+      }
+    },
+    "1846": {
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "Austrian group 11 with its 1841 corrections, after a local fit. Restricted until human-only action 1 is filed.",
+        "it": "Gruppo austriaco 11 con le rettifiche del 1841, dopo un adattamento locale. Riservato finché non si compie l’azione umana 1."
+      }
+    },
+    "c1863": {
+      "sources": [
+        "https://asve.arianna4.cloud/patrimonio/d16c015f-8f32-4439-975b-47de7aa27873",
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://archive.org/details/delmonasteroedel00zane"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "1846 minus what Zanetti lists as gone by 1861.",
+        "it": "Il 1846 meno ciò che Zanetti dà per scomparso nel 1861."
+      }
+    },
+    "c1886": {
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg",
+        "https://archive.org/details/italy01karl/page/n394/mode/1up"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The undated 1:5000 plan for built land against gardens, once its holder’s copy is found; otherwise c. 1863 carried forward at C.",
+        "it": "La pianta 1:5000 non datata per il costruito rispetto a orti e vigne, quando se ne trovi la copia del detentore; altrimenti il 1863 circa portato avanti a C."
+      }
+    },
+    "1913": {
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg",
+        "https://archive.org/details/sdonatozumurano00rahtgoog"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "No dated plan or photograph for 1913 found; c. 1886 carried forward with the 1912 lighthouse.",
+        "it": "Nessuna pianta o fotografia datata al 1913; il 1886 circa portato avanti con il faro del 1912."
+      }
+    },
+    "1997": {
+      "sources": [
+        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343000%2C45.450500%2C12.365000%2C45.463500&width=1200&height=1000&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0101011_ctr5000&bbox=45.4505,12.3430,45.4635,12.3650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=2000",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72419?f=pjson",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86728?f=pjson",
+        "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LT05_L2SP_191029_19970917_02_T1"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "The orthophoto and CTR sheet 128093 (1994) give footprints; the 1994 and 1999 frames bracket the date.",
+        "it": "L’ortofoto e l’elemento CTR 128093 (1994) danno le impronte; i fotogrammi del 1994 e del 1999 inquadrano la data."
+      }
+    },
+    "today": {
+      "sources": [
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:edifici_veneto_feb2022&bbox=45.4505,12.3430,45.4635,12.3650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=2000",
+        "https://www.openstreetmap.org/copyright",
+        "https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0101071_lidar5m&bbox=45.4505,12.3430,45.4635,12.3650,urn:ogc:def:crs:EPSG::4326&outputFormat=application/json&count=2000"
+      ],
+      "grade": "A",
+      "note": {
+        "en": "Regional outlines and OpenStreetMap; heights wait on a surface model.",
+        "it": "Perimetri regionali e OpenStreetMap; le altezze attendono un modello delle superfici."
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "santo-stefano-church",
+      "label": {
+        "en": "Santo Stefano built",
+        "it": "Costruzione di Santo Stefano"
+      },
+      "kind": "construction",
+      "earliest": 1000,
+      "latest": 1100,
+      "location": [
+        12.35315,
+        45.4552
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Corner dates the church to about the beginning of the eleventh century. Position from Campo Santo Stefano (C). The woodcut label register places its bell tower in 1500.",
+        "it": "Corner data la chiesa intorno all’inizio dell’XI secolo. Posizione dal campo Santo Stefano (C). Il registro delle etichette della xilografia ne colloca il campanile nel 1500."
+      }
+    },
+    {
+      "id": "san-martino-church",
+      "label": {
+        "en": "San Martino standing",
+        "it": "San Martino già esistente"
+      },
+      "kind": "construction",
+      "earliest": null,
+      "latest": 1137,
+      "location": [
+        12.35819,
+        45.45786
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://archive.org/details/ilmuseocivicovet00zane"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Already built when Pietro Marcello gave it away in April 1137 (Corner). Later a nunnery of San Girolamo. Position from Fondamenta San Martino (C). Zanetti lists it among the demolished churches in 1881.",
+        "it": "Già costruita quando Pietro Marcello la donò nell’aprile 1137 (Corner). Poi monastero di monache di San Girolamo. Posizione dalla fondamenta San Martino (C). Zanetti la elenca tra le chiese demolite nel 1881."
+      }
+    },
+    {
+      "id": "san-salvatore-church",
+      "label": {
+        "en": "San Salvatore standing",
+        "it": "San Salvatore già esistente"
+      },
+      "kind": "construction",
+      "earliest": null,
+      "latest": 1143,
+      "location": [
+        12.35511,
+        45.45816
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Built by Domenico Moro before his great-grandson Stefano’s gift of October 1143 (Corner). Position from Rio Terà San Salvador (C).",
+        "it": "Costruita da Domenico Moro prima della donazione del pronipote Stefano dell’ottobre 1143 (Corner). Posizione dal rio terà San Salvador (C)."
+      }
+    },
+    {
+      "id": "san-cipriano-abbey",
+      "label": {
+        "en": "San Cipriano moves to Murano",
+        "it": "San Cipriano si trasferisce a Murano"
+      },
+      "kind": "construction",
+      "earliest": 1105,
+      "latest": 1109,
+      "location": [
+        12.3493,
+        45.45363
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:Vincenzo_Coronelli_Murano.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Benedictines of San Cipriano left Malamocco for land with a vineyard and boat shelter on Murano, after gifts of 1105 and 1108 (Corner). Position from Calle and Ramo San Cipriano (C); the Coronelli view draws it on the western arm.",
+        "it": "I benedettini di San Cipriano lasciarono Malamocco per un terreno con vigna e cavana a Murano, dopo donazioni del 1105 e del 1108 (Corner). Posizione da calle e ramo San Cipriano (C); la veduta di Coronelli la disegna sul braccio occidentale."
+      }
+    },
+    {
+      "id": "santa-maria-degli-angeli-founded",
+      "label": {
+        "en": "Santa Maria degli Angeli founded",
+        "it": "Fondazione di Santa Maria degli Angeli"
+      },
+      "kind": "construction",
+      "earliest": 1187,
+      "latest": 1188,
+      "location": [
+        12.348745,
+        45.45861
+      ],
+      "osm": 142023283,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Murano)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "In June 1187 Ginevra Gradenigo gave a large tract of raised marsh at the corner of Murano facing Venice for a church and nunnery (Corner). Wikipedia gives 1188. Position from the standing church.",
+        "it": "Nel giugno 1187 Ginevra Gradenigo donò un vasto tratto di palude elevata all’angolo di Murano verso Venezia per una chiesa e un monastero (Corner). Wikipedia indica il 1188. Posizione dalla chiesa esistente."
+      }
+    },
+    {
+      "id": "san-mattia-founded",
+      "label": {
+        "en": "San Mattia founded on its islet",
+        "it": "Fondazione di San Mattia sulla sua isoletta"
+      },
+      "kind": "construction",
+      "earliest": 1220,
+      "latest": 1248,
+      "location": [
+        12.35505,
+        45.45977
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Empty land given in November 1220 for a church and hospital; Camaldolese monks from 1243–1248 (Corner). The woodcut shows “S. mattia” as a walled islet north of Murano. Position from Fondamenta San Mattia (C); the islet lay further north, inside today’s Sacca San Mattia.",
+        "it": "Terreno vuoto donato nel novembre 1220 per una chiesa e un ospizio; monaci camaldolesi dal 1243–1248 (Corner). La xilografia mostra «S. mattia» come isoletta murata a nord di Murano. Posizione dalla fondamenta San Mattia (C); l’isoletta stava più a nord, dentro l’odierna Sacca San Mattia."
+      }
+    },
+    {
+      "id": "san-pietro-martire-founded",
+      "label": {
+        "en": "San Pietro Martire built",
+        "it": "Costruzione di San Pietro Martire"
+      },
+      "kind": "construction",
+      "earliest": 1348,
+      "latest": 1417,
+      "location": [
+        12.352602,
+        45.455067
+      ],
+      "osm": 142022351,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_Martire_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Marco Michiel’s will of 1348 ordered a Dominican church and convent; finished early in the next century (Corner); consecrated in 1417 (Wikipedia). In c. 1346 the site is still to be built.",
+        "it": "Il testamento di Marco Michiel del 1348 dispose una chiesa e un convento domenicani, compiuti all’inizio del secolo seguente (Corner); consacrata nel 1417 (Wikipedia). Nel 1346 circa il sito non è ancora edificato."
+      }
+    },
+    {
+      "id": "san-pietro-martire-rebuilt",
+      "label": {
+        "en": "San Pietro Martire burnt and rebuilt",
+        "it": "Incendio e ricostruzione di San Pietro Martire"
+      },
+      "kind": "rebuilding",
+      "earliest": 1474,
+      "latest": 1511,
+      "location": [
+        12.352602,
+        45.455067
+      ],
+      "osm": 142022351,
+      "primary": "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+      "sources": [
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+        "https://archive.org/details/italy01karl/page/n394/mode/1up",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_Martire_(Venezia)"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Burnt in 1474; a larger rebuilding was allowed in 1477 (Corner). Baedeker dates the basilica to 1509, Wikipedia to 1511, with the bell tower of 1498–1502. The 1500 edition shows it under rebuilding.",
+        "it": "Incendiata nel 1474; una ricostruzione più ampia fu permessa nel 1477 (Corner). Baedeker data la basilica al 1509, Wikipedia al 1511, con il campanile del 1498–1502. L’edizione del 1500 la mostra in ricostruzione."
+      }
+    },
+    {
+      "id": "santa-maria-degli-angeli-rebuilt",
+      "label": {
+        "en": "Santa Maria degli Angeli rebuilt",
+        "it": "Ricostruzione di Santa Maria degli Angeli"
+      },
+      "kind": "rebuilding",
+      "earliest": 1495,
+      "latest": 1529,
+      "location": [
+        12.348745,
+        45.45861
+      ],
+      "osm": 142023283,
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Murano)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Murano)",
+        "https://archive.org/details/ARes28207/page/n82/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Wikipedia reports a lead foundation plate of 1495 and a reconsecration in 1529, and a bell tower of the mid-sixteenth century. Bordone’s woodcut of 1528 marks “anzoli” at the west end of the island.",
+        "it": "Wikipedia riporta una lastra di fondazione in piombo del 1495, una riconsacrazione nel 1529 e un campanile della metà del Cinquecento. La xilografia di Bordone del 1528 segna «anzoli» all’estremità ovest dell’isola."
+      }
+    },
+    {
+      "id": "glass-workshops-1528",
+      "label": {
+        "en": "Twenty-three glass workshops",
+        "it": "Ventitré botteghe del vetro"
+      },
+      "kind": "industrial",
+      "earliest": 1528,
+      "latest": 1528,
+      "location": [
+        12.3536,
+        45.4575
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/ARes28207/page/n82/mode/1up",
+      "sources": [
+        "https://archive.org/details/ARes28207/page/n82/mode/1up",
+        "https://archive.org/details/icapitolaridell00bestgoog/page/78/mode/1up"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Bordone counts fourteen churches and twenty-three workshops working glass. None is placed. Position is the island locator.",
+        "it": "Bordone conta quattordici chiese e ventitré botteghe che lavorano il vetro. Nessuna è localizzata. La posizione è il segnaposto dell’isola."
+      }
+    },
+    {
+      "id": "palazzo-da-mula",
+      "label": {
+        "en": "Palazzo Da Mula",
+        "it": "Palazzo Da Mula"
+      },
+      "kind": "construction",
+      "earliest": 1100,
+      "latest": 1400,
+      "location": [
+        12.351702,
+        45.455964
+      ],
+      "osm": 142021019,
+      "primary": "https://it.wikipedia.org/wiki/Palazzo_da_Mula",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Palazzo_da_Mula",
+        "https://archive.org/details/ilmuseocivicovet00zane",
+        "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "A twelfth-century house given its Gothic loggia in the fourteenth century; the Da Mula bought it from the Diedo in 1621 (Wikipedia). Standing in 1881 (Zanetti) and on the c. 1880 plan.",
+        "it": "Una casa del XII secolo dotata della loggia gotica nel XIV; i Da Mula la comprarono dai Diedo nel 1621 (Wikipedia). In piedi nel 1881 (Zanetti) e nella pianta del 1880 circa."
+      }
+    },
+    {
+      "id": "palazzo-giustinian-bishops",
+      "label": {
+        "en": "Palazzo Giustinian rebuilt for the bishops",
+        "it": "Palazzo Giustinian ricostruito per i vescovi"
+      },
+      "kind": "rebuilding",
+      "earliest": 1689,
+      "latest": null,
+      "location": [
+        12.356693,
+        45.456516
+      ],
+      "osm": 142023257,
+      "primary": "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf",
+      "sources": [
+        "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bishop Marco Giustinian of Torcello moved his seat here in 1689, bought the Gothic house and had it rebuilt to Antonio Gaspari’s design (Museo del Vetro). The end of the works is not dated.",
+        "it": "Il vescovo di Torcello Marco Giustinian vi trasferì la sede nel 1689, comprò la casa gotica e la fece ricostruire su progetto di Antonio Gaspari (Museo del Vetro). La fine dei lavori non è datata."
+      }
+    },
+    {
+      "id": "san-donato-baptistery-demolished",
+      "label": {
+        "en": "Santi Maria e Donato baptistery pulled down",
+        "it": "Demolizione del battistero dei Santi Maria e Donato"
+      },
+      "kind": "demolition",
+      "earliest": 1719,
+      "latest": 1719,
+      "location": [
+        12.3568,
+        45.45745
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/sdonatozumurano00rahtgoog",
+      "sources": [
+        "https://archive.org/details/sdonatozumurano00rahtgoog"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The old baptistery west of the church was pulled down in 1719 for stone to repair the bell tower and church (Rahtgens, after the parish archive). Position: west of the façade (C). It stands in 1500 and is gone by c. 1729.",
+        "it": "Il vecchio battistero a ovest della chiesa fu demolito nel 1719 per ricavarne pietra per i restauri del campanile e della chiesa (Rahtgens, dall’archivio parrocchiale). Posizione: a ovest della facciata (C). Presente nel 1500, scomparso nel 1729 circa."
+      }
+    },
+    {
+      "id": "san-donato-bell-tower-roof",
+      "label": {
+        "en": "Santi Maria e Donato bell tower repaired and re-roofed",
+        "it": "Restauro e nuovo tetto del campanile dei Santi Maria e Donato"
+      },
+      "kind": "rebuilding",
+      "earliest": 1837,
+      "latest": 1837,
+      "location": [
+        12.357,
+        45.4572
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/sdonatozumurano00rahtgoog",
+      "sources": [
+        "https://archive.org/details/sdonatozumurano00rahtgoog"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "About 45 m high, set askew a few metres from the church’s south-west corner. First recorded in a repair of 1536; clock 1673; stairs 1719; repaired with a new roof in 1837; untouched in 1858–1873 (Rahtgens). Position C until fitted to his site plan.",
+        "it": "Alto circa 45 m, obliquo a pochi metri dall’angolo sud-ovest della chiesa. Prima notizia un restauro del 1536; orologio nel 1673; scale nel 1719; restaurato con un nuovo tetto nel 1837; non toccato nel 1858–1873 (Rahtgens). Posizione C finché non è adattata alla sua planimetria."
+      }
+    },
+    {
+      "id": "san-pietro-martire-parish",
+      "label": {
+        "en": "San Pietro Martire closed and reopened as the parish",
+        "it": "San Pietro Martire chiusa e riaperta come parrocchiale"
+      },
+      "kind": "conversion",
+      "earliest": 1806,
+      "latest": 1813,
+      "location": [
+        12.352602,
+        45.455067
+      ],
+      "osm": 142022351,
+      "primary": "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_Martire_(Venezia)",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_Martire_(Venezia)",
+        "https://archive.org/details/itinrairedelavi00moscgoog"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Closed under the suppression of 1806 and reopened on 13 September 1813 as the parish church (Wikipedia). Moschini (1819) describes it as reopened a few years before, with paintings from San Matteo, Santa Maria degli Angeli and old Santo Stefano.",
+        "it": "Chiusa con la soppressione del 1806 e riaperta il 13 settembre 1813 come parrocchiale (Wikipedia). Moschini (1819) la descrive riaperta da pochi anni, con dipinti da San Matteo, Santa Maria degli Angeli e dal vecchio Santo Stefano."
+      }
+    },
+    {
+      "id": "san-cipriano-seminary-leaves",
+      "label": {
+        "en": "Seminary leaves San Cipriano",
+        "it": "Il seminario lascia San Cipriano"
+      },
+      "kind": "conversion",
+      "earliest": 1817,
+      "latest": 1817,
+      "location": [
+        12.3493,
+        45.45363
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/itinrairedelavi00moscgoog",
+      "sources": [
+        "https://archive.org/details/itinrairedelavi00moscgoog",
+        "https://it.wikipedia.org/wiki/Murano"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Moschini (1819) says the patriarchal seminary moved to Venice two years before. Wikipedia gives 1817 as the destruction of the abbey and seminary, which the 1834 mosaic sale contradicts for the church.",
+        "it": "Moschini (1819) scrive che il seminario patriarcale si era trasferito a Venezia due anni prima. Wikipedia indica il 1817 come distruzione dell’abbazia e del seminario, il che per la chiesa contrasta con la vendita del mosaico del 1834."
+      }
+    },
+    {
+      "id": "santa-chiara-glassworks",
+      "label": {
+        "en": "Santa Chiara becomes a glassworks",
+        "it": "Santa Chiara diventa vetreria"
+      },
+      "kind": "industrial",
+      "earliest": 1826,
+      "latest": 1881,
+      "location": [
+        12.350914,
+        45.452025
+      ],
+      "osm": 1219737892,
+      "primary": "https://it.wikipedia.org/wiki/Murano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Murano",
+        "https://archive.org/details/ilmuseocivicovet00zane",
+        "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Bought from the state in 1826 by the Fratelli Marietti for a works making black wine bottles and sheet glass (Wikipedia). Zanetti (1881) calls the church “ora ad uso di vetraria” (B). Corner names the convent San Nicolò della Torre after a tower in its middle.",
+        "it": "Acquistata dal demanio nel 1826 dai Fratelli Marietti per una produzione di bottiglie nere da vino e lastre (Wikipedia). Zanetti (1881) dice la chiesa «ora ad uso di vetraria» (B). Corner chiama il convento San Nicolò della Torre per una torre al centro."
+      }
+    },
+    {
+      "id": "santa-maria-degli-angeli-monastery-demolished",
+      "label": {
+        "en": "Santa Maria degli Angeli monastery pulled down",
+        "it": "Demolizione del monastero di Santa Maria degli Angeli"
+      },
+      "kind": "demolition",
+      "earliest": 1832,
+      "latest": 1834,
+      "location": [
+        12.349,
+        45.4588
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/delmonasteroedel00zane",
+      "sources": [
+        "https://archive.org/details/delmonasteroedel00zane",
+        "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Murano)"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Sold to Finzi and pulled down; a report of October 1832 deals with the demolition and the rubble was cleared in August 1834 (Zanetti 1863, pp. 437–438). The church and bell tower stayed. Monastery position beside the church (C).",
+        "it": "Venduto a Finzi e demolito; un rapporto dell’ottobre 1832 tratta della demolizione e le macerie furono sgomberate nell’agosto 1834 (Zanetti 1863, pp. 437–438). Chiesa e campanile rimasero. Posizione del monastero accanto alla chiesa (C)."
+      }
+    },
+    {
+      "id": "san-cipriano-demolished",
+      "label": {
+        "en": "San Cipriano pulled down",
+        "it": "Demolizione di San Cipriano"
+      },
+      "kind": "demolition",
+      "earliest": 1834,
+      "latest": 1861,
+      "location": [
+        12.3493,
+        45.45363
+      ],
+      "osm": null,
+      "primary": "https://www.monumente-online.de/de/ausgaben/2015/2/italiensehnsucht-in-stein.php",
+      "sources": [
+        "https://www.monumente-online.de/de/ausgaben/2015/2/italiensehnsucht-in-stein.php",
+        "https://archive.org/details/itinrairedelavi00moscgoog",
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://archive.org/details/ilmuseocivicovet00zane"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "In 1834 its apse mosaic was bought for Potsdam from a church marked for demolition (Monumente). By 1861 nothing remained, “non una lapide” (Zanetti). Moschini (1819) still describes the church.",
+        "it": "Nel 1834 il mosaico absidale fu acquistato per Potsdam da una chiesa destinata alla demolizione (Monumente). Nel 1861 non ne restava nulla, «non una lapide» (Zanetti). Moschini (1819) descrive ancora la chiesa."
+      }
+    },
+    {
+      "id": "santo-stefano-demolished",
+      "label": {
+        "en": "Santo Stefano pulled down",
+        "it": "Demolizione di Santo Stefano"
+      },
+      "kind": "demolition",
+      "earliest": 1813,
+      "latest": 1861,
+      "location": [
+        12.35315,
+        45.4552
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://it.wikipedia.org/wiki/Chiesa_di_San_Pietro_Martire_(Venezia)",
+        "https://archive.org/details/itinrairedelavi00moscgoog",
+        "https://archive.org/details/ilmuseocivicovet00zane"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Contested. Wikipedia has the parish move to San Pietro Martire in 1813 after the demolition, and elsewhere on the same page a demolition in 1835. Moschini (1819) calls it the old parish. Zanetti (1861) calls it “or già demolita”. The c. 1880 plan keys an oratory of Santo Stefano.",
+        "it": "Contestato. Wikipedia sposta la parrocchia a San Pietro Martire nel 1813 dopo la demolizione, e altrove nella stessa pagina data la demolizione al 1835. Moschini (1819) la chiama la vecchia parrocchia. Zanetti (1861) la dice «or già demolita». La pianta del 1880 circa indica un oratorio di Santo Stefano."
+      }
+    },
+    {
+      "id": "san-giovanni-battuti-demolished",
+      "label": {
+        "en": "San Giovanni dei Battuti district cleared",
+        "it": "Demolizione della contrada di San Giovanni dei Battuti"
+      },
+      "kind": "demolition",
+      "earliest": 1819,
+      "latest": 1861,
+      "location": [
+        12.35556,
+        45.45441
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://archive.org/details/itinrairedelavi00moscgoog",
+        "https://archive.org/details/ilmuseocivicovet00zane"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Moschini (1819) finds the confraternity building “encore sur pied”. By 1861 the church, parish house and Bishop Giustinian’s seminary had gone and only a lawn and the Ballarin bead works remained (Zanetti). Position from Fondamenta San Giovanni dei Battuti (C).",
+        "it": "Moschini (1819) trova la scuola «encore sur pied». Nel 1861 chiesa, casa parrocchiale e seminario del vescovo Giustinian erano scomparsi e restavano solo un prato e la fabbrica di conterie Ballarin (Zanetti). Posizione dalla fondamenta San Giovanni dei Battuti (C)."
+      }
+    },
+    {
+      "id": "ballarin-bead-works",
+      "label": {
+        "en": "Ballarin bead works",
+        "it": "Fabbrica di conterie Ballarin"
+      },
+      "kind": "industrial",
+      "earliest": 1819,
+      "latest": 1861,
+      "location": [
+        12.35556,
+        45.45441
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The “nuova fabbrica per conterie di Giac. Ballarin e C.” is the only building on the San Giovanni dei Battuti site in 1861 (Zanetti). Form unknown.",
+        "it": "La «nuova fabbrica per conterie di Giac. Ballarin e C.» è l’unico edificio sul sito di San Giovanni dei Battuti nel 1861 (Zanetti). Forma ignota."
+      }
+    },
+    {
+      "id": "san-bernardo-demolished",
+      "label": {
+        "en": "San Bernardo pulled down",
+        "it": "Demolizione di San Bernardo"
+      },
+      "kind": "demolition",
+      "earliest": 1806,
+      "latest": 1861,
+      "location": [
+        12.35313,
+        45.45758
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://commons.wikimedia.org/wiki/File:Vincenzo_Coronelli_Murano.jpg",
+        "https://it.wikipedia.org/wiki/Murano"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "The Coronelli view draws San Bernardo with a tall bell tower. Gone by 1861 (Zanetti). The start bound is the suppressions (Wikipedia). Position from Campo San Bernardo (C).",
+        "it": "La veduta di Coronelli disegna San Bernardo con un alto campanile. Scomparso nel 1861 (Zanetti). Il limite iniziale sono le soppressioni (Wikipedia). Posizione dal campo San Bernardo (C)."
+      }
+    },
+    {
+      "id": "san-mattia-demolished",
+      "label": {
+        "en": "San Mattia pulled down",
+        "it": "Demolizione di San Mattia"
+      },
+      "kind": "demolition",
+      "earliest": 1806,
+      "latest": 1861,
+      "location": [
+        12.35505,
+        45.45977
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+        "https://archive.org/details/ilmuseocivicovet00zane",
+        "https://it.wikipedia.org/wiki/Murano"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Gone by 1861 (Zanetti); among the demolished churches in 1881. The c. 1880 plan still keys a San Mattia, perhaps the site.",
+        "it": "Scomparso nel 1861 (Zanetti); tra le chiese demolite nel 1881. La pianta del 1880 circa indica ancora un San Mattia, forse il sito."
+      }
+    },
+    {
+      "id": "san-salvatore-district-lost",
+      "label": {
+        "en": "San Salvatore district lost",
+        "it": "Scomparsa della contrada di San Salvatore"
+      },
+      "kind": "demolition",
+      "earliest": 1806,
+      "latest": 1861,
+      "location": [
+        12.35511,
+        45.45816
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_MsVtVrP9WmYC",
+      "sources": [
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "“Che più resta dell’antica contrada di s. Salvatore?” (Zanetti 1861). The church and its houses are gone; the street name Rio Terà San Salvador also records a filled canal, undated.",
+        "it": "«Che più resta dell’antica contrada di s. Salvatore?» (Zanetti 1861). Chiesa e case sono scomparse; il toponimo rio terà San Salvador ricorda anche un canale interrato, non datato."
+      }
+    },
+    {
+      "id": "palaces-demolished",
+      "label": {
+        "en": "Palaces pulled down",
+        "it": "Demolizione di palazzi"
+      },
+      "kind": "demolition",
+      "earliest": 1800,
+      "latest": 1863,
+      "location": [
+        12.3536,
+        45.4575
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/delmonasteroedel00zane",
+      "sources": [
+        "https://archive.org/details/delmonasteroedel00zane",
+        "https://archive.org/details/bub_gb_MsVtVrP9WmYC"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Pulled down in the nineteenth century: the palaces Corner, Giustinian, Vendramin, Bernardi and Benzon; derelict: Grimani, Trevisan, Pesaro and Cappello (Zanetti 1863, p. 56). Houses and palaces were lost along the bank of Santa Maria degli Angeli (Zanetti 1861). Positions not established; the island locator stands in.",
+        "it": "Demoliti nell’Ottocento i palazzi Corner, Giustinian, Vendramin, Bernardi e Benzon; in rovina Grimani, Trevisan, Pesaro e Cappello (Zanetti 1863, p. 56). Case e palazzi andarono perduti lungo la riva di Santa Maria degli Angeli (Zanetti 1861). Posizioni non accertate; vale il segnaposto dell’isola."
+      }
+    },
+    {
+      "id": "palazzo-giustinian-town-hall-museum",
+      "label": {
+        "en": "Palazzo Giustinian becomes town hall and museum",
+        "it": "Palazzo Giustinian diventa municipio e museo"
+      },
+      "kind": "conversion",
+      "earliest": 1840,
+      "latest": 1861,
+      "location": [
+        12.356693,
+        45.456516
+      ],
+      "osm": 142023257,
+      "primary": "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf",
+      "sources": [
+        "https://www.visitmuve.it/wp-content/uploads/2025/10/DOWNLOADS-Dossier-Museo-del-Vetro-ITA-luglio-2021.pdf",
+        "https://archive.org/details/ilmuseocivicovet00zane",
+        "https://archive.org/details/italy01karl/page/n394/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Sold by the Patriarchate to the Comune di Murano in 1840 as its town hall; the first museum room opened in 1861 (Museo del Vetro). Baedeker (1886) finds the museum “in the Municipio”.",
+        "it": "Venduto dal Patriarcato al Comune di Murano nel 1840 come municipio; la prima sala del museo aprì nel 1861 (Museo del Vetro). Baedeker (1886) trova il museo «nel Municipio»."
+      }
+    },
+    {
+      "id": "glassworks-1847",
+      "label": {
+        "en": "Three hollow-glass works",
+        "it": "Tre fornaci di vetro soffiato"
+      },
+      "kind": "industrial",
+      "earliest": 1840,
+      "latest": 1847,
+      "location": [
+        12.3536,
+        45.4575
+      ],
+      "osm": null,
+      "primary": "https://archive.org/details/bub_gb_yTyE2uDehikC",
+      "sources": [
+        "https://archive.org/details/bub_gb_yTyE2uDehikC"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "In 1847 Bussolin sends visitors to three hollow-glass works (Santi, Andreotta formerly Motta, Zanetti), finds no working mirror works (there were four at the end of the Republic) and a plate works of 1840 already closed. None is placed.",
+        "it": "Nel 1847 Bussolin indica ai visitatori tre fornaci di vetro soffiato (Santi, Andreotta già Motta, Zanetti), nessuna fabbrica di specchi attiva (erano quattro alla fine della Repubblica) e una fabbrica di lastre del 1840 già chiusa. Nessuna è localizzata."
+      }
+    },
+    {
+      "id": "san-donato-restoration",
+      "label": {
+        "en": "Santi Maria e Donato restored",
+        "it": "Restauro dei Santi Maria e Donato"
+      },
+      "kind": "restoration",
+      "earliest": 1858,
+      "latest": 1873,
+      "location": [
+        12.357181,
+        45.457496
+      ],
+      "osm": 142023249,
+      "primary": "https://archive.org/details/sdonatozumurano00rahtgoog",
+      "sources": [
+        "https://archive.org/details/sdonatozumurano00rahtgoog",
+        "https://archive.org/details/italy01karl/page/n394/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Closed and shored from 1858; surveyed by Forcellini in 1862; works let on 17 February 1866; the east front taken in hand in 1868; finished in 1873 (Rahtgens, from the restoration files). The roof structure was kept.",
+        "it": "Chiusa e puntellata dal 1858; rilevata da Forcellini nel 1862; lavori appaltati il 17 febbraio 1866; la fronte orientale affrontata nel 1868; conclusi nel 1873 (Rahtgens, dagli atti del restauro). La struttura del tetto fu conservata."
+      }
+    },
+    {
+      "id": "santa-maria-degli-angeli-restored",
+      "label": {
+        "en": "Santa Maria degli Angeli restored and reopened",
+        "it": "Restauro e riapertura di Santa Maria degli Angeli"
+      },
+      "kind": "restoration",
+      "earliest": 1861,
+      "latest": 1863,
+      "location": [
+        12.348745,
+        45.45861
+      ],
+      "osm": 142023283,
+      "primary": "https://archive.org/details/delmonasteroedel00zane",
+      "sources": [
+        "https://archive.org/details/delmonasteroedel00zane",
+        "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_degli_Angeli_(Murano)"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Restored from spring 1861 to 1863 and reopened on 12 July 1863 (Zanetti 1863). Wikipedia has it closed in 1848.",
+        "it": "Restaurata dalla primavera 1861 al 1863 e riaperta il 12 luglio 1863 (Zanetti 1863). Wikipedia la dice chiusa nel 1848."
+      }
+    },
+    {
+      "id": "glassworks-c1880",
+      "label": {
+        "en": "Glass and bead works on the 1:5000 plan",
+        "it": "Vetrerie e conterie nella pianta 1:5000"
+      },
+      "kind": "industrial",
+      "earliest": null,
+      "latest": 1890,
+      "location": [
+        12.3536,
+        45.4575
+      ],
+      "osm": null,
+      "primary": "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg",
+        "https://archive.org/details/italy01karl/page/n394/mode/1up"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The undated plan letters the glass and mosaic works of Franchetti, Salviati, Tommasi e Gelsomini and the Compagnia Venezia Murano, the bead works of Bigaglia, the Zecchin brothers, Barbon and Dal Mistro, and a sulphur mill. Each can be placed once the plan is fitted. Baedeker (1886) confirms working glassworks.",
+        "it": "La pianta non datata indica con lettere le vetrerie e fabbriche di mosaico Franchetti, Salviati, Tommasi e Gelsomini e Compagnia Venezia Murano, le fabbriche di conterie Bigaglia, Fratelli Zecchin, Barbon e Dal Mistro, e una macina di zolfi. Ognuna si potrà collocare quando la pianta sarà adattata. Baedeker (1886) conferma vetrerie attive."
+      }
+    },
+    {
+      "id": "lighthouse-iron",
+      "label": {
+        "en": "Iron lighthouse",
+        "it": "Faro in ferro"
+      },
+      "kind": "construction",
+      "earliest": 1912,
+      "latest": 1912,
+      "location": [
+        12.3546,
+        45.4528
+      ],
+      "osm": null,
+      "primary": "https://it.wikipedia.org/wiki/Faro_di_Murano",
+      "sources": [
+        "https://it.wikipedia.org/wiki/Faro_di_Murano",
+        "https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "An iron lattice tower on piles with a keeper’s boat shelter, built in 1912 (Wikipedia; Regione Veneto). Its site was further inland than today’s tower; the exact site is not established (C).",
+        "it": "Un traliccio in ferro su palafitte con la cavana del guardiano, costruito nel 1912 (Wikipedia; Regione Veneto). Il sito era più interno di quello della torre odierna; il punto esatto non è accertato (C)."
+      }
+    },
+    {
+      "id": "lighthouse-stone",
+      "label": {
+        "en": "Stone lighthouse",
+        "it": "Faro in pietra"
+      },
+      "kind": "construction",
+      "earliest": 1934,
+      "latest": 1936,
+      "location": [
+        12.354597,
+        45.452804
+      ],
+      "osm": 142023149,
+      "primary": "https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057",
+      "sources": [
+        "https://bur.regione.veneto.it/BurvServices/pubblica/burvGalleryDettaglio.aspx?id=1057",
+        "https://it.wikipedia.org/wiki/Faro_di_Murano"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "The Istrian-stone tower designed by the engineer Mario Moro was working in 1934 (Wikipedia); the Regione Veneto record dates it 1936. Contested within two years.",
+        "it": "La torre in pietra d’Istria progettata dall’ing. Mario Moro era in funzione nel 1934 (Wikipedia); la scheda della Regione Veneto la data al 1936. Contestato entro due anni."
+      }
+    },
+    {
+      "id": "sacca-serenella-made",
+      "label": {
+        "en": "Sacca Serenella made",
+        "it": "Formazione di Sacca Serenella"
+      },
+      "kind": "reclamation",
+      "earliest": 1918,
+      "latest": 1939,
+      "location": [
+        12.34575,
+        45.4561
+      ],
+      "osm": 1088941394,
+      "primary": "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf",
+      "sources": [
+        "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/4850?f=pjson",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/11823?f=pjson"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "Made ground begun between the two World Wars as a dump, later used for workshops; about 10 ha (Insula 2004). The 1944 and 1955 frames can date it; the 1955 preview is too small to draw it.",
+        "it": "Terreno di riporto nato tra le due guerre come discarica, poi usato per laboratori; circa 10 ha (Insula 2004). I fotogrammi del 1944 e del 1955 possono datarla; l’anteprima del 1955 è troppo piccola per disegnarla."
+      }
+    },
+    {
+      "id": "sacca-san-mattia-enclosure",
+      "label": {
+        "en": "Sacca San Mattia enclosure",
+        "it": "Recinto della Sacca San Mattia"
+      },
+      "kind": "reclamation",
+      "earliest": null,
+      "latest": 1955,
+      "location": [
+        12.351,
+        45.463
+      ],
+      "osm": 1088941396,
+      "primary": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/11823?f=pjson",
+      "sources": [
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/11823?f=pjson",
+        "https://commons.wikimedia.org/wiki/File:Pianta_di_Murano_sec._XIX.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jacopo_de%27_barbari,_veduta_di_venezia_a_volo_d%27uccello,_1497-1500,_xilografia_(museo_correr)_05_murano.jpg"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "In 1500 San Mattia is a walled islet. The 1955 frame shows an embanked enclosure north of Murano, partly filled. When filling began is not established.",
+        "it": "Nel 1500 San Mattia è un’isoletta murata. Il fotogramma del 1955 mostra un recinto arginato a nord di Murano, in parte colmato. Quando iniziò la colmata non è accertato."
+      }
+    },
+    {
+      "id": "sacca-san-mattia-extended",
+      "label": {
+        "en": "Sacca San Mattia extended",
+        "it": "Ampliamento della Sacca San Mattia"
+      },
+      "kind": "reclamation",
+      "earliest": 1955,
+      "latest": 1994,
+      "location": [
+        12.351,
+        45.463
+      ],
+      "osm": 1088941396,
+      "primary": "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72419?f=pjson",
+      "sources": [
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/11823?f=pjson",
+        "http://wms.pcn.minambiente.it/ogc?map=%2Fms_ogc%2FWMS_v1.3%2Fraster%2Fortofoto_bn_94.map&service=WMS&version=1.1.1&srs=EPSG%3A4326&bbox=12.343000%2C45.450500%2C12.365000%2C45.463500&width=1200&height=1000&format=image%2Fpng&styles=&request=GetMap&layers=OI.ORTOIMMAGINI.1994.32",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/72419?f=pjson",
+        "https://services1.arcgis.com/eXYpYpb2YAyfczgX/arcgis/rest/services/foto_aeree_vista/FeatureServer/1/86728?f=pjson",
+        "https://it.wikipedia.org/wiki/Murano"
+      ],
+      "grade": "B",
+      "note": {
+        "en": "Between the 1955 frame and the frame of 29 April 1994 the fill grew into the large open Sacca of today; the orthophoto (layer “1994”, recorded as flown in 1996) shows it crossed by tracks with a sports ground on its south side. Wikipedia says it is still being reclaimed.",
+        "it": "Tra il fotogramma del 1955 e quello del 29 aprile 1994 la colmata è cresciuta fino alla grande sacca aperta di oggi; l’ortofoto (strato «1994», registrato come volo del 1996) la mostra attraversata da piste e con un campo sportivo sul lato sud. Wikipedia la dice ancora in bonifica."
+      }
+    },
+    {
+      "id": "sacca-serenella-bridge",
+      "label": {
+        "en": "Footbridge to Sacca Serenella",
+        "it": "Ponte pedonale per Sacca Serenella"
+      },
+      "kind": "bridge",
+      "earliest": 1996,
+      "latest": 2004,
+      "location": [
+        12.34783,
+        45.45498
+      ],
+      "osm": 584980096,
+      "primary": "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf",
+      "sources": [
+        "https://www.insula.it/images/pdf/resource/_imgpdf/1214.pdf"
+      ],
+      "grade": "C",
+      "note": {
+        "en": "One span of 30 m, 4.6 m wide, on laminated timber beams, from Calle Ramo San Cipriano to the Sacca; part of the plan approved in January 1996 and finished when the article was written in 2004 (Insula). OpenStreetMap’s Ponte Serenella is probably this bridge. Absent in 1997 at C.",
+        "it": "Una campata di 30 m, larga 4,6 m, su travi in legno lamellare, da calle ramo San Cipriano alla sacca; parte del piano approvato nel gennaio 1996 e già finito quando l’articolo fu scritto nel 2004 (Insula). Il ponte Serenella di OpenStreetMap è probabilmente questo. Assente nel 1997 a grado C."
+      }
+    }
+  ]
+}
