@@ -3,6 +3,7 @@ import { Group } from 'three'
 import { lagoonModel as model } from './early-lagoon-model.js'
 import { reliefEditions, reliefExaggeration } from './early-editions.js'
 import { earlySiteFeatures } from './early-sites.js'
+import { earlyMeshSites } from './early-style.js'
 import { shadowStep } from './key-light.js'
 import { defaultChurchReading } from './state.js'
 
@@ -134,7 +135,10 @@ export function reliefTile(eraId, water, z, x, y, size = tileSize, readings = {}
   const raised = cellHeights(eraId, water, left, top, step, width)
   const heights = raised.slice()
   bankDown(heights, width, rise)
-  levelTerraces(heights, raised, terraces(eraId, water, readings), left, top, step, width, rise)
+  // A scene model stands on the zoom 14 relief (reliefHeight), which alone levels the ground under it. At a coarser zoom
+  // its footprint is a fraction of a pixel, and its terrace would raise the ground and the water around it.
+  const levels = terraces(eraId, water, readings).filter(({ model }) => !model || z >= maxzoom)
+  levelTerraces(heights, raised, levels, left, top, step, width, rise)
   const out = new Float32Array(size * size)
   for (let row = 0; row < size; row++) out.set(heights.subarray((row + margin) * width + margin, (row + margin) * width + margin + size), row * size)
   return out
@@ -198,9 +202,10 @@ function shore(raised, width, rise) {
 }
 
 /**
- * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[]}} Terrace
+ * @typedef {{level: number, footprints: number[][][], shadows: number[][][], box: number[], model: boolean}} Terrace
  * Footprints are the volumes' outer rings and shadows the ground each sweeps from an edge
- * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom].
+ * (prismShadow), as closed rings in Mercator units; box is [left, top, right, bottom]. Model marks
+ * a terrace only scene models stand on.
  */
 
 /**
@@ -247,7 +252,7 @@ function pixelsNear(shapes, box, left, top, step, width) {
  * slope, cut back where the bank stands higher and built out where it lies lower. A bank built out
  * towards the water steepens to the revetment slope at the shore, so the water stays level, except
  * under a footprint and the pixels blended into it: there the terrace stands over the water as a
- * quay, which drops straight to the water.
+ * quay, which drops straight to the water. A scene model's terrace builds no quay over the water.
  * @param {Float32Array} heights The banked relief, levelled in place. @param {Float32Array} raised The raised cells' heights.
  * @param {Terrace[]} levels @param {number} left @param {number} top @param {number} step @param {number} width @param {number} rise
  */
@@ -268,7 +273,9 @@ function levelTerraces(heights, raised, levels, left, top, step, width, rise) {
   bankDown(floor, width, rise)
   const most = shore(raised, width, rise)
   for (let i = 0; i < heights.length; i++) heights[i] = Math.min(Math.max(heights[i], Math.min(-floor[i], most[i])), ceiling[i])
-  for (const [i, { level }] of levels.entries()) for (const [column, row] of quays[i]) heights[row * width + column] = level
+  for (const [i, { level, model }] of levels.entries()) {
+    for (const [column, row] of quays[i]) if (!model || raised[row * width + column] > 0) heights[row * width + column] = level
+  }
 }
 
 /** @type {Map<string, Terrace[]>} */
@@ -277,8 +284,8 @@ const terraceCache = new Map()
 /**
  * The level terraces of an edition at a water level, in a reading. Each volume the reading
  * extrudes or draws as a scene model stands on one under its footprint and its ground shadow, at
- * the surface of the cell it stands on. Volumes whose terraces could not both lie level share one, at the surface of the cell
- * the largest of them stands on.
+ * the surface of the cell it stands on. Volumes whose terraces could not both lie level share one,
+ * at the surface of the cell the largest of them stands on.
  * @param {string} eraId @param {'low' | 'working' | 'high'} water @param {Readings} [readings]
  * @returns {Terrace[]}
  */
@@ -333,6 +340,7 @@ export function terraces(eraId, water, readings = {}) {
     footprints: members.map(({ footprint }) => footprint),
     shadows: members.flatMap(({ sweeps }) => sweeps),
     box: [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...members.map(({ box }) => box[i]))),
+    model: members.every(({ model }) => model),
   }))
   terraceCache.set(key, result)
   return result
@@ -342,10 +350,12 @@ export function terraces(eraId, water, readings = {}) {
  * Each polygon that stands on the relief at one point in an edition's reading: those the map
  * extrudes, and those a scene model such as a basilica mesh draws, which stands at its anchor
  * (onRelief). Each has its outer ring, the ground its shadow sweeps from each edge (prismShadow),
- * the point MapLibre stands an extrusion at and the area of its outer ring, in Mercator units.
+ * the point MapLibre stands an extrusion at and the area of its outer ring, in Mercator units, and
+ * whether a scene model draws it.
  * @param {string} eraId @param {Readings} readings
  */
 function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }) {
+  const meshes = earlyMeshSites(eraId)
   return earlySiteFeatures(eraId, reading, arcades).features.flatMap(({ geometry, properties }) => {
     const top = Number(properties.height)
     if (!(top > (Number(properties.base) || 0))) return []
@@ -366,7 +376,7 @@ function standingVolumes(eraId, { reading = defaultChurchReading, arcades = '' }
       const corners = [footprint, ...sweeps].flat()
       const box = [0, 1, 0, 1].map((axis, i) => (i < 2 ? Math.min : Math.max)(...corners.map(point => point[axis])))
       const area = Math.abs(footprint.slice(1).reduce((sum, [bx, by], i) => sum + footprint[i][0] * by - bx * footprint[i][1], 0)) / 2
-      return { footprint, sweeps, box, centroid, area }
+      return { footprint, sweeps, box, centroid, area, model: meshes.includes(properties.id) }
     })
   })
 }
