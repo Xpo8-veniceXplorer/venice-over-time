@@ -18,9 +18,17 @@ export const sanMartinoLean = { south: 1.699 / 26.44, west: 0.027 / 26.22 }
 // The tower's height and base in the same report: 53 m on a base of about 6.20 m.
 export const sanMartinoTower = { height: 53, base: 6.2 }
 // Santa Caterina's tower at Mazzorbo: the centre and face bearing of its OpenStreetMap outline (way 176655086, about
-// 3.9 × 4.5 m), drawn as a 4.2 m square. The Tironi–Sandi view of about 1779 shows the tower rising about 3.75 times its
-// width above the church's eaves; on the 7.5 m eaves of the church's wall that puts the bell chamber's cornice at 17.7 m.
-export const santaCaterinaTower = { centre: /** @type {[number, number]} */ ([12.406014, 45.483879]), bearing: 153.3, side: 4.2, eaves: 17.7 }
+// 3.9 × 4.5 m), drawn as a 4.2 m square. Its base is hidden by the church in the Tironi–Sandi view of about 1779, which
+// shows it above the church's eaves: measured on the print, in widths of the tower's shaft (45 px), the bell chamber's
+// cornice stands 2.33 widths above the eaves, the dome springs at 3.11, its top is at 3.96 and the cross ends at 4.73.
+// They stand on the 7.5 m eaves of the church's wall.
+const caterina = { side: 4.2, church: 7.5, widths: { cornice: 2.33, spring: 3.11, dome: 3.96, cross: 4.73 } }
+const above = (/** @type {number} */ widths) => Math.round((caterina.church + widths * caterina.side) * 10) / 10
+export const santaCaterinaTower = {
+  centre: /** @type {[number, number]} */ ([12.406014, 45.483879]), bearing: 153.3, ...caterina,
+  cornice: above(caterina.widths.cornice), spring: above(caterina.widths.spring), dome: above(caterina.widths.dome),
+  cross: above(caterina.widths.cross),
+}
 
 /** The states of the sites in an edition, from the area's dated input. Today keeps the 1997 states. */
 export function siteStates(eraId) {
@@ -222,24 +230,27 @@ export function buranoTorcelloEvidence(eraId, id) {
 function santaCaterinaRecord(eraId, state, today) {
   const dome = state === 'dome'
   const woodcut = eraId === '1500'
+  const { side, church, widths: w } = santaCaterinaTower
+  const t = santaCaterinaTower
+  const it = (/** @type {number} */ value) => String(value).replace('.', ',')
   const notes = {
     position: bi('The OpenStreetMap outline of the standing tower, carried back: the woodcut and the 1779 view place it beside the church, as it stands.',
       'La sagoma OpenStreetMap della torre attuale, riportata indietro: la xilografia e la veduta del 1779 la collocano accanto alla chiesa, come oggi.'),
     footprint: bi('The mapped outline, about 3.9 × 4.5 m, drawn as a 4.2 m square on its faces. The church’s surveyed footprint takes in the tower, which is cut from it.',
       'La sagoma cartografata, di circa 3,9 × 4,5 m, disegnata come un quadrato di 4,2 m sui suoi lati. L’impronta rilevata della chiesa comprende la torre, che ne è tolta.'),
-    height: bi('No measured height is registered. The Tironi–Sandi view of about 1779 shows the tower rising about 3.75 times its width above the church’s eaves; on the 4.2 m side and the church wall’s 7.5 m eaves that puts the bell chamber’s cornice at 17.7 m. Inferred (C).',
-      'Non è registrata alcuna altezza misurata. La veduta Tironi–Sandi del 1779 circa mostra la torre salire circa 3,75 volte la sua larghezza sopra la gronda della chiesa; sul lato di 4,2 m e sulla gronda di 7,5 m del muro della chiesa la cornice della cella cade a 17,7 m. Dedotta (C).'),
+    height: bi(`No measured height is registered. The Tironi–Sandi view of about 1779 hides the tower’s base behind the church and shows it above the church’s eaves, measured in widths of the shaft: the bell chamber’s cornice ${w.cornice} widths above the eaves, the dome’s top ${w.dome} and the cross’s top ${w.cross}. On the ${side} m side and the church wall’s ${church} m eaves that gives ${church} + ${w.cornice} × ${side} = ${t.cornice} m to the cornice${dome ? `, ${t.dome} m to the dome’s top and ${t.cross} m to the cross` : ''}. Inferred (C).`,
+      `Non è registrata alcuna altezza misurata. La veduta Tironi–Sandi del 1779 circa nasconde la base della torre dietro la chiesa e la mostra sopra la gronda della chiesa, misurata in larghezze della canna: la cornice della cella ${it(w.cornice)} larghezze sopra la gronda, la sommità della cupola ${it(w.dome)} e quella della croce ${it(w.cross)}. Sul lato di ${it(side)} m e sulla gronda di ${it(church)} m del muro della chiesa ciò dà ${it(church)} + ${it(w.cornice)} × ${it(side)} = ${it(t.cornice)} m alla cornice${dome ? `, ${it(t.dome)} m alla sommità della cupola e ${it(t.cross)} m alla croce` : ''}. Dedotta (C).`),
     roof: dome
-      ? bi('The domed belfry of the 1779 view: a cornice with small pediments, an eight-sided drum, a ribbed dome, a lantern and a cross. Wikipedia records a restoration in 1762, and whether it gave the tower this top is open, so the dome is drawn from 1846 (C); its covering is not recorded.',
-        'La cella a cupola della veduta del 1779: una cornice con piccoli timpani, un tamburo a otto lati, una cupola costolonata, una lanterna e una croce. Wikipedia registra un restauro nel 1762, e resta aperto se abbia dato alla torre questa cima, perciò la cupola è disegnata dal 1846 (C); il manto non è documentato.')
-      : bi('Before the restoration of 1762 the top is drawn as the tiled pavilion roof of the lagoon’s medieval towers, the form the regional record gives the Torcello campanile; the woodcut gives the silhouette only (C).',
-        'Prima del restauro del 1762 la cima è disegnata con il tetto a padiglione in coppi delle torri medievali della laguna, la forma che la scheda regionale dà al campanile di Torcello; la xilografia dà solo il profilo (C).'),
+      ? bi('The domed belfry of the c. 1779 view, carried forward to this edition (C): a cornice with small pediments, an eight-sided drum, a ribbed dome, a lantern and a cross. The woodcut gives the tower a pyramid top in 1500, so the change came between the two depictions, at a date not known; Wikipedia’s restoration of 1762 does not date it. The covering is not recorded.',
+        'La cella a cupola della veduta del 1779 circa, riportata a questa edizione (C): una cornice con piccoli timpani, un tamburo a otto lati, una cupola costolonata, una lanterna e una croce. La xilografia dà alla torre una cima a piramide nel 1500, perciò il cambiamento avvenne fra le due raffigurazioni, in una data ignota; il restauro del 1762 citato da Wikipedia non la data. Il manto non è documentato.')
+      : bi('The pyramid top the woodcut gives the tower in 1500, drawn as the tiled pavilion roof of the lagoon’s medieval towers, the form the regional record gives the Torcello campanile (C). The domed belfry of the c. 1779 view replaced it at a date not known, so this edition keeps the earlier top.',
+        'La cima a piramide che la xilografia dà alla torre nel 1500, disegnata con il tetto a padiglione in coppi delle torri medievali della laguna, la forma che la scheda regionale dà al campanile di Torcello (C). La cella a cupola della veduta del 1779 circa la sostituì in una data ignota, perciò questa edizione mantiene la cima precedente.'),
     appearance: bi('Brick with stone trim, as the lagoon’s medieval towers; the 1779 view shows the fabric only in line (C).', 'Mattoni con finiture in pietra, come le torri medievali della laguna; la veduta del 1779 mostra la muratura solo a tratto (C).'),
     date: woodcut
       ? bi('The woodcut draws the bell tower of Santa Caterina at Mazzorbo on the horizon, which the label register names (VPC 1228): its presence in 1500 is depicted (B). A bell dated 1318 hangs in it.',
         'La xilografia disegna all’orizzonte il campanile di Santa Caterina a Mazzorbo, che il registro delle etichette nomina (VPC 1228): la presenza nel 1500 è raffigurata (B). Vi è appesa una campana datata 1318.')
-      : bi('The tower, of unknown date, stood beside the church rebuilt in 1283–1291 and was restored in 1762 (Wikipedia); it stands today. Its state at this edition is carried (C).',
-        'La torre, di data ignota, stava accanto alla chiesa ricostruita nel 1283–1291 e fu restaurata nel 1762 (Wikipedia); è tuttora in piedi. Il suo stato in questa edizione è riportato (C).'),
+      : bi(`The tower, of unknown date, stood beside the church rebuilt in 1283–1291 and was restored in 1762 (Wikipedia); it stands today. Its state at this edition is carried from ${dome ? 'the c. 1779 view' : 'the woodcut of 1500'} (C).`,
+        `La torre, di data ignota, stava accanto alla chiesa ricostruita nel 1283–1291 e fu restaurata nel 1762 (Wikipedia); è tuttora in piedi. Il suo stato in questa edizione è riportato ${dome ? 'dalla veduta del 1779 circa' : 'dalla xilografia del 1500'} (C).`),
   }
   return record(santaCaterinaTowerId, bi('Mazzorbo · Santa Caterina bell tower', 'Mazzorbo · Campanile di Santa Caterina'),
     `C${today ? 'B' : 'C'}CCC${woodcut ? 'B' : 'C'}`, notes, {
