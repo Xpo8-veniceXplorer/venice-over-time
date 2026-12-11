@@ -11,6 +11,7 @@ import { finalRegrade, openRoof } from './final-review-regrades.js'
 import { datedEvent, placeEvents } from './evidence-landmarks.js'
 import { eventSourceIds, eventStatus } from './event-citations.js'
 import { waterfrontRevisions, waterfrontVolumes } from './waterfront-evidence.js'
+import { cemeteryHistory, islandHistory } from './city-cemetery.js'
 
 addReference('arsenale-works', 'Le trasformazioni dell’Arsenale', 'Ateneo Veneto · Claudio Menichelli, pp. 145–151, figs. 15–16', 'https://ateneoveneto.org/wp-content/uploads/2023/06/2.CCVIII.20.1_Menichelli.pdf')
 const maggioreContract = addReference('arsenale-maggiore-contract-1887', 'Camera dei deputati · Allegato n. 8', '1887 · cap. 37, pp. 52–53',
@@ -374,6 +375,14 @@ export const revisions = {
   'historic-santelena-islet': revision('castello', 0, 5, 'Monastery islet of Sant’Elena', 'Isolotto del monastero di Sant’Elena', ['1500', 'today'], [],
     bi('The 1500 woodcut fit places the monastery at the church, OpenStreetMap way 138800732. The islet is a schematic 70 m disc around the church, as in the atlas’s medieval edges. No registered edition plan reaches the island, so its shoreline is unknown and the church and monastery are not drawn.',
       'Il riferimento della xilografia del 1500 colloca il monastero presso la chiesa, elemento OpenStreetMap 138800732. L’isolotto è un disco schematico di 70 m attorno alla chiesa, come nei margini medievali dell’atlante. Nessuna pianta registrata delle edizioni raggiunge l’isola: la riva resta ignota e chiesa e monastero non sono disegnati.')),
+  // The monastery precinct and the San Cristoforo disc stay land. Their shorelines are schematic, so the footprint is D.
+  'san-michele-lagoon-before-cemetery': {
+    ...revision('cannaregio', 0, 1, 'San Michele and San Cristoforo before the cemetery', 'San Michele e San Cristoforo prima del cimitero',
+      ['1500', islandHistory, cemeteryHistory, 'today'], [], bi(
+        'De’ Barbari’s 1500 woodcut draws two islands with open water between them: San Michele, with its church, tall bell tower and embanked edge, and in front of it, toward the city, San Cristoforo della Pace, with a gabled church and a fenced garden. The island’s history also places the smaller San Cristoforo to the south. The canal between them was filled in 1835–1839, and the island was reclaimed further into the twentieth century. No registered edition plan reaches the islands before 1913. The San Michele islet is the monastery’s precinct as it stands today, with the church, the two cloisters and the friars’ garden, and keeps their walls. The Cappella Emiliani, begun in 1528, stands from c. 1729. San Cristoforo is a schematic 60 m disc whose exact place is unknown. Its church and convent, cleared from 1807, are not drawn, because no source gives their plan. The rest of the modern island is lagoon.',
+        'La xilografia di de’ Barbari del 1500 disegna due isole separate da acqua aperta: San Michele, con la chiesa, l’alto campanile e la riva arginata, e davanti, verso la città, San Cristoforo della Pace, con una chiesa a capanna e un orto recintato. Anche la storia dell’isola colloca la più piccola San Cristoforo a sud. Il canale fra le due fu interrato fra il 1835 e il 1839, e l’isola fu ulteriormente bonificata fino al Novecento. Nessuna pianta registrata delle edizioni raggiunge le isole prima del 1913. L’isolotto di San Michele è il recinto attuale del monastero, con la chiesa, i due chiostri e l’orto dei frati, e ne conserva le murature. La cappella Emiliani, iniziata nel 1528, compare dal 1729 circa. San Cristoforo è un disco schematico di 60 m, di posizione esatta ignota. La chiesa e il convento, sgomberati dal 1807, non sono disegnati perché nessuna fonte ne dà la pianta. Il resto dell’isola attuale è laguna.')),
+    grades: { position: 'C', footprint: 'D', height: 'N', roof: 'N', appearance: 'C', date: 'B' },
+  },
   'santelena-parade-ground': revision('castello', 4, 5, 'Sant’Elena parade ground', 'Piazza d’armi di Sant’Elena', ['c1886', '1913']),
   'eastern-castello-before-gardens': revision('castello', 0, 1, 'Eastern Castello before the gardens', 'Castello orientale prima dei giardini', ['c1729', '1846']),
   giardini: revision('castello', 2, 5, 'Giardini waterfront', 'Fronte d’acqua dei Giardini', ['1846', '1913'], giardini),

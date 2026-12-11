@@ -1,7 +1,11 @@
 [
   {
     "id": "san-michele-cemetery-extent-before-1913",
-    "areaEditions": ["cannaregio/1846", "cannaregio/c1863", "cannaregio/c1886"],
+    "areaEditions": [
+      "cannaregio/1846",
+      "cannaregio/c1863",
+      "cannaregio/c1886"
+    ],
     "status": "source",
     "text": {
       "en": "No registered plan of 1846, c. 1863 or c. 1886 reaches San Michele, so these editions carry back the cemetery outline traced on the 1913 plan. The island was reclaimed in stages into the twentieth century and Forcellini’s layout was carried out only from 1870–71, so the earlier cemetery was probably smaller.",
@@ -10,6 +14,28 @@
     "settle": {
       "en": "A dated plan of the island between 1839 and 1886, such as the Austrian cadastre’s sheet for San Michele, Forcellini’s competition drawings of 1858 or a guidebook plan that includes the cemetery.",
       "it": "Una pianta datata dell’isola fra il 1839 e il 1886, come il foglio del catasto austriaco per San Michele, i disegni di concorso di Forcellini del 1858 o una pianta di guida che comprenda il cimitero."
-    }
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
+  },
+  {
+    "id": "san-cristoforo-della-pace-site",
+    "areaEditions": [
+      "cannaregio/1500",
+      "cannaregio/c1729"
+    ],
+    "status": "source",
+    "text": {
+      "en": "The woodcut and the island’s history put the smaller island of San Cristoforo della Pace in front of San Michele, to the south, but no dated plan locates it, gives its shoreline or shows the church and convent cleared from 1807. The atlas draws a schematic 60 m disc south-south-west of the monastery and leaves the buildings out. A city account describes the island as beside Murano, and the Orthodox enclosure (Recinto XIV) took its first burial in 1816, when only San Cristoforo was a cemetery; neither has been matched to a place on the present island.",
+      "it": "La xilografia e la storia dell’isola collocano la più piccola isola di San Cristoforo della Pace davanti a San Michele, verso sud, ma nessuna pianta datata la localizza, ne dà la riva o mostra la chiesa e il convento sgomberati dal 1807. L’atlante disegna un disco schematico di 60 m a sud-sud-ovest del monastero e omette gli edifici. Una fonte comunale descrive l’isola come accanto a Murano, e il recinto ortodosso (Recinto XIV) accolse la prima sepoltura nel 1816, quando solo San Cristoforo era cimitero; nessuno dei due indizi è stato ricondotto a un punto dell’isola attuale."
+    },
+    "settle": {
+      "en": "A dated plan of the two islands before the canal was filled in 1835–1839, such as Selva’s project drawings of 1807–1813, the Austrian cadastre’s sheet or a lagoon chart, or the location of the first burial grounds on the present island.",
+      "it": "Una pianta datata delle due isole prima dell’interramento del canale del 1835-1839, come i disegni di progetto di Selva del 1807-1813, il foglio del catasto austriaco o una carta della laguna, oppure la collocazione dei primi campi di sepoltura sull’isola attuale."
+    },
+    "notes": [
+      "research/notes/city/period-city.md"
+    ]
   }
 ]

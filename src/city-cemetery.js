@@ -7,13 +7,13 @@ export const cityCemeteryLayerId = 'city-dated-cemetery'
 export const cityCemeteryId = 'san-michele-cemetery'
 const editions = ['1846', 'c1863', 'c1886', '1913']
 
-const cemeteryHistory = addReference('san-michele-cemetery-history', 'Cimitero di San Michele (Venezia)',
+export const cemeteryHistory = addReference('san-michele-cemetery-history', 'Cimitero di San Michele (Venezia)',
   'Wikipedia · Cimitero di San Michele (Venezia)', 'https://it.wikipedia.org/wiki/Cimitero_di_San_Michele_(Venezia)', {
     title: bi('Wikipedia · San Michele cemetery, Venice', 'Wikipedia · Cimitero di San Michele (Venezia)'),
     rights: bi('Secondary account cited for the chronology. Most of its history section cites no sources.',
       'Fonte secondaria citata per la cronologia. La sezione storica in gran parte non cita fonti.'),
   })
-const islandHistory = addReference('isola-san-michele-history', 'Isola di San Michele (Italia)',
+export const islandHistory = addReference('isola-san-michele-history', 'Isola di San Michele (Italia)',
   'Wikipedia · Isola di San Michele', 'https://it.wikipedia.org/wiki/Isola_di_San_Michele_(Italia)', {
     title: bi('Wikipedia · Island of San Michele', 'Wikipedia · Isola di San Michele'),
     rights: bi('Secondary account cited for the chronology. It cites the Comune di Venezia’s photographic archive of the lagoon islands.',
