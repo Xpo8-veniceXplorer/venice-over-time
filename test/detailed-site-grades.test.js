@@ -14,14 +14,15 @@ import { churchReadings } from '../src/state.js'
 // accuracy standard in docs/citywide-3d-delivery-plan.md.
 const before900 = new Set(earlyEditions('en').filter(({ year }) => year < 900).map(({ id }) => id))
 
-// The plan's three early detailed sites and their editions.
-const earlySites = { altinum: ['421', 'c540'], torcello: earlyEditionIds, 'ducal-centre': ['c840', 'c1200', 'c1346'] }
+// The plan's three early detailed sites and their editions. c. 1000 joins the checks below once the app registers it;
+// until then the test of c. 1000 at the end reads its sites directly.
+const earlySites = { altinum: ['421', 'c540'], torcello: earlyEditionIds, 'ducal-centre': ['c840', 'c1000', 'c1200', 'c1346'] }
 
 // Early features that carry a city detailed site before 1500. Accademia, the Salute and the
 // Redentore are absent in every early edition.
 const cityFeatures = {
   'ponte-di-rialto': ({ id }) => id === 'medieval-rialto-boats' || id.startsWith('medieval-rialto-timber-'),
-  'campanile-di-san-marco': ({ id }) => id === 'ducal-campanile',
+  'campanile-di-san-marco': ({ id }) => id === 'ducal-campanile' || id === 'ducal-campanile-base',
   'san-stae': ({ id }) => id === 'medieval-san-stae',
   'ponte-delle-guglie': ({ id }) => id === 'medieval-guglie-timber',
   arsenale: ({ site }) => site === 'medieval-arsenale',
@@ -127,7 +128,9 @@ test('the eleven detailed sites have grades in all fourteen editions', () => {
   const rows = gradeRows()
   const covered = new Set(rows.flatMap(({ sites, era }) => sites.map(site => `${site}/${era}`)))
   for (const era of evidenceEditionIds) for (const site of detailedSiteIds) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)
-  for (const [site, eras] of Object.entries(earlySites)) for (const era of eras) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)
+  for (const [site, eras] of Object.entries(earlySites)) {
+    for (const era of eras.filter(id => earlyEditionIds.includes(id))) assert.ok(covered.has(`${site}/${era}`), `${site}/${era}`)
+  }
   for (const pair of ['ponte-di-rialto/c1200', 'ponte-di-rialto/c1346', 'campanile-di-san-marco/c1200', 'campanile-di-san-marco/c1346',
     'san-stae/c1346', 'ponte-delle-guglie/c1346', 'arsenale/c1200', 'arsenale/c1346']) assert.ok(covered.has(pair), pair)
   for (const row of rows) {
@@ -154,4 +157,31 @@ test('San Stae in c. 1346 is a label without a drawn form in either language', (
   for (const [locale, label] of [['en', /marks the site with a label and draws no building/], ['it', /segnala il sito con un’etichetta e non disegna alcun edificio/]]) {
     assert.match(earlyFeatureCard('medieval-san-stae', 'c1346', undefined, locale), label)
   }
+})
+
+test('at c. 1000 the ducal centre and Torcello draw footprints without height, and take no grade D', () => {
+  const era = 'c1000'
+  const seen = new Set()
+  for (const reading of churchReadings) {
+    for (const { properties } of earlySiteFeatures(era, reading).features) {
+      const sites = [...Object.keys(earlySites).filter(site => properties.site === site),
+        ...Object.entries(cityFeatures).filter(([, member]) => member(properties)).map(([site]) => site)]
+      if (!sites.length) continue
+      seen.add(properties.site)
+      const { id, kind, grades, height } = properties
+      // No source gives a height after 900, so each is a plan on the ground.
+      assert.deepEqual([kind, height], ['surface', 0], id)
+      for (const attribute of evidenceAttributes) {
+        const grade = grades[attribute]
+        assert.match(grade, /^[ABCN]$/, `${era}/${id}/${attribute}`)
+        if (grade === 'N') assert.ok(notApplicable({ id, era, kind, attribute }), `${era}/${id}/${attribute}`)
+        assert.equal(properties[attribute + '_grade'], grade, id)
+      }
+      assert.deepEqual([grades.height, grades.roof], ['N', 'N'], id)
+    }
+  }
+  assert.deepEqual([...seen].sort(), ['ducal-centre', 'torcello'])
+  const ids = earlySiteFeatures(era, 'dorigo').features.filter(({ properties }) => properties.site === 'ducal-centre').map(({ properties }) => properties.id)
+  assert.deepEqual(ids.sort(), ['ducal-campanile-base', 'ducal-castrum', 'ducal-castrum-hall', 'ducal-castrum-towers', 'ducal-first-dorigo',
+    'ducal-first-dorigo-atrium'])
 })

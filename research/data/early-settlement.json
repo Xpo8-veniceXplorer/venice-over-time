@@ -8,7 +8,8 @@
   "method": "research/notes/early/settlement-700-840.md",
   "editions": [
     "c700",
-    "c840"
+    "c840",
+    "c1000"
   ],
   "conjecturalRule": {
     "en": "Before 1500 conjectural settlement massing may show a documented settlement at grade D for footprint, height and roof, in a distinct conjectural style that can be switched off. Its position is grade C or better where a document or excavation locates the nucleus. Unlocated places are labels.",
@@ -241,6 +242,21 @@
       "title": "Meadows et al., ‘Keeping the sea out: early medieval structures at Ca’ Foscari University, Venice’, Radiocarbon (2012)",
       "url": "https://www.cambridge.org/core/journals/radiocarbon/article/keeping-the-sea-out-early-medieval-structures-at-ca-foscari-university-venice-italy/59429AB2E224C33B266885BADE535B6D",
       "access": "Cited through research/notes/early/pre1000/rialto-archaeology.md. Wattle boxes of 610–770 advancing the Grand Canal bank."
+    },
+    "early-1000-1100": {
+      "title": "c. 1000 and c. 1100 · The Orseolo city and the Contarini basilica",
+      "url": "research/notes/early/early-1000-1100.md",
+      "access": "Repository note. Pietro Tribuno’s civitas of 897 and the 300 houses burned in 976, the parishes at c. 1000, the share of houses with an upper floor in Dorigo’s deeds and the forum of 942–959."
+    },
+    "pre1000-churches": {
+      "title": "Churches, seats of power and elite houses before c. 1100",
+      "url": "research/notes/early/pre1000/churches-and-elite.md",
+      "access": "Repository note. The nineteen churches of the Rialto group at c. 1000, fourteen secure and five probable, and the generic early church."
+    },
+    "lagoon-c1000": {
+      "title": "Rivoalto archipelago at c. 1000 (generated)",
+      "url": "research/data/early-lagoon/rivoalto-archipelago-c1000.json",
+      "access": "Repository file. The made ground of c. 1000 round the places the research adds, and the discs where it puts no house before 1000."
     }
   },
   "nuclei": [
@@ -264,6 +280,13 @@
           "text": {
             "en": "Seat at Rivoalto since about 811. The towered enclosure and the palace with its upper room are the detailed site, not conjectural massing.",
             "it": "Sede a Rivoalto dall’811 circa. Il recinto turrito e il palazzo con la sala al piano superiore sono il sito di dettaglio, non volumi congetturali."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The castle of the doges, burned in 976 and repaired by Pietro I Orseolo; Otto III lodged in its eastern tower in 1001. The detailed site draws the c. 840 enclosure, towers and hall as footprints without height: no source gives a height, and after 900 a detailed site takes no grade D.",
+            "it": "Il castello dei dogi, bruciato nel 976 e restaurato da Pietro I Orseolo; Ottone III alloggiò nella sua torre orientale nel 1001. Il sito di dettaglio disegna la cinta, le torri e la sala dell’840 circa come impronte senza altezza: nessuna fonte ne dà l’altezza, e dopo il 900 un sito di dettaglio non ammette il grado D."
           }
         }
       },
@@ -350,6 +373,13 @@
           },
           "elite": 1,
           "densityMaxPerHa": 30
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Counted in the civitas of 897, which runs from the castle to Santa Maria Zobenigo.",
+            "it": "Contate nella civitas dell’897, che va dal castello a Santa Maria Zobenigo."
+          }
         }
       },
       "coordinate": [
@@ -443,6 +473,152 @@
       "area": "rivoalto"
     },
     {
+      "id": "civitas-strip",
+      "name": {
+        "en": "The civitas of Pietro Tribuno",
+        "it": "La civitas di Pietro Tribuno"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "The civitas was begun in 897.",
+            "it": "La civitas fu avviata nell’897."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "The civitas was begun in 897.",
+            "it": "La civitas fu avviata nell’897."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses in planned rows along the basin from the castle to Santa Maria Zobenigo, the strip Pietro Tribuno walled in 897, round San Marco, San Geminiano and San Moisè.",
+            "it": "Case in file pianificate lungo il bacino dal castello a Santa Maria Zobenigo, la fascia che Pietro Tribuno cinse di mura nell’897, attorno a San Marco, San Geminiano e San Moisè."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 450,
+            "range": [
+              300,
+              600
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "The synthesis value of 300–600 households at 25–40 per ha on 9–15 ha. John the Deacon counts more than 300 houses burned in 976 between the ducal chapels and Santa Maria Zobenigo, a floor for the strip.",
+              "it": "Il valore della sintesi di 300–600 nuclei familiari a 25–40 per ha su 9–15 ha. Giovanni Diacono conta più di 300 case bruciate nel 976 tra le cappelle ducali e Santa Maria Zobenigo, un minimo per la fascia."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "early-1000-1100",
+              "john-deacon"
+            ]
+          },
+          "extentHa": {
+            "value": 12,
+            "range": [
+              9,
+              15
+            ],
+            "grade": "D"
+          },
+          "densityMaxPerHa": 40,
+          "rows": true
+        }
+      },
+      "coordinate": [
+        12.34034,
+        45.43421
+      ],
+      "coordinateMethod": "Present Doge’s Palace, OpenStreetMap way 138803915, as the label anchor. Houses are placed from five anchors along the strip: the palace, the first San Marco, San Geminiano, and the San Moisè and Santa Maria Zobenigo parish cores, the west end of the wall of 897.",
+      "coordinateSourceId": "places",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 897,
+        "latest": 897,
+        "text": {
+          "en": "John the Deacon records Pietro Tribuno’s wall from the head of the rio di Castello to Santa Maria Zobenigo in 897, read here as the ducal castle’s rio, and the 300 houses burned there in 976.",
+          "it": "Giovanni Diacono registra il muro di Pietro Tribuno dal capo del rio di Castello a Santa Maria Zobenigo nell’897, qui letto come il rio del castello ducale, e le 300 case che vi bruciarono nel 976."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "early-1000-1100",
+        "lorenzoni-1992",
+        "dorigo-1995",
+        "synthesis-pre1000"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the palace",
+            "it": "il palazzo"
+          },
+          "coordinate": [
+            12.34034,
+            45.43421
+          ],
+          "sourceId": "places"
+        },
+        {
+          "name": {
+            "en": "the first San Marco",
+            "it": "il primo San Marco"
+          },
+          "coordinate": [
+            12.33984,
+            45.43456
+          ],
+          "sourceId": "places"
+        },
+        {
+          "name": {
+            "en": "the church of San Geminiano",
+            "it": "la chiesa di San Geminiano"
+          },
+          "coordinate": [
+            12.3378,
+            45.4342
+          ],
+          "sourceId": "percivaldi-2024"
+        },
+        {
+          "name": {
+            "en": "the San Moisè parish core",
+            "it": "il nucleo parrocchiale di San Moisè"
+          },
+          "coordinate": [
+            12.33617,
+            45.43309
+          ],
+          "sourceId": "medieval-edges"
+        },
+        {
+          "name": {
+            "en": "the Santa Maria Zobenigo parish core",
+            "it": "il nucleo parrocchiale di Santa Maria Zobenigo"
+          },
+          "coordinate": [
+            12.3328,
+            45.43262
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
       "id": "first-san-marco",
       "name": {
         "en": "First San Marco",
@@ -462,6 +638,13 @@
           "text": {
             "en": "Church begun by Justinian and finished by Giovanni. Its plan is disputed; see the detailed site.",
             "it": "Chiesa iniziata da Giustiniano e conclusa da Giovanni. La pianta è discussa; si veda il sito di dettaglio."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The first church as repaired after the fire of 976, with its atrium. The detailed site draws each plan reading as a footprint without height.",
+            "it": "La prima chiesa restaurata dopo l’incendio del 976, con il suo atrio. Il sito di dettaglio disegna ogni lettura della pianta come impronta senza altezza."
           }
         }
       },
@@ -519,6 +702,13 @@
           "text": {
             "en": "Attested only from the 10th century; burned in 976. Optional.",
             "it": "Attestato solo dal X secolo; bruciato nel 976. Facoltativo."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Burned in 976 with San Marco and repaired. Drawn as a generic early church beside the basilica, in early-rivoalto.json.",
+            "it": "Bruciata nel 976 con San Marco e restaurata. Disegnata come chiesa altomedievale tipo accanto alla basilica, in early-rivoalto.json."
           }
         }
       },
@@ -592,6 +782,13 @@
           "text": {
             "en": "Its houses are counted in the ducal core.",
             "it": "Le sue case sono contate nel nucleo ducale."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Its houses are counted in the civitas.",
+            "it": "Le sue case sono contate nella civitas."
           }
         }
       },
@@ -684,6 +881,44 @@
             "grade": "D"
           },
           "elite": 1
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The monastery of San Zaccaria with the houses of its dependants round it, a separate hamlet east of the castle.",
+            "it": "Il monastero di San Zaccaria con le case dei suoi dipendenti attorno, un abitato distinto a est del castello."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The c. 1000 note keeps San Zaccaria apart from the civitas, among the eastern hamlets.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La nota sul 1000 circa tiene San Zaccaria distinta dalla civitas, tra gli abitati orientali."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography",
+              "early-1000-1100"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "radiusM": 80,
+          "radiusReason": {
+            "en": "The hamlet grew from a nucleus of c. 840 located within 60 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+            "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 60 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+          }
         }
       },
       "coordinate": [
@@ -791,6 +1026,68 @@
             "grade": "D"
           },
           "elite": 1
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Lorenzo and San Severo, on the ground the reclamations of 864–887 joined to them.",
+            "it": "Case attorno a San Lorenzo e a San Severo, sul terreno che le bonifiche dell’864–887 vi unirono."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 70,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. San Severo, 120 m to the south-west, shares the hamlet.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. San Severo, 120 m a sud-ovest, fa parte dello stesso abitato."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography",
+              "early-1000-1100"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "anchors": [
+            {
+              "name": {
+                "en": "the church of San Lorenzo",
+                "it": "la chiesa di San Lorenzo"
+              },
+              "coordinate": [
+                12.345497,
+                45.437292
+              ],
+              "sourceId": "itwiki-san-lorenzo"
+            },
+            {
+              "name": {
+                "en": "the church of San Severo",
+                "it": "la chiesa di San Severo"
+              },
+              "coordinate": [
+                12.34359,
+                45.43619
+              ],
+              "sourceId": "early-rivoalto"
+            }
+          ],
+          "radiusM": 80,
+          "radiusReason": {
+            "en": "The hamlet grew from a nucleus of c. 840 located within 50 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+            "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 50 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+          }
         }
       },
       "coordinate": [
@@ -912,6 +1209,39 @@
             "grade": "D"
           },
           "elite": 1
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The bishop’s seat with Orso’s cathedral and the castle; the pacts of 983 count Olivolo with Rialto.",
+            "it": "La sede del vescovo con la cattedrale di Orso e il castello; i patti del 983 contano Olivolo con Rialto."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 120,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The written record gives Olivolo 60–150 households; the hamlet takes the middle of the synthesis range.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. Le fonti scritte danno a Olivolo 60–150 nuclei familiari; l’abitato prende il valore medio dell’intervallo della sintesi."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography",
+              "early-1000-1100"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
         }
       },
       "coordinate": [
@@ -1019,6 +1349,43 @@
             ],
             "grade": "D"
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the reclaimed bank at Ca’ Foscari, grown from the cluster of c. 840.",
+            "it": "Case sulla riva bonificata di Ca’ Foscari, cresciute dal gruppo dell’840 circa."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 45,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "radiusM": 80,
+          "radiusReason": {
+            "en": "The hamlet grew from a nucleus of c. 840 located within 40 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+            "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 40 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+          }
         }
       },
       "coordinate": [
@@ -1124,6 +1491,43 @@
             ],
             "grade": "D"
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the reclaimed bank at San Giovanni Grisostomo, grown from the cluster of c. 840.",
+            "it": "Case sulla riva bonificata di San Giovanni Grisostomo, cresciute dal gruppo dell’840 circa."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 70,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "radiusM": 80,
+          "radiusReason": {
+            "en": "The hamlet grew from a nucleus of c. 840 located within 50 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+            "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 50 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
+          }
         }
       },
       "coordinate": [
@@ -1203,6 +1607,13 @@
           "text": {
             "en": "Reclaimed ground. Its houses are counted in the ducal core, whose anchors include the San Moisè parish core.",
             "it": "Terreno bonificato. Le sue case sono contate nel nucleo ducale, che ha tra i suoi riferimenti il nucleo parrocchiale di San Moisè."
+          }
+        },
+        "c1000": {
+          "state": "land",
+          "text": {
+            "en": "Reclaimed ground. Its houses are counted in the civitas.",
+            "it": "Terreno bonificato. Le sue case sono contate nella civitas."
           }
         }
       },
@@ -1294,6 +1705,43 @@
               1.7
             ],
             "grade": "D"
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the rise by the Grand Canal at Ca’ Vendramin, grown from the cluster of c. 840.",
+            "it": "Case sul rilievo lungo il Canal Grande a Ca’ Vendramin, cresciute dal gruppo dell’840 circa."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 65,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "radiusM": 80,
+          "radiusReason": {
+            "en": "The hamlet grew from a nucleus of c. 840 located within 30 m; at c. 1000 its centre is located within 80 m, as for the new church hamlets.",
+            "it": "L’abitato è cresciuto da un nucleo dell’840 circa localizzato entro 30 m; intorno al 1000 il suo centro è localizzato entro 80 m, come per i nuovi abitati attorno alle chiese."
           }
         }
       },
@@ -1388,6 +1836,63 @@
             "grade": "D"
           },
           "elite": 1
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the left-bank rise from San Bartolomeo to San Salvador, round the forum of 942–959, which stays open ground.",
+            "it": "Case sul rilievo della riva sinistra da San Bartolomeo a San Salvador, attorno al foro del 942–959, che resta terreno aperto."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. San Zulian, which the c. 840 nucleus took in, has a hamlet of its own at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. San Zulian, che il nucleo dell’840 circa comprendeva, ha intorno al 1000 un abitato proprio."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography",
+              "early-1000-1100"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          },
+          "anchors": [
+            {
+              "name": {
+                "en": "the San Bartolomeo parish core",
+                "it": "il nucleo parrocchiale di San Bartolomeo"
+              },
+              "coordinate": [
+                12.33646,
+                45.43755
+              ],
+              "sourceId": "medieval-edges"
+            },
+            {
+              "name": {
+                "en": "the San Salvador parish core",
+                "it": "il nucleo parrocchiale di San Salvador"
+              },
+              "coordinate": [
+                12.33655,
+                45.43669
+              ],
+              "sourceId": "medieval-edges"
+            }
+          ]
         }
       },
       "coordinate": [
@@ -1503,6 +2008,38 @@
             "grade": "D"
           },
           "elite": 1
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the firm ground of the bend at San Polo and Sant’Agostin, grown from the nucleus of c. 840.",
+            "it": "Case sul terreno solido dell’ansa a San Polo e Sant’Agostin, cresciute dal nucleo dell’840 circa."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 100,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
         }
       },
       "coordinate": [
@@ -1604,6 +2141,39 @@
             ],
             "grade": "D"
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santi Apostoli, a probable church by c. 1000 at the north end of the forum.",
+            "it": "Case attorno ai Santi Apostoli, chiesa probabile intorno al 1000 all’estremità settentrionale del foro."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography",
+              "pre1000-churches"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
         }
       },
       "coordinate": [
@@ -1649,6 +2219,838 @@
       ]
     },
     {
+      "id": "san-zulian",
+      "name": {
+        "en": "San Zulian",
+        "it": "San Zulian"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Zulian, where Patriarch Peter lodged for a year about 876, north of the civitas.",
+            "it": "Case attorno a San Zulian, dove il patriarca Pietro alloggiò per un anno intorno all’876, a nord della civitas."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 70,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.33864,
+        45.43581
+      ],
+      "coordinateMethod": "San Zulian parish core in medieval-edges.json.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 876,
+        "latest": 876,
+        "text": {
+          "en": "John the Deacon: Patriarch Peter lodged a year in the church, c. 876.",
+          "it": "Giovanni Diacono: il patriarca Pietro alloggiò un anno nella chiesa, intorno all’876."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "pre1000-churches",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Zulian parish core",
+            "it": "il nucleo parrocchiale di San Zulian"
+          },
+          "coordinate": [
+            12.33864,
+            45.43581
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "santa-maria-formosa",
+      "name": {
+        "en": "Santa Maria Formosa",
+        "it": "Santa Maria Formosa"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santa Maria Formosa and on the ground reclaimed east of it “contra orientem” under the doges of 864–887.",
+            "it": "Case attorno a Santa Maria Formosa e sul terreno bonificato a est «contra orientem» sotto i dogi dell’864–887."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 100,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the eastern reclamations at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge le bonifiche orientali intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.34104,
+        45.43703
+      ],
+      "coordinateMethod": "Santa Maria Formosa parish core in medieval-edges.json, and the made ground east of it that rivoalto-archipelago-c1000.json draws for the reclamations “contra orientem”.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": 864,
+        "latest": 887,
+        "text": {
+          "en": "John the Deacon: the doge allowed the people of Rialto to cultivate the marshes and build houses “contra orientem” (864–887). Santa Maria Formosa is a probable church at c. 1000.",
+          "it": "Giovanni Diacono: il doge consentì agli abitanti di Rialto di coltivare le paludi e costruire case «contra orientem» (864–887). Santa Maria Formosa è una chiesa probabile intorno al 1000."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "pre1000-island-geography",
+        "pre1000-churches",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the Santa Maria Formosa parish core",
+            "it": "il nucleo parrocchiale di Santa Maria Formosa"
+          },
+          "coordinate": [
+            12.34104,
+            45.43703
+          ],
+          "sourceId": "medieval-edges"
+        },
+        {
+          "name": {
+            "en": "the reclamation east of Santa Maria Formosa",
+            "it": "la bonifica a est di Santa Maria Formosa"
+          },
+          "coordinate": [
+            12.3434,
+            45.4374
+          ],
+          "sourceId": "pre1000-island-geography"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "sant-antonin",
+      "name": {
+        "en": "The eastern reclamations at Sant’Antonin and San Martino",
+        "it": "Le bonifiche orientali a Sant’Antonin e San Martino"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the ground reclaimed “contra orientem” between San Lorenzo, the Bragora and the Olivolo channel.",
+            "it": "Case sul terreno bonificato «contra orientem» tra San Lorenzo, la Bragora e il canale di Olivolo."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the eastern reclamations at c. 1000. No church there is secure before 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge le bonifiche orientali intorno al 1000. Nessuna chiesa vi è certa prima del 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.3463,
+        45.4358
+      ],
+      "coordinateMethod": "The made ground that rivoalto-archipelago-c1000.json draws at Sant’Antonin and San Martino for the reclamations “contra orientem” of island-geography.md.",
+      "coordinateSourceId": "pre1000-island-geography",
+      "radiusM": 100,
+      "firstSecureDate": {
+        "earliest": 864,
+        "latest": 887,
+        "text": {
+          "en": "John the Deacon: the doge allowed the people of Rialto to cultivate the marshes and build houses “contra orientem” (864–887).",
+          "it": "Giovanni Diacono: il doge consentì agli abitanti di Rialto di coltivare le paludi e costruire case «contra orientem» (864–887)."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "pre1000-island-geography",
+        "lagoon-c1000"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the reclamation at Sant’Antonin",
+            "it": "la bonifica di Sant’Antonin"
+          },
+          "coordinate": [
+            12.3463,
+            45.4358
+          ],
+          "sourceId": "pre1000-island-geography"
+        },
+        {
+          "name": {
+            "en": "the reclamation at San Martino",
+            "it": "la bonifica di San Martino"
+          },
+          "coordinate": [
+            12.3482,
+            45.4345
+          ],
+          "sourceId": "pre1000-island-geography"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "east-dorsoduro",
+      "name": {
+        "en": "Eastern Dorsoduro",
+        "it": "Dorsoduro orientale"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the eastern Dorsoduro along the Giudecca canal, by San Gregorio, at the end of the chain of 897.",
+            "it": "Case nel Dorsoduro orientale lungo il canale della Giudecca, presso San Gregorio, al capo della catena dell’897."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds eastern Dorsoduro at c. 1000; the west stays empty.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge il Dorsoduro orientale intorno al 1000; la parte occidentale resta vuota."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.33396,
+        45.43067
+      ],
+      "coordinateMethod": "San Gregorio parish core in medieval-edges.json, and the middle of the strip of made ground that rivoalto-archipelago-c1000.json draws along the Giudecca canal.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 100,
+      "firstSecureDate": {
+        "earliest": 864,
+        "latest": 887,
+        "text": {
+          "en": "John the Deacon: the island called Dorsoduro “consulente illo, composita fuerat” under Doge Orso I (864–881).",
+          "it": "Giovanni Diacono: l’isola detta Dorsoduro «consulente illo, composita fuerat» sotto il doge Orso I (864–881)."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "pre1000-island-geography",
+        "lagoon-c1000",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "B",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the church of San Gregorio",
+            "it": "la chiesa di San Gregorio"
+          },
+          "coordinate": [
+            12.33396,
+            45.43067
+          ],
+          "sourceId": "medieval-edges"
+        },
+        {
+          "name": {
+            "en": "the made ground of eastern Dorsoduro",
+            "it": "il terreno di riporto del Dorsoduro orientale"
+          },
+          "coordinate": [
+            12.3297,
+            45.4291
+          ],
+          "sourceId": "pre1000-island-geography"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "rialto-nova",
+      "name": {
+        "en": "Rialto Nova and San Silvestro",
+        "it": "Rialto Nova e San Silvestro"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the small Rialto island round San Giovanni Elemosinario and at San Silvestro, across the Grand Canal from the forum.",
+            "it": "Case sulla piccola isola di Rialto attorno a San Giovanni Elemosinario e a San Silvestro, di fronte al foro oltre il Canal Grande."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the Rialto Nova island at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge l’isola di Rialto Nova intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.334528,
+        45.438694
+      ],
+      "coordinateMethod": "The San Giovanni Elemosinario locator of early-1000-1100.json, where rivoalto-archipelago-c1000.json draws made ground, and the San Silvestro parish core in medieval-edges.json.",
+      "coordinateSourceId": "pre1000-island-geography",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": 878,
+        "latest": 884,
+        "text": {
+          "en": "John the Deacon: Victor, priest of San Silvestro, became patriarch about 878. San Giovanni Elemosinario is first recorded in 1051.",
+          "it": "Giovanni Diacono: Vittore, prete di San Silvestro, divenne patriarca intorno all’878. San Giovanni Elemosinario compare per la prima volta nel 1051."
+        }
+      },
+      "sourceIds": [
+        "john-deacon",
+        "pre1000-island-geography",
+        "pre1000-churches",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the made ground round San Giovanni Elemosinario",
+            "it": "il terreno di riporto attorno a San Giovanni Elemosinario"
+          },
+          "coordinate": [
+            12.334528,
+            45.438694
+          ],
+          "sourceId": "pre1000-island-geography"
+        },
+        {
+          "name": {
+            "en": "the San Silvestro parish core",
+            "it": "il nucleo parrocchiale di San Silvestro"
+          },
+          "coordinate": [
+            12.3334,
+            45.43743
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "upper-bend",
+      "name": {
+        "en": "The upper bend at San Cassiano",
+        "it": "L’ansa superiore a San Cassiano"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses in the upper bend of the Grand Canal between San Cassiano and Santa Maria Mater Domini.",
+            "it": "Case nell’ansa superiore del Canal Grande tra San Cassiano e Santa Maria Mater Domini."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 100,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds the upper bend at c. 1000. Neither church is secure before 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge l’ansa superiore intorno al 1000. Nessuna delle due chiese è certa prima del 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.33214,
+        45.43971
+      ],
+      "coordinateMethod": "San Cassiano and Santa Maria Mater Domini parish cores in medieval-edges.json, the upper bend of island-geography.md.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Inferred from the island pattern of c. 1000; both churches are first recorded when they burned in 1105.",
+          "it": "Dedotto dal disegno delle isole intorno al 1000; entrambe le chiese compaiono per la prima volta nell’incendio del 1105."
+        }
+      },
+      "sourceIds": [
+        "pre1000-island-geography",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Cassiano parish core",
+            "it": "il nucleo parrocchiale di San Cassiano"
+          },
+          "coordinate": [
+            12.33214,
+            45.43971
+          ],
+          "sourceId": "medieval-edges"
+        },
+        {
+          "name": {
+            "en": "the Santa Maria Mater Domini parish core",
+            "it": "il nucleo parrocchiale di Santa Maria Mater Domini"
+          },
+          "coordinate": [
+            12.33034,
+            45.44005
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "san-giacomo-dall-orio",
+      "name": {
+        "en": "Luprio round San Giacomo dall’Orio",
+        "it": "Luprio attorno a San Giacomo dall’Orio"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses on the mounds of Luprio round San Giacomo dall’Orio, the other half of the Rialto group, still cut off from Dorsoduro by a wide marsh.",
+            "it": "Case sui dossi di Luprio attorno a San Giacomo dall’Orio, l’altra metà del gruppo di Rialto, ancora separata da Dorsoduro da una vasta barena."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 80,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000. The island geography adds Luprio round San Giacomo dall’Orio at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000. La geografia delle isole aggiunge Luprio attorno a San Giacomo dall’Orio intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.32742,
+        45.44012
+      ],
+      "coordinateMethod": "San Giacomo dall’Orio parish core in medieval-edges.json, where island-geography.md puts Luprio’s ground at c. 1000.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 80,
+      "firstSecureDate": {
+        "earliest": null,
+        "latest": null,
+        "text": {
+          "en": "Luprio is named in the Rialto group (Castagnetti); the church is first recorded in 1225.",
+          "it": "Luprio è nominata nel gruppo di Rialto (Castagnetti); la chiesa compare per la prima volta nel 1225."
+        }
+      },
+      "sourceIds": [
+        "castagnetti-1992",
+        "pre1000-island-geography",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Giacomo dall’Orio parish core",
+            "it": "il nucleo parrocchiale di San Giacomo dall’Orio"
+          },
+          "coordinate": [
+            12.32742,
+            45.44012
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
+      "id": "san-zan-degola",
+      "name": {
+        "en": "San Zan Degolà",
+        "it": "San Zan Degolà"
+      },
+      "kind": "house-cluster",
+      "editions": {
+        "c700": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c840": {
+          "state": "absent",
+          "text": {
+            "en": "Not settled before the reclamations and churches the research dates by c. 1000.",
+            "it": "Non abitato prima delle bonifiche e delle chiese che la ricerca data entro il 1000 circa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round San Zan Degolà, a probable church by c. 1000, north of Luprio.",
+            "it": "Case attorno a San Zan Degolà, chiesa probabile intorno al 1000, a nord di Luprio."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 55,
+            "range": [
+              40,
+              120
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "One of the 15–25 church hamlets of 40–120 households on 2–5 ha (12–25 per ha) that the synthesis gives the Rialto group at c. 1000.",
+              "it": "Uno dei 15–25 abitati attorno a una chiesa, di 40–120 nuclei familiari su 2–5 ha (12–25 per ha), che la sintesi assegna al gruppo di Rialto intorno al 1000."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-island-geography"
+            ]
+          },
+          "extentHa": {
+            "value": 3.5,
+            "range": [
+              2,
+              5
+            ],
+            "grade": "D"
+          }
+        }
+      },
+      "coordinate": [
+        12.3279,
+        45.4416
+      ],
+      "coordinateMethod": "San Zan Degolà parish core in medieval-edges.json.",
+      "coordinateSourceId": "medieval-edges",
+      "radiusM": 60,
+      "firstSecureDate": {
+        "earliest": 1007,
+        "latest": 1007,
+        "text": {
+          "en": "Records from 1007, read only through secondary works.",
+          "it": "Documenti dal 1007, letti solo attraverso opere secondarie."
+        }
+      },
+      "sourceIds": [
+        "pre1000-churches",
+        "medieval-edges"
+      ],
+      "grades": {
+        "position": "C",
+        "date": "C",
+        "footprint": "D",
+        "height": "D",
+        "roof": "D"
+      },
+      "anchors": [
+        {
+          "name": {
+            "en": "the San Zan Degolà parish core",
+            "it": "il nucleo parrocchiale di San Zan Degolà"
+          },
+          "coordinate": [
+            12.3279,
+            45.4416
+          ],
+          "sourceId": "medieval-edges"
+        }
+      ],
+      "area": "rivoalto"
+    },
+    {
       "id": "san-giorgio-maggiore",
       "name": {
         "en": "San Giorgio Maggiore",
@@ -1668,6 +3070,13 @@
           "text": {
             "en": "A monasterium beati Georgii appears in 819; its identification with the island is contested.",
             "it": "Un monasterium beati Georgii compare nell’819; l’identificazione con l’isola è discussa."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "A Benedictine monastery from 982, with a vineyard, marsh, a lake and mills. Its church is drawn as a generic early church; the monks’ island has no conjectural houses.",
+            "it": "Monastero benedettino dal 982, con una vigna, barene, un lago e mulini. La chiesa è disegnata come chiesa altomedievale tipo; l’isola dei monaci non ha case congetturali."
           }
         }
       },
@@ -1715,6 +3124,13 @@
             "en": "Island group absorbed by Rialto with Olivolo. Not located.",
             "it": "Gruppo insulare assorbito da Rialto insieme a Olivolo. Non localizzato."
           }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "Tithe payers of Gemine are listed c. 1000. Still not located closely enough for massing.",
+            "it": "Intorno al 1000 sono elencati contribuenti delle decime di Gemine. Non è ancora localizzata abbastanza per i volumi."
+          }
         }
       },
       "coordinate": null,
@@ -1758,6 +3174,13 @@
           "text": {
             "en": "The other half of the Rialto group, across the Grand Canal in its bend. Not located.",
             "it": "L’altra metà del gruppo realtino, oltre il Canal Grande nella sua ansa. Non localizzata."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Drawn as the hamlet round San Giacomo dall’Orio, where the island geography puts Luprio’s ground at c. 1000.",
+            "it": "Disegnata come abitato attorno a San Giacomo dall’Orio, dove la geografia delle isole colloca il terreno di Luprio intorno al 1000."
           }
         }
       },
@@ -1803,6 +3226,13 @@
             "en": "Reclaimed only c. 850–875 by John the Deacon’s account.",
             "it": "Bonificato solo nell’850–875 circa secondo Giovanni diacono."
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Its eastern part, by San Gregorio along the Giudecca canal, is drawn as a hamlet. The west stays empty until the fills of the 13th century.",
+            "it": "La parte orientale, presso San Gregorio lungo il canale della Giudecca, è disegnata come abitato. La parte occidentale resta vuota fino alle colmate del XIII secolo."
+          }
         }
       },
       "coordinate": null,
@@ -1847,6 +3277,13 @@
             "en": "Named among the colonised areas. Not located.",
             "it": "Indicato tra le aree colonizzate. Non localizzato."
           }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "Named among the colonised areas. Not located.",
+            "it": "Nominata tra le aree colonizzate. Non localizzata."
+          }
         }
       },
       "coordinate": null,
@@ -1890,6 +3327,13 @@
             "en": "No source read places settlement here before the 12th century.",
             "it": "Nessuna fonte letta colloca qui un insediamento prima del XII secolo."
           }
+        },
+        "c1000": {
+          "state": "absent",
+          "text": {
+            "en": "No source read places settlement here before the 12th century.",
+            "it": "Nessuna fonte letta vi colloca un insediamento prima del XII secolo."
+          }
         }
       },
       "coordinate": null,
@@ -1932,6 +3376,13 @@
           "text": {
             "en": "Monastery on the mainland edge; chapel given in 819, works unfinished in [829]. It lies west of the terrain of the scene, so it is an edge label.",
             "it": "Monastero sul margine di terraferma; cappella donata nell’819, lavori incompiuti nel [829]. Si trova a ovest del terreno della scena, perciò è un’etichetta di bordo."
+          }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "The ducal monastery on the mainland edge, where 10th-century doges were buried. West of the terrain of the scene, so an edge label.",
+            "it": "Il monastero ducale sul margine di terraferma, dove furono sepolti dogi del X secolo. A ovest del terreno della scena, perciò un’etichetta sul bordo."
           }
         }
       },
@@ -1980,6 +3431,13 @@
           "text": {
             "en": "Monks of San Servolo in the donation of 819. Their house on the island is not located.",
             "it": "Monaci di San Servolo nella donazione dell’819. La loro sede sull’isola non è localizzata."
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The monastery church is drawn as at c. 840; Otto III landed there in 1001. No houses.",
+            "it": "La chiesa del monastero è disegnata come nell’840 circa; Ottone III vi sbarcò nel 1001. Nessuna casa."
           }
         }
       },
@@ -2083,6 +3541,40 @@
           },
           "elite": 1,
           "densityMaxPerHa": 25
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses in courts round cistern-wells on the raised clay of the settled zone, on both banks of the canal.",
+            "it": "Case in corti attorno a pozzi-cisterna sull’argilla rialzata della zona abitata, su entrambe le rive del canale."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 160,
+            "range": [
+              120,
+              200
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "The synthesis value of 120–200 houses for Torcello at c. 1000. Its 200–300 with Mazzorbo and Burano is not drawn: the c. 1000 terrain draws no firm ground on either island, so Torcello alone takes its middle value.",
+              "it": "Il valore della sintesi di 120–200 case per Torcello intorno al 1000. I 200–300 con Mazzorbo e Burano non sono disegnati: il terreno del 1000 circa non disegna terreno solido su nessuna delle due isole, perciò Torcello da sola prende il valore medio."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-northern-lagoon",
+              "torcello-scavata-2"
+            ]
+          },
+          "extentHa": {
+            "value": 7,
+            "range": [
+              6,
+              10
+            ],
+            "grade": "D"
+          },
+          "densityMaxPerHa": 35
         }
       },
       "coordinate": [
@@ -2173,6 +3665,13 @@
             "en": "Episcopal church and baptistery, drawn by the detailed site, not conjectural massing.",
             "it": "Chiesa episcopale e battistero, disegnati dal sito di dettaglio, non come volumi congetturali."
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "The 9th-century church before the rebuilding of 1008, drawn by the detailed site as a footprint without height.",
+            "it": "La chiesa del IX secolo prima della ricostruzione del 1008, disegnata dal sito di dettaglio come impronta senza altezza."
+          }
         }
       },
       "detailedSite": {
@@ -2251,6 +3750,39 @@
             "range": [
               2,
               4
+            ],
+            "grade": "D"
+          }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Houses round Santa Maria, whose pievano is named in 999, and the ex Conterie reclamation. The terrain draws no bank near the church, so the houses stand in rows inland, without landings.",
+            "it": "Case attorno a Santa Maria, il cui pievano è nominato nel 999, e alla bonifica dell’ex Conterie. Il terreno non disegna rive vicino alla chiesa, perciò le case sorgono in file all’interno, senza approdi."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 105,
+            "range": [
+              60,
+              150
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "The synthesis value of 60–150 houses at c. 1000: tithe payers under Memmo and Orseolo, the pieve of 999 and a large island group.",
+              "it": "Il valore della sintesi di 60–150 case intorno al 1000: contribuenti delle decime sotto Memmo e Orseolo, la pieve del 999 e un vasto gruppo di isole."
+            },
+            "sourceIds": [
+              "synthesis-pre1000",
+              "pre1000-northern-lagoon",
+              "itwiki-murano-duomo"
+            ]
+          },
+          "extentHa": {
+            "value": 6,
+            "range": [
+              4,
+              9
             ],
             "grade": "D"
           }
@@ -2333,6 +3865,13 @@
             "en": "Named in the 840 pact. The northern-lagoon note allows an optional cluster of 10–30 houses; with one map for each edition it is not drawn, so Burano stays a label.",
             "it": "Nominata nel patto dell’840. La nota sulla laguna nord ammette un gruppo facoltativo di 10–30 case; con una sola mappa per edizione non è disegnato, perciò Burano resta un’etichetta."
           }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "Tithe payers under Orseolo. The c. 1000 terrain draws no firm ground on the island, so Burano stays a label.",
+            "it": "Contribuenti delle decime sotto Orseolo. Il terreno del 1000 circa non disegna terreno solido sull’isola, perciò Burano resta un’etichetta."
+          }
         }
       },
       "coordinate": [
@@ -2381,6 +3920,13 @@
           "text": {
             "en": "Not in the 840 pact.",
             "it": "Assente dal patto dell’840."
+          }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "The Capello family acts here from 960. The c. 1000 terrain draws no firm ground on the island, so Mazzorbo is a label.",
+            "it": "La famiglia Capello vi agisce dal 960. Il terreno del 1000 circa non disegna terreno solido sull’isola, perciò Mazzorbo è un’etichetta."
           }
         }
       },
@@ -2455,6 +4001,37 @@
             ],
             "grade": "D"
           }
+        },
+        "c1000": {
+          "state": "present",
+          "text": {
+            "en": "Tithe payers under Orseolo; the parish church islet with house groups, mills and fish ponds.",
+            "it": "Contribuenti delle decime sotto Orseolo; l’isolotto della chiesa parrocchiale con gruppi di case, mulini e peschiere."
+          },
+          "massing": "default-on",
+          "households": {
+            "value": 25,
+            "range": [
+              10,
+              40
+            ],
+            "grade": "D",
+            "basis": {
+              "en": "The northern-lagoon value of 10–40 houses at c. 1000.",
+              "it": "Il valore per la laguna nord di 10–40 case intorno al 1000."
+            },
+            "sourceIds": [
+              "pre1000-northern-lagoon"
+            ]
+          },
+          "extentHa": {
+            "value": 1.4,
+            "range": [
+              1,
+              2
+            ],
+            "grade": "D"
+          }
         }
       },
       "coordinate": [
@@ -2521,6 +4098,13 @@
             "en": "Former seat, burned c. 829. Not located.",
             "it": "Antica sede, incendiata intorno all’829. Non localizzata."
           }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "Inhabited, not located.",
+            "it": "Abitata, non localizzata."
+          }
         }
       },
       "coordinate": null,
@@ -2563,6 +4147,13 @@
           "text": {
             "en": "Dorigo cites 9th-century land grants here.",
             "it": "Dorigo cita assegnazioni di terre del IX secolo."
+          }
+        },
+        "c1000": {
+          "state": "label",
+          "text": {
+            "en": "Its fishing waters were leased in 996.",
+            "it": "Le sue acque da pesca furono date in concessione nel 996."
           }
         }
       },
@@ -3220,6 +4811,444 @@
       },
       "largeBuilding": null
     },
+    "c1000": {
+      "method": "research/notes/early/settlement-1000.md",
+      "title": {
+        "en": "Settlement at Rivoalto and in the lagoon, c. 1000",
+        "it": "Insediamenti a Rivoalto e in laguna, 1000 circa"
+      },
+      "archipelagoHouseholds": {
+        "value": 1800,
+        "range": [
+          1200,
+          2400
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "About 1,800 households (1,200–2,400), the comparanda’s working value. The written record gives 1,600–4,000; the comparanda favour its lower half, since 20,000 people would rank Venice with Naples and nothing read supports that.",
+          "it": "Circa 1.800 nuclei familiari (1.200–2.400), il valore di lavoro dei confronti. Le fonti scritte danno 1.600–4.000; i confronti ne preferiscono la metà inferiore, perché 20.000 abitanti porrebbero Venezia accanto a Napoli e nulla di quanto letto lo sostiene."
+        },
+        "sourceIds": [
+          "synthesis-pre1000"
+        ]
+      },
+      "buildingsPerHousehold": {
+        "value": 2,
+        "range": [
+          1.5,
+          2.5
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "A main house and a shed or dependant’s house for each household, as at c. 840: the synthesis keeps 1.5–2.5 roofed buildings for each household at c. 1000.",
+          "it": "Una casa principale e una tettoia o casa di dipendenti per ogni nucleo familiare, come nell’840 circa: la sintesi mantiene 1,5–2,5 edifici coperti per nucleo familiare intorno al 1000."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses"
+        ]
+      },
+      "elite": {
+        "where": "a share of the households of every nucleus, spread among them",
+        "sharePct": {
+          "value": 7.5,
+          "range": [
+            5,
+            10
+          ]
+        },
+        "footprintM": [
+          5,
+          9
+        ],
+        "storeys": 2,
+        "eavesM": [
+          4.5,
+          5.5
+        ],
+        "drawnEavesM": 5,
+        "roof": "shingle",
+        "grade": {
+          "form": "C",
+          "share": "D",
+          "eaves": "D"
+        },
+        "reason": {
+          "en": "A two-level house of 9 × 5 m with an upper floor, as the Torcello Area 1000 house, for 7.5% of the households (5–10%), spread through each nucleus and roofed with shingle. Dorigo finds an upper floor in 4 of 57 deeds before 1100: a few two-storey domus maiores among many single-storey timber houses. The eaves are drawn at 5.0 m (4.5–5.5), the synthesis value, which pairs with its single-storey eaves of 2.0–2.8 m; the 5.0–6.5 m of the c. 1000 note pairs with single-storey eaves of 2.5–3.2 m that the synthesis replaced.",
+          "it": "Una casa su due livelli di 9 × 5 m con un piano superiore, come la casa dell’Area 1000 di Torcello, per il 7,5% dei nuclei familiari (5–10%), distribuita in ogni nucleo e coperta di scandole. Dorigo trova un piano superiore in 4 atti su 57 anteriori al 1100: poche domus maiores a due piani tra molte case lignee a un piano. La gronda è disegnata a 5,0 m (4,5–5,5), il valore della sintesi, coerente con le sue gronde a un piano di 2,0–2,8 m; i 5,0–6,5 m della nota sul 1000 circa vanno con gronde a un piano di 2,5–3,2 m che la sintesi ha sostituito."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses",
+          "early-1000-1100",
+          "dorigo-1995",
+          "torcello-scavata-2"
+        ]
+      },
+      "frontageM": {
+        "value": 9,
+        "range": [
+          8,
+          10
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "8–10 m of bank for each house in the church hamlets, as at c. 840; the synthesis gives the tighter 6–8 m only for the civitas.",
+          "it": "8–10 m di riva per ogni casa negli abitati attorno alle chiese, come nell’840 circa; la sintesi dà i 6–8 m più stretti solo per la civitas."
+        },
+        "sourceIds": [
+          "synthesis-pre1000"
+        ]
+      },
+      "plannedRows": {
+        "frontageM": {
+          "value": 7,
+          "range": [
+            6,
+            8
+          ]
+        },
+        "setbacksM": [
+          2,
+          13,
+          26,
+          37
+        ],
+        "periodM": 48,
+        "densityInRowPerHa": {
+          "value": 60,
+          "range": [
+            50,
+            100
+          ]
+        },
+        "grade": "D",
+        "reason": {
+          "en": "In the civitas the houses stand in planned rows, 7 m of bank a house (6–8 m): two rows back to back, a lane of 3 m, two more rows, and so on inland, so a row holds about 60 households per ha (50–100), as the synthesis gives for planned rows and York’s rows show.",
+          "it": "Nella civitas le case sorgono in file pianificate, 7 m di riva per casa (6–8 m): due file schiena contro schiena, una calle di 3 m, altre due file, e così via verso l’interno, così che una fila accoglie circa 60 nuclei familiari per ha (50–100), come indica la sintesi per le file pianificate e mostrano le file di York."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses"
+        ]
+      },
+      "densityPerHa": {
+        "value": 18.5,
+        "range": [
+          12,
+          25
+        ],
+        "civitas": {
+          "value": 32.5,
+          "range": [
+            25,
+            40
+          ]
+        },
+        "grade": "D",
+        "reason": {
+          "en": "Across a nucleus, gardens and yards included: the civitas 25–40 per ha, the church hamlets 12–25, Torcello 20–35 per ha of settled ground.",
+          "it": "Sull’intero nucleo, orti e corti compresi: la civitas 25–40 per ha, gli abitati attorno alle chiese 12–25, Torcello 20–35 per ha di area abitata."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-northern-lagoon"
+        ]
+      },
+      "nucleusExtentHa": {
+        "civitas": [
+          9,
+          15
+        ],
+        "hamlets": [
+          2,
+          5
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The civitas covers 9–15 ha, a strip about 600 m long and 150–250 m deep; a church hamlet covers 2–5 ha.",
+          "it": "La civitas copre 9–15 ha, una fascia lunga circa 600 m e profonda 150–250 m; un abitato attorno a una chiesa copre 2–5 ha."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "early-1000-1100"
+        ]
+      },
+      "roofedSharePct": {
+        "civitas": [
+          17,
+          45
+        ],
+        "hamlets": [
+          8,
+          28
+        ],
+        "grade": "D",
+        "sourceIds": [
+          "synthesis-pre1000"
+        ]
+      },
+      "shingleSharePct": {
+        "value": 6,
+        "range": [
+          2,
+          11
+        ],
+        "grade": "D",
+        "reason": {
+          "en": "The two-level houses take shingle, and so do 6% of the other buildings, so about one roof in ten is shingle across the edition (5–15%) and the rest reed thatch.",
+          "it": "Le case su due livelli hanno le scandole, e così il 6% degli altri edifici: circa un tetto su dieci è in scandole nell’intera edizione (5–15%), gli altri in canna palustre."
+        },
+        "sourceIds": [
+          "synthesis-pre1000",
+          "pre1000-houses"
+        ]
+      },
+      "groundCheck": {
+        "spacingM": 1,
+        "grade": "D",
+        "reason": {
+          "en": "The c. 1000 terrain leaves slivers of flat and marsh, under a metre wide, where its made ground meets the natural islands. Every house, shed and garden is also tested at points a metre apart across its footprint, so none stands on one, and a house is hidden at high water if any of those points is marsh then.",
+          "it": "Il terreno del 1000 circa lascia sottili strisce di velma e di barena, larghe meno di un metro, dove i terreni di riporto incontrano le isole naturali. Ogni casa, tettoia e orto è verificato anche in punti distanti un metro sulla sua impronta, così che nessuno vi sorga sopra, e una casa è nascosta con l’acqua alta se uno di quei punti è allora barena."
+        }
+      },
+      "neverBefore1000": {
+        "file": "research/data/early-lagoon/rivoalto-archipelago-c1000.json",
+        "key": "neverBefore1000",
+        "grade": {
+          "presence": "C",
+          "outline": "D"
+        },
+        "reason": {
+          "en": "The discs where the lagoon model of c. 1000 puts no house before 1000, from island-geography.md: north Cannaregio, the Biria, west Dorsoduro, the San Gregorio marsh, the Luprio–Dorsoduro marsh, the Frari–San Tomà ponds, the San Pietro marsh, east Castello and the Giudecca. They keep the houses out as the polygons of the earlier editions do.",
+          "it": "I dischi dove il modello lagunare del 1000 circa non pone case prima del 1000, da island-geography.md: Cannaregio settentrionale, la Biria, Dorsoduro occidentale, la palude di San Gregorio, la barena tra Luprio e Dorsoduro, gli stagni tra i Frari e San Tomà, la palude di San Pietro, Castello orientale e la Giudecca. Tengono fuori le case come i poligoni delle edizioni precedenti."
+        },
+        "sourceIds": [
+          "pre1000-island-geography",
+          "lagoon-c1000"
+        ]
+      },
+      "neverZones": [
+        {
+          "id": "priuli-manfrin",
+          "label": {
+            "en": "The Cannaregio canal bank at Palazzo Priuli Manfrin",
+            "it": "La riva del canale di Cannaregio a Palazzo Priuli Manfrin"
+          },
+          "polygon": [
+            [
+              12.325469,
+              45.4439
+            ],
+            [
+              12.3254624,
+              45.4439704
+            ],
+            [
+              12.3254428,
+              45.4440397
+            ],
+            [
+              12.3254105,
+              45.4441065
+            ],
+            [
+              12.325366,
+              45.4441698
+            ],
+            [
+              12.3253101,
+              45.4442285
+            ],
+            [
+              12.3252438,
+              45.4442815
+            ],
+            [
+              12.3251681,
+              45.4443281
+            ],
+            [
+              12.3250845,
+              45.4443673
+            ],
+            [
+              12.3249943,
+              45.4443985
+            ],
+            [
+              12.324899,
+              45.4444212
+            ],
+            [
+              12.3248004,
+              45.444435
+            ],
+            [
+              12.3247,
+              45.4444396
+            ],
+            [
+              12.3245996,
+              45.444435
+            ],
+            [
+              12.324501,
+              45.4444212
+            ],
+            [
+              12.3244057,
+              45.4443985
+            ],
+            [
+              12.3243155,
+              45.4443673
+            ],
+            [
+              12.3242319,
+              45.4443281
+            ],
+            [
+              12.3241562,
+              45.4442815
+            ],
+            [
+              12.3240899,
+              45.4442285
+            ],
+            [
+              12.324034,
+              45.4441698
+            ],
+            [
+              12.3239895,
+              45.4441065
+            ],
+            [
+              12.3239572,
+              45.4440397
+            ],
+            [
+              12.3239376,
+              45.4439704
+            ],
+            [
+              12.323931,
+              45.4439
+            ],
+            [
+              12.3239376,
+              45.4438296
+            ],
+            [
+              12.3239572,
+              45.4437603
+            ],
+            [
+              12.3239895,
+              45.4436935
+            ],
+            [
+              12.324034,
+              45.4436302
+            ],
+            [
+              12.3240899,
+              45.4435715
+            ],
+            [
+              12.3241562,
+              45.4435185
+            ],
+            [
+              12.3242319,
+              45.4434719
+            ],
+            [
+              12.3243155,
+              45.4434327
+            ],
+            [
+              12.3244057,
+              45.4434015
+            ],
+            [
+              12.324501,
+              45.4433788
+            ],
+            [
+              12.3245996,
+              45.443365
+            ],
+            [
+              12.3247,
+              45.4433604
+            ],
+            [
+              12.3248004,
+              45.443365
+            ],
+            [
+              12.324899,
+              45.4433788
+            ],
+            [
+              12.3249943,
+              45.4434015
+            ],
+            [
+              12.3250845,
+              45.4434327
+            ],
+            [
+              12.3251681,
+              45.4434719
+            ],
+            [
+              12.3252438,
+              45.4435185
+            ],
+            [
+              12.3253101,
+              45.4435715
+            ],
+            [
+              12.325366,
+              45.4436302
+            ],
+            [
+              12.3254105,
+              45.4436935
+            ],
+            [
+              12.3254428,
+              45.4437603
+            ],
+            [
+              12.3254624,
+              45.4438296
+            ],
+            [
+              12.325469,
+              45.4439
+            ]
+          ],
+          "grade": {
+            "presence": "A",
+            "outline": "D"
+          },
+          "reason": {
+            "en": "The excavated plot is pens and gardens at c. 1000, not houses: a reed surface of 893–1155 and a stake pen of 892–1152. The c. 1000 terrain draws tidal flat there, so neither houses nor pens are drawn.",
+            "it": "Il lotto scavato è fatto di recinti e orti intorno al 1000, non di case: un piano di canne dell’893–1155 e un recinto di pali dell’892–1152. Il terreno del 1000 circa vi disegna una velma, perciò non sono disegnati né case né recinti."
+          },
+          "sourceIds": [
+            "pre1000-rialto-archaeology",
+            "rossi-2023"
+          ]
+        }
+      ],
+      "largeBuilding": null
+    },
     "neverZones": [
       {
         "id": "north-cannaregio",
@@ -3651,6 +5680,27 @@
         "en": "House counts are the synthesis working values, grade D; no population is known for either date.",
         "it": "I numeri di case sono i valori di lavoro della sintesi, di grado D; nessuna popolazione è nota per le due date."
       }
+    },
+    {
+      "id": "c1000-san-paternian-ground",
+      "text": {
+        "en": "San Paternian stood on the 1808 parcel 1264, where the c. 1000 terrain draws marsh. Church ground there would let the church be drawn as a volume instead of a locator.",
+        "it": "San Paternian sorgeva sulla particella 1264 del 1808, dove il terreno del 1000 circa disegna una barena. Un suolo di chiesa in quel punto permetterebbe di disegnarla come volume e non come localizzatore."
+      }
+    },
+    {
+      "id": "c1000-campanile-ground",
+      "text": {
+        "en": "The base of the San Marco campanile, built in 888–912, lies in the San Marco tidal basin of the c. 840 and c. 1000 terrain.",
+        "it": "Il basamento del campanile di San Marco, costruito nell’888–912, cade nel bacino di marea di San Marco del terreno dell’840 e del 1000 circa."
+      }
+    },
+    {
+      "id": "c1000-mazzorbo-burano",
+      "text": {
+        "en": "The c. 1000 terrain draws no firm ground at Mazzorbo or Burano, so the 200–300 houses of Torcello with the two islands cannot be drawn.",
+        "it": "Il terreno del 1000 circa non disegna terreno solido a Mazzorbo né a Burano, perciò le 200–300 case di Torcello con le due isole non possono essere disegnate."
+      }
     }
   ],
   "waterAndYards": {
@@ -3858,6 +5908,34 @@
           "it": "Rialto e il bacino nell’840 circa: 5–15 piccole barche in navigazione, il numero del tema su terre e acque; per Torcello a questa data non ne indica."
         }
       },
+      "c1000": [
+        {
+          "value": 25,
+          "range": [
+            15,
+            40
+          ],
+          "area": "rivoalto",
+          "reason": {
+            "en": "Rialto and the basin at c. 1000: 15–40 small boats under way, the land-and-water theme’s count.",
+            "it": "Rialto e il bacino intorno al 1000: 15–40 piccole barche in navigazione, il numero del tema su terre e acque."
+          }
+        },
+        {
+          "value": 15,
+          "range": [
+            10,
+            25
+          ],
+          "nuclei": [
+            "torcello"
+          ],
+          "reason": {
+            "en": "Torcello at c. 1000: 10–25 small boats under way.",
+            "it": "Torcello intorno al 1000: 10–25 piccole barche in navigazione."
+          }
+        }
+      ],
       "placement": {
         "offshoreM": [
           8,
@@ -3935,6 +6013,24 @@
         "reason": {
           "en": "At c. 840, 2–6 seagoing ships round Rialto and the basin, none in the small creeks: a handful at Olivolo and the ducal centre, not a fleet. No galleys: none were built at Venice before about 852.",
           "it": "Nell’840 circa, 2–6 navi d’alto mare intorno a Rialto e al bacino, nessuna nei rii minori: poche a Olivolo e presso il centro ducale, non una flotta. Nessuna galea: a Venezia non se ne costruirono prima dell’852 circa."
+        }
+      },
+      "c1000": {
+        "value": 13,
+        "range": [
+          8,
+          20
+        ],
+        "at": {
+          "civitas-strip": 3,
+          "olivolo": 2,
+          "rialto-rise": 2,
+          "grand-canal-bend": 1,
+          "torcello": 5
+        },
+        "reason": {
+          "en": "At c. 1000, 5–12 seagoing ships moored round Rialto, in the Grand Canal and the basin, and 3–8 at Torcello: eight and five, along the deep channels, none in the small creeks. No galleys are drawn: none survives to give their form.",
+          "it": "Intorno al 1000, 5–12 navi d’alto mare ormeggiate intorno a Rialto, nel Canal Grande e nel bacino, e 3–8 a Torcello: otto e cinque, lungo i canali profondi, nessuna nei rii minori. Nessuna galea è disegnata: non se ne conserva alcuna che ne dia la forma."
         }
       },
       "placement": {

@@ -140,6 +140,46 @@
       "title": "Italian Wikipedia · San Servolo, island coordinates",
       "url": "https://it.wikipedia.org/wiki/San_Servolo",
       "rights": "Coordinates read through the Wikipedia API. No text is reused."
+    },
+    "john-the-deacon-c1000": {
+      "title": "John the Deacon · Istoria Veneticorum, ed. Giovanni Monticolo, Cronache veneziane antichissime I (1890), pp. 103–171",
+      "url": "https://archive.org/details/cronachevenezian00mont",
+      "rights": "Citation only."
+    },
+    "john-the-deacon-976": {
+      "title": "John the Deacon · Istoria Veneticorum, ed. Monticolo (1890), p. 139: the fire of 976",
+      "url": "https://archive.org/details/cronachevenezian00mont/page/139/mode/1up",
+      "rights": "Citation only."
+    },
+    "saame-venezia-25": {
+      "title": "Grant of San Giorgio Maggiore to Giovanni Morosini (982) · SAAME, Venezia 25",
+      "url": "https://saame.it/fonte/documenti-veneziani-venezia-25/",
+      "rights": "Citation only."
+    },
+    "agazzi-2023": {
+      "title": "Michela Agazzi · The Medieval Rialto: The Transformation of an Area in the Developing City (2023)",
+      "url": "https://iris.unive.it/retrieve/feb91477-e2c6-42cc-9fa0-cd2145971ba6/AGAZZI_2023_RIALTO_978-88-6969-670-1-ch-02.pdf",
+      "rights": "Texts CC BY 4.0."
+    },
+    "dorigo-1995-buildings": {
+      "title": "Wladimiro Dorigo · Le espressioni d’arte: gli edifici, Storia di Venezia II (1995)",
+      "url": "https://www.treccani.it/enciclopedia/le-espressioni-d-arte-gli-edifici_(Storia-di-Venezia)/",
+      "rights": "Citation only."
+    },
+    "cadastre-1808-c1000": {
+      "title": "Isabella di Lenardo et al. (EPFL) · Venice 1808 land register geometries: the churches of San Zulian, San Silvestro, Santa Maria Zobenigo, Santi Apostoli, San Bartolomeo, Santa Maria Formosa and San Samuele, and San Paternian (parcel 1264)",
+      "url": "https://doi.org/10.5281/zenodo.16761169",
+      "rights": "CC BY 4.0. Parcel outlines locate and orient the later churches."
+    },
+    "procuratoria-campanile": {
+      "title": "Procuratoria di San Marco · Il campanile",
+      "url": "https://www.basilicasanmarco.it/basilica/campanile-2/",
+      "rights": "Procuratoria di San Marco. Chronology and dimensions cited."
+    },
+    "osm-san-giorgio": {
+      "title": "OpenStreetMap · San Giorgio Maggiore",
+      "url": "https://www.openstreetmap.org/way/138804537",
+      "rights": "© OpenStreetMap contributors, ODbL 1.0. Modern site anchor."
     }
   },
   "features": [
@@ -628,7 +668,8 @@
       "properties": {
         "id": "san-lorenzo-early-church",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 7,
@@ -726,7 +767,8 @@
       "properties": {
         "id": "olivolo-early-cathedral",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 8,
@@ -824,7 +866,8 @@
       "properties": {
         "id": "san-zaccaria-early-church",
         "eras": [
-          "c840"
+          "c840",
+          "c1000"
         ],
         "kind": "building",
         "height": 7,
@@ -870,7 +913,7 @@
       },
       "properties": {
         "id": "san-moise-early-church",
-        "eras": ["c840"],
+        "eras": ["c840", "c1000"],
         "kind": "building",
         "height": 7,
         "label": {
@@ -915,7 +958,7 @@
       },
       "properties": {
         "id": "san-severo-early-church",
-        "eras": ["c840"],
+        "eras": ["c840", "c1000"],
         "kind": "building",
         "height": 7,
         "label": {
@@ -959,7 +1002,7 @@
       },
       "properties": {
         "id": "san-gregorio-early-church",
-        "eras": ["c840"],
+        "eras": ["c840", "c1000"],
         "kind": "building",
         "height": 7,
         "label": {
@@ -1003,7 +1046,7 @@
       },
       "properties": {
         "id": "san-servolo-early-church",
-        "eras": ["c840"],
+        "eras": ["c840", "c1000"],
         "kind": "building",
         "height": 7,
         "label": {
@@ -1030,6 +1073,666 @@
         ],
         "site": "san-servolo"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3401253, 45.4347996],
+            [12.340347, 45.4348442],
+            [12.3403011, 45.4349566],
+            [12.3400794, 45.434912],
+            [12.3401253, 45.4347996]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-teodoro-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Teodoro · early church",
+          "it": "San Teodoro · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon names San Teodoro among the churches burned with the palace in 976, and it was repaired (date B). The chapel of 819 is not named, and the early site is disputed. The volume stands beside the basilica, about 14 m south-west of the present church, where the c. 1000 ground holds it, on the axis of the first San Marco (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Giovanni Diacono nomina San Teodoro tra le chiese bruciate con il palazzo nel 976, poi restaurata (data B). La cappella dell’819 non è nominata e il sito originario è discusso. Il volume sorge accanto alla basilica, circa 14 m a sud-ovest della chiesa attuale, dove il terreno del 1000 circa lo accoglie, sull’asse del primo San Marco (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-the-deacon-976",
+          "lorenzoni-1992",
+          "dorigo-1995-equilo"
+        ],
+        "site": "san-teodoro"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3386129, 45.435712],
+            [12.3387811, 45.4358228],
+            [12.3386671, 45.435908],
+            [12.3384989, 45.4357972],
+            [12.3386129, 45.435712]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-zulian-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Zulian · early church",
+          "it": "San Zulian · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon says that Patriarch Peter lodged a whole year in the church of San Giuliano about 876 (date B). The volume stands at the San Zulian parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Giovanni Diacono racconta che il patriarca Pietro alloggiò un anno intero nella chiesa di San Giuliano intorno all’876 (data B). Il volume sorge sul nucleo parrocchiale di San Zulian, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-the-deacon-c1000",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "san-zulian"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3332751, 45.4374779],
+            [12.3333745, 45.4373318],
+            [12.3335249, 45.4373821],
+            [12.3334255, 45.4375282],
+            [12.3332751, 45.4374779]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-silvestro-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Silvestro · early church",
+          "it": "San Silvestro · prima chiesa"
+        },
+        "note": {
+          "en": "John the Deacon says that Victor, priest of San Silvestro, became patriarch about 878, so the church stood (date B). The made ground of c. 1000 takes it out of its pond. The volume stands at the San Silvestro parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Giovanni Diacono racconta che Vittore, prete di San Silvestro, divenne patriarca intorno all’878: la chiesa esisteva dunque (data B). Il terreno di riporto del 1000 circa la porta fuori dal suo stagno. Il volume sorge sul nucleo parrocchiale di San Silvestro, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-the-deacon-c1000",
+          "agazzi-2023",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "san-silvestro"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3326757, 45.4325714],
+            [12.3329048, 45.4325525],
+            [12.3329243, 45.4326686],
+            [12.3326952, 45.4326875],
+            [12.3326757, 45.4325714]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-maria-zobenigo-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Santa Maria Zobenigo · early church",
+          "it": "Santa Maria Zobenigo · prima chiesa"
+        },
+        "note": {
+          "en": "Pietro Tribuno’s wall of 897 ran to the church, and it burned in 976 (John the Deacon; date B). It marks the west end of the civitas. The volume stands at the Santa Maria Zobenigo parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Il muro di Pietro Tribuno dell’897 arrivava alla chiesa, che bruciò nel 976 (Giovanni Diacono; data B). Segna l’estremità occidentale della civitas. Il volume sorge sul nucleo parrocchiale di Santa Maria Zobenigo, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-the-deacon-976",
+          "john-the-deacon-c1000",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "santa-maria-zobenigo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3431647, 45.4293315],
+            [12.3433953, 45.4293315],
+            [12.3433953, 45.4294485],
+            [12.3431647, 45.4294485],
+            [12.3431647, 45.4293315]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-giorgio-maggiore-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Giorgio Maggiore · monastery church",
+          "it": "San Giorgio Maggiore · chiesa del monastero"
+        },
+        "note": {
+          "en": "In 982 the doge granted the church of San Giorgio, with its buildings, books, vineyard, marsh and a former palace mill, to the monk Giovanni Morosini, who founded the Benedictine monastery (date B). The volume stands at the parish core on the island, laid east–west by conjecture, since the 1808 cadastre does not cover the island (position C). The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Nel 982 il doge concesse la chiesa di San Giorgio, con edifici, libri, vigna, barene e un antico mulino del palazzo, al monaco Giovanni Morosini, che vi fondò il monastero benedettino (data B). Il volume sorge sul nucleo parrocchiale dell’isola, orientato da est a ovest per congettura, perché il catasto del 1808 non copre l’isola (posizione C). Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "saame-venezia-25",
+          "lorenzoni-1992",
+          "dorigo-1995-equilo",
+          "osm-san-giorgio"
+        ],
+        "site": "san-giorgio-maggiore"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3366235, 45.4404443],
+            [12.3368516, 45.4404201],
+            [12.3368765, 45.4405357],
+            [12.3366484, 45.4405599],
+            [12.3366235, 45.4404443]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santi-apostoli-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Santi Apostoli · early church",
+          "it": "Santi Apostoli · prima chiesa"
+        },
+        "note": {
+          "en": "No record before 1000 names the church. A deed of 1112, read by Dorigo, places the forum of 942–959 between San Bartolomeo and Santi Apostoli, so the church is probable at c. 1000 (date C). The volume stands at the Santi Apostoli parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Nessun documento anteriore al 1000 nomina la chiesa. Un atto del 1112, letto da Dorigo, colloca il foro del 942–959 tra San Bartolomeo e i Santi Apostoli: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di Santi Apostoli, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "santi-apostoli"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3363225, 45.4375244],
+            [12.3365378, 45.4374664],
+            [12.3365975, 45.4375756],
+            [12.3363822, 45.4376336],
+            [12.3363225, 45.4375244]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-bartolomeo-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Bartolomeo (San Demetrio) · early church",
+          "it": "San Bartolomeo (San Demetrio) · prima chiesa"
+        },
+        "note": {
+          "en": "No record before 1000 names the church. A deed of 1112, read by Dorigo, places the forum of 942–959 between San Demetrio, later San Bartolomeo, and Santi Apostoli, so the church is probable at c. 1000 (date C). The volume stands at the San Bartolomeo parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Nessun documento anteriore al 1000 nomina la chiesa. Un atto del 1112, letto da Dorigo, colloca il foro del 942–959 tra San Demetrio, poi San Bartolomeo, e i Santi Apostoli: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Bartolomeo, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "san-bartolomeo"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3409427, 45.4369572],
+            [12.3411691, 45.4369881],
+            [12.3411373, 45.4371028],
+            [12.3409109, 45.4370719],
+            [12.3409427, 45.4369572]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "santa-maria-formosa-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "Santa Maria Formosa · early church",
+          "it": "Santa Maria Formosa · prima chiesa"
+        },
+        "note": {
+          "en": "Tradition and a passage of John the Deacon on a church of the Mother of God, which concerns Torcello, put a church here in the 9th century; the first secure record is of 1088. The church is probable at c. 1000 (date C). The volume stands at the Santa Maria Formosa parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "La tradizione e un passo di Giovanni Diacono su una chiesa della Madre di Dio, che riguarda Torcello, collocano qui una chiesa nel IX secolo; il primo documento certo è del 1088. La chiesa è probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di Santa Maria Formosa, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "john-the-deacon-c1000",
+          "lorenzoni-1992",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "santa-maria-formosa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3277847, 45.4415415],
+            [12.3280153, 45.4415415],
+            [12.3280153, 45.4416585],
+            [12.3277847, 45.4416585],
+            [12.3277847, 45.4415415]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-zan-degola-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Zan Degolà · early church",
+          "it": "San Zan Degolà · prima chiesa"
+        },
+        "note": {
+          "en": "Its records begin in 1007, read only through later works, so the church is probable at c. 1000 (date C). The volume stands at the San Zan Degolà parish core, laid east–west by conjecture: no church parcel was identified there in the 1808 cadastre (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "I suoi documenti iniziano nel 1007, letti solo attraverso opere successive: la chiesa è dunque probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Zan Degolà, orientato da est a ovest per congettura: nel catasto del 1808 non vi è stata individuata la particella della chiesa (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "dorigo-1995-buildings",
+          "dorigo-1995-equilo"
+        ],
+        "site": "san-zan-degola"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3282068, 45.433539],
+            [12.3284257, 45.4335901],
+            [12.3283732, 45.433701],
+            [12.3281543, 45.4336499],
+            [12.3282068, 45.433539]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "san-samuele-early-church",
+        "eras": ["c1000"],
+        "kind": "building",
+        "height": 7,
+        "label": {
+          "en": "San Samuele · early church",
+          "it": "San Samuele · prima chiesa"
+        },
+        "note": {
+          "en": "Excavation found mosaic floors of the same age as the San Zaccaria crypt and structures of the 9th to 11th centuries, but no record before 1000 names the church. It is probable at c. 1000 (date C). The volume stands at the San Samuele parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+          "it": "Lo scavo ha trovato pavimenti a mosaico coevi alla cripta di San Zaccaria e strutture del IX–XI secolo, ma nessun documento anteriore al 1000 nomina la chiesa. È probabile intorno al 1000 (data C). Il volume sorge sul nucleo parrocchiale di San Samuele, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "D",
+          "roof": "D",
+          "appearance": "D",
+          "date": "C"
+        },
+        "sourceIds": [
+          "gelichi-ferri-moine-2017-churches",
+          "dorigo-1995-equilo",
+          "cadastre-1808-c1000"
+        ],
+        "site": "san-samuele"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [12.33429, 45.43537]
+      },
+      "properties": {
+        "id": "san-paternian-early-church",
+        "eras": ["c1000"],
+        "kind": "locator",
+        "height": 0,
+        "label": {
+          "en": "San Paternian · church site",
+          "it": "San Paternian · sito della chiesa"
+        },
+        "note": {
+          "en": "Gelichi, Ferri and Moine cite a 10th-century document for San Paternian, near San Silvestro; the document itself was not read (date C). The 1808 cadastre draws the church as parcel 1264, demolished in 1871 for Campo Manin, and the locator stands on it (position C). The lagoon model of c. 1000 draws marsh there, so no volume is drawn: the church is marked with a label only.",
+          "it": "Gelichi, Ferri e Moine citano un documento del X secolo per San Paternian, vicino a San Silvestro; il documento non è stato letto (data C). Il catasto del 1808 disegna la chiesa come particella 1264, demolita nel 1871 per fare campo Manin, e il localizzatore vi è collocato (posizione C). Il modello lagunare del 1000 circa vi disegna una barena, perciò non è disegnato alcun volume: la chiesa è segnata solo da un’etichetta."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "N",
+          "height": "N",
+          "roof": "N",
+          "appearance": "N",
+          "date": "C"
+        },
+        "sourceIds": [
+          "gelichi-ferri-moine-2017-churches",
+          "cadastre-1808-c1000"
+        ],
+        "site": "san-paternian"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.337438, 45.4387952],
+            [12.337438, 45.4392448],
+            [12.3369254, 45.4392448],
+            [12.3369254, 45.4387952],
+            [12.337438, 45.4387952]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "rialto-forum",
+        "eras": ["c1000"],
+        "kind": "land",
+        "height": 0,
+        "label": {
+          "en": "Rialto · the forum",
+          "it": "Rialto · il foro"
+        },
+        "note": {
+          "en": "John the Deacon names the “Rivoalto foro” where armed men met in 942–959 (date B). Dorigo places it between San Demetrio, later San Bartolomeo, and Santi Apostoli from a deed of 1112, so it stands on the bank midway between the two churches (position C). Its extent is unknown: the open ground drawn is 40 × 50 m (footprint D), and it keeps the conjectural houses off. A forum has no height or roof.",
+          "it": "Giovanni Diacono nomina il «Rivoalto foro» dove si riunirono uomini armati nel 942–959 (data B). Dorigo lo colloca tra San Demetrio, poi San Bartolomeo, e i Santi Apostoli in base a un atto del 1112, perciò sta sulla riva a metà strada tra le due chiese (posizione C). La sua estensione è ignota: il terreno aperto disegnato misura 40 × 50 m (impronta D) e tiene lontane le case congetturali. Un foro non ha altezza né copertura."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "D",
+          "height": "N",
+          "roof": "N",
+          "appearance": "D",
+          "date": "B"
+        },
+        "sourceIds": [
+          "john-the-deacon-c1000",
+          "dorigo-1995-buildings"
+        ],
+        "site": "rialto-forum"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [12.3389973, 45.4339733],
+            [12.3391451, 45.434003],
+            [12.3391027, 45.4341067],
+            [12.3389549, 45.434077],
+            [12.3389973, 45.4339733]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "ducal-campanile-base",
+        "eras": ["c1000"],
+        "kind": "surface",
+        "height": 0,
+        "surfaceColour": "rgba(161, 101, 79, 0.6)",
+        "label": {
+          "en": "Campanile di San Marco · base of 888–912",
+          "it": "Campanile di San Marco · basamento dell’888–912"
+        },
+        "note": {
+          "en": "The Procuratoria dates a watchtower to 888, rebuilt from 910 on foundations finished in 912: piles 1.5 m long, two layers of oak planks and a stone base 12 m square. The walls rose from 939 and were carried up to the level of the bell chamber in 979–991, but no source gives the height of the shaft before 1148; Dorigo dates the lower shaft later still. The base is drawn as a plan on the ground at the site of the tower rebuilt in 1912 (position C, footprint C), with no height or roof: after 900 a detailed site takes no grade D, and no value is supported. Its fabric was reused Roman brick and stone (appearance C). The lagoon model of c. 1000 still draws the San Marco tidal basin here, so the base lies at the water’s edge.",
+          "it": "La Procuratoria data all’888 una torre di vedetta, ricostruita dal 910 su fondazioni concluse nel 912: pali lunghi 1,5 m, due strati di tavole di rovere e un basamento di pietra di 12 m di lato. I muri salirono dal 939 e furono portati fino al livello della cella campanaria nel 979–991, ma nessuna fonte dà l’altezza della canna prima del 1148; Dorigo data la parte bassa ancora più tardi. Il basamento è disegnato come pianta sul terreno nel sito della torre ricostruita nel 1912 (posizione C, impronta C), senza altezza né copertura: dopo il 900 un sito di dettaglio non ammette il grado D, e nessun valore è sostenuto. Il materiale era laterizio e pietra romani di reimpiego (aspetto C). Il modello lagunare del 1000 circa vi disegna ancora il bacino di marea di San Marco, perciò il basamento sta sul margine dell’acqua."
+        },
+        "grades": {
+          "position": "C",
+          "footprint": "C",
+          "height": "N",
+          "roof": "N",
+          "appearance": "C",
+          "date": "C"
+        },
+        "sourceIds": [
+          "procuratoria-campanile",
+          "dorigo-1995-buildings"
+        ],
+        "site": "ducal-centre"
+      }
     }
-  ]
+  ],
+  "c1000SiteEvidence": {
+    "san-zaccaria-early-church": {
+      "note": {
+        "en": "The monastery of the will of [829] still stands at c. 1000; Doge Pietro Tradonico was buried in its atrium in 864 (John the Deacon; date B). The volume marks the vicinity of the present church. The plan, wall height and fabric, and roof remain unknown.",
+        "it": "Il monastero del testamento del [829] esiste ancora intorno al 1000; il doge Pietro Tradonico fu sepolto nel suo atrio nell’864 (Giovanni Diacono; data B). Il volume indica l’area della chiesa attuale. Restano ignoti la pianta, l’altezza e i materiali dei muri e la copertura."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "justinian-will",
+        "john-the-deacon-c1000",
+        "lorenzoni-1992",
+        "osm-san-zaccaria"
+      ]
+    },
+    "san-lorenzo-early-church": {
+      "note": {
+        "en": "Bishop Orso’s will of 853 names the basilica, and the excavation shows the chapel of the early 9th century enlarged in the 10th and 11th centuries, so it stands at c. 1000 (date B). The model keeps the inferred volume and approximate site of c. 840: the plan at c. 1000, the wall height and the roof are unknown.",
+        "it": "Il testamento del vescovo Orso dell’853 nomina la basilica, e lo scavo mostra la cappella del primo IX secolo ampliata nel X e nell’XI: esiste dunque intorno al 1000 (data B). Il modello mantiene il volume indicativo e il sito approssimato dell’840 circa: la pianta intorno al 1000, l’altezza dei muri e la copertura sono ignote."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "orso-will",
+        "meadows-2018-supplement",
+        "gelichi-ferri-moine-2017",
+        "osm-san-lorenzo"
+      ]
+    },
+    "olivolo-early-cathedral": {
+      "note": {
+        "en": "Orso’s cathedral, built from its foundations by 853, stands at c. 1000; the conspirators of 976 met there (date B). Its plan, elevation and materials are unknown. The model keeps the inferred volume of c. 840 at the modern church site.",
+        "it": "La cattedrale di Orso, costruita dalle fondamenta entro l’853, esiste ancora intorno al 1000; vi si riunirono i congiurati del 976 (data B). Pianta, alzato e materiali sono ignoti. Il modello mantiene il volume indicativo dell’840 circa sul sito della chiesa attuale."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "orso-will",
+        "lorenzoni-1992",
+        "osm-san-pietro"
+      ]
+    },
+    "san-moise-early-church": {
+      "note": {
+        "en": "John the Deacon says that Christopher, plebanus of San Moisè, became bishop of Olivolo in the 810s or 820s, so the church stands at c. 1000 (date B). The volume stands at the San Moisè parish core, on the axis of the church the 1808 cadastre draws there (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+        "it": "Giovanni Diacono racconta che Cristoforo, pievano di San Moisè, divenne vescovo di Olivolo negli anni Dieci o Venti del IX secolo: la chiesa esiste dunque intorno al 1000 (data B). Il volume sorge sul nucleo parrocchiale di San Moisè, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon",
+        "gelichi-ferri-moine-2017-churches",
+        "dorigo-1995-equilo",
+        "cadastre-1808"
+      ]
+    },
+    "san-severo-early-church": {
+      "note": {
+        "en": "John the Deacon says that Justinian lodged in the church of San Severo before December 820, so it stands at c. 1000 (date B). The volume stands on the church the 1808 cadastre draws as parcel 3786, demolished in 1829, and follows its axis (position C). No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+        "it": "Giovanni Diacono racconta che Giustiniano alloggiò nella chiesa di San Severo prima del dicembre 820: esiste dunque intorno al 1000 (data B). Il volume sorge sulla chiesa che il catasto del 1808 disegna come particella 3786, demolita nel 1829, e ne segue l’asse (posizione C). Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon",
+        "orso-will",
+        "dorigo-1995-equilo",
+        "cadastre-1808"
+      ]
+    },
+    "san-gregorio-early-church": {
+      "note": {
+        "en": "John the Deacon says that conspirators were hanged near San Gregorio in the 820s and that the iron chain of 897 ended there, so the church stands at c. 1000 (date B). The volume stands at the San Gregorio parish core, on the axis of the church the 1808 cadastre draws there (position C), on its small patch of ground beside the made ground of eastern Dorsoduro. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+        "it": "Giovanni Diacono racconta che alcuni congiurati furono impiccati presso San Gregorio negli anni Venti del IX secolo e che la catena di ferro dell’897 vi terminava: la chiesa esiste dunque intorno al 1000 (data B). Il volume sorge sul nucleo parrocchiale di San Gregorio, sull’asse della chiesa che il catasto del 1808 vi disegna (posizione C), sulla sua piccola area emersa accanto al terreno di riporto del Dorsoduro orientale. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "john-the-deacon",
+        "gelichi-ferri-moine-2017-churches",
+        "dorigo-1995-equilo",
+        "cadastre-1808"
+      ]
+    },
+    "san-servolo-early-church": {
+      "note": {
+        "en": "The privilege of 819 names the church of San Servolo, and Otto III landed there in 1001 (John the Deacon), so it stands at c. 1000 (date B). The place of the church on the island is unknown: the volume stands at the island’s centre, within about 150 m (position C), laid east–west by conjecture. The monastery buildings are not drawn. No plan survives. The footprint is the generic early lagoon church, 13 × 18 m with its porch, from the measured three-aisled churches of Equilo (footprint C). The flat-topped volume rises to 7 m, the nave eaves of that type. The real height and the timber roof are unknown (D). Whether the walls were timber or masonry is unknown, so they carry a neutral schematic tone (D). No bell tower stood beside it.",
+        "it": "Il privilegio dell’819 nomina la chiesa di San Servolo, e Ottone III vi sbarcò nel 1001 (Giovanni Diacono): esiste dunque intorno al 1000 (data B). Il punto in cui sorgeva la chiesa sull’isola è ignoto: il volume sta al centro dell’isola, entro circa 150 m (posizione C), orientato da est a ovest per congettura. Gli edifici del monastero non sono disegnati. Non si conserva alcuna pianta. L’impronta è quella della chiesa lagunare altomedievale tipo, 13 × 18 m con il portico, ricavata dalle chiese a tre navate misurate a Equilo (impronta C). Il volume a sommità piana arriva a 7 m, la gronda della navata di quel tipo. L’altezza reale e il tetto di legno sono ignoti (D). Non si sa se i muri fossero di legno o in muratura, perciò hanno una tinta neutra schematica (D). Accanto non sorgeva alcun campanile."
+      },
+      "grades": {
+        "date": "B"
+      },
+      "sourceIds": [
+        "saame-venezia-2",
+        "john-the-deacon-c1000",
+        "dorigo-1995-equilo",
+        "itwiki-san-servolo"
+      ]
+    }
+  }
 }

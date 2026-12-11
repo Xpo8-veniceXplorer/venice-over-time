@@ -1,11 +1,11 @@
-// Boats, reed fish fences, gardens and stock pens of c. 700 and c. 840, placed round the conjectural houses
+// Boats, reed fish fences, gardens and stock pens of c. 700, c. 840 and c. 1000, placed round the conjectural houses
 // of src/early-settlement-placement.js. scripts/early-settlement.mjs feeds both and writes their output to
 // research/data/early-settlement-<edition>.geojson. The app reads only that output, never this module.
 //
 // Gardens and pens stand behind the houses on the firm ground of their nucleus. Moored boats lie beside the
 // landings, wholly on water. Ships moor along deep channels, never in the creeks. Fish fences run along marsh
 // and island edges on the tidal flats, never in a channel. Boats under way keep off the banks.
-import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region, spatialIndex } from './early-settlement-placement.js'
+import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region, solid, spatialIndex } from './early-settlement-placement.js'
 
 /** @typedef {import('./early-settlement-placement.js').Polygon} Polygon */
 /** @typedef {import('./early-settlement-placement.js').Rect} Rect */
@@ -15,10 +15,10 @@ import { bankSamples, bounds, corners, draw, polygonMeetsQuad, rectsMeet, region
  *   slot: {point: number[], inward: number[], setback: number}}} PlacedBuilding */
 /** @typedef {{id: string, nucleus: string, house: string, rect: Rect}} PlacedLanding */
 /**
- * @typedef {{siteMarginM: number,
+ * @typedef {{siteMarginM: number, groundCheckM?: number,
  *   boats: {householdsPerBoat: number, perLandingMax: number, offBankM: number, gapM: number, types: HullType[]},
  *   ships: {count: Record<string, number>, types: HullType[], offBankM: number[], gapM: number, sampleM: number, reachM: number},
- *   underWay: {count: number, nuclei: string[], offshoreM: number[], clearM: number, spacingM: number, sampleM: number, reachM: number},
+ *   underWay: {count: number, nuclei: string[], offshoreM: number[], clearM: number, spacingM: number, sampleM: number, reachM: number}[],
  *   fences: {householdsPerFence: number, lengthsM: number[], offshoreM: number[], spacingM: number, keepClearM: number,
  *     beyondReachM: number, sampleM: number},
  *   gardens: {perHousehold: number, widthsM: number[], lengthsM: number[]},
@@ -107,10 +107,11 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
         const across = side * (width + rules.yards.gapM) / 2
         /** @type {Rect} */
         const rect = { centre: [px + ux * depth - uy * across, py + uy * depth + ux * across], u: [ux, uy], halfLength: length / 2, halfWidth: width / 2 }
-        if (!inside(rect, nucleus) || !free(rect, rules.yards.gapM) || !clear(rect) || !land.containsQuad(corners(rect))) continue
+        if (!inside(rect, nucleus) || !free(rect, rules.yards.gapM) || !clear(rect) || !land.containsQuad(corners(rect)) ||
+          !solid(land, rect, rules.groundCheckM)) continue
         occupy(rect, use)
         const plot = { id: nextId(nucleus.id, use), nucleus: nucleus.id, use, household: house.household, rect,
-          marshAtHigh: !highLand.containsQuad(corners(rect)) }
+          marshAtHigh: !highLand.containsQuad(corners(rect)) || !solid(highLand, rect, rules.groundCheckM) }
         plots.push(plot)
         return plot
       }
@@ -265,34 +266,38 @@ export function placeWaterAndYards({ edition, land: landPolygons, highLand: high
     }
   }
 
-  // Boats under way on the channels and flats near the named nuclei, off the banks and apart.
-  const underWay = { placed: 0, target: rules.underWay.count }
-  const listed = rules.underWay.nuclei.map(id => byId.get(id)).filter(Boolean)
-  if (underWay.target && listed.length) {
+  // Boats under way on the channels and flats near the named nuclei of each group, off the banks and apart.
+  const underWay = { placed: 0, target: 0 }
+  const moving = []
+  for (const group of rules.underWay) {
+    underWay.target += group.count
+    const listed = group.nuclei.map(id => byId.get(id)).filter(Boolean)
+    if (!group.count || !listed.length) continue
     const nearestListed = point => listed.reduce((best, nucleus) => {
       const d = distance(point, nucleus.anchors)
       return d < best.distance ? { nucleus, distance: d } : best
     }, { nucleus: listed[0], distance: Infinity })
-    const candidates = bankSamples(shore, water, rules.underWay.sampleM).map((sample, order) => ({ ...sample, order,
+    const candidates = bankSamples(shore, water, group.sampleM).map((sample, order) => ({ ...sample, order,
       rank: draw(`${edition}|under-way|${order}`), ...nearestListed(sample.point) }))
-      .filter(({ faces, distance: d }) => faces === 'water' && d <= rules.underWay.reachM)
+      .filter(({ faces, distance: d }) => faces === 'water' && d <= group.reachM)
       .sort((a, b) => a.rank - b.rank || a.order - b.order)
-    const moving = []
+    let placed = 0
     for (const { point: [px, py], inward: [ux, uy], order, nucleus } of candidates) {
-      if (underWay.placed >= underWay.target) break
+      if (placed >= group.count) break
       const key = `${edition}|under-way|${order}`
       const type = boatType(key + '|type')
-      const away = pick(rules.underWay.offshoreM, key + '|offshore') + type.beamM / 2
+      const away = pick(group.offshoreM, key + '|offshore') + type.beamM / 2
       const centre = [px - ux * away, py - uy * away]
-      if (moving.some(other => Math.hypot(other[0] - centre[0], other[1] - centre[1]) < rules.underWay.spacingM)) continue
+      if (moving.some(other => Math.hypot(other[0] - centre[0], other[1] - centre[1]) < group.spacingM)) continue
       const heading = draw(key + '|heading') < 0.5 ? 1 : -1
       /** @type {Rect} */
       const rect = { centre, u: [-uy * heading, ux * heading], halfLength: type.lengthM / 2, halfWidth: type.beamM / 2 }
-      if (!lowWater.containsQuad(corners(rect, rules.underWay.clearM)) || !clear(rect) || !free(rect, 3)) continue
+      if (!lowWater.containsQuad(corners(rect, group.clearM)) || !clear(rect) || !free(rect, 3)) continue
       occupy(rect, 'boat')
       moving.push(centre)
       boats.push({ id: nextId(nucleus.id, 'under-way'), nucleus: nucleus.id, kind: 'boat', mooring: 'under-way', type, rect, marshAtHigh: false })
       rows.get(nucleus.id).underWay++
+      placed++
       underWay.placed++
     }
   }
