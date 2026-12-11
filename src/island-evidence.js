@@ -9,6 +9,7 @@ import lido from '../research/data/islands/lido.json' with { type: 'json' }
 import minorIslands from '../research/data/islands/minor-islands.json' with { type: 'json' }
 import { addReference, bilingual as bi } from './evidence-sources.js'
 import { evidenceAttributes, evidenceEditionIds } from './evidence-editions.js'
+import { minorIslandsFeatureIds } from './minor-islands-evidence.js'
 
 export const islandAreas = {
   murano: { name: 'Murano', label: bi('Murano', 'Murano'),
@@ -93,6 +94,8 @@ export function islandSurfaceRevisions(inputs) {
  */
 export function islandCoverage(areaId, eraId) {
   const file = `research/data/islands/${areaId}.json`
+  // The landmarks an area models in the edition.
+  const landmarkIds = areaId === 'minor-islands' ? minorIslandsFeatureIds(eraId) : []
   const entry = inputs[areaId].editions[eraId]
   if (entry) {
     // The edition's dated input: its note, grades and sources are those of every island wall it places.
@@ -101,7 +104,7 @@ export function islandCoverage(areaId, eraId) {
       grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, entry.grades[attribute]])),
       sourceIds: inputSources(areaId, entry),
       candidateSourceIds: [],
-      featureIds: (entry.surfaces ?? []).map((/** @type {{id: string}} */ { id }) => `${areaId}-${id}`),
+      featureIds: [...landmarkIds, ...(entry.surfaces ?? []).map((/** @type {{id: string}} */ { id }) => `${areaId}-${id}`)],
     }
   }
   if (eraId !== 'today') {
@@ -112,6 +115,7 @@ export function islandCoverage(areaId, eraId) {
       sourceIds: ['today'],
       candidateSourceIds: [['1500'], [], ['cadastre-austrian'], ['cadastre-austrian'], ['cadastre-austrian'],
         ['cadastre-austrian', 'cadastre-italian'], ['mase-orthophoto-1994-1998', 'aerofototeca', 'veneto-edifici-2010'], []][evidenceEditionIds.indexOf(eraId)],
+      featureIds: landmarkIds,
     }
   }
   const area = summary.areas[areaId]
@@ -125,5 +129,6 @@ export function islandCoverage(areaId, eraId) {
     grades: Object.fromEntries(evidenceAttributes.map(attribute => [attribute, commonest(area.byGrade[attribute])])),
     sourceIds: ['veneto-edifici-2010', 'osm-islands-2026-12-11', ...(lidar ? ['mase-lidar-2008'] : [])],
     candidateSourceIds: lidar ? [] : ['lidar'],
+    featureIds: landmarkIds,
   }
 }
