@@ -243,6 +243,36 @@ test('a bridge steps along the footpath over it, not along the long side of its 
   for (const x of [-7, 7]) assert.ok(Math.abs(heightAt([x, 1]) - heightAt([0, 1])) < 1e-6, `level along the landing at ${x}`)
 })
 
+// A canal from x = 3 to x = 9 m, its shores running north up the west bank and south down the east bank.
+const canal = [[[3, -5], [3, 8]], [[9, 8], [9, -5]]]
+
+test('over the water a stone bridge stands on an arch that springs from the quay walls', () => {
+  const positions = []
+  const colours = []
+  bridgeDeck([[[0, 0], [12, 0], [12, 3], [0, 3]]], positions, colours, undefined, { shores: canal })
+  const vertices = []
+  for (let i = 0; i < positions.length; i += 3) vertices.push({ at: positions.slice(i, i + 3), colour: colours.slice(i, i + 3) })
+  // Only the arch goes below the street, between the shores, and it springs just above the tide line.
+  const below = vertices.filter(({ at }) => at[2] < -1e-9)
+  assert.ok(below.length && below.every(({ at }) => at[0] > 3 - 1e-6 && at[0] < 9 + 1e-6))
+  assert.ok(Math.abs(Math.min(...below.map(({ at }) => at[2])) + quayBands[1].bottom) < 1e-6)
+  const soffit = new Color('#6e5446').toArray()
+  const isSoffit = ({ colour }) => colour.every((value, channel) => Math.abs(value - soffit[channel]) < 1e-6)
+  const underside = vertices.filter(isSoffit)
+  assert.ok(underside.every(({ at }) => at[0] > 3 - 1e-6 && at[0] < 9 + 1e-6), 'no underside over the quays')
+  // The opening rises above the street over the middle of the canal, and the arch keeps under every tread.
+  assert.ok(underside.filter(({ at }) => Math.abs(at[0] - 6) < 0.5).every(({ at }) => at[2] > 0))
+  const tops = []
+  for (let i = 0; i < positions.length; i += 9) {
+    const triangle = positions.slice(i, i + 9)
+    if (triangle[2] === triangle[5] && triangle[5] === triangle[8] && !isSoffit({ colour: colours.slice(i, i + 3) })) tops.push(triangle)
+  }
+  for (const { at } of underside) {
+    const tread = Math.min(...tops.filter(triangle => covered(triangle, at)).map(triangle => triangle[2]))
+    assert.ok(at[2] <= tread - 0.3 + 1e-6, `arch at ${at[0].toFixed(2)} m: ${at[2].toFixed(2)} under a tread at ${tread.toFixed(2)}`)
+  }
+})
+
 test('a deck takes the shape of an irregular outline, closed or open', () => {
   const ring = [[0, 0], [9, -0.5], [10, 1], [9, 3], [0, 2.5], [0, 0]]
   const positions = []
@@ -438,6 +468,24 @@ test('Today steps each bridge along the footpath the map draws over it', async (
   for (let i = 0; i < positions.length; i += 3) {
     if (positions[i + 2] === top) assert.ok(positions[i + 1] > 1.9 && positions[i + 1] < 8.1, `crown at ${positions[i + 1].toFixed(2)} m`)
   }
+  dispose()
+})
+
+test('Today springs each arch from the shores in view, and the arch casts no shadow towards the sun', async () => {
+  const at = ([x, y]) => [12.335 + x / 78117, 45.435 + y / 111132]
+  const tile = { z: 14, x: 1, y: 1 }
+  const map = new FakeMap({ zoom: 16, layers: { 'city-present-bridges': {}, 'city-water-depth': {} }, features: [
+    { source: 'venice', id: 5, tile, properties: { class: 'bridge' },
+      geometry: { type: 'Polygon', coordinates: [[[0, 0], [12, 0], [12, 3], [0, 3], [0, 0]].map(at)] } },
+    ...canal.map(line => ({ source: 'shore', tile, properties: {}, geometry: { type: 'LineString', coordinates: line.map(at) } })),
+  ] })
+  const scene = new Scene()
+  const dispose = attachBridgeDecks(/** @type {any} */ (map), scene, origin, scale, [])
+  await settle()
+  const [deck, shade] = scene.children.filter(child => child instanceof Mesh)
+  const heights = mesh => [...mesh.geometry.getAttribute('position').array].filter((_, i) => i % 3 === 2)
+  assert.ok(Math.min(...heights(deck)) < -1, 'the arch springs near the water')
+  assert.ok(Math.min(...heights(shade)) >= 0, 'the shadow keeps to the street')
   dispose()
 })
 
