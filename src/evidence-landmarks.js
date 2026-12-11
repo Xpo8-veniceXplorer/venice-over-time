@@ -1,5 +1,6 @@
 import places from '../research/data/places.json' with { type: 'json' }
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
+import { eventSourceIds, eventStatus, uniqueLinks } from './event-citations.js'
 import './landmark-references.js'
 
 const civil = (area, forms, gap) => ({ area, forms, gap })
@@ -411,6 +412,96 @@ export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWi
     }
   }),
 ]))
+// Place observations that date a change in the dated event list cite every linked source of that event, its primary
+// record first, and carry the basis of its date (research/data/period-city/events.json; test/place-event-sources.test.js).
+const catalogueEvents = {
+  "rialto-stone-bridge": { basis: "primary", sources: [
+    ["Andrea Morosini, Historia Veneta, year 1591, in Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145 · Internet Archive",
+      "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up"],
+    ["Italia.it, Ponte di Rialto",
+      "https://www.italia.it/it/veneto/venezia/ponte-di-rialto"],
+    ["Conoscere Venezia, Ponte di Rialto (Malgarotto)",
+      "https://www.conoscerevenezia.it/?p=22584"],
+    ["Giovanni Stringa (ed.), Francesco Sansovino, Venetia città nobilissima et singolare (Venice: Salicato, 1604), book VIII, f. 254r–v · Internet Archive",
+      "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up"],
+    ["Inscription dated 1591 on the Rialto bridge · Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"],
+  ] },
+  "redentore-built": { basis: "primary", sources: [
+    ["Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia (1763), on the consecration of 27 September 1592",
+      "https://www.conoscerevenezia.it/?p=24543"],
+    ["Venice Tourism, Redentore",
+      "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church"],
+  ] },
+  "accademia-iron-bridge": { basis: "primary", sources: [
+    ["Gazzetta uffiziale di Venezia, no. 263, 18 November 1854, non-official part",
+      "https://archive.org/details/GUV1854-11/page/n98/mode/1up"],
+    ["Rosaria Revellini, Ponte dell’Accademia, pp. 284–289",
+      "https://air.iuav.it/handle/11578/275735"],
+    ["Venice Tourism, Accademia bridge",
+      "https://www.venice-tourism.com/en/places/san-marco-district/accademia-bridge"],
+    ["Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, passage on the Campo della Carità",
+      "https://archive.org/details/bub_gb_O6jAykzH6-sC"],
+    ["Gazzetta uffiziale di Venezia, May 1852, Notizie recentissime, Venezia 10 maggio",
+      "https://archive.org/details/GUV1852-05/page/n47/mode/1up"],
+  ] },
+  "accademia-timber-bridge": { basis: "primary", sources: [
+    ["Eugenio Miozzi, report of 24 March 1932, quoted by Revellini",
+      "https://air.iuav.it/handle/11578/275735"],
+    ["Rosaria Revellini, Ponte dell’Accademia, pp. 284–289",
+      "https://air.iuav.it/handle/11578/275735"],
+  ] },
+  "scalzi-iron-bridge": { basis: "primary", sources: [
+    ["Gazzetta uffiziale di Venezia, no. 97, 30 April 1858, p. 1, non-official part",
+      "https://archive.org/details/GUV1858-04/page/n117/mode/1up"],
+    ["Alessia Rosada and Carlos Travaini, Canal Grande di Venezia, Ponte degli Scalzi",
+      "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"],
+  ] },
+  "scalzi-stone-bridge": { basis: "primary", sources: [
+    ["Gazzetta di Venezia, 29 October 1934, p. V, L’inaugurazione del Ponte agli Scalzi",
+      "https://archive.org/details/GV1934-10/page/n211/mode/1up"],
+    ["Alessia Rosada and Carlos Travaini, Canal Grande di Venezia, Ponte degli Scalzi",
+      "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"],
+    ["Treccani, Venezia",
+      "https://www.treccani.it/enciclopedia/venezia/"],
+  ] },
+  "salute-built": { basis: "independent", sources: [
+    ["Venice Tourism, Santa Maria della Salute",
+      "https://www.venice-tourism.com/en/places/dorsoduro-district/church-salute"],
+    ["Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), pp. 455–456",
+      "https://archive.org/details/notiziestoriched00corn/page/n528/mode/1up"],
+    ["Basilica di Santa Maria della Salute, La Basilica",
+      "https://basilicasalutevenezia.it/la-basilica/"],
+  ] },
+  "biennale-first-pavilions": { basis: "independent", sources: [
+    ["La Biennale di Venezia, History of the Biennale Arte",
+      "https://www.labiennale.org/en/history-biennale-arte"],
+    ["Académie royale de Belgique, motion on the Belgian pavilion at the Venice Biennale, Bulletin de la Classe des Beaux-Arts, 4 (1993), p. 201 (Persée)",
+      "https://www.persee.fr/doc/barb_0378-0716_1993_num_4_7_20168"],
+    ["Institut français, The French Pavilion at the Venice Biennale",
+      "https://www.institutfrancais.com/en/french-pavilion-venice-biennale"],
+  ] },
+}
+const placeObservationEvents = {
+  "ponte-di-rialto-1588": "rialto-stone-bridge",
+  "il-redentore-1577": "redentore-built",
+  "il-redentore-1592": "redentore-built",
+  "ponte-dell-accademia-1854": "accademia-iron-bridge",
+  "ponte-dell-accademia-1933": "accademia-timber-bridge",
+  "ponte-degli-scalzi-1858": "scalzi-iron-bridge",
+  "ponte-degli-scalzi-1934": "scalzi-stone-bridge",
+  "santa-maria-della-salute-1687": "salute-built",
+  "giardini-della-biennale-1907": "biennale-first-pavilions",
+}
+for (const observations of Object.values(placeEvents)) {
+  for (const observation of observations) {
+    const id = placeObservationEvents[/** @type {keyof typeof placeObservationEvents} */ (observation.id)]
+    if (!id) continue
+    const { basis, sources } = catalogueEvents[id]
+    observation.sourceIds = uniqueLinks([...eventSourceIds(id, sources.map(([title, url]) => ({ title, url }))), ...observation.sourceIds])
+    observation.status = eventStatus(basis)
+  }
+}
 
 addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
 addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg', {
