@@ -47,15 +47,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Ordinary bridges over the rii are drawn only in 1500, from the woodcut, and in Today, from OpenStreetMap. From c. 1729 to 1997 the quays at a rio end at open water, as the continuity walk-through of December 2026 found on the Riva degli Schiavoni and the Giudecca, though most of those crossings stood then.",
-      "it": "I ponti comuni sui rii sono disegnati solo nel 1500, dalla xilografia, e nell’edizione attuale, da OpenStreetMap. Dal 1729 circa al 1997 le fondamenta su un rio finiscono sull’acqua aperta, come ha rilevato a dicembre 2026 il percorso di continuità sulla Riva degli Schiavoni e alla Giudecca, benché allora la maggior parte di quei passaggi esistesse."
+      "en": "At the Riva degli Schiavoni, Ughi’s 4,000-pixel LoC scan shows light decks across canal mouths, including the passage between the Palazzo delle Prigioni and the San Zaccaria front. The direct BPL 1846 and Ettling scans show repeated crossings at the Riva and on the Giudecca frontage. Small crossings can be locally identified by the canal mouth and flanking quays. The registered affine fits have district-scale errors, and the 1997 Landsat alone cannot identify individual decks.",
+      "it": "Alla Riva degli Schiavoni la scansione LoC di Ughi da 4.000 pixel mostra impalcati chiari alle foci, compreso il passaggio tra le Prigioni e il fronte verso San Zaccaria. Le scansioni BPL del 1846 ed Ettling mostrano più attraversamenti alla Riva e lungo la Giudecca. I ponti minuti si possono identificare localmente per foce e fondamenta adiacenti. Gli adattamenti registrati hanno errori a scala di quartiere e la scena Landsat del 1997 da sola non individua gli impalcati."
     },
     "settle": {
-      "en": "A dated bridge layer for each edition from c. 1729 to 1997, like research/data/period-city/bridges-1500/, read from the registered plans, the 1808 cadastre and dated views, with each crossing’s first and last dates.",
-      "it": "Uno strato datato di ponti per ciascuna edizione dal 1729 circa al 1997, come research/data/period-city/bridges-1500/, letto dalle piante georeferenziate, dal catasto del 1808 e dalle vedute datate, con le date di inizio e fine di ciascun passaggio."
+      "en": "Build one dated crosswalk per crossing for c. 1729, 1846, c. 1863, c. 1886, 1913 and 1997, with local plan control points and first/last dated appearances. Begin with the Riva and Giudecca canal mouths, then extend by district. Use an aerial or street photograph with sufficient resolution for the 1997 cases.",
+      "it": "Costruire per ogni attraversamento una corrispondenza datata per 1729 circa, 1846, 1863 circa, 1886 circa, 1913 e 1997, con controlli locali e prima e ultima attestazione. Iniziare dalle foci alla Riva e alla Giudecca e proseguire per sestiere. Usare per il 1997 fotografie aeree o da terra di risoluzione sufficiente."
     },
     "notes": [
-      "research/notes/city/city-geography.md"
+      "research/notes/city/city-geography.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   }
 ]

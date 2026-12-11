@@ -33,12 +33,12 @@
     ],
     "status": "rights",
     "text": {
-      "en": "The Archivio di Stato di Venezia has not yet given written clearance (nulla osta) for any use of the Austrian cadastre sheets of 1838–1846: crops of the sheets, control-point coordinates read on them, or outlines derived from them. The enquiry has not been sent, and two 1846 Dorsoduro features read on sheets IV and IX depend on it.",
-      "it": "L’Archivio di Stato di Venezia non ha ancora rilasciato il nulla osta scritto per alcun uso delle mappe del catasto austriaco del 1838–1846: ritagli dei fogli, coordinate di punti di controllo lette sui fogli o sagome ricavate da essi. La richiesta non è ancora stata inviata, e due elementi di Dorsoduro del 1846 letti sui fogli IV e IX dipendono da essa."
+      "en": "The owner’s entry of 10 December in human-only action 1 records received clearance for city-sheet crops, control points and derived geometry in the publication and public repository, with credit and without further reuse. The actual reference, issue date and required wording are still absent there. The archive's published procedure says even fee-exempt open-access use is communicated by application and the archive sends a nulla osta.",
+      "it": "L’annotazione del proprietario del 10 dicembre nell’azione umana 1 attesta il nulla osta per ritagli, punti di controllo e geometrie derivate dai fogli urbani nella pubblicazione e nel deposito pubblico, con credito e senza ulteriore riuso. Vi mancano ancora il riferimento, la data di rilascio e la dicitura prescritta. La procedura pubblicata dall’archivio prevede la domanda anche per l’accesso aperto esente da canone e l’invio del nulla osta da parte dell’archivio."
     },
     "settle": {
-      "en": "The archive’s written clearance for each proposed use, with its credit line and any fee.",
-      "it": "Il nulla osta scritto dell’archivio per ciascun uso previsto, con la dicitura di credito e l’eventuale canone."
+      "en": "File the issued reference, date, exact credit and any fee or restriction for each permitted city-sheet use under action 1. Confirm the agreement against the Dorsoduro IV and IX entries in rights item 5.",
+      "it": "Registrare nell’azione 1 gli estremi, la data, il credito esatto e gli eventuali canoni o vincoli per ogni uso dei fogli urbani. Confrontare l’atto con le voci Dorsoduro IV e IX al punto 5 dei diritti."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -48,7 +48,8 @@
       "research/notes/districts/cannaregio.md",
       "research/notes/districts/san-marco.md",
       "research/notes/districts/santa-croce.md",
-      "research/notes/districts/ordinary-audit-findings.md"
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -64,12 +65,12 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The Austrian city sheets belong to a series dated 1838–1846, but the survey and correction dates of the individual sheets are not known. The 1846 held-out checks and parcel comparisons need those dates to say which state each sheet records.",
-      "it": "Le mappe austriache della città appartengono a una serie datata 1838–1846, ma le date di rilevamento e di rettifica dei singoli fogli non sono note. I controlli indipendenti e i confronti particellari del 1846 ne hanno bisogno per stabilire quale stato registri ciascun foglio."
+      "en": "The ASVe catalogue describes series 006 as updated Napoleonic sheets with attachments and corrections. The referenced catalogue date bracket is 1838–1846; a copy, correction or activation date may differ from the date of the underlying survey. Human-only action 1 records a reply on use, with no schedule of individual survey dates.",
+      "it": "Il catalogo ASVe descrive la serie 006 come fogli napoleonici aggiornati con allegati e rettifiche. L’intervallo di catalogo è 1838–1846; la data di copia, rettifica o attivazione può differire da quella del rilievo sottostante. L’azione umana 1 registra una risposta sugli usi, senza cronologia dei singoli rilievi."
     },
     "settle": {
-      "en": "The survey and correction dates of each sheet, supplied by the archive in reply to the same enquiry as the clearance.",
-      "it": "Le date di rilevamento e di rettifica di ciascun foglio, fornite dall’archivio in risposta alla stessa richiesta del nulla osta."
+      "en": "Obtain the archive’s dating by sheet identifier for groups 0–7, distinguishing the underlying survey and every revision. Start with Cannaregio VIII, Dorsoduro IV and IX and the sheets used in the residual register.",
+      "it": "Acquisire dall’archivio le date per identificativo di foglio dei gruppi 0–7, distinguendo rilievo e rettifiche. Iniziare da Cannaregio VIII, Dorsoduro IV e IX e dai fogli usati nel registro dei residui."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
@@ -77,7 +78,8 @@
       "research/notes/city/period-city.md",
       "research/notes/city/rialto-accademia-parcel-check.md",
       "research/notes/districts/cannaregio.md",
-      "research/notes/districts/ordinary-audit-findings.md"
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -92,17 +94,18 @@
     ],
     "status": "rights",
     "text": {
-      "en": "The Santa Maria dei Servi demolition cuts the licensed 1808 outlines at parcel edges measured on Austrian sheet Cannaregio VIII. Whether the archive’s clearance must also cover those cut positions, which reach the 1500 block export and the tiles built from it, is an open decision for the owner.",
-      "it": "La demolizione di Santa Maria dei Servi taglia le sagome del 1808, distribuite con licenza, lungo confini di particella misurati sul foglio austriaco Cannaregio VIII. Resta al titolare del progetto decidere se il nulla osta dell’archivio debba coprire anche queste posizioni di taglio, che arrivano all’esportazione degli isolati del 1500 e ai tasselli che ne derivano."
+      "en": "The geometry references in event `santa-maria-dei-servi-demolished` distinguish the 1808 EPFL outline from the cut positions set on Cannaregio VIII. CC BY 4.0 on the EPFL input covers the 1808 vector. The owner’s account of action 1 includes derived geometry generally; rights item 5 still asks explicitly how the apparently hybrid output is covered.",
+      "it": "I riferimenti geometrici dell’evento `santa-maria-dei-servi-demolished` distinguono la sagoma EPFL del 1808 dalle posizioni di taglio stabilite sul foglio VIII di Cannaregio. La CC BY 4.0 dell’EPFL riguarda il vettore del 1808. L’annotazione del proprietario nell’azione 1 comprende genericamente le geometrie derivate; il punto 5 dei diritti chiede ancora espressamente come sia coperto questo risultato misto."
     },
     "settle": {
-      "en": "The owner’s decision and, if it is needed, the archive’s clearance for the cut positions.",
-      "it": "La decisione del titolare e, se necessario, il nulla osta dell’archivio per le posizioni di taglio."
+      "en": "Record the owner’s decision about these cut positions in rights item 5 and, if the decision relies on the permission for derived geometry, verify and cite that wording from the filed act.",
+      "it": "Registrare al punto 5 la decisione del proprietario sui punti di taglio e, se la decisione si fonda sul nulla osta per le geometrie derivate, verificare e citare quella dicitura nell’atto depositato."
     },
     "holder": "Archivio di Stato di Venezia",
     "notes": [
       "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -147,16 +150,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Held-out checks on 20 unchanged houses per area put the 1808 parcel vectors within the 3 m target only in San Polo (2.75 m), while the other areas measure 3.66–4.58 m. Whether each area as a whole meets the target is unverified, and the bridges, banks and canal edges that the authors call less accurate are not measured.",
-      "it": "I controlli indipendenti su 20 case invariate per area collocano i vettori particellari del 1808 entro l’obiettivo di 3 m solo a San Polo (2,75 m), mentre le altre aree misurano 3,66–4,58 m. Non è verificato se ciascuna area nel suo insieme rispetti l’obiettivo, e ponti, rive e sponde dei canali, che gli autori indicano come meno precisi, non sono misurati."
+      "en": "The EPFL data dictionary identifies water, road and building geometry classes, and geometry has a CRS84 longitude–latitude header. The project’s residual register conditions its house sample on at least 0.8 intersection over union with modern fabric and local agreement. This can omit both changed houses and large alignment errors. The article’s warning on bridges and banks therefore still applies independently of San Polo’s 2.75 m house P90.",
+      "it": "Il dizionario dell’EPFL distingue geometrie di acqua, strade ed edifici e il file dichiara coordinate longitudine-latitudine CRS84. Il registro dei residui condiziona il campione abitativo a un’intersezione sull’unione di almeno 0,8 con il tessuto attuale e alla concordanza locale. Può così escludere edifici mutati e grandi errori di allineamento. L’avvertenza dell’articolo su ponti e sponde resta valida indipendentemente dal P90 di 2,75 m per le case di San Polo."
     },
     "settle": {
-      "en": "Held-out residuals across each whole area, banks and canal edges included, against features unchanged since 1808.",
-      "it": "Scarti indipendenti sull’intera area, rive e sponde comprese, rispetto a elementi invariati dal 1808."
+      "en": "Select independent dated crossings and masonry corners on unaltered banks, including the maps’ edges, before measuring offsets. Publish area-stratified residuals with omissions, and request the authors’ fit points so shared controls can be excluded.",
+      "it": "Scegliere prima della misura attraversamenti datati e spigoli murari su sponde inalterate, anche ai bordi dei fogli. Pubblicare i residui per zona con le esclusioni e recuperare i punti di adattamento degli autori per escludere controlli in comune."
     },
     "notes": [
       "research/notes/city/cadastre.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -172,16 +176,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Only nine of the 81 Austrian sheet records have a measured registration error, each for its checked corners only, and the other 72 are not registered. San Marco II (3.45 m) and the San Marco IV pilot (12.44 m) fall outside the 3 m target, and the margins of every registered sheet are unchecked.",
-      "it": "Solo nove delle 81 schede di fogli austriaci hanno un errore di registrazione misurato, limitato agli angoli controllati, e le altre 72 non sono registrate. San Marco II (3,45 m) e il saggio su San Marco IV (12,44 m) superano l’obiettivo di 3 m, e i margini di ogni foglio registrato non sono controllati."
+      "en": "The residual register gives nine city-sheet results. The seven later ARPAV comparisons held out points inside the convex hull of the outer controls, and the San Marco II pilot used a small patch around Rialto and San Salvador. San Marco IV has only four held-out observations. These are useful local comparisons and leave whole-sheet margins and the other 72 catalogue records untested.",
+      "it": "Il registro dei residui contiene nove risultati per i fogli urbani. I sette confronti più recenti con ARPAV hanno escluso dall’adattamento punti interni all’inviluppo convesso dei controlli esterni; il pilota di San Marco II riguarda una piccola zona fra Rialto e San Salvador. San Marco IV ha quattro sole osservazioni indipendenti. Questi confronti locali lasciano non verificati i margini e gli altri 72 record."
     },
     "settle": {
-      "en": "Held-out residuals for each sheet in use, margins included, stated in the edition notes.",
-      "it": "Scarti indipendenti per ogni foglio in uso, margini compresi, riportati nelle note di edizione."
+      "en": "After action 1 is filed, pick withheld features independently on both sides of each sheet margin and near the centre, including San Marco II and IV. Report coverage and P90 in the edition notes under the sheet IDs.",
+      "it": "Dopo l’archiviazione dell’azione 1, scegliere controlli indipendenti su entrambi i lati dei margini e vicino al centro, anche per San Marco II e IV. Riportare copertura e P90 nelle note di edizione sotto gli identificativi dei fogli."
     },
     "notes": [
       "research/notes/city/cadastre.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -197,14 +202,14 @@
     "status": "source",
     "work": {
       "priority": 4,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "The five-sheet manual comparison and the San Marco colour screen together examined 70 of 15,246 EPFL building polygons.",
-        "it": "Il confronto manuale su cinque fogli e il controllo cromatico a San Marco hanno esaminato complessivamente 70 dei 15.246 poligoni edilizi dell’EPFL."
+        "en": "The local Campo San Stae comparison in the reconciliation note gives near-coincident court centres yet shows one EPFL building spanning a later parcel division. The public EPFL release separates aggregated, textual and geometry files and supplies no parcel-by-parcel crosswalk to the Austrian register. The earlier 70 of 15,246 screened EPFL buildings still delimit the sample.",
+        "it": "Il confronto locale a campo San Stae nella nota di riconciliazione mostra centri delle corti quasi coincidenti ma un edificio EPFL che attraversa una divisione particellare successiva. Il rilascio pubblico EPFL distingue file aggregati, testuali e geometrici e non offre una corrispondenza particella per particella con il catasto austriaco. Il campione resta quello di 70 edifici EPFL esaminati su 15.246."
       },
       "next": {
-        "en": "At Campo San Stae, extend the Santa Croce III comparison outwards from parcel 10912. Record each changed division, courtyard or loss, with the local registration error.",
-        "it": "A Campo San Stae estendere il confronto sul foglio Santa Croce III a partire dalla particella 10912. Registrare divisioni, corti e demolizioni con l’errore locale di registrazione."
+        "en": "Extend the Santa Croce III comparison outward from EPFL parcel 10912 after filing the clearance. Log independently checked local registration error and each changed division, courtyard or loss under the corresponding parcel and sheet. Repeat for all sheets in use.",
+        "it": "Estendere il confronto sul foglio Santa Croce III a partire dalla particella EPFL 10912 dopo aver depositato il nulla osta. Registrare l’errore locale verificato su punti indipendenti e ogni divisione, corte o demolizione mutata sotto la particella e il foglio corrispondenti. Ripetere per tutti i fogli in uso."
       },
       "request": "1-asve-austrian-cadastre-sheets"
     },
@@ -222,7 +227,8 @@
       "research/notes/city/city-production-inventory.md",
       "research/notes/city/rialto-accademia-parcel-check.md",
       "research/notes/districts/san-marco.md",
-      "research/notes/districts/ordinary-audit-findings.md"
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -259,19 +265,20 @@
     ],
     "status": "source",
     "text": {
-      "en": "The four city plans that define 1846, c. 1863, c. 1886 and 1913 are dated by a revision inscription or by publication, not by survey. The survey dates behind their linework are unknown, so a change they show may predate the edition, as with the Santa Lucia rail yard on Ettling’s plan.",
-      "it": "Le quattro piante che definiscono il 1846, il 1863 circa, il 1886 circa e il 1913 sono datate da un’iscrizione di aggiornamento o dalla pubblicazione, non dal rilievo. Le date dei rilievi alla base del loro disegno non sono note, per cui un cambiamento che mostrano può precedere l’edizione, come per lo scalo ferroviario di Santa Lucia nella pianta di Ettling."
+      "en": "The BPL scan commonwealth:ht250964g is revised to 1846 by inscription; its rail approach is absent, while Ettling commonwealth:0g359h94w draws the railway station. The Library of Congress c. 1886 Wagner & Debes plate ct000630 shows the harbour rail spur, and Baedeker’s 1913 folding plan shows additional railway geometry. These observations bound individual features; only the printing or revision of the sheets is dated.",
+      "it": "La scansione BPL commonwealth:ht250964g reca l’aggiornamento al 1846; il raccordo ferroviario è assente, mentre Ettling commonwealth:0g359h94w disegna la stazione. La tavola Wagner & Debes ct000630 della Library of Congress, del 1886 circa, mostra il raccordo del porto e la pianta pieghevole Baedeker del 1913 altre linee ferroviarie. Le osservazioni delimitano i singoli elementi; le date dei fogli riguardano stampa o aggiornamento."
     },
     "settle": {
-      "en": "A dated record of the survey behind each plan.",
-      "it": "Un documento datato del rilievo alla base di ciascuna pianta."
+      "en": "Find the source surveys or publisher’s revision registers for the four sheets. For the first comparison, check the Santa Lucia lines against the railway’s opening and yard plans separately from the 1846 city revision inscription.",
+      "it": "Individuare i rilievi di base o i registri di aggiornamento dell’editore per i quattro fogli. Iniziare dalle linee di Santa Lucia confrontandole con i piani di apertura ferroviaria e di scalo, separatamente dall’iscrizione della revisione urbana del 1846."
     },
     "notes": [
       "research/notes/city/city-evidence.md",
       "research/notes/city/city-sources.md",
       "research/notes/city/event-sources-audit.md",
       "research/notes/districts/cannaregio.md",
-      "research/notes/districts/castello.md"
+      "research/notes/districts/castello.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -287,16 +294,17 @@
     ],
     "status": "rights",
     "text": {
-      "en": "The EPFL repository of the 1740 Catastici export gives no explicit reuse terms, so the atlas cites only aggregate findings. Whether the atlas may publish parcel-linked records, or outputs derived from them, for c. 1729 is unresolved.",
-      "it": "Il repository EPFL dell’esportazione dei Catastici del 1740 non indica condizioni di riuso esplicite, per cui l’atlante ne cita solo risultati aggregati. Resta da chiarire se l’atlante possa pubblicare record collegati alle particelle, o dati da essi derivati, per il 1729 circa."
+      "en": "GitHub’s public repository record gives a null licence for the standalone 1740 export. The main-branch contents list the two files named `1740_Catastici_2026-05-12` and README.md, with no separate licence file. The article’s availability statement and the earlier MIT-licensed software repository concern separately identified material. Zenodo’s CC BY 4.0 licence is explicit for the distinct 1808 release.",
+      "it": "Il record pubblico del deposito GitHub non indica una licenza per l’esportazione autonoma del 1740. Il ramo principale elenca i due file denominati `1740_Catastici_2026-05-12` e README.md, senza un file di licenza separato. La dichiarazione di disponibilità dell’articolo e il precedente deposito software con licenza MIT riguardano materiali distinti. La licenza CC BY 4.0 di Zenodo è esplicita per il distinto rilascio del 1808."
     },
     "settle": {
-      "en": "The EPFL team’s written reuse terms for the May 2026 export.",
-      "it": "Le condizioni di riuso scritte del gruppo EPFL per l’esportazione di maggio 2026."
+      "en": "File EPFL’s written terms covering the dated TSV and GeoJSON, parcel links, quotable transcriptions and derived data under action 24.",
+      "it": "Registrare nell’azione 24 le condizioni scritte EPFL per TSV e GeoJSON datati, collegamenti particellari, trascrizioni citabili e dati derivati."
     },
     "holder": "EPFL, Digital Humanities Laboratory",
     "notes": [
-      "research/notes/city/cadastre.md"
+      "research/notes/city/cadastre.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -318,14 +326,14 @@
     "status": "source",
     "work": {
       "priority": 5,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "Canaletto’s NG127 places a house on the later garden side of Campo San Vidal. The 1808 plan identifies parcel 763, but the painting’s frame cuts off the house. Its exact position along the parcel remains open.",
-        "it": "Il dipinto NG127 di Canaletto colloca una casa sul lato di campo San Vidal poi occupato dal giardino. La pianta del 1808 individua la particella 763, ma la casa è tagliata dal margine del dipinto. La sua esatta posizione sulla particella resta incerta."
+        "en": "Canaletto NG127 and the 1808 parcel 763 bracket the garden-side candidate at San Vidal. The gallery’s description names the house removed for the Cavalli garden, and the long cadastral frontage also contains space beyond the portion cut by the painting’s left edge. Present garden boundaries and the painting alone cannot identify an individual fiscal house or establish its roof pitch or rear boundary.",
+        "it": "Canaletto NG127 e la particella 763 del 1808 circoscrivono il candidato sul lato del giardino a San Vidal. La scheda della galleria indica la casa eliminata per il giardino Cavalli e il fronte catastale lungo include altri spazi oltre il tratto troncato dal margine sinistro del quadro. I confini attuali del giardino e il solo dipinto non identificano la singola casa fiscale né ne danno pendenza del tetto o limite posteriore."
       },
       "next": {
-        "en": "Compare the original San Vidal fiscal declaration and the garden acquisition plan for the adjoining property boundaries. Confirm EPFL terms before publishing any parcel-linked transcription.",
-        "it": "Confrontare la dichiarazione fiscale originale di San Vidal e la pianta di acquisizione del giardino per individuare i confini con le proprietà adiacenti. Verificare le condizioni EPFL prima di pubblicare trascrizioni collegate alle particelle."
+        "en": "Read the original San Vidal Catastico declaration for abutters, then match it to the Cavalli garden acquisition or demolition plan and to geometry 13115. Confirm the terms before making the crosswalk public.",
+        "it": "Leggere la denuncia originale del Catastico di San Vidal per le coerenze, quindi collegarla al piano di acquisizione o demolizione per il giardino Cavalli e alla geometria 13115. Verificare le condizioni prima di rendere pubblico il collegamento."
       },
       "request": "20-epfl-1740-catastici-reuse-terms"
     },
@@ -339,7 +347,8 @@
     },
     "notes": [
       "research/notes/city/period-city-blocks.md",
-      "research/notes/city/san-vidal-frontage-c1729.md"
+      "research/notes/city/san-vidal-frontage-c1729.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -404,16 +413,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Which plaster colours and finishes did ordinary houses have at each date? The atlas uses grade-C edition palettes, the dated remnants at San Polo 2356–2358 and Palazzo Morosini Cavagnis leave original colours open, and Doglioni and others (2017), which dates finishes building by building, has not been consulted.",
-      "it": "Quali colori e finiture d’intonaco avevano le case ordinarie a ciascuna data? L’atlante usa tavolozze di edizione di grado C, i resti datati di San Polo 2356–2358 e di Palazzo Morosini Cavagnis lasciano aperti i colori originali, e Doglioni e altri (2017), che data le finiture edificio per edificio, non è stato consultato."
+      "en": "The Il Prato notice identifies ISBN 9788863364033. Squassina’s separate IUAV paper supplies material comparisons, including surviving red finish at San Polo 2356–2358; the local file also cites a Morosini Cavagnis jamb with marmorino on cocciopesto. The surviving layers lack an edition-specific sequence for each elevation.",
+      "it": "La scheda Il Prato identifica l’ISBN 9788863364033. Il distinto contributo di Squassina presso IUAV offre confronti materiali, compreso il rivestimento rosso superstite a San Polo 2356–2358; il fascicolo locale cita anche uno stipite a marmorino su cocciopesto a Morosini Cavagnis. Manca una sequenza delle stratificazioni per edizione e prospetto."
     },
     "settle": {
-      "en": "Consulting Doglioni, Scappin, Squassina and Trovò (Il Prato, 2017) for dated finishes, building by building.",
-      "it": "La consultazione di Doglioni, Scappin, Squassina e Trovò (Il Prato, 2017) per finiture datate, edificio per edificio."
+      "en": "Consult Doglioni, Scappin, Squassina and Trovò’s 2017 building sheets for those two addresses. Record façade, bay, layer, dating basis, documented colour and whether the coat was exposed at each target date.",
+      "it": "Consultare le schede edilizie di Doglioni, Scappin, Squassina e Trovò (2017) per i due indirizzi. Registrare prospetto, campata, strato, criterio di datazione, colore documentato ed esposizione a ciascuna data."
     },
     "holder": "Il Prato, publisher, or a lending library",
     "notes": [
-      "research/notes/city/period-appearance.md"
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -471,18 +481,19 @@
     ],
     "status": "source",
     "text": {
-      "en": "The façade types and the inferred storeys and roof forms of ordinary buildings are grade C, with illustrative dimensions not measured from the plates of the typology studies. Trincanato’s Venezia minore (1948) and Gianighian and Pavanini’s Dietro i palazzi (1984) have not been consulted, and each plate’s address and date must be matched to a traced building before its section is used.",
-      "it": "I tipi di facciata e il numero di piani e le forme dei tetti dedotti per gli edifici ordinari sono di grado C, con dimensioni illustrative non misurate sulle tavole degli studi tipologici. Venezia minore di Trincanato (1948) e Dietro i palazzi di Gianighian e Pavanini (1984) non sono stati consultati, e indirizzo e data di ogni tavola vanno abbinati a un edificio tracciato prima di usarne la sezione."
+      "en": "SBN identifiers RAV0233192 and VEA0039294 distinguish Trincanato’s Venezia minore (1948) and Gianighian and Pavanini’s Dietro i palazzi (1984). The atlas’s present façade table describes classes such as casa a schiera and palazzetto without citing a measured plate/address pair. Bibliographic identification leaves this pairing open.",
+      "it": "Gli identificativi SBN RAV0233192 e VEA0039294 distinguono Venezia minore (1948) di Trincanato e Dietro i palazzi (1984) di Gianighian e Pavanini. La tabella attuale dell’atlante descrive tipi quali casa a schiera e palazzetto senza associare tavole misurate a indirizzi. L’identificazione bibliografica lascia aperta questa corrispondenza."
     },
     "settle": {
-      "en": "Both books, with each plate matched to a traced building by address and date.",
-      "it": "I due volumi, con ogni tavola abbinata a un edificio tracciato per indirizzo e data."
+      "en": "Read the copy of each edition with its plates and indices. Start with any plate naming a sestiere number in the drawn housing samples and match the surveyed section, façade and survey date to that traced footprint.",
+      "it": "Consultare un esemplare di ciascuna edizione con tavole e indici. Iniziare da una tavola con numerazione di sestiere presente nei campioni di case disegnati e abbinare sezione, prospetto e data del rilievo alla sagoma."
     },
     "holder": "Lending libraries, through OPAC SBN",
     "notes": [
       "research/notes/city/city-evidence.md",
       "research/notes/city/period-appearance.md",
-      "research/notes/early/early-1200-1346.md"
+      "research/notes/early/early-1200-1346.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -501,17 +512,18 @@
     ],
     "status": "rights",
     "text": {
-      "en": "The atlas links to Carpaccio’s Rialto, Bellini’s Procession, Canaletto’s Grand Canal mouth and stone Rialto, the National Gallery and Wallace Collection Canalettos and the Bodley 264 miniature, but may not yet show thumbnails or crops of them beside the 3D scene. The holders’ terms for thumbnails and crops are open or unverified.",
-      "it": "L’atlante rimanda al Rialto di Carpaccio, alla Processione di Bellini, alla foce del Canal Grande e al Rialto in pietra di Canaletto, ai Canaletto della National Gallery e della Wallace Collection e alla miniatura di Bodley 264, ma non può ancora mostrarne miniature o ritagli accanto alla scena 3D. Le condizioni dei detentori per miniature e ritagli sono aperte o non verificate."
+      "en": "The Accademia’s image request includes digital publication. Wallace’s policy treats qualifying low-resolution non-commercial use under CC BY-NC-ND 4.0, whose section 2(a)(1)(B) allows producing but bars sharing adapted material. That category still requires eligible image files and does not answer the separate crop request. The NGA’s CC0 Berardi Redentore is a viable different object and provides no permission for the requested works.",
+      "it": "La richiesta d’uso delle immagini dell’Accademia comprende la pubblicazione digitale. La Wallace Collection tratta gli usi non commerciali a bassa risoluzione che soddisfano le condizioni sotto CC BY-NC-ND 4.0, la cui sezione 2(a)(1)(B) permette di produrre ma vieta di condividere materiale elaborato. La categoria richiede comunque copie ammesse e lascia distinta la richiesta per i ritagli. Il Redentore di Berardi in CC0 alla NGA è un’opera diversa e non autorizza quelle in esame."
     },
     "settle": {
-      "en": "Each holder’s written permission, asked for separately for a full-image thumbnail and for crops.",
-      "it": "Il permesso scritto di ciascun detentore, chiesto separatamente per una miniatura dell’immagine intera e per i ritagli."
+      "en": "Obtain item-specific written terms for an unaltered thumbnail and a crop for Accademia 566/567, RCIN 400519, Philadelphia 1404, NG938, P511 and Bodley 264 fol. 218r, with the permitted file, size and credit. Record each under action 17.",
+      "it": "Acquisire condizioni scritte per miniatura integrale e ritaglio di Accademia 566/567, RCIN 400519, Philadelphia 1404, NG938, P511 e Bodley 264 c. 218r, con file ammesso, dimensione e credito. Registrare ogni risposta nell’azione 17."
     },
     "holder": "Gallerie dell’Accademia, Royal Collection Trust, Philadelphia Art Museum, National Gallery, Wallace Collection and Bodleian Libraries",
     "notes": [
       "research/notes/city/period-appearance.md",
-      "research/notes/early/early-1200-1346.md"
+      "research/notes/early/early-1200-1346.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -528,14 +540,14 @@
     "status": "archive",
     "work": {
       "priority": 6,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "All 17 inconclusive roofs have August 1996 and 9 July 1998 observations. They fall within the 1999 frames 45_1284 and 45_1285. Three photographs from 1997 did not identify any of the disputed roof parts.",
-        "it": "Per tutti i 17 tetti incerti si hanno riprese dell’agosto 1996 e del 9 luglio 1998. Tutti rientrano nei fotogrammi 45_1284 e 45_1285 del 1999. Tre fotografie del 1997 non hanno permesso di identificare gli elementi incerti."
+        "en": "The IUAV frame layer returns zero records with 1996 or 1997 as the principal flight year in the city envelope 12.306–12.374 E, 45.420–45.454 N. Its 86991–86993 identify three colour frames from 31 August 1999. The online request for 45_1285 expressly limits email addresses to iuav.it and the 636 × 600 preview can show the townscape but not settle the 17 roofs. The Region’s IODL statement covers its own 1978–2013 JPEGs; the specific holder’s full-resolution files still need confirmation.",
+        "it": "Lo strato dei fotogrammi IUAV restituisce zero record con anno principale di volo 1996 o 1997 nell’inviluppo urbano 12,306–12,374 E, 45,420–45,454 N. I record 86991–86993 identificano tre fotogrammi a colori del 31 agosto 1999. La richiesta online del 45_1285 ammette espressamente solo indirizzi iuav.it e l’anteprima da 636 × 600 mostra l’insieme urbano senza risolvere i 17 tetti. La dichiarazione IODL della Regione riguarda i propri JPEG del 1978–2013; la copertura per i file integrali specifici va confermata."
       },
       "next": {
-        "en": "Inspect the original IUAV frames at the 17 listed building IDs. For storeys, match the specific elevation in a dated street or oblique photograph.",
-        "it": "Esaminare gli originali IUAV nelle posizioni dei 17 edifici elencati. Per il numero dei piani identificare il singolo prospetto in una fotografia da terra o obliqua datata."
+        "en": "Obtain colour originals 45_1284–1286 under action 15, with the frame-specific reuse terms, and inspect the 17 listed roof locations. Seek elevation photographs for storey checks.",
+        "it": "Acquisire gli originali a colori 45_1284–1286 nell’azione 15 con le condizioni specifiche di riuso ed esaminare le 17 posizioni dei tetti. Cercare fotografie dei prospetti per verificare i piani."
       },
       "request": "17-iuav-circe-original-aerial-frames"
     },
@@ -556,7 +568,8 @@
       "research/notes/districts/castello.md",
       "research/notes/districts/dorsoduro.md",
       "research/notes/districts/san-marco.md",
-      "research/notes/city/aerial-shortlist-1997.md"
+      "research/notes/city/aerial-shortlist-1997.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -569,19 +582,20 @@
     ],
     "status": "rights",
     "text": {
-      "en": "May outlines traced from the AIMA August 1996 and AGEA 30 May 2012 orthophotos, viewed through the national WMS, be published, and with what credit? The orthophoto record lists only the viewing service, and nine AIMA and three AGEA study outlines in Dorsoduro wait on the answer.",
-      "it": "Si possono pubblicare, e con quale credito, sagome ricavate dalle ortofoto AIMA dell’agosto 1996 e AGEA del 30 maggio 2012 consultate attraverso il WMS nazionale? La scheda delle ortofoto indica solo il servizio di consultazione, e nove sagome di studio AIMA e tre AGEA a Dorsoduro attendono la risposta."
+      "en": "The western AIMA ISO record specifies source credit and the WMS as distribution. The MASE legal notice’s CC BY 4.0 download provision is tied to datasets supplied via its download service. The 2012 comparison uses a different AGEA product. The recorded point dates identify aerial material and supply no written terms for distributing the twelve study outlines.",
+      "it": "Il record ISO occidentale AIMA prescrive il credito alla fonte e indica il WMS per la distribuzione. La previsione di scaricamento CC BY 4.0 delle note legali MASE riguarda i dati forniti tramite il servizio di download. Il confronto del 2012 usa un diverso prodotto AGEA. Le date ai punti identificano le riprese ma non danno condizioni scritte per distribuire le dodici sagome di studio."
     },
     "settle": {
-      "en": "The ministry’s written answer on publishing traced outlines and the credit it requires.",
-      "it": "La risposta scritta del ministero sulla pubblicazione delle sagome ricavate e sul credito richiesto."
+      "en": "Obtain and file the ministry’s answer under action 16 for traced vector outlines from AIMA frames 127160w/128130w and the May 2012 AGEA layer, including the attribution to place on the data.",
+      "it": "Acquisire e registrare nell’azione 16 la risposta ministeriale per contorni vettoriali ricavati dai fotogrammi AIMA 127160w/128130w e dallo strato AGEA del maggio 2012, con l’attribuzione da apporre ai dati."
     },
     "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
     "notes": [
       "research/notes/city/city-survey-evidence.md",
       "research/notes/districts/cannaregio.md",
       "research/notes/districts/dorsoduro.md",
-      "research/notes/districts/santa-croce.md"
+      "research/notes/districts/santa-croce.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -597,16 +611,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Today’s roof tones come from the 2012 national orthophoto, fourteen years before the edition. The regional 2024 orthophoto, rv:ortofoto_agea_2024, could not be sampled because its service refused every connection from the build machine on 27 November 2026, and its flight dates and reuse terms are not recorded.",
-      "it": "Le tonalità dei tetti di Oggi provengono dall’ortofoto nazionale del 2012, quattordici anni prima dell’edizione. L’ortofoto regionale del 2024, rv:ortofoto_agea_2024, non è stata campionata perché il suo servizio ha rifiutato ogni connessione dalla macchina di build il 27 novembre 2026, e le sue date di volo e condizioni di riuso non sono registrate."
+      "en": "The Veneto WMS now lists ortofoto_agea_2024 with its full and overview layers. A GetMap at 12.333–12.341 E, 45.435–45.441 N returned a 1,024 × 768 JPEG. GetFeatureInfo there returned RGB and alpha on the overview, with no capture date or licence. The tested roof window confirms access and leaves the palette sample and flight-level rights open.",
+      "it": "Il WMS del Veneto elenca ora ortofoto_agea_2024 con gli strati integrale e di sintesi. Un GetMap a 12,333–12,341 E, 45,435–45,441 N ha restituito un JPEG di 1.024 × 768. GetFeatureInfo nello stesso punto ha dato RGB e alfa sullo strato di sintesi, senza data di ripresa o licenza. La finestra verifica l’accesso; restano il campionamento dei tetti e i diritti delle riprese."
     },
     "settle": {
-      "en": "A rerun of the palette script on the 2024 layer from a network the regional service accepts, with its flight dates and terms recorded.",
-      "it": "Una nuova esecuzione dello script delle tavolozze sullo strato del 2024 da una rete accettata dal servizio regionale, con date di volo e condizioni registrate."
+      "en": "Find the regional AGEA 2024 flight index and data-specific terms, then sample the full-resolution layer against the Today roof masks using period-palettes.py. File its date range, output and provenance in the bake wave.",
+      "it": "Individuare l’indice di volo AGEA 2024 e le condizioni specifiche regionali, poi campionare lo strato integrale con le maschere dei tetti attuali tramite period-palettes.py. Registrare intervallo di ripresa, risultati e provenienza nella ricostruzione."
     },
     "holder": "Regione del Veneto",
     "notes": [
-      "research/notes/city/period-appearance.md"
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -622,18 +637,19 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The height check against airborne LiDAR could not run: the PST cells over the atlas have blank acquisition contracts, a direct download of the cell that holds both bridge pilots gave empty files, and the one contracted eastern cell had no building with enough paired returns. Whether those surveys exist, and what their vertical datum is, is unknown.",
-      "it": "La verifica delle altezze con il LiDAR aereo non è stata possibile: le celle PST sull’atlante hanno contratti di acquisizione vuoti, lo scaricamento diretto della cella che contiene i due saggi sui ponti ha dato file vuoti e l’unica cella orientale con contratto non aveva edifici con abbastanza ritorni appaiati. Non si sa se quei rilievi esistano né quale sia il loro riferimento altimetrico."
+      "en": "The PST verification distinguishes the February 2008 2 m coast campaign from the 1 m river campaigns. The atlas’s blank-contract coastal cell C45421232_0202 returned empty TIFFs in the earlier download probe, whereas the neighbouring contract 140 C45421236_0202 produces paired cells beyond the sampled eaves. The PST distribution licence identifies supplied data and says nothing about a missing tile or its datum.",
+      "it": "La verifica PST distingue la campagna costiera a 2 m del febbraio 2008 dalle campagne fluviali a 1 m. La cella costiera senza contratto C45421232_0202 del precedente tentativo ha dato TIFF vuoti; la vicina C45421236_0202 del contratto 140 dà celle abbinate fuori dalle gronde campionate. La licenza PST riguarda i dati forniti e non indica quota o esistenza della tessera mancante."
     },
     "settle": {
-      "en": "The ministry’s original DSM and DTM GeoTIFFs for the blank cells, with their vertical datum.",
-      "it": "I GeoTIFF originali DSM e DTM del ministero per le celle vuote, con il loro riferimento altimetrico."
+      "en": "Get a survey-coverage determination and the original paired DSM and DTM for C45421232_0202 and the other blank cells, with acquisition and vertical reference metadata under action 28.",
+      "it": "Ottenere conferma della copertura e DSM e DTM originali abbinati per C45421232_0202 e le altre celle senza contratto, con metadati di acquisizione e riferimento altimetrico nell’azione 28."
     },
     "holder": "Ministero dell’Ambiente e della Sicurezza Energetica, Geoportale Nazionale",
     "notes": [
       "research/notes/city/veneto-lidar-verification.md",
       "research/notes/city/city-survey-evidence.md",
-      "research/notes/city/period-city-modern.md"
+      "research/notes/city/period-city-modern.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -656,12 +672,12 @@
     ],
     "status": "source",
     "text": {
-      "en": "The CTRN eaves heights come from a mosaic based on the 2007 or earlier regional map with later updates, and most records carry a May 2020 processing date. The acquisition date and vertical datum of each survey are unconfirmed, so the persistence of each measured height to Today and to 1997 is assumed.",
-      "it": "Le altezze di gronda CTRN provengono da un mosaico basato sulla carta regionale del 2007 o precedente, con aggiornamenti successivi, e la maggior parte dei record porta una data di elaborazione di maggio 2020. Data di acquisizione e riferimento altimetrico di ciascun rilievo non sono confermati, per cui la persistenza di ogni altezza misurata fino a Oggi e al 1997 è presunta."
+      "en": "The pinned ARPAV feature collection has 30,832 records. Of their data_ini values, 30,772 fall in May 2020; the remainder span September 2020 to September 2026. For example, feature 2726822 records piede 0.23, gronda 3.84 and altezza 3.61 but has no acquisition-date or datum field. The GeoNode host reset the HTTP connection; the Regione building footprints are a separate layer.",
+      "it": "La raccolta ARPAV fissata contiene 30.832 record. Di questi 30.772 hanno data_ini nel maggio 2020; gli altri vanno dal settembre 2020 al settembre 2026. Ad esempio l’elemento 2726822 riporta piede 0,23, gronda 3,84 e altezza 3,61 senza campi per data di acquisizione o datum. L’host GeoNode ha resettato la connessione HTTP; le sagome edilizie della Regione sono uno strato distinto."
     },
     "settle": {
-      "en": "The acquisition date and vertical datum of each survey record, from ARPA Veneto.",
-      "it": "Data di acquisizione e riferimento altimetrico di ciascun record di rilievo, forniti da ARPA Veneto."
+      "en": "Obtain ARPAV’s feature-level flight or ground-survey dates and the vertical reference or transformation specification keyed by idedi, starting at the two bridge pilots and the later data_ini groups.",
+      "it": "Ottenere da ARPAV le date di volo o rilievo e il riferimento altimetrico o la trasformazione per idedi, iniziando dai due ponti pilota e dai gruppi con data_ini più recente."
     },
     "holder": "ARPA Veneto",
     "notes": [
@@ -672,7 +688,8 @@
       "research/notes/districts/castello.md",
       "research/notes/districts/dorsoduro.md",
       "research/notes/districts/san-marco.md",
-      "research/notes/districts/ordinary-audit-findings.md"
+      "research/notes/districts/ordinary-audit-findings.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -688,16 +705,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Most CTRN survey records in the atlas snapshot keep only three vertices, so they supply eaves but not building outlines. A close-scale re-acquisition failed on 28 November 2026 when the ARPAV service reset every request, and the regional Edifici del Veneto layer describes whole buildings, not the survey’s volume units.",
-      "it": "La maggior parte dei record CTRN nell’istantanea dell’atlante conserva solo tre vertici, per cui fornisce le gronde ma non le sagome degli edifici. Il nuovo prelievo a scala ravvicinata non è riuscito il 28 novembre 2026, perché il servizio ARPAV ha interrotto ogni richiesta, e lo strato regionale Edifici del Veneto descrive edifici interi, non le unità volumetriche del rilievo."
+      "en": "The ARPAV GeoNode layer and its GeoServer WFS GetCapabilities reset the connection. Feature 2726822 in the pinned WMS extraction has only two distinct coordinate pairs; retransmitting that ring cannot recover the original building unit. The Regione Edifici geometries concern whole mapped footprints and lack the matching volume-unit identifiers.",
+      "it": "Lo strato GeoNode ARPAV e il GetCapabilities WFS di GeoServer hanno resettato la connessione. L’elemento 2726822 dell’estrazione WMS fissata contiene due sole coppie di coordinate distinte; ritrasmettere l’anello non recupera l’unità volumetrica originale. Le geometrie Edifici della Regione riguardano sagome intere e non hanno gli identificativi corrispondenti."
     },
     "settle": {
-      "en": "Full CTRN outlines for each eaves record, from the ARPAV service or a download.",
-      "it": "Sagome CTRN complete per ciascun record di gronda, dal servizio ARPAV o da uno scaricamento."
+      "en": "Acquire either an ARPAV WFS export or the source volume polygons by idedi. Validate original rings and join them to the 30,832 eaves records before retesting unmatched or multiply matched walls.",
+      "it": "Acquisire un’esportazione WFS ARPAV o i poligoni sorgente delle unità volumetriche per idedi. Verificare gli anelli originali e associarli ai 30.832 record di gronda prima di ricontrollare muri senza abbinamento o con più candidati."
     },
     "holder": "ARPA Veneto",
     "notes": [
-      "research/notes/city/city-survey-evidence.md"
+      "research/notes/city/city-survey-evidence.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -721,14 +739,14 @@
     "status": "source",
     "work": {
       "priority": 7,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "result": {
-        "en": "On 10 December 2026, 233 of 322 sampled 1997 walls and 585 of 662 Today walls match their named CTRN eaves. The other 89 and 77 publish their height at C under the inferred method their cards name. Of these, 100 have no record within 1.5 m or only records centred in neighbours, 50 have an unattached record nearby, 10 are tall parts that keep their tag, two are kept walls, three have records of their own and one 1997 wall follows an inconclusive aerial check.",
-        "it": "Al 10 dicembre 2026, 233 dei 322 muri campionati del 1997 e 585 dei 662 di Oggi coincidono con la gronda CTRN indicata. Gli altri 89 e 77 pubblicano l’altezza al grado C con il metodo dedotto che le loro schede nominano. Di questi, 100 non hanno record entro 1,5 m o solo record centrati nei vicini, 50 hanno vicino un record non attribuito, 10 sono parti alte che conservano l’attributo, due sono muri conservati, tre hanno record propri e un muro del 1997 segue una verifica aerea non risolutiva."
+        "en": "The last shipped sample still has 233 of 322 matched eaves in 1997 and 585 of 662 Today. The August 1996 and May 2012 orthophotos identify persistent roof blocks at the two bridge pilots, with no elevation measurement. The current height code uses centroid attachment and a separate tall-part rule. It needs full ARPAV volume rings to test the lane, court and party-wall cases.",
+        "it": "L’ultimo campione pubblicato ha ancora 233 gronde abbinate su 322 nel 1997 e 585 su 662 a Oggi. Le ortofoto di agosto 1996 e maggio 2012 identificano blocchi di tetti persistenti presso i due ponti pilota, senza misure di elevazione. Il codice attuale usa l’associazione per centroide e una regola separata per le parti alte. Servono gli anelli volumetrici ARPAV integri per verificare i casi di calle, corte e muro comune."
       },
       "next": {
-        "en": "For 1997, verify persistence before carrying a later elevation back. Settle whether a non-tower part tagged at least 20 m should take the CTRN records centred in it, with the San Marco review, and obtain full CTRN outlines to place the unattached records.",
-        "it": "Per il 1997 verificare la persistenza prima di retrodatare una quota successiva. Decidere con la revisione di San Marco se una parte alta almeno 20 m che non è una torre debba prendere i record CTRN centrati in essa, e reperire le sagome CTRN complete per collocare i record non attribuiti."
+        "en": "Pair the 1997 sampled wall anchors with dated elevations to test persistence. Review the non-tower parts tagged at least 20 m with the San Marco review and retest the 50 unattached nearby survey records with full polygons.",
+        "it": "Abbinare gli ancoraggi campionati del 1997 a prospetti datati per verificare la permanenza. Esaminare con la revisione di San Marco le parti alte almeno 20 m che non sono torri e ricontrollare i 50 record vicini non attribuiti con poligoni integri."
       },
       "request": "23-mase-pst-lidar-cells"
     },
@@ -742,7 +760,8 @@
     },
     "notes": [
       "research/notes/city/city-survey-evidence.md",
-      "research/notes/city/period-city-modern.md"
+      "research/notes/city/period-city-modern.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -779,16 +798,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Of the heights carried back to 1846–1913 from the CTRN survey, the 1808 storey estimates and the storey rule, 21 sampled rows on 18 walls have been compared with dated views. Thirteen rows on 12 walls rest on photographs, judged by height to within one ordinary storey, and eight on Ongania’s 1890 engraved panorama. Eleven of the photographed walls, in five areas, have a photograph dated before the edition’s next date, one of them on the Giudecca and none in Cannaregio or Santa Croce, short of the 30 sought. Three fail: Palazzi Minotto and Barbarigo and Palazzo Bembo are drawn 4.8 m and 9.6 m below their photographed fronts, and the Giudecca fondamenta row west of the Redentore about 4 m above its two- and three-storey houses. Their corrections wait for a bake wave. The Prigioni Nuove pass by height and stay a D placeholder.",
-      "it": "Delle altezze riportate indietro al 1846–1913 dal rilievo CTRN, dalle stime di piani del 1808 e dalla regola dei piani, 21 righe campionate su 18 muri sono state confrontate con vedute datate. Tredici righe su 12 muri si basano su fotografie, giudicate per altezza entro un piano ordinario, e otto sul panorama inciso di Ongania del 1890. Undici dei muri fotografati, in cinque aree, hanno una fotografia datata prima dell’edizione successiva, uno sulla Giudecca e nessuno a Cannaregio o a Santa Croce, meno dei 30 cercati. Tre non sono superati: i palazzi Minotto e Barbarigo e palazzo Bembo sono disegnati 4,8 m e 9,6 m sotto i fronti fotografati, e la fila della fondamenta della Giudecca a ovest del Redentore circa 4 m sopra le sue case di due e tre piani. Le loro correzioni attendono una tornata di cottura. Le Prigioni Nuove sono superate per altezza e restano un valore provvisorio di grado D."
+      "en": "The research note records the I10 bake’s three adjustments for Minotto/Barbarigo, Bembo and the Giudecca stretch west of the Redentore, and the I11 bake’s separate Dolfin Manin adjustment. This supersedes the directory’s older claim that all three corrections await a bake. The 10 December check still has only eleven photographic wall matches dated before the next edition, including one on Giudecca and none in Cannaregio or Santa Croce.",
+      "it": "La nota di ricerca registra le tre correzioni recepite nella ricostruzione I10 per Minotto/Barbarigo, Bembo e la Giudecca a ovest del Redentore, e la distinta correzione Dolfin Manin in I11. Ciò supera l’indicazione precedente secondo cui tutte e tre attendevano la ricostruzione. La verifica del 10 dicembre conta ancora soltanto undici muri con fotografia anteriore all’edizione successiva, uno alla Giudecca e nessuno in Cannaregio o Santa Croce."
     },
     "settle": {
-      "en": "Dated photographs of at least 30 sampled walls across the seven areas, two of them on the Giudecca, compared by height to within one storey, and a bake that applies the corrections the failing rows record.",
-      "it": "Fotografie datate di almeno 30 muri campionati nelle sette aree, due dei quali sulla Giudecca, confrontate per altezza con uno scarto massimo di un piano, e una cottura che applichi le correzioni registrate dalle righe non superate."
+      "en": "Use dated photographic views of the 102 registered candidates to reach 30 walls across the seven areas, at least two on Giudecca. Compare within one storey, log each match and apply any additional failures in a coordinated bake.",
+      "it": "Usare fotografie datate dei 102 candidati registrati per raggiungere 30 muri nelle sette aree, almeno due alla Giudecca. Confrontare entro un piano, documentare ogni corrispondenza e applicare le nuove correzioni in una ricostruzione coordinata."
     },
     "notes": [
       "research/notes/city/city-survey-evidence.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-city-surveys.md"
     ]
   },
   {
@@ -806,16 +826,17 @@
     ],
     "status": "archive",
     "text": {
-      "en": "At the San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria canal banks, the 1808 vector edition gives an ambiguous or two-stage result. The original Napoleonic cadastre sheets have not been consulted there.",
-      "it": "Lungo le rive dei rii di San Leonardo, dei Ballini, di Sant’Isepo, dei Do Ponti e di Gesù e Maria, l’edizione vettoriale del 1808 dà un esito ambiguo o in due fasi. I fogli originali del catasto napoleonico non vi sono stati consultati."
+      "en": "ASVe Censo stabile, series 001, describes oversized 1:2,000 maps available in digital form in the reading room. An item-by-item child query on that public record returned zero entries. The public EPFL geometry contains 24,430 features, including separate water and street classes, with no sheet number in the feature fields. It gives a channel at Cristo but an ambiguous street/building split at Drio la Chiesa. A second vector comparison cannot substitute for the original strokes around the banks.",
+      "it": "Il Censo stabile ASVe, serie 001, descrive mappe di grande formato a 1:2.000 consultabili in forma digitale in sala. L’interrogazione pubblica dei record subordinati ne ha restituiti zero. Il file geometrico EPFL contiene 24.430 elementi, con acqua e strade distinte e senza numero di foglio nei campi geometrici. Mostra acqua al Cristo ma un’ambigua divisione fra strada ed edificio dietro la chiesa. Un ulteriore confronto vettoriale non sostituisce i segni originali delle sponde."
     },
     "settle": {
-      "en": "The original Napoleonic sheets for those banks, unless a usable online copy turns up.",
-      "it": "I fogli napoleonici originali per quelle rive, a meno che non emerga una copia in rete utilizzabile."
+      "en": "Read the original map portions for San Leonardo, Ballini, Sant’Isepo, Do Ponti and Gesù e Maria in series 001. Record district, sheet and survey date, and distinguish painted banks, bridge decks, and corrections.",
+      "it": "Leggere in serie 001 le porzioni originali per San Leonardo, Ballini, Sant’Isepo, Do Ponti e Gesù e Maria. Registrare comune censuario, foglio e data di rilievo e distinguere sponde disegnate, ponti e rettifiche."
     },
     "holder": "Archivio di Stato di Venezia, Censo stabile",
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -830,17 +851,18 @@
     ],
     "status": "archive",
     "text": {
-      "en": "The fill dates of the Rio de Sant’Isepo, the Rio dei Do Ponti behind the church, the Rio dei Ballini and the Rio de Gesù e Maria rest on two lists that both derive from Zucchetta, so they count as one source. The municipal works file for each nineteenth-century canal fill has not been consulted.",
-      "it": "Le date di interramento del rio de Sant’Isepo, del rio dei Do Ponti dietro la chiesa, del rio dei Ballini e del rio de Gesù e Maria si basano su due elenchi che derivano entrambi da Zucchetta, e valgono quindi come una sola fonte. Il fascicolo dei lavori municipali di ciascun interramento ottocentesco non è stato consultato."
+      "en": "The public BPL plan revised through 1846 shows Sant’Isepo near the gardens at the southeast of Castello. It provides a late plan comparison, with no works date. The four event entries for Sant’Isepo, the Do Ponti reach behind the church, Ballini and Gesù e Maria cite the derivative Zucchetta lists for their disputed intervals. The 1808 comparison is ambiguous at Sant’Isepo and Drio la Chiesa and supplies only a pre-fill state where water is clear.",
+      "it": "La pianta BPL aggiornata al 1846 mostra Sant’Isepo presso i giardini nella parte sudorientale di Castello. Offre un confronto cartografico successivo, senza data dei lavori. Le quattro voci di Sant’Isepo, dei Do Ponti dietro la chiesa, dei Ballini e di Gesù e Maria citano gli elenchi derivati da Zucchetta per gli intervalli discussi. Il confronto del 1808 è ambiguo per Sant’Isepo e Drio la Chiesa e dà solo lo stato antecedente laddove l’acqua è chiara."
     },
     "settle": {
-      "en": "The municipal works file for each fill.",
-      "it": "Il fascicolo dei lavori municipali di ciascun interramento."
+      "en": "Locate municipal contract, order or completed-works records for each of the four reaches. Search the Prefettura dell’Adriatico’s garden works for Sant’Isepo under its alternative names and distinguish each Do Ponti reach in the relevant municipal register.",
+      "it": "Individuare contratti, ordini o collaudi municipali per ciascuno dei quattro tratti. Cercare Sant’Isepo con i nomi alternativi negli atti della Prefettura dell’Adriatico sui giardini e distinguere ogni tratto dei Do Ponti nel registro municipale pertinente."
     },
     "holder": "Archivio Municipale di Venezia",
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -852,14 +874,14 @@
     "status": "source",
     "work": {
       "priority": 8,
-      "checked": "2026-12-09",
+      "checked": "2026-12-11",
       "result": {
-        "en": "Romanelli’s 1818 plan covers Guglie–Anconetta. It leaves the Cristo and Drio la Chiesa reaches open between the proposed 1818 and 1850 dates.",
-        "it": "La pianta di Romanelli del 1818 riguarda il tratto Guglie–Anconetta. Per i tratti del Cristo e di Drio la Chiesa restano possibili le date del 1818 e del 1850."
+        "en": "The BPL scan commonwealth:ht250964g carries the revision through 1846 and omits the railway station. The 1808 vector has water along 88% of the checked Cristo way (EPFL way/21781) while Drio la Chiesa divides into street and buildings. Romanelli’s 1818 segment proves the Guglie–Anconetta reach, and the later historical map label alone would leave the start of each fill uncertain. The Lista di Spagna and Pensieri edition defaults remain provisional.",
+        "it": "La scansione BPL commonwealth:ht250964g reca la revisione fino al 1846 e omette la stazione. Il vettore del 1808 ha acqua lungo l’88% del tratto del Cristo verificato (EPFL way/21781), mentre Drio la Chiesa è ripartito fra strada ed edifici. Il segmento di Romanelli del 1818 documenta Guglie–Anconetta; un’etichetta della pianta successiva da sola lascerebbe incerto l’inizio dei singoli interramenti. Restano provvisorie le date predefinite per Lista di Spagna e Pensieri."
       },
       "next": {
-        "en": "Read each of the two reaches on the plan revised through 1846, then compare the dated Austrian sheet. Seek municipal works files for the actual fill date.",
-        "it": "Leggere separatamente i due tratti sulla pianta aggiornata al 1846 e confrontarli con il foglio austriaco datato. Cercare negli atti municipali la data dei lavori."
+        "en": "Match Cristo and Drio la Chiesa separately on the revised plan using their junctions as local controls. Compare the same points on the dated Austrian sheet once the written terms are filed. Match the station approach and Pensieri to contemporary work files to resolve the edition cut-off.",
+        "it": "Abbinare separatamente Cristo e Drio la Chiesa sulla pianta riveduta usando gli incroci come controlli locali. Confrontarli sul foglio austriaco datato una volta depositate le condizioni scritte. Collegare il raccordo della stazione e i Pensieri a fascicoli coevi per risolvere il limite temporale."
       },
       "request": "1-asve-austrian-cadastre-sheets"
     },
@@ -872,7 +894,8 @@
       "it": "La lettura di questi tratti sulla pianta aggiornata al 1846 e sui fogli austriaci."
     },
     "notes": [
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -887,16 +910,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Nine demolitions of churches and an oratory after 1808, among them San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin and the Anconetta, are dated only from Tassini’s Curiosità veneziane (1872) and Wikipedia, which may not be independent, or from one of them alone.",
-      "it": "Nove demolizioni di chiese e di un oratorio successive al 1808, tra cui San Vio, Santa Maria in Broglio, Sant’Angelo, San Stin e l’Anconetta, sono datate solo dalle Curiosità veneziane di Tassini (1872) e da Wikipedia, che potrebbero non essere indipendenti, o da una sola delle due."
+      "en": "Tassini’s 1872 Curiosità and 1885 Edifici are witnesses by the same author. The latter p. 57 dates the San Mattio tower’s demolition to 1818 and the church’s removal afterwards. Its p. 63 says San Stin was demolished a few years after 1810, giving a bound rather than a year. Levi’s January 1839 reading at Santa Maria Nova illustrates why a tower date must be checked against the associated building before it dates the church. None of those readings upgrades all nine single-source dates.",
+      "it": "Le Curiosità del 1872 e gli Edifici del 1885 sono testimonianze dello stesso Tassini. A p. 57 gli Edifici datano al 1818 la demolizione del campanile di San Mattio e collocano dopo quella della chiesa. A p. 63 San Stin risulta distrutta pochi anni dopo il 1810, fornendo un limite oltre il quale cercare l’anno. La lettura di Levi del gennaio 1839 per Santa Maria Nova mostra perché la data della torre vada verificata sull’edificio associato prima di usarla per la chiesa. Le letture lasciano aperte le nove date a fonte singola."
     },
     "settle": {
-      "en": "A primary record or a second independent source for each demolition date.",
-      "it": "Un documento primario o una seconda fonte indipendente per la data di ciascuna demolizione."
+      "en": "For each demolition, read the sale, demolition permit, site clearance or dated plan showing the state of the church fabric. Start with San Mattio’s separate tower and church removals and the municipal suppression and disposal files for San Vio and San Stin.",
+      "it": "Per ogni demolizione leggere vendita, licenza, sgombero o pianta datata che mostri lo stato della chiesa. Iniziare dai distinti abbattimenti della torre e della chiesa di San Mattio e dagli atti di soppressione e alienazione di San Vio e San Stin."
     },
     "notes": [
       "research/notes/city/period-city-events.md",
-      "research/notes/city/event-sources-audit.md"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -915,16 +939,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Where a church was rebuilt after 1500 or c. 1729, the atlas draws the earlier church as the present outline at 9 m, or lets the present outline stand in with height D, because no source gives the earlier form. The earlier churches’ plans, heights and towers are unknown, and the old Fava chapel and the Scuola Dalmata’s earlier building have no outline in 1500.",
-      "it": "Dove una chiesa fu ricostruita dopo il 1500 o il 1729 circa, l’atlante disegna la chiesa precedente come la sagoma attuale a 9 m, oppure usa la sagoma attuale come sostituto con altezza D, perché nessuna fonte ne indica la forma. Impianti, altezze e campanili delle chiese precedenti non sono noti, e la vecchia cappella della Fava e l’edificio precedente della Scuola Dalmata non hanno sagoma nel 1500."
+      "en": "Ughi’s shaded church signs place buildings within street blocks. Their symbols and the 68 m district-scale P90 do not give standing walls or eaves. The separate Carlevarijs Campo San Stae print centres the neighbouring Mocenigo palace and leaves the pre-Rossi church without a measured façade or nave. The same present-footprint fallback cannot establish the old Fava chapel or predecessor of the Scuola Dalmata.",
+      "it": "I simboli ombreggiati delle chiese in Ughi situano gli edifici nei loro isolati. I simboli e il P90 di 68 m a scala di quartiere non forniscono murature o gronde. La distinta veduta di Carlevarijs su campo San Stae è incentrata sul vicino palazzo Mocenigo e lascia la chiesa precedente a Rossi senza facciata o navata misurate. L’impiego della sagoma attuale non consente di ricostruire l’antica cappella della Fava o la sede precedente della Scuola Dalmata."
     },
     "settle": {
-      "en": "A dated plan, view or description of each earlier church.",
-      "it": "Una pianta, una veduta o una descrizione datata di ciascuna chiesa precedente."
+      "en": "Find a pre-rebuilding foundation plan, visitation or prospect for each held church. Begin with the San Stae project drawings for the old-to-new wall comparison and the foundation or possession papers for the Fava and Scuola Dalmata.",
+      "it": "Cercare per ciascuna chiesa sospesa planimetrie, visite o prospetti anteriori alla ricostruzione. Iniziare dai disegni di progetto di San Stae per confrontare le murature e dagli atti di fondazione o possesso della Fava e della Scuola Dalmata."
     },
     "notes": [
       "research/notes/city/period-city-events.md",
-      "research/notes/city/period-city.md"
+      "research/notes/city/period-city.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -954,15 +979,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "What share of houses had straw, shingle or tile roofs in c. 1200, c. 1346 and 1500? Dorigo’s examples identify parishes, not buildings, and the original folios, territorial scope and enforcement of the 1341 restriction on reed or straw roofing that Cecchetti reports remain open.",
-      "it": "Quale quota delle case aveva tetti di paglia, di scandole o di coppi nel 1200 circa, nel 1346 circa e nel 1500? Gli esempi di Dorigo indicano parrocchie, non edifici, e restano aperti i fogli originali, l’ambito territoriale e l’applicazione del divieto del 1341 di coperture in canna o paglia riportato da Cecchetti."
+      "en": "Cecchetti’s Archivio Veneto XXVIII p. 278 and note 5 cite a Quarantia decision of 30 July 1341 in Capitolare dei capisestieri, codice 130, c. 72. His account pairs the prohibition on reed or straw with rules for caulkers’ sheds and shipyards. The territorial scope and actual enforcement need the original wording. Dorigo’s 1161 San Marco shingles and 1199 Santa Maria Jubanico tiles are positive parish examples, with no denominator for the city.",
+      "it": "Cecchetti, Archivio Veneto XXVIII p. 278 e nota 5, cita un provvedimento della Quarantia del 30 luglio 1341 nel Capitolare dei capisestieri, codice 130, c. 72. Nel resoconto il divieto di canna e paglia è accostato alle norme per tettoie dei calafati e squeri. Per l’ambito territoriale e l’applicazione concreta serve il testo originale. Le scandole a San Marco nel 1161 e le tegole a Santa Maria Jubanico nel 1199 di Dorigo sono esempi di parrocchie senza denominatore cittadino."
     },
     "settle": {
-      "en": "The original 1341 and 1353 records and dated, building-level evidence of roof coverings.",
-      "it": "I documenti originali del 1341 e del 1353 e prove datate delle coperture, edificio per edificio."
+      "en": "Read both the 1341 folio and the 1353 San Geremia permission, including rubric, addressees and exceptions. Seek dated contracts or fabric evidence tied to individual roof sites before estimating a share.",
+      "it": "Leggere il foglio del 1341 e il permesso per San Geremia del 1353 con rubrica, destinatari ed eccezioni. Cercare contratti o materiali datati legati a singole coperture prima di stimarne la quota."
     },
     "notes": [
-      "research/notes/city/period-appearance.md"
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -978,15 +1004,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "What is the earliest dated Venetian source that explicitly shows or locates an altana on a roof? Carpaccio depicts the rooftop form in 1496, but the earliest construction and the individual roofs that bore these platforms remain open.",
-      "it": "Qual è la più antica fonte veneziana datata che mostri o localizzi esplicitamente un’altana su un tetto? Carpaccio raffigura la piattaforma sul tetto nel 1496, ma restano aperti la costruzione più antica e i singoli tetti che portavano queste piattaforme."
+      "en": "Cecchetti’s 1316 projection rules concern public passages. Lorenzi’s document 129 and Cecchetti’s printed discussion identify a 1401 provision distinguishing an altana of the Doge’s Palace from a balcony to the Doge’s rooms. The wording leaves its carrier and exact position open. Carpaccio’s 1496 Rialto canvas cat. 566 provides a raised platform above tiled slopes, and overlapping roofs obstruct assignment to one building. Together they date the term and the rooftop depiction without establishing the earliest identified roof.",
+      "it": "Le norme del 1316 sulle sporgenze in Cecchetti riguardano le vie pubbliche. Il documento 129 di Lorenzi e la discussione a stampa di Cecchetti indicano un provvedimento del 1401 che distingue un’altana di Palazzo Ducale dal poggiolo verso le stanze del doge. Restano aperti il sostegno e la posizione esatta. Nel dipinto di Carpaccio del 1496, cat. 566, compare una piattaforma rialzata sopra falde a tegole sovrapposte, che impediscono l’attribuzione a un edificio. Le fonti datano il termine e la raffigurazione di tetto senza stabilire la copertura più antica identificata."
     },
     "settle": {
-      "en": "A dated record or view that ties an altana to an identified roof.",
-      "it": "Un documento o una veduta datata che colleghi un’altana a un tetto identificato."
+      "en": "Trace the 1401 order to its register and match its scope to a palace wing and roof via work accounts, or identify Carpaccio’s platform by comparing an independently dated view and a parcel-specific roof record.",
+      "it": "Risalire al registro del provvedimento del 1401 e collegarne l’intervento ad ala e tetto del palazzo tramite conti dei lavori, oppure identificare la piattaforma di Carpaccio confrontando una veduta indipendente e un documento di copertura particellare."
     },
     "notes": [
-      "research/notes/city/period-appearance.md"
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -999,17 +1026,18 @@
     ],
     "status": "source",
     "text": {
-      "en": "Of the boarding structures that match mapped ferry facilities, 12 remain uncertain in the August 1996 aerial, and the Certosa pier’s attribution is unresolved. The 1997 configuration of the roofed platform at Ferrovia by the Scalzi is unresolved too, so it first appears in Today.",
-      "it": "Tra le strutture d’imbarco che corrispondono a pontili mappati, 12 restano incerte nell’aerofoto dell’agosto 1996, e l’attribuzione del pontile della Certosa non è risolta. Anche la configurazione nel 1997 del pontile coperto di Ferrovia agli Scalzi non è risolta, per cui compare solo in Oggi."
+      "en": "In ferry-platforms.csv, AIMA frame 128130w shows bright shore fabric partly overlapping Arsenale A, bare water at Arsenale B and Bacini, and water at the later Certosa outline. The Certosa OSM way 166644561 v9 describes a roofed pier at a ferry point and leaves its operator attribution open. The Landsat scene has 30 m pixels and the public 1999 previews are too coarse to distinguish roofed boarding platforms at the quay. The Ferrovia roofed platform still lacks a 1997 image match.",
+      "it": "In ferry-platforms.csv, il fotogramma AIMA 128130w mostra tessuto chiaro di riva sovrapposto in parte ad Arsenale A, acqua libera ad Arsenale B e Bacini e acqua nella sagoma successiva della Certosa. La way OSM 166644561 v9 descrive un pontile coperto a una fermata e non ne attribuisce l’esercizio. La scena Landsat ha pixel di 30 m e le anteprime pubbliche del 1999 sono troppo grossolane per distinguere gli imbarcaderi coperti. Manca ancora un riscontro del 1997 per la copertura di Ferrovia."
     },
     "settle": {
-      "en": "Dated imagery or operator records of each platform close to 17 September 1997.",
-      "it": "Immagini datate o documenti del gestore per ciascun pontile, vicini al 17 settembre 1997."
+      "en": "Get dated 1996–1998 ACTV berth drawings, opening or relocation records or vertical/oblique photographs for each held footprint. Confirm Certosa’s operator and identify the specific Scalzi/Ferrovia platform separately.",
+      "it": "Acquisire disegni ACTV di approdo, atti di apertura o spostamento o fotografie verticali/oblique del 1996–1998 per ogni sagoma in sospeso. Confermare il gestore della Certosa e identificare separatamente la struttura specifica di Scalzi/Ferrovia."
     },
     "notes": [
       "research/notes/city/city-geography.md",
       "research/notes/districts/ordinary-audit-findings.md",
-      "research/notes/districts/ferry-platforms.csv"
+      "research/notes/districts/ferry-platforms.csv",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -1035,16 +1063,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "The stone Rialto model matches 20 of the 21 dimensions on Rondelet’s 1841 drawing, but its ground length is unresolved. Guerra and Fanello’s 2011 photogrammetric and laser survey, which would give a modern numeric check, is not available.",
-      "it": "Il modello del Rialto in pietra corrisponde a 20 delle 21 misure del disegno di Rondelet del 1841, ma la sua lunghezza a terra resta irrisolta. Il rilievo fotogrammetrico e laser di Guerra e Fanello del 2011, che darebbe un controllo numerico moderno, non è disponibile."
+      "en": "Rondelet 1841 Tav. IV gives a chord of 28.83 m, a 6.39 m rise and 27.6 m opening at mean water. Tav. III gives the plan of ramps, lanes and stairs. The modern Guerra and Fanello repository record describes measured pavement photogrammetry and a laser scan detecting northeastern soffit deformation, without the numeric tables needed for the ground-length and approach comparisons. The nineteenth-century plate records a historical state and cannot substitute for that modern numeric check.",
+      "it": "Rondelet 1841, tav. IV, dà la corda di 28,83 m, la freccia di 6,39 m e la luce a pelo d’acqua medio di 27,6 m. La tav. III dà la pianta di rampe, corsie e scale. Il repertorio dello studio moderno di Guerra e Fanello descrive la fotogrammetria del lastricato e la scansione laser che rileva una deformazione nordorientale all’intradosso, senza le tabelle necessarie per lunghezza a terra e accessi. La tavola ottocentesca documenta uno stato storico e non sostituisce il controllo numerico moderno."
     },
     "settle": {
-      "en": "Guerra and Fanello’s numeric survey, compared with the model.",
-      "it": "Il rilievo numerico di Guerra e Fanello, confrontato con il modello."
+      "en": "Consult Guerra and Fanello 2011, pp. 43–59, and acquire the plan/control table with endpoints and datum. Compare the slope and horizontal distances separately with the bridge model.",
+      "it": "Consultare Guerra e Fanello 2011, pp. 43–59, e acquisire pianta e tabella dei controlli con estremi e datum. Confrontare separatamente le distanze inclinate e in proiezione orizzontale con il modello."
     },
     "holder": "Università Iuav di Venezia",
     "notes": [
-      "research/notes/city/landmark-source-comparisons.md"
+      "research/notes/city/landmark-source-comparisons.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -1060,15 +1089,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "Revellini and Tassini independently date the opening of Neville’s iron Accademia bridge to 1854, but the start of works around 1852 rests on Revellini alone.",
-      "it": "Revellini e Tassini datano in modo indipendente l’apertura del ponte di ferro di Neville all’Accademia al 1854, ma l’inizio dei lavori verso il 1852 si basa solo su Revellini."
+      "en": "The May 1852 Gazzetta OCR, Notizie recentissime at n47, records the council’s decision to execute the San Vitale–Carità bridge and finance it through a toll. Earlier May discussion describes permission for a toll and a future decision. The November 1854 issue confirms the bridge built. Revellini’s approximate two years therefore agree with a 1852–1854 window; voting and physical commencement are distinct events.",
+      "it": "L’OCR della Gazzetta di maggio 1852, Notizie recentissime a n47, registra la decisione consiliare di eseguire il ponte San Vitale–Carità e finanziarlo con pedaggio. La discussione precedente di maggio riguarda l’autorizzazione al pedaggio e una decisione futura. La Gazzetta del novembre 1854 attesta il ponte costruito. I circa due anni di Revellini concordano dunque con l’intervallo 1852–1854; voto e inizio materiale sono eventi distinti."
     },
     "settle": {
-      "en": "A primary record or a second independent source for the start of works.",
-      "it": "Un documento primario o una seconda fonte indipendente per l’inizio dei lavori."
+      "en": "Find the executed contract, delivery of the site or first foundation-works account after 10 May 1852 in the municipal technical files for the San Vitale–Carità crossing.",
+      "it": "Cercare contratto esecutivo, consegna del cantiere o primo conto per le fondazioni dopo il 10 maggio 1852 negli atti tecnici comunali del ponte San Vitale–Carità."
     },
     "notes": [
-      "research/notes/city/event-sources-audit.md"
+      "research/notes/city/event-sources-audit.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -1086,15 +1116,16 @@
     ],
     "status": "source",
     "text": {
-      "en": "What colour was the exposed finish of the iron Accademia bridge at its opening in 1854 and in c. 1863, c. 1886 and 1913? The opening notice gives no coating details, and a photograph of about 1900 supports only a relatively dark tone.",
-      "it": "Di che colore era la finitura a vista del ponte di ferro dell’Accademia all’apertura nel 1854 e nel 1863 circa, nel 1886 circa e nel 1913? L’avviso di apertura non indica la verniciatura, e una fotografia del 1900 circa sostiene solo un tono relativamente scuro."
+      "en": "The 16 November 1854 non-official Gazzetta article praises the iron bridge’s slender appearance; it gives no applied colour. The 18 November municipal notice 29043–6293 III directs the opening on 20 November and names Luogotenenza decree 30784 and Delegazione ordinance 22501, with no paint specification. The c. 1900 monochrome photograph grades relative darkness only.",
+      "it": "L’articolo non ufficiale della Gazzetta del 16 novembre 1854 loda la snellezza del ponte di ferro senza indicare il colore applicato. L’avviso municipale del 18 novembre 29043–6293 III dispone l’apertura il 20 e cita il decreto di Luogotenenza 30784 e l’ordinanza di Delegazione 22501, senza specifiche di verniciatura. La fotografia monocroma del 1900 circa consente soltanto di giudicare il tono relativo."
     },
     "settle": {
-      "en": "Dated evidence of the coats applied, such as works records or colour images.",
-      "it": "Prove datate delle mani di vernice applicate, come documenti dei lavori o immagini a colori."
+      "en": "Find the 1852–1854 ironwork specification, paint invoices or later repainting contracts on the San Vitale–Carità bridge. Check each coat and date separately for c. 1863, c. 1886 and 1913.",
+      "it": "Cercare capitolato delle parti metalliche del 1852–1854, fatture della vernice o contratti di riverniciatura per il ponte San Vitale–Carità. Controllare singolarmente ogni mano e data per il 1863 circa, il 1886 circa e il 1913."
     },
     "notes": [
-      "research/notes/city/period-appearance.md"
+      "research/notes/city/period-appearance.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -1116,17 +1147,18 @@
     ],
     "status": "source",
     "text": {
-      "en": "The later Accademia arches follow the 48 m chord and 6 m rise of Miozzi’s 1932 report as quoted by Revellini, but the report itself has not been found online. The historic alignment, landing positions and tread geometry, and the iron bridge’s metalwork and deck, remain approximations.",
-      "it": "Gli archi successivi dell’Accademia seguono la corda di 48 m e la freccia di 6 m della relazione di Miozzi del 1932 citata da Revellini, ma la relazione stessa non è stata trovata in rete. Allineamento storico, posizione degli approdi e geometria dei gradini, come pure carpenteria metallica e impalcato del ponte di ferro, restano approssimazioni."
+      "en": "Revellini’s pp. 284–289 quote Miozzi’s report dated 24 March 1932 for the timber arch’s 48 m chord and 6 m rise, and describe 23 steps per landing on the earlier iron bridge. The Archivio Progetti catalogue identifies the Miozzi fonds as CA 251396, with Accademia work in its scope and consultation by appointment. It supplies neither the report nor drawing measurements.",
+      "it": "Le pp. 284–289 di Revellini citano la relazione di Miozzi del 24 marzo 1932 per corda di 48 m e freccia di 6 m dell’arco ligneo e descrivono 23 gradini per approdo nel precedente ponte di ferro. L’Archivio Progetti identifica il fondo Miozzi CA 251396, comprendente lavori all’Accademia e consultabile su appuntamento. Non fornisce relazione o misure delle tavole."
     },
     "settle": {
-      "en": "Miozzi’s 1932 report and measured drawings of the iron and timber bridges.",
-      "it": "La relazione di Miozzi del 1932 e disegni quotati del ponte di ferro e di quello in legno."
+      "en": "Locate the 24 March report and its dimensioned plans and longitudinal and cross sections in CA 251396 or the municipal project file. Find Neville’s original plan/elevation separately and record dimensions by bridge phase and reference datum.",
+      "it": "Individuare la relazione del 24 marzo e le sue tavole quotate in pianta e sezioni longitudinale e trasversale nel CA 251396 o nel progetto comunale. Reperire separatamente pianta e alzato originali di Neville e registrare le misure per fase e datum."
     },
     "notes": [
       "research/notes/city/landmark-source-comparisons.md",
       "research/notes/city/city-landmarks.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   },
   {
@@ -1140,16 +1172,17 @@
     ],
     "status": "source",
     "text": {
-      "en": "Art Bonus dates the visible works on the Accademia bridge to 1985, but the 1984 start rests on Wikipedia, and the designer’s project list could not be reopened. Ballio’s article on the 1984–86 rebuild in L’Industria Italiana delle Costruzioni no. 194 (December 1987) has not been found online.",
-      "it": "Art Bonus data al 1985 i lavori visibili sul ponte dell’Accademia, ma l’inizio nel 1984 si basa su Wikipedia, e l’elenco dei progetti del progettista non si è potuto riaprire. L’articolo di Ballio sulla ricostruzione del 1984–86 in L’Industria Italiana delle Costruzioni n. 194 (dicembre 1987) non è stato trovato in rete."
+      "en": "Art Bonus distinguishes the steel arches of 1948 and lattice bracing installed in 1985. The designer’s SlideShare item gives a client challenge by direct HTTP, so its previously recorded 1984 project and site-direction entry could not be confirmed in the document. A 1984 project date, even if verified, leaves commencement of site works to procurement or site records.",
+      "it": "Art Bonus distingue gli archi d’acciaio del 1948 e i controventi a traliccio montati nel 1985. Il documento del progettista su SlideShare restituisce una verifica del client via HTTP; non è stato possibile confermare nel documento la precedente lettura di progetto e direzione lavori del 1984. Una data di progetto del 1984, anche se verificata, lascia l’inizio del cantiere agli atti di appalto o consegna."
     },
     "settle": {
-      "en": "Ballio’s article or another independent source for the start of works.",
-      "it": "L’articolo di Ballio o un’altra fonte indipendente per l’inizio dei lavori."
+      "en": "Read Ballio in L’Industria Italiana delle Costruzioni no. 194, December 1987, or a municipal site-delivery report for 1984–1986. Record the start of physical work separately from design and the 1985 installation.",
+      "it": "Leggere Ballio in L’Industria Italiana delle Costruzioni n. 194, dicembre 1987, o il verbale comunale di consegna del 1984–1986. Registrare l’avvio materiale separatamente da progettazione e montaggio del 1985."
     },
     "notes": [
       "research/notes/city/event-sources-audit.md",
-      "research/notes/city/period-city-events.md"
+      "research/notes/city/period-city-events.md",
+      "research/notes/registers/gaps-cartography-city-history.md"
     ]
   }
 ]
