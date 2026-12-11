@@ -1,0 +1,206 @@
+{
+  "area": "northern-lagoon",
+  "edition": "c1346",
+  "key": "northern-lagoon/c1346",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent re-check · northern lagoon island settlements (Claude)",
+  "date": "2026-12-11",
+  "record": "/reviews/district-audits/northern-lagoon-c1346-island-settlements-recheck.json",
+  "note": {
+    "en": "A re-check of only the island settlement features that PR #399 added to this accepted row. The eight low groups beside Murano’s three parish churches and the San Cipriano abbey, the seven along both banks of Murano’s canal after Fra Paolino and the six along the Torcello canal stand wholly on the edition’s land at all three water levels. No group overlaps another dated site, and the nearest Torcello group is 43 m from Santa Fosca, outside the detailed site. Corner’s dates for the Murano churches, San Mattia and Sant’Antonio of Torcello (1225 and 1246), Dandolo’s account of the renewal at Torcello from about 1008, Rando’s pievi list of 1064 and the Mazzorbo dates of 1283–1291, 1298 and 1318 match the notes, and an open copy of Paolino’s plan shows rows of houses along Murano’s canal banks. Burano and Mazzorbo take locators only, because the model draws no land there at any water level. The groups grade position and date C and their form and appearance D, as ordinary houses where nothing more is known, and the locators C, N, N, N, N, C. The medieval block shifts of at most 1.4 cm lie outside this row and cannot be seen.",
+    "it": "Una riverifica dei soli elementi degli insediamenti insulari che la PR #399 ha aggiunto a questa sezione già accettata. Gli otto bassi gruppi presso le tre chiese parrocchiali di Murano e l’abbazia di San Cipriano, i sette sulle due rive del canale di Murano secondo fra Paolino e i sei lungo il canale di Torcello sorgono interamente sul terreno emerso dell’edizione a tutti e tre i livelli dell’acqua. Nessun gruppo si sovrappone a un altro sito datato, e il gruppo di Torcello più vicino dista 43 m da Santa Fosca, fuori dal sito di dettaglio. Le date di Corner per le chiese di Murano, San Mattia e Sant’Antonio di Torcello (1225 e 1246), il racconto di Dandolo sul rinnovamento di Torcello dal 1008 circa, l’elenco delle pievi del 1064 riportato da Rando e le date di Mazzorbo del 1283–1291, del 1298 e del 1318 corrispondono alle note, e una copia aperta della pianta di Paolino mostra file di case lungo le rive del canale di Murano. Burano e Mazzorbo hanno soltanto indicatori, perché il modello non vi disegna terreno emerso a nessun livello dell’acqua. I gruppi hanno grado C per posizione e data e D per forma e aspetto, come case comuni di cui non si sa altro, e gli indicatori C, N, N, N, N, C. Gli spostamenti degli isolati medievali, al massimo 1,4 cm, cadono fuori da questa sezione e non sono visibili."
+  },
+  "method": {
+    "en": "A re-check under the accuracy standard, by a Claude agent that built nothing in PR #399 and signed none of this row’s earlier records, on origin/main at e003913e, the merge of #399. Only the features #399 added or changed in this row were re-checked, with no fresh sample; the rest of the accepted row stands. The groups and locators were viewed in a local development build in headless Chromium (SwiftShader) at 1280×800 from the row’s fixed overview and Torcello cameras, the Murano San Donato camera, and closer views over Murano, Torcello and Burano at working and high water, at a pitch of 55° or less. Land and overlap were measured in Shapely 2.2 on UTM zone 33N against the edition’s terrain cells at each water level, against the other dated sites and against today’s OpenStreetMap water. The dates were read in the cited pages of Corner, Dandolo and Rando, the Italian Wikipedia articles and an open copy of Fra Paolino’s plan, and the Italian notes were compared with the English. Main later moved to bcd2851e (#396, Sant’Erasmo research files only), which changes none of these features.",
+    "it": "Una riverifica secondo lo standard di accuratezza, svolta da un agente Claude che non ha costruito nulla della PR #399 e non ha firmato nessuna delle precedenti schede di questa sezione, su origin/main a e003913e, il merge della #399. Sono stati riverificati solo gli elementi che la #399 ha aggiunto o modificato in questa sezione, senza un nuovo campione; il resto della sezione accettata resta valido. Gruppi e indicatori sono stati osservati su una build locale di sviluppo in Chromium headless (SwiftShader) a 1280×800 dalle inquadrature fisse d’insieme e di Torcello della sezione, dall’inquadratura di Murano su San Donato e da viste ravvicinate su Murano, Torcello e Burano con la stima di riferimento e con acqua alta, con un’inclinazione di 55° al massimo. Terreno emerso e sovrapposizioni sono stati misurati con Shapely 2.2 in UTM fuso 33N rispetto alle unità di terreno dell’edizione a ciascun livello dell’acqua, agli altri siti datati e all’acqua attuale di OpenStreetMap. Le date sono state lette nelle pagine citate di Corner, Dandolo e Rando, nelle voci di Wikipedia in italiano e in una copia aperta della pianta di fra Paolino, e le note italiane sono state confrontate con quelle inglesi. In seguito main è passato a bcd2851e (#396, soli file di ricerca su Sant’Erasmo), che non modifica nessuno di questi elementi."
+  },
+  "reviewedHead": "e003913ecf394ee02853b3000e98810fc9426055",
+  "rechecks": "/reviews/district-audits/northern-lagoon-c1346-independent-final-recheck.json",
+  "scope": "The features PR #399 added or changed in northern-lagoon/c1346: medieval-murano-parish-groups, medieval-murano-bank-groups, medieval-torcello-groups, medieval-murano-santo-stefano, medieval-murano-san-martino, medieval-murano-san-salvatore, medieval-murano-san-cipriano, medieval-murano-santa-maria-degli-angeli, medieval-murano-san-mattia, medieval-burano-pievi, medieval-mazzorbo-pieve, medieval-mazzorbo-santa-caterina, the row’s reader text, and the incidental changes to the c1346 medieval block and canal exports. The rest of the accepted row stands.",
+  "items": [
+    {
+      "id": "medieval-murano-parish-groups",
+      "change": "Added in c. 1200 and c. 1346: eight low volumes, 4.5 m high, two beside each of Santo Stefano, San Salvatore, San Martino and the San Cipriano abbey.",
+      "rendered": "The closer Murano views at working water show the eight volumes standing on the island ground, two by each church locator, with no floating or buried parts.",
+      "land": "Every part lies wholly inside the land cell c1346-murano-flats-1 at low, working and high water (0 m² outside land). Against today’s OpenStreetMap water the parts stand 17–135 m from the nearest water and overlap none.",
+      "overlap": "No overlap with any other c. 1346 site. The nearest are the San Donato channel and ground, 44–51 m away. Each pair lies 29–60 m from its church locator.",
+      "graded": "Position and date C; footprint, height, roof and appearance D, and wall, colour and roof covering D in the appearance register. D is allowed for ordinary buildings where nothing more is known, and the note says so in both languages. The group is in none of the plan’s detailed sites.",
+      "dated": "Corner (1758) gives Santo Stefano as built about the beginning of the eleventh century, San Martino as an existing church given away in April 1137, San Salvatore as built by Domenico Moro before the gift of October 1143 (and as recently built in 1058), and the San Cipriano monks as entering their new cloister on Murano two years after the gift of February 1109. Rando reports four chapels under Santa Maria di Murano until 1054 and a fifth by 1068, and two Murano pievani among the signatories of 1151. The note’s dates match.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-bank-groups",
+      "change": "Added in c. 1346: seven low volumes, 4.5 m high, along both banks of today’s Canal Grande di Murano, after Fra Paolino.",
+      "rendered": "The overhead and oblique Murano views show the seven volumes on the island ground, one 7 m east of the drawn San Donato channel and none touching it. The edition draws no other Murano canal, so the rows read as volumes on open ground. That is the accepted terrain, which #399 does not change.",
+      "land": "Every part lies wholly in c1346-murano-flats-1 land at all three water levels. Against today’s water the parts stand 4.7–14.1 m back from the Canale Ponte Lungo, San Donato and degli Angeli banks and overlap none, as the note’s “a few metres back” says.",
+      "overlap": "No overlap with any other c. 1346 site. The nearest is the San Donato channel, 7.2 m away.",
+      "graded": "Position and date C; footprint, height, roof and appearance D, and wall, colour and roof covering D in the appearance register. D is allowed for ordinary buildings where nothing more is known, and the note says so in both languages. The group is in none of the plan’s detailed sites.",
+      "dated": "An open engraved copy of Paolino’s plan (Wikimedia Commons, CC0) shows Murano as a wedge of ground between canals, with rows of house symbols along both banks of the eastern canal, along the inner bank of the western one and along the lagoon front, and a church with a campanile in the middle. That supports rows of houses on the canal banks in the 1320s, and position and date C for the rows as a whole.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-torcello-groups",
+      "change": "Added in c. 1200 and c. 1346 in a new ordinary site, medieval-torcello: six low volumes, 4 m high, along both banks of the canal to the cathedral square. In c. 1346 they are drawn at all three water levels.",
+      "rendered": "At working and high water the six volumes stand on the island ground south of Santa Fosca and the cathedral, with no floating or buried parts. The fixed Torcello camera frames the cathedral group as before.",
+      "land": "Every part lies wholly in land at low, working and high water, 29–204 m from the nearest wet cell. Against today’s water the parts stand 3.5–30 m back from the Canale Maggiore and overlap none.",
+      "overlap": "No overlap with any other site. The nearest detailed-site feature, Santa Fosca, is 43 m from the nearest part, and the baptistery locator 95 m.",
+      "graded": "Position and date C; footprint, height, roof and appearance D, and wall, colour and roof covering D in the appearance register. D is allowed for ordinary buildings where nothing more is known, and the note says so in both languages. The record uses its own site key, not the Torcello detailed site, whose features in this edition are the cathedral, campanile, Santa Fosca and the baptistery locator. The volumes stand outside them as ordinary houses where nothing more is known.",
+      "dated": "Dandolo, in the seventeenth year of Pietro II Orseolo (about 1008), has Bishop Orso renew his cathedral “cum episcopio” and the doge’s daughter Felicia made abbess of San Giovanni Evangelista of Torcello. Rando’s list of 1064, repeated in 1106 and 1187, names the pievi under the bishop. A see and a nunnery on the island before 1200 support date C for a settlement around them. Corner confirms that Bishop Stefano granted the old church of Sant’Antonio Abbate, on a small island joined to Torcello by a long wooden bridge, as a priory in 1225 and gave it in 1246 to the nuns, who rebuilt its buildings as a cloister, with papal protection in 1247. The Area 6000 report could not be opened (see sourcesNote); the sentence agrees with the reading of the same report that the accepted c. 700 row uses, and no grade rests on it.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-santo-stefano",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, in today’s Campo Santo Stefano.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: built in honour of Santo Stefano “circa il principio del XI. secolo”. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-san-martino",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, on today’s Fondamenta San Martino.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: in April 1137 Pietro Marcello offered the church already built on Murano. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-san-salvatore",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, by today’s Rio Terà San Salvador.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: in October 1143 Stefano Moro gave up his rights in the parish church already built by his great-grandfather Domenico Moro. Rando’s note 89 names San Salvatore as the fifth chapel by 1068. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-san-cipriano",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, by today’s Calle San Cipriano.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: a ducal diploma of 1108 let the monks leave Malamocco, Pietro Gradenigo gave them empty land with a vineyard and a cavana on Murano in February 1109, and they entered the new cloister after two years’ building. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-santa-maria-degli-angeli",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, at today’s church.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: in June 1187 Ginevra Gradenigo gave a large tract of raised marsh at the corner of Murano facing Venice for a church and nunnery, and the bishop allowed the foundation on 20 March 1188. Presence by c. 1200 is C. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-murano-san-mattia",
+      "change": "Added as a locator.",
+      "rendered": "A small locator disc at the point, on the island ground.",
+      "land": "The point lies in murano-flats-1:land at all three water levels, on today’s Fondamenta San Mattia.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Corner: empty land given in November 1220 for a church and hospital, nuns living there by February 1224, and in 1243 the Camaldolese receiving “un’angusta Chiesa con casa coperta di paglia”. The record is absent from c. 1200. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-burano-pievi",
+      "change": "Added as a locator.",
+      "rendered": "A locator disc on tidal flat at working water and on open water at high water.",
+      "land": "The point lies in c1346-western-flats-2, which is marsh at low water, tidal flat at working water and channel water at high water. No land is drawn there at any level, so no group could stand there, the Wikidata coordinate of Burano.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Rando: the papal privilege of 1064 lists seven pievi of the Torcello diocese, “Burano (due), Mazzorbo e Murano” among them, repeated in 1106 and 1187, and one pievano of Burano signed the settlement of 1151. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-mazzorbo-pieve",
+      "change": "Added as a locator.",
+      "rendered": "A locator disc on tidal flat at working water and on open water at high water.",
+      "land": "The point lies in c1346-western-flats-2, which is marsh at low water, tidal flat at working water and channel water at high water. No land is drawn there at any level, so no group could stand there, the Italian Wikipedia coordinate of Mazzorbo.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Rando lists the Mazzorbo pieve in 1064, 1106 and 1187, and Italian Wikipedia has Mazzorbo a pieve under the bishop of Torcello “almeno dal 1064”. The Costanziaco article has the bishop sanction the new San Matteo nunnery on Mazzorbo in 1298, which the c. 1346 note adds. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "medieval-mazzorbo-santa-caterina",
+      "change": "Added as a locator.",
+      "rendered": "A locator disc on tidal flat at working water and on open water at high water.",
+      "land": "The point lies in c1346-western-flats-2, which is marsh at low water, tidal flat at working water and channel water at high water. No land is drawn there at any level, so no group could stand there, at today’s church.",
+      "overlap": "No group covers the point.",
+      "graded": "C, N, N, N, N, C. A locator draws no building, so N for footprint, height, roof and appearance, with the reason in both notes; position and date are never N.",
+      "dated": "Italian Wikipedia’s Mazzorbo article: the church raised between 1283 and 1291, and its bell signed “MAGISTER LUCAS DE VENETIIS ME FECIT - ANNO MCCCXVIII”. The record is absent from c. 1200. The note matches.",
+      "decision": "holds"
+    },
+    {
+      "id": "northMedieval (src/early-editions.js)",
+      "change": "The row’s reader text adds the groups and the locators, and says that Burano and Mazzorbo have no dated ground and so take no groups.",
+      "rendered": "The English and Italian texts agree and describe what each edition draws.",
+      "graded": "Text only.",
+      "decision": "holds"
+    },
+    {
+      "id": "research/data/period-city/blocks-c1346.geojson.gz",
+      "change": "Four features of the c. 1346 block export changed as a side effect of the regenerated site masks: two block groups in Castello and San Marco and two Castello roof units.",
+      "rendered": "All four keep their vertex count and move by at most 1.4 cm. None is in this row, and none of these changes can be seen at the atlas’s cameras.",
+      "graded": "The canal exports change only their inputs.earlySites hash. scripts/period_city/bake.py reads only blocks-1500 and blocks-c1729, and scripts/roofscape-build.py reads neither export, so no city tile, roof or surface bake reads them, and nothing needs re-baking.",
+      "decision": "holds"
+    }
+  ],
+  "observations": [
+    {
+      "ids": [
+        "medieval-burano-pievi",
+        "medieval-mazzorbo-pieve"
+      ],
+      "finding": "The notes say the model draws Burano and Mazzorbo “as marsh or tidal flat, depending on the water level”. At high water the cell is classed channel and the reader shows open water. A submerged tidal flat is still a tidal flat, and the reason for drawing no groups holds, so this is a wording nit, not a failure. Suggested: “as marsh, tidal flat or open water, depending on the water level” (“barena, velma o acqua aperta”), with the same change to the gap entry islands-medieval-burano-mazzorbo-ground.",
+      "blocking": false
+    },
+    {
+      "ids": [
+        "medieval-murano-bank-groups"
+      ],
+      "finding": "The note says Paolino draws Murano with “one church”. The open copy shows the church with a campanile in the middle, and also a larger building with an oculus at the southern end of the eastern canal and a building west of the island. No drawn feature depends on the count. Suggested: “and a church” in place of “and one church”.",
+      "blocking": false
+    }
+  ],
+  "visibleErrors": 0,
+  "verdict": "passed",
+  "checksRun": [
+    "`git diff 5f8f4adf e003913e` over research/data/early-medieval.json, period-appearance.json, the medieval block and canal exports, src/early-*.js and the notes, to list the changed features.",
+    "Shapely 2.2 and pyproj 3.8 on UTM zone 33N: each group part against the union of the land cells of earlyLandscape('c1346', water) at low, working and high water, against every other c1346 site from earlySiteFeatures, and against today’s OpenStreetMap water from Overpass. Each locator point against the cell that contains it.",
+    "earlySiteFeatures with and without { water: 'high' }: the c. 1200 Torcello groups are left out only at c. 1200 high water.",
+    "The block exports of 5f8f4adf and e003913e decompressed and compared feature by feature: vertex shifts, and for the San Marco block that lost a vertex, area and Hausdorff distance.",
+    "`grep` for readers of blocks-c1200/c1346 and canals-c1200/c1346 in scripts and src: only the runtime early block groups, the coverage inventory and the medieval exporters, not the city tile, roof or surface bakes.",
+    "Headless Chromium (Playwright, SwiftShader) at 1280×800 on `npx vite`: the fixed overview (12.380, 45.510, z 11.7, pitch 0) and Torcello (12.41924, 45.49854, z 17.7, pitch 45) cameras, the Murano San Donato camera (pitch 39, bearing 278), Murano (12.3530, 45.4560, z 16.2, pitch 55) and Torcello (12.4180, 45.4975, z 17.2, pitch 55) at working water, Torcello at high water, and Burano (12.4130, 45.4860, z 15.6, pitch 50) at working water and high water, and Murano from overhead. Every screenshot was viewed. The San Donato camera shows Santi Maria e Donato unchanged, with no #399 volume touching it. The only console errors were 403s on font files behind the symlinked node_modules.",
+    "The numbers in each English and Italian note compared, and each pair read side by side.",
+    "`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` on the branch that adds this record."
+  ],
+  "sourcesOpened": [
+    "https://archive.org/details/notiziestoriched00corn/page/n693/mode/1up",
+    "https://archive.org/details/notiziestoriched00corn/page/n667/mode/1up",
+    "https://archive.org/details/rerumitalicarums121card/page/203/mode/1up",
+    "https://www.treccani.it/enciclopedia/le-strutture-della-chiesa-locale_(Storia-di-Venezia)/",
+    "https://it.wikipedia.org/wiki/Mazzorbo",
+    "https://it.wikipedia.org/wiki/Costanziaco",
+    "https://commons.wikimedia.org/wiki/File:Fra_Paolino_MInorita_Murano_sec._XII.jpg"
+  ],
+  "sourcesNote": "Corner and Dandolo were read in the Internet Archive’s full text of the same scans, Rando in the Treccani page and the Wikipedia articles through the MediaWiki API. The Paolino copy is an engraving on Wikimedia Commons, not the Marciana manuscript, whose viewer was not opened. The Torcello scavata 2 record at iris.unive.it returned a 403 challenge to scripted access, and the Archivio di Stato catalogue records load only in a JavaScript viewer, so their dates were not read there; no grade rests on them alone.",
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent re-check · northern lagoon island settlements (Claude)",
+    "date": "2026-12-11",
+    "note": {
+      "en": "A re-check of only the island settlement features that PR #399 added to this accepted row. The eight low groups beside Murano’s three parish churches and the San Cipriano abbey, the seven along both banks of Murano’s canal after Fra Paolino and the six along the Torcello canal stand wholly on the edition’s land at all three water levels. No group overlaps another dated site, and the nearest Torcello group is 43 m from Santa Fosca, outside the detailed site. Corner’s dates for the Murano churches, San Mattia and Sant’Antonio of Torcello (1225 and 1246), Dandolo’s account of the renewal at Torcello from about 1008, Rando’s pievi list of 1064 and the Mazzorbo dates of 1283–1291, 1298 and 1318 match the notes, and an open copy of Paolino’s plan shows rows of houses along Murano’s canal banks. Burano and Mazzorbo take locators only, because the model draws no land there at any water level. The groups grade position and date C and their form and appearance D, as ordinary houses where nothing more is known, and the locators C, N, N, N, N, C. The medieval block shifts of at most 1.4 cm lie outside this row and cannot be seen.",
+      "it": "Una riverifica dei soli elementi degli insediamenti insulari che la PR #399 ha aggiunto a questa sezione già accettata. Gli otto bassi gruppi presso le tre chiese parrocchiali di Murano e l’abbazia di San Cipriano, i sette sulle due rive del canale di Murano secondo fra Paolino e i sei lungo il canale di Torcello sorgono interamente sul terreno emerso dell’edizione a tutti e tre i livelli dell’acqua. Nessun gruppo si sovrappone a un altro sito datato, e il gruppo di Torcello più vicino dista 43 m da Santa Fosca, fuori dal sito di dettaglio. Le date di Corner per le chiese di Murano, San Mattia e Sant’Antonio di Torcello (1225 e 1246), il racconto di Dandolo sul rinnovamento di Torcello dal 1008 circa, l’elenco delle pievi del 1064 riportato da Rando e le date di Mazzorbo del 1283–1291, del 1298 e del 1318 corrispondono alle note, e una copia aperta della pianta di Paolino mostra file di case lungo le rive del canale di Murano. Burano e Mazzorbo hanno soltanto indicatori, perché il modello non vi disegna terreno emerso a nessun livello dell’acqua. I gruppi hanno grado C per posizione e data e D per forma e aspetto, come case comuni di cui non si sa altro, e gli indicatori C, N, N, N, N, C. Gli spostamenti degli isolati medievali, al massimo 1,4 cm, cadono fuori da questa sezione e non sono visibili."
+    },
+    "record": "/reviews/district-audits/northern-lagoon-c1346-island-settlements-recheck.json"
+  }
+}
