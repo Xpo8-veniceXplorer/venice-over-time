@@ -187,3 +187,40 @@ Still open after this audit: the 24 single-source events below, the 59 of the 64
 **Independent at one end only, or for a bracket or a conflicting date, grade C (28):** `libreria-sansoviniana-built`, `fenice-first-theatre`, `san-geminiano-demolished`, `palasport-gianquinto`, `sant-agostin-demolished`, `santa-maria-nova-demolished`, `teatro-san-benedetto-built`, `teatro-sant-angelo-built`, `teatro-san-moise-built`, `teatro-san-samuele-built`, `teatro-san-giovanni-grisostomo-built`, `teatro-san-luca-built`, `cotonificio-veneziano`, `piazzale-roma`, `accademia-bridge-rebuilt`, `australian-pavilion-replaced`, `macello-san-giobbe`, `accademia-iron-bridge`, `rio-de-la-crea-reopened`, `santa-lucia-rail-yard`, `sacca-fisola-first-patch`, `sacca-san-biagio-reclaimed`, `sacca-san-biagio-divided`, `sacca-fisola-completed`, `sacca-fisola-housing`, `sant-elena-housing`, `riva-dell-impero` and `santa-lucia-new-station`.
 
 **Not independent, or not shown (31):** the rest.
+
+## Second pass, 10 December 2026
+
+This pass covered the 153 events with no primary record at `fc5aa371`, 59 of them added after the first audit. Three reviewers split them by area, opened every source they cite, and returned field changes with exact old and new values, which the coordinator applied. The method above applies unchanged.
+
+**How the rule is recorded.** A secondary source judged independent of the event's other independent sources carries `"independent": true`. An event with neither a primary record nor two independent sources that support both ends of its range carries `corroborationPending`, which says what is missing and what would settle it, and keeps date grade C. A pending event may still flag independent sources that support one end only. [`test/dated-change-rule.test.js`](../../../test/dated-change-rule.test.js) enforces this, and the research directory's open question `dated-changes-corroboration` counts the pending events.
+
+| | Count |
+| --- | ---: |
+| Primary record found | 11 |
+| Two independent sources supporting both ends | 23 |
+| Still pending | 119 |
+| Date grades raised | 15 (1 to A, 14 to B) |
+| Date grades lowered | 1 |
+
+Across all 230 events, 111 now meet the rule: 88 with a primary record and 23 with two independent sources.
+
+**Primary records.** Contemporary *Gazzetta di Venezia* reports, each read in the page image, for the iron and stone Scalzi bridges, the iron Accademia bridge, the first Stazione Marittima basin, the Cotonificio Veneziano, Piazzale Roma and the municipal garage. A wire report of 30 January 1996 in the Spokesman-Review for the 1996 Fenice fire. A *Playbill* report of 12 November 2004 for the Fenice's rebuilding and reopening. Cicogna's footnote in the *Inscrizioni* (vol. 3, p. 100), which has San Severo being demolished in the first half of 1829. The 1808 register entry for San Mattio, which records the church standing and so fixes the start of its demolition range. The Accademia, Marittima, Cotonificio and garage records bracket the works but none dates their start, so those dates stay C.
+
+**Grade changes.** `fenice-fire-1996` C to A. To B: `sant-agostin-demolished`, `san-boldo-demolished`, `san-zulian-rebuilt`, `san-beneto-rebuilt`, `teatro-san-benedetto-built`, `biennale-first-pavilions`, `san-severo-demolished`, `santa-ternita-demolished`, `sant-antonin-rebuilt`, `san-lio-transformed`, `torre-di-porta-nuova-built`, `santi-apostoli-rebuilt`, `san-marziale-rebuilt` and `santa-sofia-restructured`. `biennale-palazzo-esposizione` B to C: the article's sentence on 1894–95 cites La Biennale's own page, so the first audit's B rested on one source.
+
+**Ranges moved.** `ala-napoleonica-built` latest 1866 to 1847; `teatro-san-benedetto-built` latest 1756 to 1755; `san-beneto-rebuilt` latest 1685 to 1695, the consecration; `san-francesco-di-paola-rebuilt` latest 1588 to 1604 (Stringa); `torre-di-porta-nuova-built` latest 1815 to 1810, since 1815 dates the masting machine's frame, not the tower; `scalzi-iron-bridge` earliest 1858 to 1855, the contract of 21 July 1855; `stazione-marittima-first-basin` earliest 1870 to 1869; `cotonificio-veneziano` latest 1886 to 1883; `autorimessa-comunale` earliest 1931 to 1932; `gesuati-church-built` 1724–1736 to 1725–1743; `san-giovanni-grisostomo-campanile-built` latest 1590 to 1604; `san-marcuola-rebuilt` earliest 1730 to 1728, which brings c. 1729 inside the range; `santa-fosca-rebuilt` earliest 1700 to 1679. `san-rocco-rebuilt`, `san-giacomo-di-rialto-replanned`, `san-samuele-restructured` and `santa-maria-del-giglio-restored` move by one to three years and change no edition.
+
+**Coordinator decisions.**
+
+- A dated contemporary note such as Cicogna's counts as a primary record.
+- Santi Apostoli's encyclopaedia article cites Corner only for the founding legend, so the two count as independent for the rebuilding.
+- The weakest Bs are San Beneto, whose range now ends at the consecration, and Sant'Antonin, whose 1650 start rests on "about the middle of the century" and "second half of the century". A dated works record would firm up both.
+- Santa Fosca: Corner (p. 265) has the old church pulled down in 1679 and the new one consecrated in 1733. The c. 1729 edition still draws the earlier church by default. That default stays open.
+- San Vidal: Corner and Moschini put the new church's foundations in 1700, against the event's 1680–1700. Whether c. 1729 shows the new church is unresolved.
+- The 29 pending church events whose Corner entry was read now say so in `primaryRecordMissing`. Fifteen were not reread and keep the earlier wording.
+
+**Conflicts that change no edition.** The first Fenice (Albertolli 1791 against the theatre's 1790), San Moisè's façade (Moschini 1688 against 1668), San Maurizio's completion (1818 or 1820), San Bartolomeo's bell tower (1747 or 1755), San Giorgio Maggiore's foundations (Corner 1564), San Pietro di Castello (rebuilt from 1621, consecrated 1642), San Martino (1540, not 1546), San Giuseppe (works barely begun in 1530, altar consecrated 1643), San Giorgio dei Greci (about 1531, not 1539), the Scuola Dalmata (campaigns of 1501 and about 1550), the Ospedaletto (1527–28 and 1674), the Santa Maria Formosa bell tower (1682, not 1688), San Biagio (early eighteenth century), the Pietà (one source gives 1743), the Carmini bell tower (Levi reads Sardi's work as a straightening with a 1688 inscription) and the San Giovanni Grisostomo bell tower (Stringa, 1604, has it just finished).
+
+**Leads.** The archive.org runs of the *Gazzetta di Venezia* (1851–69 and 1870–1940) are the quickest route to more primary records; the 1895 volumes are missing, which left the San Salvador bell tower unchecked. The *Gazzetta* of 16 January 1883 reports the Rio dei Sechi ceded to the Cotonificio company, which may date its partial fill. The Istituto Luce newsreel of 31 March 1937 would likely settle the Riva dell'Impero, but its catalogue page refuses scripts. The Insula works archive and the 1839 *Gazzetta Privilegiata* files could not be reached, and the Groppo (1766) scan lacks pp. 12–13.
+
+**New sources.** The pass cites 59 sources new to the research directory. 57 are listed in [`research/directory/sources/event-corroboration.json`](../../directory/sources/event-corroboration.json). The two *Gazzetta di Venezia* pages of 16 January and 4 November 1883 are in the [Dorsoduro and Giudecca source register](../../directory/sources/register-dorsoduro-giudecca.json).

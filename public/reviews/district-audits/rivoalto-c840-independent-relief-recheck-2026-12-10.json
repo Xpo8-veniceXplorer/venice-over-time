@@ -1,0 +1,134 @@
+{
+  "area": "rivoalto",
+  "edition": "c840",
+  "key": "rivoalto/c840",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+  "date": "2026-12-10",
+  "record": "/reviews/district-audits/rivoalto-c840-independent-relief-recheck-2026-12-10.json",
+  "note": {
+    "en": "The San Lorenzo early church straddles the bank of the Rivoalto south cell: MapLibre stands it at 9.1 m at every water level, while the ground under its footprint runs from 1.5 m up to 16.6, 15.2 and 11.0 m at low, working and high water (×20). At low water the ground at its uphill corner rises above the 7 m wall top, at working water it buries 6.1 m of wall, and the church’s shadow lies flat at 9.1 m, floating up to 9.1 m above the falling bank. The first San Marco in all four readings stands level at 22.4, 18.0 and 13.8 m, but the southern castrum tower loses up to 4.0 m of its 13 m to the same cause.",
+    "it": "La prima chiesa di San Lorenzo sta a cavallo della riva dell’unità di Rivoalto sud: MapLibre la colloca a 9,1 m a ogni livello dell’acqua, mentre il terreno sotto la sua sagoma va da 1,5 m fino a 16,6, 15,2 e 11,0 m con acqua bassa, di riferimento e alta (×20). Con acqua bassa il terreno nell’angolo a monte supera la sommità dei muri di 7 m, con acqua di riferimento ne copre 6,1 m, e l’ombra della chiesa giace piana a 9,1 m, sospesa fino a 9,1 m sopra la riva in discesa. La prima San Marco nelle quattro letture poggia in piano a 22,4, 18,0 e 13,8 m, ma la torre meridionale del castrum perde per la stessa causa fino a 4,0 m dei suoi 13 m."
+  },
+  "method": {
+    "en": "Independent relief re-check by Claude Opus 5.5 (claude-opus-5-5), which did not build the relief, in its own worktree at 898ed0bf, the merge of PR #376. It read src/early-relief.js, the PR’s changes to the copy, reader, reconstruction, map, shadow and landmark code, the MapLibre 5.24.1 extrusion and terrain code the relief relies on, and this row’s archaeology record. It ran the relief unit tests, an independent scanline audit of every height pixel in the model frame at zooms 12 and 14, measurements of each site, landmark, volume and shadow against the drawn ground, and Playwright captures in Chrome of the saved early review cameras at low, working and high water on a production build served by vite preview, with edition, water, view and language swaps.",
+    "it": "Riverifica indipendente del rilievo di Claude Opus 5.5 (claude-opus-5-5), che non ha costruito il rilievo, in una propria copia di lavoro a 898ed0bf, l’unione della PR #376. Ha letto src/early-relief.js, le modifiche della PR a testi, lettore, ricostruzione, mappa, ombre e monumenti, il codice di estrusione e di terreno di MapLibre 5.24.1 su cui il rilievo si basa e la scheda archeologica di questa sezione. Ha eseguito i test unitari del rilievo, una verifica indipendente per righe di scansione di ogni pixel di quota nel riquadro del modello agli zoom 12 e 14, misure di ogni sito, monumento, volume e ombra rispetto al terreno disegnato e catture Playwright in Chrome delle inquadrature di revisione salvate con acqua bassa, di riferimento e alta su una build di produzione servita da vite preview, con cambi di edizione, livello dell’acqua, vista e lingua."
+  },
+  "scope": "Relief-only re-check of PR #376, which stands the editions before 900 on exaggerated relief in the 3D view, at the low, working and high water levels. Everything else in the row passed earlier and is out of scope.",
+  "reviewedHead": "898ed0bfc29d1c410e89d6c24393d7506939c3a5",
+  "previousReview": {
+    "record": "/reviews/district-audits/rivoalto-c840-independent-recheck.json",
+    "status": "passed"
+  },
+  "archaeologyRecord": "/reviews/district-audits/rivoalto-c840-archaeology-recheck-port.json",
+  "verdict": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "feature": "san-lorenzo-early-church (7 m volume, 23 × 14 m)",
+      "edition": "c840",
+      "waterLevels": {
+        "low": "base 9.14 m; ground under the footprint 1.5–16.6 m; uphill corner 0.5 m above the wall top; 21% of the footprint more than half buried",
+        "working": "base 9.14 m; ground 1.5–15.2 m; 6.1 m of the 7 m walls buried uphill; 21% more than half buried",
+        "high": "base 9.14 m; ground 1.5–11.0 m; 1.9 m buried"
+      },
+      "shadow": "Flat at 9.14 m at every level; over 79% of its cast area beyond the footprint it floats more than 1 m above the ground, up to 9.1 m, and 16% lies under the ground.",
+      "camera": "/?era=c840&place=ponte-di-rialto&view=3d&water=working&reading=dorigo&inscription=gelichi&cam=12.34550%2C45.43730%2C17.60%2C55.0%2C225.0 (also bearings 0, 135 and 315, all three levels). The saved Rivoalto cameras show it only at overview scale.",
+      "cause": "The footprint lies on the bank of c840-rivoalto-south-1 (19.6/15.2/11.0 m) down to the San Lorenzo canal. MapLibre raises a fill-extrusion by the relief height at the mean of its ring points, one height per polygon, and lowers a zero base by 10 m; footprintGround (early-relief.js) lays the extrusion’s shadow as a flat plane at that same height. At ×20 with bankSlope 0.6 a bank climbs about 31°, and nothing levels the ground under a footprint, so a volume that straddles a bank has its uphill walls buried and its shadow floating over the downhill side."
+    },
+    {
+      "feature": "ducal-castrum-towers, southern tower (first polygon, centre 12.34002, 45.43359)",
+      "edition": "c840",
+      "waterLevels": {
+        "low": "base 14.88 m; ground 10.6–18.8 m; 4.0 m of 13 m buried uphill",
+        "working": "base 14.88 m; ground 10.6–18.0 m; 3.1 m buried",
+        "high": "base 13.78 m; ground 10.6–13.8 m; clear"
+      },
+      "camera": "Saved ducal camera, all four readings: /?era=c840&place=basilica-di-san-marco&view=3d&water=low&reading=dorigo&cam=12.34020%2C45.43367%2C16.80%2C45.0%2C345.0",
+      "cause": "Same cause, on the bank of c840-san-marco-settlement-ground-1 (22.4/18.0/13.8 m). MapLibre raises a fill-extrusion by the relief height at the mean of its ring points, one height per polygon, and lowers a zero base by 10 m; footprintGround (early-relief.js) lays the extrusion’s shadow as a flat plane at that same height. At ×20 with bankSlope 0.6 a bank climbs about 31°, and nothing levels the ground under a footprint, so a volume that straddles a bank has its uphill walls buried and its shadow floating over the downhill side."
+    },
+    {
+      "feature": "olivolo-early-cathedral (8 m volume) and ducal-castrum shadow",
+      "edition": "c840",
+      "waterLevels": {
+        "low": "cathedral base 21.23 m, ground 16.1–21.8 m, 0.6 m buried, shadow floats up to 5.1 m; castrum shadow floats up to 6.5 m over 19% of its cast area",
+        "working": "cathedral base 16.83 m, ground 11.7–17.4 m, 0.6 m buried, shadow floats up to 5.1 m; castrum shadow up to 2.1 m",
+        "high": "cathedral base 13.2 m, ground 9.3–13.2 m, shadow floats up to 3.9 m; castrum clear"
+      },
+      "camera": "/?era=c840&place=early-olivolo&view=3d&water=working&reading=dorigo&inscription=gelichi&cam=12.35984%2C45.43455%2C17.40%2C55.0%2C225.0",
+      "cause": "Same cause; minor. MapLibre raises a fill-extrusion by the relief height at the mean of its ring points, one height per polygon, and lowers a zero base by 10 m; footprintGround (early-relief.js) lays the extrusion’s shadow as a flat plane at that same height. At ×20 with bankSlope 0.6 a bank climbs about 31°, and nothing levels the ground under a footprint, so a volume that straddles a bank has its uphill walls buried and its shadow floating over the downhill side."
+    }
+  ],
+  "nits": [
+    "Note wording: “The whole lagoon spans less than 3 m of height” holds for the drawn land and marsh, which rise at most 2.67 m above the water (53.4 m at ×20 in c840 at low water), but the model’s cell surfaces span −3.95 to +1.68 m ZMPS. “The land and marsh rise less than 3 m above the water” would be exact. The Italian sentence carries the same wording.",
+    "Pins are re-placed only when the camera moves or the window resizes, so after the height tiles arrive they can sit off the relief until the next move: up to 5 px in this row’s captures.",
+    "Creeks narrower than a height sample (3.4 m at zoom 14) and the sub-sample edge of every bank are drawn up to a few metres above the water by MapLibre’s blending; this is a resolution limit, small at the zooms where each tile zoom is used.",
+    "Diagonal banks show fine shading striations from the pixel-stepped cell edges; cosmetic."
+  ],
+  "checks": [
+    {
+      "id": "anchoring",
+      "question": "Does any site, landmark, marker or shadow float above the relief or sink into it?",
+      "result": "failed",
+      "detail": "FAILED. The four first San Marco landmarks are lifted by 22.4/18.0/13.8 m, equal to the ground at their anchors and extrusion centres; their footprints vary by at most 0.6 m at low water. San Zaccaria stands on flat ground (19.6/15.2/11.0 m). Three volumes stand across banks (see findings): the San Lorenzo early church, the southern castrum tower and, slightly, the Olivolo cathedral. Pins were within 5 px of a fresh projection after the height tiles arrived."
+    },
+    {
+      "id": "water-and-classes",
+      "question": "Does any water or tidal flat rise up a bank, or does land read as water or water as land against the terrain classes?",
+      "result": "passed",
+      "detail": "Across the model frame at zoom 14 every pixel whose sample lies in a channel or flat cell is drawn at 0 and every land and marsh pixel above 0, at all three levels; 24/22/17 of the edition’s 40 cells stand above the water at low/working/high, up to 53.4/49/44.8 m. Between samples MapLibre blends heights, so water and flats beside a bank or in a creek narrower than a sample lie partly above the water: in this row 0.41% / 2.4 m, 0.38% / 2.2 m, 0.23% / 2 m of water and flats (14.212/15.535/16.292 km²) is drawn more than 1 m up at zoom 14 (share / highest, low/working/high). On the zoom 9 tiles used by overview cameras this reaches 9.48% and 21.1 m, about one screen pixel at those zooms. Land never reads as water. Row areas are approximated by boxes: northern lagoon north of 45.47°N, Rivoalto 12.30–12.37°E by 45.42–45.45°N, the rest Lido and mainland edge."
+    },
+    {
+      "id": "frame-seams-spikes-holes",
+      "question": "Does the relief stay inside the model frame, without seams, spikes or holes?",
+      "result": "passed",
+      "detail": "At zoom 14 the 208 height tiles over the frame hold 49,816,151 pixels inside it at each level. An independent even-odd scanline found no gap or overlap between cells, no raised-cell pixel at 0, no pixel above its cell’s height and no non-zero pixel within one pixel of the frame or beyond it; the zoom 12 audit agrees. Steps across tile edges stay within 1.0045 times the bank rise per pixel, the change in pixel size with latitude. Views at the west, north, south and north-west frame edges show the ground meeting the frame without a wall or gap."
+    },
+    {
+      "id": "exaggeration-text",
+      "question": "Is the exaggeration stated in both languages, and does the Italian say what the English says?",
+      "result": "passed",
+      "detail": "The 3D tag reads “relief ×20” and “rilievo ×20” in the browser, only in the plain 3D view of the four editions. The edition notes carry the Relief / Rilievo paragraph in both languages for these four editions only (unit test). The Italian matches the English sentence by sentence, with barene for marsh and velme for flats. See the wording nit."
+    },
+    {
+      "id": "height-grade",
+      "question": "Are the relief heights graded D?",
+      "result": "passed",
+      "detail": "All 40 terrain cells of c840 carry height grade D, and the note says the heights stay grade D. D is allowed for height before 900."
+    },
+    {
+      "id": "archaeology",
+      "question": "Does anything in the relief contradict the row’s archaeology record?",
+      "result": "passed",
+      "detail": "23 cell classes cited by the archaeology record (69 cell and level pairs) agree with the relief. The San Lorenzo reclaimed ground and church stand on land at all three levels, as the record states; the failure is in how the church volume stands on that land, not in its class."
+    },
+    {
+      "id": "no-leak",
+      "question": "Does the relief leak into c1200, c1346 or any city edition?",
+      "result": "passed",
+      "detail": "withRelief returns the plain style for c1200 and c1346 (unit test). In the browser, c1200, c1346, 1500, 1846 and Today in 3D, the flat view, the 1500 terrain reference and the height and position inspection views had no terrain, no early-relief source and no relief tag; c1200 and c1346 keep their painted banks."
+    },
+    {
+      "id": "style-swap",
+      "question": "Does the relief come off cleanly when the style is replaced?",
+      "result": "passed",
+      "detail": "geography.js takes the terrain off before setStyle. In-app swaps c840 → c700 → c1200 → c1346 → c540 → 421 → 1500 → c840, water working → high → low, 3D → flat → 3D, and two rapid triple swaps left terrain exactly on the relief editions, with the tile URL carrying the chosen level and no console error or warning. The style-swap and restore unit tests pass."
+    },
+    {
+      "id": "saved-cameras",
+      "question": "Do the saved early review cameras load with the relief at each level?",
+      "result": "passed",
+      "detail": "6 saved cameras × 3 levels: all 18 captures had terrain on early-relief, the hillshade, no painted banks, the relief tag and no console error."
+    }
+  ],
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent relief re-check · early rows (Claude Opus 5.5)",
+    "date": "2026-12-10",
+    "note": {
+      "en": "The San Lorenzo early church straddles the bank of the Rivoalto south cell: MapLibre stands it at 9.1 m at every water level, while the ground under its footprint runs from 1.5 m up to 16.6, 15.2 and 11.0 m at low, working and high water (×20). At low water the ground at its uphill corner rises above the 7 m wall top, at working water it buries 6.1 m of wall, and the church’s shadow lies flat at 9.1 m, floating up to 9.1 m above the falling bank. The first San Marco in all four readings stands level at 22.4, 18.0 and 13.8 m, but the southern castrum tower loses up to 4.0 m of its 13 m to the same cause.",
+      "it": "La prima chiesa di San Lorenzo sta a cavallo della riva dell’unità di Rivoalto sud: MapLibre la colloca a 9,1 m a ogni livello dell’acqua, mentre il terreno sotto la sua sagoma va da 1,5 m fino a 16,6, 15,2 e 11,0 m con acqua bassa, di riferimento e alta (×20). Con acqua bassa il terreno nell’angolo a monte supera la sommità dei muri di 7 m, con acqua di riferimento ne copre 6,1 m, e l’ombra della chiesa giace piana a 9,1 m, sospesa fino a 9,1 m sopra la riva in discesa. La prima San Marco nelle quattro letture poggia in piano a 22,4, 18,0 e 13,8 m, ma la torre meridionale del castrum perde per la stessa causa fino a 4,0 m dei suoi 13 m."
+    },
+    "record": "/reviews/district-audits/rivoalto-c840-independent-relief-recheck-2026-12-10.json"
+  }
+}

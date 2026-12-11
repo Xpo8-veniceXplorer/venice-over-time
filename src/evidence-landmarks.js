@@ -1,5 +1,6 @@
 import places from '../research/data/places.json' with { type: 'json' }
 import { addReference, bilingual as bi, evidenceSources } from './evidence-sources.js'
+import { eventSourceIds, eventStatus } from './event-citations.js'
 import './landmark-references.js'
 
 const civil = (area, forms, gap) => ({ area, forms, gap })
@@ -87,7 +88,7 @@ addReference('san-stae-santa-croce-iii', 'Città di Venezia · 4. Santa Croce, f
   })
 addReference('san-stae-lovisa-1720', 'Veduta della facciata della chiesa di S. Eustachio sopra il Canal Grande', 'Domenico Lovisa · Library of Congress',
   'https://commons.wikimedia.org/wiki/File:Veduta_della_facciata_della_chiesa_di_S._Eustachio_spora_il_canal_grande_di_venetia_LCCN2003671463.jpg', {
-    record: 'LCCN 2003671463', depiction: bi('About 1720', 'Circa 1720'), acquisition: 'inspected',
+    record: 'LCCN 2003671463', depiction: bi('About 1720', '1720 circa'), acquisition: 'inspected',
     limits: bi('The frontal view shows the Priuli house, not a tower, right of the façade. The bell tower behind the church is not shown.',
       'La veduta frontale mostra casa Priuli, e non una torre, a destra della facciata. Il campanile dietro la chiesa non compare.'),
   })
@@ -260,7 +261,7 @@ export const sites = {
     form(0, 'absent', 'Open canal before the first crossing', 'Canale aperto prima del primo attraversamento', 'CCNNBB', ['1846']),
     form(3, 'present', 'Neville’s low iron lattice bridge', 'Ponte ribassato in ferro a traliccio di Neville', 'CCCNBB', ['scalzi-iron-photo', 'scalzi-both-bridges', 'c1886', '1913']),
     form(6, 'present', 'Miozzi’s single Istrian-stone arch', 'Arcata unica in pietra d’Istria di Miozzi', 'BBCNBB', ['scalzi-stone-span', 'scalzi-both-bridges', 'scalzi-stone-photo']),
-  ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m e la pianta attuale guidano il modello di Miozzi. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
+  ], bi('The 1858 opening supports the c. 1863 edition. The crossing mark in Ettling is unclear. The 1934 photograph places Neville’s bridge closer to the station. Its offset, deck width, supports and stair details are estimated. Miozzi’s 40 m span and mapped plan guide the stone model. Its arch rise, quay levels, steps and ornament are approximate.', 'L’apertura del 1858 attesta la presenza nell’edizione del 1863 circa. Il segno del passaggio nella pianta di Ettling è ambiguo. La foto del 1934 colloca il ponte di Neville più vicino alla stazione. Distanza tra gli assi, larghezza dell’impalcato, sostegni e dettagli delle scale sono stimati. La luce di 40 m del ponte di Miozzi e la pianta cartografata guidano il modello in pietra. Freccia, quote delle rive, gradini e ornamenti sono approssimativi.')),
 }
 
 export const detailedSiteIds = Object.keys(sites).slice(0, 8)
@@ -411,6 +412,104 @@ export const placeEvents = Object.fromEntries(places.filter(({ id }) => placesWi
     }
   }),
 ]))
+// Place observations that date a change in the dated event list cite every linked source of that event and carry the
+// basis of its date (research/data/period-city/events.json; test/place-event-sources.test.js).
+const catalogueEvents = {
+  "rialto-stone-bridge": { basis: "primary", sources: [
+    ["Andrea Morosini, Historia Veneta, year 1591, in Degl’istorici delle cose veneziane, vol. VII (Venice: Lovisa, 1720), pp. 144–145 · Internet Archive",
+      "https://archive.org/details/bub_gb_ZjPtKFLZmKcC/page/n147/mode/1up"],
+    ["Italia.it, Ponte di Rialto",
+      "https://www.italia.it/it/veneto/venezia/ponte-di-rialto"],
+    ["Conoscere Venezia, Ponte di Rialto (Malgarotto)",
+      "https://www.conoscerevenezia.it/?p=22584"],
+    ["Giovanni Stringa (ed.), Francesco Sansovino, Venetia città nobilissima et singolare (Venice: Salicato, 1604), book VIII, f. 254r–v · Internet Archive",
+      "https://archive.org/details/bub_gb_quW_I_UcAEQC/page/n610/mode/1up"],
+    ["Inscription dated 1591 on the Rialto bridge · Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg"],
+  ] },
+  "redentore-built": { basis: "primary", sources: [
+    ["Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia (1763), on the consecration of 27 September 1592",
+      "https://www.conoscerevenezia.it/?p=24543"],
+    ["Venice Tourism, Redentore",
+      "https://www.venice-tourism.com/en/luoghi/dorsoduro-district/redentores-church"],
+  ] },
+  "accademia-iron-bridge": { basis: "primary", sources: [
+    ["Gazzetta uffiziale di Venezia, no. 263, 18 November 1854, non-official part",
+      "https://archive.org/details/GUV1854-11/page/n98/mode/1up"],
+    ["Rosaria Revellini, Ponte dell’Accademia, pp. 284–289",
+      "https://air.iuav.it/handle/11578/275735"],
+    ["Venice Tourism, Accademia bridge",
+      "https://www.venice-tourism.com/en/places/san-marco-district/accademia-bridge"],
+    ["Giuseppe Tassini, Curiosità veneziane, 2nd edition (Venezia, 1872), archive.org scan, passage on the Campo della Carità",
+      "https://archive.org/details/bub_gb_O6jAykzH6-sC"],
+    ["Gazzetta uffiziale di Venezia, May 1852, Notizie recentissime, Venezia 10 maggio",
+      "https://archive.org/details/GUV1852-05/page/n47/mode/1up"],
+  ] },
+  "scalzi-iron-bridge": { basis: "primary", sources: [
+    ["Gazzetta uffiziale di Venezia, no. 97, 30 April 1858, p. 1, non-official part",
+      "https://archive.org/details/GUV1858-04/page/n117/mode/1up"],
+    ["Alessia Rosada and Carlos Travaini, Canal Grande di Venezia, Ponte degli Scalzi",
+      "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"],
+  ] },
+  "scalzi-stone-bridge": { basis: "primary", sources: [
+    ["Gazzetta di Venezia, 29 October 1934, p. V, L’inaugurazione del Ponte agli Scalzi",
+      "https://archive.org/details/GV1934-10/page/n211/mode/1up"],
+    ["Alessia Rosada and Carlos Travaini, Canal Grande di Venezia, Ponte degli Scalzi",
+      "https://www.canalgrandevenezia.it/palazzi-canal-grande/lato-destro/103-ponti-degli-scalzi"],
+    ["Treccani, Venezia",
+      "https://www.treccani.it/enciclopedia/venezia/"],
+  ] },
+  "salute-built": { basis: "independent", sources: [
+    ["Venice Tourism, Santa Maria della Salute",
+      "https://www.venice-tourism.com/en/places/dorsoduro-district/church-salute"],
+    ["Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (Padova, 1758), pp. 455–456",
+      "https://archive.org/details/notiziestoriched00corn/page/n528/mode/1up"],
+    ["Basilica di Santa Maria della Salute, La Basilica",
+      "https://basilicasalutevenezia.it/la-basilica/"],
+  ] },
+  "biennale-first-pavilions": { basis: "independent", sources: [
+    ["La Biennale di Venezia, History of the Biennale Arte",
+      "https://www.labiennale.org/en/history-biennale-arte"],
+    ["Académie royale de Belgique, motion on the Belgian pavilion at the Venice Biennale, Bulletin de la Classe des Beaux-Arts, 4 (1993), p. 201 (Persée)",
+      "https://www.persee.fr/doc/barb_0378-0716_1993_num_4_7_20168"],
+    ["Institut français, The French Pavilion at the Venice Biennale",
+      "https://www.institutfrancais.com/en/french-pavilion-venice-biennale"],
+  ] },
+  "campanile-collapse": { basis: "primary", sources: [
+    ["The Washington Times, 15 July 1902, p. 3, “Historic tower of St. Marks falls” (Library of Congress, Chronicling America)",
+      "https://www.loc.gov/resource/sn87062245/1902-07-15/ed-1/?sp=3"],
+    ["Procuratoria di San Marco, Il campanile",
+      "https://www.basilicasanmarco.it/basilica/campanile-2/"],
+  ] },
+  "campanile-rebuilt": { basis: "primary", sources: [
+    ["The Richmond Palladium and Sun-Telegram, 25 April 1912, p. 8, “A new campanile dedicated today” (Library of Congress, Chronicling America)",
+      "https://www.loc.gov/resource/sn86058226/1912-04-25/ed-1/?sp=8"],
+    ["Procuratoria di San Marco, Il campanile",
+      "https://www.basilicasanmarco.it/basilica/campanile-2/"],
+  ] },
+  "ponte-della-costituzione": { basis: "independent", sources: [
+    ["Venice Tourism, Constitution Bridge",
+      "https://www.venice-tourism.com/en/places/santa-croce-district/constitution-bridge-aka-calatrava-bridge"],
+    ["Il Post, Tutti i guai del ponte di Calatrava a Venezia, 27 October 2018",
+      "https://www.ilpost.it/2018/10/27/ponte-calatrava-venezia-difetti/"],
+    ["Margherita Toffolon, Il ponte di Calatrava a Venezia: una storia (in)finita?, Il Giornale dell’Architettura, 21 February 2022",
+      "https://ilgiornaledellarchitettura.com/2022/02/21/il-ponte-di-calatrava-a-venezia-una-storia-infinita/"],
+  ] },
+}
+const placeObservationEvents = {
+  "ponte-di-rialto-1588": "rialto-stone-bridge",
+  "il-redentore-1577": "redentore-built",
+  "il-redentore-1592": "redentore-built",
+  "ponte-dell-accademia-1854": "accademia-iron-bridge",
+  "ponte-degli-scalzi-1858": "scalzi-iron-bridge",
+  "ponte-degli-scalzi-1934": "scalzi-stone-bridge",
+  "santa-maria-della-salute-1687": "salute-built",
+  "giardini-della-biennale-1907": "biennale-first-pavilions",
+  "ponte-di-rialto-1592": "rialto-stone-bridge",
+  "campanile-di-san-marco-1902": "campanile-collapse",
+  "campanile-di-san-marco-1912": "campanile-rebuilt",
+  "ponte-della-costituzione-2008": "ponte-della-costituzione",
+}
 
 addReference('rialto-size', 'Ponte di Rialto', 'Italia.it', 'https://www.italia.it/it/veneto/venezia/ponte-di-rialto')
 addReference('rialto-inscription-1591', 'Inscription Ponte Rialto', 'Abxbay · Wikimedia Commons', 'https://commons.wikimedia.org/wiki/File:Inscription_Ponte_Rialto.jpg', {
@@ -676,3 +775,19 @@ placeEvents['ponte-dell-accademia'].push(
   datedEvent('accademia-2017-2018-restoration', 2017, 2018, 'Recent restoration', 'Restauro recente',
     bi('The recorded restoration began in October 2017 and ended in September 2018.', 'Il restauro documentato iniziò nell’ottobre 2017 e terminò nel settembre 2018.'), ['accademia-revellini']),
 )
+
+// Applied last, after the edits above give these observations their final IDs and sources.
+for (const observations of Object.values(placeEvents)) {
+  for (const observation of observations) {
+    const id = placeObservationEvents[/** @type {keyof typeof placeObservationEvents} */ (observation.id)]
+    if (!id) continue
+    const { basis, sources } = catalogueEvents[id]
+    // The card keeps its own references and adds each of the event's links it does not already cite.
+    // The event's reference IDs follow its own source order, so two observations of one event share them.
+    const cited = new Set(observation.sourceIds.map(sourceId => evidenceSources[sourceId]?.url))
+    const eventIds = eventSourceIds(id, sources.map(([title, url]) => ({ title, url })))
+    observation.sourceIds = [...observation.sourceIds, ...eventIds.filter(sourceId => !cited.has(evidenceSources[sourceId].url))]
+    // A contemporary written record that a reviewer read keeps its more specific label.
+    if (observation.status !== 'contemporary-record') observation.status = eventStatus(basis)
+  }
+}

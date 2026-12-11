@@ -1,0 +1,493 @@
+{
+  "area": "san-marco",
+  "edition": "1500",
+  "key": "san-marco/1500",
+  "stage": "independent",
+  "status": "corrections-required",
+  "reviewer": "Independent I9 and I10 recheck · San Marco",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I9 changed the dated-change rows of 11 walls and the Teatro San Benedetto site, and no wall, roof or tile. The San Beneto and San Zulian rows give their new grade B with both independent accounts, but the Teatro site shows date grade B under the label “Primary record or independent corroboration needed” and cites only the Italian encyclopaedia, and the 7 San Samuele and Santa Maria del Giglio rows print 1683, which only Corner (1758) gives and the cards do not cite. A sample of 10 of the 93 text-only cards reads correctly in both languages.",
+    "it": "I9 ha cambiato le righe dei cambiamenti datati di 11 muri e del sito del Teatro San Benedetto, e nessun muro, tetto o tessera. Le righe di San Beneto e di San Zulian danno il nuovo grado B con entrambe le fonti indipendenti, ma il sito del Teatro mostra il grado della data B sotto la dicitura «Serve una fonte primaria o una conferma indipendente» e cita solo l’enciclopedia in italiano, e le 7 righe di San Samuele e di Santa Maria del Giglio riportano il 1683, che dà solo Corner (1758) e che le schede non citano. Un campione di 10 delle 93 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-woodcut.json",
+  "scope": "The features that the I9 and I10 bakes changed in this row (bake-i9-corrections.json and bake-i10-corrections.json, perRow); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of only the features that the I9 and I10 bakes changed in this row, by a Claude agent (claude-opus-5-5) that built neither bake and wrote none of the row’s earlier review records, on branch recheck-i9-i10-east from edbff342. Read the I9 and I10 bake records (perRow, acceptedRowsTouched, holds), the I9 and I10 sections of research/notes/city/period-city.md, the audit’s second pass of 10 December 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, the continuity route’s finding bell-tower-roof-overlap and test/i10-rebake.test.js. Opened the sources behind each changed date: the encyclopaedia pages the cards cite, the Correr page, the OCR text of Venezia e le sue lagune (1847), vol. 2, part 2, pp. 374 and 398, and Cicogna’s Inscrizioni, vol. 3; for the heights, the two Hallwyl photographs on Wikimedia Commons at 3,840 px and the CTRN records in research/data/ctrn-venice.json.gz. Decoded every z16 building tile and, for I10, the tiles of the same cells at the base commit 23bb810d, and measured outlines, overlaps, strips and roof tiers in the bake’s metric frame on a 0.1–0.2 m grid. Rendered every changed card with featureCard in English and Italian and compared its six grades with the tile’s; sampled 10 text-only cards per row, or all where fewer. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, 1280 × 800) to the district cameras of src/review-cameras.js and to close cameras on each changed feature, opening the failing cards by a map click. Ran npm run lint, npm run typecheck and npm test.",
+    "it": "Una riverifica dei soli elementi che le elaborazioni I9 e I10 hanno cambiato in questa riga, svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle due elaborazioni né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i9-i10-east da edbff342. Letti i registri delle elaborazioni I9 e I10 (perRow, acceptedRowsTouched, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio della verifica del 10 dicembre 2026, events.json, event-surfaces.json, height-overrides.json, carried-back-height-checks.json, il rilievo bell-tower-roof-overlap del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti di ogni data cambiata: le pagine dell’enciclopedia citate dalle schede, la pagina del Correr, il testo OCR di Venezia e le sue lagune (1847), vol. 2, parte 2, pp. 374 e 398, e le Inscrizioni di Cicogna, vol. 3; per le altezze, le due fotografie Hallwyl su Wikimedia Commons a 3.840 px e i record CTRN in research/data/ctrn-venice.json.gz. Decodificate tutte le tessere z16 degli edifici e, per I10, le tessere delle stesse celle al commit di base 23bb810d, misurando sagome, sovrapposizioni, strisce e livelli dei tetti nel sistema metrico dell’elaborazione su una griglia di 0,1–0,2 m. Generate con featureCard tutte le schede cambiate, in inglese e in italiano, confrontandone i sei gradi con quelli della tessera; campionate 10 schede cambiate solo nel testo per riga, o tutte dove sono meno. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, 1280 × 800) alle inquadrature di sestiere di src/review-cameras.js e a inquadrature ravvicinate su ogni elemento cambiato, aprendo con un clic sulla mappa le schede che non superano la verifica. Eseguiti npm run lint, npm run typecheck e npm test."
+  },
+  "checked": {
+    "i9": {
+      "datedRows": [
+        {
+          "id": "osm-19269990-dfcfdded584827dd",
+          "event": "san-samuele-restructured",
+          "evidenceKey": "e35",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1685",
+          "rangeAfter": "1683–1685",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Samuele"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1683–1685, C, pending. The cited encyclopaedia page gives only “quasi completamente ristrutturata nel 1685” (opened 10 December 2026); the 1683 start comes from Corner (1758), p. 209, which the card does not cite."
+        },
+        {
+          "id": "osm-3321261780-d48f751e50147856",
+          "event": "san-samuele-restructured",
+          "evidenceKey": "e35",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1685",
+          "rangeAfter": "1683–1685",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Samuele"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1683–1685, C, pending. The cited encyclopaedia page gives only “quasi completamente ristrutturata nel 1685” (opened 10 December 2026); the 1683 start comes from Corner (1758), p. 209, which the card does not cite."
+        },
+        {
+          "id": "roof-epfl1808-15938-block-c324d0909791e7ca",
+          "event": "san-samuele-restructured",
+          "evidenceKey": "e91",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1685",
+          "rangeAfter": "1683–1685",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Samuele"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1683–1685, C, pending. The cited encyclopaedia page gives only “quasi completamente ristrutturata nel 1685” (opened 10 December 2026); the 1683 start comes from Corner (1758), p. 209, which the card does not cite. The roof unit also cites palazzo-grassi-built (1748–1772), unchanged."
+        },
+        {
+          "id": "osm-8125565770-e6994b32fd865c61",
+          "event": "santa-maria-del-giglio-restored",
+          "evidenceKey": "e56",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1680",
+          "rangeAfter": "1680–1683",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1680–1683, C, pending. The cited encyclopaedia page gives only “il restauro del 1680” (opened 10 December 2026); the 1683 end comes from Corner (1758), pp. 206–207, which the card does not cite."
+        },
+        {
+          "id": "osm-8134722520-fe1a8295910a27f5",
+          "event": "santa-maria-del-giglio-restored",
+          "evidenceKey": "e56",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1680",
+          "rangeAfter": "1680–1683",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1680–1683, C, pending. The cited encyclopaedia page gives only “il restauro del 1680” (opened 10 December 2026); the 1683 end comes from Corner (1758), pp. 206–207, which the card does not cite."
+        },
+        {
+          "id": "osm-8134722542-5d1379c5818c5cd9",
+          "event": "santa-maria-del-giglio-restored",
+          "evidenceKey": "e56",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1680",
+          "rangeAfter": "1680–1683",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1680–1683, C, pending. The cited encyclopaedia page gives only “il restauro del 1680” (opened 10 December 2026); the 1683 end comes from Corner (1758), pp. 206–207, which the card does not cite."
+        },
+        {
+          "id": "roof-epfl1808-15818-block-97ae241c3669338f",
+          "event": "santa-maria-del-giglio-restored",
+          "evidenceKey": "e78",
+          "kinds": [
+            "date"
+          ],
+          "rangeBefore": "1680",
+          "rangeAfter": "1680–1683",
+          "eventDateGrade": "C",
+          "matchesEventsJson": true,
+          "cardLabel": "lead",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di Santa Maria del Giglio (Venezia)"
+          ],
+          "citedSourcesSupportRange": false,
+          "sameInBothLanguages": true,
+          "result": "fail",
+          "note": "events.json: 1680–1683, C, pending. The cited encyclopaedia page gives only “il restauro del 1680” (opened 10 December 2026); the 1683 end comes from Corner (1758), pp. 206–207, which the card does not cite."
+        },
+        {
+          "id": "osm-19270040-0a2480f3a408ed53",
+          "event": "san-beneto-rebuilt",
+          "evidenceKey": "e37",
+          "kinds": [
+            "date",
+            "event-date-grade"
+          ],
+          "rangeBefore": "1619–1685 (C)",
+          "rangeAfter": "1619–1695 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Beneto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 214"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1619–1695, B, two independent sources. The card cites the encyclopaedia (1619, finished 1685, reconsecrated 1695) and Corner (1758), p. 214 (consecrated 19 March 1695) under “Two independent sources”."
+        },
+        {
+          "id": "osm-23733090-f7581f902bafbea2",
+          "event": "san-beneto-rebuilt",
+          "evidenceKey": "e37",
+          "kinds": [
+            "date",
+            "event-date-grade"
+          ],
+          "rangeBefore": "1619–1685 (C)",
+          "rangeAfter": "1619–1695 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Beneto",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), p. 214"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1619–1695, B, two independent sources. The card cites the encyclopaedia (1619, finished 1685, reconsecrated 1695) and Corner (1758), p. 214 (consecrated 19 March 1695) under “Two independent sources”."
+        },
+        {
+          "id": "osm-4492680980-b207d97879233992",
+          "event": "san-zulian-rebuilt",
+          "evidenceKey": "e54",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1553–1580 (C)",
+          "rangeAfter": "1553–1580 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Zulian",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 235–236"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1553–1580, B. The card cites the encyclopaedia and Corner (1758), pp. 235–236, under “Two independent sources”; the range is unchanged."
+        },
+        {
+          "id": "roof-epfl1808-15888-block-c2d5a3431f99af18",
+          "event": "san-zulian-rebuilt",
+          "evidenceKey": "e87",
+          "kinds": [
+            "event-date-grade"
+          ],
+          "rangeBefore": "1553–1580 (C)",
+          "rangeAfter": "1553–1580 (B)",
+          "eventDateGrade": "B",
+          "matchesEventsJson": true,
+          "cardLabel": "corroborated",
+          "cardSources": [
+            "Wikipedia (it), Chiesa di San Zulian",
+            "Flaminio Corner, Notizie storiche delle chiese e monasteri di Venezia, e di Torcello (1758), pp. 235–236"
+          ],
+          "citedSourcesSupportRange": true,
+          "sameInBothLanguages": true,
+          "result": "pass",
+          "note": "events.json: 1553–1580, B. The card cites the encyclopaedia and Corner (1758), pp. 235–236, under “Two independent sources”; the range is unchanged."
+        }
+      ],
+      "eventSites": [
+        {
+          "id": "teatro-san-benedetto-built-site",
+          "event": "teatro-san-benedetto-built",
+          "kinds": [
+            "date",
+            "grade"
+          ],
+          "editions": [
+            "1500",
+            "c1729"
+          ],
+          "rangeBefore": "1755–1756",
+          "rangeAfter": "1755",
+          "gradesBefore": "CDDDDC",
+          "gradesAfter": "CDDDDB",
+          "cardGrades": "CDDDDB",
+          "matchesEventsJson": true,
+          "cardLabel": {
+            "en": "Primary record or independent corroboration needed",
+            "it": "Serve una fonte primaria o una conferma indipendente"
+          },
+          "cardSources": [
+            "Catasto napoleonico · EPFL vectors",
+            "Wikipedia (it), Teatro San Benedetto"
+          ],
+          "citedSourcesSupportRange": true,
+          "citedSourcesSupportGrade": false,
+          "sameInBothLanguages": true,
+          "geometry": "The site stays open in 1500 and c. 1729 (map click opens teatro-san-benedetto-built-site) and the 1808 theatre parcel epfl1808-9185 stands from 1846, as the effect of the event requires.",
+          "result": "fail",
+          "note": "events.json: 1755, B on two independent accounts: Venezia e le sue lagune (1847), vol. 2, part 2, p. 398 (“erigeva nel 1755 questo teatro”, OCR text read) and the English encyclopaedia, with Groppo (1766). The site card shows date grade B but labels its only date source, the Italian encyclopaedia, which events.json does not mark independent, as needing a primary record or corroboration, and cites neither independent account. src/event-corroboration.js has no entry for teatro-san-benedetto-built, and test/event-corroboration.test.js checks only events that walls cite, not event-surfaces.json."
+        }
+      ]
+    },
+    "i10": "No feature of this row changed.",
+    "grades": {
+      "featuresChanged": 105,
+      "cardRendersCompared": 208,
+      "mismatches": 0,
+      "what": "Every feature that I9 or I10 changed in this row (date, grade, event, source, height, geometry and text kinds): the six grades in the English and Italian card header equal the tile’s."
+    },
+    "textSample": {
+      "sampled": "10 of 93",
+      "checks": "Both languages show the I9 wording of the record; no leftover “la unità”, “il 8x%”, “il ottavo”, “dal CTRN”, “1 sagome” or plural “1 … footprints”, and no doubled word; the numbers of the English and Italian notes agree.",
+      "cards": [
+        {
+          "id": "osm-1388006700-3a08aae8e59214a9",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-1388008450-aec0f622e46888e4",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-1388042432-75beac5546a6cbe5",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-18041640-89bdd42dabf33371",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-19269990-1a0d264fe5a5e729",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-20223010-4a7a58536bffeb4f",
+          "record": "b0",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-20658890-5025fab25706af2e",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-20658890-f4eb64c810a6f325",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-4492680980-fc708c6f8b072ee7",
+          "record": "b2",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        },
+        {
+          "id": "osm-4501127592-7b86f9da898c8391",
+          "record": "b0",
+          "change": "note.it: la unità → l’unità",
+          "numbersMatch": true,
+          "bothLanguagesShowChange": true
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "failures": [
+    {
+      "feature": [
+        "teatro-san-benedetto-built-site"
+      ],
+      "edition": "1500",
+      "camera": "/?era=1500&view=3d&cam=12.33340,45.43530,17.80,55.0,20.0",
+      "click": [
+        560,
+        360
+      ],
+      "attribute": "date (card)",
+      "cause": {
+        "en": "The card shows date grade B, but its dated-change row reads “Primary record or independent corroboration needed” and cites only the Italian encyclopaedia, which events.json does not mark independent. The two independent accounts that make the date B, Venezia e le sue lagune (1847), vol. 2, part 2, p. 398 and the English encyclopaedia, are not cited. src/event-corroboration.js has no teatro-san-benedetto-built entry, so src/evidence-revisions.js keeps the site’s status at lead; test/event-corroboration.test.js checks only events that walls cite.",
+        "it": "La scheda mostra il grado della data B, ma la sua riga dei cambiamenti datati dice «Serve una fonte primaria o una conferma indipendente» e cita solo l’enciclopedia in italiano, che events.json non segna come indipendente. Le due fonti indipendenti che danno il grado B, Venezia e le sue lagune (1847), vol. 2, parte 2, p. 398 e l’enciclopedia in inglese, non sono citate. src/event-corroboration.js non ha una voce teatro-san-benedetto-built, perciò src/evidence-revisions.js lascia il sito nello stato lead; test/event-corroboration.test.js verifica solo gli eventi citati dai muri."
+      },
+      "proposedFix": "Add teatro-san-benedetto-built to src/event-corroboration.js with its independent secondary sources other than the baked one (the English encyclopaedia and the 1847 account, p. 398, https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up), and extend test/event-corroboration.test.js to the events of event-surfaces.json. No re-bake is needed."
+    },
+    {
+      "feature": [
+        "osm-19269990-dfcfdded584827dd",
+        "osm-3321261780-d48f751e50147856",
+        "roof-epfl1808-15938-block-c324d0909791e7ca"
+      ],
+      "edition": "1500",
+      "camera": "/?era=1500&view=3d&cam=12.328345,45.43362,18.00,0.0,0.0",
+      "click": [
+        640,
+        368
+      ],
+      "attribute": "date (dated-change row)",
+      "cause": {
+        "en": "The row prints 1683–1685, the range I9 published for san-samuele-restructured, but cites only the Italian encyclopaedia, which gives 1685; the 1683 start comes from Corner (1758), p. 209, which the card does not cite.",
+        "it": "La riga riporta 1683–1685, l’intervallo che I9 ha pubblicato per san-samuele-restructured, ma cita solo l’enciclopedia in italiano, che dà il 1685; l’inizio nel 1683 viene da Corner (1758), p. 209, che la scheda non cita."
+      },
+      "proposedFix": "Cite the account that gives the changed year beside the baked source, as src/pipeline-evidence.js already does for Santa Maria della Fava and Santa Maria Nova (datedBy): Corner (1758), p. 209. No re-bake is needed."
+    },
+    {
+      "feature": [
+        "osm-8125565770-e6994b32fd865c61",
+        "osm-8134722520-fe1a8295910a27f5",
+        "osm-8134722542-5d1379c5818c5cd9",
+        "roof-epfl1808-15818-block-97ae241c3669338f"
+      ],
+      "edition": "1500",
+      "camera": "/?era=1500&view=3d&cam=12.332645,45.432615,18.00,0.0,0.0",
+      "click": [
+        640,
+        368
+      ],
+      "attribute": "date (dated-change row)",
+      "cause": {
+        "en": "The row prints 1680–1683, the range I9 published for santa-maria-del-giglio-restored, but cites only the Italian encyclopaedia, which gives 1680; the 1683 end comes from Corner (1758), pp. 206–207, which the card does not cite.",
+        "it": "La riga riporta 1680–1683, l’intervallo che I9 ha pubblicato per santa-maria-del-giglio-restored, ma cita solo l’enciclopedia in italiano, che dà il 1680; la fine nel 1683 viene da Corner (1758), pp. 206–207, che la scheda non cita."
+      },
+      "proposedFix": "Cite the account that gives the changed year beside the baked source, as src/pipeline-evidence.js already does for Santa Maria della Fava and Santa Maria Nova (datedBy): Corner (1758), pp. 206–207. No re-bake is needed."
+    }
+  ],
+  "observations": [],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?era=1500&view=3d&cam=12.3345,45.4345,14.6,35,78",
+      "/?era=1500&view=3d&cam=12.32894,45.43169,17.05,52,238",
+      "/?era=1500&view=3d&cam=12.33340,45.43530,17.80,55.0,20.0",
+      "/?era=1500&view=3d&cam=12.328345,45.43362,18.00,0.0,0.0",
+      "/?era=1500&view=3d&cam=12.332645,45.432615,18.00,0.0,0.0"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i9-corrections.json",
+    "public/reviews/district-audits/bake-i10-corrections.json",
+    "research/notes/city/period-city.md",
+    "research/notes/city/event-sources-audit.md",
+    "research/data/period-city/events.json",
+    "research/data/period-city/tile-evidence.json",
+    "research/data/period-city/event-surfaces.json",
+    "https://it.wikipedia.org/wiki/Teatro_San_Benedetto",
+    "https://archive.org/details/veneziaelesuelag22corr/page/n421/mode/1up",
+    "src/evidence-revisions.js",
+    "src/event-corroboration.js",
+    "test/event-corroboration.test.js",
+    "https://it.wikipedia.org/wiki/Chiesa_di_San_Samuele",
+    "https://it.wikipedia.org/wiki/Chiesa_di_Santa_Maria_del_Giglio_(Venezia)",
+    "src/pipeline-evidence.js"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/event-surfaces.json": "c42cc18c6c2fbc97869654c187b4e45194c7902c",
+    "research/data/period-city/height-overrides.json": "f24c921a685111011f8e8a928d09b4445f55f49f",
+    "research/data/carried-back-height-checks.json": "6383f71d43fc1a6ffda54a5d6197f6b658024589",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "src/pipeline-evidence.js": "073228dcdd6509076558c37ab002a5f5bac3bfad",
+    "src/event-corroboration.js": "fc9fd9c3a9754a5ed2ad78d1fcf8ed15db5e0f1c",
+    "src/evidence-revisions.js": "83cad3ffeb383736e85d00a7ea3a5a5e78735901",
+    "test/i10-rebake.test.js": "217311f1ae12d6d1b4bfb88427a46c7396fc463e",
+    "research/notes/city/event-sources-audit.md": "38aa0962fe849042eb8c1da7d8e3e3afc283b789",
+    "research/notes/city/period-city.md": "d5578ed74cd4bb3e9cc34cf03c2c6b2f1211a280"
+  },
+  "registryEntry": {
+    "status": "corrections-required",
+    "reviewer": "Independent I9 and I10 recheck · San Marco",
+    "date": "2026-12-10",
+    "note": {
+      "en": "I9 changed the dated-change rows of 11 walls and the Teatro San Benedetto site, and no wall, roof or tile. The San Beneto and San Zulian rows give their new grade B with both independent accounts, but the Teatro site shows date grade B under the label “Primary record or independent corroboration needed” and cites only the Italian encyclopaedia, and the 7 San Samuele and Santa Maria del Giglio rows print 1683, which only Corner (1758) gives and the cards do not cite. A sample of 10 of the 93 text-only cards reads correctly in both languages.",
+      "it": "I9 ha cambiato le righe dei cambiamenti datati di 11 muri e del sito del Teatro San Benedetto, e nessun muro, tetto o tessera. Le righe di San Beneto e di San Zulian danno il nuovo grado B con entrambe le fonti indipendenti, ma il sito del Teatro mostra il grado della data B sotto la dicitura «Serve una fonte primaria o una conferma indipendente» e cita solo l’enciclopedia in italiano, e le 7 righe di San Samuele e di Santa Maria del Giglio riportano il 1683, che dà solo Corner (1758) e che le schede non citano. Un campione di 10 delle 93 schede cambiate solo nel testo si legge correttamente in entrambe le lingue."
+    },
+    "record": "/reviews/district-audits/san-marco-1500-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}

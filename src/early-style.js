@@ -92,6 +92,10 @@ const giudeccaTerrainOverlays = [
 /** @type {import('maplibre-gl').ExpressionSpecification} */
 const hasVolume = ['>', ['number', ['get', 'height'], 0], ['number', ['get', 'base'], 0]]
 
+/** The sites the period scene draws as meshes, which the map does not extrude. @param {string} eraId */
+export const earlyMeshSites = eraId => ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
+  ...arsenaleMeshIds, ...roofMeshVolumes, ...Object.keys(arcadeModelsFor(eraId))]
+
 // These Rivoalto polygons mark the locations of trenches and documentary evidence.
 const markerIds = [
   'ca-foscari-reclamation', 'malibran-reclamation', 'ex-cinema-reclamation',
@@ -544,8 +548,7 @@ export function earlyStyle(eraId, {
   if (!flat) style.layers.push({
     id: 'early-site-volume', type: 'fill-extrusion', source: 'early-sites',
     filter: ['all', ['==', ['geometry-type'], 'Polygon'], hasVolume,
-      ['!', ['in', ['get', 'id'], ['literal', ['altinum-episcopal-church', donatoId, palmieriHouse, palmieriTowers, sanNicoloId,
-        ...arsenaleMeshIds, ...roofMeshVolumes, ...Object.keys(arcadeModelsFor(eraId))]]]]],
+      ['!', ['in', ['get', 'id'], ['literal', earlyMeshSites(eraId)]]]],
     paint: {
       'fill-extrusion-color': siteColor,
       'fill-extrusion-height': ['number', ['get', 'upper_wall_base'], ['get', 'height'], 0],

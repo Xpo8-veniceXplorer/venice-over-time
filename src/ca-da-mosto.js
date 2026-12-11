@@ -37,7 +37,7 @@ export const mostoModel = {
   sourceIds: [malgarotto, photograph],
   summary: bi(
     'The c. 1346 reconstruction shows the Grand Canal front after Dorigo’s early-fourteenth-century reworking. The core measures 48 × 30 Venetian feet (16.69 × 10.43 m). The façade has a five-bay portico with a larger central arch and a 1 + 7 + 1 loggia with cusped outer arch profiles. The two later upper storeys and rear extension are outside this reconstruction.',
-    'La ricostruzione del 1346 circa mostra il fronte sul Canal Grande dopo i rimaneggiamenti del primo Trecento descritti da Dorigo. Il nucleo misura 48 × 30 piedi veneziani (16,69 × 10,43 m). La facciata ha un portico a cinque fornici con quello centrale maggiore e una loggia di 1 + 7 + 1 fori con archi cuspidati all’estradosso. La ricostruzione esclude i due piani superiori aggiunti e il prolungamento sul retro.',
+    'La ricostruzione del 1346 circa mostra il fronte sul Canal Grande dopo i rimaneggiamenti del primo Trecento descritti da Dorigo. Il nucleo misura 48 × 30 piedi veneti (16,69 × 10,43 m). La facciata ha un portico a cinque fornici con quello centrale maggiore e una loggia di 1 + 7 + 1 fori con archi cuspidati all’estradosso. La ricostruzione esclude i due piani superiori aggiunti e il prolungamento sul retro.',
   ),
   evidence: [
     {

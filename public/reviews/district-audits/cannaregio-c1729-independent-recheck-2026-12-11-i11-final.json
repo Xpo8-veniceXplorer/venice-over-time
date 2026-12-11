@@ -1,0 +1,302 @@
+{
+  "area": "cannaregio",
+  "edition": "c1729",
+  "key": "cannaregio/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I11 final recheck · Cannaregio",
+  "date": "2026-12-11",
+  "note": {
+    "en": "The 3 Santa Fosca walls and the Santa Fosca roof unit now cite Levi (1890) at scan page n34, printed p. 33, where his §51 on Santa Fosca begins, in their date row and their source list, in English and Italian, as their notes name it. Against the base commit only that source was added: the grades stay CCCCCC, their tiles are unchanged, and records e41 and e97 serve only these 4 features. The clause on the renewal at the end of the seventeenth century runs onto the top of p. 34, so “pp. 33–34” would be exact; this does not block.",
+    "it": "I 3 muri di Santa Fosca e l’unità di tetto di Santa Fosca citano ora Levi (1890) alla pagina n34 della scansione, p. 33 a stampa, dove comincia il suo §51 su Santa Fosca, nella riga della data e nell’elenco delle fonti, in inglese e in italiano, come lo nominano le loro note. Rispetto al commit di base è stata aggiunta solo quella fonte: i gradi restano CCCCCC, le tessere sono invariate e i record e41 ed e97 servono solo questi 4 elementi. La frase sul rinnovamento alla fine del Seicento prosegue in cima a p. 34, perciò «pp. 33–34» sarebbe esatto; ciò non blocca."
+  },
+  "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-11-i11-final.json",
+  "reviewedHead": "af746b94e664ff41e7878fff0e8cb9c651c5b750",
+  "rechecks": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-11-i11.json",
+  "scope": "The I11 re-check failures of this row (the four Santa Fosca cards that named Levi without citing him), which are the only features the I11 final follow-up changed in it (bake-i11-corrections.json, final.perRow, cause santa-fosca-levi); the rest of the accepted row stands.",
+  "method": {
+    "en": "A re-check of the I11 final follow-up by a Claude agent (claude-opus-5-5) that built none of the I9, I10 or I11 bakes or their follow-ups and wrote none of the row’s earlier review records, on branch recheck-i11-final from af746b94. Read AGENTS.md, the row’s I11 re-check record, the final part of bake-i11-corrections.json (entries, perRow, holds, acceptedRowsTouched), the I11 section of research/notes/city/period-city.md, the diff of 773d4f6a (height-overrides.json, carried-back-height-checks.json, church-rebuilds.json, bell-towers.json, scripts/city-geography.py, scripts/period_city, src/review-reader.js) and test/i11-rebake.test.js. Decoded the z16 building tiles and roofscape chunk 0_0 at this commit and at the base commit 2cc83c0a, compared every feature of the changed tile, and measured outlines, shared edges, overlaps, slivers, roof-mesh heights and the CTRN records in research/data/ctrn-venice.json.gz in UTM 33N with Shapely. Read the Hallwyl photograph LSH 103014 on Wikimedia Commons at 3,840 px, and Levi (1890) in the archive.org OCR of icampanilidivene00levi, matching scan leaves to printed pages. Rendered each changed card with featureCard in English and Italian from the base commit’s src and research and from this commit’s, and compared them line by line; rendered every wall card of the city (108,782 feature–editions, 217,564 cards) with the base commit’s reader and this commit’s, both on this commit’s data, to list every link the link-once rule drops. Ran npm run build and vite preview, and drove Google Chrome headless (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, 1280 × 800) to the cameras below, opening each card by a map click at / and /it/. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Una riverifica del seguito finale dell’I11 svolta da un agente Claude (claude-opus-5-5) che non ha prodotto nessuna delle elaborazioni I9, I10 e I11 né i loro seguiti, né scritto alcuna delle precedenti schede di revisione della riga, sul ramo recheck-i11-final da af746b94. Letti AGENTS.md, la scheda di riverifica I11 della riga, la parte final di bake-i11-corrections.json (entries, perRow, holds, acceptedRowsTouched), la sezione I11 di research/notes/city/period-city.md, le modifiche di 773d4f6a (height-overrides.json, carried-back-height-checks.json, church-rebuilds.json, bell-towers.json, scripts/city-geography.py, scripts/period_city, src/review-reader.js) e test/i11-rebake.test.js. Decodificate le tessere z16 degli edifici e il blocco 0_0 dei tetti a questo commit e al commit di base 2cc83c0a, confrontati tutti gli elementi della tessera cambiata e misurati in UTM 33N con Shapely sagome, lati in comune, sovrapposizioni, fessure, altezze della mesh dei tetti e i record CTRN di research/data/ctrn-venice.json.gz. Letti la fotografia Hallwyl LSH 103014 su Wikimedia Commons a 3.840 px e Levi (1890) nell’OCR di archive.org di icampanilidivene00levi, facendo corrispondere le pagine della scansione a quelle a stampa. Generata con featureCard, in inglese e in italiano, ogni scheda cambiata dai src e research del commit di base e da quelli di questo commit, confrontandole riga per riga; generate tutte le schede dei muri della città (108.782 elementi–edizioni, 217.564 schede) con il lettore del commit di base e con quello di questo commit, entrambi sui dati di questo commit, per elencare ogni collegamento che la regola del collegamento unico toglie. Eseguiti npm run build e vite preview, e guidato Google Chrome headless (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, 1280 × 800) alle inquadrature indicate, aprendo ogni scheda con un clic sulla mappa in / e in /it/. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "i11Final": {
+      "failuresRechecked": [
+        {
+          "id": "osm-19270230-c1337699f15b621a",
+          "edition": "c1729",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ],
+          "grades": "CCCCCC",
+          "levi": {
+            "sourceId": "levi-1890-n34",
+            "href": "https://archive.org/details/icampanilidivene00levi/page/n34/mode/1up",
+            "lists": [
+              "Date",
+              "Evidence and rights"
+            ],
+            "sameInBothLanguages": true
+          },
+          "noteNames": {
+            "en": "Levi (1890, p. 33) dates a renewal to the end of the seventeenth century",
+            "it": "Levi (1890, p. 33) data un rinnovamento alla fine del Seicento"
+          },
+          "diffFromBase": "Only the Levi line, added to the date list and the evidence list, in each language.",
+          "browser": {
+            "camera": "/?view=3d&era=c1729&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+            "click": "map centre",
+            "opened": "c1729 / osm-19270230-c1337699f15b621a",
+            "locales": [
+              "/",
+              "/it/"
+            ],
+            "leviLinks": 2
+          },
+          "result": "pass"
+        },
+        {
+          "id": "osm-23733090-7343bc12bf7fc1d0",
+          "edition": "c1729",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ],
+          "grades": "CCCCCC",
+          "levi": {
+            "sourceId": "levi-1890-n34",
+            "href": "https://archive.org/details/icampanilidivene00levi/page/n34/mode/1up",
+            "lists": [
+              "Date",
+              "Evidence and rights"
+            ],
+            "sameInBothLanguages": true
+          },
+          "noteNames": {
+            "en": "Levi (1890, p. 33) dates a renewal to the end of the seventeenth century",
+            "it": "Levi (1890, p. 33) data un rinnovamento alla fine del Seicento"
+          },
+          "diffFromBase": "Only the Levi line, added to the date list and the evidence list, in each language.",
+          "browser": {
+            "camera": "/?view=3d&era=c1729&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+            "click": "map centre",
+            "opened": "c1729 / osm-23733090-7343bc12bf7fc1d0",
+            "locales": [
+              "/",
+              "/it/"
+            ],
+            "leviLinks": 2
+          },
+          "result": "pass"
+        },
+        {
+          "id": "osm-3321261780-67d0a36116ca0a69",
+          "edition": "c1729",
+          "evidence": "e41",
+          "events": [
+            "santa-fosca-rebuilt"
+          ],
+          "grades": "CCCCCC",
+          "levi": {
+            "sourceId": "levi-1890-n34",
+            "href": "https://archive.org/details/icampanilidivene00levi/page/n34/mode/1up",
+            "lists": [
+              "Date",
+              "Evidence and rights"
+            ],
+            "sameInBothLanguages": true
+          },
+          "noteNames": {
+            "en": "Levi (1890, p. 33) dates a renewal to the end of the seventeenth century",
+            "it": "Levi (1890, p. 33) data un rinnovamento alla fine del Seicento"
+          },
+          "diffFromBase": "Only the Levi line, added to the date list and the evidence list, in each language.",
+          "browser": {
+            "camera": "/?view=3d&era=c1729&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+            "click": "map centre",
+            "opened": "c1729 / osm-3321261780-67d0a36116ca0a69",
+            "locales": [
+              "/",
+              "/it/"
+            ],
+            "leviLinks": 2
+          },
+          "result": "pass"
+        },
+        {
+          "id": "roof-epfl1808-15841-block-aaea983d124a5bf0",
+          "edition": "c1729",
+          "evidence": "e97",
+          "events": [
+            "santa-fosca-rebuilt"
+          ],
+          "grades": "CCCCCC",
+          "levi": {
+            "sourceId": "levi-1890-n34",
+            "href": "https://archive.org/details/icampanilidivene00levi/page/n34/mode/1up",
+            "lists": [
+              "Date",
+              "Evidence and rights"
+            ],
+            "sameInBothLanguages": true
+          },
+          "noteNames": {
+            "en": "Levi (1890, p. 33) dates a renewal to the end of the seventeenth century",
+            "it": "Levi (1890, p. 33) data un rinnovamento alla fine del Seicento"
+          },
+          "diffFromBase": "Only the Levi line, added to the date list and the evidence list, in each language.",
+          "browser": {
+            "camera": "/?view=3d&era=c1729&cam=12.332385%2C45.4429279%2C18%2C0%2C0",
+            "click": "map centre",
+            "opened": "c1729 / roof-epfl1808-15841-block-aaea983d124a5bf0",
+            "locales": [
+              "/",
+              "/it/"
+            ],
+            "leviLinks": 2
+          },
+          "result": "pass"
+        }
+      ],
+      "leviPage": {
+        "item": "icampanilidivene00levi",
+        "scanPage": "n34",
+        "printedPage": 33,
+        "offset": "Scan page n89 prints “88”, so n34 is p. 33 and n35 is p. 34.",
+        "onPage33": "§51 S. Fosca: “Fu fondata nell’anno 873 … Fu rinnovata nel 1297.”",
+        "onPage34": "“E poscia alla fine del secolo XVII. Cessò di esser parrocchia nel 1810 circa.”",
+        "landsOnCitedPage": true
+      },
+      "unchanged": {
+        "tiles": "The z16 tiles that draw these features (16/35012/23460 and 16/35013/23460) are byte-identical to the base commit’s; the only z16 tile that changed is 16/35013/23461 at Rialto.",
+        "records": "Records e41 (the three walls and their roof and ridge tiers) and e97 (the roof unit and its roof tier) are carried by no other feature in any edition.",
+        "otherRowChanges": "final.perRow lists no other change in this row."
+      },
+      "linkOnce": {
+        "wallCards": 217564,
+        "featureEditions": 108782,
+        "cardsChanged": 10,
+        "listsWithALinkTwice": 0,
+        "dropped": [
+          {
+            "title": "CTRN · Edifici",
+            "kept": "ARPAV · CTRN Edifici, 2829703–2829705",
+            "cards": [
+              "today/cannaregio-today-2829703",
+              "today/cannaregio-today-2829704",
+              "today/cannaregio-today-2829705"
+            ],
+            "locales": [
+              "en",
+              "it"
+            ]
+          },
+          {
+            "title": "CTRN · Edifici",
+            "kept": "ARPA Veneto / Regione Veneto · CTRN Edifici, IDs 2826137 / 2826139",
+            "cards": [
+              "today/giudecca-junghans-a2-a3-ctrn-2826137-today",
+              "today/giudecca-junghans-a2-a3-ctrn-2826139-today"
+            ],
+            "locales": [
+              "en",
+              "it"
+            ]
+          }
+        ],
+        "what": "Every wall card of the z16 tiles in every edition it draws, in both languages, rendered with the base commit’s src/review-reader.js and this commit’s on the same data: only these 10 cards differ, each dropping the generic layer title where the specific record with the same link is already listed. No card in this row changed."
+      }
+    },
+    "tests": {
+      "lint": "npm run lint: exit 0",
+      "typecheck": "npm run typecheck: exit 0",
+      "test": "npm test: 1032 tests, 1032 pass, 0 fail",
+      "i11Rebake": "node --test test/i11-rebake.test.js: 14 tests, 14 pass, including “the canal front of Palazzo Dolfin Manin rises over its portico to the palace’s cornice”, “a wall whose height a dated photograph gives opens with that reading, not the rule it replaces” and “every wall card cites each author its notes name, and lists each link once in a list”"
+    },
+    "holdsCarried": [
+      {
+        "name": "San Marcuola and Santa Fosca in c. 1729",
+        "source": "bake-i9-corrections.json holds; event-sources-audit.md, coordinator decisions",
+        "reason": "Carried from the I11 re-check: c. 1729 falls inside both ranges (1728–1736 and 1679–1741), the bake draws both earlier churches, and the Santa Fosca card’s dated change still reads “The dated change that followed” and “The atlas applies it to the editions after that date”. Left to the coordinator, not re-judged here."
+      },
+      {
+        "name": "The 1808 cadastre as the primary record of later changes",
+        "source": "bake-i11-corrections.json holds",
+        "reason": "Carried from the I11 re-check and unchanged by the final follow-up."
+      }
+    ]
+  },
+  "failures": [],
+  "observations": [
+    {
+      "feature": "osm-19270230-c1337699f15b621a, osm-23733090-7343bc12bf7fc1d0, osm-3321261780-67d0a36116ca0a69, roof-epfl1808-15841-block-aaea983d124a5bf0",
+      "edition": "c1729",
+      "blocking": false,
+      "en": "Levi’s §51 begins on p. 33, which the cards cite, but its clause on the renewal at the end of the seventeenth century, “E poscia alla fine del secolo XVII”, is the first line of p. 34. The note’s “p. 33” and the link land on the section, one page before the clause; “pp. 33–34” would be exact. The note predates I11.",
+      "it": "Il §51 del Levi comincia a p. 33, che le schede citano, ma la frase sul rinnovamento alla fine del Seicento, «E poscia alla fine del secolo XVII», è la prima riga di p. 34. La «p. 33» della nota e il collegamento portano alla voce, una pagina prima della frase; «pp. 33–34» sarebbe esatto. La nota è anteriore all’I11."
+    },
+    {
+      "feature": "events.json secondarySources[].title",
+      "blocking": false,
+      "en": "Carried from the I11 re-check: event source titles are written once in events.json and show in English on Italian cards. The final part of bake-i11-corrections.json holds it for the schema change that italian-check-2026-12.json records.",
+      "it": "Ripresa dalla riverifica I11: i titoli delle fonti degli eventi sono scritti una volta in events.json e compaiono in inglese nelle schede italiane. La parte final di bake-i11-corrections.json la tiene in sospeso per la modifica di schema che registra italian-check-2026-12.json."
+    }
+  ],
+  "visual": {
+    "browser": "Google Chrome (Playwright, PLAYWRIGHT_CHROMIUM_CHANNEL=chrome), headless, --enable-unsafe-swiftshader",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "cameraPaths": [
+      "/?view=3d&era=c1729&cam=12.3321898%2C45.4429601%2C18%2C0%2C0",
+      "/?view=3d&era=c1729&cam=12.3323334%2C45.4428635%2C18%2C0%2C0",
+      "/?view=3d&era=c1729&cam=12.3322521%2C45.4428182%2C18%2C0%2C0",
+      "/?view=3d&era=c1729&cam=12.332385%2C45.4429279%2C18%2C0%2C0"
+    ],
+    "locales": [
+      "/",
+      "/it/"
+    ],
+    "errors": 0
+  },
+  "sources": [
+    "public/reviews/district-audits/bake-i11-corrections.json",
+    "public/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-11-i11.json",
+    "research/notes/city/period-city.md",
+    "research/data/period-city/church-rebuilds.json",
+    "research/data/period-city/tile-evidence.json",
+    "src/review-reader.js",
+    "test/i11-rebake.test.js",
+    "https://archive.org/details/icampanilidivene00levi/page/n34/mode/1up",
+    "https://archive.org/details/icampanilidivene00levi/page/n35/mode/1up"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "8481da3bcc701476b7bf1716ac169725d8eb54fd",
+    "public/roofscape": "381956662aee1a1c9ae5ac837bf6f16616d8af2f",
+    "research/data/period-city/tile-evidence.json": "26d0de7cbb00724acc7e2b8d496a75ed31893f78",
+    "research/data/period-city/height-overrides.json": "2e6926e57f11f4b713eb952ae945c67b109dad97",
+    "research/data/carried-back-height-checks.json": "17ce4b1eea1d9eabba47a4e04c9af93b8296e67b",
+    "research/data/ctrn-venice.json.gz": "e48b52a3a4a545f46889ff7d62980a68f5b03fd7",
+    "research/data/period-city/parcels-1846.geojson.gz": "102f3ec1e62d693c331adf91ee5eaad488ac7497",
+    "research/data/period-city/church-rebuilds.json": "02ee6f276779d306402dfd214e60b7f73b5a58cf",
+    "research/data/period-city/bell-towers.json": "639982177e5bd7af0f42756bcb0a5d7beaa28f7c",
+    "public/reviews/district-audits/bake-i11-corrections.json": "dbec67241f7a464852e947229b111f38d4ee90b3",
+    "src/review-reader.js": "11b0d04cd4a34cb554decaf548052fe230ff3931",
+    "scripts/city-geography.py": "3fdbf3325e7e38faacbcc148662aa678581d3511",
+    "scripts/period_city/bake.py": "1a84fbdcb5f26ebfbbc640af7498fbbeb7ac7bf7",
+    "scripts/period_city/parcels_1846.py": "ca1bd3ffc348e99bb7e84abb686af0b356a574ee",
+    "test/i11-rebake.test.js": "19c57fcea322869b225236e57e0faa31b69b6bee",
+    "research/notes/city/period-city.md": "43fc50e4dc919012b9195cba0764e87093b30604"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I11 final recheck · Cannaregio",
+    "date": "2026-12-11",
+    "note": {
+      "en": "The 3 Santa Fosca walls and the Santa Fosca roof unit now cite Levi (1890) at scan page n34, printed p. 33, where his §51 on Santa Fosca begins, in their date row and their source list, in English and Italian, as their notes name it. Against the base commit only that source was added: the grades stay CCCCCC, their tiles are unchanged, and records e41 and e97 serve only these 4 features. The clause on the renewal at the end of the seventeenth century runs onto the top of p. 34, so “pp. 33–34” would be exact; this does not block.",
+      "it": "I 3 muri di Santa Fosca e l’unità di tetto di Santa Fosca citano ora Levi (1890) alla pagina n34 della scansione, p. 33 a stampa, dove comincia il suo §51 su Santa Fosca, nella riga della data e nell’elenco delle fonti, in inglese e in italiano, come lo nominano le loro note. Rispetto al commit di base è stata aggiunta solo quella fonte: i gradi restano CCCCCC, le tessere sono invariate e i record e41 ed e97 servono solo questi 4 elementi. La frase sul rinnovamento alla fine del Seicento prosegue in cima a p. 34, perciò «pp. 33–34» sarebbe esatto; ciò non blocca."
+    },
+    "record": "/reviews/district-audits/cannaregio-c1729-independent-recheck-2026-12-11-i11-final.json"
+  }
+}

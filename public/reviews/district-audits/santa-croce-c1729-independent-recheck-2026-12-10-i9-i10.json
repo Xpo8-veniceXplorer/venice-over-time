@@ -1,0 +1,1030 @@
+{
+  "area": "santa-croce",
+  "edition": "c1729",
+  "key": "santa-croce/c1729",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Santa Croce",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 cleared the plan of the San Stae model in place of the 22 m circle: 4 roof units return and 8 change, adding 212 m² of roof, and no wall reaches more than 0.06 m into the plan or overlaps another. From the saved San Stae cameras the neighbours end straight at the model, and the 4 reworded cards read correctly in both languages.",
+    "it": "L’I10 ha sgomberato la pianta del modello di San Stae al posto del cerchio di 22 m: tornano 4 unità di tetto e ne cambiano 8, con 212 m² di copertura in più, e nessun muro entra nella pianta per più di 0,06 m né si sovrappone a un altro. Dalle camere salvate di San Stae i vicini finiscono dritti contro il modello, e le 4 schede riformulate si leggono correttamente in entrambe le lingue."
+  },
+  "record": "/reviews/district-audits/santa-croce-c1729-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/santa-croce-c1729-independent-i9.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), an independent reviewer that built none of these changes, on commit edbff342 (the I10 bake, with the I9 bake in its history); the I10 base commit 23bb810d gave the before state. Read AGENTS.md, bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, the continuity route record and test/i10-rebake.test.js. Opened the cited sources: Corner’s Notizie storiche (1758) in the archive.org OCR text and page images, Stringa’s 1604 Sansovino in its page image, Levi’s I campanili di Venezia (1890) in its OCR text, and the cited Italian encyclopaedia revisions as wikitext. Decoded every z16 building tile, and the base commit’s tiles where walls changed, and compared the walls cell by cell (0.1–0.2 m, each cell read in its own tile). Drew the walls and tracks over the 1846, Ettling c. 1863, Wagner & Debes c. 1886 and Baedeker 1913 plan tiles. Built the site (npm run build), served it with vite preview and drove Google Chrome through Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, 1280 × 800 window, 1280 × 576 map): opened the card of every changed feature that the edition draws by a map click at the centre of a vertical zoom 18 camera, in English and Italian with every section open, moving the click up to 28 px where it hit a chimney, and compared the record ID, the six grades and the note with the tile and with featureCard run on the tile’s properties; looked at the station, port, San Stae and bell-tower cameras of the continuity record and src/review-cameras.js. A click on a roof shows the same note without the closing “1808 parcel:” reference, which only the wall carries. Ran npm run lint, npm run typecheck and npm test. Screenshots and scratch files stayed in a temporary folder outside the checkout.",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), revisore indipendente che non ha prodotto nessuna di queste modifiche, sul commit edbff342 (l’elaborazione I10, con l’elaborazione I9 nella sua storia); il commit di base dell’I10, 23bb810d, ha dato lo stato precedente. Letti AGENTS.md, bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, events.json, tile-evidence.json, landmark-cutouts.json, bell-towers.json, il registro del percorso di continuità e test/i10-rebake.test.js. Aperte le fonti citate: le Notizie storiche di Corner (1758) nel testo OCR e nelle immagini delle pagine di archive.org, il Sansovino dello Stringa del 1604 nell’immagine della pagina, I campanili di Venezia del Levi (1890) nel testo OCR e le revisioni citate dell’enciclopedia italiana come wikitesto. Decodificate tutte le tessere z16 degli edifici, e quelle del commit di base dove i muri sono cambiati, e confrontati i muri cella per cella (0,1–0,2 m, ogni cella letta nella propria tessera). Disegnati i muri e i binari sopra le tessere delle piante del 1846, di Ettling (1863 circa), di Wagner & Debes (1886 circa) e del Baedeker (1913). Costruito il sito (npm run build), servito con vite preview e guidato Google Chrome con Playwright (PLAYWRIGHT_CHROMIUM_CHANNEL=chrome, headless, finestra 1280 × 800, mappa 1280 × 576): aperta la scheda di ogni elemento cambiato che l’edizione disegna con un clic sulla mappa al centro di una camera verticale a zoom 18, in inglese e in italiano con tutte le sezioni aperte, spostando il clic fino a 28 px dove colpiva un comignolo, e confrontati l’identificativo del record, i sei gradi e la nota con la tessera e con featureCard eseguita sulle proprietà della tessera; osservate le camere della stazione, del porto, di San Stae e dei campanili del registro di continuità e di src/review-cameras.js. Un clic sul tetto mostra la stessa nota senza il riferimento finale “Particella del 1808:”, che porta solo il muro. Eseguiti npm run lint, npm run typecheck e npm test. Schermate e file di lavoro sono rimasti in una cartella temporanea fuori dal checkout."
+  },
+  "checked": {
+    "scope": {
+      "I9": {
+        "text": 4
+      },
+      "I10": {
+        "added": 4,
+        "geometry": 8
+      }
+    },
+    "features": [
+      {
+        "id": "roof-epfl1808-1014-block-9dfb2199c8bb307c",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3307564%2C45.4412205%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1014-block-9dfb2199c8bb307c",
+              "cardTextSha256": "c94114f8282cac6d35fd64ee090d863e6d56b651331944ac7011cd7cda5a2619"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3307564%2C45.4412205%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1014-block-9dfb2199c8bb307c",
+              "cardTextSha256": "d96573aef2df20550c4c23f4eae9892e835e084b891b7aac06b503ce07b5054a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 18.5,
+          "insideModelPlanM2": 0.04,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "note": "The 18.3 m² remainder of a school parcel stands at 18.6 m, the height estimated for the whole parcel, graded D; its card says so. Its widest part is about 3 m, the bake’s minimum for a cut remainder.",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1015-block-9dfb2199c8bb307c",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b57",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "9.3 m period-city-blocks CCCCCC b57"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3308762%2C45.4413336%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1015-block-9dfb2199c8bb307c",
+              "cardTextSha256": "95a26eb781ad27ce92a144a5da0c0d441205ac8f249a631ac00cbc248378cdfb"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3308762%2C45.4413336%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1015-block-9dfb2199c8bb307c",
+              "cardTextSha256": "fd01a7350d480067569b249999b97e69c1af8114be4762ac836f6d88ef4bf43f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 60.2,
+          "insideModelPlanM2": 0.08,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1019-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3304456%2C45.4414433%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1019-block-61d76e10e97ff501",
+              "cardTextSha256": "5b87a2fd1ce4d7bac88589ae5a5670477900c9cbcc6582929d056553c6d88470"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3304456%2C45.4414433%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1019-block-61d76e10e97ff501",
+              "cardTextSha256": "9e1539df453091e1c560b0513f23d0d11470d93bf86c0504161b2172401e42b4"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 23.5,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-15924-block-9dfb2199c8bb307c",
+        "changedBy": {
+          "I10": [
+            "added"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "absent",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3306064%2C45.4411425%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15924-block-9dfb2199c8bb307c",
+              "cardTextSha256": "30585255dc871ca44b6767e09cd0bc3b882e964b0b94d2b388909925bb7a2505"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3306064%2C45.4411425%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-15924-block-9dfb2199c8bb307c",
+              "cardTextSha256": "96a7e641fdc015d92880070d5d5af599dc94fa2efa681ee73a3d17ceeec711d5"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 0.0,
+          "afterM2": 52.8,
+          "insideModelPlanM2": 0.2,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1010-block-9dfb2199c8bb307c",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m period-city-blocks CCCCCC b56",
+            "after": "9.3 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3303454%2C45.4411727%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1010-block-9dfb2199c8bb307c",
+              "cardTextSha256": "e77f2ffcde0dbd569f35c746b92fbf80d70aaf2576392fbcd3c3b43526de1418"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3303454%2C45.4411727%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1010-block-9dfb2199c8bb307c",
+              "cardTextSha256": "eb657e2d10ad384b2ac17bac1c27fa12d20d077ec6ca2cffb8f9c1d9742b149b"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 98.8,
+          "afterM2": 101.8,
+          "insideModelPlanM2": 0.08,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1012-block-9dfb2199c8bb307c",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m period-city-blocks CCCCCC b56",
+            "after": "9.3 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3305327%2C45.4410879%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1012-block-9dfb2199c8bb307c",
+              "cardTextSha256": "2f3ed31eaffe61cf2bb64ada574cc82786d08823ce9f00a15f6f059552b21e2f"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3305327%2C45.4410879%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1012-block-9dfb2199c8bb307c",
+              "cardTextSha256": "fe4a3f0b55ec9159cd1fdc83bc6421b2619b9e14ecaa8ca1e10c101cd34159c6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 86.2,
+          "afterM2": 85.5,
+          "insideModelPlanM2": 0.04,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1017-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m period-city-blocks CCCCCC b56",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3304644%2C45.4415372%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1017-block-61d76e10e97ff501",
+              "cardTextSha256": "f4138b87d69a64ba75aa862c780a2b2c2d929a266fc8e41fd7c5baaaae6b3e85"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3304644%2C45.4415372%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1017-block-61d76e10e97ff501",
+              "cardTextSha256": "a1af7b4cfa1c08f4dfccd86a45ddae839f09cfab87c42c9b285b655eec8908a6"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 24.6,
+          "afterM2": 24.5,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1018-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m period-city-blocks CCCCCC b56",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3304867%2C45.4414927%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1018-block-61d76e10e97ff501",
+              "cardTextSha256": "05b6a33a5ecb8d4d42367561ee935826bfa275614d011e5787b200ea745edd5e"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3304867%2C45.4414927%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1018-block-61d76e10e97ff501",
+              "cardTextSha256": "1e66d3a86070e27b44f998a7b213ae518e29fb40b3b2f45f443415c5ddc3e84a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 35.7,
+          "afterM2": 46.0,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1023-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m period-city-blocks CCCCCC b56",
+            "after": "9.3 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3303719%2C45.441504%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1023-block-61d76e10e97ff501",
+              "cardTextSha256": "fabc38f282d2ade84ae44efaf8164dc624e0abec700eaecacb7eaa703e93c282"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3303719%2C45.441504%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1023-block-61d76e10e97ff501",
+              "cardTextSha256": "004c429ea2f9f1b2fedd8d0a31a1df68e72c0863317023a523e59ecf5637af38"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 72.7,
+          "afterM2": 79.7,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1025-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m period-city-blocks CCCCCC b56",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3303754%2C45.441435%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1025-block-61d76e10e97ff501",
+              "cardTextSha256": "7dd9777a14578de3276da6060d300932686c815b88b7508d545ec2abec7bbdc5"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3303754%2C45.441435%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1025-block-61d76e10e97ff501",
+              "cardTextSha256": "c16978138ef41bf66048efebba8162606867569b6851c79dd1ac2c5889c64b2a"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 41.5,
+          "afterM2": 59.7,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1026-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 18.6,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "18.6 m period-city-blocks CCCCCC b56",
+            "after": "18.6 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3303662%2C45.4413737%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1026-block-61d76e10e97ff501",
+              "cardTextSha256": "771d7b68d47d097fc42505bf9ebc9c59f7406affec1322f74d6b89d66573ee04"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3303662%2C45.4413737%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                10,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1026-block-61d76e10e97ff501",
+              "cardTextSha256": "6973afc1748f0756cf8a2a82d90df4a1a8b21f41317a155e199199227621e089"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 21.3,
+          "afterM2": 37.3,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      },
+      {
+        "id": "roof-epfl1808-1027-block-61d76e10e97ff501",
+        "changedBy": {
+          "I10": [
+            "geometry"
+          ]
+        },
+        "tile": {
+          "z16Tiles": [
+            "35012/23460"
+          ],
+          "height": 9.3,
+          "heightSource": "period-city-blocks",
+          "grades": "CCCCCC",
+          "evidence": "b56",
+          "events": []
+        },
+        "i10Change": [
+          {
+            "cause": "landmark-plans",
+            "before": "9.3 m period-city-blocks CCCCCC b56",
+            "after": "9.3 m period-city-blocks CCCCCC b56"
+          }
+        ],
+        "reader": {
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3302879%2C45.4413066%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1027-block-61d76e10e97ff501",
+              "cardTextSha256": "26e93c4610a4758be083b1b7b71d2ca74392391d00993f1b1a208a77ed50bbd7"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3302879%2C45.4413066%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / roof-epfl1808-1027-block-61d76e10e97ff501",
+              "cardTextSha256": "1423959441ffc0e8029a63019ab4294c3dfafbfb8cb1a34d96a49a88b4629301"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "englishItalianAgree": true,
+          "datedRows": []
+        },
+        "geometry": {
+          "beforeM2": 84.6,
+          "afterM2": 86.3,
+          "insideModelPlanM2": 0.0,
+          "maxDepthInsidePlanM": 0.05,
+          "overlapWithOtherWallsM2": 0.0,
+          "check": "The wall ends on the model plan: no part reaches more than the stated depth into it (tile rounding), no wall overlaps another, and from the San Stae cameras the frontage ends straight where the circle left an arc."
+        },
+        "cameras": [
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C18%2C0%2C0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.50%2C55.0%2C230.0",
+          "/?view=3d&era=c1729&place=san-stae&cam=12.33064%2C45.44132%2C17.80%2C55.0%2C110.0",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C20",
+          "/?view=3d&era=c1729&cam=12.33035%2C45.44112%2C18%2C58%2C250"
+        ],
+        "evidence": "landmark-cutouts.json: the plan of the San Stae model this edition draws; test/i10-rebake.test.js finds every model vertex inside it.",
+        "grades": "Grades unchanged where the wall stood before; a restored wall takes its record’s grades and height (D height where the card calls it a placeholder).",
+        "citesRightSources": true,
+        "cardsShowTileGrades": true,
+        "englishItalianAgree": true,
+        "result": "passed"
+      }
+    ],
+    "wordingSample": {
+      "sampled": 4,
+      "of": 4,
+      "cards": [
+        {
+          "id": "osm-1388002230-fa9bb0105ef722ab",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3317579%2C45.4405552%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388002230-fa9bb0105ef722ab",
+              "cardTextSha256": "b090c32a194a7ed9206bdbf8fae23f4957033935602aa83c2f1e291f1bc3972c"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3317579%2C45.4405552%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-1388002230-fa9bb0105ef722ab",
+              "cardTextSha256": "6be2b4acabb222936739fffb69753baf85d09643fb683cc1854f6bd9db8d2c2d"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20804300-2f35176fd10fb478",
+          "evidence": "f14",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3211372%2C45.4391774%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804300-2f35176fd10fb478",
+              "cardTextSha256": "7447cbbecaade6a36aab0bc21e5e0896a9948b38eee8b7d24a8f2c45cf97b871"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3211372%2C45.4391774%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804300-2f35176fd10fb478",
+              "cardTextSha256": "5b785f53e72d0dc14748ed63ee01040943335b227122852f7b7d8ae9fd57d14f"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20804300-e914268fea54670d",
+          "evidence": "f11",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3266179%2C45.4413395%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804300-e914268fea54670d",
+              "cardTextSha256": "0579250880d7ec7eb91f388fb1f16e29f9d1d3fb3e7c2893ae68965612e2296b"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3266179%2C45.4413395%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804300-e914268fea54670d",
+              "cardTextSha256": "305846d04995a734b7404556df518bad58753bc1c67c9a13cfc079cadd53b2ec"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        },
+        {
+          "id": "osm-20804400-2e3b1cd5c3a6febf",
+          "evidence": "b1",
+          "clicks": {
+            "en": {
+              "url": "/?view=3d&era=c1729&cam=12.3259132%2C45.4412427%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804400-2e3b1cd5c3a6febf",
+              "cardTextSha256": "fad729d2dfcf05c5837bfabe980a1d8d73956d9861cba929e3449a0233398351"
+            },
+            "it": {
+              "url": "/it/?view=3d&era=c1729&cam=12.3259132%2C45.4412427%2C18%2C0%2C0",
+              "action": "map click",
+              "pixelOffsetFromMapCentre": [
+                0,
+                0
+              ],
+              "recordId": "c1729 / osm-20804400-2e3b1cd5c3a6febf",
+              "cardTextSha256": "39a1a0e95505569e3799e402f0343006a1e5171e9044a29064d7b7379a609305"
+            }
+          },
+          "cardGradesMatchTile": true,
+          "readsCorrectly": true
+        }
+      ]
+    },
+    "failures": [],
+    "holdsCarried": []
+  }
+}

@@ -6,12 +6,14 @@ import { VectorTile } from '@mapbox/vector-tile'
 import Pbf from 'pbf'
 import maplibregl from 'maplibre-gl'
 import { Matrix4, OrthographicCamera, Raycaster, Vector3 } from 'three'
-import { doganaC1729, doganaWarehouseHeight } from '../src/dogana-c1729.js'
+import { doganaFor, doganaSeats } from '../src/dogana-c1729.js'
 import { grandCanalMouthView } from '../src/grand-canal-mouth.js'
 import { featureCard } from '../src/review-reader.js'
 import { installSceneDoubles } from './support/scene-entry.js'
 
 const { MercatorCoordinate } = maplibregl
+const doganaC1729 = doganaFor('c1729')
+const doganaWarehouseHeight = doganaSeats.c1729.height
 const tile = new URL('../public/city/tiles/16/35013/23463.pbf', import.meta.url)
 const buildings = new VectorTile(new Pbf(readFileSync(tile))).layers.buildings
 const warehouse = Array.from({ length: buildings.length }, (_, index) => buildings.feature(index))
@@ -52,9 +54,7 @@ test('Dogana evidence describes the belvedere and its limits in both languages',
     for (const phrase of [crown, limits, 'RCIN 400519', 'collection/400520', '15183', '1682', '31 m']) {
       assert.ok(card.includes(phrase), phrase)
     }
-    for (const id of ['1500', '1846']) {
-      assert.doesNotMatch(featureCard(id, doganaC1729.id, locale), title)
-    }
+    assert.doesNotMatch(featureCard('1500', doganaC1729.id, locale), title)
     for (const feature of [wall, roof]) {
       assert.doesNotMatch(featureCard('c1729', 'ordinary-building', locale, feature.properties), title)
     }
@@ -119,10 +119,8 @@ test('the saved canal-mouth scene picks the tower and crown above the ordinary w
   assert.match(app.get('dialog-content').innerHTML, /osm-19269730-6bfe1bc016e5b557/)
   assert.doesNotMatch(app.get('dialog-content').innerHTML, title)
 
-  for (const era of ['1500', '1846']) {
-    const loads = map.styleLoads
-    await app.open('/?era=' + era + view)
-    await waitFor(() => map.styleLoads > loads && map.getLayer('period-scene') !== layer)
-    assert.equal(tower(app.draw(doganaC1729.coordinate).scene), undefined)
-  }
+  const loads = map.styleLoads
+  await app.open('/?era=1500' + view)
+  await waitFor(() => map.styleLoads > loads && map.getLayer('period-scene') !== layer)
+  assert.equal(tower(app.draw(doganaC1729.coordinate).scene), undefined)
 })

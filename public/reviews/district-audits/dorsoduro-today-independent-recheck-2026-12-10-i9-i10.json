@@ -1,0 +1,182 @@
+{
+  "area": "dorsoduro",
+  "edition": "today",
+  "key": "dorsoduro/today",
+  "stage": "independent",
+  "status": "passed",
+  "reviewer": "Independent I9–I10 recheck · Dorsoduro",
+  "date": "2026-12-10",
+  "note": {
+    "en": "I10 straightened the Salute’s neighbours to the model’s plan, adding the 30.2 m² building osm-19269730-be7ca3fb069a1dab at 10.01 m, and cleared the 0.98 m² of osm-18047380-a8a411566ec3f090 that lay inside San Barnaba’s tower. No wall reaches more than 0.05 m into the 0.25 m margin round the Salute, and no height or grade changed. The belvedere stands on the 8.96 m warehouse eaves, and its walls end 0.2 m above the 18.59 m eaves of CTRN 2844965, as its card says.",
+    "it": "I10 ha raddrizzato i vicini della Salute sulla pianta del modello, aggiungendo l’edificio di 30,2 m² osm-19269730-be7ca3fb069a1dab a 10,01 m, e ha tolto gli 0,98 m² di osm-18047380-a8a411566ec3f090 che cadevano nel campanile di San Barnaba. Nessun muro entra più di 0,05 m nel margine di 0,25 m attorno alla Salute, e nessuna altezza o grado cambia. Il belvedere poggia sulla gronda di 8,96 m dei magazzini, e i suoi muri finiscono 0,2 m sopra la gronda di 18,59 m del record CTRN 2844965, come dice la scheda."
+  },
+  "record": "/reviews/district-audits/dorsoduro-today-independent-recheck-2026-12-10-i9-i10.json",
+  "reviewedHead": "edbff34204f9f228617fca777b42bed11936eb5d",
+  "rechecks": "/reviews/district-audits/dorsoduro-today-independent-recheck-2026-12-09.json",
+  "method": {
+    "en": "Claude Opus 5.5 (claude-opus-5-5), at head edbff34204f9f228617fca777b42bed11936eb5d on branch recheck-i9-i10-south, not an author of the I9 or I10 bakes or the Dogana commit. Read bake-i9-corrections.json and bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), the I9 and I10 sections of research/notes/city/period-city.md, the second pass of research/notes/city/event-sources-audit.md, continuity-route-2026-12.json, landmark-cutouts.json and test/i10-rebake.test.js. Decoded every z16 tile at this head and at the I10 base 23bb810d, clipped each wall fragment to its tile core and compared every changed wall of the row by edition run, area, height, six grades, evidence key and height method. Rasterised the walls of each edition at 0.25 m (0.05 m for single pairs) within 70–140 m of the Salute, the Dogana, the Redentore and the Molino Stucky to find overlaps between different walls, the model clearances and the 1997 Giudecca scene, measured how far any wall reaches into a clearance, and listed every separate ring under 15 m². Rendered the changed cards with featureCard from src/review-reader.js in English and Italian and compared their grades with the tile properties, and opened cards by a map click in local Chrome (Playwright, channel chrome, headless, 1280 × 800) against npm run build served by vite preview, with screenshots at the continuity route cameras and close cameras at zoom 18. node --test test/i10-rebake.test.js test/dogana-later-editions.test.js test/dogana-c1729.test.js test/giudecca-1913-audit.test.js test/event-corroboration.test.js: 22 of 22 pass. Screenshots and scratch scripts stayed in a temporary folder outside the checkout. For the Dogana, measured the seat of each edition against the surveyed point and parcel 5770 in the tiles, checked CTRN 2844965 in research/data/ctrn-venice.json.gz, and read the Rijksmuseum panorama RP-F-F01002-I (1860–1881), which shows the tower at the point. For the Cotonificio, read the Gazzetta di Venezia of 4 November 1883 in the archive.org scan (GV1883-11, OCR text).",
+    "it": "Claude Opus 5.5 (claude-opus-5-5), sul commit edbff34204f9f228617fca777b42bed11936eb5d del ramo recheck-i9-i10-south, non autore delle elaborazioni I9 e I10 né del commit della Dogana. Letti bake-i9-corrections.json e bake-i10-corrections.json (perRow, acceptedRowsTouched, entries, holds), le sezioni I9 e I10 di research/notes/city/period-city.md, il secondo passaggio di research/notes/city/event-sources-audit.md, continuity-route-2026-12.json, landmark-cutouts.json e test/i10-rebake.test.js. Decodificate tutte le tessere z16 di questo commit e della base di I10, 23bb810d, ritagliato ogni frammento di muro ai limiti della sua tessera e confrontato ogni muro cambiato della sezione per intervallo di edizioni, superficie, altezza, sei gradi, chiave di evidenza e metodo dell’altezza. Rasterizzati a 0,25 m (0,05 m per le singole coppie) i muri di ogni edizione entro 70–140 m dalla Salute, dalla Dogana, dal Redentore e dal Molino Stucky per trovare sovrapposizioni tra muri diversi, con gli sgomberi dei modelli e con la scena della Giudecca del 1997, misurato quanto un muro entra in uno sgombero ed elencato ogni anello separato sotto i 15 m². Generate le schede cambiate con featureCard di src/review-reader.js in inglese e in italiano e confrontati i gradi con le proprietà delle tessere, e aperte schede con un clic sulla mappa in Chrome locale (Playwright, canale chrome, headless, 1280 × 800) sulla build di npm run build servita da vite preview, con schermate alle inquadrature del percorso di continuità e a inquadrature ravvicinate a zoom 18. node --test test/i10-rebake.test.js test/dogana-later-editions.test.js test/dogana-c1729.test.js test/giudecca-1913-audit.test.js test/event-corroboration.test.js: 22 test su 22 superati. Schermate e script di lavoro sono rimasti in una cartella temporanea fuori dal checkout. Per la Dogana, misurata la posizione in ogni edizione rispetto al punto rilevato e alla particella 5770 nelle tessere, controllato il record CTRN 2844965 in research/data/ctrn-venice.json.gz, e letto il panorama del Rijksmuseum RP-F-F01002-I (1860–1881), che mostra la torre sulla punta. Per il Cotonificio, letta la Gazzetta di Venezia del 4 novembre 1883 nella scansione di archive.org (GV1883-11, testo OCR)."
+  },
+  "checked": {
+    "changes": {
+      "i9": {},
+      "i10": {
+        "added": 1,
+        "geometry": 5
+      },
+      "dogana": "the belvedere is drawn in this edition (a168ffa0)"
+    },
+    "features": [
+      {
+        "id": "osm-19269730-be7ca3fb069a1dab",
+        "kind": "added",
+        "editions": "today",
+        "before": "absent",
+        "after": "30.23 m², 5.27 × 7.8 m, 10.01 m, ctrn-block-median, CBCCCC, t22",
+        "result": "pass"
+      },
+      {
+        "id": "osm-19269730-6bfe1bc016e5b557",
+        "kind": "geometry",
+        "editions": "today",
+        "before": "6,465.60 m², 8.96 m",
+        "after": "6,596.29 m², 8.96 m (CTRN eaves), the Dogana warehouse",
+        "result": "pass"
+      },
+      {
+        "id": "osm-19269730-851620fa213be462",
+        "kind": "geometry",
+        "editions": "today",
+        "before": "782.70 m², 13.25 m",
+        "after": "788.16 m², 13.25 m (CTRN 2844916 on the card)",
+        "note": "No longer ends on the 39 m arc across the Rio della Salute.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-19269730-43641e1626dac55f",
+        "kind": "geometry",
+        "editions": "today",
+        "before": "509.04 m², 8.26 m",
+        "after": "555.74 m², 8.26 m",
+        "result": "pass"
+      },
+      {
+        "id": "osm-1388015090-5091efac9d583dfd",
+        "kind": "geometry",
+        "editions": "today",
+        "before": "41.29 m², 19.42 m",
+        "after": "53.58 m², 19.42 m",
+        "note": "Reaches 0.023 m into the 0.25 m margin.",
+        "result": "pass"
+      },
+      {
+        "id": "osm-18047380-a8a411566ec3f090",
+        "kind": "geometry",
+        "cause": "tower-volumes",
+        "editions": "today",
+        "before": "2,096.02 m², 9.67 m; 0.975 m² (0.65 × 3.45 m) inside campanile-epfl1808-15992, San Barnaba",
+        "after": "2,095.04 m², 9.67 m; no overlap with the tower",
+        "result": "pass"
+      }
+    ],
+    "dogana": {
+      "id": "punta-della-dogana",
+      "name": "Dogana da Mar · belvedere and crown",
+      "cause": "dogana (a168ffa0)",
+      "seatWall": "osm-19269730-6bfe1bc016e5b557",
+      "seatWallHeightM": 8.96,
+      "seatedAt": "surveyed point",
+      "cardGrades": "CCCBBB",
+      "datedSources": "Moroder (17 May 2016)",
+      "platform": "base 0 m above the wall top; every corner of the widest band over the same wall (test/dogana-later-editions.test.js passes after I10 grew osm-19269730-6bfe1bc016e5b557 by 130.7 m²)",
+      "browser": "stands on the warehouse, neither floating nor sunk, at zoom 18 from bearings 140°, 250° and 10° and from above",
+      "cards": "English and Italian give the same note, grades and dated sources; each edition cites a dated source of its own",
+      "result": "pass",
+      "height": "C: the walls end at 18.8 m, 0.2 m above the 18.59 m eaves of CTRN 2844965 (checked in research/data/ctrn-venice.json.gz), on the 8.96 m warehouse eaves."
+    },
+    "clearance": {
+      "polygon": "research/data/period-city/landmark-cutouts.json sites.salute, the model plan plus 0.25 m, editions c1729–today",
+      "maxDepthIntoMarginM": {
+        "c1729": 0.054,
+        "1846": 0,
+        "c1863": 0,
+        "c1886": 0,
+        "1913": 0,
+        "1997": 0.054,
+        "today": 0.054
+      },
+      "overlapsBetweenWallsWithin110m": {
+        "c1729": [],
+        "1846": [],
+        "c1863": [],
+        "c1886": [],
+        "1913": [],
+        "1997": [
+          "osm-1388015090-5091efac9d583dfd | osm-19269730-6bfe1bc016e5b557: 0.81 m², the same before I10"
+        ],
+        "today": [
+          "osm-1388015090-5091efac9d583dfd | osm-19269730-6bfe1bc016e5b557: 0.81 m², the same before I10"
+        ]
+      },
+      "separateRingsUnder15M2": "none new; epfl1808-5607 (8.59 m², 16.4 m from the clearance) is an unchanged 1808 parcel",
+      "testsI10": "each landmark clearance holds every vertex; no wall reaches into a landmark model; the old arcs are gone (test/i10-rebake.test.js)"
+    },
+    "i9Text": {
+      "changed": 0,
+      "note": "The I9 bake changes no card of this row (bake-i9-corrections.json perRow has no entry)."
+    },
+    "beforeShownAfterDate": "none: the restored walls stand only in editions that drew them before the circles cut them, and the be7ca3fb outline only in 1997 and Today",
+    "failures": []
+  },
+  "observations": [
+    {
+      "kind": "pre-existing",
+      "feature": "osm-1388015090-5091efac9d583dfd, osm-19269730-6bfe1bc016e5b557",
+      "text": {
+        "en": "The two modern outlines overlap by 0.81 m² in 1997 and Today, exactly as at the I10 base; I10 did not cause it.",
+        "it": "Le due sagome moderne si sovrappongono per 0,81 m² nel 1997 e oggi, esattamente come nella base di I10; non dipende da I10."
+      }
+    }
+  ],
+  "visual": {
+    "cameraPaths": [
+      "/?view=3d&era=today&place=santa-maria-della-salute&cam=12.33520%2C45.43050%2C17.6%2C0%2C0",
+      "/?view=3d&era=today&place=punta-della-dogana&cam=12.33680%2C45.43092%2C18%2C60%2C250",
+      "/?view=3d&era=today&place=punta-della-dogana&cam=12.33680%2C45.43092%2C18%2C60%2C140",
+      "/?view=3d&era=today&place=santa-maria-della-salute&cam=12.33472%2C45.43057%2C16.9%2C55%2C80"
+    ]
+  },
+  "sources": [
+    "research/data/period-city/landmark-cutouts.json",
+    "research/data/period-city/bell-towers.json",
+    "research/data/ctrn-venice.json.gz",
+    "https://id.rijksmuseum.nl/200346245",
+    "https://iiif.micr.io/dtIZm/info.json"
+  ],
+  "reviewedObjects": {
+    "public/city/tiles": "06f5cc30f67949493c140a77ac84c0802cf7f202",
+    "public/roofscape": "c236f6aad2410ae031b71aacf18182adf533bde7",
+    "research/data/period-city/tile-evidence.json": "972518fbf1e88e84bb256e927ea35e99e0ec8093",
+    "research/data/period-city/events.json": "8fbb2e153b22b725c471f0e3e340d534c6b7ffde",
+    "research/data/period-city/landmark-cutouts.json": "6af6e39859bf58b4c60fa6849f18475165dcc140",
+    "research/data/period-city/bell-towers.json": "66bfad72cf35cdb59a482ee833ab3a47c2c473ff",
+    "src/dogana-c1729.js": "16d53cd02c0b2567406b507ed3bf1423aabc7cba",
+    "src/dogana-c1729-evidence.js": "49ddcdc939f56ea4e6804eb7fd060dd93b4533bb",
+    "src/reconstruction.js": "75c2791ee27b303dca9ab6bc8795dbba186d170b",
+    "src/city-evidence.js": "579837b83786b9a4f21cfe60ca3df949a95423c0",
+    "src/review-reader.js": "cb51d29465114a3c77cfde31ef99a266d04fb899",
+    "public/reviews/district-audits/bake-i9-corrections.json": "3a33e6358ea98587ffb8667f302663fc80f03059",
+    "public/reviews/district-audits/bake-i10-corrections.json": "a31cc7f00ed79a8106a262aeb10ff5083b471d4f",
+    "public/reviews/district-audits/continuity-route-2026-12.json": "a77b806e45f91510c963c245d6cf79f420edbc1c"
+  },
+  "registryEntry": {
+    "status": "passed",
+    "reviewer": "Independent I9–I10 recheck · Dorsoduro",
+    "date": "2026-12-10",
+    "note": {
+      "en": "I10 straightened the Salute’s neighbours to the model’s plan, adding the 30.2 m² building osm-19269730-be7ca3fb069a1dab at 10.01 m, and cleared the 0.98 m² of osm-18047380-a8a411566ec3f090 that lay inside San Barnaba’s tower. No wall reaches more than 0.05 m into the 0.25 m margin round the Salute, and no height or grade changed. The belvedere stands on the 8.96 m warehouse eaves, and its walls end 0.2 m above the 18.59 m eaves of CTRN 2844965, as its card says.",
+      "it": "I10 ha raddrizzato i vicini della Salute sulla pianta del modello, aggiungendo l’edificio di 30,2 m² osm-19269730-be7ca3fb069a1dab a 10,01 m, e ha tolto gli 0,98 m² di osm-18047380-a8a411566ec3f090 che cadevano nel campanile di San Barnaba. Nessun muro entra più di 0,05 m nel margine di 0,25 m attorno alla Salute, e nessuna altezza o grado cambia. Il belvedere poggia sulla gronda di 8,96 m dei magazzini, e i suoi muri finiscono 0,2 m sopra la gronda di 18,59 m del record CTRN 2844965, come dice la scheda."
+    },
+    "record": "/reviews/district-audits/dorsoduro-today-independent-recheck-2026-12-10-i9-i10.json"
+  }
+}

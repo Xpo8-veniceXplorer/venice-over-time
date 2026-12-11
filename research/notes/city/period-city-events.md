@@ -28,6 +28,8 @@ Three canals were checked differently. The Rio de Sant’Andrea was checked at i
 
 Every canal fill taken from the two lists is C, because the Conoscere Venezia list and the Wikipedia list both come from Zucchetta and are not independent. Via Eugenia is B: a decree is cited and the 1808 survey agrees. Where the 1808 survey contradicts a listed year, the record says so and the range is narrowed.
 
+**After the 10 December 2026 audit.** The register holds 230 events: 13 at A, 51 at B and 166 at C. The new A is the 1996 Fenice fire, from a dated wire report. 88 events have a primary record, and 23 more rest on two secondary sources marked `"independent": true`. The other 119 keep date grade C, and each says in `corroborationPending` what is missing. [`test/dated-change-rule.test.js`](../../../test/dated-change-rule.test.js) enforces the rule, and the research directory counts the 119 as one open question. [Second pass](event-sources-audit.md#second-pass-10-december-2026)
+
 ## Coverage at the 29 November 2026 audit
 
 Each event goes into one bucket:
