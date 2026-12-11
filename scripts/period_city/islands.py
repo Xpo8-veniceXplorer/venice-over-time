@@ -8,6 +8,7 @@ landmark states, grades and sources.
 
 import gzip
 import json
+import math
 from pathlib import Path
 import re
 
@@ -158,10 +159,18 @@ def validate(data, area, scope):
         if not isinstance(rule, dict) or rule.get('rule') not in HEIGHT_RULES or set(rule) - {'rule', 'storeyCap'} or \
                 isinstance(cap, bool) or not isinstance(cap, int) or cap < 1:
             problems.append(f'{where}: height needs a rule of {sorted(HEIGHT_RULES)} and an optional whole storeyCap')
+        # A building's own height: finite metres, its grade, its reasoning and the entry's sources that give it.
         heights = entry.get('heights', {})
-        if not isinstance(heights, dict) or not all(isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
-                                                    for value in heights.values()):
-            problems.append(f'{where}: heights must map building IDs to heights in metres')
+        entry_sources = {source.get('id') for source in entry.get('sources', []) if isinstance(source, dict)}
+        if not isinstance(heights, dict) or not all(
+                isinstance(value, dict) and set(value) == {'metres', 'grade', 'note', 'sources'} and
+                isinstance(value['metres'], (int, float)) and not isinstance(value['metres'], bool) and
+                math.isfinite(value['metres']) and value['metres'] > 0 and value['grade'] in GRADES and
+                isinstance(value['note'], dict) and text(value['note'].get('en')) and text(value['note'].get('it')) and
+                isinstance(value['sources'], list) and value['sources'] and set(value['sources']) <= entry_sources
+                for value in heights.values()):
+            problems.append(f'{where}: heights must map building IDs to finite metres, a grade, a bilingual note and the '
+                            f'entry sources that give them')
         elif unknown := sorted(set(heights) - scope['stock']):
             problems.append(f'{where}: heights names IDs outside the {area} stock: {", ".join(unknown[:5])}')
         surfaces = entry.get('surfaces', [])
@@ -301,11 +310,15 @@ def today_record(evidence, props):
                         {'roof': roof, 'appearance': roof})
 
 
-def dated_record(evidence, entry, rule):
-    """The evidence key of an island wall that an area's dated input places in an earlier edition."""
+def dated_record(evidence, entry, rule, own=None):
+    """The evidence key of an island wall that an area's dated input places in an earlier edition. `own` is the wall's
+    own height from the entry's `heights`, whose note and sources replace the height rule's."""
     for source in entry['sources']:
         evidence.cite(source['id'], source['title'], source['url'])
     ids = [source['id'] for source in entry['sources']]
+    if own is not None:
+        sources = {attribute: ids for attribute in ATTRIBUTES} | {'height': own['sources']}
+        return evidence.key('i', 'typology', entry['note'], sources, {'height': own['note']})
     if rule.get('rule', 'storey-rule') == 'storey-rule':
         cap = f' capped at {rule["storeyCap"]} storeys' if 'storeyCap' in rule else ''
         cap_it = f' con un massimo di {rule["storeyCap"]} piani' if 'storeyCap' in rule else ''
@@ -363,10 +376,12 @@ def stock(building, evidence, masks, inputs, record):
                 entry = entries[era]
                 rule = entry.get('height', {'rule': 'storey-rule'})
                 height = props['height'] if rule.get('rule') == 'today' else storey_height(footprint, rule)
-                # A dated source can give one building its own height, such as a hotel's storeys.
-                height = entry.get('heights', {}).get(props['id'], height)
                 grades = entry['grades']
-                key = dated_record(evidence, entry, rule)
+                # A dated source can give one building its own height, such as a church's or a hotel's.
+                own = entry.get('heights', {}).get(props['id'])
+                if own is not None:
+                    height, grades = own['metres'], dict(grades, height=own['grade'])
+                key = dated_record(evidence, entry, rule, own)
                 changes = dict(height_source='period-city-typology', height_method='island-dated-input')
                 record[area]['datedWalls'][era] = record[area]['datedWalls'].get(era, 0) + 1
             for polygon in getattr(part, 'geoms', [part]):

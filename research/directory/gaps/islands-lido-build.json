@@ -43,12 +43,12 @@
   ],
   "status": "source",
   "text": {
-   "en": "Baedeker's 1913 plan draws buildings that match no modern outline, among them the Stabilimento dei Bagni, the Colonia Bagni Marini and the bathing cabins, and the canals of the Parco and the Giardini Pubblici since filled. The island input draws only outlines of the Today stock, so they are held.",
-   "it": "La pianta di Baedeker del 1913 disegna edifici che non corrispondono ad alcuna sagoma moderna, tra cui lo Stabilimento dei Bagni, la Colonia Bagni Marini e le cabine, e i canali del Parco e dei Giardini Pubblici poi interrati. I dati delle isole disegnano solo sagome del patrimonio odierno, perciò sono sospesi."
+   "en": "Baedeker's 1913 plan prints buildings that no dated source identifies with a modern outline, among them the Stabilimento dei Bagni, the Colonia Bagni Marini, the bathing cabins and most villas, and the canals of the Parco and the Giardini Pubblici since filled. A modern outline inside a printed block may be a later house, and the island input draws only outlines of the Today stock, so they are held.",
+   "it": "La pianta di Baedeker del 1913 stampa edifici che nessuna fonte datata identifica con una sagoma moderna, tra cui lo Stabilimento dei Bagni, la Colonia Bagni Marini, le cabine e la maggior parte delle ville, e i canali del Parco e dei Giardini Pubblici poi interrati. Una sagoma moderna dentro un blocco stampato può essere una casa successiva, e i dati delle isole disegnano solo sagome del patrimonio odierno, perciò sono sospesi."
   },
   "settle": {
-   "en": "Traced footprints for these buildings and water surfaces for the canals, with a way for the island input to draw traced buildings.",
-   "it": "Impronte ricalcate di questi edifici e superfici d’acqua per i canali, con un modo per i dati delle isole di disegnare edifici ricalcati."
+   "en": "The plan's buildings and canals drawn from the plan itself, as block groups once the island input can draw them, or dated records that identify more villas.",
+   "it": "Gli edifici e i canali della pianta disegnati dalla pianta stessa, come gruppi di isolati quando i dati delle isole potranno disegnarli, o schede datate che identifichino altre ville."
   },
   "notes": [
    "research/notes/city/lido-dated-input.md"

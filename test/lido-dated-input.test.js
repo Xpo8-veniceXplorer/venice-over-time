@@ -12,6 +12,8 @@ const lido = read('research/data/islands/lido.json')
 const revisions = read('public/city/revisions.geojson').features
 const desBains = 'island-ctrn-31ff4c39-5c7a-4b2e-a5ab-ff13da9b0345'
 const smeChurch = 'island-ctrn-11126232-749b-45d3-9a40-57ccbe6c9b0d'
+const malamoccoChurch = 'island-ctrn-0282c918-7c56-4bfd-b72f-992d5e6a8adc'
+const malamoccoTower = 'island-ctrn-945ceb48-5b36-4797-9227-8d904d93b01f'
 // The Lido's walls in the z14 tiles, which hold every wall at least once, with their outer rings in degrees.
 const walls = readdirSync(new URL('../public/city/tiles/14/', import.meta.url)).flatMap(x =>
   readdirSync(new URL(`../public/city/tiles/14/${x}/`, import.meta.url)).flatMap(file =>
@@ -43,6 +45,27 @@ test('from 1846 to c. 1886 the Lido draws only Malamocco’s old core and Santa 
   }
 })
 
+test('churches and the bell tower take their own heights, never the house storey rule', () => {
+  const heightOf = (/** @type {string} */ era, /** @type {string} */ id) => [...new Set(standing(era).filter(wall => wall.building_id === id).map(wall => wall.height))]
+  for (const era of ['1500', 'c1729']) {
+    assert.deepEqual(heightOf(era, malamoccoChurch), [12.5], era)
+    assert.ok(standing(era).filter(wall => wall.building_id === malamoccoChurch).every(wall => wall.height_grade === 'C'), era)
+  }
+  assert.deepEqual(heightOf('c1729', smeChurch), [7.25])
+  // The older tower of 1500 is held; Levi's seventeenth-century tower stands at 19 m from c. 1729.
+  assert.ok(!ids('1500').has(malamoccoTower))
+  for (const era of ['c1729', '1846', 'c1886', '1913', '1997']) assert.deepEqual(heightOf(era, malamoccoTower), [19], era)
+})
+
+test('1913 keeps a modern outline only where a dated source identifies the building', () => {
+  const core = lido.editions['1913'].builtExtent.coordinates[0]
+  const named = new Set(lido.editions['1913'].keep)
+  assert.equal(named.size, 11)
+  const others = standing('1913').filter(wall => !named.has(wall.building_id) &&
+    !wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, core)))
+  assert.deepEqual(others.map(wall => wall.building_id), [])
+})
+
 test('1997 holds every ordinary building and draws only the buildings dated across it', () => {
   assert.deepEqual([...ids('1997')].sort(), [...lido.editions['1997'].keep].sort())
   // Today draws the whole stock, less the survey outlines that San Nicolò's model replaces.
@@ -60,6 +83,11 @@ test('the San Nicolò jetty is water before the 1880s and loses its MOSE widenin
   const root = /** @type {[number, number][]} */ ([[12.4005, 45.4255], [12.4165, 45.4255], [12.4165, 45.4316], [12.4005, 45.4316], [12.4005, 45.4255]])
   assert.deepEqual(standing('1997').filter(wall => wall.rings.flat().some((/** @type {[number, number]} */ point) => insideRing(point, root))), [])
   assert.equal(surface('alberoni-jetty-before-1839').properties.kind, 'water')
+  // The beach that grew after the jetty is water until c. 1886, and the pools of the held 1997 stock are not water.
+  const beach = revisions.filter(({ properties }) => properties.id === 'lido-north-tip-beach-after-1878')
+  assert.deepEqual(beach.map(({ properties }) => eras[properties.first]).sort(), ['1500', '1846', 'c1729', 'c1863', 'c1886'].sort())
+  const pools = revisions.filter(({ properties }) => properties.id === 'lido-modern-swimming-pools')
+  assert.deepEqual(pools.map(({ properties }) => eras[properties.first]).sort(), eras.slice(0, 7).sort())
 })
 
 test('San Nicolò al Lido is drawn in every edition from 1500 in the state the dated input records, with no D grade', () => {
