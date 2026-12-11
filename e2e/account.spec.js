@@ -150,6 +150,8 @@ test('an Italian account that never entered its code gets a new one in Italian o
   await dialog.getByLabel('Password').fill('Gondola1!')
   await dialog.getByRole('button', { name: 'Accedi' }).click()
   await expect(dialog.getByRole('heading', { name: 'Controlla la tua email' })).toBeVisible()
+  // The code form opens before the automatic request for a new code, whose answer enables its resend button.
+  await expect(dialog.getByRole('button', { name: 'Invia un nuovo codice' })).toBeEnabled()
   expect(calls.filter(({ action }) => action === 'ResendConfirmationCode').map(({ body }) => body.ClientMetadata)).toEqual([{ locale: 'it' }])
 
   await dialog.getByRole('button', { name: 'Invia un nuovo codice' }).click()
