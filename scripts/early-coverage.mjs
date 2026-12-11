@@ -68,6 +68,8 @@ const siteAreas = {
   'medieval-san-marco-mercatoria': ['san-marco'],
   'medieval-san-polo': ['san-polo'],
   'medieval-murano-glass': [north],
+  'medieval-torcello': [north],
+  'medieval-burano-mazzorbo': [north],
   'medieval-lido-mainland': [edge],
 }
 

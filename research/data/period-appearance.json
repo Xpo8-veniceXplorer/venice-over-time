@@ -341,6 +341,18 @@
           "it": "La basilica e i vetri rinvenuti offrono un contesto per l’insediamento presso la chiesa. Pareti e coperture delle abitazioni comuni restano ignote."
         }
       },
+      "medieval-torcello-appearance": {
+        "kind": "excavation",
+        "title": {
+          "en": "Torcello scavata 2 (2014), Areas 1000 and 6000",
+          "it": "Torcello scavata 2 (2014), Aree 1000 e 6000"
+        },
+        "url": "https://iris.unive.it/handle/10278/43962",
+        "note": {
+          "en": "The excavations describe earlier timber dwellings and, in Area 6000, a brick rebuild of the thirteenth to fifteenth centuries. The wall and roof materials of the ordinary houses around 1200 and 1346 remain unknown.",
+          "it": "Gli scavi descrivono abitazioni lignee più antiche e, nell’Area 6000, una ricostruzione in laterizi del XIII–XV secolo. Restano ignoti i materiali di pareti e coperture delle case comuni intorno al 1200 e al 1346."
+        }
+      },
     "torcello-scavata-area-5000": {
       "kind": "excavation",
       "title": { "en": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57", "it": "Torcello Scavata 2, area 5000, § 2.3.2.4, p. 57" },
@@ -1542,6 +1554,128 @@
             "grade": "D",
             "sourceIds": [
               "medieval-malamocco-appearance"
+            ],
+            "note": {
+              "en": "The roof form and its covering are unknown.",
+              "it": "Forma e materiale della copertura restano ignoti."
+            }
+          }
+        }
+      ],
+      "medieval-murano-parish-groups": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The blocks indicate settlement. The wall fabric and its colour are unknown.",
+              "it": "I volumi indicano l’abitato. Il materiale e la tinta delle pareti restano ignoti."
+            }
+          },
+          "colour": {
+            "value": "#8b8277",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "Neutral display colour.",
+              "it": "Tinta neutra di rappresentazione."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The roof form and its covering are unknown.",
+              "it": "Forma e materiale della copertura restano ignoti."
+            }
+          }
+        }
+      ],
+      "medieval-murano-bank-groups": [
+        {
+          "eraIds": [
+            "c1346"
+          ],
+          "wall": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The blocks indicate settlement. The wall fabric and its colour are unknown.",
+              "it": "I volumi indicano l’abitato. Il materiale e la tinta delle pareti restano ignoti."
+            }
+          },
+          "colour": {
+            "value": "#8b8277",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "Neutral display colour.",
+              "it": "Tinta neutra di rappresentazione."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-murano-appearance"
+            ],
+            "note": {
+              "en": "The roof form and its covering are unknown.",
+              "it": "Forma e materiale della copertura restano ignoti."
+            }
+          }
+        }
+      ],
+      "medieval-torcello-groups": [
+        {
+          "eraIds": [
+            "c1200",
+            "c1346"
+          ],
+          "wall": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-torcello-appearance"
+            ],
+            "note": {
+              "en": "The blocks indicate settlement. The wall fabric and its colour are unknown.",
+              "it": "I volumi indicano l’abitato. Il materiale e la tinta delle pareti restano ignoti."
+            }
+          },
+          "colour": {
+            "value": "#8b8277",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-torcello-appearance"
+            ],
+            "note": {
+              "en": "Neutral display colour.",
+              "it": "Tinta neutra di rappresentazione."
+            }
+          },
+          "roof": {
+            "value": "unspecified",
+            "grade": "D",
+            "sourceIds": [
+              "medieval-torcello-appearance"
             ],
             "note": {
               "en": "The roof form and its covering are unknown.",

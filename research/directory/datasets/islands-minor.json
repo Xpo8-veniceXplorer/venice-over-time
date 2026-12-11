@@ -1,0 +1,29 @@
+[
+  {
+    "path": "research/data/islands/minor-islands-events.json",
+    "title": {
+      "en": "Minor islands: dated events, grades by edition and island inventory",
+      "it": "Isole minori: eventi datati, gradi per edizione e inventario delle isole"
+    },
+    "summary": {
+      "en": "44 dated events for the minor islands of the lagoon, from the nuns of San Secondo (1034) to the closing of San Clemente’s hospital (1992), each with its sources, a date grade (all C) and a label-only locator. For each edition from c. 1200 to Today it gives, island by island, the best open source and a separate grade for extent, footprint, height, roof, appearance and shoreline, with held attributes as null, the modern outlines admitted because a dated source shows them standing, and the islands absent or held. An inventory gives every island OpenStreetMap tags in the lagoon footprint an owner or a documented exception. It holds no reading of the Austrian cadastre sheets. ODbL 1.0 because its locators, ids and inventory come from OpenStreetMap; © OpenStreetMap contributors.",
+      "it": "44 eventi datati per le isole minori della laguna, dalle monache di San Secondo (1034) alla chiusura dell’ospedale di San Clemente (1992), ciascuno con le fonti, un grado della data (sempre C) e un localizzatore solo indicativo. Per ogni edizione dal 1200 circa a oggi indica, isola per isola, la migliore fonte aperta e un grado distinto per estensione, impronta, altezza, tetto, aspetto e contorno, con gli attributi sospesi a null, i contorni moderni ammessi perché una fonte datata li mostra in piedi, e le isole assenti o sospese. Un inventario assegna a ogni isola che OpenStreetMap indica nel perimetro lagunare un’area o un’eccezione documentata. Non contiene letture dei fogli del catasto austriaco. ODbL 1.0 perché localizzatori, identificativi e inventario vengono da OpenStreetMap; © OpenStreetMap contributors."
+    },
+    "editions": [
+      "c1200",
+      "c1346",
+      "1500",
+      "c1729",
+      "1846",
+      "c1863",
+      "c1886",
+      "1913",
+      "1997",
+      "today"
+    ],
+    "areas": [
+      "minor-islands"
+    ],
+    "licence": "ODbL-1.0"
+  }
+]

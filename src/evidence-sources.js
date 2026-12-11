@@ -203,6 +203,25 @@ export const evidenceSources = {
     limits: bilingual('2,581 paired surface and terrain cells fall within the atlas. No surveyed footprint has sufficient valid roof samples. The bridge pilots lack a contracted tile.',
       'Nell’atlante ricadono 2.581 celle con misure valide sia della superficie sia del terreno. Per nessuna sagoma rilevata sono disponibili campioni di copertura sufficienti. Per i due ponti pilota manca un tassello con contratto.'),
   }),
+  // The Today stock of the island areas (scripts/island-stock.py, research/notes/city/islands-bake.md).
+  'veneto-edifici-2010': source('Edifici del Veneto', 'Regione del Veneto', 'r_veneto:edifici_veneto',
+    'https://idt2.regione.veneto.it/geoportal/catalog/search/resource/details.page?uuid=r_veneto%3Aedifici_veneto', {
+      depiction: bilingual('Regional building survey, updated 2010 (a few footprints 2006)', 'Rilievo regionale degli edifici, aggiornato al 2010 (alcune impronte al 2006)'),
+      scale: bilingual('1:5,000', '1:5.000'), rights: bilingual('IODL 2.0', 'IODL 2.0'), acquisition: 'atlas',
+      limits: bilingual('Footprints without heights. Buildings built or cleared after the update are missing or still drawn.', 'Impronte senza altezze. Gli edifici costruiti o demoliti dopo l’aggiornamento mancano o restano disegnati.'),
+    }),
+  'osm-islands-2026-12-11': source('OpenStreetMap building outlines', 'OpenStreetMap', 'Overpass, 11 December 2026', 'https://www.openstreetmap.org/copyright', {
+    depiction: bilingual('Mapping dates vary by feature', 'Le date del rilievo variano per elemento'),
+    publication: bilingual('11 December 2026 extract', 'Estratto dell’11 dicembre 2026'), rights: bilingual('ODbL 1.0', 'ODbL 1.0'), acquisition: 'atlas',
+    limits: bilingual('Mapped, not surveyed. Few island outlines carry a height or storey count.', 'Cartografate, non rilevate. Poche sagome insulari hanno un’altezza o un numero di piani.'),
+  }),
+  'mase-lidar-2008': source('Veneto, DSM First e DTM costieri a 2 m', 'MASE, Piano Straordinario di Telerilevamento', 'contratto 140',
+    'https://gn.mase.gov.it/portale/distribuzione-dati-pst', {
+      depiction: bilingual('9–12 February 2008, coastal cells', '9–12 febbraio 2008, celle costiere'),
+      rights: bilingual('MASE PST · CC BY 4.0', 'MASE PST · CC BY 4.0'), acquisition: 'raster-checked',
+      limits: bilingual('The contracted cells cover the Lido, Sant’Erasmo, Le Vignole, La Certosa and some minor islands, not Murano or Burano. The eaves proxy was not checked against a building survey.',
+        'Le celle con contratto coprono il Lido, Sant’Erasmo, le Vignole, la Certosa e alcune isole minori, non Murano né Burano. L’indicatore di gronda non è stato confrontato con un rilievo degli edifici.'),
+    }),
 }
 
 export function addReference(id, name, archive, url, details = {}) {

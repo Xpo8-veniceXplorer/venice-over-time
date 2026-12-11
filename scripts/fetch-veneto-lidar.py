@@ -1,4 +1,4 @@
-"""Download the two raw MASE PST GeoTIFFs for the coastal tile intersecting Venice."""
+"""Download the two raw MASE PST GeoTIFFs for the coastal tile intersecting Venice, or for the cells given."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -74,8 +74,14 @@ def download(product, destination):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
+    # The island stock reads the contracted coastal cells over the islands (research/notes/city/islands-bake.md).
+    parser.add_argument('--cell', action='append', default=[], metavar='FID:TAVOLA',
+                        help='a contract-140 coastal cell of the 2 m grid, such as 81538:C45401236_0202')
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        list(pool.map(lambda product: download(product, args.destination),
-                      [('dsm_first', 'DSMFirst'), ('dtm', 'DTM')]))
+    for cell in args.cell or [f'{TILE["fid"]}:{TILE["tavola"]}']:
+        fid, tavola = cell.split(':')
+        TILE = dict(TILE, fid=fid, tavola=tavola)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(lambda product: download(product, args.destination),
+                          [('dsm_first', 'DSMFirst'), ('dtm', 'DTM')]))
