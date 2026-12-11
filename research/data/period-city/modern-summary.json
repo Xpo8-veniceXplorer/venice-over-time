@@ -11,8 +11,8 @@
     "city1997": {
       "attached": 25310,
       "componentsByGrade": {
-        "B": 2818,
-        "C": 1730
+        "B": 2814,
+        "C": 1721
       },
       "fullOutlineRecords": {
         "largestOverlap": 457,
@@ -26,7 +26,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.13
       },
-      "recordsUsed": 17849,
+      "recordsUsed": 17834,
       "unambiguous": 15412,
       "unattached": 5521,
       "validRecords": 30831
@@ -35,8 +35,8 @@
     "today": {
       "attached": 25656,
       "componentsByGrade": {
-        "A": 2871,
-        "B": 1797
+        "A": 2867,
+        "B": 1788
       },
       "fullOutlineRecords": {
         "largestOverlap": 466,
@@ -50,7 +50,7 @@
         "p10ShiftM": -1.81,
         "p90ShiftM": 2.12
       },
-      "recordsUsed": 18113,
+      "recordsUsed": 18098,
       "unambiguous": 15583,
       "unattached": 5175,
       "validRecords": 30831
@@ -166,17 +166,17 @@
       },
       "outside-production-areas": {
         "byGrade": {
-          "B": 22,
-          "C": 305
+          "B": 18,
+          "C": 275
         },
         "bySource": {
-          "arpav-ctrn-edifici": 65,
+          "arpav-ctrn-edifici": 52,
           "ctrn-block-median": 4,
-          "ctrn-type-median": 114,
+          "ctrn-type-median": 95,
           "osm-height": 139,
-          "osm-levels": 5
+          "osm-levels": 3
         },
-        "total": 327
+        "total": 293
       },
       "san-marco": {
         "byGrade": {
@@ -224,24 +224,24 @@
       }
     },
     "byGrade": {
-      "B": 2818,
-      "C": 3383
+      "B": 2814,
+      "C": 3353
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4548,
+      "arpav-ctrn-edifici": 4535,
       "ctrn-block-median": 250,
-      "ctrn-type-median": 696,
+      "ctrn-type-median": 677,
       "osm-height": 410,
-      "osm-levels": 285,
+      "osm-levels": 283,
       "osm-roof-height": 12
     },
-    "total": 6201
+    "total": 6167
   },
   "coverage": {
-    "city1997SurveyPercent": 73.29,
+    "city1997SurveyPercent": 73.7,
     "city1997WithSourcePercent": 100,
     "population": "candidate OSM stock footprint IDs",
-    "todaySurveyPercent": 73.5,
+    "todaySurveyPercent": 73.69,
     "todayWithSourcePercent": 100
   },
   "giudecca": {
@@ -386,18 +386,18 @@
       },
       "outside-production-areas": {
         "byGrade": {
-          "A": 24,
-          "B": 181,
-          "C": 126
+          "A": 20,
+          "B": 172,
+          "C": 105
         },
         "bySource": {
-          "arpav-ctrn-edifici": 68,
+          "arpav-ctrn-edifici": 55,
           "ctrn-block-median": 4,
-          "ctrn-type-median": 117,
+          "ctrn-type-median": 98,
           "osm-height": 137,
-          "osm-levels": 5
+          "osm-levels": 3
         },
-        "total": 331
+        "total": 297
       },
       "san-marco": {
         "byGrade": {
@@ -448,18 +448,18 @@
       }
     },
     "byGrade": {
-      "A": 2871,
-      "B": 2224,
-      "C": 1256
+      "A": 2867,
+      "B": 2215,
+      "C": 1235
     },
     "bySource": {
-      "arpav-ctrn-edifici": 4668,
+      "arpav-ctrn-edifici": 4655,
       "ctrn-block-median": 251,
-      "ctrn-type-median": 702,
+      "ctrn-type-median": 683,
       "osm-height": 427,
-      "osm-levels": 291,
+      "osm-levels": 289,
       "osm-roof-height": 12
     },
-    "total": 6351
+    "total": 6317
   }
 }
