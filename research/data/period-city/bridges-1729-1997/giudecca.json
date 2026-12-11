@@ -233,7 +233,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -595,19 +595,32 @@
         45.426737
       ],
       "first": {
-        "year": 1996,
+        "year": 1729,
         "bound": "by",
-        "source": "mase-orthophoto-1994-1998",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The black-and-white AIMA orthophoto of August 1996, the dated aerial nearest the 1997 edition, shows a deck across the Rio de San Biagio on the present outline. No earlier plan or record dating the crossing was found.",
-          "it": "L’ortofoto AIMA in bianco e nero dell’agosto 1996, la ripresa datata più vicina all’edizione del 1997, mostra un impalcato sul rio de San Biagio sulla sagoma attuale. Non è stata trovata alcuna pianta o documento precedente che dati il passaggio."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de San Biagio and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de San Biagio e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1996,
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -615,26 +628,26 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
         "1913": null,
         "1997": null
       },
-      "confidence": "high",
+      "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "A",
+          "grade": "B",
           "reason": {
-            "en": "The August 1996 orthophoto, the nearest dated aerial to 1997, shows the crossing where the present-day outline lies.",
-            "it": "L’ortofoto dell’agosto 1996, la ripresa datata più vicina al 1997, mostra l’attraversamento dove si trova la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -1572,7 +1585,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -1855,25 +1868,6 @@
   ],
   "holds": [
     {
-      "id": "giudecca-ponte-priuli-giudecca",
-      "name": "Ponte de le Convertite o Priuli",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1996. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5836813652
-      ]
-    },
-    {
       "id": "giudecca-ponte-privato-de-sant-eufemia",
       "name": "Ponte privato sul rio de Sant'Eufemia",
       "editions": [
@@ -1884,8 +1878,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5837176582
@@ -1942,7 +1936,6 @@
       "id": "giudecca-ponte-sant-angelo-giudecca",
       "name": "Ponte Sant'Angelo",
       "editions": [
-        "c1729",
         "1846",
         "c1863",
         "c1886",
@@ -1950,12 +1943,24 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. Ughi's plan of c. 1729 draws no bridge here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. La pianta di Ughi del 1729 circa non vi disegna alcun ponte, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5836962652
       ]
+    },
+    {
+      "id": "giudecca-ponte-scomparso-sul-rio-de-la-palada",
+      "name": "Ponte scomparso sul rio de la Palada",
+      "editions": [
+        "c1729"
+      ],
+      "reason": "no-present-outline",
+      "note": {
+        "en": "Ughi draws two bars across the Rio de la Palada: one about 10 m east of its junction with the Rio del Ponte Picolo, today's Ponte de la Palada, and a second about 45 m further east, where no bridge stands today. The 1808 vectors do not cover the Giudecca, so there is no open outline for it, and the later plans were not read here. It is held in c. 1729 without an outline.",
+        "it": "Ughi disegna due tratti attraverso il rio de la Palada: uno circa 10 m a est dell’incrocio con il rio del Ponte Picolo, l’attuale ponte de la Palada, e un secondo circa 45 m più a est, dove oggi non c’è alcun ponte. I vettori del 1808 non coprono la Giudecca, per cui non esiste una sagoma aperta, e le piante successive qui non sono state lette. Resta sospeso nel 1729 circa senza sagoma."
+      }
     }
   ]
 }

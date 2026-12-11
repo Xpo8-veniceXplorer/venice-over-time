@@ -1456,19 +1456,32 @@
         45.435751
       ],
       "first": {
-        "year": 1996,
+        "year": 1729,
         "bound": "by",
-        "source": "mase-orthophoto-1994-1998",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The black-and-white AIMA orthophoto of August 1996, the dated aerial nearest the 1997 edition, shows a deck across the Rio de Palazzo on the present outline. No earlier plan or record dating the crossing was found.",
-          "it": "L’ortofoto AIMA in bianco e nero dell’agosto 1996, la ripresa datata più vicina all’edizione del 1997, mostra un impalcato sul rio de Palazzo sulla sagoma attuale. Non è stata trovata alcuna pianta o documento precedente che dati il passaggio."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de Palazzo and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de Palazzo e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1996,
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -1476,13 +1489,13 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -1492,10 +1505,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "A",
+          "grade": "B",
           "reason": {
-            "en": "The August 1996 orthophoto, the nearest dated aerial to 1997, shows the crossing where the present-day outline lies.",
-            "it": "L’ortofoto dell’agosto 1996, la ripresa datata più vicina al 1997, mostra l’attraversamento dove si trova la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -3727,7 +3740,7 @@
       "forms": [
         {
           "from": 1729,
-          "to": 1850,
+          "to": 1870,
           "material": "stone",
           "profile": "arched",
           "parapets": "none",
@@ -3739,7 +3752,7 @@
           }
         },
         {
-          "from": 1850,
+          "from": 1870,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -3747,8 +3760,8 @@
           "source": "https://www.conoscerevenezia.it/?p=118890",
           "grade": "C",
           "reading": {
-            "en": "From the middle of the nineteenth century the arch is drawn with railings: the compiled list of Venetian iron bridges names its cast-iron balustrades by the Layet foundry, undated. 1850, between the editions of 1846 and c. 1863, is a placeholder for the year.",
-            "it": "Dalla metà dell’Ottocento l’arco è disegnato con le ringhiere: l’elenco dei ponti in ferro di Venezia ne cita le balaustre in ghisa della fonderia Layet, senza data. Il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente l’anno."
+            "en": "The compiled list of Venetian iron bridges names the cast-iron balustrades of the Ponte de San Provolo among the works of the Layet foundry, whose dated bridges in the same list run from 1870 to 1893. The railings are drawn from 1870, the earliest year the list supports; their own year is not recorded, so they could be later.",
+            "it": "L’elenco dei ponti in ferro di Venezia cita le balaustre in ghisa del ponte de San Provolo tra le opere della fonderia Layet, i cui ponti datati nello stesso elenco vanno dal 1870 al 1893. Le ringhiere sono disegnate dal 1870, il primo anno che l’elenco sostiene; il loro anno non è documentato, per cui potrebbero essere successive."
           }
         }
       ],
@@ -4599,8 +4612,8 @@
         "source": "epfl-1808",
         "grade": "B",
         "reading": {
-          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de San Provolo o de l'Osmarin and the streets at its ends). Ughi's plan of c. 1729 is unclear here, so the crossing is dated by 1808.",
-          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de San Provolo o de l'Osmarin e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa qui non è chiara, per cui il passaggio è datato al 1808."
+          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de San Provolo o de l'Osmarin and the streets at its ends). Ughi's plan of c. 1729 draws no bridge here, so the crossing is dated by 1808.",
+          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de San Provolo o de l'Osmarin e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa non vi disegna alcun ponte, per cui il passaggio è datato al 1808."
         }
       },
       "last": null,
@@ -4633,7 +4646,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -4911,19 +4924,19 @@
         45.435689
       ],
       "first": {
-        "year": 1808,
+        "year": 1729,
         "bound": "by",
-        "source": "epfl-1808",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de San Provolo o de l'Osmarin and the streets at its ends). Ughi's plan of c. 1729 is unclear here, so the crossing is dated by 1808.",
-          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de San Provolo o de l'Osmarin e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa qui non è chiara, per cui il passaggio è datato al 1808."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de San Provolo o de l'Osmarin and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de San Provolo o de l'Osmarin e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1808,
+          "from": 1729,
           "to": 1850,
           "material": "stone",
           "profile": "arched",
@@ -4950,7 +4963,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -4962,8 +4975,8 @@
         "position": {
           "grade": "B",
           "reason": {
-            "en": "The 1808 survey maps the crossing at this canal. Its authors report bridges as less accurate than the parcels, so the present-day outline is used.",
-            "it": "Il rilievo del 1808 mappa l’attraversamento su questo rio. I suoi autori indicano i ponti come meno precisi delle particelle, per cui si usa la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -5157,7 +5170,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -5893,8 +5906,8 @@
         "source": "epfl-1808",
         "grade": "B",
         "reading": {
-          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de Santa Giustina and the streets at its ends). Ughi's plan of c. 1729 is unclear here, so the crossing is dated by 1808.",
-          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de Santa Giustina e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa qui non è chiara, per cui il passaggio è datato al 1808."
+          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de Santa Giustina and the streets at its ends). Ughi's plan of c. 1729 draws no bridge here, so the crossing is dated by 1808.",
+          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de Santa Giustina e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa non vi disegna alcun ponte, per cui il passaggio è datato al 1808."
         }
       },
       "last": null,
@@ -5927,7 +5940,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -7182,17 +7195,43 @@
         45.434846
       ],
       "first": {
-        "year": 1852,
-        "bound": "in",
-        "source": "https://www.conoscerevenezia.it/?p=118890",
-        "grade": "C",
+        "year": 1729,
+        "bound": "by",
+        "source": "c1729",
+        "grade": "B",
         "reading": {
-          "en": "The compiled list of Venetian iron bridges dates this iron bridge to 1852, by the Neville foundry, a flat deck on cast-iron beams. It is a secondary compilation, so the date is graded C. Ughi's plan of c. 1729 is unclear here.",
-          "it": "L’elenco dei ponti in ferro di Venezia data questo ponte in ferro al 1852, opera della fonderia Neville, un ponte piano con travi portanti in ghisa. È una compilazione secondaria, per cui la data è di grado C. La pianta di Ughi del 1729 circa qui non è chiara."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de la Ca' di Dio e rio de San Martin and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position. The 1808 vectors map water at this crossing, but their authors report bridges as less accurate than the parcels, and no record of its removal was found, so the crossing is carried from c. 1729 to its cast-iron rebuilding of 1852.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de la Ca' di Dio e rio de San Martin e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione. I vettori del 1808 vi mappano acqua, ma i loro autori indicano i ponti come meno precisi delle particelle, e non è stato trovato alcun documento della sua rimozione, per cui il passaggio è mantenuto dal 1729 circa fino alla ricostruzione in ghisa del 1852."
         }
       },
       "last": null,
       "forms": [
+        {
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1852,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
+          }
+        },
         {
           "from": 1852,
           "to": null,
@@ -7208,7 +7247,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -7218,10 +7257,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline at the crossing the dated record names.",
-            "it": "Riportata indietro dalla sagoma attuale all’attraversamento che il documento datato nomina."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -7260,10 +7299,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
+            "en": "Dated by a plan, survey, orthophoto or inscription of known date that shows the crossing.",
+            "it": "Datato da una pianta, un rilievo, un’ortofoto o un’iscrizione di data nota che mostra l’attraversamento."
           }
         }
       }
@@ -7279,19 +7318,19 @@
         45.434413
       ],
       "first": {
-        "year": 1808,
+        "year": 1729,
         "bound": "by",
-        "source": "epfl-1808",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The 1808 Napoleonic survey, in EPFL's vector edition, maps a street across the water at this crossing (identified by the Rio de la Ca' di Dio and the streets at its ends). Ughi's plan of c. 1729 is unclear here, so the crossing is dated by 1808.",
-          "it": "Il rilievo napoleonico del 1808, nell’edizione vettoriale dell’EPFL, vi mappa una strada sopra l’acqua (identificato dal rio de la Ca' di Dio e dalle calli alle sue estremità). La pianta di Ughi del 1729 circa qui non è chiara, per cui il passaggio è datato al 1808."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de la Ca' di Dio and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de la Ca' di Dio e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1808,
+          "from": 1729,
           "to": 1850,
           "material": "stone",
           "profile": "arched",
@@ -7318,7 +7357,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -7330,8 +7369,8 @@
         "position": {
           "grade": "B",
           "reason": {
-            "en": "The 1808 survey maps the crossing at this canal. Its authors report bridges as less accurate than the parcels, so the present-day outline is used.",
-            "it": "Il rilievo del 1808 mappa l’attraversamento su questo rio. I suoi autori indicano i ponti come meno precisi delle particelle, per cui si usa la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -7499,17 +7538,43 @@
         45.43487
       ],
       "first": {
-        "year": 1852,
-        "bound": "in",
-        "source": "https://www.conoscerevenezia.it/?p=118890",
-        "grade": "C",
+        "year": 1729,
+        "bound": "by",
+        "source": "c1729",
+        "grade": "B",
         "reading": {
-          "en": "The compiled list of Venetian iron bridges dates this iron bridge to 1852, by the Neville foundry. It is a secondary compilation, so the date is graded C. Ughi's plan of c. 1729 is unclear here.",
-          "it": "L’elenco dei ponti in ferro di Venezia data questo ponte in ferro al 1852, opera della fonderia Neville. È una compilazione secondaria, per cui la data è di grado C. La pianta di Ughi del 1729 circa qui non è chiara."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de l'Arsenal and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position. The 1808 vectors map a street across the channel at the mouth of the Rio de le Gorne, covering the whole present outline, so the crossing is carried from c. 1729 to its iron rebuilding of 1852.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de l'Arsenal e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione. I vettori del 1808 mappano una strada attraverso il canale alla bocca del rio de le Gorne, sull’intera sagoma attuale, per cui il passaggio è mantenuto dal 1729 circa fino alla ricostruzione in ferro del 1852."
         }
       },
       "last": null,
       "forms": [
+        {
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
+          "to": 1852,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
+          }
+        },
         {
           "from": 1852,
           "to": null,
@@ -7525,7 +7590,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -7535,10 +7600,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline at the crossing the dated record names.",
-            "it": "Riportata indietro dalla sagoma attuale all’attraversamento che il documento datato nomina."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -7577,10 +7642,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
+            "en": "Dated by a plan, survey, orthophoto or inscription of known date that shows the crossing.",
+            "it": "Datato da una pianta, un rilievo, un’ortofoto o un’iscrizione di data nota che mostra l’attraversamento."
           }
         }
       }
@@ -7913,19 +7978,32 @@
         45.43484
       ],
       "first": {
-        "year": 1997,
+        "year": 1729,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "c1729",
+        "grade": "B",
         "reading": {
-          "en": "The present-day basemap maps this crossing of the Rio de l'Arsenal, and the list of changes after 17 September 1997 records no crossing built here since. The August 1996 orthophoto is too coarse to resolve this footbridge, so it stands in 1997 by inference.",
-          "it": "La mappa di base attuale registra questo attraversamento del rio de l'Arsenal, e l’elenco delle modifiche successive al 17 settembre 1997 non vi registra alcun ponte costruito dopo. L’ortofoto dell’agosto 1996 è troppo grossolana per risolvere questa passerella, per cui è presente nel 1997 per deduzione."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de l'Arsenal and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de l'Arsenal e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -7933,13 +8011,13 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -7949,10 +8027,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline; no plan or aerial of the date resolves the crossing.",
-            "it": "Riportata indietro dalla sagoma attuale; nessuna pianta o ripresa dell’epoca risolve l’attraversamento."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -7991,10 +8069,10 @@
           }
         },
         "date": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
+            "en": "Dated by a plan, survey, orthophoto or inscription of known date that shows the crossing.",
+            "it": "Datato da una pianta, un rilievo, un’ortofoto o un’iscrizione di data nota che mostra l’attraversamento."
           }
         }
       }
@@ -8036,7 +8114,7 @@
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": false,
         "1846": null,
         "c1863": null,
         "c1886": "unclear",
@@ -8107,19 +8185,32 @@
         45.434831
       ],
       "first": {
-        "year": 1997,
+        "year": 1729,
         "bound": "by",
-        "source": "today",
-        "grade": "C",
+        "source": "c1729",
+        "grade": "B",
         "reading": {
-          "en": "The present-day basemap maps this crossing of the Rio de l'Arsenal, and the list of changes after 17 September 1997 records no crossing built here since. The August 1996 orthophoto is too coarse to resolve this footbridge, so it stands in 1997 by inference.",
-          "it": "La mappa di base attuale registra questo attraversamento del rio de l'Arsenal, e l’elenco delle modifiche successive al 17 settembre 1997 non vi registra alcun ponte costruito dopo. L’ortofoto dell’agosto 1996 è troppo grossolana per risolvere questa passerella, per cui è presente nel 1997 per deduzione."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de l'Arsenal and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de l'Arsenal e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1997,
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -8127,13 +8218,13 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": null,
@@ -8143,107 +8234,10 @@
       "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "C",
+          "grade": "B",
           "reason": {
-            "en": "Carried back from the present-day outline; no plan or aerial of the date resolves the crossing.",
-            "it": "Riportata indietro dalla sagoma attuale; nessuna pianta o ripresa dell’epoca risolve l’attraversamento."
-          }
-        },
-        "footprint": {
-          "grade": "C",
-          "reason": {
-            "en": "The present-day outline of the crossing is carried back. No plan or view of the date gives its span or width.",
-            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. Nessuna pianta o veduta dell’epoca ne dà luce o larghezza."
-          }
-        },
-        "height": {
-          "grade": "C",
-          "reason": {
-            "en": "The deck follows the recorded profile, but no source here measures a rise, so the rise is illustrative.",
-            "it": "L’impalcato segue il profilo registrato, ma nessuna fonte qui ne misura l’alzata, che è quindi indicativa."
-          }
-        },
-        "roof": {
-          "grade": "N",
-          "reason": {
-            "en": "Not applicable: a bridge has no roof.",
-            "it": "Non applicabile: un ponte non ha copertura."
-          }
-        },
-        "material": {
-          "grade": "C",
-          "reason": {
-            "en": "No dated view or photograph of this bridge was read. The material follows the type of the date, or the dated rebuilding the reading names.",
-            "it": "Non è stata letta alcuna veduta o fotografia datata di questo ponte. Il materiale segue il tipo dell’epoca, o la ricostruzione datata che la lettura indica."
-          }
-        },
-        "colour": {
-          "grade": "C",
-          "reason": {
-            "en": "The plans and the black-and-white orthophoto grade no colour. The Istrian-stone, timber or iron tone is inferred from the material.",
-            "it": "Le piante e l’ortofoto in bianco e nero non attestano alcun colore. Il tono di pietra d’Istria, legno o ferro è dedotto dal materiale."
-          }
-        },
-        "date": {
-          "grade": "C",
-          "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
-          }
-        }
-      }
-    },
-    {
-      "id": "castello-ponte-de-la-porta-monumentale",
-      "name": "Ponte de la Porta Monumentale (campo de l'Arsenal)",
-      "features": [
-        5560193202
-      ],
-      "lonLat": [
-        12.349907,
-        45.434797
-      ],
-      "first": {
-        "year": 1996,
-        "bound": "by",
-        "source": "mase-orthophoto-1994-1998",
-        "grade": "B",
-        "reading": {
-          "en": "The black-and-white AIMA orthophoto of August 1996, the dated aerial nearest the 1997 edition, shows a deck across the Rio de l'Arsenal on the present outline. No earlier plan or record dating the crossing was found.",
-          "it": "L’ortofoto AIMA in bianco e nero dell’agosto 1996, la ripresa datata più vicina all’edizione del 1997, mostra un impalcato sul rio de l'Arsenal sulla sagoma attuale. Non è stata trovata alcuna pianta o documento precedente che dati il passaggio."
-        }
-      },
-      "last": null,
-      "forms": [
-        {
-          "from": 1996,
-          "to": null,
-          "material": "stone",
-          "profile": "arched",
-          "parapets": "rails",
-          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
-          "grade": "C",
-          "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
-          }
-        }
-      ],
-      "seen": {
-        "c1729": "unclear",
-        "1846": null,
-        "c1863": null,
-        "c1886": null,
-        "1913": null,
-        "1997": null
-      },
-      "confidence": "high",
-      "grades": {
-        "position": {
-          "grade": "A",
-          "reason": {
-            "en": "The August 1996 orthophoto, the nearest dated aerial to 1997, shows the crossing where the present-day outline lies.",
-            "it": "L’ortofoto dell’agosto 1996, la ripresa datata più vicina al 1997, mostra l’attraversamento dove si trova la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -8291,38 +8285,38 @@
       }
     },
     {
-      "id": "castello-ponte-de-la-veneta-marina",
-      "name": "Ponte de la Veneta Marina o de le Cadene",
+      "id": "castello-ponte-de-la-porta-monumentale",
+      "name": "Ponte de la Porta Monumentale (campo de l'Arsenal)",
       "features": [
-        5557953742
+        5560193202
       ],
       "lonLat": [
-        12.350607,
-        45.432011
+        12.349907,
+        45.434797
       ],
       "first": {
-        "year": 1936,
+        "year": 1839,
         "bound": "by",
-        "source": "https://www.conoscerevenezia.it/?p=36488",
-        "grade": "C",
+        "source": "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
+        "grade": "B",
         "reading": {
-          "en": "In 1936 Duilio Torres extended the Riva degli Schiavoni from the Ponte de la Veneta Marina towards the Giardini, so the bridge stood by then. Its earlier history was not found.",
-          "it": "Nel 1936 Duilio Torres prolungò la riva degli Schiavoni dal ponte de la Veneta Marina verso i Giardini, per cui il ponte esisteva già. La sua storia precedente non è stata trovata."
+          "en": "Paoletti's guide of 1839 (Il fiore di Venezia, vol. II, p. 193) describes a marble bridge joining the Campo dell'Arsenale to the land gate, ringed by a balustrade with eight marble statues: a dated description of the bridge standing, though not of its building date.",
+          "it": "La guida di Paoletti del 1839 (Il fiore di Venezia, vol. II, p. 193) descrive un ponte di marmo che congiunge il campo dell’Arsenale al portone d’ingresso, cinto da una balaustrata con otto statue di marmo: una descrizione datata del ponte in piedi, non della sua costruzione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1936,
+          "from": 1839,
           "to": null,
           "material": "stone",
-          "profile": "arched",
-          "parapets": "rails",
-          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "profile": "flat",
+          "parapets": "walls",
+          "source": "https://archive.org/download/ilfioredivenezia02paol_0/page/n276.jpg",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "Paoletti (1839) describes the bridge as marble with a balustrade carrying eight marble statues, so it is drawn in stone with stone parapets. The level deck of the terrace before the gate is inferred.",
+            "it": "Paoletti (1839) descrive il ponte in marmo con una balaustrata che regge otto statue di marmo, per cui è disegnato in pietra con parapetti in pietra. L’impalcato piano della terrazza davanti al portone è dedotto."
           }
         }
       ],
@@ -8330,17 +8324,17 @@
         "c1729": "unclear",
         "1846": null,
         "c1863": null,
-        "c1886": "unclear",
+        "c1886": null,
         "1913": null,
         "1997": null
       },
-      "confidence": "medium",
+      "confidence": "high",
       "grades": {
         "position": {
           "grade": "C",
           "reason": {
-            "en": "Carried back from the present-day outline.",
-            "it": "Riportata indietro dalla sagoma attuale."
+            "en": "Carried back from the present-day outline at the land gate that Paoletti's description names.",
+            "it": "Riportata indietro dalla sagoma attuale al portone di terra che la descrizione di Paoletti nomina."
           }
         },
         "footprint": {
@@ -8379,10 +8373,120 @@
           }
         },
         "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Dated by Paoletti's description of 1839, which finds the bridge standing, as a dated view would.",
+            "it": "Datato dalla descrizione di Paoletti del 1839, che trova il ponte in piedi, come farebbe una veduta datata."
+          }
+        }
+      }
+    },
+    {
+      "id": "castello-ponte-de-la-veneta-marina",
+      "name": "Ponte de la Veneta Marina o de le Cadene",
+      "features": [
+        5557953742
+      ],
+      "lonLat": [
+        12.350607,
+        45.432011
+      ],
+      "first": {
+        "year": 1729,
+        "bound": "by",
+        "source": "c1729",
+        "grade": "B",
+        "reading": {
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de la Tana and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de la Tana e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
+        }
+      },
+      "last": null,
+      "forms": [
+        {
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
+          "to": null,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "rails",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
+          }
+        }
+      ],
+      "seen": {
+        "c1729": true,
+        "1846": null,
+        "c1863": null,
+        "c1886": "unclear",
+        "1913": null,
+        "1997": null
+      },
+      "confidence": "medium",
+      "grades": {
+        "position": {
+          "grade": "B",
+          "reason": {
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
+          }
+        },
+        "footprint": {
           "grade": "C",
           "reason": {
-            "en": "Dated by a secondary compilation or by inference, as the reading of the first date explains.",
-            "it": "Datato da una compilazione secondaria o per deduzione, come spiega la lettura della prima data."
+            "en": "The present-day outline of the crossing is carried back. No plan or view of the date gives its span or width.",
+            "it": "Si riporta indietro la sagoma attuale dell’attraversamento. Nessuna pianta o veduta dell’epoca ne dà luce o larghezza."
+          }
+        },
+        "height": {
+          "grade": "C",
+          "reason": {
+            "en": "The deck follows the recorded profile, but no source here measures a rise, so the rise is illustrative.",
+            "it": "L’impalcato segue il profilo registrato, ma nessuna fonte qui ne misura l’alzata, che è quindi indicativa."
+          }
+        },
+        "roof": {
+          "grade": "N",
+          "reason": {
+            "en": "Not applicable: a bridge has no roof.",
+            "it": "Non applicabile: un ponte non ha copertura."
+          }
+        },
+        "material": {
+          "grade": "C",
+          "reason": {
+            "en": "No dated view or photograph of this bridge was read. The material follows the type of the date, or the dated rebuilding the reading names.",
+            "it": "Non è stata letta alcuna veduta o fotografia datata di questo ponte. Il materiale segue il tipo dell’epoca, o la ricostruzione datata che la lettura indica."
+          }
+        },
+        "colour": {
+          "grade": "C",
+          "reason": {
+            "en": "The plans and the black-and-white orthophoto grade no colour. The Istrian-stone, timber or iron tone is inferred from the material.",
+            "it": "Le piante e l’ortofoto in bianco e nero non attestano alcun colore. Il tono di pietra d’Istria, legno o ferro è dedotto dal materiale."
+          }
+        },
+        "date": {
+          "grade": "B",
+          "reason": {
+            "en": "Dated by a plan, survey, orthophoto or inscription of known date that shows the crossing.",
+            "it": "Datato da una pianta, un rilievo, un’ortofoto o un’iscrizione di data nota che mostra l’attraversamento."
           }
         }
       }
@@ -9362,19 +9466,32 @@
         45.434991
       ],
       "first": {
-        "year": 1996,
+        "year": 1729,
         "bound": "by",
-        "source": "mase-orthophoto-1994-1998",
+        "source": "c1729",
         "grade": "B",
         "reading": {
-          "en": "The black-and-white AIMA orthophoto of August 1996, the dated aerial nearest the 1997 edition, shows a deck across the Rio de le Vergini on the present outline. No earlier plan or record dating the crossing was found.",
-          "it": "L’ortofoto AIMA in bianco e nero dell’agosto 1996, la ripresa datata più vicina all’edizione del 1997, mostra un impalcato sul rio de le Vergini sulla sagoma attuale. Non è stata trovata alcuna pianta o documento precedente che dati il passaggio."
+          "en": "Ughi's plan of c. 1729, read on the Library of Congress scan at full resolution, draws a bridge here, identified by the Rio de le Vergini and the streets at its ends. The plan's residuals are district-scale, so the crossing is placed by its canal, not by position.",
+          "it": "La pianta di Ughi del 1729 circa, letta sulla scansione della Library of Congress a piena risoluzione, vi disegna un ponte, identificato dal rio de le Vergini e dalle calli alle sue estremità. Gli scarti della pianta sono a scala di quartiere, per cui il passaggio è collocato dal suo rio, non dalla posizione."
         }
       },
       "last": null,
       "forms": [
         {
-          "from": 1996,
+          "from": 1729,
+          "to": 1850,
+          "material": "stone",
+          "profile": "arched",
+          "parapets": "none",
+          "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
+          "grade": "C",
+          "reading": {
+            "en": "The type of the date: by the eighteenth century the public bridges over the rii were arched in brick and Istrian stone, with steps, and they stood without parapets, which were added in the nineteenth century. No dated view of this crossing was read.",
+            "it": "Il tipo dell’epoca: nel Settecento i ponti pubblici sui rii erano ad arco in mattoni e pietra d’Istria, con gradini, ed erano privi di parapetti, aggiunti nell’Ottocento. Non è stata letta alcuna veduta datata di questo passaggio."
+          }
+        },
+        {
+          "from": 1850,
           "to": null,
           "material": "stone",
           "profile": "arched",
@@ -9382,26 +9499,26 @@
           "source": "https://artsandculture.google.com/story/uniquely-venetian-place-names-comitato-giovani-della-commissione-nazionale-italiana-per-l-unesco/kwVBgmeUwN1qJw",
           "grade": "C",
           "reading": {
-            "en": "No dated view of this crossing was read. It is drawn as the type of its date: an arched brick and stone bridge with steps and the iron railings added to the city's bridges from the nineteenth century.",
-            "it": "Non è stata letta alcuna veduta datata di questo passaggio. È disegnato nel tipo della sua epoca: un ponte ad arco in mattoni e pietra con gradini e le ringhiere in ferro aggiunte ai ponti della città dall’Ottocento."
+            "en": "The parapets were added in the nineteenth century, so from the middle of the century the stone arch is drawn with railings. The year at this crossing is not recorded; 1850, between the editions of 1846 and c. 1863, is a placeholder for that change.",
+            "it": "I parapetti furono aggiunti nell’Ottocento, perciò dalla metà del secolo l’arco in pietra è disegnato con le ringhiere. L’anno in questo passaggio non è documentato; il 1850, tra le edizioni del 1846 e del 1863 circa, segna convenzionalmente il cambiamento."
           }
         }
       ],
       "seen": {
-        "c1729": "unclear",
+        "c1729": true,
         "1846": null,
         "c1863": null,
         "c1886": null,
         "1913": null,
         "1997": null
       },
-      "confidence": "high",
+      "confidence": "medium",
       "grades": {
         "position": {
-          "grade": "A",
+          "grade": "B",
           "reason": {
-            "en": "The August 1996 orthophoto, the nearest dated aerial to 1997, shows the crossing where the present-day outline lies.",
-            "it": "L’ortofoto dell’agosto 1996, la ripresa datata più vicina al 1997, mostra l’attraversamento dove si trova la sagoma attuale."
+            "en": "Ughi draws the crossing at this canal and these quays. It is drawn on the present-day outline, assuming its landings unchanged since c. 1729.",
+            "it": "Ughi disegna l’attraversamento su questo rio e queste rive. È disegnato sulla sagoma attuale, assumendo invariati gli appoggi dal 1729 circa."
           }
         },
         "footprint": {
@@ -10763,30 +10880,11 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         4933052762
-      ]
-    },
-    {
-      "id": "castello-ponte-del-remedio",
-      "name": "Ponte del Remedio",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1996. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5563108412
       ]
     },
     {
@@ -10800,8 +10898,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5563519102
@@ -10818,8 +10916,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5563519082
@@ -10836,8 +10934,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5564393052
@@ -10854,8 +10952,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5563432052
@@ -10872,26 +10970,11 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5560957782
-      ]
-    },
-    {
-      "id": "castello-ponte-dei-carmini-osmarin",
-      "name": "Ponte dei Carmini",
-      "editions": [
-        "c1729"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1808. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1808. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5563540032
       ]
     },
     {
@@ -10905,33 +10988,17 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5560888942
       ]
     },
     {
-      "id": "castello-ponte-del-diavolo-osmarin",
-      "name": "Ponte del Diavolo",
-      "editions": [
-        "c1729"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1808. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1808. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5560984832
-      ]
-    },
-    {
       "id": "castello-ponte-muazzo",
       "name": "Ponte Muazzo",
       "editions": [
-        "c1729",
         "1846",
         "c1863",
         "c1886",
@@ -10939,26 +11006,11 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. Ughi's plan of c. 1729 draws no bridge here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. La pianta di Ughi del 1729 circa non vi disegna alcun ponte, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5560901852
-      ]
-    },
-    {
-      "id": "castello-ponte-al-campo-santa-giustina",
-      "name": "Ponte al campo Santa Giustina",
-      "editions": [
-        "c1729"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1808. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1808. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5560298732
       ]
     },
     {
@@ -10972,8 +11024,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5560296402
@@ -10996,53 +11048,6 @@
       ]
     },
     {
-      "id": "castello-ponte-storto-san-martin",
-      "name": "Ponte Storto (rio de San Martin)",
-      "editions": [
-        "c1729",
-        "1846"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The iron bridge dates from 1852. Whether a crossing stood here before it is not confirmed: Ughi is unclear here, the 1808 vectors map no street across the water, and the later plans read do not resolve the crossing.",
-        "it": "Il ponte in ferro risale al 1852. Non è confermato se prima vi esistesse un attraversamento: Ughi qui non è chiaro, i vettori del 1808 non mappano strade sopra l’acqua, e le piante successive lette non risolvono il passaggio."
-      },
-      "candidates": [
-        5560140332
-      ]
-    },
-    {
-      "id": "castello-ponte-erizzo",
-      "name": "Ponte Erizzo",
-      "editions": [
-        "c1729"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1808. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1808. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5560238192
-      ]
-    },
-    {
-      "id": "castello-ponte-dei-penini",
-      "name": "Ponte dei Penini",
-      "editions": [
-        "c1729",
-        "1846"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The iron bridge dates from 1852. Whether a crossing stood here before it is not confirmed: Ughi is unclear here, the 1808 vectors map no street across the water, and the later plans read do not resolve the crossing.",
-        "it": "Il ponte in ferro risale al 1852. Non è confermato se prima vi esistesse un attraversamento: Ughi qui non è chiaro, i vettori del 1808 non mappano strade sopra l’acqua, e le piante successive lette non risolvono il passaggio."
-      },
-      "candidates": [
-        5558410642
-      ]
-    },
-    {
       "id": "castello-ponte-privato-de-le-gorne",
       "name": "Ponte privato sul rio de le Gorne",
       "editions": [
@@ -11053,37 +11058,17 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5847475842
       ]
     },
     {
-      "id": "castello-ponte-de-l-inferno",
-      "name": "Ponte de l'Inferno",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1997. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5558409822
-      ]
-    },
-    {
       "id": "castello-ponte-de-l-arsenal-o-san-biagio",
       "name": "Ponte de l'Arsenal o San Biagio de le Catene",
       "editions": [
-        "c1729",
         "1846",
         "c1863",
         "c1886",
@@ -11099,38 +11084,15 @@
       ]
     },
     {
-      "id": "castello-ponte-del-purgatorio",
-      "name": "Ponte del Purgatorio",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1997. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5558409812
-      ]
-    },
-    {
       "id": "castello-ponte-de-la-porta-monumentale",
       "name": "Ponte de la Porta Monumentale (campo de l'Arsenal)",
       "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
+        "c1729"
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "Paoletti describes this bridge standing in 1839. On Ughi's plan of c. 1729 two sheets join over the Rio de l'Arsenal at the land gate, so the plan neither shows nor excludes it, and it is held in c. 1729.",
+        "it": "Paoletti descrive questo ponte in piedi nel 1839. Sulla pianta di Ughi del 1729 circa due fogli si congiungono sul rio de l’Arsenal al portone di terra, per cui la pianta né lo mostra né lo esclude, e resta sospeso nel 1729 circa."
       },
       "candidates": [
         5560193202
@@ -11196,25 +11158,6 @@
       ]
     },
     {
-      "id": "castello-ponte-de-la-veneta-marina",
-      "name": "Ponte de la Veneta Marina o de le Cadene",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1936. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1936. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5557953742
-      ]
-    },
-    {
       "id": "castello-ponte-interno-arsenale-darsena",
       "name": "Ponte interno all'Arsenale sulla darsena",
       "editions": [
@@ -11263,8 +11206,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5559674512
@@ -11281,30 +11224,11 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5558384152
-      ]
-    },
-    {
-      "id": "castello-ponte-dei-pensieri",
-      "name": "Ponte dei Pensieri (privato)",
-      "editions": [
-        "c1729",
-        "1846",
-        "c1863",
-        "c1886",
-        "1913"
-      ],
-      "reason": "not-confirmed",
-      "note": {
-        "en": "The crossing is dated only from 1996. Ughi is unclear here, and the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. Ughi qui non è chiaro, e le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
-      },
-      "candidates": [
-        5558362302
       ]
     },
     {
@@ -11318,8 +11242,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5559736452
@@ -11336,8 +11260,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1997. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1997. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1997. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1997. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5559736462
@@ -11354,8 +11278,8 @@
       ],
       "reason": "not-confirmed",
       "note": {
-        "en": "The crossing is dated only from 1996. the later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
-        "it": "L’attraversamento è datato solo dal 1996. le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
+        "en": "The crossing is dated only from 1996. The later plans read do not resolve a bridge of this size, so it is held in the editions before its first dated record rather than drawn.",
+        "it": "L’attraversamento è datato solo dal 1996. Le piante successive lette non risolvono un ponte di queste dimensioni, per cui resta sospeso nelle edizioni precedenti al primo documento datato invece di essere disegnato."
       },
       "candidates": [
         5558357522
